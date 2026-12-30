@@ -17,6 +17,17 @@ struct PakkunFlowerReturnState {
  * through the states in `state` / `step`; everything a kind needs beyond the
  * common header lives in `work`, whose layout each kind defines itself. */
 typedef struct ItemObject ItemObject;
+/* ItemObject::hitPriority: when two items meet, the lower one is pushed
+ * away, or both when they are equal (ItemObjectManager's pair test). */
+enum ItemHitPriority {
+    ITEMPRI_NONE = 0,    /* left out of the pair test */
+    ITEMPRI_FRAGILE = 1, /* explosions; two of them pass through each other */
+    ITEMPRI_LIGHT = 2,
+    ITEMPRI_MEDIUM = 3,
+    ITEMPRI_HEAVY = 4,   /* not moved by an ITEMPRI_KART item, which it stops */
+    ITEMPRI_KART = 5     /* the tornado: tested against the others as a kart is */
+};
+
 /* ItemObject::hitState. ItemObjectManager's pair test skips an item whose
  * state is OFF, and marks both items of a hit HIT for that frame; the item
  * code arms it (ACTIVE) once the item is out. */
@@ -45,7 +56,7 @@ struct ItemObject {
     /* 0x078 */ void (*draw)(void *arg);  /* replaces SpriteSlot::RegisterDraw */
     /* 0x07C */ void *drawArg;  /* passed to draw instead of &sprite */
     /* 0x080 */ unsigned char pad_080[0xC];
-    /* 0x08C */ signed char hitPriority;  /* the lower one is pushed away */
+    /* 0x08C */ signed char hitPriority;  /* ItemHitPriority */
     /* 0x08D */ signed char hitState;  /* ITEMHIT_* */
     /* 0x08E */ char hitSource;  /* ItemHitSource */
     /* 0x08F */ unsigned char pad_08F[0x1];
@@ -87,7 +98,6 @@ struct ItemObject {
     void ClampLaunchPosition(struct KartDriver *kart, Vec position, float matrix[4][4], float inverse[4][4]);
     float ProbeForward();
     float ProbeLateral();
-    void DestroySlots();
     void EaseScale(float scalar);
     int CheckWallCollision(Vec *outNormal = 0, Vec *outHitPosition = 0);
     void HomingScanAndSteer(float *yaw, int scanEnabled);
@@ -130,13 +140,24 @@ struct ItemObject {
     void HitOn();
     void HitOff();
     void HitOnWithShadow();
+    template <class Work> void BeginSlide(Work *&work);
     void HitOffAndStop();
     void HitOffAndReact(int mode);
     void StopAndReact(int reaction);
     void TimeOutChase(unsigned int &timer);
     void TimeOut(unsigned int &timer);
+    void ChaseKart(float cap50, float cap); /* game/ItemChaseInline.h */
+    void TurnWithLean();
+    void SayHit(struct KartDriver *&driver, bool lying = false);
+    void SayBlocked(struct KartDriver *&driver);
+    template <class Work> void SayIfBlocked(Work *&work, int hit);
+    void SayDeflected(struct KartDriver *&driver);
+    void SayHeld(struct KartDriver *&driver);
+    void HitOrBlocked(struct KartDriver *&driver, int hit, Vec *at);
+    void HitOrBlockedHere(struct KartDriver *&driver, int hit);
     template <class Work> void HitKart(Work *&work);
     template <class Work> void EndKartHit(Work *&work, int hit);
+    template <class Work> void SayBlockedHitOff(Work *&work);
     template <class Work> void TetherToKart(Work *&work);
     template <class Work> void StopRolling(Work *&work, int reaction);
     void ReactToHit();
@@ -150,6 +171,7 @@ struct ItemObject {
     void MoveWithKart(ItemWorkCommon *work, Vec *root);
     /* game/ItemLaunchInline.h */
     void DetachAndLaunch(float distance, float bend, const Vec *origin);
+    void LetGo(signed char *launch);
     void Throw(signed char *launch, float distance, float bend, const Vec *origin);
     /* game/ItemMotionInline.h */
     void Stop();
@@ -158,11 +180,22 @@ struct ItemObject {
     void Bounce(float up, float keep);
     void SlowAndThrowUp(float keep, float up);
     void PopUp(float keep);
+    void FaceVelocity();
     void FaceVelocityOffTrack();
     void FlyFreeFor(unsigned int *timer, unsigned int frames);
     void BackOnTrackAfter(unsigned int timer);
     void KnockUp(float keep);
     void AccelForClass(float cap50, float cap);
+    void RollOn();
+    void RunOn();
+    void FallAndSteer();
+    void BeginTracking();
+    void FollowGround(float &ground, float &last);
+    /* game/ItemPlaceInline.h */
+    void Place(float (*work)[4]);
+    void PlaceScaled(float (*mtx)[4], float (*work)[4]);
+    void Stretch(float (*mtx)[4], float (*work)[4], const float *stretch);
+    void PlaceTurned(float (*work)[4], float pitch, float yaw);
     /* game/ItemOrbitInline.h */
     void StopNoShadow();
     void BeginOrbitHitter(Vec *anchor);
@@ -183,6 +216,7 @@ struct ItemObject {
     /* game/ItemSpriteInline.h */
     void BeginFadeIn();
     void ShowFadingIn();
+    void ShowTransparent();
     void HideInFirstPerson(struct KartDriver *kart);
     void HoldOnHandJoint(struct KartDriver *&kart, float height, float yaw, float scale);
     /* game/ItemStateInline.h */
@@ -227,6 +261,7 @@ enum ItemCollisionResult {
 enum ItemReaction {
     ITEM_REACT_HIT_KART = 0, /* ITEMCOLL_HIT, often ITEMCOLL_BLOCKED too */
     ITEM_REACT_BLOCKED = 1,  /* ITEMCOLL_BLOCKED */
+    ITEM_REACT_UNUSED = 2,   /* nothing sets it */
     ITEM_REACT_TETHER = 3,   /* ITEMCOLL_HELD, so never: the item would shrink into the kart, which gets it (*_TetherToKart) */
     ITEM_REACT_ITEM_HIT = 4, /* hit by another item (ITEMHIT_SRC_ITEM) */
     ITEM_REACT_TIMEOUT = 5,  /* the item's life timer ran out */

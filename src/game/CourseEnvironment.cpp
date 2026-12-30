@@ -38,11 +38,12 @@
 #include "game/ShadowAreaMgr.h"
 #include "game/types/ScopedTimer.h"
 #include "game/types/teSingleton.h"
-struct clNormal3D;
-extern "C" {
-
 #include "game/JObjEvalInline.h"
+extern "C" {
+#include "sysdolphin/baselib/jobj.h"
+#include "libc/string.h"
 }
+struct clNormal3D;
 
 struct clMapAnimManager;
 
@@ -466,8 +467,6 @@ static CourseObject g_courseObjects_vs[] = {
 void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
 clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect.cpp has no header of its own */
 extern "C" {
-#include "sysdolphin/baselib/jobj.h"
-#include "libc/string.h"
 struct FaceSourceGroup;
 struct WarpDashMgr;
 extern FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
@@ -736,9 +735,7 @@ int clMap::Load(int course) {
                             added->model = 0;
                             added->joint = models[0]->ResolveJointByName(added->jointName);
                             added->references = 0;
-                            if (added->joint) {
-                                models[0]->HideJObj(added->joint, JOBJ_HIDDEN);
-                            }
+                            HideJoint(added->joint);
                         }
                         zoneManager->LoadCupGroup(added->filename, slotCount, added->model);
                         object->slot = slotCount;
@@ -877,10 +874,10 @@ int clMap::Load(int course) {
     DebugPrintf("ExtendInstance\n");
     PrintRendererStatistics("  HSD_JObj    :%d(%dbyte)\n", this, ShadowTree_GetJObjCount, 0x88);
     PrintRendererStatistics("  HSD_DObj    :%d(%dbyte)\n", this, ShadowTree_GetDObjCount, 0x18);
-    WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, GetRoundDirection() != ROUND_FORWARD,
+    WarpDashMgr_GetOrCreate(g_cupId, !g_longRoundFlag, GetRoundDirection() != ROUND_FORWARD,
                             0);
     if (g_gameMode == GAMEMODE_TA) {
-        WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag,
+        WarpDashMgr_GetOrCreate(g_cupId, !g_longRoundFlag,
                                 GetRoundDirection() != ROUND_FORWARD, 1);
     }
     ProcessSystemTick(0);
@@ -911,7 +908,7 @@ static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x,
 }
 
 /* The same test for the quad's closing edge. */
-static int InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
+static bool InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
     return (bx - ax) * (z - az) - (bz - az) * (x - ax) <= 0.0f;
 }
 
@@ -965,7 +962,7 @@ void clMap::UpdateAndCullZones() {
                 if (!InsideEdge(z->x2, z->z2, z->x3, z->z3, camera.x, camera.z)) {
                     continue;
                 }
-                if (!((unsigned char)InsideLastEdge(z->x3, z->z3, z->x0, z->z0, camera.x, camera.z) > 0)) {
+                if (!(InsideLastEdge(z->x3, z->z3, z->x0, z->z0, camera.x, camera.z) > 0)) {
                     continue;
                 }
                 if (kind == ZONE_AREA_STOP) {

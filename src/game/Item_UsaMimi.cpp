@@ -38,7 +38,6 @@
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 
 /* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears.
  * Held in the hand until used, then thrown (speed 10) and flying for 300
@@ -61,7 +60,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_02_RABBIT_JUMP);
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -117,7 +116,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Hops at its target, bouncing off walls (SE_ITEM_HIT), and turns into the
@@ -137,24 +136,24 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_ChaseKart(self, 17.0f, 22.0f);
+    self->ChaseKart(17.0f, 22.0f);
     self->EaseScale(2.0f);
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
         self->EndHit(&sub->target, &sub->directHit, collision);
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
-        Item_SayBlocked(self, sub->driver);
+        self->SayBlocked(sub->driver);
         self->HitOff();
         self->SlowAndThrowUp(0.6f, 2.0f);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         self->React(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
@@ -179,7 +178,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     if (self->CheckWallCollision(&wallResult) != 0) {
         self->HitOff();
         Item_BounceOffWall(0.1f, 2.0f, self, wallResult, SE_ITEM_HIT, HITFX_MEDIUM);
-        self->rotation.y = Vec3_ToYaw(&self->velocity);
+        self->FaceVelocity();
         self->React(ITEM_REACT_WALL);
         return;
     }
@@ -206,7 +205,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec root;
     Vec head;
 
-    Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&root);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
@@ -218,7 +217,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                 ItemObject *ears = ItemObject_AllocFromPool(Item_UsaMimiEars_Update);
                 ears->common.target = sub->target;
             }
-            KartDriver_GetJointPosition(&head, sub->target, KARTJOINT_HEAD);
+            sub->target->GetJointTranslation(KARTJOINT_HEAD, &head);
             for (int i = 0; i < 5; i++) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {

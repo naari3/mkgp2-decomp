@@ -15,7 +15,6 @@
 #include "game/StrPcbDevice.h"
 #include "game/types/ItemSelect.h"
 
-extern "C" {
 /* The item a multi-item box gives for 1, 2 or 3 pieces, one row per
  * ITEM_TRIPLE_* box in id order: [box - ITEM_TRIPLE_SHELL][count - 1]. */
 int g_multiItemByCount[13][3] = {
@@ -33,7 +32,6 @@ int g_multiItemByCount[13][3] = {
     { ITEM_TATUMAKI_HIT, ITEM_TATUMAKI_HIT_X2, ITEM_TATUMAKI_HIT_X3 }, /* 0x4F: the hit form, where the other rows hold the item itself */
     { ITEM_BLACK_KOURA, ITEM_BLACK_KOURA_X2, ITEM_BLACK_KOURA_X3 }
 };
-} /* extern "C" */
 
 static void ClearLights() {
     if (g_backupData.panel.itemButtonBlue == 1) {
@@ -44,10 +42,18 @@ static void ClearLights() {
     }
 }
 
+/* Ends the blinking and puts a player's item button lights out. */
+inline void ItemSelect::StopBlinking() {
+    cooldown = 0;
+    if (isPlayer == 1) {
+        ClearLights();
+    }
+}
+
 /* An empty selector for kart (its slots, 3 or 5 by the item choice mode,
  * cleared) and its HUD; the player's also turns the item lights off. */
 ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
-    for (int i = 0; i < ((g_itemChoiceMode == ITEMCHOICE_THREE) ? 3 : 5) + 1; i++) {
+    for (int i = 0; i < ItemSelect_SlotCount() + 1; i++) {
         slots[i].itemId = 0;
     }
     slot = -1;
@@ -62,35 +68,26 @@ ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
     queuedItem = -1;
     hud = new ItemSelectChildSprite(player);
     isPlayer = player;
-    cooldown = 0;
-    if (isPlayer == 1) {
-        ClearLights();
-    }
+    StopBlinking();
 }
 
 ItemSelect::~ItemSelect() {
     delete hud;
     hud = 0;
-    cooldown = 0;
-    if (isPlayer == 1) {
-        ClearLights();
-    }
+    StopBlinking();
 }
 
 /* Sets isPlayer; a player's roulette that is reset first stops blinking
  * and clears the cabinet's item button lights (StrPcb). */
 void ItemSelect::Reset(unsigned char newValue) {
     if (isPlayer == 1) {
-        cooldown = 0;
-        if (isPlayer == 1) {
-            ClearLights();
-        }
+        StopBlinking();
     }
     isPlayer = newValue;
 }
 
 int ItemSelect::AddSlotItem(int itemId, int uses) {
-    for (int i = 0; i < ((g_itemChoiceMode == ITEMCHOICE_THREE) ? 3 : 5) + 1; i++) {
+    for (int i = 0; i < ItemSelect_SlotCount() + 1; i++) {
         if (slots[i].itemId == 0) {
             slots[i].itemId = itemId;
             slots[i].uses = uses;
@@ -104,7 +101,7 @@ int ItemSelect::AddSlotItem(int itemId, int uses) {
  * ITEMCHOICE_THREE, 6 otherwise. Only a negative idx is checked against it. */
 int ItemSelect::GetSlotItemId(int idx) {
     if (idx <= -1) {
-        int maxSlot = (g_itemChoiceMode == ITEMCHOICE_THREE) ? 3 : 5;
+        int maxSlot = ItemSelect_SlotCount();
         if (maxSlot + 1 <= idx) {
             return -1;
         }
@@ -202,16 +199,16 @@ static int UsesOf(int item) {
     }
 }
 
-/* One use of item in the given-item slot (3), three of a triple item. */
+/* One use of item in the given-item slot, three of a triple item. */
 inline void ItemSelect::PutGivenItem(int item) {
-    slots[3].itemId = item;
-    slots[3].uses = 1;
-    slot = 3;
-    lastSlot = 3;
+    slots[ITEMSLOT_GIVEN].itemId = item;
+    slots[ITEMSLOT_GIVEN].uses = 1;
+    slot = ITEMSLOT_GIVEN;
+    lastSlot = ITEMSLOT_GIVEN;
     timer = 1;
     active = 1;
     usesLeft = 1;
-    switch (slots[3].itemId) {
+    switch (slots[ITEMSLOT_GIVEN].itemId) {
     case ITEM_TRIPLE_SHELL:
     case ITEM_TRIPLE_BANANA:
     case ITEM_TRIPLE_KINOKO:
@@ -230,7 +227,7 @@ inline void ItemSelect::PutGivenItem(int item) {
     }
 }
 
-/* Puts item in the given-item slot (3) unless the kart is busy: one use, or
+/* Puts item in the given-item slot unless the kart is busy: one use, or
  * three for a triple item. */
 inline void ItemSelect::GiveItem(clCarObject *car, int item) {
     if (IsBusy(car->GetDriver()) == 1) {
@@ -274,10 +271,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             visible = 0;
         }
         if (cooldown <= 0) {
-            cooldown = 0;
-            if (isPlayer == 1) {
-                ClearLights();
-            }
+            StopBlinking();
         } else if (isPlayer != 0) {
             if (visible == 1) {
                 SetLights();
@@ -292,7 +286,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
     if (timer > 0) {
         if (g_gameMode != GAMEMODE_VS || g_isCommHost != 0) {
             if (timer > 1 && spinning && Input_IsItemButtonPressed(buttons)) {
-                lastSlot = (timer / 3) % (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5);
+                lastSlot = (timer / 3) % ItemSelect_SlotCount();
                 result = lastSlot;
                 timer = 1;
                 spinning = 0;
@@ -308,10 +302,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
                 usesLeft = UsesOf(slots[slot].itemId);
             }
             if (kart->EquipItem(slots[slot].itemId) == 1) {
-                cooldown = 0;
-                if (isPlayer == 1) {
-                    ClearLights();
-                }
+                StopBlinking();
                 visible = 1;
                 if (isPlayer == 1) {
                     SetLights();
@@ -331,7 +322,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             }
             spinning = 0;
         } else {
-            int slot = (timer / 3) % (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5);
+            int slot = (timer / 3) % ItemSelect_SlotCount();
             if (hud) {
                 hud->SetItem(MultiItemIcon(slots[slot].itemId, 3), 0);
             }

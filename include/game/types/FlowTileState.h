@@ -26,11 +26,4 @@ enum FlowBannerState {
     FLOWBANNER_GONE = 3
 };
 
-/* Draws a tile's sprite if it has one. */
-static inline void DrawTile(Sprite *sprite) {
-    if (sprite != 0) {
-        sprite->Draw();
-    }
-}
-
 #endif /* GAME_TYPES_FLOWTILESTATE_H */

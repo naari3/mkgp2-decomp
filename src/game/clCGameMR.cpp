@@ -5,6 +5,8 @@
  * line, for coins. */
 
 #include "game/DegToRad.h"
+#include "game/ChallengeGoalLine.h"
+#include "game/ChallengeDrive.h"
 #include "game/SoundIds.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
@@ -98,7 +100,6 @@ struct SuikaSlot {
     int count;
 };
 
-extern "C" {
 extern const Vec g_suikaBallCheckpoints[4][2];
 struct RaceSound;
 extern RaceSound *g_raceSound;
@@ -107,7 +108,6 @@ Vec g_suikaCamInterest;
 
 #pragma section R ".extab_user"
 #pragma section R ".extabindex_user"
-}
 
 /* .rodata pool 0x80357008..0x80357B00, defined before its first use */
 /* A coin's joint in the model and in the set model. */
@@ -121,7 +121,7 @@ struct JointSetDesc {
     const JointPair *joints;
     int count;
 };
-extern "C" const JointPair g_kinopioJointNames[10] = {
+extern const JointPair g_kinopioJointNames[10] = {
     { "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint" },
     { "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint" },
     { "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a3_joint" },
@@ -133,7 +133,7 @@ extern "C" const JointPair g_kinopioJointNames[10] = {
     { "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d1_joint" },
     { "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d2_joint" },
 };
-extern "C" const JointPair g_monteJointNames[6] = {
+extern const JointPair g_monteJointNames[6] = {
     { "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a1_joint" },
     { "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a2_joint" },
     { "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a3_joint" },
@@ -141,7 +141,7 @@ extern "C" const JointPair g_monteJointNames[6] = {
     { "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b2_joint" },
     { "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b3_joint" },
 };
-extern "C" const JointPair g_poihanaJointNames[8] = {
+extern const JointPair g_poihanaJointNames[8] = {
     { "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a1_joint" },
     { "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a2_joint" },
     { "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a3_joint" },
@@ -158,7 +158,7 @@ static const JointSetDesc s_jointSets[3] = {
 };
 
 /* The four checkpoint lines the ball has to cross in order (end points). */
-extern "C" const Vec g_suikaBallCheckpoints[4][2] = {
+extern const Vec g_suikaBallCheckpoints[4][2] = {
     { { 1603.87f, 0.0f, 875.05f }, { 1659.19f, 0.0f, 958.76f } },
     { { 1166.56f, 0.0f, 949.29f }, { 1142.48f, 0.0f, 1045.98f } },
     { { 648.89f, 0.0f, 991.32f }, { 684.98f, 0.0f, 1083.0f } },
@@ -228,11 +228,7 @@ struct GoalSegment {
     void Set(Vec a, Vec b) {
         p0 = a;
         p1 = b;
-        PSVECSubtract(&p1, &p0, &dir);
-        PSVECNormalize(&dir, &dir);
-        normal.x = -dir.z;
-        normal.y = dir.y;
-        normal.z = dir.x;
+        GoalLine_FindNormal(&p0, &p1, dir, normal);
     }
     float Side(Vec *pos);
     bool IsPassed(Vec *pos);
@@ -247,6 +243,13 @@ struct GoalLineSet {
         }
     }
     bool UpdateGates(Vec *pos);
+    ~GoalLineSet() {
+        for (int i = 0; i < 4; i++) {
+            if (lines[i] != 0) {
+                delete lines[i];
+            }
+        }
+    }
 };
 
 inline float GoalSegment::Side(Vec *pos) {
@@ -273,18 +276,6 @@ inline bool GoalLineSet::UpdateGates(Vec *pos) {
     return false;
 }
 
-inline void clCGameMR::FreeBufs() {
-    GoalLineSet *bufs = checkpoints;
-    if (bufs != 0) {
-        for (int i = 0; i < 4; i++) {
-            if (bufs->lines[i] != 0) {
-                delete bufs->lines[i];
-            }
-        }
-        delete bufs;
-    }
-}
-
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {
         cam->AddObject(suikaBall->obj->GetRootJObj());
@@ -304,20 +295,13 @@ clCGameMR::clCGameMR() {
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 0,
-                          0, 0);
-    car->SetPosition(&pos);
-    car->GetDriver()->EnableEffects();
-    SetPlayerCarObject(car);
+    ChallengeGame_CreateKart(car, pos, 0);
     ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
-    RaceGame_BeginWithCamera(scene);
-    g_raceTimeRemaining = MiniGame_GetTimerValue();
-    PreloadEffectResources(FXSET_CUP_MR);
-    PreloadRaceEffects();
+    ChallengeGame_BeginWithEffects(scene, FXSET_CUP_MR);
     active = 0;
     finished = 0;
-    goalReached = 0;
+    goalReached = false;
     state = 0;
     bgmOn = 0;
     speedScale = 1.0f;
@@ -360,13 +344,12 @@ clCGameMR::clCGameMR() {
 /* Frees all of it again and purges the ROM cache. */
 clCGameMR::~clCGameMR() {
     delete coinBurst;
-    FreeBufs();
+    delete checkpoints;
     SoundMgr_Stop(SE_AMBIENCE_MR);
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     delete suikaBall;
@@ -428,11 +411,7 @@ int clCGameMR::Update() {
             accel = 0.8f;
         }
         float brake = pad->GetBrake();
-        bool braking = false;
-        if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
-            braking = true;
-        }
-        if (HandleBrakeInput(braking) == 1) {
+        if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
             accel = 1.0f;
         }
         car->ApplyInput(pad->GetSteering(), accel, brake, IsRaceStarted());
@@ -446,7 +425,7 @@ int clCGameMR::Update() {
     }
     Challenge_UpdateSurroundings(lakitu, environment);
 
-    mtx = (float(*)[4])car->GetDriver()->GetKartRootMtx();
+    mtx = car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&pos, mtx);
     PSVECSubtract(&pos, &prevPos, &delta);
     prevPos = pos;
@@ -466,13 +445,13 @@ int clCGameMR::Update() {
     ripple->Update();
 
     if (finished == 0) {
-        mtx = (float(*)[4])car->GetDriver()->GetKartRootMtx();
+        mtx = car->GetDriver()->GetKartRootMtx();
         float kx = mtx[0][3];
         float kz = mtx[2][3];
         pos = suikaBall->pos;
         if (goalLine->Side(&pos) > 0.0f) {
             suikaBall->goal = 1;
-            goalReached = 1;
+            goalReached = true;
             finished = 1;
             state = -50;
             coins += 5;
@@ -516,7 +495,7 @@ int clCGameMR::Update() {
         if (state == 0) {
             SetChallengeCoins(coins);
             clSound::fadeOut(SE_MR_CHALLENGE_LOOP, 2);
-            if (goalReached != 0) {
+            if (goalReached) {
                 car->GetDriver()->ResetOnGoal();
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
                 scene->SetMode(CAMERA_ORBIT);

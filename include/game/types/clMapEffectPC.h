@@ -1,10 +1,10 @@
 #ifndef GAME_TYPES_CLMAPEFFECTPC_H
 #define GAME_TYPES_CLMAPEFFECTPC_H
+#include "game/types/PartsList.h"
+#include "game/types/clMapEffect.h"
 
 struct clNormal3D;
 struct ZoneVisibility;
-#include "game/types/PartsList.h"
-#include "game/types/clMapEffect.h"
 
 /* The Pac-Man cup courses' map effects: CreateMapEffect makes one for CUP_PC.
  * */

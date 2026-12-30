@@ -145,6 +145,18 @@ static void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const Vec &r
     PSMTXConcat(tr, out, out);
 }
 
+/* Frees what a palette slot holds. */
+static inline void FreePalSlot(PalSlot &slot) {
+    if (slot.pal) {
+        TEXReleasePalette(&slot.pal);
+        slot.pal = 0;
+    }
+    if (slot.data) {
+        operator delete[](slot.data);
+        slot.data = 0;
+    }
+}
+
 /* Frees the face palettes and buffers once the last face is gone.
  * Note: a PalSlot is released only when its free flag is already set, and
  * nothing sets it; nothing fills the slots either, so nothing is lost. */
@@ -163,14 +175,7 @@ static void ReleaseFacePalettes() {
         }
         for (int i = 0; i < 10; i++) {
             if (sPalSlots[i].free) {
-                if (sPalSlots[i].pal) {
-                    TEXReleasePalette(&sPalSlots[i].pal);
-                    sPalSlots[i].pal = 0;
-                }
-                if (sPalSlots[i].data) {
-                    operator delete[](sPalSlots[i].data);
-                    sPalSlots[i].data = 0;
-                }
+                FreePalSlot(sPalSlots[i]);
                 sPalSlots[i].free = 1;
             }
         }
@@ -289,6 +294,14 @@ inline void clEFacePolyEffect::Settle(float shrink, float turn) {
     }
 }
 
+/* Ends the picture once it has faded out. */
+inline void clEFacePolyEffect::ClearIfFaded() {
+    if (alpha < 0.0f) {
+        alpha = 0.0f;
+        Clear();
+    }
+}
+
 /* One frame of the face animation. The pictures fade in, stay 600 frames and go. */
 void clEFacePolyEffect::Update() {
     switch (type) {
@@ -328,10 +341,7 @@ void clEFacePolyEffect::Update() {
             break;
         case ITEMFACE_FADE_OUT:
             FadeOutSlow();
-            if (alpha < 0.0f) {
-                alpha = 0.0f;
-                Clear();
-            }
+            ClearIfFaded();
             break;
         }
         break;
@@ -349,10 +359,7 @@ void clEFacePolyEffect::Update() {
             break;
         case ITEMFACE_FADE_OUT:
             FadeOutFast();
-            if (alpha < 0.0f) {
-                alpha = 0.0f;
-                Clear();
-            }
+            ClearIfFaded();
             break;
         }
         break;
@@ -444,6 +451,15 @@ void clEFacePolyEffect::Update() {
     }
 }
 
+/* Ends the picture lying flat, at its normal size. */
+inline void clEFacePolyEffect::EndFlat() {
+    scale = 1.0f;
+    rot.x = 0.0f;
+    PSMTXIdentity(mtx[0]);
+    PSMTXIdentity(mtx[1]);
+    Clear();
+}
+
 /* state in UpdDrop. */
 enum FaceDropStep {
     FACEDROP_TIP,
@@ -485,11 +501,7 @@ void clEFacePolyEffect::UpdDrop() {
     case FACEDROP_SETTLE:
         Settle(0.1f, 8.0f);
         if (scale <= 1.0f && rot.x >= 0.0f) {
-            scale = 1.0f;
-            rot.x = 0.0f;
-            PSMTXIdentity(mtx[0]);
-            PSMTXIdentity(mtx[1]);
-            Clear();
+            EndFlat();
             return;
         }
         break;
@@ -504,6 +516,14 @@ void clEFacePolyEffect::UpdDrop() {
     pos.y = y;
 }
 
+/* Turns angle on by 10 degrees, kept below 360. */
+static inline void RollForward(float &angle) {
+    angle += 10.0f;
+    if (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+}
+
 /* state in UpdBounce. */
 enum FaceFlipStep {
     FACEFLIP_ROLL,
@@ -516,10 +536,7 @@ enum FaceFlipStep {
 void clEFacePolyEffect::UpdBounce() {
     switch (state) {
     case FACEFLIP_ROLL:
-        rot.x += 10.0f;
-        if (rot.x >= 360.0f) {
-            rot.x -= 360.0f;
-        }
+        RollForward(rot.x);
         if (++timer >= 120) {
             if (rot.x >= 60.0f) {
                 rot.x -= 360.0f;
@@ -528,10 +545,7 @@ void clEFacePolyEffect::UpdBounce() {
         }
         break;
     case FACEFLIP_ROLL_TO_TIP:
-        rot.x += 10.0f;
-        if (rot.x >= 360.0f) {
-            rot.x -= 360.0f;
-        }
+        RollForward(rot.x);
         if (rot.x >= 60.0f) {
             state = FACEFLIP_TIP_BACK;
         }
@@ -741,11 +755,7 @@ void clEFacePolyEffect::UpdWobble() {
     case WOBBLEFACE_SETTLE:
         Settle(0.1f, 8.0f);
         if (scale <= 1.0f && rot.x >= 0.0f) {
-            scale = 1.0f;
-            rot.x = 0.0f;
-            PSMTXIdentity(mtx[0]);
-            PSMTXIdentity(mtx[1]);
-            Clear();
+            EndFlat();
             return;
         }
         break;
@@ -877,14 +887,7 @@ clEFacePoly::~clEFacePoly() {
         if (idx >= 0 && idx < 10) {
             PalSlot *s = &sPalSlots[idx];
             if (s->free) {
-                if (sPalSlots[idx].pal) {
-                    TEXReleasePalette(&sPalSlots[idx].pal);
-                    sPalSlots[idx].pal = 0;
-                }
-                if (sPalSlots[idx].data) {
-                    operator delete[](sPalSlots[idx].data);
-                    sPalSlots[idx].data = 0;
-                }
+                FreePalSlot(sPalSlots[idx]);
                 s->free = 1;
             }
         }
@@ -1282,8 +1285,7 @@ void clEFacePoly::DrawPoly() {
         offset.x += offset.x;
         offset.z += offset.z;
         FillFaceUVExpanded(uvBase, rect);
-        u32 color = 0xffffff00;
-        color = (color & ~0xff) | ((int)(255.0f * effect->alpha) & 0xff);
+        u32 color = 0xffffff00 | ((int)(255.0f * effect->alpha) & 0xff);
         DrawCachedQuads(vertexBase, uvBase, &offset, color);
     }
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);

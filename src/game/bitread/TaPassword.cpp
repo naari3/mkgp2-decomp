@@ -76,7 +76,7 @@ static void WriteBits(int start, int n, unsigned char value) {
     }
 }
 
-static void WriteField(int field, int value) {
+static void WriteField(int field, unsigned char value) {
     WriteBits(g_taPasswordFieldStart[field], g_taPasswordFieldBits[field], value);
 }
 
@@ -149,28 +149,28 @@ void TaPassword_Build(const unsigned short *name, int chara, int kart, int ccCla
         WriteField(i, EncodeNameChar(name + i));
     }
     WriteField(5, chara);
-    WriteField(6, (unsigned char)(ccClass - 1));
+    WriteField(6, ccClass - 1);
     WriteField(7, encodedKart);
-    WriteField(8, (unsigned char)(cup - 1));
+    WriteField(8, cup - 1);
     WriteField(9, longRound);
     WriteField(10, reverse);
-    WriteField(11, (unsigned char)((int)(time / 60.0f) % 10));
-    WriteField(12, (unsigned char)((int)(time / 10.0f) % 6));
-    WriteField(13, (unsigned char)((int)time % 10));
-    WriteField(14, (unsigned char)((int)(10.0f * time) % 10));
-    WriteField(15, (unsigned char)((int)(100.0f * time) % 10));
-    WriteField(16, (unsigned char)((int)(1000.0f * time) % 10));
-    WriteField(17, (unsigned char)((coins & 0x10000u) >> 16));
-    WriteField(18, (unsigned char)(coins >> 8));
+    WriteField(11, (int)(time / 60.0f) % 10);
+    WriteField(12, (int)(time / 10.0f) % 6);
+    WriteField(13, (int)time % 10);
+    WriteField(14, (int)(10.0f * time) % 10);
+    WriteField(15, (int)(100.0f * time) % 10);
+    WriteField(16, (int)(1000.0f * time) % 10);
+    WriteField(17, (coins & 0x10000u) >> 16);
+    WriteField(18, coins >> 8);
     WriteField(19, coins);
     WriteField(20, title);
     WriteField(21, titleParam);
     WriteField(22, titleName);
-    WriteField(25, (unsigned char)(seed & 8));
-    WriteField(26, (unsigned char)(seed & 0x30));
-    WriteField(27, (unsigned char)(seed & 0xC0));
-    WriteField(28, (unsigned char)(seed & 0x300));
-    WriteField(29, (unsigned char)(seed & 0xC00));
+    WriteField(25, seed & 8);
+    WriteField(26, seed & 0x30);
+    WriteField(27, seed & 0xC0);
+    WriteField(28, seed & 0x300);
+    WriteField(29, seed & 0xC00);
 
     unsigned char schedule = seed % 6;
     ShufflePacked(schedule);

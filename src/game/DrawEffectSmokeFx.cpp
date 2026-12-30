@@ -25,7 +25,6 @@
 #include "game/FloatStep.h"
 #include "game/RandAngleInline.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 
 /* The offset and child-size products are separate: each rounds to float. */
@@ -77,8 +76,7 @@ inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                 Vec3_Add_DestFirst(&group->children[i]->pos, &pos, delta);
             }
         }
-        group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-        group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+        DrawEffect_PlaceChildUnturned(group->children[i]);
     }
 }
 
@@ -197,15 +195,15 @@ void Effect_WarioGas_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if ((signed char)self->slot.state == SPRITE_ANIM_DONE) {
+    if (self->slot.AnimState() == SPRITE_ANIM_DONE) {
         self->Free();
         return;
     }
-    KartDriver_ReadMatrix(matrix, self->work.driver);
+    self->work.driver->GetRootMatrix44(matrix);
     Vec offset = { 0.0f, 10.0f, -10.0f };
     Mtx44_TransformVec3(&self->pos, matrix, offset);
     self->slot.SetPositionFromVec(self->pos);
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* The heart item's hearts (HeartCompoundItem.cpp): spawns the hearts and
@@ -259,7 +257,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
         if (self->finished) {
             Vec3_Subtract_DestFirst(&self->vel, &self->work.origin, &self->work.offset);
             if (self->work.driver) {
-                Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+                self->work.driver->GetRootPosition(&self->work.offset);
             }
             ++self->state;
         }
@@ -277,7 +275,7 @@ void Effect_HeartChild_Update(DrawEffect *self) {
             Vec delta;
             self->MoveWithKart(translation, delta);
         }
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
         self->PlaceSlotUnturned();
         break;
     }
@@ -331,8 +329,7 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
             Vec3_Copy(&ring->children[i]->pos, &childPos);
             ring->children[i]->scale = 1.1f * (this->scale * scales[i % 3]);
             ring->children[i]->slot.alpha = slot.alpha;
-            ring->children[i]->slot.SetPositionFromVec(ring->children[i]->pos);
-            ring->children[i]->slot.SetScaleUniform(ring->children[i]->scale);
+            DrawEffect_PlaceChildUnturned(ring->children[i]);
             ring->children[i]->slot.visible = 1;
         }
     }
@@ -365,14 +362,14 @@ void Effect_Heart_Update(DrawEffect *self) {
     }
 
     if (self->work.driver != 0) {
-        KartDriver_ReadMatrix(m, self->work.driver);
+        self->work.driver->GetRootMatrix44(m);
         Vec3_Set(&self->pos, 0.0f, 8.0f, 8.0f);
         Vec2_RotateY(&self->pos, &self->pos, self->work.turn.yaw);
         Mtx44_TransformVec3(&self->pos, m, self->pos);
     }
     self->PlaceSlotUnturned();
-    self->HideInFirstPerson(self->work.driver);
-    DrawEffect_TickTimers(self->work.timers);
+    self->HideInFirstPerson();
+    self->TickTimers();
 }
 
 /* Frees finished sub-puffs, spawns a new one every ten frames, and ticks
@@ -434,7 +431,7 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
         }
         self->Free();
     } else {
-        DrawEffect_TickTimers(set->timers);
+        Timers_Tick(set->timers);
     }
 }
 
@@ -460,7 +457,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
         puff->vel.x *= 0.9f;
         puff->vel.z *= 0.9f;
         puff->vel.y += 0.01f;
-        Vec3_Add_DestFirst(&puff->pos, &puff->pos, &puff->vel);
+        puff->Move();
         puff->work.puff.reach += 0.5f;
         Vec3_Add_DestFirst(&anchor, &pos, &puff->work.offset);
         Vec3_Subtract_DestFirst(&offset, &puff->pos, &anchor);
@@ -480,7 +477,7 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
         }
         puff->slot.alpha = puff->work.puff.fade * alpha;
         puff->PlaceSlotUnturned();
-        DrawEffect_TickTimers(puff->work.timers);
+        puff->TickTimers();
     }
 }
 
@@ -544,7 +541,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         }
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Effect_OilPool_Update's last states: how it goes away (OilPoolEnd). */
@@ -581,8 +578,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         }
         if (self->work.splash.t != 1.0f) {
             Float_StepUp(&self->work.splash.t, 0.01f, 1.0f);
-            float grow = sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
-            self->scale = 4.5f * grow;
+            self->scale = 4.5f * sinf(DEG_TO_RAD(90.0f * self->work.splash.t));
             dirty = 1;
         }
         switch (self->finished) {
@@ -627,7 +623,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
         Mtx44_Scale_Uniform(self->scale, m, m);
         self->LayOnGround(m);
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Effect_RakugakiInk_Update's states once it has grown. */
@@ -670,7 +666,7 @@ void Effect_RakugakiInk_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleUniform(self->scale);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The kakukaku tyre's smoke and glow (FXMODEL_KAKUKAKU_SMOKE / _GLOW) at
@@ -763,8 +759,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                 }
                 float offs[3] = { -1.0f, -1.0f, -1.0f };
                 Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
-                len = Vec3_Magnitude(&dir);
-                len = 1.0f / len;
+                len = 1.0f / Vec3_Magnitude(&dir);
                 Vec3_Scale(ChildLineScale(len, offs[i], d->children[i]->scale, lineFactor), &dir, &dir);
                 Vec3_Add_DestFirst(&d->children[i]->pos, &this->pos, &dir);
                 if (i != 0) {
@@ -783,9 +778,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                 if (i != 0) {
                     d->children[i]->slot.alpha = 0.0f;
                 }
-                d->children[i]->slot.SetPositionFromVec(d->children[i]->pos);
-                d->children[i]->slot.SetRotationZ(d->children[i]->rot.z);
-                d->children[i]->slot.SetScaleUniform(d->children[i]->scale);
+                DrawEffect_PlaceChild(d->children[i]);
                 d->children[i]->slot.visible = 1;
             }
         }
@@ -813,7 +806,7 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         Vec3_Set(&self->vel, 0.0f, 0.0f, 4.0f * Rand_RangeFloat(0.8f, 1.2f));
         Vec2_RotateY(&self->vel, &self->vel, Rand_Angle(-180.0f, 180.0f));
         if (self->work.driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.offset);
         }
         self->work.tumble.fall = Rand_RangeFloat(0.5f, 1.5f);
         self->state++;
@@ -827,11 +820,11 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         break;
     }
 
-    self->rot.x = Angle_Wrap(self->rot.x + self->work.tumble.spinX);
-    self->rot.y = Angle_Wrap(self->rot.y + self->work.tumble.spinY);
+    Angle_Turn(self->rot.x, self->work.tumble.spinX);
+    Angle_Turn(self->rot.y, self->work.tumble.spinY);
     self->vel.y = self->work.tumble.fall * (-0.2f * Math_FAbs(cosf(self->rot.x)) + (-0.05f));
     Vec3_ScaleXZ(&self->vel, &self->vel, 0.8f);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     if (self->work.driver != 0) {
         Vec kartPos;
         Vec delta;
@@ -843,5 +836,5 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
     if (self->work.timers[0] != 0) {
         self->work.timers[0]--;
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }

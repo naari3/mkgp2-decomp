@@ -30,10 +30,10 @@
 #include "game/types/SpriteAnimHandle.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/types/clCSPartsConquer.h"
+#include "game/SafeDelete.h"
 
 static const float s_cupScale[8] = {0.03f, 0.03f, 0.026f, 0.03f, 0.03f, 0.03f, 0.03f, 0.03f};
 #include "game/CupOrder.h"
-#include "game/SafeDelete.h"
 static const int sUnusedZeros16[16] = {0}; /* nothing reads it */
 static const char *s_trophyFiles[8][2] = {
     {"trpy_YI_A.dat", "trpy_YI_B.dat"},

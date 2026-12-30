@@ -6,6 +6,10 @@
 #include "game/CreditMgr.h"
 #include "game/types/clMnTaskManager.h"
 #include "game/types/ResCtrl.h"
+#include <memory>
+#include "game/types/clYTaskInterface.h"
+#include "game/types/TextManager.h"
+#include "game/types/clCounters.h"
 
 /*
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
@@ -23,19 +27,15 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 
 /* Owning pointer whose dtor deletes through the virtual dtor. */
 extern "C++" { /* includers may wrap this header in extern "C" */
-#include <memory>
 }
 
 /* The menu task bases. */
-#include "game/types/clYTaskInterface.h"
 
 /* 0x230-byte text manager. */
-#include "game/types/TextManager.h"
 
 /* clMnTaskManager: the menus' task list. */
 
 /* The counters: clCounterInterface and its float / int children. */
-#include "game/types/clCounters.h"
 
 /* Base of the card / continue flow scenes; ctor and the key destructor are
  * in game/clMnCardT0Interface.cpp. */

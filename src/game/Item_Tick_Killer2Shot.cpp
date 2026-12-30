@@ -52,7 +52,7 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
         self->kind = ITEM_KILLER_2_HIT;
         self->sprite.Init(ITEMMODEL_IT_N_03_KILLER);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->StartActiveWithPriority(4);
+        self->StartActiveWithPriority(ITEMPRI_HEAVY);
     case ITEM_STATE_ACTIVE:
         Item_Killer2Shot_Fly(self, sub);
         break;
@@ -85,7 +85,7 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
     self->sprite.TickAnim();
     JointByName_GetMatrix(m, &self->sprite, "item_center_joint");
     sub->fx->KillerFire_FollowItem(m);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* After a kart hit: rides along with that kart for the rebound, then hits
@@ -108,7 +108,7 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
         Item_Killer2Shot_Shatter(self, sub);
     } else {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-        Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
+        sub->target->GetRootPosition(&kartPos);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
     }
 }
@@ -127,8 +127,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
+        self->BeginTracking();
         self->hitState = ITEMHIT_OFF;
         self->sprite.castShadow = 1;
         self->SpawnGroundExplosionAndFX();
@@ -151,14 +150,12 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
     case ITEMCOLL_BLOCKED:
-        if (collision == ITEMCOLL_BLOCKED) {
-            Item_SayBlocked(self, sub->driver);
-        }
+        self->SayIfBlocked(sub, collision);
     case ITEMCOLL_HELD:
         if (collision == ITEMCOLL_HELD) {
-            Item_SayHeld(self, sub->driver);
+            self->SayHeld(sub->driver);
         }
         self->EndHit(&sub->target, &sub->directHit, collision);
         if (collision != ITEMCOLL_HELD) {
@@ -168,7 +165,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         self->React(ITEM_REACT_TETHER);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&sub->timers[0], 5);

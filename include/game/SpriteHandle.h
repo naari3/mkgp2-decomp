@@ -4,6 +4,8 @@
 #include "game/types/ResCtrl.h"
 
 struct ResCtrl;
+struct _GXTexObj;
+struct _GXTlutObj;
 
 void ResEntry_ReleaseAll(void);
 void SpriteHandle_TeardownHook(void);
@@ -26,44 +28,48 @@ void SpriteHandle_ResetAll(void);
 void SpriteHandle_SetActiveFlag(int h, unsigned char on);
 void SpriteHandle_SetCornerAlpha(int h, unsigned char a);
 void SpriteHandle_SetPos(int h, float x, float y);
-extern "C" {
 
 unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2 = 0);
-
-
-}
 
 /* One sprite pool entry (g_SpriteHandlePool; SpriteHandle.cpp draws and
  * sets them up). */
 typedef struct SpriteHandle SpriteHandle;
+enum {
+    SPRITE_LAYERS = 8 /* SpriteHandle::type; drawn in this order */
+};
+enum SpriteFlip {
+    SPRITE_FLIP_X = 1,
+    SPRITE_FLIP_Y = 2
+};
+
 struct SpriteHandle {
     /* 0x000 */ signed char active;
-    /* 0x004 */ int type;
+    /* 0x004 */ int type;  /* its layer, 0..SPRITE_LAYERS - 1 */
     /* 0x008 */ int next;
     /* 0x00C */ unsigned char keep;
     /* 0x00D */ unsigned char released;
     /* 0x010 */ int resId;
-    /* 0x014 */ void *texObj;
-    /* 0x018 */ void *tlut;
+    /* 0x014 */ struct _GXTexObj *texObj;
+    /* 0x018 */ struct _GXTlutObj *tlut;  /* 0: not a CI texture */
     /* 0x01C */ unsigned char texFmt;
     /* 0x020 */ int baseResId;
     /* 0x024 */ signed char tevMode;
-    /* 0x025 */ unsigned char posMode;
-    /* 0x026 */ unsigned char posMode_026;
-    /* 0x028 */ float x;      /* position (ResCtrl 0x14) */
+    /* 0x025 */ unsigned char depthTest; /* ResCtrl::depthTest */
+    /* 0x026 */ unsigned char centered;  /* ResCtrl::centered */
+    /* 0x028 */ float x;      /* position (ResCtrl::x) */
     /* 0x02C */ float y;
     /* 0x030 */ float z;
     /* 0x034 */ float rot;
     /* 0x038 */ float texW;
     /* 0x03C */ float texH;
-    /* 0x040 */ float scaleX;  /* ResCtrl 0x2C */
+    /* 0x040 */ float scaleX;  /* ResCtrl::scaleX */
     /* 0x044 */ float scaleY;
-    /* 0x048 */ signed char uvFlip;
+    /* 0x048 */ signed char uvFlip;  /* enum SpriteFlip, from the signs of the scale */
     /* 0x049 */ unsigned char hasUV;
     /* 0x04C */ float uv[6];
     /* 0x064 */ unsigned int color[4];
-    /* 0x074 */ unsigned char flip;
-    /* 0x078 */ int blendType;
+    /* 0x074 */ unsigned char flip;  /* enum SpriteFlip, ResCtrl::flipX / flipY */
+    /* 0x078 */ int blendType;  /* GXBlendMode */
     /* 0x07C */ int blendSrc;
     /* 0x080 */ int blendDst;
     /* 0x084 */ int blendOp;
@@ -71,8 +77,8 @@ struct SpriteHandle {
     /* 0x0A8 */ float texUV[2][2];
     /* 0x0B8 */ unsigned char hasTex2;
     /* 0x0BC */ int resId2;
-    /* 0x0C0 */ void *texObj2;
-    /* 0x0C4 */ void *tlut2;
+    /* 0x0C0 */ struct _GXTexObj *texObj2;
+    /* 0x0C4 */ struct _GXTlutObj *tlut2;
     /* 0x0C8 */ float uv2[2][2];
     /* 0x0D8 */ unsigned char hasCallback;
     /* 0x0D9 */ unsigned char callbackOn;

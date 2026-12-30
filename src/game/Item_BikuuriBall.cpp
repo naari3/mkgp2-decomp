@@ -52,7 +52,7 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_T_03_SURPRISE_BALL);
         self->StartSpriteAnim(3);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_BikuuriBall_HeldThrown(self, sub);
         break;
@@ -87,7 +87,7 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand until thrown (or discarded); then it falls homing for up to
@@ -127,20 +127,17 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->velocity.y += -0.1f;
-        self->HomingScanAndSteer(&self->rotation.y, 1);
+        self->FallAndSteer();
         self->EaseScale(1.0f);
         collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, collision);
         case ITEMCOLL_HELD:
             if (collision == ITEMCOLL_HELD) {
-                Item_SayHeld(self, sub->driver);
+                self->SayHeld(sub->driver);
             }
             self->StrikeAndEnd(collision, &sub->target);
             if (collision != ITEMCOLL_HELD) {
@@ -151,7 +148,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

@@ -81,10 +81,10 @@ struct BiribiriObstacles {
     void DrawObstacles();
 
     void Update();
+    BiribiriObstacles();
     ~BiribiriObstacles();
 };
 
-extern "C" {
 float g_biribiriGlowYOffset = -20.0f;
 
 struct BiribiriObstacleDesc {
@@ -173,42 +173,35 @@ inline void BiribiriObstacles::Update() {
 
 Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
-}
 
-extern "C" {
 extern const char *g_biribiriObjFiles[];
-}
 
-struct BLObstacles {
-    clNormal3D *model[7];
-    BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
-    BLObstacles() {
-        for (int i = 0; i < 7; i++) {
-            model[i] = new clNormal3D(g_biribiriObjFiles[i], 0);
-            if (i <= 5) {
-                model[i]->SetJObjScaleXYZ(12.5f, 12.5f, 12.5f);
-            }
-        }
-        model[6]->SetAnimLoop();
-        for (unsigned int j = 0; j < BIRIBIRI_OBSTACLES; j++) {
-            Vec d;
-            obstacles[j].a = g_biribiriObstacles[j].a;
-            obstacles[j].b = g_biribiriObstacles[j].b;
-            obstacles[j].center.x = 0.5f * (obstacles[j].a.x + obstacles[j].b.x);
-            obstacles[j].center.y = 0.5f * (obstacles[j].a.y + obstacles[j].b.y) + 5.8f;
-            obstacles[j].center.z = 0.5f * (obstacles[j].a.z + obstacles[j].b.z);
-            d.x = obstacles[j].b.x - obstacles[j].a.x;
-            d.y = obstacles[j].b.y - obstacles[j].a.y;
-            d.z = obstacles[j].b.z - obstacles[j].a.z;
-            PSVECNormalize(&d, &d);
-            obstacles[j].direction.x = -d.z;
-            obstacles[j].direction.y = d.y;
-            obstacles[j].direction.z = d.x;
-            obstacles[j].phase = 0.0f;
-            obstacles[j].hit = 0;
+inline BiribiriObstacles::BiribiriObstacles() {
+    for (int i = 0; i < 7; i++) {
+        model[i] = new clNormal3D(g_biribiriObjFiles[i], 0);
+        if (i <= 5) {
+            model[i]->SetJObjScaleXYZ(12.5f, 12.5f, 12.5f);
         }
     }
-};
+    model[6]->SetAnimLoop();
+    for (unsigned int j = 0; j < BIRIBIRI_OBSTACLES; j++) {
+        Vec d;
+        obstacles[j].a = g_biribiriObstacles[j].a;
+        obstacles[j].b = g_biribiriObstacles[j].b;
+        obstacles[j].center.x = 0.5f * (obstacles[j].a.x + obstacles[j].b.x);
+        obstacles[j].center.y = 0.5f * (obstacles[j].a.y + obstacles[j].b.y) + 5.8f;
+        obstacles[j].center.z = 0.5f * (obstacles[j].a.z + obstacles[j].b.z);
+        d.x = obstacles[j].b.x - obstacles[j].a.x;
+        d.y = obstacles[j].b.y - obstacles[j].a.y;
+        d.z = obstacles[j].b.z - obstacles[j].a.z;
+        PSVECNormalize(&d, &d);
+        obstacles[j].direction.x = -d.z;
+        obstacles[j].direction.y = d.y;
+        obstacles[j].direction.z = d.x;
+        obstacles[j].phase = 0.0f;
+        obstacles[j].hit = 0;
+    }
+}
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule):
  * never called. dynamic_cast builds the type records while it is parsed, so
@@ -237,7 +230,7 @@ clCGamePC::clCGamePC() {
     visible = 0;
     brake = 0;
     finished = 0;
-    success = 0;
+    success = false;
     resultTimer = 0;
     obstacles = 0;
     goal = 0;
@@ -247,18 +240,11 @@ clCGamePC::clCGamePC() {
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 3,
-                          0, 0);
-    car->SetPosition(&pos);
-    car->GetDriver()->EnableEffects();
-    SetPlayerCarObject(car);
+    ChallengeGame_CreateKart(car, pos, 3);
     ChallengeGame_CreateCameras(lakitu, scene, goalCamera, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
-    RaceGame_BeginWithCamera(scene);
-    g_raceTimeRemaining = MiniGame_GetTimerValue();
-    PreloadEffectResources(FXSET_CUP_MR);
-    PreloadRaceEffects();
-    obstacles = (BiribiriObstacles *)new BLObstacles;
+    ChallengeGame_BeginWithEffects(scene, FXSET_CUP_MR);
+    obstacles = new BiribiriObstacles;
     goal = new ChallengeGoalLine(6249.4f, 0.0f, -8690.3f, 6249.4f, 0.0f, -8983.7f);
     RaceSound_Create();
     SetResourceLoadingFlag(1);
@@ -276,8 +262,7 @@ clCGamePC::~clCGamePC() {
     SAFE_DELETE(g_raceSound);
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     delete obstacles;
@@ -337,7 +322,7 @@ int clCGamePC::Update() {
                 &info);
         }
         if (goal->IsPassed(&pos)) {
-            success = 1;
+            success = true;
             finished = 1;
             car->CancelEffects();
             car->GetDriver()->ResetOnGoal();
@@ -363,7 +348,7 @@ int clCGamePC::Update() {
             int time = (int)(MiniGame_GetTimerValue() - g_raceTimeRemaining);
             int coins = 0;
             CoinTable *ranks = MiniGame_GetCoinTable();
-            if (ranks != 0 && success == 1) {
+            if (ranks != 0 && success == true) {
                 for (int i = 0; ranks->steps[i].coins > 0; i++) {
                     if (time <= ranks->steps[i].threshold) {
                         coins = ranks->steps[i].coins;

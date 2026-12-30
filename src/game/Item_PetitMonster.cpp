@@ -33,7 +33,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 
 /* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a small
  * ghost that blinks (two eye joints, every 30 frames). Held until used, then
@@ -56,14 +55,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[1] = 10;
-        } else {
-            sub->timers[1] = 0;
-        }
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        self->BeginFallFade(&sub->timers[1]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -90,7 +82,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_T_01_PETIT_MONSTER);
-        self->hitPriority = 3;
+        self->hitPriority = ITEMPRI_MEDIUM;
         self->hitState = ITEMHIT_OFF;
         self->rotation.y = 0.0f;
         sub->timers[0] = 0;
@@ -141,7 +133,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand until thrown or dropped, then spins along at its target,
@@ -169,7 +161,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                 break;
             }
             break;
@@ -193,16 +185,14 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, hit);
             self->EndHit(&sub->target, &sub->reboundHit, hit);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
@@ -282,7 +272,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&t);
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     Angle_TurnBy(self->rotation.y, 20.0f);
     self->EaseScale(5.0f);

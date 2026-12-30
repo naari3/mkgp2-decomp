@@ -22,7 +22,6 @@
 #include "dolphin/gx/GXManage.h"
 #include "game/types/clCSSceneEnding.h"
 
-extern "C" {
 extern const int kResultKartOrder[13] = {0, 8, 12, 1, 5, 3, 6, 7, 9, 10, 2, 11, 4};
 extern const float kResultModelPosA[3] = {0.0f, 0.0f, -5.0f};
 extern const float kResultModelPosB[3] = {0.0f, 0.0f, -5.0f};
@@ -145,7 +144,6 @@ extern const int EndingIntroSpriteIds[6] = {
     SPR_ANI_RES_CLEAR_50CC, SPR_ANI_RES_CLEAR_SP50CC, SPR_ANI_RES_CLEAR_100CC,
     SPR_ANI_RES_CLEAR_SP100CC, SPR_ANI_RES_CLEAR_150CC, SPR_ANI_RES_CLEAR_SP150CC,
 };
-}
 
 void clCSSceneEnding::clTaskInterface::Update() {}
 

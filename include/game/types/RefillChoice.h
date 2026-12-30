@@ -35,6 +35,7 @@ struct RefillChoice {
     void WaitChoice();
     unsigned char ChoiceOccupied();
     void InitTexts();
+    void Init();
     void SelectChoice(int slot, const int *resources);
     void CompletePending(int slot);
     int AdvanceRow();

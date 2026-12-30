@@ -44,15 +44,9 @@ struct RaceContextSlot {
     /* 0x00C */ int modeTimer;
     /* 0x010 */ float mtx[3][4];
     /* 0x040 */ float srcCopy[3][4];
-    /* 0x070 */ union {
-        float (*srcMtx)[3][4];
-        void *driver;
-    };
+    /* 0x070 */ float (*srcMtx)[4];
     /* 0x074 */ Vec pos;
-    /* 0x080 */ union {
-        struct Vec *srcPos;
-        void *position;
-    };
+    /* 0x080 */ struct Vec *srcPos;
     /* 0x084 */ int driverIndex;
     /* 0x088 */ unsigned int word88;  /* word88, word8C: cleared with the slot, never read */
     /* 0x08C */ unsigned int word8C;
@@ -80,6 +74,9 @@ struct RaceContextSlot {
     int TryAcquireTarget(float maxDist, float halfAngle, int selfIndex, int targetIndex, RaceContextSlot *target);
 
     int GetScaledForward(RaceContextSlot *target, Vec *out, float scale);
+
+    /* One of the four race karts. */
+    bool IsRaceKart() const { return (unsigned int)type <= RACESLOT_KART_LAST; }
 };
 
 #endif /* GAME_TYPES_RACECONTEXTSLOT_H */

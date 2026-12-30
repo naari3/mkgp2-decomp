@@ -28,7 +28,6 @@
 
 #include "game/types/operator_new.h"
 
-
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clMapAnimManager.h"

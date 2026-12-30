@@ -1,6 +1,7 @@
 /* 0x800ED010..0x800EE120: the Dossun (Thwomp) item (ITEM_DOSSUN,
  * it_n_05_dosn.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -54,7 +55,7 @@ void Item_Tick_Dossun(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_N_05_DOSN);
         self->sprite.SetMatrixSourceEnabled(1);
         w->buildMtx = 1;
-        self->StartActiveWithPriority(4);
+        self->StartActiveWithPriority(ITEMPRI_HEAVY);
     case ITEM_STATE_ACTIVE:
         Item_Dossun_HeldOrFly(self, w);
         break;
@@ -85,13 +86,9 @@ void Item_Tick_Dossun(ItemObject *self) {
     self->Move();
     if (w->buildMtx) {
         float m[4][4];
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
-        Matrix4_RotateZXY(m, self->rotation);
-        Mtx44_Translate(m, m, self->position);
-        self->sprite.SetMatrix(m);
+        self->Place(m);
     }
-    DrawEffect_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 static float Dossun_ClampPitch(float p) {
@@ -209,8 +206,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
     case DOSSUN_STOMP:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
+            self->BeginTracking();
             w->yaw = Vec3_ToYaw(&w->dir);
             w->timers[0] = 900;
             self->AddHitEntry();
@@ -307,7 +303,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         }
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
             if (w->landed == 0) {
                 self->DispatchHit(0, &self->position, 0);
                 self->HitOff();
@@ -318,10 +314,10 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             break;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, w->driver);
+            self->SayBlocked(w->driver);
         case ITEMCOLL_DEFLECTED:
             if (self->CheckCollision() == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, w->driver);
+                self->SayDeflected(w->driver);
             }
             ItemTracker_SetTrackPhase(self, 1);
             if (w->landed == 0) {

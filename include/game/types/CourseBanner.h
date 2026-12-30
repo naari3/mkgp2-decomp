@@ -23,6 +23,9 @@ struct CourseBanner {
     ResCtrl labels[2];
     CourseBanner();
     void Update();
+    void Draw();
+    void FadeIn();
+    void FadeOut();
 };
 
 #endif /* GAME_TYPES_COURSEBANNER_H */

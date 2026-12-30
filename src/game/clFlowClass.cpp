@@ -6,6 +6,7 @@
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/Rumble.h"
 #include "game/types/clFlowClass.h"
 #include "game/types/clInputInterface.h"
@@ -276,23 +277,15 @@ int clFlowClass::Update() {
                 }
             }
         }
-        if (left) {
-            left->AdvanceAnim(0.0165f);
-        }
-        if (right) {
-            right->AdvanceAnim(0.0165f);
-        }
+        AdvanceSprite(left);
+        AdvanceSprite(right);
         for (int i = 0; i < 3; ++i) {
             if (sprites[i]) {
                 sprites[i]->AdvanceAnim(0.0165f);
             }
         }
-        if (indicator) {
-            indicator->AdvanceAnim(0.0165f);
-        }
-        if (extra) {
-            extra->AdvanceAnim(0.0165f);
-        }
+        AdvanceSprite(indicator);
+        AdvanceSprite(extra);
         if (TickConfirm() != -1) {
             delete left;
             delete right;
@@ -344,9 +337,7 @@ int clFlowClass::Update() {
                 StartScreenFade(0.0f);
             }
         }
-        if (extra) {
-            extra->AdvanceAnim(0.0165f);
-        }
+        AdvanceSprite(extra);
         if (g_currentSceneState == FLOW_CLASS + 1) {
             SetSyncTarget(FLOW_CLASS + 1);
             if (IsSyncReached()) {

@@ -1,20 +1,15 @@
 #ifndef GAME_CLLINEMANAGER_H
 #define GAME_CLLINEMANAGER_H
+#include "game/types/teSingleton.h"
 
 struct clLineManager;
 struct Waypoint;
 
 void *CourseData_GetOrCreate(int first, int second, int third);
-extern "C" {
-
-
-}
 
 /* clLineManager (RTTI, a teSingleton<clLineManager>): the course path
  * tables (*_line.bin per cup, length and direction). Defined in
  * clLineManager.cpp; teSingleton<clLineManager>::ms_instance is the instance (CourseData_GetOrCreate). */
-
-#include "game/types/teSingleton.h"
 
 struct Waypoint;
 

@@ -11,21 +11,21 @@
 #include "game/voice/RaceVoice.h"
 
 /* Steers at the kart it is after and speeds up, with the announcer told. */
-static inline void Item_ChaseKart(ItemObject *&item, float cap50, float cap)
+inline void ItemObject::ChaseKart(float cap50, float cap)
 {
-    item->HomingScanAndSteer(&item->rotation.y, 0);
-    item->AccelForClass(cap50, cap);
-    RaceVoice_OnItemMove(&item->position.x);
+    HomingScanAndSteer(&rotation.y, 0);
+    AccelForClass(cap50, cap);
+    RaceVoice_OnItemMove(&position);
 }
 
 /* An item leaning over more than 15 degrees turns that way. */
-static inline void Item_TurnWithLean(ItemObject *&item)
+inline void ItemObject::TurnWithLean()
 {
-    if (DEG_TO_RAD(15.0f) < Math_FAbs(item->rotation.z)) {
-        if (0.0f < item->rotation.z) {
-            Vec2_RotateY(&item->velocity, &item->velocity, 0.1f * -(item->rotation.z - DEG_TO_RAD(15.0f)));
+    if (DEG_TO_RAD(15.0f) < Math_FAbs(rotation.z)) {
+        if (0.0f < rotation.z) {
+            Vec2_RotateY(&velocity, &velocity, 0.1f * -(rotation.z - DEG_TO_RAD(15.0f)));
         } else {
-            Vec2_RotateY(&item->velocity, &item->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + item->rotation.z));
+            Vec2_RotateY(&velocity, &velocity, 0.1f * -(DEG_TO_RAD(15.0f) + rotation.z));
         }
     }
 }

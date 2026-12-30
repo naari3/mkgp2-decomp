@@ -33,7 +33,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state);
@@ -56,7 +55,7 @@ void Item_Tick_Taru(ItemObject *item) {
         item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
         item->sprite.SetMatrixSourceEnabled(1);
         state->matrixEnabled = 1;
-        item->StartActiveWithPriority(4);
+        item->StartActiveWithPriority(ITEMPRI_HEAVY);
     case ITEM_STATE_ACTIVE:
         Item_Taru_HeldAndHoming(item, state);
         break;
@@ -81,7 +80,7 @@ void Item_Tick_Taru(ItemObject *item) {
             Item_Taru_OnGroundDrift(item, state);
             break;
         case ITEM_REACT_BLOCKED:
-        case 2:
+        case ITEM_REACT_UNUSED:
         case ITEM_REACT_PUSHED:
         case ITEM_REACT_LANDED:
             break;
@@ -101,7 +100,7 @@ void Item_Tick_Taru(ItemObject *item) {
         Mtx44_Translate(matrix, matrix, item->position);
         item->sprite.SetMatrix(matrix);
     }
-    ItemObject_TickTimers(state->timers);
+    Timers_Tick(state->timers);
 }
 
 static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state) {
@@ -136,7 +135,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_SETUP:
             sub->launched = 0;
             self->BeginFadeIn();
-            self->subStep += 1;
+            self->subStep++;
             /* fallthrough */
         case ITEM_STEP_RUN: {
             Vec offset = { 1.0f, 1.5f, 0.0f };
@@ -150,14 +149,13 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->launch = 0;
                 sub->launched = 1;
                 Item_InitLaunchFromKart(5.0f, DEG_TO_RAD(-10.0f), self, &sub->anchor);
-                self->step += 1;
-                self->subStep = 0;
+                self->NextStep();
                 return;
             case ITEM_LAUNCH_DISCARD:
                 self->Discard(&sub->launch);
                 return;
             }
-            KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
             break;
         }
         break;
@@ -171,34 +169,27 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             sub->reboundHit = 0;
             sub->bounces = 8;
             sub->rollSeCh = -1;
-            self->subStep += 1;
+            self->subStep++;
             /* fallthrough */
         case ITEM_STEP_RUN:
             break;
         }
-        self->velocity.y += -0.2f;
-        self->AccelForClass(12.0f, 17.0f);
-        RaceVoice_OnItemMove(&self->position.x);
-        Angle_TurnBy(self->rotation.x, 15.0f);
-        self->rotation.y =
-            AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), DEG_TO_RAD(10.0f));
+        self->RollOn();
         self->EaseScale(5.0f);
         collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, collision);
             self->HitOffKeepTarget(&sub->target);
             sub->StopBarrelRollSE();
             Item_NoteDirectHit(&sub->reboundHit, collision);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             self->FlyFreeFor(&sub->timers[2], 5);
@@ -333,7 +324,7 @@ void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub) {
  * rebound ends the hit lands (for a direct hit) and the barrel breaks. */
 static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     Vec base;
-    Mtx44_GetTranslation_RowMajor(&base, state->target->GetKartRootMtx());
+    state->target->GetRootPosition(&base);
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->PrepareHitRebound(&state->vel, &state->anchor, &state->timers[0]);

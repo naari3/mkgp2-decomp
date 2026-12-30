@@ -56,7 +56,7 @@ int SceneLights_RemoveByOwner(int owner) {
  * state-0 slot heads it, then the first state-1 slot, then the slots in
  * states 2..4 nearest the camera on the ground plane (camera space x/z),
  * nearest first, at most 7. 0 when lights are off or no slot heads it. */
-int SceneLights_SelectNearest() {
+bool SceneLights_SelectNearest() {
     HSD_LObj *chain;
     float mtx[3][4];
     Vec cam;

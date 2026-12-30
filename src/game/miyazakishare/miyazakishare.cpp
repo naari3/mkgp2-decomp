@@ -17,7 +17,19 @@
 #include "game/types/gx_data.h"
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
-void AdjustColorMObj_InitClass(void);
+#include "game/types/DListQuad.h"
+#include "game/types/DListQuadInfo.h"
+#include "game/JObjInline.h"
+#include "game/types/DListVtxDesc.h"
+#include <dolphin/gx.h>
+#include "sysdolphin/baselib/state.h"
+#include "sysdolphin/baselib/cobj.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "sysdolphin/baselib/class.h"
+#include "sysdolphin/baselib/mobj.h"
+#include "sysdolphin/baselib/texp.h"
+#include "game/JObjNav.h"
+#include "game/types/clCamera.h"
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -26,6 +38,9 @@ extern "C" {
 #include <dolphin/mtx.h>
 #include "game/types/HSD_PObj.h"
 #include "game/types/Vec3c.h"
+}
+void AdjustColorMObj_InitClass(void);
+extern "C" {
 
 /* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
  * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. */
@@ -48,15 +63,11 @@ static inline void Extend__Bounds(Vec *lo, Vec *hi, Vec *v) {
         if (v->z>hi->z) hi->z=v->z;
     }
 }
-#include "game/types/DListQuad.h"
-#include "game/types/DListQuadInfo.h"
-#include "game/JObjInline.h"
 
 /* dolphin/mtx.h pulls in libc headers unavailable to this game flag recipe. */
 typedef Vec Vec;
 
 /* Private views of the display-list descriptors used by these extractors. */
-#include "game/types/DListVtxDesc.h"
 
 /* The size of the display list command at p, 0 for a primitive (whose
  * vertices follow its 3-byte header). An unknown command stops the game. */
@@ -635,7 +646,7 @@ float g_sinLut[4096] = {
     -0.024541f, -0.023008f, -0.021474f, -0.01994f, -0.018407f, -0.016873f, -0.015339f, -0.013805f,
     -0.012271f, -0.010738f, -0.009204f, -0.00767f, -0.006136f, -0.004602f, -0.003068f, -0.001534f
 };
-unsigned char g_mobjBufferMode1[12] = { 0x19, 0x00, 0x00, 0x00, 0x01, 0x04, 0x01, 0x01, 0x03, 0x07, 0x00, 0x07 };
+HSD_PEDesc g_mobjBufferMode1 = { 0x19, 0x00, 0x00, 0x00, 0x01, 0x04, 0x01, 0x01, 0x03, 0x07, 0x00, 0x07 };
 float g_randTable64[64] = {
     0.671875f, 0.921875f, 0.171875f, 0.421875f, 0.65625f, 0.90625f, 0.15625f, 0.40625f,
     0.640625f, 0.890625f, 0.140625f, 0.390625f, 0.625f, 0.875f, 0.125f, 0.375f,
@@ -658,12 +669,7 @@ float g_randTable48[49] = {
 /* defined at the end of the file; the class record below points at it */
 MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
-#include <dolphin/gx.h>
-#include "sysdolphin/baselib/state.h"
-#include "sysdolphin/baselib/cobj.h"
-
 }
-#include "game/miyazakishare/DListUtil.h"
 /* the material class (baselib/mobj.c), read through this unit's own
  * MObjClassView of its method table rather than baselib's class type */
 extern "C" MObjClassView hsdMObj;
@@ -672,9 +678,6 @@ VtxAttrEntry g_dlistVtxAttrs[22];
 unsigned int g_dlistVtxSize;
 void *g_savedMObjDefaultClass;
 }
-#include "sysdolphin/baselib/class.h"
-#include "sysdolphin/baselib/mobj.h"
-#include "sysdolphin/baselib/texp.h"
 typedef struct HSD_TExp HSD_TExp;
 /* this file's own class methods, defined further down */
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
@@ -742,9 +745,6 @@ static void ShiftWindow__DList_WorldQuads(Vec *pos) {
         pos[i] = pos[i + 1];
     }
 }
-#include "game/JObjNav.h"
-
-#include "game/types/clCamera.h"
 
 struct HSD_JObj;
 struct HSD_DObj;
@@ -780,6 +780,14 @@ float LookupSin(float a) {
  */
 float LookupCos(float a) {
     return LUT_Sin12Bit(MTXRadToDeg(a) + 90.0f);
+}
+
+static inline void CountIndex(VtxDesc *&verts) {
+    if (verts->type == GX_INDEX16) {
+        g_dlistVtxSize += 2;
+    } else {
+        g_dlistVtxSize++;
+    }
 }
 
 /* Reads a polygon object's vertex descriptors into g_dlistVtxAttrs (each
@@ -820,11 +828,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
             break;
         case GX_VA_NRM:
         case GX_VA_NBT:
-            if (verts->type == GX_INDEX16) {
-                g_dlistVtxSize += 2;
-            } else {
-                g_dlistVtxSize++;
-            }
+            CountIndex(verts);
             break;
         case GX_VA_TEX0:
         case GX_VA_TEX1:
@@ -834,11 +838,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
         case GX_VA_TEX5:
         case GX_VA_TEX6:
         case GX_VA_TEX7:
-            if (verts->type == GX_INDEX16) {
-                g_dlistVtxSize += 2;
-            } else {
-                g_dlistVtxSize++;
-            }
+            CountIndex(verts);
             break;
         case GX_VA_CLR0:
         case GX_VA_CLR1:
@@ -1626,17 +1626,17 @@ void TObjTranslate(HSD_TObj *tobj, float x, float y) {
 extern "C" {
 void *hsdAllocMemPiece(unsigned int size);
 }
-extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src);
-extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src);
-static void *GetSrc(int mode) {
+void MObj_SetBuffer(HSD_MObj *mobj, HSD_PEDesc *src);
+void JObj_SetMObjBuffers(HSD_JObj *jobj, HSD_PEDesc *src);
+static HSD_PEDesc *GetSrc(int mode) {
     switch (mode) {
     case 1:
-        return g_mobjBufferMode1;
+        return &g_mobjBufferMode1;
     default:
         return 0;
     }
 }
-extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src) {
+void JObj_SetMObjBuffers(HSD_JObj *jobj, HSD_PEDesc *src) {
     if (jobj == 0) {
         return;
     }
@@ -1652,7 +1652,7 @@ void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int mode) {
 }
 /* Gives every material of a joint tree a copy of the 12-byte pixel engine
  * settings src (not into instances). */
-extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
+void JObjTree_SetMObjBuffers(HSD_JObj *jobj, HSD_PEDesc *src) {
     if (jobj == 0) {
         return;
     }
@@ -1668,7 +1668,7 @@ extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
 }
 /* Copies the 12-byte pixel engine settings src into the material, giving
  * it a block first if it has none. */
-extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
+void MObj_SetBuffer(HSD_MObj *mobj, HSD_PEDesc *src) {
     if (mobj == 0) {
         return;
     }
@@ -1676,12 +1676,12 @@ extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
         return;
     }
     if (mobj->pe == 0) {
-        mobj->pe = hsdAllocMemPiece(0xc);
+        mobj->pe = (HSD_PEDesc *)hsdAllocMemPiece(sizeof(HSD_PEDesc));
         if (mobj->pe == 0) {
             return;
         }
     }
-    memcpy(mobj->pe, src, 0xc);
+    memcpy(mobj->pe, src, sizeof(HSD_PEDesc));
 }
 extern "C" {
 #pragma pop
@@ -1813,9 +1813,7 @@ void Curve_QuadBezier(Vec *p0, Vec *p1, Vec *p2, Vec *out, float t) {
     out->z = p0->z * uu + p1->z * b1 + p2->z * tt;
 }
 
-/* GX state shared by the point, line and quad: one plain colour, blended,
- * drawn over everything when zalways is set. */
-static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
+static inline void SetupColorDraw(GXColor &color) {
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
@@ -1826,6 +1824,12 @@ static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+}
+
+/* GX state shared by the point, line and quad: one plain colour, blended,
+ * drawn over everything when zalways is set. */
+static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
+    SetupColorDraw(color);
     if (zalways) {
         GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
     } else {
@@ -1916,16 +1920,7 @@ void DebugDraw_ScreenFill(clCamera *scene, unsigned char r, unsigned char g, uns
     scene->GetPerspective(&fov, &aspect);
     float h = depth * tanf(MTXDegToRad((0.5f * fov)));
     w = h * aspect;
-    GXClearVtxDesc();
-    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-    GXSetNumChans(1);
-    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-    GXSetChanMatColor(GX_COLOR0A0, color);
-    GXSetNumTexGens(0);
-    GXSetNumTevStages(1);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
-    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+    SetupColorDraw(color);
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     if (additive) {
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);

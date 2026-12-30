@@ -3,6 +3,7 @@
  * every other kart that holds an item, takes those items 20 frames later
  * and rises away. */
 #include "game/DegToRad.h"
+#include "game/AngleTurnInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/JointByName.h"
 #include "game/Item.h"
@@ -27,7 +28,6 @@
 #include "game/types/SpriteSlot.h"
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
-#include "game/KartPosition.h"
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
@@ -116,7 +116,7 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         sub->angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        sub->angle = Angle_Wrap(sub->angle + g_heartCarryPhaseStep);
+        Angle_Turn(sub->angle, g_heartCarryPhaseStep);
         rot.x = g_heartCarryRot.x;
         rot.y = g_heartCarryRot.y;
         rot.z = g_heartCarryRollAmp * sinf(sub->angle) + g_heartCarryRot.z;
@@ -134,7 +134,7 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                KartDriver_ReadMatrix(m, sub->driver);
+                sub->driver->GetRootMatrix44(m);
                 Mtx44_Inverse_GaussJordan(m, m);
                 Mtx44_TransformVec3(&sub->anchor, m, self->position);
             }
@@ -174,7 +174,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         }
         for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);
-            if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
+            if (slot != 0 && (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART)) {
                 KartDriver *kart = slot->ownerKart;
                 if (sub->driver != kart && kart->GetCurrentItemId() != -1) {
                     for (int j = 0; j < 6; j++) {
@@ -191,7 +191,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->timers[1] == 0) {
             for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
                 slot = GetRaceContextPtr()->GetIfAlive(i);
-                if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
+                if (slot != 0 && (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART)) {
                     KartDriver *other = slot->ownerKart;
 
                     if (sub->driver != other && other->GetCurrentItemId() != -1) {
@@ -220,7 +220,7 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->EaseScale(0.8f);
     if (sub->driver != 0) {
-        KartDriver_ReadMatrix(m, sub->driver);
+        sub->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
         self->position.y += sub->height;
         self->rotation.y = Angle_Wrap(sub->phase + Mtx44_GetYawOfPosZ(m));

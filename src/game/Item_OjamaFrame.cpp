@@ -3,6 +3,7 @@
  * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the
  * item always faces the camera and copies its matrix and alpha to the board. */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -40,8 +41,6 @@
 #include "game/ItemChaseInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 
 /* Defined below. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub);
@@ -64,7 +63,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
             sub->fx->work.driver = sub->driver;
         }
         self->sprite.SetMatrixSourceEnabled(1);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -86,7 +85,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
                     self->Discard(&sub->launch);
                     break;
                 default:
-                    KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                    sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                     break;
                 }
                 break;
@@ -130,13 +129,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     Vec *cam = &g_drawEffectCamera.eye;
     float pitch = Vec3_PitchTo(&self->position, cam);
     float yaw = Vec3_HorizontalYawTo(&self->position, cam);
-    Matrix4_Identity(m);
-    Mtx44_Scale_Uniform(self->scale, m, m);
-    Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-    Matrix4_PreMultiplyRotX(pitch, m, m);
-    Matrix4_PreMultiplyRotY(yaw, m, m);
-    Mtx44_Translate(m, m, self->position);
-    self->sprite.SetMatrix(m);
+    self->PlaceTurned(m, pitch, yaw);
     if (sub->fx != 0) {
         Vec3_Copy(&sub->fx->pos, &self->position);
         Mtx_Copy(sub->fx->slot.mtx, self->sprite.matrix);
@@ -146,7 +139,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
             sub->fx->slot.alpha = 0.0f;
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Flies at its target, bouncing off walls, and turns into the reaction its
@@ -165,7 +158,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_ChaseKart(self, 17.0f, 22.0f);
+    self->ChaseKart(17.0f, 22.0f);
     self->EaseScale(2.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
@@ -183,17 +176,17 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->Finish();
         return;
     case ITEMCOLL_BLOCKED:
-        Item_SayBlocked(self, sub->driver);
+        self->SayBlocked(sub->driver);
         self->HitOff();
         self->SlowAndThrowUp(0.2f, 2.0f);
         self->React(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
-        self->rotation.y = Vec3_ToYaw(&self->velocity);
+        self->FaceVelocity();
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
@@ -276,7 +269,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float t = sinf(2.0f * sub->angle);
     v.y = 5.0f * t + 5.0f;
     v.z = 10.0f * sinf(sub->angle);
-    KartDriver_ReadMatrix(m, sub->target);
+    sub->target->GetRootMatrix44(m);
     Mtx44_TransformVec3(&self->position, m, v);
     self->EaseScale(2.0f);
 }

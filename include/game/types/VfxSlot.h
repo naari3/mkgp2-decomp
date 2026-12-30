@@ -1,14 +1,13 @@
 #ifndef GAME_TYPES_VFXSLOT_H
 #define GAME_TYPES_VFXSLOT_H
+#include "game/types/Vec.h"
+#include "game/MathLib.h"
 
 /* VfxSlot::kind. */
 enum VfxSlotKind {
     VFXSLOT_BILLBOARD = 0x10, /* BindResourceEx */
     VFXSLOT_MODEL = 0x11
 };
-
-#include "game/types/Vec.h"
-#include "game/MathLib.h"
 
 /* An effect model slot of VfxSlot.cpp: the layout of SpriteSlot up to
  * 0x64, then its draw callback and a fixed position. */
@@ -29,7 +28,7 @@ struct VfxSlot {
     /* 0x028 */ unsigned char pad_028[0x4];
     /* 0x02C */ float uvScroll[2];
     /* 0x034 */ float mtx[3][4];
-    /* 0x064 */ void (*draw) (struct VfxSlot *self);
+    /* 0x064 */ void (*draw)(void *arg);
     /* 0x068 */ void *drawArg;  /* passed to draw instead of the slot */
     /* 0x06C */ Vec fixedPos;
 
@@ -48,8 +47,9 @@ struct VfxSlot {
     void SetAnimFrame(float frame);
     void Release();
     void TickAnim(int update);
-    void BindResource(int resource);
-    void BindResourceEx(unsigned int resource, int noBillboard = 0);
+    int AnimState() const { return state; }  /* a SpriteAnimState */
+    void BindResource(unsigned char resource);
+    void BindResourceEx(unsigned char resource, int noBillboard = 0);
     void StartVisible();
 
     void SetPositionFromVec(Vec pos);

@@ -31,7 +31,6 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 
 /* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
  * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins.
@@ -72,7 +71,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
             return;
         }
     }
-    if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
+    item->FallUnlessTimeout(-0.1f);
     float height;
     if (ItemObject_GetGroundTypeAt(item->position, &height)) {
         item->position.y += height - state->groundY;
@@ -92,7 +91,7 @@ void Item_Tick_Tarai(ItemObject *item)
     case ITEM_STATE_SPAWN:
         if (item->kind == ITEM_TARAI) item->sprite.Init(ITEMMODEL_IT_B_03_TARAI);
         else item->sprite.Init(ITEMMODEL_IT_B_05_GOLD_TARAI);
-        item->StartActiveWithPriority(3);
+        item->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_Tarai_Active(item, state);
         break;
@@ -124,7 +123,7 @@ void Item_Tick_Tarai(ItemObject *item)
     }
     item->Move();
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    ItemObject_TickTimers(state->timers);
+    Timers_Tick(state->timers);
 }
 
 /* Held at the hand until used (with variant set it skips the hand and
@@ -155,8 +154,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             item->ShowFadingIn();
             item->subStep++;
         case ITEM_STEP_RUN: {
-            if (state->driver->IsFirstPersonViewer()) item->sprite.animated = 0;
-            else item->sprite.animated = 1;
+            item->HideInFirstPerson(state->driver);
             Vec bind = { 0.0f, 0.0f, -0.8f };
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             Vec rotation = { DEG_TO_RAD(110.0f), 0.0f, 0.0f };
@@ -169,7 +167,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
                 item->Discard(&state->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&state->anchor, state->driver, KARTJOINT_HAND);
+                state->driver->GetJointTranslation(KARTJOINT_HAND, &state->anchor);
                 break;
             }
             break;
@@ -192,8 +190,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         item->HomingScanAndSteer(0, 0);
-        item->AccelForClass(17.0f, 22.0f);
-        RaceVoice_OnItemMove(&item->position);
+        item->RunOn();
         Angle_TurnBy(item->rotation.y, 20.0f);
         Angle_TurnBy(state->lift, 30.0f);
         item->rotation.x = DEG_TO_RAD(15.0f) * sinf(state->lift);
@@ -264,9 +261,8 @@ static void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsi
 void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
 {
     Vec root, joint;
-    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
-    if (state->target->IsFirstPersonViewer()) item->sprite.animated = 0;
-    else item->sprite.animated = 1;
+    state->target->GetRootPosition(&root);
+    item->HideInFirstPerson(state->target);
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->Stop();
@@ -300,7 +296,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             float heights[11] = {
                 2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
             };
-            KartDriver_GetJointPosition(&joint, state->target, KARTJOINT_HEAD);
+            state->target->GetJointTranslation(KARTJOINT_HEAD, &joint);
             joint.y += state->lift + heights[state->target->GetCharaIndex()];
         }
         Float_StepUp(&state->t, 0.2f, 1.0f);

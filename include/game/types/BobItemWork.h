@@ -16,7 +16,7 @@ struct BobItemWork {
     /* 0x018 */ unsigned char pad_018[0x1C];
     /* 0x034 */ Vec anchor;  /* offset from the kart it orbits */
     /* 0x040 */ unsigned char pad_040[0x54];
-    /* 0x094 */ void *owner;
+    /* 0x094 */ int ownerSlot;
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */

@@ -9,6 +9,9 @@
 #include "game/MathLib.h"
 #include "game/ItemTracker.h"
 #include "game/GameIds.h"
+#include "game/AngleTurnInline.h"
+#include "game/DegToRad.h"
+#include "game/voice/RaceVoice.h"
 
 /* Stop the item: zero velocity (Vec3_Set sets a vector). */
 inline void ItemObject::Stop()
@@ -52,6 +55,12 @@ inline void ItemObject::PopUp(float keep)
     Bounce(2.0f, keep);
 }
 
+/* Turns the item to face where it is going. */
+inline void ItemObject::FaceVelocity()
+{
+    rotation.y = Vec3_ToYaw(&velocity);
+}
+
 /* Turn the item to face where it is going and take it off the track
  * phase (it now flies freely). */
 inline void ItemObject::FaceVelocityOffTrack()
@@ -90,6 +99,39 @@ inline void ItemObject::KnockUp(float keep)
 inline void ItemObject::AccelForClass(float cap50, float cap)
 {
     AccelClampVelocity(g_ccClass == CCCLASS_50 ? cap50 : cap, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+}
+
+/* One frame of a rolling egg or barrel: falls, speeds up, turns over and
+ * faces where it goes. */
+inline void ItemObject::RollOn()
+{
+    velocity.y += -0.2f;
+    AccelForClass(12.0f, 17.0f);
+    RaceVoice_OnItemMove(&position);
+    Angle_TurnBy(rotation.x, 15.0f);
+    rotation.y = AngleStepTowards_Shortest(rotation.y, Vec3_ToYaw(&velocity), DEG_TO_RAD(10.0f));
+}
+
+/* One frame of a thrown item that runs along the ground: speeds up, with
+ * its voice line. */
+inline void ItemObject::RunOn()
+{
+    AccelForClass(17.0f, 22.0f);
+    RaceVoice_OnItemMove(&position);
+}
+
+/* One frame of a homing item in the air: falls and turns to its target. */
+inline void ItemObject::FallAndSteer()
+{
+    velocity.y += -0.1f;
+    HomingScanAndSteer(&rotation.y, 1);
+}
+
+/* Locks the item's tracker on its target and puts the item on the track. */
+inline void ItemObject::BeginTracking()
+{
+    ItemTracker_AcquireLock(this);
+    ItemTracker_SetTrackPhase(this, 1);
 }
 
 /* Turns probe by yaw and moves it to stand off origin. */

@@ -19,7 +19,6 @@
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
-#include "game/KartPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
@@ -54,7 +53,7 @@ static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offset
         self->sprite.alpha = 1.0f;
         if (sub->driver) {
             float m[4][4];
-            KartDriver_ReadMatrix(m, sub->driver);
+            sub->driver->GetRootMatrix44(m);
             Mtx44_Inverse_GaussJordan(m, m);
             Mtx44_TransformVec3(&sub->anchor, m, self->position);
         }
@@ -103,7 +102,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
             sub->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale, 0.0f);
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The steps of the used super star (0 is ITEM_STEP_SETUP). */
@@ -160,7 +159,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
         v.y += sub->height;
-        KartDriver_ReadMatrix(m, sub->driver);
+        sub->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, v);
         self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m) + sub->phase);
     }

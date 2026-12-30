@@ -26,6 +26,7 @@
 #include "game/InputMgr.h"
 #include "game/PlayStats.h"
 #include "game/PeerDigitAnims.h"
+#include "game/sprite/OptionalSprite.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
@@ -77,18 +78,14 @@ int clFlowFigureBT::Update() {
         startTime = now;
         PlaySoundDSP(0x271);
     }
-    if (background != 0) {
-        background->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(background);
     if (openingAnim != 0) {
         if (!openingAnim->AdvanceAnim(0.0165f)) {
             delete openingAnim;
             openingAnim = 0;
         }
     }
-    if (skipButton != 0) {
-        skipButton->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(skipButton);
     int n = CountPeersInBattleWithRole(role);
     if (peerCount != n) {
         if (peerDigit != 0) {
@@ -108,9 +105,7 @@ int clFlowFigureBT::Update() {
  * with "entry open" and, when the hint is up, the skip hint),
  * the sprite at (180, 56), and the full-screen fade once sync is under 6. */
 void clFlowFigureBT::Draw() {
-    if (background != 0) {
-        background->Draw();
-    }
+    DrawSprite(background);
     if (openingAnim != 0) {
         openingAnim->Draw();
     } else {
@@ -127,9 +122,7 @@ void clFlowFigureBT::Draw() {
             skipButton->Draw();
         }
     }
-    if (peerDigit != 0) {
-        peerDigit->Draw();
-    }
+    DrawSprite(peerDigit);
     if (sync < 6.0f && fade != 0) {
         fade->Draw();
     }

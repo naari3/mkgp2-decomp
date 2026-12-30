@@ -63,10 +63,15 @@ struct clACamera : clCamera {
             HSD_CObjAnim(cobj);
         }
     }
-    void SetSceneFrame(float frame);
-    void CoinScene3D_SetAnimFrame(float frame);
-    void CoinScene3D_UpdateAnim();
-    void SetFrame(float f);
+    /* Jumps to frame f, unless the camera or f is before the start; the next
+     * Tick then shows that frame as is. */
+    void SetFrame(float f) {
+        if (frame < 0.0f || f < 0.0f) {
+            return;
+        }
+        restart = 1;
+        frame = f;
+    }
 };
 
 #endif /* GAME_TYPES_CLACAMERA_H */

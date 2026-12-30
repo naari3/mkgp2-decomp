@@ -34,7 +34,6 @@
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
 
 /* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
@@ -75,7 +74,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_V_05_CHIBI);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -100,7 +99,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                     self->Discard(&sub->launch);
                     break;
                 default:
-                    KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                    sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                     break;
                 }
                 break;
@@ -136,7 +135,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Flies at its target for 300 frames and turns into the reaction its
@@ -161,12 +160,12 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
     case ITEMCOLL_BLOCKED:
         self->EndKartHit(sub, collision);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
@@ -212,7 +211,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&t);
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     if (sub->timers[0] == 0) {
         if (sub->directHit) {

@@ -5,7 +5,7 @@
  * Flags: GC/2.6, -inline deferred (functions below are in reverse address
  * order), -RTTI on, -rostr.
  * It owns its whole .sdata2 pool. The 1.0f before 0.1f order comes from
- * IsIdleInput: a 0.1f compared twice in Update's own body is CSE'd early and
+ * Input_IsIdle: a 0.1f compared twice in Update's own body is CSE'd early and
  * created before 1.0f; inside an inline helper it is created after.
  * CoinIcons::CoinIcons is last in .text (0x802151C8..0x80215508).
  */
@@ -67,7 +67,7 @@
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeDrive.h"
 #include "game/SceneDrawInline.h"
-extern "C" SpawnRow g_coinChallengeCoinsClass0[76] = {
+SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-541.5566f, 0.0f, -4344.612f, 1},
     {-534.7105f, 0.0f, -4582.087f, 1},
     {-540.5416f, 0.0f, -4815.255f, 1},
@@ -145,7 +145,7 @@ extern "C" SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-535.9207f, 0.0f, -4133.316f, 1},
     {0.0f, 0.0f, 0.0f, 2}
 };
-extern "C" SpawnRow g_coinChallengeCoinsClass1[76] = {
+SpawnRow g_coinChallengeCoinsClass1[76] = {
     {-514.0044f, 0.0f, -4377.231f, 1},
     {-521.1787f, 0.0f, -4607.368f, 1},
     {-532.2858f, 0.0f, -4831.117f, 1},
@@ -223,7 +223,7 @@ extern "C" SpawnRow g_coinChallengeCoinsClass1[76] = {
     {-733.5922f, 0.0f, -5752.212f, 1},
     {0.0f, 0.0f, 0.0f, 2}
 };
-extern "C" SpawnRow g_coinChallengeCoinsClass2[76] = {
+SpawnRow g_coinChallengeCoinsClass2[76] = {
     {-436.2071f, 0.0f, -4612.894f, 1},
     {-437.6294f, 0.0f, -4889.757f, 1},
     {-493.8167f, 0.0f, -5126.498f, 1},
@@ -303,7 +303,7 @@ extern "C" SpawnRow g_coinChallengeCoinsClass2[76] = {
 };
 
 /* per cc class: the coin table for the short and the long round (the same one) */
-extern "C" SpawnRow *g_coinChallengeCoinSets[3][2] = {
+SpawnRow *g_coinChallengeCoinSets[3][2] = {
     {g_coinChallengeCoinsClass0, g_coinChallengeCoinsClass0},
     {g_coinChallengeCoinsClass1, g_coinChallengeCoinsClass1},
     {g_coinChallengeCoinsClass2, g_coinChallengeCoinsClass2}
@@ -327,6 +327,7 @@ struct CoinIcons {
         SpriteHandle_ResetAll();
     }
     void SetIcons(int shown);
+    void Reset();
     void CreateIcon(ResCtrl &rc, int i, int resId);
     void CreateScaledIcon(ResCtrl &rc, int i, int resId, float scale);
     void UpdateIcons();
@@ -334,7 +335,7 @@ struct CoinIcons {
 
 /* The screen positions of CoinIcons' nine sprites, in icons[] order. Read
  * by CoinIcons::CoinIcons and UpdateIcons below. */
-extern "C" const Vec2 g_coinChallengeHudPos[9] = {
+extern const Vec2 g_coinChallengeHudPos[9] = {
     {320.0f, 71.25f}, {250.0f, 69.25f}, {320.0f, 33.25f}, {285.0f, 71.25f}, {315.0f, 69.25f},
     {345.0f, 69.25f}, {365.0f, 76.25f}, {380.0f, 83.25f}, {398.0f, 83.25f}
 };
@@ -381,6 +382,12 @@ CoinIcons::CoinIcons(int n) {
     slide = 0.0f;
 }
 
+/* Shows a count of 0. */
+inline void CoinIcons::Reset() {
+    SpriteLayer_SetResource(icons[5], RES_COIN_DIGIT_0);
+    SpriteLayer_SetResource(icons[4], RES_BLANK);
+}
+
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
     RaceGame_InitManagers();
@@ -391,24 +398,21 @@ clCGameYI::clCGameYI() {
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 6, 0, 0);
     car->losesCoins = 0;
     car->coinBonusEnabled = 0;
-    car->GetDriver()->EnableEffects();
-    car->GetDriver()->SetLocalPlayer();
+    ChallengeGame_MakeLocalKart(car);
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
     RaceGame_BeginWithCamera(scene);
     g_courseObjectLap = 1;
     active = 0;
-    won = 0;
+    won = false;
     endDelay = 0;
     resultFrames = 0;
     g_raceTimeRemaining = (float)MiniGame_GetTimerValue();
     PreloadRaceEffects();
     targetCoins = (int)*(const float *)MiniGame_GetCourseData();
     icons = new CoinIcons(targetCoins);
-    CoinIcons *display = icons;
-    SpriteLayer_SetResource(display->icons[5], RES_COIN_DIGIT_0);
-    SpriteLayer_SetResource(display->icons[4], RES_BLANK);
+    icons->Reset();
     awards = 0;
     divisor = MiniGame_GetCoinTable()->divisor;
     int highRound = (g_roundIndex >= ROUND_INDEX_URA_FIRST) ? 1 : 0;
@@ -422,8 +426,7 @@ clCGameYI::~clCGameYI() {
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     ChallengeGame_DeleteCourse(env, lights, shadow);
     delete icons;
     delete hud;
@@ -441,14 +444,12 @@ inline void CoinIcons::SetIcons(int shown) {
 }
 
 inline void CoinIcons::UpdateIcons() {
-    int *cursor;
     if (exiting != 0) {
         if (slide >= 1.0f) return;
-        const Vec2 *positions = g_coinChallengeHudPos;
-        cursor = icons;
         slide += 0.1f;
-        for (int j = 0; j < 9; ++j, ++positions, ++cursor)
-            SpriteHandle_SetPos(*cursor, 640.0f * slide + positions->x, positions->y);
+        for (int j = 0; j < 9; ++j) {
+            SpriteHandle_SetPos(icons[j], 640.0f * slide + g_coinChallengeHudPos[j].x, g_coinChallengeHudPos[j].y);
+        }
     }
     for (int i = 0; i < 9; ++i)
         SpriteHandle_RecomputeCull(icons[i]);
@@ -485,7 +486,7 @@ int clCGameYI::Update() {
             if (before / divisor != after / divisor) ++awards;
         }
         if (after >= targetCoins) {
-            won = 1;
+            won = true;
             endDelay = 30;
             g_raceEnded = 1;
         }
@@ -496,7 +497,7 @@ int clCGameYI::Update() {
     VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
         if (g_raceTimeRemaining >= 0.0f) {
-            g_raceTimeRemaining = g_raceTimeRemaining - (1.0f / 60.0f);
+            g_raceTimeRemaining -= (1.0f / 60.0f);
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 g_raceEnded = 1;
@@ -511,7 +512,7 @@ int clCGameYI::Update() {
         else {
             if (resultFrames == 0) {
                 SetChallengeCoins(awards);
-                if (won != 0) {
+                if (won) {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0), car->GetDriver()->coins);
                     car->GetDriver()->ResetOnGoal();
                 } else {

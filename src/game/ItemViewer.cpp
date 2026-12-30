@@ -32,17 +32,15 @@
 #include "game/SafeDelete.h"
 #include "game/unused_zero.h"
 
-extern "C" {
 #pragma push
 #pragma explicit_zero_data on
 float g_itemViewerColorR = 0.0f;
 float g_itemViewerColorG = 0.0f;
 float g_itemViewerColorB = 0.0f;
-}
 #pragma pop
 
 /* The two coin models after the ITEM_NO_EQUIP item models. */
-extern "C" const ViewerEntry g_itemViewerEntries[2] = {
+extern const ViewerEntry g_itemViewerEntries[2] = {
     { "item_coin.dat", { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f } },
     { "mario_coin.dat", { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 1.0f } }
 };
@@ -128,8 +126,7 @@ void clItemViewer::Update() {
         return;
     }
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    float d = pad->GetBrake();
-    d = pad->GetAccelerator() - d;
+    float d = pad->GetAccelerator() - pad->GetBrake();
     if (pad->IsPressed(INPUT_SERVICE)) {
         field++;
         if (field > FIELD_ITEM) {

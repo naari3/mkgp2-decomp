@@ -16,7 +16,6 @@ public:
 
 void TextDraw_ReleaseLargeGlyphs(struct TextManager *text);
 void TextDraw_ReleaseNormalGlyphs(struct TextManager *text);
-extern "C" {
 
 void TexMgr_Apply(struct TextManager *mgr);
 
@@ -24,7 +23,5 @@ void CardName_ReleaseTexture(void);
 unsigned short CardChar_ToGlyphCode(unsigned short c);
 unsigned short CardChar_ToSjis(unsigned short c);
 unsigned short wchar_to_card_char(const unsigned short *);
-
-}
 
 #endif /* GAME_TEXTRENDERER_DRAW_H */

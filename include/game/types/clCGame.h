@@ -15,14 +15,14 @@ struct clCGame : clJobRunner {
     virtual void Draw();
     /* The challenge results, shared by the mini-games (clCGame.cpp). */
     unsigned char HandleBrakeInput(bool brake);
-    void SaveResult(int coins, unsigned int won);
+    void SaveResult(int coins, bool won);
     int CalcResultText(unsigned char goal, int text);
     int TransitionToResult();
     /* Inline steps some of the challenges share (game/ChallengeDrive.h,
      * game/ChallengeFrame.h). */
     inline void DriveKart(struct clInputInterface *input, struct clCarObject *&car, struct clCamera *&scene);
-    inline void ShowTimedResult(struct HudManager *&hud, struct clCamera *&scene, unsigned char cleared);
-    inline void EndRace(int coins, unsigned int won);
+    inline void ShowTimedResult(struct HudManager *&hud, struct clCamera *&scene, bool cleared);
+    inline void EndRace(int coins, bool won);
 };
 
 #endif /* GAME_TYPES_CLCGAME_H */

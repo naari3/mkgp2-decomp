@@ -186,6 +186,16 @@ void clKPBubble::Update() {
     }
 }
 
+static inline void DrawBall(FireballSlot *&it, clNormal3D *&model) {
+    if (it->visible) {
+        model->SetJObjPositionVec(&it->pos);
+        model->SetJObjRotationX(it->rx);
+        model->SetJObjRotationY(it->ry);
+        model->SetJObjRotationZ(it->rz);
+        model->RenderJObjTree(7);
+    }
+}
+
 /* Shows only the selected polygon object, then draws each fireball in
  * view (its sphere and its fire bubble, turned) and every live drop. */
 void clKPBubble::Draw() {
@@ -213,23 +223,11 @@ void clKPBubble::Draw() {
     }
 
     for (it = slots; it <= &slots[count - 1]; it++) {
-        if (it->visible) {
-            sphere->SetJObjPositionVec(&it->pos);
-            sphere->SetJObjRotationX(it->rx);
-            sphere->SetJObjRotationY(it->ry);
-            sphere->SetJObjRotationZ(it->rz);
-            sphere->RenderJObjTree(7);
-        }
+        DrawBall(it, sphere);
     }
 
     for (it = slots; it <= &slots[count - 1]; it++) {
-        if (it->visible) {
-            fireBubble->SetJObjPositionVec(&it->pos);
-            fireBubble->SetJObjRotationX(it->rx);
-            fireBubble->SetJObjRotationY(it->ry);
-            fireBubble->SetJObjRotationZ(it->rz);
-            fireBubble->RenderJObjTree(7);
-        }
+        DrawBall(it, fireBubble);
     }
 
     GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), RENDER_XLU, 1);

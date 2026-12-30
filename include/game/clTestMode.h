@@ -1,15 +1,12 @@
 #ifndef GAME_CLTESTMODE_H
 #define GAME_CLTESTMODE_H
+#include "game/clJobRunner.h"
+#include "game/types/TestPage.h"
 
 /* Functions of clTestMode.cpp that other units call: the service menu's
  * card-face prints, with the full flow and as a test. */
 void Sci2Card_StartFullCardFace(void);
 void Sci2Card_StartTestCardFace(void);
-extern "C" {
-}
-
-#include "game/clJobRunner.h"
-#include "game/types/TestPage.h"
 
 struct BackupData;
 struct DisplayContext;

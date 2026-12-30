@@ -65,6 +65,14 @@ enum KartAnimId {
     KARTANIM_COUNT = 49
 };
 
+/* The driver's hand on show: one of the model's joints chara_*_hand_goo,
+ * _pa and _fin (the fist, the open hand, the finger). */
+enum HandPose {
+    HANDPOSE_GOO = 0,
+    HANDPOSE_PA = 1,
+    HANDPOSE_FIN = 2
+};
+
 /* KartDriver::holdPose: how the driver holds the current item, the offset
  * added to the first slot of a group of five KartAnimId poses. */
 enum KartHoldPose {

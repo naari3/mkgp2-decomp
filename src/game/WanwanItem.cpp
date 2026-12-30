@@ -30,7 +30,6 @@
 #include "game/ItemMotionInline.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* The animations of the Chain Chomp's model. */
 enum WanwanAnim {
@@ -100,7 +99,7 @@ void Item_Tick_Wanwan(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_L_05_WANWAN);
-        self->StartActiveWithPriority(4);
+        self->StartActiveWithPriority(ITEMPRI_HEAVY);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Wanwan_Active(self, work);
@@ -131,7 +130,7 @@ void Item_Tick_Wanwan(ItemObject *self) {
 
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(work->timers);
+    Timers_Tick(work->timers);
 }
 
 /* The sub steps of the chomp's run (ITEM_STEP_THROWN; 0 is
@@ -192,7 +191,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 self->Finish();
                 break;
             default:
-                KartDriver_GetJointPosition(&work->anchor, work->driver, KARTJOINT_HAND);
+                work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
                 break;
             }
             break;
@@ -292,15 +291,10 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, work->driver);
+            self->SayHit(work->driver);
             /* fall through */
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, work->driver);
-            }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, 0, 0);
-            }
+            self->HitOrBlocked(work->driver, hit, 0);
             ItemTracker_SetTrackPhase(self, 1);
             if (work->homing == ItemTracker_GetTargetKart(self)) {
                 work->homing = 0;
@@ -308,18 +302,18 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             }
             break;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, work->driver);
+            self->SayDeflected(work->driver);
             work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
             work->angle = self->rotation.y;
             work->timers[1] = 30;
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
-            Item_SayHeld(self, work->driver);
+            self->SayHeld(work->driver);
             work->target = ItemTracker_GetTargetKart(self);
             self->HitOffAndReact(ITEM_REACT_TETHER);
             return;
@@ -340,7 +334,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         if (self->CheckWallCollision(&wallNormal) != 0) {
             Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, HITFX_LARGE);
             if (self->subStep == WANWAN_RUN_STEER) {
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                self->FaceVelocity();
                 work->angle = self->rotation.y;
                 work->timers[1] = 0;
                 return;

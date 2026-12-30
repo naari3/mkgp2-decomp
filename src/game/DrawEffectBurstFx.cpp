@@ -2,6 +2,7 @@
  * rings, drops and splashes, the yellow aura, the ruins fire (isekifire.dat)
  * and falling feathers. */
 #include "game/DegToRad.h"
+#include "game/AngleTurnInline.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/MathLib.h"
@@ -67,10 +68,10 @@ void Effect_WaterTip_Update(DrawEffect *self) {
         }
         break;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     self->PlaceSlotUnturned();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A ring on the water that grows, and fades after 10 frames. */
@@ -93,7 +94,7 @@ void Effect_WaterRing_Update(DrawEffect *self) {
         break;
     }
     self->PlaceSlotUnturned();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Owns two yellow aura planes (eff_tip_aura_yellow.dat) (spawned on the first
@@ -155,7 +156,7 @@ void Effect_FogSpawner_Update(DrawEffect *self) {
         }
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A fog plane (FXMODEL_KIRI) with a random roll. It fades in over 15 frames,
@@ -192,7 +193,7 @@ void Effect_Fog_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     float w = 3.0f * self->scale;
     self->slot.SetScaleVec3(w, self->scale, w);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A ruins fire placed on the course: binds isekifire.dat once, at scale 0.6
@@ -248,14 +249,14 @@ void Effect_Feather_Update(DrawEffect *self) {
         break;
     }
 
-    self->rot.x = Angle_Wrap(self->rot.x + self->work.spin.x);
-    self->rot.y = Angle_Wrap(self->rot.y + self->work.spin.y);
+    Angle_Turn(self->rot.x, self->work.spin.x);
+    Angle_Turn(self->rot.y, self->work.spin.y);
     self->vel.y = -0.2f * Math_FAbs(cosf(self->rot.x)) + (-0.05f);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleUniform(self->scale);
-    DrawEffect_TickTimer(&self->work.timers[0]);
+    Timer_Tick(&self->work.timers[0]);
 }
 
 /* Course smoke: lets out a puff (Effect_Smoke_Update) every 30 to 50
@@ -288,7 +289,7 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
             self->work.timers[0] = (unsigned char)Rand_RangeInt(90, 150);
         }
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Sparkle spray puff (FXMODEL_SMOKE_NORMAL_W) with a random roll that drifts
@@ -336,8 +337,8 @@ void Effect_Smoke_Update(DrawEffect *self) {
         break;
     }
 
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->scale = self->work.sparkle.base * self->work.sparkle.grow;
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }

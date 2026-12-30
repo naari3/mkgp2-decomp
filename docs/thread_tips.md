@@ -1581,7 +1581,7 @@ Item_RarryX (+ BikuuriBallBurst), Item_BossGaraga (+ Killer2Shot, Hou2),
 Item_BikuuriBall (+ Bero), Item_PumpShot (+ Pump), Item_GunyaGummi (+
 EiyoDrink), Item_BikuriHako (+ Magnet, BananaTrain), Item_Kamen (+
 MameDrink). What had to be fixed was always the same: a second copy of the
-inline ItemObject_TickTimer, prototypes that disagree (float * against Vec
+inline Timer_Tick, prototypes that disagree (float * against Vec
 *, float[16] against Mtx44), and the PC-only `_ByValue` wrappers of
 Mtx44_TransformVec3 / SpriteSlot_SetTransform (now `SpriteSlot::SetTransform`): a by-value call written as
 explicit copies passed by address gives the same code when the copies are
@@ -7121,7 +7121,7 @@ before), then tools/fix_at_keys.py (removed 12-27: the build names these objects
   Item_SetState(ITEM_STATE_ACTIVE), 39 of 39.
 - `Item_PopUp(item, keep)` (game/ItemMotionInline.h): velocity.y = 2.0f and
   the ground speed scaled, 26 of 26 outside tornado_fragments/*.inc.
-- `ItemObject_TickTimers(work->timers)` (game/ItemTimer.h), 31 of 31, and
+- `Timers_Tick(work->timers)` (game/ItemTimer.h), 31 of 31, and
   1 of the 10 places written with `(unsigned int *)` casts.
 - `Item_BeginOrbitHitter(item, &work->anchor)` (game/ItemOrbitInline.h):
   zero velocity, shadow off, offset from hitBy, 29 of 31.
@@ -7138,7 +7138,7 @@ before), then tools/fix_at_keys.py (removed 12-27: the build names these objects
 - Also 03:30Z: `Mtx_GetTranslation(&v, m)` (game/MtxTranslationInline.h),
   20 places in the demo, cup game and map effect units; `Item_AccelForClass(item, cap50, cap)`
   (game/ItemMotionInline.h), 15 of 15; the effects' four written-out
-  `if (t[n]) --t[n];` are ItemObject_TickTimers (13 of 13). Tried and
+  `if (t[n]) --t[n];` are Timers_Tick (13 of 13). Tried and
   not taken: the 15 leftover `step++; subStep = 0;` (Item_NextStep) and
   the 13 `animated = 0; state = DONE; step = 0;` (Item_Finish) in
   HandOverItem, Dossun, SealMissile, PetitMonster, StarItem, BossGaraga,
@@ -8296,7 +8296,7 @@ unit alone, keep it when every section hash is the same":
 - A static inline whose statements appear, line for line, inside another
   function of the same file (35 hits, 11 units changed). Kept:
   CarBodyDamage `Normalize`, DrawEffectKartFx (ten more timer blocks,
-  written `if (t) --t;`, are `DrawEffect_TickTimers`; the local
+  written `if (t) --t;`, are `Timers_Tick`; the local
   `AdvanceTimers` and `Timers` are gone), GabyouItem `MarkFinished`,
   GabyouItemHeld `Finish`, GabyouItemUpdate `Retire`, Enraku
   `Enraku_KillSmoke`, GreenShell `GreenShell_Spin`, TransitionEffect
@@ -8309,7 +8309,7 @@ unit alone, keep it when every section hash is the same":
   old file). Folded: RaceVoice.cpp `Goal_SelectOther`, `SelectKartVoice`,
   `Goal_Select`, `RaceEvent_Select` into `SpriteVoice_Select`,
   `SelectEvent` into `Goal_SelectFirst`, `StopStream` into
-  `StopCurrentVoice`; Item.c `Timer_Tick` into `DrawEffect_TickTimer`;
+  `StopCurrentVoice`; Item.c `Timer_Tick` into `Timer_Tick`;
   KartMovement.cpp `VecSet` into `SetV3`. NOT foldable although the text
   is the same: RaceVoice.cpp `TickCharacter` (declares `voice` first) and
   `RaceVoice_Character` as a forwarder.
@@ -8397,8 +8397,8 @@ unit alone, keep it when every section hash is the same":
 
 ## Written-out copies of an existing inline (12-24 21:40Z, fable thread)
 
-- `DrawEffect_TickTimers(timers)` in include/game/DrawEffectAccess.h is the
-  four `DrawEffect_TickTimer` calls every effect update began with (six
+- `Timers_Tick(timers)` in include/game/DrawEffectAccess.h is the
+  four `Timer_Tick` calls every effect update began with (six
   units, 31 sites). It takes `unsigned int *` because one caller ticks a
   view that is not a `DrawEffect`.
 - KartItem.cpp: the body of `ClearCurrentItem` was written out four more
@@ -13669,7 +13669,7 @@ names, so a hit is a candidate: build and check the SHA-1.
 ### Repeated code (lane 2, 12-27)
 
 Spelled-out copies often fold into an inline without changing the code:
-the four timer countdowns (`ItemObject_TickTimers`, `DrawEffect_TickTimers`),
+the four timer countdowns (`Timers_Tick`, `Timers_Tick`),
 Item.c's per-character scale and height tables, SpriteHandle's GX restore,
 Teresa_Burst. RaceVoice's race-call block (two copies in
 Race_PerFrameTickAndAudio) does not fold.
@@ -16123,7 +16123,33 @@ runs written out more than once. What decided whether a helper fits:
   `KartDriver::GetBoostFxSizeFactor`), and an inline helper that a one-line
   target function only wraps is usually that function's own body. `--own`
   tries the first; it found about 60 places on 12-29.
+- `python3 -I tools/helpers/repeated_shapes.py 5 <file regex>` lists runs that
+  repeat with other variable names. Give the inline function references
+  (`JObj *&`, `const float &`) for whatever each call site loads itself: by
+  value the same helper often misses by 10 to 1200 lines (SpriteHandle's
+  ScaleTexUV, clCGameKP's AnimateScenery).
 - A call that takes a Vec by value never moves into a helper in the item
   ticks: its copy lands elsewhere in the frame. That rules out wrappers for
   `Item_ComputeYawRelativeApproach` (33 files tried) and for the height above
   the ground after `ItemObject_GetGroundTypeAt` (25 files tried).
+- `repeated_shapes.py --across` compares files with each other. Items are
+  copies of one another, so what repeats there is usually a lost member of
+  ItemObject (`PlaceScaled`, `PlaceTurned`, `RollOn`, `BeginSlide`). When
+  such a run misses by a few lines, pass the values the caller works out
+  first (pitch, yaw) as parameters.
+- `python3 -I tools/helpers/join_steps.py [--list] <files>` joins
+  `x = A; x = f(x);` into one expression where the object stays the same
+  (12-29: 14 places in the item, effect and camera files).
+- `python3 -I tools/helpers/member_copies.py` lists locals that only copy a
+  member pointer (`CourseBanner *banner = this->banner;`). They are mostly the
+  `this` of a member function that was written out; put the function back.
+- `(unsigned char)f()` or `(signed char)f()` at a call usually means that `f`
+  has the wrong return type: seven of thirteen matched at once as `bool` or
+  the cast's type (`python3 -I tools/helpers/return_type.py <f> bool`). The
+  same goes for `won & 0xff` on a parameter: `clCGame::SaveResult` takes a
+  `bool`, once the members passed to it are `bool` too.
+- The same for parameters: `(unsigned char)x` at every caller, or `x & 0xff`
+  in the body, means the parameter is narrow. `python3 -I
+  tools/helpers/param_type.py <f> <index> <type>` tries it with the callers'
+  casts dropped. A `void *` or `float *` that every caller fills with a matrix
+  is `float (*)[4]`. Rename the symbol in symbols.txt afterwards.

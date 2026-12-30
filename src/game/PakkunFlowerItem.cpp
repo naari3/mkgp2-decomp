@@ -32,7 +32,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 #include "game/ItemReactInline.h"
-#include "game/KartPosition.h"
 
 /* The animations of the flower's model. */
 enum PakkunAnim {
@@ -59,6 +58,14 @@ static inline void ReleaseHand(PakkunFlowerWork *w) {
     }
 }
 
+/* Closes the plant and lets it move at its normal pace. */
+static inline void CloseMouth(PakkunFlowerWork *w) {
+    if (w->hand != 0) {
+        w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
+    }
+    w->pace = 1.0f;
+}
+
 /* Per-frame tick of the pakkun flower item. On spawn it allocates its partner
  * object (ITEM_PAKKUN_FLOWER_HIT) and splits the two blade joints between
  * them. State 1 is held/flying, state 2 fades it out or tethers it back to
@@ -77,7 +84,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         w->thrown = 1;
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->hitPriority = 4;
+        self->hitPriority = ITEMPRI_HEAVY;
         self->hitState = ITEMHIT_OFF;
         w->hand = ItemObject_AllocFromPool(Item_Tick_Null);
         if (w->hand != 0) {
@@ -88,9 +95,9 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             w->hand->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN_56);
             w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
             w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
-            w->hand->common.ownerSlot = w->owner.slot;
+            w->hand->common.ownerSlot = w->ownerSlot;
             w->hand->common.driver = w->driver;
-            w->hand->hitPriority = 4;
+            w->hand->hitPriority = ITEMPRI_HEAVY;
             w->hand->hitState = ITEMHIT_OFF;
         }
         w->pace = 1.0f;
@@ -112,10 +119,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
                 self->StopNoShadow();
                 w->tether = 0.0f;
                 w->tetherScale = self->scale;
-                if (w->hand != 0) {
-                    w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
-                }
-                w->pace = 1.0f;
+                CloseMouth(w);
                 self->step++;
             case ITEM_STEP_RUN:
                 break;
@@ -148,7 +152,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         w->hand->sprite.animated = self->sprite.animated;
         w->hand->sprite.SetTransform(w->hand->position, w->hand->rotation, w->hand->scale);
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The value at x of the four-key piecewise linear curve, held at the ends. */
@@ -163,6 +167,28 @@ inline void PaceKey::Eval(float x, float *out) {
                 *out = (x - t[j]) * ((v[j + 1] - v[j]) / (t[j + 1] - t[j])) + v[j];
             }
         }
+    }
+}
+
+/* 1 when the flower or the hand that holds it was hit by an item; the
+ * hand's push goes to the flower. */
+static inline int WasKicked(ItemObject *self, ItemObject *&hand) {
+    int kicked = 0;
+    if (self->hitState == ITEMHIT_HIT) {
+        kicked = 1;
+    }
+    if (hand != 0 && hand->hitState == ITEMHIT_HIT) {
+        Vec3_Copy(&self->hitImpulse, &hand->hitImpulse);
+        kicked = 1;
+    }
+    return kicked;
+}
+
+/* No more hits for the plant and the one in the hand. */
+static inline void HitOffWithHand(ItemObject *self, PakkunFlowerWork *w) {
+    self->hitState = ITEMHIT_OFF;
+    if (w->hand != 0) {
+        w->hand->hitState = ITEMHIT_OFF;
     }
 }
 
@@ -184,7 +210,6 @@ enum PakkunPlantedSubStep {
  * object ends the flight. */
 void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w) {
     Vec n;
-    int kicked;
     int hit;
     int landed;
     float p;
@@ -239,22 +264,10 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             self->subStep++;
             self->AddHitEntry();
         case ITEM_STEP_RUN:
-            self->velocity.y += -0.1f;
-            self->HomingScanAndSteer(&self->rotation.y, 1);
+            self->FallAndSteer();
             self->EaseScale(4.5f);
-            kicked = 0;
-            if (self->hitState == ITEMHIT_HIT) {
-                kicked = 1;
-            }
-            if (w->hand != 0 && w->hand->hitState == ITEMHIT_HIT) {
-                Vec3_Copy(&self->hitImpulse, &w->hand->hitImpulse);
-                kicked = 1;
-            }
-            if (kicked) {
-                self->hitState = ITEMHIT_OFF;
-                if (w->hand != 0) {
-                    w->hand->hitState = ITEMHIT_OFF;
-                }
+            if (WasKicked(self, w->hand)) {
+                HitOffWithHand(self, w);
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 self->ApplyHitImpulse();
                 self->Bounce(1.0f, 0.1f);
@@ -272,10 +285,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                     self->NextStep();
                 }
             } else {
-                self->hitState = ITEMHIT_OFF;
-                if (w->hand != 0) {
-                    w->hand->hitState = ITEMHIT_OFF;
-                }
+                HitOffWithHand(self, w);
                 self->React(ITEM_REACT_FELL);
             }
             break;
@@ -284,8 +294,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
     case PAKKUN_PLANTED:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
+            self->BeginTracking();
             if (w->hand != 0) {
                 ItemTracker_AcquireLock(w->hand);
                 ItemTracker_SetTrackPhase(w->hand, 0);
@@ -373,15 +382,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 return;
             }
         }
-        kicked = 0;
-        if (self->hitState == ITEMHIT_HIT) {
-            kicked = 1;
-        }
-        if (w->hand != 0 && w->hand->hitState == ITEMHIT_HIT) {
-            Vec3_Copy(&self->hitImpulse, &w->hand->hitImpulse);
-            kicked = 1;
-        }
-        if (kicked) {
+        if (WasKicked(self, w->hand)) {
             self->HitOff();
             ReleaseHand(w);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
@@ -406,10 +407,7 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->SetFadeDelay(&w->timers[0]);
-        if (w->hand != 0) {
-            w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
-        }
-        w->pace = 1.0f;
+        CloseMouth(w);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -467,7 +465,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
                     Vec pos;
                     KartDriver *kart = slot->ownerKart;
 
-                    KartDriver_ReadMatrix(m, kart);
+                    kart->GetRootMatrix44(m);
                     Mtx44_GetTranslation_ColMajor(&pos, m);
                     Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - Mtx44_GetYawOfPosZ(m));
                     float dist = Vec3_HorizontalDistance(&hand->position, &pos);
@@ -488,7 +486,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
     case PAKKUN_BITE: {
         Vec target;
 
-        Mtx44_GetTranslation_RowMajor(&target, hand->common.target->GetKartRootMtx());
+        hand->common.target->GetRootPosition(&target);
         float dist = Vec3_HorizontalDistance(&hand->position, &target);
         float yaw = Vec3_HorizontalYawTo(&hand->position, &target);
         switch (hand->flowerReturn.step) {

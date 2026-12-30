@@ -293,6 +293,14 @@ void PoseChar::Draw() {
     }
 }
 
+static inline void ShrinkHand(HSD_JObj *&hand, Mtx &m) {
+    InvWorldScale(hand, m);
+    for (int i = 0; i < 3; i++) {
+        m[i][i] *= 0.7f;
+    }
+    PSMTXConcat(HSD_JObjGetMtxPtr(hand), m, m);
+}
+
 /* Draw for Mametchi: like Draw, but the trophy (first place) and the
  * flowers are drawn at 0.7 of their size with the world scale of the prop
  * joints taken out. */
@@ -302,18 +310,10 @@ void PoseChar::DrawScaled() {
 
     model->RenderJObjTree(7);
     if ((place == 0 || place == 1) && rightHand) {
-        InvWorldScale(rightHand, a);
-        for (int i = 0; i < 3; i++) {
-            a[i][i] *= 0.7f;
-        }
-        PSMTXConcat(HSD_JObjGetMtxPtr(rightHand), a, a);
+        ShrinkHand(rightHand, a);
     }
     if ((place == 0 || place == 2) && leftHand) {
-        InvWorldScale(leftHand, b);
-        for (int i = 0; i < 3; i++) {
-            b[i][i] *= 0.7f;
-        }
-        PSMTXConcat(HSD_JObjGetMtxPtr(leftHand), b, b);
+        ShrinkHand(leftHand, b);
     }
     if (place == 0 && g_podiumTrophyJoint && rightHand) {
         JObjCopyMtx(g_podiumTrophyJoint, a);

@@ -152,9 +152,7 @@ struct IconSet {
     void SetCounter(int shown);
 };
 
-extern "C" {
 Vec g_nokoNokoCamEye, g_nokoNokoCamInterest;
-}
 
 inline KartDriver *clCGameDK::GetRender() {
     return car->GetDriver();
@@ -226,8 +224,7 @@ clCGameDK::clCGameDK() {
     ChallengeGame_CreateCourse(environment, lights, shadow);
     GetStartPosition(0, &x, 0, &z);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0);
-    car->GetDriver()->EnableEffects();
-    car->GetDriver()->SetLocalPlayer();
+    ChallengeGame_MakeLocalKart(car);
     SetPlayerCarObject(car);
     car->GetDriver()->EquipItem(ITEM_10T_HAMMER);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 5.0f);
@@ -235,7 +232,7 @@ clCGameDK::clCGameDK() {
     ChallengeGame_FinishView(&scene, &hud);
     RaceGame_BeginWithCamera(scene);
     active = 0;
-    won = 0;
+    won = false;
     endDelay = 0;
     resultFrames = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
@@ -262,8 +259,7 @@ clCGameDK::~clCGameDK() {
     delete shots;
     ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     delete water;
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete icons;
     delete hud;
@@ -339,7 +335,7 @@ int clCGameDK::Update() {
         icons->SetCounter(Clamp<int>(defeated, 0, count));
         if (defeated >= count) {
             NokoNoko_StopAllAlive();
-            won = 1;
+            won = true;
             endDelay = 30;
             GetRender()->usesLeft = 0;
             g_raceEnded = 1;
@@ -402,7 +398,7 @@ int clCGameDK::Update() {
                     coins /= divisor->divisor;
                     SetChallengeCoins(coins);
                 }
-                if (won != 0) {
+                if (won) {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0),
                                              Clamp<int>(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;

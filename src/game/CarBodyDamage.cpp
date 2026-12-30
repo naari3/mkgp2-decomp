@@ -313,13 +313,17 @@ nsCarBodyDamage::clDamage::~clDamage() {}
 
 CarDamageActions::~CarDamageActions() {}
 
-/* Reset the impact effect state. */
-void nsCarBodyDamage::clDamage::Init() {
+static inline void ResetMotion(Vec3c &vel, FxMatrix &start, FxMatrix &mtx, FxMatrix &rot, Vec3c &spin) {
     vel.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
     mtx.Identity();
     rot.Identity();
-    axis.Set(0.0f, 0.0f, 0.0f);
+    spin.Set(0.0f, 0.0f, 0.0f);
+}
+
+/* Reset the impact effect state. */
+void nsCarBodyDamage::clDamage::Init() {
+    ResetMotion(vel, start, mtx, rot, axis);
     timer = 0;
     angle = 0.0f;
     count = 0;
@@ -443,11 +447,7 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
 
 /* Reset the fly (explosion tumble) effect state. */
 void nsCarBodyDamage::clFlyDamage::Init() {
-    vel.Set(0.0f, 0.0f, 0.0f);
-    start.Identity();
-    mtx.Identity();
-    rot.Identity();
-    spin.Set(0.0f, 0.0f, 0.0f);
+    ResetMotion(vel, start, mtx, rot, spin);
     timer = 34;
     owner->kart->SetMaxFallSpeed(35.0f);
 }

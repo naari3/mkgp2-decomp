@@ -32,7 +32,6 @@
 #include "game/ItemFinish.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* Per-character lift of the block above the kart (by identity index). */
 const float kMameBlockCharacterLift[12] = {
@@ -59,7 +58,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(0x85); /* it_v_00_block.dat */
-        self->hitPriority = 3;
+        self->hitPriority = ITEMPRI_MEDIUM;
         self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
         self->SetStep(ITEM_STEP_SETUP);
@@ -101,7 +100,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(state->timers);
+    Timers_Tick(state->timers);
 }
 
 static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
@@ -130,7 +129,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
         self->SetState(ITEM_STATE_DONE);
         break;
     default:
-        KartDriver_GetJointPosition(&state->anchor, state->driver, KARTJOINT_HAND);
+        state->driver->GetJointTranslation(KARTJOINT_HAND, &state->anchor);
         break;
     }
 }
@@ -215,7 +214,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     Vec root;
     Vec joint;
     DrawEffect *effect;
-    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
+    state->target->GetRootPosition(&root);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->Stop();
@@ -245,7 +244,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         if (state->lift <= 0.0f) {
             state->lift = 0.0f;
         }
-        KartDriver_GetJointPosition(&joint, state->target, KARTJOINT_HEAD);
+        state->target->GetJointTranslation(KARTJOINT_HEAD, &joint);
         joint.y +=
             self->scale + (state->lift + kMameBlockCharacterLift[state->target->GetCharaIndex()]);
         Vec3_Lerp(&self->position, joint, self->position, state->t);
@@ -254,7 +253,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             self->ApplyEffectToTarget(state->target, result);
             switch (result) {
             case ITEMCOLL_HIT:
-                Item_SayHit(self, state->driver);
+                self->SayHit(state->driver);
                 self->DispatchHit(0, &self->position, state->target);
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 effect = DrawEffect_SpawnDirect(Effect_BombRing_Update);
@@ -265,10 +264,10 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 }
                 break;
             case ITEMCOLL_BLOCKED:
-                Item_SayBlocked(self, state->driver);
+                self->SayBlocked(state->driver);
             case ITEMCOLL_DEFLECTED:
                 if (result == ITEMCOLL_DEFLECTED) {
-                    Item_SayDeflected(self, state->driver);
+                    self->SayDeflected(state->driver);
                 }
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 break;

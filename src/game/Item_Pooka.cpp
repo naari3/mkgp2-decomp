@@ -33,7 +33,6 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* The animations of the Pooka's model. */
 enum PookaAnim {
@@ -70,7 +69,7 @@ void Item_Tick_Pooka(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_S_01_POOKA);
-        self->hitPriority = 2;
+        self->hitPriority = ITEMPRI_LIGHT;
         self->hitState = ITEMHIT_OFF;
         sub->size = 1.0f;
         self->SetState(ITEM_STATE_ACTIVE);
@@ -112,7 +111,7 @@ void Item_Tick_Pooka(ItemObject *self) {
     self->sprite.SetJointScaleByName("item_left_reg_chn2_joint", s, s, s);
     self->sprite.SetJointScaleByName("item_light_reg_chn3_joint", s, s, s);
     self->sprite.SetJointScaleByName("item_tail_chn1_joint", s, s, s);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 static void Item_Pooka_HitWall(ItemObject *self, ItemWorkCommon *sub) {
@@ -157,7 +156,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_CheckOpenAnim(self);
     Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&t);
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     Item_GrowScale(self, sub, &sub->growRatio);
 }
@@ -196,7 +195,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                 break;
             }
             break;
@@ -228,20 +227,18 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, hit);
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
-                Item_SayHeld(self, sub->driver);
+                self->SayHeld(sub->driver);
             }
             self->EndHit(&sub->target, &sub->directHit, hit);
             self->ReactToKart(hit);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             self->FlyFreeFor(&sub->timers[1], 5);

@@ -14,6 +14,7 @@
 #include "game/SpriteAnimTraversal.h"
 #include "game/MenuInputReset.h"
 #include "game/SafeDelete.h"
+#include <dolphin/gx/GXEnum.h>
 
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
@@ -95,8 +96,6 @@ static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f,
 inline int PlayerData::CardRes(int i) {
     return Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(this, kCards[i / 12][i % 12]));
 }
-
-#include <dolphin/gx/GXEnum.h>
 
 /* Puts the cursor frames (grp 4 to 6) on the selected cell and the row
  * highlight on its row. */
@@ -476,6 +475,15 @@ void clFlowCCDate::OnHidden() {
 
 void clFlowCCDate::Unused14() {}
 
+static inline void DrawItemSelectBar(ResCtrl &rc) {
+    rc.blendMode = GX_BM_BLEND;
+    rc.blendSrc = GX_BL_ONE;
+    rc.blendDst = GX_BL_ONE;
+    rc.resId = RES_ITEMSEL_BAR;
+    rc.Show(320.0f, 154.0f);
+    rc.SetScaleXY(1.2f, 1.0f);
+}
+
 clFlowCCItem::clFlowCCItem() :
     cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0), first(0),
     indicator(0) {
@@ -513,12 +521,7 @@ clFlowCCItem::clFlowCCItem() :
         }
     }
     ResCtrl rc;
-    rc.blendMode = GX_BM_BLEND;
-    rc.blendSrc = GX_BL_ONE;
-    rc.blendDst = GX_BL_ONE;
-    rc.resId = RES_ITEMSEL_BAR;
-    rc.Show(320.0f, 154.0f);
-    rc.SetScaleXY(1.2f, 1.0f);
+    DrawItemSelectBar(rc);
     handle = rc.CreateHandle(4);
     for (i = 0; i < 8; i++) {
         text[i] = new TextManager();
@@ -598,12 +601,7 @@ int clFlowCCItem::Update() {
                 }
             }
             rc.Clear();
-            rc.blendMode = GX_BM_BLEND;
-            rc.blendSrc = GX_BL_ONE;
-            rc.blendDst = GX_BL_ONE;
-            rc.resId = RES_ITEMSEL_BAR;
-            rc.Show(320.0f, 154.0f);
-            rc.SetScaleXY(1.2f, 1.0f);
+            DrawItemSelectBar(rc);
             SpriteHandle_Destroy(handle);
             handle = rc.CreateHandle(6);
         }

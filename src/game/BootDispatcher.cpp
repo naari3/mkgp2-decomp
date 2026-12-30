@@ -16,12 +16,10 @@
 
 #include "game/types/clCallback.h"
 #include "game/types/BootColor.h"
-struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 #include "game/TestMenuPage.h"
 #include "game/SpriteHandle.h"
 #include "game/clTestMode.h"
 #include <dolphin/gx.h>
-
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
@@ -42,21 +40,27 @@ struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 #include "game/clGame.h"
 #include "game/TCPConn.h"
 #include "game/PCBCheck.h"
-void BootStateStruct_RefreshIfDue(); /* defined below */
+#include "game/BootText.h"
+#include "game/OSAlloc_Game.h"
 extern "C" {
 #include "dolphin/base/PPCArch.h"
 #include "triforce/amboot.h"
-unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsigned char, and with it the code changes */
 #include "triforce/amcoin.h"
 #include "dolphin/os/OSAlloc.h"
-void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include <dolphin/vi.h>
 #include "sysdolphin/baselib/video.h"
-
 #include "sysdolphin/baselib/initialize.h"
 #include "dolphin/dvd.h"
 #include "triforce/acsocket.h"
 #include "triforce/amsrv.h"
+}
+struct BootVI { unsigned char pad00[0x48]; BootColor color; };
+
+void BootStateStruct_RefreshIfDue(); /* defined below */
+extern "C" {
+unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsigned char, and with it the code changes */
+void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
+
 unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h form) the caller changes */
 extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */
 
@@ -114,11 +118,9 @@ static const char sBackupBufferSizeError[0x30] = "clLibrary::backupBuffer error 
 
 #include "game/types/ScopedTimer.h"
 #include "game/BootDispatcher_classes.h"
-#include "game/BootText.h"
 /* This block stands here because a declaration behind BootDispatcher makes
  * the compiler emit the queued destructors of BootNotice and Stopwatch now,
  * which is where their exception tables are (docs/thread_tips.md). */
-#include "game/OSAlloc_Game.h"
 
 /* ASSUMED: a memory report nothing calls (the linker drops it); only its
  * three format strings are left in the target. */
@@ -286,9 +288,9 @@ void BootDispatcher(unsigned char *serviceMode)
     StrPcb_GetInstance()->SetPositionTarget(calibration->posCalib);
     StrPcb_GetInstance()->SetIntensityMode(config->options.steeringPower);
     clSound::initSoundSystem();
-    clSound::setSystemVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
-    clSound::setGameVolume((unsigned char)((g_backupData.sound.volume << 7) / 15));
-    clSound::setAttractVolume((unsigned char)((g_backupData.sound.attractVolume << 7) / 15));
+    clSound::setSystemVolume((g_backupData.sound.volume << 7) / 15);
+    clSound::setGameVolume((g_backupData.sound.volume << 7) / 15);
+    clSound::setAttractVolume((g_backupData.sound.attractVolume << 7) / 15);
     clStream::setBus0Volume(g_backupData.sound.soundMode);
     clStream::setBus1Volume(g_backupData.sound.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);

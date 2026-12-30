@@ -220,18 +220,14 @@ void clFRnkDisp::Update() {
         x = this->x - value;
     }
     if (faceRank) {
-        clFaceRank *faceRank = this->faceRank;
-        faceRank->x = x;
-        faceRank->y = y;
-        this->faceRank->scale = scale->Value();
-        this->faceRank->Draw();
+        faceRank->SetPos(x, y);
+        faceRank->scale = scale->Value();
+        faceRank->Draw();
     }
     if (faceEffect) {
-        clFaceEffect *faceEffect = this->faceEffect;
-        faceEffect->x = x;
-        faceEffect->y = y;
-        this->faceEffect->scale = 1.4f;
-        this->faceEffect->Update(1);
+        faceEffect->SetPos(x, y);
+        faceEffect->scale = 1.4f;
+        faceEffect->Update(1);
     }
     ScaleCounter_StepPop(scale);
 }

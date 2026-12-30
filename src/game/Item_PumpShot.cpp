@@ -1,6 +1,7 @@
 /* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
  * shot. */
 #include "game/DegToRad.h"
+#include "game/AngleTurnInline.h"
 #include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
 #include "game/voice/RaceVoice.h"
@@ -169,7 +170,7 @@ void Item_Tick_Pump(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The pump in the driver's hand: shows it when the driver uses it
@@ -306,8 +307,8 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         }
         if (sub->timers[1] == 0) {
             float yaw = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
-            yaw = Angle_Wrap(yaw + sub->swing);
-            Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
+            Angle_Turn(yaw, sub->swing);
+            sub->driver->GetRootPosition(&pos);
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
                                                                g_pumpAimRadius);
             if (sub->target != 0 && sub->target->itemBus->HasFlag(ITEMFX_UNHITTABLE)) {
@@ -338,7 +339,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         sub->timers[0] = 0;
     }
 
-    Mtx_TransposeToMtx44(joint, sub->driver->GetJointByIdx(KARTJOINT_HEAD));
+    sub->driver->GetJointMatrix44(KARTJOINT_HEAD, joint);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(DEG_TO_RAD(90.0f), m, m);
     Mtx44_Translate(m, m, g_pumpMountOffsets[sub->driver->GetCharaIndex()]);
@@ -390,7 +391,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         if (it != 0) {
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
             it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
-            it->rotation.y = Angle_Wrap(it->rotation.y + sub->swing);
+            Angle_Turn(it->rotation.y, sub->swing);
             it->common.SetUserFrom(*sub);
             it->common.homing = sub->target;
         }
@@ -414,7 +415,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_09_PUMP_BALL);
-        self->hitPriority = 2;
+        self->hitPriority = ITEMPRI_LIGHT;
         self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;
         self->SetState(ITEM_STATE_ACTIVE);
@@ -446,7 +447,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Flies at the target for 300 frames; a hit kart gets the ink drip
@@ -475,11 +476,9 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
     case ITEMCOLL_BLOCKED:
-        if (collision == ITEMCOLL_BLOCKED) {
-            Item_SayBlocked(self, sub->driver);
-        }
+        self->SayIfBlocked(sub, collision);
         sub->target = ItemTracker_GetTargetKart(self);
         if (collision == ITEMCOLL_HIT) {
             self->DispatchHit(0, 0, 0);
@@ -493,7 +492,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
@@ -562,7 +561,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
             if (e) {
                 e->variant = HITSPLASH_INK;
                 Vec3_Copy(&e->pos, &self->position);
-                e->work.target = self->hitBy;
+                e->work.item = self->hitBy;
             }
         }
         self->BeginOrbitHitterFor(&sub->anchor, &sub->timers[0], 30);

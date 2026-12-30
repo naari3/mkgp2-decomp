@@ -12,9 +12,6 @@
 
 #include "game/types/KartDriver.h"
 
-/* Where the game's code reads a parent's `children[i]` again for each step,
- * the steps are written out in the effect instead of calling these. */
-
 /* Copy the effect's roll and uniform scale into its slot. */
 inline void DrawEffect::UpdateSlotRotScale()
 {
@@ -36,12 +33,43 @@ inline void DrawEffect::PlaceSlotUnturned()
     slot.SetScaleUniform(scale);
 }
 
+/* The same two for a parent's `children[i]`, which the game reads again for
+ * each step: the pointer goes by reference. */
+static inline void DrawEffect_PlaceChild(DrawEffect *&child)
+{
+    child->slot.SetPositionFromVec(child->pos);
+    child->slot.SetRotationZ(child->rot.z);
+    child->slot.SetScaleUniform(child->scale);
+}
+static inline void DrawEffect_PlaceChildUnturned(DrawEffect *&child)
+{
+    child->slot.SetPositionFromVec(child->pos);
+    child->slot.SetScaleUniform(child->scale);
+}
+
+/* Moves the effect by its velocity. */
+inline void DrawEffect::Move()
+{
+    Vec3_Add_DestFirst(&pos, &pos, &vel);
+}
+
+/* The same for its place on what it sits on. */
+inline void DrawEffect::MoveOffset()
+{
+    Vec3_Add_DestFirst(&work.offset, &work.offset, &vel);
+}
+
 /* Hide the slot while the race is seen from `kart`'s driver seat (the
  * first-person view), show it otherwise. */
 inline void DrawEffect::HideInFirstPerson(struct KartDriver *kart)
 {
     if (kart->IsFirstPersonViewer()) slot.visible = 0;
     else slot.visible = 1;
+}
+
+inline void DrawEffect::HideInFirstPerson()
+{
+    HideInFirstPerson(work.driver);
 }
 
 /* Hide the effect's slot and give the effect back to the pool. */
@@ -122,7 +150,7 @@ inline void DrawEffect::FadeIn(float step)
  * where that kart stood last. */
 inline void DrawEffect::MoveWithKart(Vec &now, Vec &delta)
 {
-    Mtx44_GetTranslation_RowMajor(&now, work.driver->GetKartRootMtx());
+    work.driver->GetRootPosition(&now);
     Vec3_Subtract_DestFirst(&delta, &now, &work.offset);
     Vec3_Add_DestFirst(&pos, &pos, &delta);
     Vec3_Copy(&work.offset, &now);
@@ -153,7 +181,7 @@ static inline void DrawEffect_FreeTwoChildren(G *&group)
 /* Puts the piece at `work.offset` from its kart; `kart` receives where that is. */
 inline void DrawEffect::StandByKart(Vec &kart)
 {
-    Mtx44_GetTranslation_RowMajor(&kart, work.driver->GetKartRootMtx());
+    work.driver->GetRootPosition(&kart);
     Vec3_Add_DestFirst(&pos, &kart, &work.offset);
 }
 

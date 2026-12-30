@@ -1,8 +1,8 @@
 #ifndef GAME_CLNORMAL3D_H
 #define GAME_CLNORMAL3D_H
+#include "game/types/AnimRow.h"
 
 struct HSD_JObj;
-#include "game/types/AnimRow.h"
 struct Quat;
 struct Vec;
 

@@ -23,6 +23,13 @@ inline void ItemObject::ShowFadingIn()
     BeginFadeIn();
 }
 
+/* The same without starting the fade. */
+inline void ItemObject::ShowTransparent()
+{
+    sprite.SetMatrixSourceEnabled(1);
+    sprite.alpha = 0.0f;
+}
+
 /* Hide the sprite while the race is seen from `kart`'s driver seat (the
  * first-person view), show it otherwise. */
 inline void ItemObject::HideInFirstPerson(struct KartDriver *kart)

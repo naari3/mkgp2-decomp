@@ -56,7 +56,7 @@ void Item_Tick_Enraku(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_B_04_ENMAKU);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_Enraku_Held(self, w);
         break;
@@ -106,7 +106,7 @@ void Item_Tick_Enraku(ItemObject *self) {
             w->eff->SmokeCloud_DriveSubslots(jp, d, 0.0f);
         }
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* Held and flying states of the Enraku item. Sub-state 1 holds it on the
@@ -160,25 +160,19 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->velocity.y += -0.1f;
-        self->HomingScanAndSteer(&self->rotation.y, 1);
+        self->FallAndSteer();
         Angle_TurnBy(self->rotation.x, 20.0f);
         self->EaseScale(2.0f);
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
-            }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, &self->position, 0);
-            }
+            self->HitOrBlockedHere(w->driver, hit);
             self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, w->driver);
+            self->SayDeflected(w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

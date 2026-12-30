@@ -16,7 +16,7 @@ struct RaceContextArray {
     void PerFrameUpdate();
     int Free(int index);
     int AllocItem(int id, struct ItemObject *item, int ownerIndex, struct KartDriver *ownerKart);
-    int AllocDriver(int type, int id, float (*srcMtx)[3][4], struct KartDriver *ownerKart, int driverIndex);
+    int AllocDriver(int type, int id, float (*srcMtx)[4], struct KartDriver *ownerKart, int driverIndex);
     void ClearSlots();
 };
 

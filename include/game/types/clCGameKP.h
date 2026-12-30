@@ -33,7 +33,7 @@ struct clCGameKP : clCGame {
     unsigned char active;       /* 0x7C */
     unsigned char startSePlaying; /* 0x7D: SE 0x33 runs until the race starts */
     unsigned char demoMode;     /* 0x7E */
-    unsigned char defeated;     /* 0x7F */
+    bool defeated;              /* 0x7F */
     int demoFrame;              /* 0x80 */
     KPCourseData *course;       /* 0x84 */
     int lane;                   /* 0x88 */
@@ -54,5 +54,6 @@ struct clCGameKP : clCGame {
     clCGameKP();
 
     void DrawDefeat();
+    void MoveKart(float (*step)[4], const struct Vec &at);
 };
 #endif /* GAME_TYPES_CLCGAMEKP_H */

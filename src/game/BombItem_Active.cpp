@@ -55,7 +55,7 @@ void Item_Tick_Bomb(ItemObject *item) {
         work->active = 1;
         item->sprite.Init(ITEMMODEL_IT_O_05_BOM_HEI);
         item->sprite.flags = SPRITE_OWN_ANIM;
-        item->StartActiveWithPriority(3);
+        item->StartActiveWithPriority(ITEMPRI_MEDIUM);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Bomb_Active(item, (BombWork *)work);
@@ -83,10 +83,7 @@ void Item_Tick_Bomb(ItemObject *item) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (work->fx) {
-            ((ItemObject *)work->fx)->step = ITEM_STEP_RUN;
-        }
-        work->fx = 0;
+        DrawEffect_FinishAndClear(&work->fx);
         item->Dispose();
         return;
     }
@@ -95,7 +92,7 @@ void Item_Tick_Bomb(ItemObject *item) {
     item->sprite.TickAnim();
     JointByName_GetWorldPosition(&joint, &item->sprite, "item_effect_joint");
     work->fx->TipSparkPair_FollowItem(joint, item->scale, item->sprite.alpha);
-    ItemObject_TickTimers(work->timers);
+    Timers_Tick(work->timers);
 }
 
 /* Held and flying states of the bomb item. Sub-state 1 holds it in the
@@ -156,14 +153,14 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
+                self->SayBlocked(w->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, w->driver);
+                self->SayDeflected(w->driver);
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == ITEM_TOSS_FLY) {
                 w->homing = 0;

@@ -127,23 +127,31 @@ clCSSceneCourceAdj::~clCSSceneCourceAdj() {
     SpriteHandle_ResetAll();
 }
 
+static inline void RepeatUp(int &repeat) {
+    if (repeat < 0) {
+        repeat = 0;
+    } else if (++repeat > 20) {
+        repeat = 18;
+    }
+}
+
+static inline void RepeatDown(int &repeat) {
+    if (repeat > 0) {
+        repeat = 0;
+    } else if (--repeat < -20) {
+        repeat = -18;
+    }
+}
+
 /* The pedal and brake step to the next or previous of the 14 courses, one
  * per press, and load its model at offset 0. Otherwise the cancel button picks
  * the value and the wheel steps it once, then every third frame after 20
  * frames held. Then prints the values. */
 void clCSSceneCourceAdj::Update() {
     if (GetInputManager()->GetPlayer(0)->GetAccelerator() > 0.7f) {
-        if (g_adjCourseRepeat < 0) {
-            g_adjCourseRepeat = 0;
-        } else if (++g_adjCourseRepeat > 20) {
-            g_adjCourseRepeat = 18;
-        }
+        RepeatUp(g_adjCourseRepeat);
     } else if (GetInputManager()->GetPlayer(0)->GetBrake() > 0.7f) {
-        if (g_adjCourseRepeat > 0) {
-            g_adjCourseRepeat = 0;
-        } else if (--g_adjCourseRepeat < -20) {
-            g_adjCourseRepeat = -18;
-        }
+        RepeatDown(g_adjCourseRepeat);
     } else {
         g_adjCourseRepeat = 0;
     }
@@ -172,17 +180,9 @@ void clCSSceneCourceAdj::Update() {
     } else {
         float axis = GetInputManager()->GetPlayer(0)->GetSteering();
         if (axis > 0.2f) {
-            if (g_adjValueRepeat < 0) {
-                g_adjValueRepeat = 0;
-            } else if (++g_adjValueRepeat > 20) {
-                g_adjValueRepeat = 18;
-            }
+            RepeatUp(g_adjValueRepeat);
         } else if (axis < (-0.2f)) {
-            if (g_adjValueRepeat > 0) {
-                g_adjValueRepeat = 0;
-            } else if (--g_adjValueRepeat < -20) {
-                g_adjValueRepeat = -18;
-            }
+            RepeatDown(g_adjValueRepeat);
         } else {
             g_adjValueRepeat = 0;
         }

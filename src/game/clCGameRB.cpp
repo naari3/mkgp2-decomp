@@ -72,7 +72,6 @@
 #include "game/RaceSoundInline.h"
 #include "game/SafeDelete.h"
 #include "game/RaceBeginInline.h"
-extern "C" {
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
 struct RIRival {
@@ -98,7 +97,6 @@ struct RIRival {
     void Update();
     void Tactics();
 };
-} /* extern "C" */
 
 /* This unit's .rodata, 0x803580F8..0x8035C23E. */
 extern const Vec g_rivalRoute0a[207] = {
@@ -595,12 +593,8 @@ float g_rivalAiSpeedBase = 100.0f;
 float g_rivalAiSpeedRange = 100.0f;
 float g_rivalAiSteerFull = 1.0f;
 
-extern "C" {
-
 Vec g_rivalRunCamEye;
 Vec g_rivalRunCamInterest;
-
-} /* extern "C" */
 
 /* A path follower on lane 0 that searches for its waypoint first; Update
  * fills in the target, direction and end distance at once. */
@@ -627,7 +621,7 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
         car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, -1, 0, 0);
     }
     car->SetPosition(&pos);
-    (car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
+    car->GetDriver()->itemBus->OrMask(ITEMFX_UNHITTABLE);
     pathSlot = -1;
     pathSlot = path->RegisterCarObject(&pos.x, &pos.y, &pos.z, car, car->GetDriver(), -1);
     raceSlot = 0;
@@ -680,7 +674,7 @@ clCGameRB::clCGameRB() {
     active = 0;
     x35 = 0;
     finished = 0;
-    won = 0;
+    won = false;
     resultFrames = 0;
     const RIRivalInfo *course = (const RIRivalInfo *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
@@ -715,8 +709,7 @@ clCGameRB::clCGameRB() {
     hud->RegisterOverlay(HUD_UNUSED_17);
     hud->RegisterOverlay(HUD_UNUSED_18);
     hud->RegisterOverlay(HUD_UNUSED_14);
-    RaceGame_BeginWithCamera(scene);
-    g_raceTimeRemaining = MiniGame_GetTimerValue();
+    ChallengeGame_BeginTimed(scene);
     g_totalLaps = 1;
     PreloadRaceEffects();
     PreloadItemResources(ITEM_BANANA);
@@ -744,8 +737,7 @@ clCGameRB::~clCGameRB() {
     g_objCollChecker = 0;
     delete collision;
     ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     delete rival;
     ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
@@ -1043,6 +1035,14 @@ void RRPathFollower::Update(const Vec *pos) {
     Follow(pts, count - 1, pos, &rel);
 }
 
+/* Goes over to the lane's other route, from its start. */
+inline void RRPathFollower::NextRoute() {
+    if (++route >= 2) {
+        route = 0;
+    }
+    seg = 0;
+}
+
 /* Steers the rival toward its aim point, eases off in sharp turns, hops
  * into a drift above speed 80, drives the kart and moves the follower on
  * (to the next route after a warp zone). */
@@ -1122,21 +1122,17 @@ void RIRival::Update() {
         car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
     car->FrameUpdate(0);
-    (car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
+    car->GetDriver()->itemBus->OrMask(ITEMFX_UNHITTABLE);
     Mtx_GetTranslation(&pos, mtx);
     if (WarpDashMgr_GetInstance(0)->FindWarpZone(pos.x, pos.y, pos.z) != -1) {
-        RRPathFollower *follower = this->follower;
-        if (++follower->route >= 2) {
-            follower->route = 0;
-        }
-        follower->seg = 0;
+        follower->NextRoute();
     } else {
         follower->endDist = speed;
         follower->Update(&pos);
     }
 }
 
-/* The idle test is an inline helper: written in Update's body, its 0.1f is
+/* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameRB::Update() {
     int mine;
@@ -1167,7 +1163,7 @@ int clCGameRB::Update() {
         rival = this->rival->car->GetDriver()->lap;
         if (mine <= 0) {
             finished = 1;
-            won = 1;
+            won = true;
             car->GetDriver()->ResetOnGoal();
         } else if (rival <= 0) {
             finished = 1;

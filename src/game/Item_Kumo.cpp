@@ -40,7 +40,6 @@
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 #include "game/Lerp.h"
 
 /* The animations of the clouds' models. */
@@ -95,7 +94,7 @@ void Item_Tick_Kumo(ItemObject *self) {
             break;
         }
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_Kumo_HeldThrown(self, sub);
         break;
@@ -168,7 +167,7 @@ void Item_Tick_Kumo(ItemObject *self) {
             break;
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
@@ -197,7 +196,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->offset, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->offset);
                 break;
             }
             break;
@@ -217,8 +216,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             self->StartAnimAfter(KUMOANIM_FLY);
             break;
         case ITEM_CHASE_RUN:
-            self->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&self->position);
+            self->RunOn();
             break;
         }
         self->HomingScanAndSteer(&self->rotation.y, 0);
@@ -226,14 +224,12 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, hit);
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
-                Item_SayHeld(self, sub->driver);
+                self->SayHeld(sub->driver);
             }
             self->StrikeAndEnd(hit, &sub->target);
             if (hit == ITEMCOLL_HIT) {
@@ -245,7 +241,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             }
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
@@ -454,7 +450,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 
     Vec kartPos;
-    Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&kartPos);
     Vec offset = { 0.0f, 25.0f, 5.0f };
     Vec *camera = &g_drawEffectCamera.eye;
     Vec2_RotateY(&offset, &offset, Vec3_HorizontalYawTo(&kartPos, camera));

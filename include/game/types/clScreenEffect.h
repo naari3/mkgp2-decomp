@@ -1,5 +1,11 @@
 #ifndef GAME_TYPES_CLSCREENEFFECT_H
 #define GAME_TYPES_CLSCREENEFFECT_H
+#include <memory>
+#include "game/clNormal3D.h"
+#include "game/types/HSD_JObj.h"
+#include "game/TransitionEffectMembers.h"
+#include "game/types/GXStateSaver.h"
+#include "game/types/teSingleton.h"
 
 /* clScreenEffect (RTTI "clScreenEffect", a teSingleton<clScreenEffect>): the
  * screen transitions (fade, iris, shake, flash, quad, roulette). Defined in
@@ -21,10 +27,6 @@ struct TransitionFlash {
     unsigned char Tick();
 };
 struct TransitionQuad { unsigned char active; float r, g, b, alpha; };
-
-extern "C++" {
-#include <memory>
-}
 
 /* The owned types derive from the plain ones above
  * (tried 12-28 and 12-29: one class each with the constructor in it, with
@@ -54,10 +56,6 @@ struct TransitionQuadInit : TransitionQuad {
     TransitionQuadInit() { active = 0; }
     ~TransitionQuadInit() {}
 };
-#include "game/clNormal3D.h"
-#include "game/types/HSD_JObj.h"
-#include "game/TransitionEffectMembers.h"
-#include "game/types/GXStateSaver.h"
 struct TransitionRoulette {
     std::auto_ptr<clNormal3D> model;
     float remaining, speed, fade;
@@ -76,7 +74,6 @@ struct TransitionRoulette {
 
     void Draw();
 };
-#include "game/types/teSingleton.h"
 class clScreenEffect : public teSingleton<clScreenEffect> {
 public:
     std::auto_ptr<TransitionFadeInit> fade;

@@ -10,13 +10,12 @@
 #include "game/sprite/Sprite.h"
 #include "game/types/operator_new.h"
 #include "game/SafeDelete.h"
+#include "game/sprite/OptionalSprite.h"
 
 /* The roulette animation; its parameter is the item shown. */
 enum { ITEM_DISPLAY_ANIM = SPR_ANI_TITLE_FONT_START };
 
-extern "C" {
 ItemDisplay *g_pItemDisplay;
-}
 
 inline ItemDisplay::ItemDisplay() : sprite(0), state(STATE_IDLE), styleId(4), currentItemId(0), pendingItemId(-1) {}
 
@@ -62,15 +61,11 @@ void ItemDisplay::Update() {
         }
         break;
     }
-    if (sprite != 0) {
-        sprite->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(sprite);
 }
 
 void ItemDisplay::Draw() {
-    if (sprite != 0) {
-        sprite->Draw();
-    }
+    DrawSprite(sprite);
 }
 
 /* Opens the roulette on item, or keeps the item for later while the window

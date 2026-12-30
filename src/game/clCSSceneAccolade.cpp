@@ -63,6 +63,7 @@
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 #include "game/types/ItemHolders.h"
+#include "game/sprite/OptionalSprite.h"
 extern "C" {
 /* the C++ runtime's array destructor helper (no header on the game units' path) */
 extern const char *g_accoladeWinnerText[4];
@@ -939,9 +940,7 @@ void clCSSceneAccolade::Update() {
     }
     platform->Update();
     confetti->Update();
-    if (itemFader != 0) {
-        itemFader->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(itemFader);
     if (state <= STATE_TITLE_SCENE_HOLD && state >= STATE_PRIZE_IN && titleChanged == 1 && titleEarned == 0 && cupCleared == 0 &&
         !clSound::isActive(SE_FANFARE) && !clSound::isStreamPlaying(BGM_SYS_SLT)) {
         clSound::playBgm(BGM_SYS_SLT);
@@ -1026,9 +1025,7 @@ void clCSSceneAccolade::Draw()
             coinPanel->Draw();
             coinPanel->Render();
         }
-        if (itemFader != 0) {
-            itemFader->Draw();
-        }
+        DrawSprite(itemFader);
         for (int i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);
         }

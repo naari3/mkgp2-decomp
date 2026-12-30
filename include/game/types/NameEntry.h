@@ -5,12 +5,15 @@
 
 /* The name entry screen's types: its keys, the name being typed and the
  * screen itself (game/clFlowCard.cpp has the members, in
- * game/flowcard/name_entry.hpp; clCSSceneAccoladeTA.cpp creates one).
- * Declare before including: OwnedSprite (std::auto_ptr<Sprite>), FadeObj
- * (nsMenuUtil::clMenuNode), and for the inline destructor SetInput,
- * g_timerDisp and SetRumbleOutput. */
+ * game/flowcard/name_entry.hpp; clCSSceneAccoladeTA.cpp creates one). */
 #include "game/types/KeyBoard.h"
 #include "game/singleton/TimerDisp.h"
+#include "game/types/OwnedSprite.h"
+#include "game/types/clMenuNode.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+#include "game/Rumble.h"
+typedef nsMenuUtil::clMenuNode FadeObj;
 
 /* One key of the name entry keyboard (0x20). */
 struct NameKey {

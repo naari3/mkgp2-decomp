@@ -216,12 +216,16 @@ Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY,
     g_liveSpriteCount++;
 }
 
-Sprite::~Sprite() {
+static inline void FreeAnimData(struct SpriteAnimData *&data, const char *&name) {
     if (data != 0) {
         SpriteAnimData_Free(data);
         data = 0;
         name = 0;
     }
+}
+
+Sprite::~Sprite() {
+    FreeAnimData(data, name);
     g_liveSpriteCount--;
 }
 
@@ -284,11 +288,7 @@ int Sprite::Release() {
 
 /* Load in place of the animation already loaded. */
 void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
-    if (data != 0) {
-        SpriteAnimData_Free(data);
-        data = 0;
-        name = 0;
-    }
+    FreeAnimData(data, name);
     if (data == 0 && id < SPR_COUNT) {
         name = g_spriteAnimNames[Remap_(id)];
         if (name != 0) {

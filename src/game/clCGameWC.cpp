@@ -3,6 +3,7 @@
  * round, through a field of bananas to the goal line before time runs out.
  * The class's RTTI is emitted here. */
 #include "game/DegToRad.h"
+#include "game/ChallengeDrive.h"
 #include "game/types/ItemObject.h"
 #include "game/MtxTranslationInline.h"
 #include "game/DrawManagerFrame.h"
@@ -68,14 +69,11 @@
 struct RaceSound;
 extern RaceSound *g_raceSound;
 
-extern "C" {
-
 extern const Vec2 g_reverseStartQuad[4] = {
     {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f}
 };
 Vec g_reverseChallengeCamEye;
 Vec g_reverseChallengeCamInterest;
-}
 
 /* The edges of g_reverseStartQuad, each from its corner to the next. */
 struct RCQuadEdges {
@@ -127,13 +125,10 @@ clCGameWC::clCGameWC() {
     SetPlayerCarObject(car);
     ChallengeGame_CreateCameras(lakitu, scene, goalCam, 0.0f);
     ChallengeGame_FinishView(&scene, &hud);
-    RaceGame_BeginWithCamera(scene);
-    g_raceTimeRemaining = MiniGame_GetTimerValue();
-    PreloadEffectResources(FXSET_CUP_MR);
-    PreloadRaceEffects();
+    ChallengeGame_BeginWithEffects(scene, FXSET_CUP_MR);
     started = 0;
     finished = 0;
-    cleared = 0;
+    cleared = false;
     resultFrame = 0;
     x48 = 0;
     banana = new BananaField(IsUraCourseFromSubMode());
@@ -152,7 +147,7 @@ clCGameWC::clCGameWC() {
  * a banana of the field hits it as an ITEM_BANANA would; the goal line or the
  * end of time ends it and pays coins for the time taken. Same frame as
  * clCGameYI::Update. */
-/* The idle test is an inline helper: written in Update's body, its 0.1f is
+/* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameWC::Update() {
     ItemObject info;
@@ -169,7 +164,6 @@ int clCGameWC::Update() {
     float brake;
     float steer;
     float a;
-    bool holding;
 
     if (started == 0) {
         started = 1;
@@ -185,14 +179,10 @@ int clCGameWC::Update() {
         accel = a;
         brake = input->GetBrake();
         steer = input->GetSteering();
-        holding = false;
-        if (Input_IsIdle(a, brake) && IsRaceStarted()) {
-            holding = true;
-        }
-        if (HandleBrakeInput(holding) == 1) {
+        if (HandleBrakeInput(Challenge_HoldsBrake(a, brake)) == 1) {
             accel = 1.0f;
         }
-        Mtx44_GetTranslation_RowMajor(&pos, car->GetDriver()->GetKartRootMtx());
+        car->GetDriver()->GetRootPosition(&pos);
         if (RC_InsideStartQuad(&pos, *edges) == 1) {
             int yaw = car->movement->yaw;
             if (yaw < 0) {
@@ -214,7 +204,7 @@ int clCGameWC::Update() {
         scene->GetEyePosition(&eye);
         scene->GetInterest(&at);
         Vec3_Subtract_DestFirst(&dir, &at, &eye);
-        Mtx44_GetTranslation_RowMajor(&kartPos, car->GetDriver()->GetKartRootMtx());
+        car->GetDriver()->GetRootPosition(&kartPos);
         Vec3_Subtract_DestFirst(&off, &eye, &kartPos);
         Vec2_RotateY(&off, &off, DEG_TO_RAD(180.0f));
         Vec3_Add_DestFirst(&eye, &kartPos, &off);
@@ -226,7 +216,7 @@ int clCGameWC::Update() {
         Challenge_RollPastGoal(car, 0.5f, goalCam, scene);
     }
     Challenge_UpdateSurroundings(lakitu, environment);
-    float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
+    float(*m)[4] = car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&cur, m);
     PSVECSubtract(&cur, &prevPos, &delta);
     prevPos = cur;
@@ -239,9 +229,9 @@ int clCGameWC::Update() {
             &info);
     }
     if (finished == 0) {
-        Mtx44_GetTranslation_RowMajor(&p, car->GetDriver()->GetKartRootMtx());
+        car->GetDriver()->GetRootPosition(&p);
         if (dirLine->IsPassed(&p)) {
-            cleared = 1;
+            cleared = true;
             finished = 1;
             car->GetDriver()->ResetOnGoal();
         }
@@ -262,7 +252,7 @@ int clCGameWC::Update() {
             int t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             int coins = 0;
             CoinTable *tbl = MiniGame_GetCoinTable();
-            if (tbl != 0 && cleared == 1) {
+            if (tbl != 0 && cleared == true) {
                 for (int i = 0; tbl->steps[i].coins > 0; i++) {
                     if (t <= tbl->steps[i].threshold) {
                         coins = tbl->steps[i].coins;
@@ -307,8 +297,7 @@ clCGameWC::~clCGameWC() {
     SAFE_DELETE(g_raceSound);
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
-    SetPlayerCarObject(0);
-    delete car;
+    ChallengeGame_DeleteKart(car);
     ChallengeGame_DeleteCourse(environment, lights, shadow);
     delete hud;
     if (dirLine) {

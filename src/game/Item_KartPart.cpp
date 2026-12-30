@@ -1,6 +1,7 @@
 /* 0x80103144..0x801046C4: the thrown kart parts (ITEM_KAKUKAKU_TIYA,
  * ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE), which break into six pieces. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -34,7 +35,6 @@
 #include "game/ItemTicks.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
 /* The animations of the kart parts' models. */
@@ -91,7 +91,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         w->applyTransform = 1;
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->hitPriority = 2;
+        self->hitPriority = ITEMPRI_LIGHT;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
         w->fx = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
@@ -163,11 +163,7 @@ void Item_Tick_KartPart(ItemObject *self) {
                 }
             }
         }
-        Mtx_TransposeToMtx44(mA, self->sprite.matrix);
-        Matrix4_Identity(mB);
-        Mtx44_Scale_PerAxis(mB, mB, scale[0], scale[1], scale[2]);
-        Matrix4_Multiply(mA, mB, mA);
-        self->sprite.SetMatrix(mA);
+        self->Stretch(mA, mB, scale);
     }
     self->sprite.TickAnim();
     Vec jp;
@@ -198,7 +194,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         }
     }
     w->fx2->GlowTrail_FollowItem(jp, self->scale, self->sprite.alpha);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* In the hand until thrown or dropped, then rolls at its target and turns
@@ -237,7 +233,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 self->SetState(ITEM_STATE_DONE);
                 break;
             default:
-                KartDriver_GetJointPosition(&w->anchor, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->anchor);
                 break;
             }
             break;
@@ -262,8 +258,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             }
             break;
         case ITEM_CHASE_RUN:
-            self->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&self->position);
+            self->RunOn();
             break;
         }
         self->HomingScanAndSteer(&self->rotation.y, 0);
@@ -271,16 +266,14 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
-            }
+            self->SayIfBlocked(w, hit);
             self->EndHit(&w->target, &w->bounces, hit);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, w->driver);
+            self->SayDeflected(w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
@@ -418,7 +411,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&p, w->target->GetKartRootMtx());
+    w->target->GetRootPosition(&p);
     Vec3_Add_DestFirst(&self->position, &p, &w->offset);
     self->EaseScale(2.0f);
 }

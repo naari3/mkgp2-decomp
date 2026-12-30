@@ -1,6 +1,9 @@
 #ifndef GAME_TYPES_KARTDRIVER_H
 #define GAME_TYPES_KARTDRIVER_H
 
+#include "game/types/Vec.h"
+#include "game/MathLib.h"
+
 struct HomingMarker;
 struct ISESlot;
 struct ItemUseStats;
@@ -128,8 +131,8 @@ struct KartDriver {
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
     /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
     /* 0x2A4 */ int holdPose;  /* enum KartHoldPose (KartAnimId.h): how the held item is held, an offset into the KartAnimId groups */
-    /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
-    /* 0x2A9 */ signed char lastFace;  /* -1 at Init */
+    /* 0x2A8 */ signed char handPose;  /* HANDPOSE_*: which of the hand joints is shown */
+    /* 0x2A9 */ signed char lastHandPose;  /* -1 at Init */
     /* 0x2AC */ int participantIndex;
     /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartDriver::CanReceiveItem refuses every item */
     /* 0x2B1 */ unsigned char noItems;
@@ -159,7 +162,7 @@ struct KartDriver {
     /* 0x328 */ float bodyRestY;  /* the body joint's Y translation after Init (joint 9) */
     /* 0x32C */ struct RearTargetPicker *targetPicker;
     /* 0x330 */ unsigned char pad_330[0x8];
-    /* 0x338 */ float velocity[3];
+    /* 0x338 */ Vec velocity;
     /* 0x344 */ struct ItemUseStats *itemStats;
     /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_Master_Update pops the boost charge icon and clears it */
     /* 0x34A */ unsigned short playerName[6];  /* from PlayerData or the peer's info; copied into the rank slot */
@@ -175,7 +178,7 @@ struct KartDriver {
     /* 0x37C */ float animStep;  /* set with dt by the jump gauge, reset to 1 on landing */
     /* 0x380 */ struct clRubStar *rubStar;
     /* start is the start matrix. */
-    KartDriver(int disp, int chara, void *start, int slot, int a22C, int kartType);
+    KartDriver(int disp, int chara, float (*matrix)[4], int slot, int a22C, int kartType);
     KartDriver();
     void Init();  /* clears the members */
     ~KartDriver();
@@ -262,6 +265,13 @@ struct KartDriver {
     int SetWheelTranslateY(int index, float y);
     int ReactSideHit(int anim, const float &speed, const float &blendIn, const float &blendOut, const float &weight);
     float (*GetKartRootMtx())[4];
+    /* Where the kart is: the translation of its root matrix. */
+    void GetRootPosition(struct Vec *out) { Mtx44_GetTranslation_RowMajor(out, GetKartRootMtx()); }
+    /* The root matrix in the row order of the item and effect code. */
+    void GetRootMatrix44(float (*out)[4]) { Mtx_TransposeToMtx44(out, GetKartRootMtx()); }
+    /* The same two for a joint of the kart or its driver (KARTJOINT_*). */
+    void GetJointTranslation(int joint, struct Vec *out) { Mtx44_GetTranslation_RowMajor(out, GetJointByIdx(joint)); }
+    void GetJointMatrix44(int joint, float (*out)[4]) { Mtx_TransposeToMtx44(out, GetJointByIdx(joint)); }
     int SetUniformScale_4Wheels(float s);
     int SetRightTireStage(int value);
     int SetLeftTireStage(int value);
@@ -284,6 +294,8 @@ struct KartDriver {
     int GetMaskVariant();
     void RecordItemHit(int item, int modelIndex);
     void TickStage(float hit, float rearm);
+    void SpendUse();
+    void EnterRace(int id, int characterId, float (*matrix)[4], int slot);
     void FindSpecialJoints(int characterId, int kartType);
     void FindBaseJoints(int characterId);
     void FindHandJoints(int characterId);
@@ -297,7 +309,7 @@ struct KartDriver {
     inline void StopItemSound(); /* KartItem.cpp */
     int EffectsEnabled();
     unsigned char InFirstPersonView();
-    unsigned char IsFirstPersonViewer();
+    bool IsFirstPersonViewer();
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

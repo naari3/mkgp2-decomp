@@ -8,6 +8,7 @@
  * (Item_DokuKinoko_ReboundOrCarry); an item, a wall, a fall or the end of
  * its time make it fall and fade; pushed, it circles the pusher. */
 
+#include "game/ItemLaunchInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -37,7 +38,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
@@ -63,7 +63,7 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_F_00_DASH_KINOKO);
             break;
         }
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         Item_DokuKinoko_Active(self, sub);
@@ -102,7 +102,7 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Held, then thrown (ITEM_LAUNCH_RELEASE) or taken away
@@ -130,20 +130,17 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.SetMatrixSourceEnabled(1);
             sub->child = ItemObject_AllocItemSetEffect();
             self->BeginFadeIn();
-            self->subStep += 1;
+            self->subStep++;
             /* fallthrough */
         case ITEM_STEP_RUN:
             self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, 0.5f, DEG_TO_RAD(165.0f), 1.0f);
             self->HideInFirstPerson(sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                self->sprite.SetMatrixSourceEnabled(0);
+                self->LetGo(&sub->launch);
                 Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
-                self->step += 1;
-                self->subStep = 0;
+                self->NextStep();
                 return;
             case ITEM_LAUNCH_DISCARD:
                 sub->launch = 0;
@@ -151,7 +148,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
                 self->Finish();
                 return;
             }
-            KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
             break;
         }
         break;
@@ -172,8 +169,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         Angle_TurnBy(self->rotation.x, 20.0f);
         switch (self->kind) {
         case ITEM_DOKU_KINOKO:
-            self->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&self->position.x);
+            self->RunOn();
             break;
         case ITEM_GENKAKU_KINOKO:
             self->HomingScanAndSteer(&self->rotation.y, 1);
@@ -185,7 +181,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             scaleF = speedCap * ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f);
             if (sub->homing != 0) {
                 Vec kartPos;
-                Mtx44_GetTranslation_RowMajor(&kartPos, sub->homing->GetKartRootMtx());
+                sub->homing->GetRootPosition(&kartPos);
                 Vec relPos = { 0.0f, 0.0f, 0.0f };
                 relPos.x = kartPos.x - self->position.x;
                 relPos.z = kartPos.z - self->position.z;
@@ -201,13 +197,13 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         int collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             self->EndKartHit(sub, collision);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
@@ -236,7 +232,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
         if (self->CheckWallCollision(&wallResult) != 0) {
             self->HitOff();
             Item_BounceOffWall(0.2f, 2.0f, self, wallResult, SE_ITEM_HIT, HITFX_MEDIUM);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
             self->React(ITEM_REACT_WALL);
             return;
         }
@@ -275,7 +271,7 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
         if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }
-        self->step += 1;
+        self->step++;
         break;
     case ITEM_STEP_RUN:
         break;
@@ -315,11 +311,11 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
 void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
 
-    Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&kartPos);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
-        self->step += 1;
+        self->step++;
         /* fallthrough */
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
@@ -338,7 +334,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
             sub->anchor.x *= 0.2f;
             sub->anchor.z *= 0.2f;
             sub->timers[0] = 10;
-            self->subStep += 1;
+            self->subStep++;
             break;
         case ITEM_STEP_RUN:
             break;

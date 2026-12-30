@@ -50,8 +50,6 @@
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 #include "game/BazookaBlastCurves.h"
 
 /* The effect callbacks of this file, in the order they are first named. */
@@ -203,14 +201,6 @@ FlameCurve g_subFlameCurves[2] = {
 };
 Vec g_kartTrailScale = { 1.0f, 0.6f, 1.0f };
 
-static inline void KartFx_Release(DrawEffect **effect, int finished)
-{
-    if (*effect != 0) {
-        (*effect)->finished = finished;
-    }
-    *effect = 0;
-}
-
 /* DrawEffect::finished of the tyre mark effects. */
 enum TireMarkEnd {
     TIREMARK_DETACH = 1, /* the ground changed: leave the last piece behind */
@@ -279,18 +269,13 @@ static inline int KartFx_GetCharacter(KartDriver *driver)
             return -1;
         }
     }
-    int character = driver->chara;
-    if (character < 0 || character >= 15) {
+    if (driver->chara < 0 || driver->chara >= 15) {
         return -1;
     }
-    return character;
+    return driver->chara;
 }
 
 extern const Vec g_driftSparkColor;
-
-inline int DrawEffect::GetDoneFlag() {
-    return slot.state;
-}
 
 /* Interpolates between keys i and i + 1 when t lies between them. */
 inline void FlameCurve::Segment(int i, float t, float *out) {
@@ -364,7 +349,7 @@ inline void DrawEffect::ChainLink(DrawEffect *prev)
     }
 }
 
-extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
+extern void EffectVfx_KartChildAttached_RenderHook(void *arg);
 
 extern const float g_starAuraCharScales[];
 
@@ -389,7 +374,7 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
  * of the kart effect controller (KartFxState). The timer only enables the
  * star variant; a zero timer does not clear it. */
 
-void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
+void EffectVfx_KartChild_SetRotQuatAndRender(void *arg);
 
 /* Queues the slot for sorted drawing at its position unless it is masked
  * (flag 2) or invisible. */
@@ -399,18 +384,18 @@ inline void VfxSlot::RenderIfUnmasked() {
         Vec position;
         if (alpha <= 0.0f) return;
         slot->GetPosition(&position.x);
-        clDrawManager *manager = teSingleton<clDrawManager>::GetInstance();
-        manager->AddSorted_DepthRange((void (*)(void *))EffectVfx_KartChild_SetRotQuatAndRender,
+        teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(EffectVfx_KartChild_SetRotQuatAndRender,
                                        this, position.x, position.y, position.z, 0.0f);
         break;
     }
     }
 }
 
-void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
+void EffectVfx_KartChildAttached_RenderHook(void *arg);
 
-void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self)
+void EffectVfx_KartChild_SetRotQuatAndRender(void *arg)
 {
+    VfxSlot *self = (VfxSlot *)arg;
     cLNormal3DWrap_Slot *slot = self->slot;
     slot->SetColor(self->color.x, self->color.y, self->color.z, self->alpha);
     slot->Render();
@@ -418,11 +403,21 @@ void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self)
 
 /* Draw hook of a VfxSlot attached to a kart child: queue it for sorted
  * drawing unless it is hidden. */
-void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
+void EffectVfx_KartChildAttached_RenderHook(void *arg)
 {
+    VfxSlot *self = (VfxSlot *)arg;
     if (!self->slot) return;
     if (!self->visible) return;
     self->RenderIfUnmasked();
+}
+
+/* Spawns the effect of one side (variant) for the kart. */
+static inline void SpawnSide(DrawEffectCallback callback, KartFxState *fx, unsigned char side) {
+    DrawEffect *effect = DrawEffect_SpawnDirect(callback);
+    if (effect) {
+        effect->variant = side;
+        effect->work.driver = fx->kart;
+    }
 }
 
 /* While dashFx is on (KartVisual::SetDashFx: a speed boost, a warp run, a
@@ -462,11 +457,7 @@ void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active)
     }
     if (active && edge) {
         for (int i = 0; i < 2; ++i) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_BazookaBlast_Update);
-            if (effect) {
-                effect->variant = (unsigned char)i;
-                effect->work.driver = fx->kart;
-            }
+            SpawnSide(KartFx_BazookaBlast_Update, fx, i);
         }
     }
 }
@@ -475,9 +466,9 @@ void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active)
 static inline void KartFx_ReadMuffler(DrawEffect *self, float (*root)[4], Vec &trans)
 {
     if (self->variant == DRAWFXSIDE_LEFT) {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetJointByIdx(KARTJOINT_MUFFLER_L));
+        self->work.driver->GetJointMatrix44(KARTJOINT_MUFFLER_L, root);
     } else {
-        Mtx_TransposeToMtx44(root, self->work.driver->GetJointByIdx(KARTJOINT_MUFFLER_R));
+        self->work.driver->GetJointMatrix44(KARTJOINT_MUFFLER_R, root);
     }
     Mtx44_GetTranslation_ColMajor(&trans, root);
 }
@@ -536,12 +527,12 @@ void KartFx_TipFire_Update(DrawEffect *self)
     } else {
         self->slot.alpha = self->scale;
     }
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
     self->scale = self->work.aura.size * self->work.aura.charScale;
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* Grains (FXMODEL_CH_A_02_TUBU) from a muffler. Normal grains fly out
@@ -617,7 +608,7 @@ void KartFx_Tubu_Update(DrawEffect *self)
         break;
     }
 
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     self->vel.y -= 0.015f;
     Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
     Mtx44_Inverse_GaussJordan(inv, g_drawEffectCamera.world);
@@ -636,8 +627,8 @@ void KartFx_Tubu_Update(DrawEffect *self)
             self->slot.visible = 1;
         }
     }
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* A bazooka blast made of three child effects (FXMODEL_BAZOOKA_FLASH, _EXP_S
@@ -682,9 +673,9 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
     }
 
     if (self->variant == DRAWFXSIDE_LEFT) {
-        KartDriver_GetJointPosition(&self->pos, ext->driver, KARTJOINT_MUFFLER_L);
+        ext->driver->GetJointTranslation(KARTJOINT_MUFFLER_L, &self->pos);
     } else {
-        KartDriver_GetJointPosition(&self->pos, ext->driver, KARTJOINT_MUFFLER_R);
+        ext->driver->GetJointTranslation(KARTJOINT_MUFFLER_R, &self->pos);
     }
     self->HideInFirstPerson(ext->driver);
 
@@ -708,8 +699,7 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
                 ext->children[i]->slot.alpha = 0.0f;
             }
             ext->children[i]->slot.visible = self->slot.visible;
-            ext->children[i]->slot.SetPositionFromVec(ext->children[i]->pos);
-            ext->children[i]->slot.SetScaleUniform(ext->children[i]->scale);
+            DrawEffect_PlaceChildUnturned(ext->children[i]);
         }
     }
 }
@@ -733,7 +723,7 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (strength < 0.1f) return;
     signed char kind = 0;
     if (fx->terrain[0] == fx->terrain[1]) kind = fx->terrain[0];
-    KartDriver_ReadMatrix(base, fx->kart);
+    fx->kart->GetRootMatrix44(base);
     Mtx44_GetTranslation_ColMajor(&position, base);
     switch (kind) {
     case TERRAIN_ROAD: case TERRAIN_SAND: case TERRAIN_MUD:
@@ -806,7 +796,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
     Vec side;
     Vec pos;
 
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
     Mtx44_GetTranslation_ColMajor(&trans, root);
 
     switch (self->state) {
@@ -877,20 +867,20 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
             self->vel.y *= 2.0f;
         }
         self->scale += 0.1f;
-        self->rot.z = Angle_Wrap(self->rot.z + self->work.driftRing.spin);
+        Angle_Turn(self->rot.z, self->work.driftRing.spin);
         self->vel.x *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.z *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.y *= 0.9f * (1.0f - self->work.driftRing.squash);
-        Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+        self->MoveOffset();
         Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
         self->slot.SetPositionFromVec(self->pos);
         self->slot.SetRotationZ(self->rot.z);
         self->slot.SetScaleVec3(self->scale, self->scale, self->scale);
-        self->HideInFirstPerson(self->work.driver);
+        self->HideInFirstPerson();
     } else {
         self->slot.visible = 0;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A water drop (FXMODEL_TIP_WATER1/2) placed behind the kart around yaw
@@ -902,7 +892,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     Vec origin;
     float yaw;
 
-    KartDriver_ReadMatrix(kart, self->work.driver);
+    self->work.driver->GetRootMatrix44(kart);
     Mtx44_GetTranslation_ColMajor(&origin, kart);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -932,11 +922,11 @@ void KartFx_WaterTip_Update(DrawEffect *self)
         }
     }
     self->vel.y -= 0.09f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     Vec3_Add_DestFirst(&self->pos, &origin, &self->work.offset);
     self->PlaceSlotUnturned();
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* A ripple (FXMODEL_PLATE_WATERRING) under a kart in water: it spreads at
@@ -966,13 +956,13 @@ void KartFx_WaterRing_Update(DrawEffect *self)
     }
     self->work.swell.grow += self->work.swell.rate;
     self->scale = self->work.swell.base * self->work.swell.grow;
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
     Matrix4_Identity(local);
     Mtx44_Scale_Uniform(self->scale, local, local);
     Matrix4_PreMultiplyTranslation(0.0f, 2.0f, 0.0f, local, local);
     Matrix4_Multiply(root, local, root);
     FollowMatrix(self, root);
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* The kart effect controller (KartFxState) spawns the smoke, tyre marks,
@@ -1063,11 +1053,7 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (active) {
         for (int side = 0; side < 2; ++side) {
             if (fx->terrain[side] == TERRAIN_MUD_SPLASH && 2.0f <= fx->speed && !fx->mudCooldown) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Mud_Update);
-                if (effect) {
-                    effect->variant = (unsigned char)side;
-                    effect->work.driver = fx->kart;
-                }
+                SpawnSide(KartFx_Mud_Update, fx, side);
                 fx->mudCooldown = 3;
             }
         }
@@ -1143,7 +1129,7 @@ void KartFx_Smoke_Update(DrawEffect *self)
     Vec pos;
 
     if (self->work.driver != 0) {
-        KartDriver_ReadMatrix(root, self->work.driver);
+        self->work.driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&kartPos, root, g_smokeSparkOffset);
     }
 
@@ -1205,14 +1191,14 @@ void KartFx_Smoke_Update(DrawEffect *self)
     }
 
     self->scale = self->work.smokeSpark.grow * self->work.smokeSpark.size;
-    if ((int)self->work.spray.ground != TERRAIN_MUD) {
+    if (self->work.spray.ground != TERRAIN_MUD) {
         self->slot.alpha = 0.5f * self->work.smokeSpark.alpha;
     } else if (self->work.driver == 0) {
         self->slot.alpha = 0.8f * self->work.smokeSpark.alpha;
     } else {
         self->slot.alpha = 0.8f * self->work.smokeSpark.alpha;
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlotUnturned();
 }
 
@@ -1236,16 +1222,16 @@ void KartFx_TireMark_Update(DrawEffect *self)
     if (self->work.tireMark.place == 0) {
         switch (self->variant) {
         case 0:
-            Mtx_TransposeToMtx44(m, c->driver->GetJointByIdx(KARTJOINT_GROUND_RL));
+            c->driver->GetJointMatrix44(KARTJOINT_GROUND_RL, m);
             break;
         case 1:
-            Mtx_TransposeToMtx44(m, c->driver->GetJointByIdx(KARTJOINT_GROUND_RR));
+            c->driver->GetJointMatrix44(KARTJOINT_GROUND_RR, m);
             break;
         case 2:
-            Mtx_TransposeToMtx44(m, c->driver->GetJointByIdx(KARTJOINT_GROUND_FL));
+            c->driver->GetJointMatrix44(KARTJOINT_GROUND_FL, m);
             break;
         case 3:
-            Mtx_TransposeToMtx44(m, c->driver->GetJointByIdx(KARTJOINT_GROUND_FR));
+            c->driver->GetJointMatrix44(KARTJOINT_GROUND_FR, m);
             break;
         }
         float groundY;
@@ -1275,7 +1261,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
         if (c->tireMark.place == 5) {
             self->slot.flags++;
         }
-        self->slot.draw = (void (*)(VfxSlot *))TireSprite_Queue;
+        self->slot.draw = TireSprite_Queue;
         self->slot.alpha = 0.8f;
         self->slot.visible = 0;
         c->tireMark.drawn = 0;
@@ -1370,10 +1356,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
             }
             if (self->slot.alpha < 0.0f) {
                 for (i = 0; i < 5; i++) {
-                    if (c->children[i] != 0) {
-                        c->children[i]->Free();
-                    }
-                    c->children[i] = 0;
+                    DrawEffect_FreeIfAny(&c->children[i]);
                 }
                 self->Free();
                 return;
@@ -1469,7 +1452,7 @@ void KartFx_SideWater_Update(DrawEffect *self)
     Float_StepDown(&self->work.flame.height, 0.3f, 0.0f);
     if (self->work.flame.height) {
         self->slot.visible = 1;
-        self->HideInFirstPerson(self->work.driver);
+        self->HideInFirstPerson();
     } else {
         self->slot.visible = 0;
     }
@@ -1484,7 +1467,7 @@ void KartFx_SideWater_Update(DrawEffect *self)
             self->slot.visible = 0;
             return;
         }
-        KartDriver_ReadMatrix(root, self->work.driver);
+        self->work.driver->GetRootMatrix44(root);
         Matrix4_Identity(scale);
         Mtx44_Scale_PerAxis(scale, scale, 1.0f, height * self->work.flame.height, 1.0f);
         Matrix4_Multiply(root, scale, root);
@@ -1502,7 +1485,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
     float kart[4][4];
     Vec origin;
 
-    KartDriver_ReadMatrix(kart, self->work.driver);
+    self->work.driver->GetRootMatrix44(kart);
     Mtx44_GetTranslation_ColMajor(&origin, kart);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1526,7 +1509,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
         }
         self->work.swell.grow += self->work.swell.rate;
         self->scale = self->work.swell.base * self->work.swell.grow;
-        Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+        self->MoveOffset();
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(self->scale, m, m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 5.0f, m, m);
@@ -1538,7 +1521,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
         break;
     }
 
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* Mud (FXMODEL_DORO_L/_S) or, for the type-4 variant, water drops
@@ -1554,31 +1537,31 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
 
     if (!self->work.spray.fromTire) {
         if (self->variant == DRAWFXSIDE_LEFT) {
-            KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_GROUND_RL);
+            self->work.driver->GetJointTranslation(KARTJOINT_GROUND_RL, &joint);
         } else {
-            KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_GROUND_RR);
+            self->work.driver->GetJointTranslation(KARTJOINT_GROUND_RR, &joint);
         }
     } else if (self->variant == DRAWFXSIDE_LEFT) {
-        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_TIRE_RL);
+        self->work.driver->GetJointTranslation(KARTJOINT_TIRE_RL, &joint);
     } else {
-        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_TIRE_RR);
+        self->work.driver->GetJointTranslation(KARTJOINT_TIRE_RR, &joint);
     }
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->BindEither(FXMODEL_TIP_WATER1, FXMODEL_TIP_WATER2);
         } else {
             self->BindEither(FXMODEL_DORO_S, FXMODEL_DORO_L);
         }
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.8f;
         }
         self->work.spark.size = Rand_RangeFloat(0.6f, 1.4f);
         self->work.spark.life = 1.0f;
-        switch ((int)(unsigned char)self->slot.resource) {
+        switch ((unsigned char)self->slot.resource) {
         case FXMODEL_TIP_WATER1:
             self->work.spark.size *= 0.4f;
             break;
@@ -1592,10 +1575,10 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
             self->work.spark.size *= 0.1f;
             break;
         }
-        KartDriver_ReadMatrix(root, self->work.driver);
+        self->work.driver->GetRootMatrix44(root);
         Mtx44_GetTranslation_ColMajor(&trans, root);
         float yaw = Mtx44_GetYawOfPosZ(root);
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             if (!self->work.spray.fromTire) {
                 Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
                 Vec2_RotateX(&dir, &dir, DEG_TO_RAD(Rand_RangeFloat(-60.0f, -45.0f)));
@@ -1631,7 +1614,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         }
         break;
     case DRAWEFFECT_STATE_OUT:
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->vel.y -= 0.07f;
         } else {
             self->vel.y -= 0.11f;
@@ -1646,15 +1629,15 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         break;
     }
 
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     Vec3_Add_DestFirst(&self->pos, &joint, &self->work.offset);
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.spark.spin);
+    Angle_Turn(self->rot.z, self->work.spark.spin);
     self->scale = self->work.spark.size * self->work.spark.life;
     self->PlaceSlot();
     for (int i = 0; i < 4; i++) {
-        DrawEffect_TickTimer(&self->work.timers[i]);
+        Timer_Tick(&self->work.timers[i]);
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* A mud clod (FXMODEL_DORO_L or FXMODEL_DORO_S) spinning around one of the
@@ -1701,19 +1684,19 @@ void KartFx_Mud_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
     Vec3_Scale(self->work.driver->GetBoostFxSizeFactor(), &self->pos, &self->pos);
     Vec2_RotateX(&self->pos, &self->pos, self->work.orbit.angle);
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
     Mtx44_TransformVec3(&self->pos, root, self->pos);
     Mtx44_GetTranslation_ColMajor(&trans, root);
     Vec3_Subtract_DestFirst(&self->pos, &self->pos, &trans);
     int joints[2] = { 2, 3 };
-    Mtx44_GetTranslation_RowMajor(&joint, self->work.driver->GetJointByIdx(joints[self->variant]));
+    self->work.driver->GetJointTranslation(joints[self->variant], &joint);
     Vec3_Add_DestFirst(&self->pos, &joint, &self->pos);
     self->pos.y += 0.5f;
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.orbit.spin);
+    Angle_Turn(self->rot.z, self->work.orbit.spin);
     self->scale = 0.4f * self->work.orbit.size;
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* Grass thrown ahead (FXMODEL_GRASS_AHEAD) on the kart root, turned 180
@@ -1762,10 +1745,10 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
 
     if (self->slot.alpha < 0.0f) {
         self->slot.visible = 0;
-    } else self->HideInFirstPerson(self->work.driver);
+    } else self->HideInFirstPerson();
 
     if (self->slot.visible && self->work.driver != 0) {
-        KartDriver_ReadMatrix(root, self->work.driver);
+        self->work.driver->GetRootMatrix44(root);
         Matrix4_Identity(rot);
         Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), rot, rot);
         Matrix4_Multiply(root, rot, root);
@@ -1796,7 +1779,7 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (self->GetDoneFlag() == 1) {
+    if (self->slot.AnimState() == SPRITE_ANIM_DONE) {
         self->Free();
         return;
     }
@@ -1805,7 +1788,7 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
         float y;
         float z;
 
-        KartDriver_ReadMatrix(root, self->work.driver);
+        self->work.driver->GetRootMatrix44(root);
         x = 5.0f * self->work.offset.x;
         y = self->work.offset.y;
         z = self->work.offset.z - 12.0f;
@@ -1814,7 +1797,7 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
         Matrix4_Multiply(root, local, root);
         FollowMatrix(self, root);
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* Drift spark flare (FXMODEL_DRIFT_SPARK) at a rear wheel joint on the outer
@@ -1830,7 +1813,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     Vec dir;
     Vec rot;
 
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1851,7 +1834,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
         break;
     }
 
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->work.streak.t += 0.1f;
     if (1.0f < self->work.streak.t) {
         self->Free();
@@ -1873,9 +1856,9 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     float size = 2.2f * self->work.driver->GetBoostFxSizeFactor();
     Mtx44_GetTranslation_ColMajor(&trans, root);
     if (!self->work.driftSide.right) {
-        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_GROUND_RL);
+        self->work.driver->GetJointTranslation(KARTJOINT_GROUND_RL, &joint);
     } else {
-        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_GROUND_RR);
+        self->work.driver->GetJointTranslation(KARTJOINT_GROUND_RR, &joint);
     }
     Vec3_Set(&pos, 0.0f, 0.0f, 1.5f * size);
     Vec2_RotateY(&pos, &pos, yaw);
@@ -1895,7 +1878,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.alpha = 1.0f;
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* KartFxExhaustRay + KartFx_DriftGlow_Update (0x800BD1BC..0x800BDD74).
@@ -1910,7 +1893,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
 
     KartFxState *payload = &self->work.children[0]->kartFx;
 
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -1942,7 +1925,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     }
     self->slot.alpha = self->work.trail.alpha;
     if (self->work.gate.on) {
-        self->HideInFirstPerson(self->work.driver);
+        self->HideInFirstPerson();
     } else {
         self->slot.visible = 0;
     }
@@ -1983,16 +1966,16 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     float ground;
     float speed;
     if (self->variant == DRIFTBLUR_FRONT) {
-        KartDriver_GetJointPosition(&first, self->work.driver, KARTJOINT_TIRE_FL);
-        KartDriver_GetJointPosition(&second, self->work.driver, KARTJOINT_TIRE_FR);
+        self->work.driver->GetJointTranslation(KARTJOINT_TIRE_FL, &first);
+        self->work.driver->GetJointTranslation(KARTJOINT_TIRE_FR, &second);
     } else {
-        KartDriver_GetJointPosition(&first, self->work.driver, KARTJOINT_TIRE_RL);
-        KartDriver_GetJointPosition(&second, self->work.driver, KARTJOINT_TIRE_RR);
+        self->work.driver->GetJointTranslation(KARTJOINT_TIRE_RL, &first);
+        self->work.driver->GetJointTranslation(KARTJOINT_TIRE_RR, &second);
     }
     Vec3_Lerp(&center, first, second, 0.5f);
     center.y -= 2.0f;
     if (self->variant != DRIFTBLUR_FRONT) {
-        KartDriver_ReadMatrix(offsetMatrix, self->work.driver);
+        self->work.driver->GetRootMatrix44(offsetMatrix);
         Mtx44_GetTranslation_ColMajor(&translation, offsetMatrix);
         Vec offset = { 0.0f, 0.0f, -7.0f };
         Mtx44_TransformVec3(&offset, offsetMatrix, offset);
@@ -2000,7 +1983,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
         Vec3_Add_DestFirst(&center, &center, &offset);
     }
     if (self->state == DRAWEFFECT_STATE_SETUP) {
-        KartDriver_ReadMatrix(root, self->work.driver);
+        self->work.driver->GetRootMatrix44(root);
         self->rot.x = Mtx44_GetPitchOfPosZ(root);
         self->rot.y = Mtx44_GetYawOfPosZ(root);
         self->rot.z = Mtx44_GetPitchOfNegX(root);
@@ -2051,7 +2034,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     };
     RayColors *colors = &s_rayColors[self->work.boostRay.kartColors];
     Vec3_Lerp(&self->slot.color, colors->entries[1], colors->entries[0], self->work.ray.t);
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     if (self->variant == DRIFTBLUR_FRONT) self->work.ray.t += 0.2f;
     else self->work.ray.t += 0.2f;
     if (1.0f < self->work.ray.t) { self->Free(); return; }
@@ -2064,7 +2047,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotY(self->rot.y, matrix, matrix);
     Mtx44_Translate(matrix, matrix, self->pos);
     self->slot.SetMatrix(matrix);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* KartFx_Shield_Update's states: the turn it opens with, then held until
@@ -2111,7 +2094,6 @@ void KartFx_Shield_Update(DrawEffect *self) {
     ShieldChildCursor *cursor;
     int i;
     int ending;
-    float distance;
     int character;
     float factor;
     float scale;
@@ -2337,17 +2319,13 @@ void KartFx_Shield_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
+    self->work.driver->GetRootMatrix44(root);
     Vec3_Set(&offset, 0.0f, 7.0f, 0.0f);
     Vec3_Scale(self->work.driver->GetFxSizeFactor(), &offset, &offset);
     Mtx44_TransformVec3(&world, root, offset);
     camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&offset, &world, camera);
-    distance = Vec3_Magnitude(&offset);
-    distance = 1.0f / distance;
-    distance = -8.0f * distance;
-    distance = self->scale * distance;
-    Vec3_Scale(distance, &offset, &offset);
+    Vec3_SetLength(&offset, &offset, -8.0f, self->scale);
     Vec3_Add_DestFirst(&self->pos, &world, &offset);
     character = KartFx_GetCharacter(self->work.driver);
     factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
@@ -2418,7 +2396,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
         } else
             SoundMgr_SetPos_WithChannel(SE_SHIELD_LOOP, self->pos, self->work.shield.seChannel);
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 const Vec g_driftSparkColors[7] = {
@@ -2480,12 +2458,12 @@ void KartFx_Swing_Update(DrawEffect *self) {
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    self->HideInFirstPerson(self->work.driver);
-    if ((int)self->slot.state == SPRITE_ANIM_DONE) {
+    self->HideInFirstPerson();
+    if (self->slot.AnimState() == SPRITE_ANIM_DONE) {
         self->Free();
         return;
     }
-    KartDriver_ReadMatrix(base, self->work.driver);
+    self->work.driver->GetRootMatrix44(base);
     Matrix4_Identity(local);
     Matrix4_PreMultiplyTranslation(self->work.offset.x, self->work.offset.y, self->work.offset.z, local, local);
     Matrix4_Multiply(base, local, base);
@@ -2508,7 +2486,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
         Mtx44_TransformVec3(&cameraOffset, g_drawEffectCamera.world, cameraOffset);
         Vec3_Subtract_DestFirst(&cameraOffset, &cameraOffset, &g_drawEffectCamera.eye);
         Vec3_Set(&kartOffset, 0.0f, 20.0f, 0.0f);
-        KartDriver_ReadMatrix(matrix, self->work.driver);
+        self->work.driver->GetRootMatrix44(matrix);
         Mtx44_TransformVec3(&kartOffset, matrix, kartOffset);
         Vec3_Add_DestFirst(&self->pos, &kartOffset, &cameraOffset);
         Mtx44_TransformVec3(&screen, g_drawEffectCamera.view, self->pos);
@@ -2551,7 +2529,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     screen.x = 13.58f * self->pos.x;
     screen.y = 10.955f * self->pos.y;
     screen.z = 20.0f;
@@ -2559,7 +2537,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(screen);
     if (self->work.driver->effectsEnabled == 0) self->slot.visible = 0;
     else self->slot.visible = 1;
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The kart effect controller (KartFxState) spawns the effects for the kart's
@@ -2660,11 +2638,7 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (active && bus->HasFlag(ITEMFX_OIL) &&
         2.0f <= fx->speed && fx->wheelDelay == 0) {
         for (int i = 0; i < 2; ++i) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(Effect_OilSplash_Update);
-            if (effect) {
-                effect->variant = (unsigned char)i;
-                effect->work.driver = fx->kart;
-            }
+            SpawnSide(Effect_OilSplash_Update, fx, i);
             fx->wheelDelay = 3;
         }
     }
@@ -2736,16 +2710,16 @@ void KartFx_Spin_Update(DrawEffect *self) {
                 SoundMgr_EndSE(SE_KART_SPIN, self->work.loopSe.channel);
             }
         }
-        self->rot.y = Angle_Wrap(self->rot.y + self->work.steer.spin);
+        Angle_Turn(self->rot.y, self->work.steer.spin);
     }
-    KartDriver_ReadMatrix(base, self->work.driver);
+    self->work.driver->GetRootMatrix44(base);
     Matrix4_Identity(rotation);
     Matrix4_PreMultiplyRotY(self->rot.y, rotation, rotation);
     Matrix4_Multiply(base, rotation, base);
     FollowMatrix(self, base);
     if (self->work.loopSe.channel >= 0) SoundMgr_SetPos_WithChannel(SE_KART_SPIN, self->pos, self->work.loopSe.channel);
-    self->HideInFirstPerson(self->work.driver);
-    DrawEffect_TickTimers(self->work.timers);
+    self->HideInFirstPerson();
+    self->TickTimers();
 }
 
 /* The shock around a kart hit by the dengeki stick or the thunder
@@ -2774,16 +2748,16 @@ void KartFx_ElecAura_Update(DrawEffect *self) {
             if (piece) piece->work.driver = self->work.driver;
             self->work.timers[0] = Rand_RangeInt(10, 30);
         }
-        if ((int)self->slot.state == SPRITE_ANIM_WRAP) {
+        if (self->slot.AnimState() == SPRITE_ANIM_WRAP) {
             if (kartState->HasFlag(ITEMFX_DENGEKI_STICK) == 0 && !kartState->HasFlag(ITEMFX_THUNDER_SHOCK)) self->work.gate.on = 0;
         }
     } else {
         if (kartState->HasFlag(ITEMFX_DENGEKI_STICK) != 0 || kartState->HasFlag(ITEMFX_THUNDER_SHOCK)) self->work.gate.on = 1;
     }
     if (self->work.gate.on) {
-        self->HideInFirstPerson(self->work.driver);
+        self->HideInFirstPerson();
     } else self->slot.visible = 0;
-    KartDriver_ReadMatrix(base, self->work.driver);
+    self->work.driver->GetRootMatrix44(base);
     Matrix4_Identity(transform);
     Matrix4_PreMultiplyTranslation(0.0f, 8.0f, 0.0f, transform, transform);
     Matrix4_Multiply(base, transform, base);
@@ -2798,7 +2772,7 @@ void KartFx_ElecAura_Update(DrawEffect *self) {
     Matrix4_Multiply(base, transform, base);
     }
     FollowMatrix(self, base);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* One spark (electric.dat) at a random spot around the kart; it grows,
@@ -2834,9 +2808,9 @@ void KartFx_ElecSpark_Update(DrawEffect *self) {
     }
     self->StandByKart(self->pos);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 const float g_flashOrbitParams[4] = { 0.3f, -0.3f, -1.0f, 1.0f };
@@ -2870,17 +2844,17 @@ void KartFx_Fire_Update(DrawEffect *self) {
     self->slot.alpha *= 0.6f;
     self->scale = self->work.driver->GetFxSizeFactor();
     self->slot.SetScaleVec3(self->scale * (2.0f * (0.25f * self->work.ramp.t + 0.75f)), self->scale * (1.5f * (0.625f * self->work.ramp.t + 0.375f)), self->scale);
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
+    self->work.driver->GetRootPosition(&self->pos);
     Vec *camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&displacement, &self->pos, camera);
-    Vec3_Scale(-12.0f * (1.0f / Vec3_Magnitude(&displacement)) * self->scale, &displacement, &displacement);
+    Vec3_SetLength(&displacement, &displacement, -12.0f, self->scale);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &displacement);
     Vec3_Scale(self->scale, &displacement, &self->work.offset);
     Mtx44_TransformVec3(&displacement, g_drawEffectCamera.world, displacement);
     Vec3_Subtract_DestFirst(&displacement, &displacement, camera);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &displacement);
     self->slot.SetPositionFromVec(self->pos);
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* After the fire goes out: five smoke puffs, one every three frames. */
@@ -2916,7 +2890,7 @@ void KartFx_SmokePieceSpawner_Update(DrawEffect *self) {
         }
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* One smoke puff (FXMODEL_SMOKE_NORMAL_W) that grows and fades. */
@@ -2928,7 +2902,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
         Vec3_Set(&self->slot.color, 0.5f, 0.5f, 0.5f);
         self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        KartDriver_ReadMatrix(matrix, self->work.driver);
+        self->work.driver->GetRootMatrix44(matrix);
         Mtx44_TransformVec3(&self->pos, matrix, self->work.offset);
         Mtx44_GetTranslation_ColMajor(&translation, matrix);
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &translation);
@@ -2948,14 +2922,14 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     self->StandByKart(root);
     if (self->work.timers[0]) self->work.piece.grow += 0.05f;
     else self->work.piece.grow -= 0.02f;
     self->scale = self->work.piece.grow * self->work.piece.size;
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* The burst tire (FXMODEL_TIRE_CRASH) on the left (variant 0) or right
@@ -2979,8 +2953,8 @@ void KartFx_TireCrash_Update(DrawEffect *self) {
         return;
     }
     if (self->variant == DRAWFXSIDE_LEFT)
-        KartDriver_GetJointPosition(&position, self->work.driver, KARTJOINT_GROUND_RL);
-    else KartDriver_GetJointPosition(&position, self->work.driver, KARTJOINT_GROUND_RR);
+        self->work.driver->GetJointTranslation(KARTJOINT_GROUND_RL, &position);
+    else self->work.driver->GetJointTranslation(KARTJOINT_GROUND_RR, &position);
     Vec3_Subtract_DestFirst(&direction, &position, &g_drawEffectCamera.eye);
     Vec3_SetLength(&direction, &direction, -6.0f);
     Vec3_Add_DestFirst(&position, &position, &direction);
@@ -2989,7 +2963,7 @@ void KartFx_TireCrash_Update(DrawEffect *self) {
     self->slot.alpha = 2.0f * (1.0f - self->work.ramp.t);
     if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
     self->PlaceSlot();
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* Three stars (FXMODEL_STAR1) circling the dizzy driver's head
@@ -3058,15 +3032,14 @@ void KartFx_Star_Update(DrawEffect *self) {
             Angle_Wrap(payload->turn.yaw + self->rot.y + yaw[i]));
         Vec2_RotateX(&position, &position, pitch[i]);
         position.y += offset.y;
-        Mtx_TransposeToMtx44(matrix, payload->driver->GetJointByIdx(KARTJOINT_HEAD));
+        payload->driver->GetJointMatrix44(KARTJOINT_HEAD, matrix);
         Mtx44_TransformVec3(&payload->children[i]->pos, matrix, position);
         payload->children[i]->scale = 0.35f;
         payload->children[i]->slot.alpha = self->slot.alpha;
         payload->children[i]->slot.visible = self->slot.visible;
-        payload->children[i]->slot.SetPositionFromVec(payload->children[i]->pos);
-        payload->children[i]->slot.SetScaleUniform(payload->children[i]->scale);
+        DrawEffect_PlaceChildUnturned(payload->children[i]);
     }
-    ItemObject_TickTimers(payload->timers);
+    Timers_Tick(payload->timers);
 }
 
 /* The klaxon's sound wave (FXMODEL_KLAXON_WAVE) on a kart it hit
@@ -3099,12 +3072,12 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    KartDriver_GetJointPosition(&self->pos, self->work.driver, KARTJOINT_HEAD);
+    self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &self->pos);
     self->MoveTowardCamera(10.0f);
     self->scale = 4.0f * self->work.fade.level;
     self->PlaceSlotUnturned();
-    self->HideInFirstPerson(self->work.driver);
-    DrawEffect_TickTimers(self->work.timers);
+    self->HideInFirstPerson();
+    self->TickTimers();
 }
 
 /* One note (FXMODEL_KLAXON_NOTE1..3) of KartFx_KlaxonWave_Update. */
@@ -3140,12 +3113,12 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
         return;
     }
     self->vel.y -= 0.4f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    KartDriver_GetJointPosition(&self->pos, self->work.driver, KARTJOINT_HEAD);
+    self->MoveOffset();
+    self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &self->pos);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
     self->PlaceSlot();
-    self->HideInFirstPerson(self->work.driver);
-    DrawEffect_TickTimers(self->work.timers);
+    self->HideInFirstPerson();
+    self->TickTimers();
 }
 
 /* The spark (FXMODEL_KLAXON_SPARK) of KartFx_KlaxonWave_Update. */
@@ -3164,12 +3137,21 @@ void KartFx_KlaxonWaveSpark_Update(DrawEffect *self) {
         self->HideAndFree();
         return;
     }
-    KartDriver_GetJointPosition(&self->pos, self->work.driver, KARTJOINT_HEAD);
+    self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &self->pos);
     self->MoveTowardCamera(10.0f);
     self->scale = 3.0f * self->work.ramp.t;
     self->PlaceSlotUnturned();
-    self->HideInFirstPerson(self->work.driver);
-    DrawEffect_TickTimers(self->work.timers);
+    self->HideInFirstPerson();
+    self->TickTimers();
+}
+
+/* Spawns an effect at position for the kart of self. */
+static inline void SpawnAt(DrawEffectCallback callback, DrawEffect *self, Vec &position) {
+    DrawEffect *child = DrawEffect_SpawnDirect(callback);
+    if (child) {
+        child->work.driver = self->work.driver;
+        Vec3_Copy(&child->pos, &position);
+    }
 }
 
 /* Spawns one note and one spark over a kart the klaxon hit, then frees
@@ -3179,16 +3161,8 @@ void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self) {
     position.x = 13.58f * Rand_RangeFloat(-1.0f, 1.0f);
     position.y = 10.955f * Rand_RangeFloat(-1.0f, 1.0f);
     position.z = 20.0f;
-    DrawEffect *child = DrawEffect_SpawnDirect(KartFx_KlaxonNote_Update);
-    if (child) {
-        child->work.driver = self->work.driver;
-        Vec3_Copy(&child->pos, &position);
-    }
-    child = DrawEffect_SpawnDirect(KartFx_KlaxonSpark_Update);
-    if (child) {
-        child->work.driver = self->work.driver;
-        Vec3_Copy(&child->pos, &position);
-    }
+    SpawnAt(KartFx_KlaxonNote_Update, self, position);
+    SpawnAt(KartFx_KlaxonSpark_Update, self, position);
     self->Free();
 }
 
@@ -3368,7 +3342,7 @@ void KartFx_Cream_Update(DrawEffect *self)
         }
         break;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     transformed.x = 13.58f * self->pos.x;
     transformed.y = 10.955f * self->pos.y;
     transformed.z = 20.0f + self->pos.z;
@@ -3380,7 +3354,7 @@ void KartFx_Cream_Update(DrawEffect *self)
     else self->slot.SetScaleUniform(scale);
     if (self->work.driver->effectsEnabled == 0) self->slot.visible = 0;
     else self->slot.visible = 1;
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The row of colour steps in KartFx_KartTint_Update. */
@@ -3494,7 +3468,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
         }
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* One curse wisp (FXMODEL_NOROI) rising from the kart, every 15 frames
@@ -3523,8 +3497,8 @@ void KartFx_Curse_Update(DrawEffect *self) {
                 DEG_TO_RAD(Rand_RangeFloat(-180.0f, -90.0f)));
         }
         Vec3_Scale(3.0f, &self->work.offset, &self->vel);
-        Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
-        KartDriver_GetJointPosition(&joint, self->work.driver, KARTJOINT_HEAD);
+        self->work.driver->GetRootPosition(&root);
+        self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);
         Vec3_Subtract_DestFirst(&displacement, &joint, &root);
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &displacement);
         Vec3_Scale(0.2f, &self->vel, &self->vel);
@@ -3554,12 +3528,12 @@ void KartFx_Curse_Update(DrawEffect *self) {
     Float_StepUp(&self->work.scaled.grow, 0.05f, 1.0f);
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     self->StandByKart(currentRoot);
     self->scale = 1.5f * (self->work.scaled.base * self->work.scaled.grow);
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 
@@ -3613,15 +3587,15 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
         d->kakukaku.speed = DEG_TO_RAD(Rand_RangeFloat(1.0f, 6.0f));
         d->timers[0] = Rand_RangeInt(30, 60);
     }
-    d->kakukaku.angle = Angle_Wrap(d->kakukaku.angle + d->kakukaku.speed);
+    Angle_Turn(d->kakukaku.angle, d->kakukaku.speed);
     self->HideInFirstPerson(d->driver);
     for (int i = 0; i < 2; i++) {
         if (d->children[i] != 0) {
             Vec wheel;
             if (i == 0) {
-                KartDriver_GetJointPosition(&wheel, d->driver, KARTJOINT_TIRE_RL);
+                d->driver->GetJointTranslation(KARTJOINT_TIRE_RL, &wheel);
             } else {
-                KartDriver_GetJointPosition(&wheel, d->driver, KARTJOINT_TIRE_RR);
+                d->driver->GetJointTranslation(KARTJOINT_TIRE_RR, &wheel);
             }
             float offs[4] = { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), DEG_TO_RAD(180.0f) };
             float k = 0.8f * ((1.0f + sinf(Angle_Wrap(d->kakukaku.angle + offs[i]))) / 2.0f) + 0.2f;
@@ -3636,7 +3610,7 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
             }
         }
     }
-    DrawEffect_TickTimers(d->timers);
+    Timers_Tick(d->timers);
 }
 
 /* Spawns four curse puffs (Effect_CurseSmoke_Update) at each rear wheel
@@ -3670,9 +3644,9 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_CURSE_PURPLE);
         if (self->variant == DRAWFXSIDE_LEFT) {
-            KartDriver_GetJointPosition(&self->pos, self->work.driver, KARTJOINT_TIRE_RL);
+            self->work.driver->GetJointTranslation(KARTJOINT_TIRE_RL, &self->pos);
         } else {
-            KartDriver_GetJointPosition(&self->pos, self->work.driver, KARTJOINT_TIRE_RR);
+            self->work.driver->GetJointTranslation(KARTJOINT_TIRE_RR, &self->pos);
         }
         self->work.piece.grow = 1.0f;
         self->work.piece.size = 0.2f * Rand_RangeFloat(0.5f, 1.5f);
@@ -3685,9 +3659,9 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
         if (self->variant != DRAWFXSIDE_LEFT) {
             self->vel.x *= -1.0f;
         }
-        KartDriver_ReadMatrix(root, self->work.driver);
+        self->work.driver->GetRootMatrix44(root);
         Mtx44_GetTranslation_ColMajor(&trans, root);
-        KartDriver_ReadMatrix(inv, self->work.driver);
+        self->work.driver->GetRootMatrix44(inv);
         Mtx44_Inverse_GaussJordan(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         self->work.offset.z -= 3.0f;
@@ -3718,14 +3692,14 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
 
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.003f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    KartDriver_ReadMatrix(m, self->work.driver);
+    self->MoveOffset();
+    self->work.driver->GetRootMatrix44(m);
     Mtx44_TransformVec3(&self->pos, m, self->work.offset);
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.piece.spin);
+    Angle_Turn(self->rot.z, self->work.piece.spin);
     self->scale = 3.0f * (self->work.piece.grow * self->work.piece.size);
     self->slot.alpha = self->work.piece.alpha;
     self->PlaceSlot();
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* An oil splash (FXMODEL_OIL_HANE)
@@ -3750,7 +3724,7 @@ void Effect_OilSplash_Update(DrawEffect *self)
         Vec3_Set(&self->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.8f, 1.2f));
         Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-50.0f, -45.0f)));
         Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f + Rand_RangeFloat(-10.0f, 10.0f)));
-        KartDriver_ReadMatrix(m, self->work.driver);
+        self->work.driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->vel, m, self->vel);
         Mtx44_GetTranslation_ColMajor(&origin, m);
         Vec3_Subtract_DestFirst(&self->vel, &self->vel, &origin);
@@ -3772,14 +3746,14 @@ void Effect_OilSplash_Update(DrawEffect *self)
         }
     }
     self->vel.y -= 0.07f;
-    Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+    self->MoveOffset();
     int joints[2] = {2, 3};
-    Mtx44_GetTranslation_RowMajor(&wheel, self->work.driver->GetJointByIdx(joints[self->variant]));
+    self->work.driver->GetJointTranslation(joints[self->variant], &wheel);
     Vec3_Add_DestFirst(&self->pos, &wheel, &self->work.offset);
     self->scale = self->work.fadeOut.level * self->work.fadeOut.size;
     self->slot.SetPosV(self->pos);
     self->slot.SetScaleUniform(self->scale);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The dizzy swirl of a stuck memai kin. It keeps a two-child swirl
@@ -3811,13 +3785,13 @@ void Effect_GuruSwirl_Update(DrawEffect *self)
     if (self->work.driver->itemBus->mask & ITEMFX_MEMAI_KIN) {
         on = 1;
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     if (self->work.children[0] != 0) {
         Vec pos;
         Vec d;
 
         self->work.children[0]->work.gate.on = on;
-        KartDriver_GetJointPosition(&pos, self->work.driver, KARTJOINT_HEAD);
+        self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &pos);
         Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &pos);
         Vec3_SetLength(&d, &d, 10.0f);
         Vec3_Add_DestFirst(&pos, &pos, &d);
@@ -3904,15 +3878,15 @@ void Effect_FreezeKart_Update(DrawEffect *self)
     } else if (self->FadeStep(0.05f)) {
         self->slot.alpha = 0.0f;
     }
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
     Matrix4_Identity(scale);
     Mtx44_Scale_PerAxis(scale, scale, g_itemStatusScales[self->variant].x, g_itemStatusScales[self->variant].y,
                         g_itemStatusScales[self->variant].z);
     Matrix4_Multiply(root, scale, root);
     FollowMatrix(self, root);
     self->scale = 1.0f;
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* The item seal (FXMODEL_IT_E_00_ITEM_SEAL) on the kart's root matrix,
@@ -3949,10 +3923,10 @@ void Effect_ItemSeal_Update(DrawEffect *self)
         self->slot.visible = 0;
     }
     if (self->slot.visible) {
-        KartDriver_ReadMatrix(root, self->work.driver);
+        self->work.driver->GetRootMatrix44(root);
         FollowMatrix(self, root);
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 }
 
 /* The Onchi Speaker's scrolling sound waves (FXMODEL_IT_J_02_ONCHI_SOUND) on
@@ -3985,12 +3959,12 @@ void Effect_OnchiSound_Update(DrawEffect *self)
     }
 
     self->scale = 2.0f * self->work.driver->GetFxSizeFactor();
-    KartDriver_GetJointPosition(&self->pos, self->work.driver, KARTJOINT_HEAD);
+    self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &self->pos);
     Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &self->pos);
     Vec3_SetLength(&d, &d, 10.0f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
 
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlotUnturned();
 }
 
@@ -4024,7 +3998,7 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
             if (e == 0) {
                 continue;
             }
-            KartDriver_GetJointPosition(&e->pos, self->work.driver, KARTJOINT_HEAD);
+            self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &e->pos);
             e->pos.x += Rand_RangeFloat(-1.0f, 1.0f);
             e->pos.y += Rand_RangeFloat(-1.0f, 1.0f);
             e->pos.z += Rand_RangeFloat(-1.0f, 1.0f);
@@ -4050,7 +4024,7 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
         self->work.spawner.count = 1;
         self->work.timers[1] = 5;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Spawns the per-kart state effects (damage, star, burst, kyuusyuu, the two
@@ -4131,20 +4105,20 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
         break;
     }
 
-    if ((int)self->slot.state == SPRITE_ANIM_DONE) {
+    if (self->slot.AnimState() == SPRITE_ANIM_DONE) {
         self->HideAndFree();
         return;
     }
 
     self->scale = 4.0f * self->work.driver->GetItemSizeFactor();
-    KartDriver_ReadMatrix(m, self->work.driver);
+    self->work.driver->GetRootMatrix44(m);
     Vec3_Set(&off, 0.0f, 5.0f, 0.0f);
     Mtx44_TransformVec3(&world, m, off);
     Vec3_Subtract_DestFirst(&off, &world, &g_drawEffectCamera.eye);
-    Vec3_Scale(-2.5f * (1.0f / Vec3_Magnitude(&off)) * self->scale, &off, &off);
+    Vec3_SetLength(&off, &off, -2.5f, self->scale);
     Vec3_Add_DestFirst(&self->pos, &world, &off);
     self->PlaceSlotUnturned();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Companion sparkle that orbits the kart in a random direction while rising,
@@ -4176,7 +4150,7 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
         self->Free();
         return;
     }
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
     if (self->work.orbitStar.reverse) {
         Vec2_RotateY(&r, &self->work.offset, DEG_TO_RAD(180.0f * self->work.flash.t));
     } else {
@@ -4196,9 +4170,9 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
         s = (1.0f - t) / 0.2f;
     }
     self->scale = 0.8f * (self->work.flash.size * s);
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Star-power sparkle (FXMODEL_MUTEKI) bound to one of three random joints. It
@@ -4236,7 +4210,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
         return;
     }
     self->work.offset.y += 1.0f;
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
     Mtx44_GetTranslation_ColMajor(&trans, root);
     if (self->work.starTrail.reach == 0.0f) {
         Vec3_Copy(&follow, &trans);
@@ -4263,9 +4237,9 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
         s = 0.8f * ((1.0f - t) / 0.2f);
     }
     self->scale = 0.8f * (0.8f * (self->work.starTrail.size * s));
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The refresh effect (ITEMFX_REFRESH): the band at once, then after 14 frames
@@ -4296,7 +4270,7 @@ void Effect_RefreshSpawner_Update(DrawEffect *self)
         }
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The refresh effects' fade: in over the first tenth of their time, out over
@@ -4333,7 +4307,7 @@ void Effect_Refresh_Update(DrawEffect *self)
         break;
     }
 
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->work.ramp.t += 1.0f / 21.0f;
     if (1.0f < self->work.ramp.t) {
         self->Free();
@@ -4349,7 +4323,7 @@ void Effect_Refresh_Update(DrawEffect *self)
     } else {
         self->slot.SetScaleVec3(self->scale * (1.0f - 0.5f * self->work.ramp.t), self->scale * ((1.8f - 0.2f) * self->work.ramp.t + 0.2f), self->scale);
     }
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
+    self->work.driver->GetRootPosition(&self->pos);
     Vec d;
     Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
     Vec3_Scale(-10.0f * (self->scale * (1.0f / Vec3_Magnitude(&d))), &d, &d);
@@ -4372,7 +4346,7 @@ void Effect_RefreshBand_Update(DrawEffect *self)
         break;
     }
 
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
 
     self->work.ramp.t += 1.0f / 45.0f;
     if (1.0f < self->work.ramp.t) {
@@ -4389,7 +4363,7 @@ void Effect_RefreshBand_Update(DrawEffect *self)
         DEG_TO_RAD(960.0f) * self->work.ramp.t + Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
     self->slot.SetRotationXYZFromVec(self->rot);
 
-    Mtx44_GetTranslation_RowMajor(&self->pos, self->work.driver->GetKartRootMtx());
+    self->work.driver->GetRootPosition(&self->pos);
     self->pos.y += (10.0f * (1.0f - self->work.ramp.t) + 5.0f) * self->scale;
     self->slot.SetPositionFromVec(self->pos);
 }
@@ -4439,7 +4413,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
 
     KartDriver_GetJoint13_WorldPos(&self->pos, self->work.driver);
     self->scale = 0.6f * self->work.driver->GetItemSizeFactor();
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     if (self->slot.visible) {
         self->work.children[0]->Kyuusyuu_FollowItem(self->pos, self->scale, self->slot.alpha);
     } else {
@@ -4455,30 +4429,30 @@ void DrawEffect::ReleaseCallbackResources()
         return;
     }
     KartFxState *fx = &kartFx;
-    KartFx_Release(&fx->spin, 1);
-    KartFx_Release(&fx->elec, 1);
-    KartFx_Release(&fx->dizzyStars, 1);
-    KartFx_Release(&fx->tint, 1);
-    KartFx_Release(&fx->kakukaku, 1);
-    KartFx_Release(&fx->guruSwirl, 1);
-    KartFx_Release(&fx->freeze, 1);
-    KartFx_Release(&fx->itemSeal, 1);
-    KartFx_Release(&fx->onchiSound, 1);
-    KartFx_Release(&fx->kyuusyuu, 1);
-    KartFx_Release(&fx->unusedEffect, 1);
-    KartFx_Release(&fx->shield, 1);
-    KartFx_Release(&fx->reflectShield, 1);
+    DrawEffect_FinishAndClear(&fx->spin);
+    DrawEffect_FinishAndClear(&fx->elec);
+    DrawEffect_FinishAndClear(&fx->dizzyStars);
+    DrawEffect_FinishAndClear(&fx->tint);
+    DrawEffect_FinishAndClear(&fx->kakukaku);
+    DrawEffect_FinishAndClear(&fx->guruSwirl);
+    DrawEffect_FinishAndClear(&fx->freeze);
+    DrawEffect_FinishAndClear(&fx->itemSeal);
+    DrawEffect_FinishAndClear(&fx->onchiSound);
+    DrawEffect_FinishAndClear(&fx->kyuusyuu);
+    DrawEffect_FinishAndClear(&fx->unusedEffect);
+    DrawEffect_FinishAndClear(&fx->shield);
+    DrawEffect_FinishAndClear(&fx->reflectShield);
     fx->ReleaseTrailGroup();
-    KartFx_Release(&fx->sideWater, 1);
-    KartFx_Release(&fx->grassAhead, 1);
-    KartFx_Release(&fx->driftGlow, 1);
+    DrawEffect_FinishAndClear(&fx->sideWater);
+    DrawEffect_FinishAndClear(&fx->grassAhead);
+    DrawEffect_FinishAndClear(&fx->driftGlow);
     Free();
 }
 
-DrawEffect *DrawEffect::SetTarget(int value)
+DrawEffect *DrawEffect::SetTarget(KartDriver *kart)
 {
     if (this != 0) {
-        work.target = (void *)value;
+        work.target = kart;
     }
     return this;
 }
@@ -4534,14 +4508,14 @@ void KartFx_Master_Update(DrawEffect *self)
     fx = &self->kartFx;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        Mtx44_GetTranslation_RowMajor(&fx->prevRoot, fx->kart->GetKartRootMtx());
+        fx->kart->GetRootPosition(&fx->prevRoot);
         fx->terrain[0] = 0;
         fx->terrain[1] = 0;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
         bus = fx->kart->itemBus;
-        Mtx44_GetTranslation_RowMajor(&self->pos, fx->kart->GetKartRootMtx());
+        fx->kart->GetRootPosition(&self->pos);
         Mtx44_Inverse_GaussJordan(mtx, g_drawEffectCamera.world);
         Mtx44_TransformVec3(&fx->viewPos, mtx, self->pos);
         fx->viewDist = Vec3_Magnitude(&fx->viewPos);

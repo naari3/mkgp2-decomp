@@ -66,6 +66,7 @@
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
 #include "game/PreviewModel.h"
+#include "game/sprite/OptionalSprite.h"
 
 extern "C++" {
 }
@@ -274,9 +275,7 @@ struct ItemWnd {
            temps numbered below the loop pointers (regalloc_patterns 73) */
         int i;
         for (i = 0; i < 3; i++) {
-            if (spr[i] != 0) {
-                spr[i]->Draw();
-            }
+            DrawSprite(spr[i]);
         }
         TextRenderer *mgr = TextRenderer::GetInstance();
         for (i = 0; i < 7; i++) {
@@ -338,9 +337,7 @@ struct NextWnd {
                 digits[i].DrawOnce(5);
             }
             for (i = 0; i < 2; i++) {
-                if (spr[i] != 0) {
-                    spr[i]->Draw();
-                }
+                DrawSprite(spr[i]);
             }
         }
     }
@@ -1040,8 +1037,7 @@ void ItemWnd::ShowTicket() {
     }
     case SHOW_FADE_IN: {
         float f = timer / 15.0f;
-        spr[1]->alpha = f;
-        spr[2]->alpha = f;
+        SetItemSprites(f);
         SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
             spr[2]->alpha = 1.0f;
@@ -1060,8 +1056,7 @@ void ItemWnd::ShowTicket() {
         break;
     case SHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
-        spr[1]->alpha = f;
-        spr[2]->alpha = f;
+        SetItemSprites(f);
         SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 10) {
             state = STATE_CLOSE;
@@ -1289,9 +1284,7 @@ void ItemWnd::Update() {
     }
     timer++;
     for (int i = 0; i < 3; i++) {
-        if (spr[i] != 0) {
-            spr[i]->AdvanceAnim(0.0165f);
-        }
+        AdvanceSprite(spr[i]);
     }
 }
 
@@ -1371,9 +1364,7 @@ void NextWnd::Update() {
     }
     timer++;
     for (int i = 0; i < 2; i++) {
-        if (spr[i] != 0) {
-            spr[i]->AdvanceAnim(0.0165f);
-        }
+        AdvanceSprite(spr[i]);
     }
 }
 

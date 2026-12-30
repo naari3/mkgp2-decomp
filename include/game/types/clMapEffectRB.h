@@ -1,10 +1,10 @@
 #ifndef GAME_TYPES_CLMAPEFFECTRB_H
 #define GAME_TYPES_CLMAPEFFECTRB_H
+#include "game/types/PartsList.h"
+#include "game/types/clMapEffect.h"
 
 struct clNormal3D;
 struct ZoneVisibility;
-#include "game/types/PartsList.h"
-#include "game/types/clMapEffect.h"
 
 /* The Rainbow cup courses' map effects: CreateMapEffect makes one for CUP_RB
  * and CUP_RB_CHALLENGE. */

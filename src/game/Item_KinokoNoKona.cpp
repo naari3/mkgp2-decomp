@@ -1,5 +1,6 @@
 /* 0x80100284..0x80100F64: the mushroom powder item (ITEM_KINOKO_NO_KONA,
  * it_q_03_kinoko_powder.dat). */
+#include "game/ItemLaunchInline.h"
 #include "game/DegToRad.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -48,7 +49,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_Q_03_KINOKO_POWDER);
         self->StartSpriteAnim(8);
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_KinokoNoKona_HeldThrown(self, w);
         break;
@@ -86,7 +87,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* Held, then tossed (ITEM_LAUNCH_RELEASE) or taken away
@@ -95,7 +96,6 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
 void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int hit;
-    ItemObject *g;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -110,16 +110,13 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, -0.8f, DEG_TO_RAD(135.0f), 1.2f);
-            g = sub->child;
-            if (g != 0) {
-                self->sprite.SetAnim(self->sprite.anim, g->sprite.frame);
+            if (sub->child != 0) {
+                self->sprite.SetAnim(self->sprite.anim, sub->child->sprite.frame);
             }
             self->HideInFirstPerson(sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                self->sprite.SetMatrixSourceEnabled(0);
+                self->LetGo(&sub->launch);
                 Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 self->sprite.SetSpeed(1.0f);
@@ -144,25 +141,19 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->velocity.y += -0.1f;
-        self->HomingScanAndSteer(&self->rotation.y, 1);
+        self->FallAndSteer();
         Angle_TurnBy(self->rotation.x, 5.0f);
         self->EaseScale(2.0f);
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, &self->position, 0);
-            }
+            self->HitOrBlockedHere(sub->driver, hit);
             self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);

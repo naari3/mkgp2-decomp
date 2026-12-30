@@ -17,7 +17,8 @@ struct clCGameYI : clCGame {
     /* 0x24 */ int x24;  /* nothing reads or writes it */
     /* 0x28 */ HudManager *hud;
     /* 0x2C */ CoinIcons *icons;
-    /* 0x30 */ unsigned char active, won;
+    /* 0x30 */ unsigned char active;
+    /* 0x31 */ bool won;
     /* 0x34 */ int endDelay, resultFrames, targetCoins, awards, divisor;
     clCGameYI();
     virtual void Draw();

@@ -15,6 +15,9 @@
 #include "game/singleton/TimerDisp.h"
 #include "game/CreditReady.h"
 #include "game/types/CoinCounter.h"
+#include <memory>
+#include "game/types/str_fns.h"
+#include "game/types/clMnCardClasses.h"
 
 /*
  * Continue (insert coin) flow scene @ 0x8024D764..0x8024E338.
@@ -34,11 +37,6 @@ extern const char *g_continueCreditFormats[2];
 struct PlayerData;
 }
 
-extern "C++" {
-#include <memory>
-#include "game/types/str_fns.h"
-}
-
 struct ContinueScene : clMnCardT0Interface {
     int retries;
     int coins;
@@ -54,7 +52,6 @@ struct ContinueScene : clMnCardT0Interface {
     void Confirm();
     void Cancel();
 };
-#include "game/types/clMnCardClasses.h"
 
 // The task of the continue screen (RsContinue00.cpp). The destructor is
 // its key function.

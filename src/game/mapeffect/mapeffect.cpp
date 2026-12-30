@@ -22,22 +22,70 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/HSD_JObj.h"
-struct clNormal3D;
-
 #include "game/types/MoveTexDesc.h"
 #include "game/types/ZoneVolume.h"
-
-struct DrawEffect;
-
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/RaceSound.h"
 #include "game/clGame.h"
 #include "game/DrawEffectPool.h"
-
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
 #include "game/SoundOnceInline.h"
+#include "game/types/Vec.h"
+#include "game/types/clMapEffectParts.h"
+#include "game/types/clRBShootingStar.h"
+#include "game/types/clRBBubble.h"
+#include "game/types/clRBSatellite.h"
+#include "game/types/clLavaSplash.h"
+#include "game/types/clKPSekizou.h"
+#include "game/types/clKPCandle.h"
+#include "game/types/clKPThunder.h"
+#include "game/types/clKPChara.h"
+#include "game/types/clKPTrap.h"
+#include "game/types/clPCGrass.h"
+#include "game/types/clPCFruit.h"
+#include "game/types/clWCYukinko.h"
+#include "game/types/clWCBlossom.h"
+#include "game/types/clWCSnow.h"
+#include "game/types/clPacnflower.h"
+#include "game/types/clDKOstrich.h"
+#include "game/types/clDKBirdB.h"
+#include "game/types/clDKFallSound.h"
+#include "game/types/clWater.h"
+#include "game/types/clDKRain.h"
+#include "game/types/clMRLightHouse.h"
+#include "game/types/clSea.h"
+#include "game/types/clRipple.h"
+#include "game/types/clMRAirShip.h"
+#include "game/types/clMRPukupuku.h"
+#include "game/types/clDNFlash.h"
+#include "game/types/clDNStartDino.h"
+#include "game/types/clDNLensflare.h"
+#include "game/types/clDNStartCamera.h"
+#include "game/types/clDNBress.h"
+#include "game/types/clKPBubble.h"
+#include "game/types/clLensFlare.h"
+#include "game/types/PartsNode.h"
+#include "game/types/PartsList.h"
+#include "game/types/ZoneVisibility.h"
+#include "game/types/clMapEffect.h"
+#include "game/types/clMapEffectDN.h"
+#include "game/types/clMapEffectRB.h"
+#include "game/types/clMapEffectKP.h"
+#include "game/types/clMapEffectPC.h"
+#include "game/types/clMapEffectWC.h"
+#include "game/types/clMapEffectDK.h"
+#include "game/types/clMapEffectMR.h"
+#include "game/types/clMapEffectWCC.h"
+#include "game/types/clMapEffectKPC.h"
+#include "game/types/clMapEffectPCC.h"
+#include "game/types/clMapEffectDKC.h"
+#include "game/JObjInline.h"
+struct clNormal3D;
+
+struct DrawEffect;
+
 /* x, z corners of the quads whose crossing plays or stops the Yoshi Island
  * ambient sounds (YIState.h). */
 extern const float kYIShortRoundSoundQuad[8] = {
@@ -170,10 +218,6 @@ static const ZoneSrc sReverbDNLong[1] = {
     {{{3100.0f, 0.0f, -3600.0f}, {4300.0f, 0.0f, -3600.0f}, {4300.0f, 0.0f, -2000.0f}, {3100.0f, 0.0f, -2000.0f}}, 0, 0.0f, 0.0f},
 };
 
-#include "game/types/Vec.h"
-
-#include "game/types/clMapEffectParts.h"
-
 namespace {
 
 struct clReverbCtrl : clMapEffectParts {
@@ -224,74 +268,10 @@ struct clMoveTex : clMapEffectParts {
 }
 
 /* The effect classes the factory creates. */
-#include "game/types/clRBShootingStar.h"
-#include "game/types/clRBBubble.h"
-#include "game/types/clRBSatellite.h"
-#include "game/types/clLavaSplash.h"
-#include "game/types/clKPSekizou.h"
-#include "game/types/clKPCandle.h"
-#include "game/types/clKPThunder.h"
-#include "game/types/clKPChara.h"
-#include "game/types/clKPTrap.h"
-#include "game/types/clPCGrass.h"
-#include "game/types/clPCFruit.h"
-#include "game/types/clWCYukinko.h"
-#include "game/types/clWCBlossom.h"
-#include "game/types/clWCSnow.h"
-#include "game/types/clPacnflower.h"
-#include "game/types/clDKOstrich.h"
-#include "game/types/clDKBirdB.h"
-#include "game/types/clDKFallSound.h"
-#include "game/types/clWater.h"
-#include "game/types/clDKRain.h"
-#include "game/types/clMRLightHouse.h"
-#include "game/types/clSea.h"
-#include "game/types/clRipple.h"
-#include "game/types/clMRAirShip.h"
-#include "game/types/clMRPukupuku.h"
-#include "game/types/clDNFlash.h"
-#include "game/types/clDNStartDino.h"
-#include "game/types/clDNLensflare.h"
-#include "game/types/clDNStartCamera.h"
-#include "game/types/clDNBress.h"
-
-#include "game/types/clKPBubble.h"
-#include "game/types/clLensFlare.h"
-
-#include "game/types/PartsNode.h"
-
-#include "game/types/PartsList.h"
-
-#include "game/types/ZoneVisibility.h"
-
-#include "game/types/clMapEffect.h"
-
-#include "game/types/clMapEffectDN.h"
 
 #include "game/types/YIState.h"
 
 #include "game/types/clMapEffectYI.h"
-
-#include "game/types/clMapEffectRB.h"
-
-#include "game/types/clMapEffectKP.h"
-
-#include "game/types/clMapEffectPC.h"
-
-#include "game/types/clMapEffectWC.h"
-
-#include "game/types/clMapEffectDK.h"
-
-#include "game/types/clMapEffectMR.h"
-
-#include "game/types/clMapEffectWCC.h"
-
-#include "game/types/clMapEffectKPC.h"
-
-#include "game/types/clMapEffectPCC.h"
-
-#include "game/types/clMapEffectDKC.h"
-#include "game/JObjInline.h"
 
 /* The three ground rectangles of Bowser's castle where the fog closes in
  * (clMapEffectKP::Update). */

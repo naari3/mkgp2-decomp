@@ -9,6 +9,7 @@
 #include "game/SoundIds.h"
 #include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/MenuInputReset.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
@@ -49,7 +50,8 @@
 #include "game/CardSession.h"
 #include "game/CreditMgr.h"
 #include <dolphin/gx/GXManage.h>
-extern "C" {
+#include "game/clJobRunner.h"
+#include "game/types/clFlowProcess.h"
 /* .bss: the countdown's sprites and their digits' anim params. */
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
@@ -88,8 +90,6 @@ CourseSelectEntry g_courseSelectEntries[16] = {
     { CUP_RB, 1, 0, RES_TITLE_COIN_COINS, RES_TITLE_COIN_COINS, RES_CUP_NAME_RB }
 };
 
-#include "game/clJobRunner.h"
-#include "game/types/clFlowProcess.h"
 /* The menu flow: owns the current menu scene (child) and the countdown,
  * coin and fade sprites shared by the menu screens. */
 class clFlow : public clJobRunner {
@@ -104,13 +104,9 @@ public:
 
 clFlowProcess::clFlowProcess() {}
 clFlowProcess::~clFlowProcess() {}
-} /* extern "C" */
 struct clJobRunner *clFlow_Create(void) {
     return new clFlow;
 }
-extern "C" {
-
-extern "C" {
 
 /* The course entry of round (-1: the current one) of the current cup;
  * an unknown cup counts as the first. */
@@ -152,12 +148,7 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
     return &g_courseSelectEntries[idx];
 }
 
-} /* extern "C" */
-
-}
-
 void FlowCoinDisplay_Show(int);
-extern "C" {
 /* g_flowGuideState: the guide bar at the top. */
 enum FlowGuideState {
     GUIDE_OPENING = 0,
@@ -229,7 +220,6 @@ unsigned char g_screenFadeOut;
 float g_screenFadeY;
 signed char g_screenFadeLevel;
 int FlowTimer_Set(float);
-}
 
 /* Puts the coins inserted and the coins a credit costs on the coin display;
  * a cost of one digit stands in the tens place. */
@@ -250,12 +240,18 @@ static inline void ShowCoinCounts(int coinTens, int coinUnits, int costTens, int
     }
 }
 
-clFlow::clFlow() {
-    Frame_SetClearColor(0, 0, 0, 0);
+/* Drops what the scene before left behind: input, button lamps, sprites
+ * and archives. */
+static inline void ReleaseSceneResources() {
     teSingleton<clMenuInput>::DeleteInstance();
     clButtonLamp::Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
+}
+
+clFlow::clFlow() {
+    Frame_SetClearColor(0, 0, 0, 0);
+    ReleaseSceneResources();
     ProcessSystemTick(0);
     PcbSlot_ResetScratchAreas();
     CommBroadcast_ClearTable();
@@ -385,15 +381,19 @@ clFlow::~clFlow() {
         delete g_flowTimerRingSprites[j];
         g_flowTimerRingSprites[j] = 0;
     }
-    teSingleton<clMenuInput>::DeleteInstance();
-    clButtonLamp::Destroy();
-    SpriteHandle_ResetAll();
-    clRom_PurgeAll();
+    ReleaseSceneResources();
 }
 
 /* ==== clFlow::Update (0x801B8EC0) ==== */
-extern "C" {
 int FlowTimer_UpdateDigits();
+
+/* Puts the guide text in its place at the top, once it has slid in. */
+static inline void ShowGuideText(int &msgId) {
+    g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
+    g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, msgId);
+    g_flowGuideSprite->Preload();
+    g_flowGuideSprite->SetPos(-26.0f, 45.0f);
+    g_flowGuideSprite->SetLoop(1);
 }
 
 /* One frame of the menu flow: coin input, the card session and the button
@@ -482,7 +482,7 @@ int clFlow::Update() {
         }
     }
     if (g_flowBannerState != FLOWBANNER_NONE) {
-        if (g_flowBgSprite) g_flowBgSprite->AdvanceAnim(0.0165f);
+        AdvanceSprite(g_flowBgSprite);
         if (g_flowBannerSprite) {
             if (g_flowBannerState == FLOWBANNER_OPENING) {
                 if (!g_flowBannerSprite->AdvanceAnim(0.0165f)) {
@@ -497,11 +497,7 @@ int clFlow::Update() {
     if (g_flowGuideSprite) {
         unsigned char active = g_flowGuideSprite->AdvanceAnim(0.0165f);
         if (g_flowGuideState == GUIDE_OPENING && !active) {
-            g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
-            g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, g_flowGuideMsgId);
-            g_flowGuideSprite->Preload();
-            g_flowGuideSprite->SetPos(-26.0f, 45.0f);
-            g_flowGuideSprite->SetLoop(1);
+            ShowGuideText(g_flowGuideMsgId);
             ++g_flowGuideState;
         }
         if (g_flowGuideState == GUIDE_CLOSING && !active) {
@@ -582,8 +578,8 @@ int clFlow::Update() {
         }
     }
     if (g_flowHintAlpha > 0.0f) {
-        if (g_flowHintSpriteA) g_flowHintSpriteA->AdvanceAnim(0.0165f);
-        if (g_flowHintSpriteB) g_flowHintSpriteB->AdvanceAnim(0.0165f);
+        AdvanceSprite(g_flowHintSpriteA);
+        AdvanceSprite(g_flowHintSpriteB);
     }
     if (g_screenFadeIn) {
         if (g_screenFadeLevel < 5) ++g_screenFadeLevel;
@@ -595,12 +591,20 @@ int clFlow::Update() {
     return -2;
 }
 
+/* Draws one of the hint lines, if it is up. */
+static inline void DrawHintSprite(Sprite *&sprite) {
+    if (sprite) {
+        sprite->alpha = g_flowHintAlpha;
+        sprite->Draw();
+    }
+}
+
 /* ==== clFlow::Draw (0x801B8BD8) ==== */
 void clFlow::Draw() {
-    if (g_flowBgSprite) g_flowBgSprite->Draw();
-    if (g_flowBannerSprite) g_flowBannerSprite->Draw();
-    if (g_flowGuideSprite) g_flowGuideSprite->Draw();
-    if (g_flowCaptionSprite) g_flowCaptionSprite->Draw();
+    DrawSprite(g_flowBgSprite);
+    DrawSprite(g_flowBannerSprite);
+    DrawSprite(g_flowGuideSprite);
+    DrawSprite(g_flowCaptionSprite);
     if (child) child->Draw();
     if (g_screenFadeIn || g_screenFadeOut) {
         SprSlot_Create(2, 6, 0, 0, 0);
@@ -620,16 +624,10 @@ void clFlow::Draw() {
     }
     if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle]) g_flowTimerRingSprites[g_flowTimerRingStyle]->Draw();
     if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) g_flowTimerDigitSprites[g_flowTimerDigitStyle]->Draw();
-    if (g_flowCoinSprite) g_flowCoinSprite->Draw();
+    DrawSprite(g_flowCoinSprite);
     if (g_flowHintAlpha > 0.0f) {
-        if (g_flowHintSpriteA) {
-            g_flowHintSpriteA->alpha = g_flowHintAlpha;
-            g_flowHintSpriteA->Draw();
-        }
-        if (g_flowHintSpriteB) {
-            g_flowHintSpriteB->alpha = g_flowHintAlpha;
-            g_flowHintSpriteB->Draw();
-        }
+        DrawHintSprite(g_flowHintSpriteA);
+        DrawHintSprite(g_flowHintSpriteB);
         if (g_flowHintVariant == 0)
             SprSlot_Create(RES_JOU_CAPTION_SELECT, 5, 0, 0, 0);
         else
@@ -682,7 +680,6 @@ int SetupBgSprites(unsigned char enable) {
 }
 
 /* ==== FlowModeBanner_SetAnim (0x801B89C8) ==== */
-extern "C" {
 /* With flag, puts the banner on its alternate animation; without, puts
  * the background on the game mode's animation (the banner only has to
  * exist). */
@@ -709,7 +706,6 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
     }
     return 1;
 }
-} /* extern "C" */
 
 /* ==== FlowGuide_Open (0x801B8918) ==== */
 int FlowGuide_Open(int value) {
@@ -727,7 +723,6 @@ int FlowGuide_Open(int value) {
 }
 
 /* ==== FlowGuide_SetText (0x801B8874) ==== */
-extern "C" {
 /* Changes the open guide bar's text to title line value (the loop
  * animation); 0 when the bar is not open. */
 int FlowGuide_SetText(int value) {
@@ -738,17 +733,11 @@ int FlowGuide_SetText(int value) {
         return 0;
     }
     g_flowGuideMsgId = value;
-    g_flowGuideSprite->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
-    g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)value);
-    g_flowGuideSprite->Preload();
-    g_flowGuideSprite->SetPos(-26.0f, 45.0f);
-    g_flowGuideSprite->SetLoop(1);
+    ShowGuideText(value);
     return 1;
 }
-} /* extern "C" */
 
 /* ==== FlowGuide_Close (0x801B87D8) ==== */
-extern "C" {
 /* Starts the open guide bar's closing animation with its text (state 2). */
 int FlowGuide_Close(void) {
     if (g_flowGuideSprite == 0) {
@@ -773,7 +762,6 @@ unsigned char FlowGuide_IsActive(void) {
     }
     return g_flowGuideState != GUIDE_OPENING;
 }
-} /* extern "C" */
 
 /* ==== FlowCaption_Open (0x801B85DC) ==== */
 /* The plate behind the rounds or cups, of the normal or the ura page. */
@@ -819,7 +807,6 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
 }
 
 /* ==== FlowCaption_Decide (0x801B8540) ==== */
-extern "C" {
 /* Closes the open caption (state 2); the character caption first shows
  * portrait value in its decide animation. */
 int FlowCaption_Decide(short value) {
@@ -948,7 +935,7 @@ int FlowTimer_Set(float value) {
 /* ==== FlowTimer_UpdateDigits (0x801B7EF8) ==== */
 /* not <math.h>: MWCC takes it, but the host build's <math.h> then rejects
  * the modf call below (tried) */
-extern double modf(double, double *);
+extern "C" double modf(double, double *);
 
 /* Shows the countdown: two digits from 10 up, one big digit from 6 to 9
  * and the red digits below 6, with a ring that turns once a second (its
@@ -998,8 +985,6 @@ int FlowTimer_UpdateDigits(void) {
     return 1;
 }
 
-} /* extern "C" */
-
 void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;
     if (player == -1 && g_flowCoinSprite == 0) return;
@@ -1033,8 +1018,6 @@ void FlowCoinDisplay_Show(int player) {
         g_flowCoinSprite = 0;
     }
 }
-
-extern "C" {
 
 void PlaySelectChangeSE(void) {
     SoundMgr_Play(SE_MENU_SELECT_CHANGE);
@@ -1133,4 +1116,3 @@ void EndScreenFade(unsigned char reset) {
         g_screenFadeOut = 1;
     }
 }
-} /* extern "C" */

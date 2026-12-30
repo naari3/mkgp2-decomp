@@ -1269,9 +1269,9 @@ void TextRenderer::Draw(TextManager *manager, int layer) {
             ctrl.SetColor(draw.text->color);
             ctrl.SetScaleXY(draw.text->scaleX, draw.text->scaleY);
             ctrl.rotation = draw.text->angle;
-            ctrl.textMode = draw.text->mode;
+            ctrl.depthTest = draw.text->mode;
             if (!(draw.text->mode > -1 && draw.text->mode < 2)) {
-                ctrl.textMode = 0;
+                ctrl.depthTest = 0;
             }
             if (draw.text->mode == 1) {
                 ctrl.Show(px, py, draw.text->z);

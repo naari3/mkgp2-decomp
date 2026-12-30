@@ -4347,7 +4347,7 @@ int g_reverseRoundFlag; /* 806D1270 */
 clCamera *g_courseScene3D; /* 806D1274 */
 clCarObject *g_playerCarObj; /* 806D1278 */
 int g_timerModeEnabled; /* 806D127C */
-void *g_raceResultLatest; /* 806D1280 */
+int g_raceResultLatest; /* 806D1280 */
 int g_countdownPhase; /* 806D1284 */
 unsigned char g_lakituStartAnimDone; /* 806D1288 */
 unsigned char g_raceEnded; /* 806D1289 */
@@ -4443,7 +4443,7 @@ clGame::clGame() {
     }
 
     g_timerModeEnabled = 1;
-    ApplyCourse(CUP_MR, 0, 0, 0);
+    SetCourseParams(CUP_MR, 0, 0, 0);
 
     g_ccClass = CCCLASS_50;
     RaceSlot_InitSlot(0, RACESLOT_CPU_KART, CHARA_LUIGI, 1, 0);
@@ -4514,7 +4514,7 @@ void ProcessSystemTick(const char *msg) {
 
 extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
-extern void *g_raceResultLatest;
+extern int g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_raceStarted;
 
@@ -4561,7 +4561,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_localPcbRole = PCBROLE_NONE;
     g_namCamFrameChoice = 0;
     g_playConfirmed = 0;
-    ApplyCourse(CUP_MR, 0, 0, 0);
+    SetCourseParams(CUP_MR, 0, 0, 0);
 
     g_ccClass = CCCLASS_50;
     g_nonFirstFinishFlag = 0;
@@ -4636,7 +4636,7 @@ static inline int ApplyCourse(int cup, int longRound, int variant, int reverse)
             p->Clear(longRow);
         }
         g_latestRaceResult.entry.Clear(0);
-        g_raceResultLatest = (void *)4;
+        g_raceResultLatest = 4;
         g_courseRanksInitialized = 1;
         ResetCourseRanks(rank, 0.0f, 1);
     }
@@ -6361,9 +6361,9 @@ void RaceResult_StoreLatest(int charId, int pos, float score, float time)
     g_latestRaceResult.entry.time = time;
 }
 
-void SetRaceResultLatestPtr(void *p)
+void SetRaceResultLatestPtr(int rank)
 {
-    g_raceResultLatest = p;
+    g_raceResultLatest = rank;
 }
 
 int GetDisplayBufferIndex(void)

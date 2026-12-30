@@ -32,6 +32,8 @@ struct ItemUseStats {
     int GetCountThrown();
     void DecrementForItem(int itemId);
     void RegisterUse();
+    void Equip(int item);
+    void Clear();
 };
 
 #endif /* GAME_TYPES_ITEMUSESTATS_H */

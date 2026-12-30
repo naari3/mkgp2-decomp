@@ -93,6 +93,17 @@ void clInputJAMMA::SetBrakeCalibration(int raw) {
     DebugPrintf("clInputJAMMA::L %d %d\n", g_brakeCenterRaw, 0x4000);
 }
 
+static inline void PedalLevel(int &d, float &v, int &range) {
+    if (d != 0) {
+        v = (float)d / (float)range;
+    }
+    if (v < 0.0f) {
+        v = 0.0f;
+    } else if (v > 1.0f) {
+        v = 1.0f;
+    }
+}
+
 /* One frame of the cabinet's controls: wheel, accelerator and brake from
  * their analog channels and calibration (wheel -1..1, pedals 0..1), the
  * player's switches mapped to game bits, the item buttons (masked when off
@@ -114,26 +125,12 @@ void clInputJAMMA::Read() {
 
     v = 0.0f;
     d = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL] - g_accelCenterRaw;
-    if (d != 0) {
-        v = (float)d / (float)g_accelRange;
-    }
-    if (v < 0.0f) {
-        v = 0.0f;
-    } else if (v > 1.0f) {
-        v = 1.0f;
-    }
+    PedalLevel(d, v, g_accelRange);
     mAccelerator = v;
 
     v = 0.0f;
     d = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE] - g_brakeCenterRaw;
-    if (d != 0) {
-        v = (float)d / (float)g_brakeRange;
-    }
-    if (v < 0.0f) {
-        v = 0.0f;
-    } else if (v > 1.0f) {
-        v = 1.0f;
-    }
+    PedalLevel(d, v, g_brakeRange);
     mBrake = v;
 
     unsigned int bits = 0;

@@ -52,7 +52,7 @@ public:
     std::auto_ptr<clWarpAutoRun> autoRun;             /* 0x54 */
     CollisionObject *probe58;                  /* 0x58: made and deleted with the kart; nothing else uses it */
     CollisionObject *probe5c;                  /* 0x5c: the same */
-    float worldMatrix[12];                   /* 0x60 */
+    float worldMatrix[3][4];                 /* 0x60 */
     Vec3c position;                     /* 0x90 */
     float steerInput, accelInput, brakeInput;                /* 0x9c */
     unsigned char raceStarted;                  /* 0xa8 */
@@ -103,7 +103,7 @@ public:
     void SetMatrix(float *mtx) const;
     void SetRotation(float *m) const;
     unsigned char UseItem(int item, float distance);
-    void ApplyImpact(int heavyResists, float x, float y, float z);
+    void ApplyImpact(bool heavyResists, float x, float y, float z);
     void Tick();
     void PerFrameStep(unsigned int buttons);
     void MainUpdate(unsigned int buttons);

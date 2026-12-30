@@ -1,24 +1,19 @@
 #ifndef GAME_CLRECDISP_H
 #define GAME_CLRECDISP_H
-
-class clRecDisp;
-
-clRecDisp *clRecDisp_Create(int mode, int layer);
-extern "C" {
-
-
-}
-
-/* clRecDisp: the lap time records of the race HUD (game/clRecDisp.cpp). */
 #include "game/types/Vec2.h"
 #include "game/FlowScene.h"
 #include "game/types/DigitPosition.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
-
-extern "C++" {
 #include <list>
-}
+#include "game/types/clCDispInterface.h"
+
+class clRecDisp;
+
+clRecDisp *clRecDisp_Create(int mode, int layer);
+
+/* clRecDisp: the lap time records of the race HUD (game/clRecDisp.cpp). */
+
 unsigned int RecTime_GetDigit(int pos, float time);
 extern "C" {
 extern Vec2 g_recDigitOffsets[3][10];
@@ -58,7 +53,6 @@ struct DigitPanel {
     void BeginHide();
 };
 typedef std::auto_ptr<DigitPanel> DigitOwner;
-#include "game/types/clCDispInterface.h"
 class clRecDisp : public clCDispInterface {
 public:
     /* state: the race HUD panel's steps (the same in clRecDisp, DigitPanel,

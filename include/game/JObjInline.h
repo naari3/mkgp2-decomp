@@ -15,10 +15,8 @@
  * keys with them (tools/data_key_check.py --write).
  */
 
-extern "C" {
-void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
-}
+extern "C" void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
+extern "C" void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 /* HSD_ASSERT of sysdolphin's debug.h with jobj.h as the file. It is an
  * expression: with the address of a local as the condition the compiler
  * folds it before it makes the string, where an `if` leaves the string in the

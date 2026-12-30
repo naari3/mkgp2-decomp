@@ -25,7 +25,6 @@
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
-#include "game/KartPosition.h"
 
 /* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
  * first four at random (.sdata 0x806CF310..0x806CF320). */
@@ -144,8 +143,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                             group->kyuusyuu.childPhase[index] -= 60.0f;
                         }
                         Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
-                        float inv = 1.0f / Vec3_Magnitude(&delta);
-                        Vec3_Scale(scale * (5.0f * inv), &delta, &delta);
+                        Vec3_SetLength(&delta, &delta, 5.0f, scale);
                         Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                         if (0.0f <= group->kyuusyuu.childPhase[index] &&
                             group->kyuusyuu.childPhase[index] <= 30.0f) {
@@ -176,8 +174,7 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
                     group->kyuusyuu.spin -= 360.0f;
                 }
                 Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
-                float inv = 1.0f / Vec3_Magnitude(&delta);
-                Vec3_Scale(scale * (6.0f * inv), &delta, &delta);
+                Vec3_SetLength(&delta, &delta, 6.0f, scale);
                 Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                 child->rot.z = Angle_Wrap(DEG_TO_RAD(-group->kyuusyuu.spin));
                 child->PlaceSlot();
@@ -193,7 +190,7 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
     float root[4][4];
     float inverse[4][4];
     float matrix[4][4];
-    KartDriver_ReadMatrix(root, self->work.driver);
+    self->work.driver->GetRootMatrix44(root);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         self->slot.BindResource(FXMODEL_KLAXON_WAVE);
@@ -227,14 +224,12 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
     Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), matrix, matrix);
     Mtx44_Scale_Uniform(self->scale, matrix, matrix);
     self->LayOnGround(matrix);
-    self->HideInFirstPerson(self->work.driver);
-    DrawEffect_TickTimers(self->work.timers);
+    self->HideInFirstPerson();
+    self->TickTimers();
 }
 
 static inline void ShowChild(DrawEffect *&child, DrawEffect *&self) {
-    child->slot.SetPositionFromVec(child->pos);
-    child->slot.SetRotationZ(child->rot.z);
-    child->slot.SetScaleUniform(child->scale);
+    DrawEffect_PlaceChild(child);
     child->slot.visible = self->slot.visible;
 }
 
@@ -245,7 +240,7 @@ void Effect_PookaBalloon_Update(DrawEffect *self) {
     DrawEffectWork *group = &self->work;
     Vec root;
     if (group->driver) {
-        Mtx44_GetTranslation_RowMajor(&root, group->driver->GetKartRootMtx());
+        group->driver->GetRootPosition(&root);
     }
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -558,9 +553,7 @@ void DrawEffect::GuruSwirl_FollowItem(Vec position, float scale, float alpha) {
                 group->children[i]->scale = scale;
                 group->children[i]->slot.alpha = group->guruSwirl.fade * alpha;
                 group->children[i]->slot.visible = 1;
-                group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
-                group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
-                group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
+                DrawEffect_PlaceChild(group->children[i]);
             }
         }
     }
@@ -664,8 +657,7 @@ void DrawEffect::UsoAlarmLights_FollowItem(float matrix[4][4], float alpha) {
             work.children[1]->scale = Mtx44_GetZAxisScale(matrix);
             work.children[1]->slot.alpha = alpha;
             work.children[1]->slot.visible = 1;
-            work.children[1]->slot.SetPositionFromVec(work.children[1]->pos);
-            work.children[1]->slot.SetScaleUniform(work.children[1]->scale);
+            DrawEffect_PlaceChildUnturned(work.children[1]);
         }
     }
 }
@@ -689,7 +681,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
         self->work.timers[0] = Rand_RangeInt(0, 15);
         if (self->work.driver) {
             Vec root;
-            Mtx44_GetTranslation_RowMajor(&root, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&root);
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
         }
         self->GoTo(DRAWEFFECT_STATE_RUN);
@@ -703,18 +695,18 @@ void Effect_ShellShard_Update(DrawEffect *self) {
             return;
         }
     }
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.roll.step);
+    Angle_Turn(self->rot.z, self->work.roll.step);
     self->vel.y -= 0.1f;
     if (!self->work.driver) {
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
     } else {
         Vec root;
-        Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
+        self->MoveOffset();
         self->StandByKart(root);
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* One ink blot of the pump shot (Item_PumpShot.cpp, FXMODEL_INK_*): flung
@@ -730,8 +722,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         } else {
             self->work.inkSplat.left = 1;
         }
-        float speed = Rand_RangeFloat(0.7f, 1.3f);
-        Vec3_Set(&self->vel, speed, 0.0f, 0.0f);
+        Vec3_Set(&self->vel, Rand_RangeFloat(0.7f, 1.3f), 0.0f, 0.0f);
         Vec2_RotateZ(&self->vel, &self->vel, Rand_Angle(30.0f, 60.0f));
         if (self->work.inkSplat.left) {
             self->vel.x *= -1.0f;
@@ -754,7 +745,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         self->work.scaled.grow = 1.0f;
         self->work.timers[0] = 30;
         if (self->work.driver) {
-            Mtx44_GetTranslation_RowMajor(&self->work.kartPos, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.kartPos);
         }
         ++self->state;
         break;
@@ -780,7 +771,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &self->vel);
     if (self->work.driver) {
         Vec kartPosition, delta;
-        Mtx44_GetTranslation_RowMajor(&kartPosition, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&kartPosition);
         Vec3_Subtract_DestFirst(&delta, &kartPosition, &self->work.kartPos);
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &delta);
         Vec3_Copy(&self->work.kartPos, &kartPosition);
@@ -791,6 +782,6 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->pos, &self->work.offset, &worldDelta);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }

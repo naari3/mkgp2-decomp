@@ -19,6 +19,7 @@
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/types/ResCtrl.h"
 #include "game/SpriteHandle.h"
 #include "game/UISeHelpers.h"
@@ -27,6 +28,7 @@
 #include "game/types/mem_fns.h"
 #include "game/types/FlowPanelOffset.h"
 #include "game/SafeDelete.h"
+#include "game/sprite/OptionalSprite.h"
 
 struct TextManager;
 static inline FlowPanelOffset operator+(const FlowPanelOffset &a, const FlowPanelOffset &b) {
@@ -34,7 +36,7 @@ static inline FlowPanelOffset operator+(const FlowPanelOffset &a, const FlowPane
 }
 
 static inline void PanelSetSpritePos(Sprite *s, const FlowPanelOffset &p) { s->x=p.x; s->y=p.y; }
-static inline void PanelShowIconAt(ResCtrl *icon, const FlowPanelOffset &p) { icon->flag=1; icon->x=p.x; icon->y=p.y; icon->z=1.0f; }
+static inline void PanelShowIconAt(ResCtrl *icon, const FlowPanelOffset &p) { icon->centered=1; icon->x=p.x; icon->y=p.y; icon->z=1.0f; }
 extern "C" {
 extern const FlowPanelOffset g_flowPanelOffsets[];
 }
@@ -207,12 +209,8 @@ void FlowPanel::Update(bool pressed) {
         }
         break;
     }
-    if (frame) {
-        frame->AdvanceAnim(0.0165f);
-    }
-    if (busyIcon) {
-        busyIcon->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(frame);
+    AdvanceSprite(busyIcon);
     timer++;
 }
 
@@ -230,12 +228,8 @@ void FlowPanel::Draw() {
         }
         rc.DrawOnce(layer);
     }
-    if (frame != 0) {
-        frame->Draw();
-    }
-    if (busyIcon != 0) {
-        busyIcon->Draw();
-    }
+    DrawSprite(frame);
+    DrawSprite(busyIcon);
     for (i = 0; i < 3; i++) {
         ResCtrl *icon = icons[i];
         if (icon != 0 && state == STATE_OPEN && icon->resId != -1) {

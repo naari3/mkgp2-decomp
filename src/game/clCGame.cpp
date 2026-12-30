@@ -33,7 +33,6 @@
 #include "sysdolphin/baselib/fobj.h"
 #include "game/types/CoinTable.h"
 #include "game/CupRankInline.h"
-extern "C" {
 extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
 
@@ -450,8 +449,6 @@ static int course_index() {
     return course;
 }
 
-}
-
 static int CupIndex() {
     int cup = g_cupId;
     ToCupRankColumn(cup);
@@ -545,7 +542,7 @@ const void *MiniGame_GetCourseData() {
 
 union CoinTable *MiniGame_GetCoinTable() {
     int course = course_index();
-    int half = g_roundIndex > ROUND_INDEX_LAST_NORMAL;
+    int half = IsUraCourseFromSubMode();
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {
@@ -613,7 +610,7 @@ int clCGame::CalcResultText(unsigned char goal, int text) {
             PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 1);
         }
         PlayStats_OnMissionResult_Stub();
-        CheckCard(g_roundIndex > ROUND_INDEX_LAST_NORMAL, g_ccClass, CupIndexOf(g_cupId));
+        CheckCard(IsUraCourseFromSubMode(), g_ccClass, CupIndexOf(g_cupId));
         if (hook != 0) {
             hook->NokoNokoHook(0, text);
         }
@@ -654,13 +651,13 @@ static void PlayFinishSounds(int character, int won) {
 
 /* Plays the finish sounds for a win or a loss (PlayFinishSounds); with a
  * card any coins count as a win. Nothing is saved here. */
-void clCGame::SaveResult(int coins, unsigned int won) {
+void clCGame::SaveResult(int coins, bool won) {
     int characterId = g_characterId;
     if (IsCardPlayAvailable() == 1) {
         /* With a card, any coin counts as a win: coins > 0. */
-        won = coins > 0 ? 1 : 0;
+        won = coins > 0;
     }
-    if ((won & 0xff) == 1) {
+    if (won == true) {
         PlayFinishSounds(characterId, 1);
     } else {
         PlayFinishSounds(characterId, 0);

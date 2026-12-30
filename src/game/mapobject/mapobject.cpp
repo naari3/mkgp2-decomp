@@ -38,6 +38,25 @@ public:
         HSD_JObjAnimAll(jobj);
     }
 
+    /* Advances the animation of a model that is near enough; the others hold
+     * their pose. */
+    void AnimateNear(const Vec &view) {
+        if ((def->flags & MODEL_ANIMATED) && view.z > def->height * g_modelCullScale) {
+            Animate();
+        }
+    }
+    void AnimateAlways() {
+        if (def->flags & MODEL_ANIMATED) {
+            Animate();
+        }
+    }
+    /* Whether its bounding sphere, `offset` from pos, is in view; pos becomes
+     * the centre and view that in camera space. */
+    unsigned char InView(Vec &pos, Vec &view) {
+        PSVECAdd(&pos, &offset, &pos);
+        return Cull_SphereVisibleEx(&pos, &view, def->height);
+    }
+
     clModel(clNormal3D *obj, ModelDef *d) {
         next = 0;
         def = d;
@@ -119,20 +138,15 @@ public:
             return;
         }
         if (def->flags & MODEL_NOT_CULLED) {
-            if (def->flags & MODEL_ANIMATED) {
-                Animate();
-            }
+            AnimateAlways();
             HSD_JObjSetTranslate(jobj, &pos);
             HSD_JObjSetRotationY(jobj, heading);
             HSD_JObjDispAll(jobj, 0, 7, 0);
             return;
         }
         p = pos;
-        PSVECAdd(&p, &offset, &p);
-        if (Cull_SphereVisibleEx(&p, &view, def->height)) {
-            if ((def->flags & MODEL_ANIMATED) && view.z > def->height * g_modelCullScale) {
-                Animate();
-            }
+        if (InView(p, view)) {
+            AnimateNear(view);
             HSD_JObjSetTranslate(jobj, &pos);
             HSD_JObjSetRotationY(jobj, heading);
             HSD_JObjDispAll(jobj, 0, 7, 0);
@@ -176,19 +190,14 @@ public:
             return;
         }
         if (def->flags & MODEL_NOT_CULLED) {
-            if (def->flags & MODEL_ANIMATED) {
-                Animate();
-            }
+            AnimateAlways();
             PlaceJoint(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
             return;
         }
         pos = param->pos;
-        PSVECAdd(&pos, &offset, &pos);
-        if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
-            if ((def->flags & MODEL_ANIMATED) && view.z > def->height * g_modelCullScale) {
-                Animate();
-            }
+        if (InView(pos, view)) {
+            AnimateNear(view);
             PlaceJoint(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
         }
@@ -233,19 +242,14 @@ public:
             return;
         }
         if (def->flags & MODEL_NOT_CULLED) {
-            if (def->flags & MODEL_ANIMATED) {
-                Animate();
-            }
+            AnimateAlways();
             HSD_JObjSetTranslate(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
             return;
         }
         pos = *param;
-        PSVECAdd(&pos, &offset, &pos);
-        if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
-            if ((def->flags & MODEL_ANIMATED) && view.z > def->height * g_modelCullScale) {
-                Animate();
-            }
+        if (InView(pos, view)) {
+            AnimateNear(view);
             HSD_JObjSetTranslate(jobj, param);
             HSD_JObjDispAll(jobj, 0, 7, 0);
         }
@@ -277,9 +281,7 @@ inline void clModelGroup::DrawGroup(int mask) {
  * own unit defines. The strings after the tables are the compiler's: the
  * clModel code's literals and the RTTI names of the model classes. */
 
-extern "C" {
 float g_modelCullScale;
-}
 
 static const ModelDef sDefs_MRA_fuusen_A[2] = {
     { 0, MODEL_PLAIN, 0.0f, 600.0f, MODEL_ANIMATED | MODEL_NOT_CULLED | MODEL_WHOLE, 0, -1 },
@@ -1451,7 +1453,7 @@ clModelGroup::clModelGroup(ModelEntry *entry) {
     obj->SetAnimLoop();
     for (int i = 0;; i++) {
         ModelDef *d =
-            (ModelDef *)&entry->defs[i]; /* the tables are const; clModel takes ModelDef * (mangled names) */
+            (ModelDef *)&entry->defs[i]; /* the tables are const, but const parameters do not match here */
         if (d->type == MODEL_END) {
             break;
         }
@@ -1747,18 +1749,13 @@ inline void clModel::Draw() {
         return;
     }
     if (def->flags & MODEL_NOT_CULLED) {
-        if (def->flags & MODEL_ANIMATED) {
-            Animate();
-        }
+        AnimateAlways();
         HSD_JObjDispAll(jobj, 0, 7, 0);
         return;
     }
     HSD_JObjGetTranslation(jobj, &pos);
-    PSVECAdd(&pos, &offset, &pos);
-    if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
-        if ((def->flags & MODEL_ANIMATED) && view.z > def->height * g_modelCullScale) {
-            Animate();
-        }
+    if (InView(pos, view)) {
+        AnimateNear(view);
         HSD_JObjDispAll(jobj, 0, 7, 0);
     }
 }

@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_CLCAMERA_H
 #define GAME_TYPES_CLCAMERA_H
-
-struct HSD_CObj;
 #include "game/types/CameraFrustum.h"
 #include "game/types/Scene3DDesc.h"
+
+struct HSD_CObj;
 
 /* clCamera::mode (SetMode): LinePath_Step keeps the camera behind the
  * kart, or circles it once the race is over. */

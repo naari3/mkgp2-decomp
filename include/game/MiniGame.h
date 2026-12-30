@@ -46,7 +46,6 @@ struct RIRivalInfo {
 int IsUraCourseFromSubMode(void);
 int MiniGame_GetTargetDistance(void);
 int MiniGame_GetTimerValue(void);
-extern "C" {
 
 /* a course data struct above, or a float (YI: the coins to collect, DN) */
 const void *MiniGame_GetCourseData(void);
@@ -54,7 +53,5 @@ union CoinTable *MiniGame_GetCoinTable(void);
 
 struct clJobRunner;
 struct clJobRunner *MiniGame_CreateByCupId(void);
-
-}
 
 #endif /* GAME_MINIGAME_H */

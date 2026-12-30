@@ -200,8 +200,9 @@ agreed yet.
 
 | kind | count | owner |
 |---|---|---|
-| `#include` after code (merged units) | 786 in 120 files | lane 3 |
-| functions defined `extern "C"` in C++ files | 482 in 155 | open: the PC port calls some by C name |
+| `#include` after code (merged units) | 786 in 120 files; 62 in 26 left (lane 3, 12-29 23:00Z; Sci2Port.h, clMapAnim.h and NameEntry.h now include what they need): each of these moves breaks the build (a header that needs declarations or data of the unit before it: Sci2Card.h, clMapAnim.h, YIState.h ...) or changes the object (inline functions, extab entries, string pools move) | lane 3 |
+| functions defined `extern "C"` in C++ files | 482 in 155 | done 12-29 (lane 3): 5 left, docs/notes/extern_c_functions.md |
+| functions declared in `extern "C" { }` blocks (0x801D0000 and up, lane 3) | 16 of 18 headers done 12-29 23:45Z (73 functions); FaceEffect.h and SpriteGroupCreate.h change main.dol, left; mixed-range headers nsWakeup.h, resultscene_shared.h, clCSScenePlayDemoPrivate.h and the card/libc headers not yet |
 | padding written as members (`pad09[3]`) | 378 in 139; 131 removed 12-29, 243 left: see "Unknown bytes" below (`tools/pad_evidence.py`) | lane 1 |
 | `typedef struct X {} X;` in C++ | 251 in 184 | lane 3 (headers), lane 1 (.cpp) |
 | free function called with `this` (TestPage_DrawItems(this, ..)) | 244 in 46 | lane 1; asm thread in its files |
@@ -289,6 +290,40 @@ The 243 left, none reached by any code (as of main 12-29 20:30):
   pad_028 are SpriteSlot's `anim` and `castShadow`, which VfxSlot does not
   use); MenuEntry is FlowEntry seen byte-wise (`pad8` is the first byte of
   FlowEntry::flags).
+
+
+### Repeats, member copies, casts and int flags in lane 1's files (12-29)
+
+- `repeated_shapes.py 5` (within a file): 213 runs in 94 files tried as
+  inline helpers with typed reference parameters (the types from clang's
+  AST). 40 matched; 34 are in (`ResetMotion`, `DropItem`, `SpinWheels`,
+  `ClaimSlot`, `UpdateTachometer`, `PedalLevel`, `ShownCoins`, ...). Put
+  back although they matched: helpers with 8 to 33 parameters (clEzTop,
+  clMnBackTask, clTestMode's ratio clear), two halves of one quad
+  (clScreenEffect), resets of unrelated globals in RaceVoice, a loop counter
+  passed in (FlowCardCheck), a flag set from a test (RaceSound). Did not
+  match: 47 give other code, 58 do not compile as free functions (they call
+  members of `this`: those would be member functions), 68 not tried (the
+  copies differ in type, or the run returns or breaks).
+- Pairs of "if (sprite) sprite->AdvanceAnim(0.0165f)" or "->Draw()" are
+  OptionalSprite.h's AdvanceSprite / DrawSprite, now in 11 more files; the
+  same lines on other types stay.
+- `--across`: 214 runs shared by files, nearly all a few member or global
+  resets in a row; none changed. RsContinue00 / RsContinueTaskBT and
+  clCSModel / clCSOrgKartModel share longer runs: candidates for a common
+  base, not tried.
+- `member_copies.py`: 146 locals, about 90 of them an element of an array
+  in a loop. Done: clFRnkDisp's face rank and face effect copies are
+  `SetPos` calls. Tried and missed: clTestMode's free card toggles as
+  `ToggleSetting` (13 instructions).
+- Casted calls: `(unsigned char)wchar_to_card_char`, `(signed char)
+  ItemClass_IsSelectable`, `(short)CoinTicket_GetAnimId` tried with bool,
+  unsigned char and the cast's type: none matches.
+- int functions that only return 0 or 1: 209 in lane 1's files, nearly all
+  success flags of loaders and setters. Tried with bool (`return_type.py`):
+  SceneLights_SelectNearest matches (now bool); HasDObjList, the two
+  InputCmd scans and in_window differ; RearTargetPicker::FindMeleeTarget
+  does not build.
 
 ## Object rewrites after the compiler (lane 2, 12-28)
 

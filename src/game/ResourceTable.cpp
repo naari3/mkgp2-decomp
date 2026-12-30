@@ -3,6 +3,7 @@
  * offset, scale and chain; IsValidResourceId and the ResourceTable_Get*
  * lookups. */
 #include "game/ResourceTable.h"
+#include "game/types/SpriteAnchor.h"
 /* This unit's .rodata, 0x80332678..0x80355078. */
 const char *const kResourcePathTable[4804] = {
     "adjust.tpl",
@@ -4842,7 +4843,7 @@ struct ResourceTableEntry {
     short pad1A;            /* 0x1A always 0 */
     float scaleX;            /* 0x1C */
     float scaleY;            /* 0x20 */
-    unsigned char flags;     /* 0x24 */
+    unsigned char anchor;    /* 0x24 enum SpriteAnchor */
     unsigned char pad25[3]; /* 0x25..0x27 */
 };
 
@@ -15994,10 +15995,10 @@ void ResourceTable_GetScaleXY(int id, float *outX, float *outY) {
     *outY = sy;
 }
 
-unsigned char ResourceTable_GetFlagsByte(int id) {
+unsigned char ResourceTable_GetAnchor(int id) {
     ResourceTableEntry *entry = ResourceTable_Find(id);
     if (entry != 0) {
-        return entry->flags;
+        return entry->anchor;
     }
-    return 4;
+    return SPRITE_ANCHOR_CENTER;
 }

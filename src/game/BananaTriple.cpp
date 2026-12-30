@@ -102,12 +102,12 @@ void Item_Tick_BananaTriple(ItemObject *item) {
         case ITEM_BANANA:
         case ITEM_GOLD_BANANA:
         case ITEM_BANANA_HOU_2_HIT:
-            item->hitPriority = 2;
+            item->hitPriority = ITEMPRI_LIGHT;
             item->hitState = ITEMHIT_OFF;
             break;
         case ITEM_JUMBO_BANANA:
         case ITEM_DOKU_BANANA_HOU_2_HIT:
-            item->hitPriority = 3;
+            item->hitPriority = ITEMPRI_MEDIUM;
             item->hitState = ITEMHIT_OFF;
             break;
         }
@@ -168,7 +168,7 @@ void Item_Tick_BananaTriple(ItemObject *item) {
             state->chained->SparkSpray_PlaceChildren(position, 1.5f * item->scale, 0.0f);
         }
     }
-    ItemObject_TickTimers(state->timers);
+    Timers_Tick(state->timers);
 }
 
 static void BananaTriple_Fall(ItemObject *self, float g) {
@@ -196,7 +196,6 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
     Vec n;
     int landed;
     float groundY;
-    DrawEffect *chained;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -306,18 +305,18 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         int result = self->CheckCollision();
         switch (result) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver, self->subStep == BANANA_ON_GROUND ? 1 : 0);
+            self->SayHit(w->driver, self->subStep == BANANA_ON_GROUND ? 1 : 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (result == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
+                self->SayBlocked(w->driver);
             }
             /* fallthrough */
         case ITEMCOLL_DEFLECTED:
             if (result == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, w->driver);
+                self->SayDeflected(w->driver);
             }
-            Item_SayHeld(self, w->driver);
+            self->SayHeld(w->driver);
             if (self->subStep != BANANA_ON_GROUND && result == ITEMCOLL_DEFLECTED) {
                 w->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
@@ -413,11 +412,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
         }
         if (self->subStep == BANANA_ON_GROUND && self->RemoveHitEntry(w->timers[0])) {
             self->HitOff();
-            chained = w->chained;
-            if (chained != 0) {
-                chained->finished = 1;
-            }
-            w->chained = 0;
+            DrawEffect_FinishAndClear(&w->chained);
             if (self->kind != ITEM_BANANA_HOU_2_HIT && self->kind != ITEM_DOKU_BANANA_HOU_2_HIT) {
                 self->DecrementCategoryBudget();
             }
@@ -478,7 +473,7 @@ void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state) {
  * bounced off), then hits it if it struck directly, pops up and fades. */
 void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
     Vec root;
-    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
+    state->target->GetRootPosition(&root);
     switch (item->step) {
     case ITEM_STEP_SETUP:
         if (state->rebound) {

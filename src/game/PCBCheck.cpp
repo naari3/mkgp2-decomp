@@ -884,7 +884,7 @@ void CommBroadcast_SetKartLap(int kart, signed char lap)
     CommBroadcast_CurrentEntry()->lap[kart] = lap;
 }
 
-unsigned char CommBroadcast_GetKartLap(int kart)
+signed char CommBroadcast_GetKartLap(int kart)
 {
     return CommBroadcast_CurrentEntry()->lap[kart];
 }

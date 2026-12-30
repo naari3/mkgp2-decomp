@@ -4,6 +4,7 @@
 #include "game/types/DrawEffect.h"
 #include "game/types/mem_fns.h"
 #include "game/types/Vec.h"
+#include "game/types/CameraView.h"
 
 /* The DrawEffect pool: DRAWEFFECT_SLOTS entries of 0x1CC bytes at g_drawEffectSlots. */
 
@@ -34,12 +35,10 @@ enum DrawEffectType {
 
 /* The camera the pool builds each frame (DrawEffectPool.cpp) and the effects
  * draw with. */
-#include "game/types/CameraView.h"
 extern "C" CameraView g_drawEffectCamera;
 
 void VfxSlotMgr_Init();
 void VfxSlotMgr_Shutdown();
-extern "C" {
 struct DrawEffect;
 void Effect_Noop_Update(DrawEffect *self);
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
@@ -47,6 +46,5 @@ DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos);
 DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback);
 void DrawEffect_TickAndCull();
-}
 
 #endif

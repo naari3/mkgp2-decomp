@@ -36,7 +36,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* The animations of the princess bird's model. */
 enum BirdAnim {
@@ -68,7 +67,7 @@ void Item_Tick_PrincessBird(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_M_01_PRINCESS_BIRD);
         self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 1);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_PrincessBird_HeldThrown(self, sub);
         break;
@@ -103,7 +102,7 @@ void Item_Tick_PrincessBird(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand (wings folded) until thrown; then it flies out with sound
@@ -132,7 +131,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 self->Finish();
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                 break;
             }
             break;
@@ -155,28 +154,25 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->StartAnimAfter(BIRDANIM_FLY);
             break;
         case ITEM_CHASE_RUN:
-            self->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&self->position);
+            self->RunOn();
             break;
         }
         self->EaseScale(2.0f);
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, hit);
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
-                Item_SayHeld(self, sub->driver);
+                self->SayHeld(sub->driver);
             }
             self->EndHit(&sub->target, &sub->directHit, hit);
             self->ReactToKart(hit);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             self->FlyFreeFor(&sub->timers[1], 5);
@@ -191,7 +187,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 self->ApplyHitImpulse();
                 self->Bounce(0.0f, 0.2f);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                self->FaceVelocity();
                 SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
@@ -201,7 +197,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->CheckWallCollision(&n)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, SE_PRINCESS_BIRD, HITFX_MEDIUM);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
             self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }
@@ -232,7 +228,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         break;
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-        Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+        sub->target->GetRootPosition(&t);
         Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
         if (sub->timers[0] == 0) {
             if (sub->directHit) {

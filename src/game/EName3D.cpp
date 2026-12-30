@@ -81,7 +81,7 @@ void clENo3D::Draw() {
                 float py = pos.y;
                 s *= 0.5f;
                 ResCtrl r;
-                r.textMode = 1;
+                r.depthTest = 1;
                 r.resId = resId;
                 r.Show(px, py, pos.z);
                 r.SetScale(s);

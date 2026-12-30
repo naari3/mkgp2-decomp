@@ -98,7 +98,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_P_03_MYSTERY_EGG);
         self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
-        self->hitPriority = 3;
+        self->hitPriority = ITEMPRI_MEDIUM;
         self->hitState = ITEMHIT_OFF;
         {
             /* In versus mode the fixed sequence, in turn, else at random. */
@@ -143,7 +143,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand until thrown or dropped, then flies at its target, bouncing
@@ -183,8 +183,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_TOSS_FLY:
-            self->velocity.y += -0.1f;
-            self->HomingScanAndSteer(&self->rotation.y, 1);
+            self->FallAndSteer();
             break;
         case ITEM_TOSS_LANDED:
             break;
@@ -194,18 +193,16 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver, self->subStep == ITEM_TOSS_LANDED ? 1 : 0);
+            self->SayHit(sub->driver, self->subStep == ITEM_TOSS_LANDED ? 1 : 0);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, hit);
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, sub->driver);
+                self->SayDeflected(sub->driver);
             }
         case ITEMCOLL_HELD:
             if (hit == ITEMCOLL_HELD) {
-                Item_SayHeld(self, sub->driver);
+                self->SayHeld(sub->driver);
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == ITEM_TOSS_FLY) {
                 sub->homing = 0;
@@ -231,7 +228,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         if (self->subStep == ITEM_TOSS_FLY) {
             if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                self->FaceVelocity();
             }
             if (self->AdvanceFallingDrop(4.0f, &landed, 0)) {
                 if (landed != 0) {

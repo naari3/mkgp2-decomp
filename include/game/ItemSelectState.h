@@ -17,7 +17,7 @@ struct ItemSelectState {
     unsigned int sprites[SPRITE_COUNT];
     unsigned int itemSprites[66];
     TextManager *prompt;   /* "pick three items" */
-    /* phase: SLIDE_IN brings the item table in (ItemSel_Begin), DIM_IN and
+    /* phase: SLIDE_IN brings the item table in (Begin), DIM_IN and
      * DIM_OUT fade the overlay sprite, PICK takes three items, and PICKED
      * sets doneFlag 90 frames later; WAIT does nothing. phaseFrames counts
      * the frames of the phase. */
@@ -37,6 +37,7 @@ struct ItemSelectState {
     int RecordRefill(PlayerData *playerData, const RefillChoice *choice, int &row, int &item);
     void ApplyFade(float fade);
     void DrawItems();
-    void ItemSel_Ready();
+    void Begin();
+    void Ready();
 };
 #endif

@@ -82,11 +82,12 @@ void TireSprite_Release() {
     }
 }
 
-void TireSprite_Draw(TireSprite *s);
+void TireSprite_Draw(void *arg);
 
-void TireSprite_Queue(TireSprite *s) {
+void TireSprite_Queue(void *arg) {
+    TireSprite *s = (TireSprite *)arg;
     if (s && s->visible && !(s->alpha <= 0.0f)) {
-        teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)TireSprite_Draw, s, s->px, s->py - 1.0f, s->pz, 0.0f);
+        teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(TireSprite_Draw, s, s->px, s->py - 1.0f, s->pz, 0.0f);
     }
 }
 
@@ -144,7 +145,8 @@ inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
 /* Draws the quad vx/vy/vz (world space) with the
  * cell's part of the atlas, its alpha multiplied by the mask texture. Loads
  * the textures on first use. */
-void TireSprite_Draw(TireSprite *s) {
+void TireSprite_Draw(void *arg) {
+    TireSprite *s = (TireSprite *)arg;
     Mtx m;
 
     if (g_tireSpriteTextures[0] == 0) {

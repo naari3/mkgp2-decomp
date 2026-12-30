@@ -23,7 +23,7 @@ struct LauncherItemWork {
     /* 0x06C */ struct AnimState *animA;  /* AnimStatePool entries scaling two joints */
     /* 0x070 */ struct AnimState *animB;
     /* 0x074 */ unsigned char pad_074[0x20];
-    /* 0x094 */ void *owner;
+    /* 0x094 */ int ownerSlot;
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */

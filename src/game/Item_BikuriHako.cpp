@@ -33,7 +33,6 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartPosition.h"
 
 /* The bikuri hako (ITEM_BIKURI_HAKO, it_w_04_bikkuri.dat): a surprise box
  * held in the hand, then thrown or dropped. It hovers 8 units above the
@@ -60,7 +59,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
         self->sprite.SetAnim(3);
         self->sprite.SetSpeed(-1.0f);
         self->sprite.SetJointVisibilityByName("item_hahen_null_joint", JOBJ_HIDDEN, 1);
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -112,7 +111,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 static void SpawnDebris(ItemObject *self) {
@@ -133,7 +132,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     Mtx44 m;
     Mtx44 inv;
 
-    KartDriver_ReadMatrix(m, sub->target);
+    sub->target->GetRootMatrix44(m);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Mtx44_Inverse_GaussJordan(inv, m);
@@ -167,13 +166,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->HitOnWithShadow();
-        sub->timers[0] = 900;
-        sub->timers[1] = 0;
-        sub->timers[2] = 10;
-        sub->phase = 0.0f;
-        self->subStep++;
-        self->AddHitEntry();
+        self->BeginSlide(sub);
     case ITEM_DROPPED_SLIDE:
         if (sub->timers[2] == 0) {
             self->velocity.x = 0.0f;
@@ -188,17 +181,17 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(1.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        self->SayHit(sub->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
         self->HitOffKeepTarget(&sub->target);
         self->Stop();
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
-        Item_SayBlocked(self, sub->driver);
+        self->SayBlocked(sub->driver);
         self->StopAndReact(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;

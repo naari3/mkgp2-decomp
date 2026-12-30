@@ -12,7 +12,6 @@
 #include "game/types/VfxSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
-extern "C" {
 /* The update callback of each DrawEffect type, read by the spawn functions. */
 CameraView g_drawEffectCamera;
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
@@ -35,15 +34,12 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     Effect_FadeToBlackB_Update,
     0
 };
-}
 
 /* The model manager the slots take their models from. */
-extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
+clNormal3DNodeManager *g_normal3DWrapMgr;
 
 /* The pool. */
-extern "C" {
 DrawEffect g_drawEffectSlots[DRAWEFFECT_SLOTS];
-}
 
 /* Pool start-up: every slot free, a new model manager. */
 void VfxSlotMgr_Init() {
@@ -70,8 +66,7 @@ static void BuildCamera(Vec origin, const Vec &target) {
 /* Runs each active effect's callback and sets its culling sphere (radius
  * 20 times its scale). */
 static void UpdateSlots(DrawEffect *slot) {
-    int i = 0;
-    do {
+    for (int i = 0; i < DRAWEFFECT_SLOTS; i++, slot++) {
         if (slot->active) {
             if (slot->callback) {
                 slot->callback(slot);
@@ -82,9 +77,7 @@ static void UpdateSlots(DrawEffect *slot) {
                 slot->cullRadius = 1.0f;
             }
         }
-        ++i;
-        ++slot;
-    } while (i < DRAWEFFECT_SLOTS);
+    }
 }
 
 /* The effect camera and the per-frame slot update. */
@@ -127,7 +120,7 @@ static void TickDrawEffectPool() {
             g_drawEffectSlots[i].slot.TickAnim(g_drawEffectSlots[i].inView);
             if (g_drawEffectSlots[i].inView && g_drawEffectSlots[i].slot.draw != 0) {
                 if (g_drawEffectSlots[i].slot.drawArg != 0) {
-                    g_drawEffectSlots[i].slot.draw((VfxSlot *)g_drawEffectSlots[i].slot.drawArg);
+                    g_drawEffectSlots[i].slot.draw(g_drawEffectSlots[i].slot.drawArg);
                 } else {
                     g_drawEffectSlots[i].slot.draw(&g_drawEffectSlots[i].slot);
                 }

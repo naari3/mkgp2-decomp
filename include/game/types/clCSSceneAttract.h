@@ -47,7 +47,7 @@ public:
     bool rumble;
     int rogoShown;
 
-    clCSSceneAttract(int mode, void *variant);
+    clCSSceneAttract(int mode, int variant);
     clCSSceneAttract();
     virtual ~clCSSceneAttract();
     virtual void Destroy();

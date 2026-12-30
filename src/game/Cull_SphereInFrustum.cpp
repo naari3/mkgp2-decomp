@@ -387,7 +387,7 @@ static unsigned char SphereInViewFrustumGlobal(Vec *center, float radius) {
  * g_cullViewCenter. */
 unsigned char Cull_SphereVisible(Vec *center, float radius)
 {
-    if (!SphereInViewFrustumGlobal(center, radius)) {
+    if (!Cull_SphereInFrustum(center, radius)) {
         return 0;
     }
     for (Occluder *o = g_activeOccluders; o != 0; o = o->activeNext) {

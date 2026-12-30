@@ -22,6 +22,10 @@ public:
     clFAllDisp();
     void Update();
     void Draw();
+    void SetPos(float x_, float y_) {
+        x = x_;
+        y = y_;
+    }
 };
 
 #endif /* GAME_TYPES_CLFALLDISP_H */

@@ -5,7 +5,7 @@
 
 extern "C" {
 
-int SceneLights_SelectNearest();
+bool SceneLights_SelectNearest();
 int SceneLights_RemoveByOwner(int owner);
 
 int SceneLights_RemoveByOwner(int owner);

@@ -42,7 +42,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_U_03_COIN);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -78,7 +78,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 inline void BobItemWork::StepPhase() {
@@ -162,13 +162,7 @@ void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->HitOnWithShadow();
-        w->timers[0] = 900;
-        w->timers[1] = 0;
-        w->timers[2] = 10;
-        w->phase = 0.0f;
-        self->subStep++;
-        self->AddHitEntry();
+        self->BeginSlide(w);
     case ITEM_DROPPED_SLIDE:
         if (w->timers[2] == 0) {
             self->velocity.x = 0.0f;
@@ -184,18 +178,13 @@ void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     int hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        self->SayHit(w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
-        if (hit == ITEMCOLL_BLOCKED) {
-            Item_SayBlocked(self, w->driver);
-        }
-        if (hit == ITEMCOLL_HIT) {
-            self->DispatchHit(0, &self->position, 0);
-        }
+        self->HitOrBlockedHere(w->driver, hit);
         self->StopAndReact(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, w->driver);
+        self->SayDeflected(w->driver);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;
         break;

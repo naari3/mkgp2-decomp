@@ -54,7 +54,7 @@ struct ItemEffectBus {
     void RegisterBonkPosition(float x, float y, float z);
     void ApplyItemEventClear(unsigned int event);
     void ApplyItemEventSet(unsigned int event, int mode);
-    int MarkItemStruck(int id);
+    bool MarkItemStruck(int id);
     void ApplyItemConfirm(int item);
     void ClearMask(unsigned long long mask);
     void OrMask(unsigned long long mask);

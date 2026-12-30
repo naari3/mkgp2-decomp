@@ -53,7 +53,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         sub->active = 1;
         self->sprite.Init(ITEMMODEL_IT_W_03_NEZUMI);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -116,7 +116,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         Vec3_Copy(&fx->pos, &wp);
         Effect_TipSparkBurst_Update(fx);
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 static void PullToRadius(Vec *p, Vec *c, float d, float r) {
@@ -178,18 +178,13 @@ void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
     int hit = self->CheckCollision();
     switch (hit) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        self->SayHit(w->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
-        if (hit == ITEMCOLL_BLOCKED) {
-            Item_SayBlocked(self, w->driver);
-        }
-        if (hit == ITEMCOLL_HIT) {
-            self->DispatchHit(0, &self->position, 0);
-        }
+        self->HitOrBlockedHere(w->driver, hit);
         self->StopAndReact(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, w->driver);
+        self->SayDeflected(w->driver);
         Angle_TurnBy(w->yaw, 180.0f);
         ItemTracker_SetTrackPhase(self, 0);
         w->timers[1] = 5;

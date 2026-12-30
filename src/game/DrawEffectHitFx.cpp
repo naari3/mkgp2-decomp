@@ -206,7 +206,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *self) {
     if (self->finished) {
         self->ReleaseSprayChildren(group);
     } else {
-        ItemObject_TickTimers(group->timers);
+        Timers_Tick(group->timers);
     }
 }
 
@@ -264,7 +264,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
         } else {
             self->slot.BindResourceEx(FXMODEL_MUTEKI);
         }
-        if ((unsigned char)self->slot.resource == 3) {
+        if ((unsigned char)self->slot.resource == FXMODEL_MUTEKI) {
             const char *joints[3] = { "muteki_muteki_b_joint", "muteki_muteki_p_joint",
                                     "muteki_muteki_y_joint" };
             self->slot.ResolveJoint(joints[Rand_RangeIntMax(15) % 3]);
@@ -311,8 +311,7 @@ void Effect_SparkPlain_Update(DrawEffect *self) {
         self->work.twinkle.yOffset -= 0.1f;
         Angle_TurnBy(self->work.twinkle.phase, 30.0f);
         {
-            float oscillation = sinf(self->work.twinkle.phase);
-            self->scale = self->work.twinkle.size * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
+            self->scale = self->work.twinkle.size * (((1.0f + sinf(self->work.twinkle.phase)) / 2.0f) / 2.0f + 0.5f);
         }
         self->work.twinkle.size -= 0.02f;
         if (self->work.twinkle.size < 0.0f) {
@@ -337,7 +336,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         self->pos.z += Rand_RangeFloat(-1.5f, 1.5f);
         if (self->work.driver) {
             Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&translation);
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &translation);
         } else {
             Vec3_Copy(&self->work.offset, &self->pos);
@@ -348,8 +347,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN: {
         self->work.offset.y -= 0.1f;
         Angle_TurnBy(self->work.twinkle.phase, 30.0f);
-        float pulse = ((1.0f + sinf(self->work.twinkle.phase)) / 2.0f) / 2.0f + 0.5f;
-        self->scale = self->work.twinkle.size * pulse;
+        self->scale = self->work.twinkle.size * (((1.0f + sinf(self->work.twinkle.phase)) / 2.0f) / 2.0f + 0.5f);
         if (self->work.driver) {
             Vec translation;
             self->StandByKart(translation);
@@ -364,7 +362,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         break;
     }
     }
-    self->HideInFirstPerson(self->work.driver);
+    self->HideInFirstPerson();
     self->PlaceSlotUnturned();
 }
 
@@ -414,7 +412,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         self->rot.z = Rand_Angle(-180.0f, 180.0f);
         self->work.piece.spin = Rand_Angle(-2.0f, 2.0f);
         if (self->work.driver) {
-            Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.offset);
         }
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         self->work.timers[0] = 15;
@@ -439,7 +437,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
             ++self->state;
         }
         break;
-    case 2:
+    case DRAWEFFECT_STATE_OUT:
         self->work.piece.grow += 0.005f;
         self->work.piece.alpha -= 0.02f;
         if (self->work.piece.alpha < 0.0f) {
@@ -453,16 +451,16 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     }
     Vec3_Scale(0.95f, &self->vel, &self->vel);
     self->vel.y += 0.01f;
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     if (self->work.driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&translation);
         Vec3_Subtract_DestFirst(&delta, &translation, &self->work.offset);
         Vec3_Scale(self->work.piece.pull, &delta, &delta);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
         Vec3_Copy(&self->work.offset, &translation);
         Vec3_Copy(&self->work.origin, &delta);
     }
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.piece.spin);
+    Angle_Turn(self->rot.z, self->work.piece.spin);
     switch (self->work.smoke.kind) {
     case SMOKE_WHITE:
         self->scale = 3.0f * (self->work.piece.grow * self->work.piece.size);
@@ -486,8 +484,8 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         break;
     }
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }
 
 /* One splash piece of a hit (HitSplashVariant; three times the size with
@@ -539,7 +537,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         self->work.hitBurst.spin = Rand_Angle(-10.0f, 10.0f);
         self->work.timers[0] = 30;
         if (self->work.driver) {
-            Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.offset);
         }
         if (self->work.item) {
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.item->position);
@@ -563,7 +561,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     self->vel.y += -0.05f;
     self->vel.x *= 0.99f;
     self->vel.z *= 0.99f;
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.hitBurst.spin);
+    Angle_Turn(self->rot.z, self->work.hitBurst.spin);
     if (Math_FAbs(self->work.hitBurst.stretch) < 0.01f) {
         self->work.hitBurst.stretch = 0.0f;
     } else if (self->work.hitBurst.stretch < 0.0f) {
@@ -571,7 +569,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     } else {
         self->work.hitBurst.stretch -= 0.01f;
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     if (self->work.driver) {
         self->MoveWithKart(translation, delta);
     }
@@ -586,11 +584,9 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationZ(self->rot.z);
     {
-        float scale;
         float anisotropy = self->work.hitBurst.stretch;
-        scale = self->scale;
-        self->slot.SetScaleVec3(scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
+        self->slot.SetScaleVec3(self->scale * (1.0f + anisotropy), self->scale * (1.0f - anisotropy), self->scale);
     }
-    DrawEffect_TickTimers(self->work.timers);
-    self->HideInFirstPerson(self->work.driver);
+    self->TickTimers();
+    self->HideInFirstPerson();
 }

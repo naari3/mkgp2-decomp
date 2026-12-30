@@ -17,6 +17,7 @@ struct RoundSlot {
     int step;
     int frame;
     Sprite *spr;
+    void Free();
 };
 
 /* The round select flow of a cup: a tile per round, cleared, next or locked

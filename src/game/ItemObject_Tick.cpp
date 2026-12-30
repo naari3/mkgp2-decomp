@@ -2,6 +2,7 @@
  * hammers, the thunder stick, the fake alarm, the monster shield, the fairy
  * and others. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/SpriteSlot.h"
@@ -49,8 +50,6 @@
 #include "game/types/ItemLaunch.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 #include "game/DrawEffectFreeInline.h"
 
@@ -269,8 +268,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             break;
         }
         self->sprite.Init(g_hammerPoses[self->variant][0].modelIndex);
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
         w->grow = 1.0f;
@@ -288,7 +286,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
 
     if (self->CheckCollision() == ITEMCOLL_HIT) {
-        Item_SayHit(self, w->driver);
+        self->SayHit(w->driver);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             self->DispatchHit(0, 0, 0);
             SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position);
@@ -374,7 +372,7 @@ void Item_Tick_Hammer(ItemObject *self) {
             SoundMgr_LoopSE(SE_ELECTRIC_LOOP, self->position, w->seCh);
         }
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The food items (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either
@@ -457,8 +455,7 @@ void Item_Tick_Food(ItemObject *self) {
             break;
         }
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         switch (self->kind) {
         case ITEM_POWER_ESA:
         case ITEM_STAR_BANANA:
@@ -498,7 +495,7 @@ void Item_Tick_Food(ItemObject *self) {
     self->scale =
         g_handheldItemPoses[self->variant].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (g_handheldItemPoses[self->variant].onKart) {
-        KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
+        w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
         Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
         rot.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
         rot.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
@@ -553,7 +550,7 @@ void Item_Tick_Food(ItemObject *self) {
         }
         break;
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The mushrooms (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the
@@ -601,11 +598,10 @@ void Item_Tick_Mushroom(ItemObject *self) {
             break;
         }
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         w->fade = 0.0f;
         w->phase = 0.0f;
-        KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
+        w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
             w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
@@ -677,11 +673,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             }
             *out = 0.5f * *out + 0.5f;
         }
-        Mtx_TransposeToMtx44(m, self->sprite.matrix);
-        Matrix4_Identity(sm);
-        Mtx44_Scale_PerAxis(sm, sm, s[0], s[1], s[2]);
-        Matrix4_Multiply(m, sm, m);
-        self->sprite.SetMatrix(m);
+        self->Stretch(m, sm, s);
         w->phase += 1.0f;
         if (101.0f <= w->phase) {
             w->phase = 101.0f;
@@ -748,7 +740,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The kart bodies and gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item
@@ -804,8 +796,7 @@ void Item_Tick_KartGear(ItemObject *self) {
             break;
         }
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         w->spin = 0.0f;
         switch (self->kind) {
         case ITEM_WARIO_CAR:
@@ -839,7 +830,7 @@ void Item_Tick_KartGear(ItemObject *self) {
     rot.z = DEG_TO_RAD(g_kartGearPoses[self->variant].rot.z);
     if (self->kind == ITEM_REIKONKA) {
         Angle_TurnBy(w->spin, 5.0f);
-        rot.y = Angle_Wrap(rot.y + w->spin);
+        Angle_Turn(rot.y, w->spin);
     }
     self->HoldInHand(g_kartGearPoses[self->variant].ofs, rot, ITEMHOLD_AS_IS,
                                    g_kartGearPoses[self->variant].scale);
@@ -979,7 +970,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
             self->kind == ITEM_SPECIAL_COIN_M) {
             Angle_TurnBy(sub->angle, 5.0f);
-            rot.y = Angle_Wrap(rot.y + sub->angle);
+            Angle_Turn(rot.y, sub->angle);
             ofs.y += (1.0f + sinf(sub->angle)) / 2.0f;
         }
         self->HoldInHand(ofs, rot, ITEMHOLD_AS_IS, g_powerupPoses[self->variant].scale);
@@ -991,7 +982,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             DrawEffect_FinishAndClear(&sub->fx);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                KartDriver_ReadMatrix(inv, sub->driver);
+                sub->driver->GetRootMatrix44(inv);
                 Mtx44_Inverse_GaussJordan(inv, inv);
                 Mtx44_TransformVec3(&sub->offset, inv, self->position);
             }
@@ -1085,7 +1076,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             break;
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The star (ITEM_STAR) once released. Falls with decaying speed, follows the
@@ -1120,7 +1111,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     Angle_TurnBy(self->rotation.y, 20.0f);
 
     if (work->driver != 0) {
-        KartDriver_ReadMatrix(m, work->driver);
+        work->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, work->offset);
     }
 
@@ -1163,7 +1154,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     sub->offset.y += sub->angle;
     Angle_TurnBy(self->rotation.y, 20.0f);
     if (sub->driver != 0) {
-        KartDriver_ReadMatrix(root, sub->driver);
+        sub->driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     self->HideInFirstPerson(sub->driver);
@@ -1227,11 +1218,11 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         } else {
             v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->angle)) / DEG_TO_RAD(180.0f));
         }
-        KartDriver_ReadMatrix(root, sub->driver);
+        sub->driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&self->position, root, v);
     }
     if (sub->driver != 0) {
-        KartDriver_ReadMatrix(root, sub->driver);
+        sub->driver->GetRootMatrix44(root);
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y,
             Angle_Wrap(sub->angle + Mtx44_GetYawOfPosZ(root) + DEG_TO_RAD(90.0f)), DEG_TO_RAD(90.0f));
@@ -1309,7 +1300,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     w->offset.y = radius * t + w->offset.y * u;
     if (w->driver != 0) {
         float m[4][4];
-        KartDriver_ReadMatrix(m, w->driver);
+        w->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, w->offset);
     }
     if (w->driver != 0) {
@@ -1364,12 +1355,12 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         self->scale = 2.0f * w->driver->GetItemSizeFactor();
         Vec2_RotateY(&w->offset, &w->offset, DEG_TO_RAD(5.0f));
         if (w->driver != 0) {
-            KartDriver_ReadMatrix(root, w->driver);
+            w->driver->GetRootMatrix44(root);
             Vec3_Scale(w->driver->GetItemSizeFactor(), &scaled, &w->offset);
             Mtx44_TransformVec3(&self->position, root, scaled);
         }
         if (w->driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&kart, w->driver->GetKartRootMtx());
+            w->driver->GetRootPosition(&kart);
             self->rotation.y = Vec3_HorizontalYawTo(&kart, &self->position);
         }
         if (!w->driver->itemBus->HasFlag(ITEMFX_INVINCIBLE)) {
@@ -1387,7 +1378,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
 
     self->HideInFirstPerson(w->driver);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 static void Vec_SetUniform(Vec *out, float value) {
@@ -1452,7 +1443,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     float t = sub->angle;
     self->rotation.x = BlendTo(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
-        KartDriver_ReadMatrix(root, sub->driver);
+        sub->driver->GetRootMatrix44(root);
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     if (sub->applyTransform == 0) {
@@ -1474,6 +1465,21 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         self->sprite.SetScaleXYZ(sp->x, sp->y, sp->z);
     }
     self->HideInFirstPerson(sub->driver);
+}
+
+/* Stops the conga loop, if it plays. */
+static inline void StopCongaLoop(HornWork *w) {
+    if (w->sePlaying != 0) {
+        SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
+        w->sePlaying = 0;
+    }
+}
+
+/* Ends the conga item. */
+static inline void EndConga(ItemObject *self, HornWork *w) {
+    StopCongaLoop(w);
+    self->sprite.animated = 0;
+    self->Dispose();
 }
 
 /* The conga's steps, and the sub steps of both. */
@@ -1500,8 +1506,7 @@ void Item_Tick_Conga(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_R_05_CONGA);
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.alpha = 0.0f;
+        self->ShowTransparent();
         w->timers[0] = 0;
         w->sePlaying = 0;
         self->SetState(ITEM_STATE_ACTIVE);
@@ -1526,12 +1531,7 @@ void Item_Tick_Conga(ItemObject *self) {
                     if (w->blast != 0) {
                         self->SetStep(CONGA_BEAT);
                     } else {
-                        if (w->sePlaying != 0) {
-                            SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
-                            w->sePlaying = 0;
-                        }
-                        self->sprite.animated = 0;
-                        self->Dispose();
+                        EndConga(self, w);
                         return;
                     }
                 }
@@ -1562,10 +1562,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 break;
             case CONGA_FADE_OUT:
                 if (self->FadeStep(0.1f)) {
-                    if (w->sePlaying != 0) {
-                        SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
-                        w->sePlaying = 0;
-                    }
+                    StopCongaLoop(w);
                     self->sprite.alpha = 0.0f;
                     self->sprite.animated = 0;
                     self->Dispose();
@@ -1574,31 +1571,22 @@ void Item_Tick_Conga(ItemObject *self) {
                 break;
             }
             self->scale = 1.5f * w->driver->GetHeldItemScale();
-            KartDriver_ReadMatrix(root, w->driver);
+            w->driver->GetRootMatrix44(root);
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotY(DEG_TO_RAD(180.0f), m, m);
             Matrix4_PreMultiplyTranslation(0.0f, 8.0f, -8.0f, m, m);
             Matrix4_Multiply(root, m, root);
-            Matrix4_Identity(m);
-            Mtx44_Scale_Uniform(self->scale, m, m);
-            Matrix4_Multiply(root, m, root);
-            self->sprite.SetMatrix(root);
-            Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+            self->PlaceScaled(root, m);
             break;
         }
         if (w->launch == ITEM_LAUNCH_DISCARD) {
             w->launch = 0;
-            if (w->sePlaying != 0) {
-                SoundMgr_StopSE_OrSpecial(SE_CONGA_LOOP, 0);
-                w->sePlaying = 0;
-            }
-            self->sprite.animated = 0;
-            self->Dispose();
+            EndConga(self, w);
             return;
         }
         break;
     }
 
     self->HideInFirstPerson(w->driver);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }

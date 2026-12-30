@@ -22,21 +22,34 @@
 #include "game/flowcard/name_tables.h"
 
 #include "game/clMnSetting.h"
-extern "C" {
-extern const int g_cardFadeFrames = g_mnFadeFrames;
-}
-
 #include "game/types/OldCardRewrite.h"
-
 #include "game/types/clRsCardT1.h"
-
 #include "game/types/clTimerDisp.h"
 #include "game/clFlowItem.h"
-/* The name entry screen (game/types/NameEntry.h). */
 #include "game/types/clMenuNode.h"
+#include "game/clMnBackTask.h"
+#include "game/PlayStats.h"
+#include "game/types/FlowPanel.h"
+#include "game/CardSession.h"
+#include "game/SpriteHandle.h"
+#include "game/Sci2CardRW.h"
+#include "game/Debug.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/PlayerData.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/GetLangText.h"
+#include "game/clRsCard.h"
+#include "game/types/NameEntry.h"
+#include "game/types/clMnCardRenew.h"
+#include "game/clMnCardT01.h"
+#include "game/types/clMnTimeSprTask.h"
+#include "game/types/clMnPedalTasks.h"
+
+extern const int g_cardFadeFrames = g_mnFadeFrames;
+
+/* The name entry screen (game/types/NameEntry.h). */
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef std::auto_ptr<Sprite> OwnedSprite;
-#include "game/types/NameEntry.h"
 struct clRsCard : clSceneInterface {
     /* Steps of the card setup: read the card, then with no card ask
      * whether to buy one (clMnCardT01) and take its name, renew a card with
@@ -84,16 +97,6 @@ struct clRsCard : clSceneInterface {
     void Select();
     void Initial();
 };
-#include "game/types/clMnCardRenew.h"
-#include "game/clMnBackTask.h"
-#include "game/PlayStats.h"
-#include "game/types/FlowPanel.h"
-#include "game/CardSession.h"
-#include "game/SpriteHandle.h"
-#include "game/Sci2CardRW.h"
-#include "game/Debug.h"
-
-#include "sysdolphin/baselib/state.h"
 
 /* The result screen's card save: "take your card" if the reader is done,
  * "saving" otherwise; starts the card session and asks for the eject. */
@@ -116,15 +119,16 @@ inline clRsCardT1::clRsCardT1() :
     CardSession_RequestEject();
 }
 
-#include "game/PlayerData.h"
-#include "game/clMnCardT01.h"
-extern "C" {
 extern int g_cardMenuStep;
+
+/* Shows message `layout`, closing the one that is up. */
+static inline void ShowMessage(std::auto_ptr<FlowPanel> &message, int layout) {
+    if (message->layout != layout) {
+        message->Close();
+        message->SetLayout(layout);
+    }
 }
-#include "game/TextRenderer_Draw.h"
-#include "game/GetLangText.h"
-#include "game/types/clMnTimeSprTask.h"
-#include "game/types/clMnPedalTasks.h"
+
 inline void clMnTaskInterface::SetTaskTimer(int timer) {
     dynamic_cast<clMnTimeSprTask *>(this)->SetTimer(timer);
 }
@@ -136,9 +140,8 @@ inline void clMnTaskInterface::ClosePedalTask() {
 inline void clMnTaskInterface::CloseHandleTask() {
     dynamic_cast<clMnHandleTask *>(this)->Close();
 }
-#include "game/clRsCard.h"
 /* The error screen's code and text, by CardRwResult - CARDRW_ERR_EJECT_JAM. */
-extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
+extern const PrintErrorCaption g_printErrorCaptions[7] = {
     { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM },
     { CARDERRNO_LINK, CARDERRTEX_LINK },
     { CARDERRNO_WRITE, CARDERRTEX_WRITE },
@@ -207,19 +210,19 @@ void clRsCardT1::CheckErrors() {
     switch (CardCmd_GetSubStep()) {
     case CARDCMD_WRITE:
     case CARDCMD_PRINT:
-        if (message->layout != FLOWMSG_SAVING) {
-            message->Close();
-            message->SetLayout(FLOWMSG_SAVING);
-        }
+        ShowMessage(message, FLOWMSG_SAVING);
         break;
     case CARDCMD_EJECT_START:
     case CARDCMD_EJECT:
-        if (message->layout != FLOWMSG_TAKE_CARD) {
-            message->Close();
-            message->SetLayout(FLOWMSG_TAKE_CARD);
-        }
+        ShowMessage(message, FLOWMSG_TAKE_CARD);
         break;
     }
+}
+
+/* Places a line whose text is set and draws it. */
+static inline void DrawAligned(TextManager &text) {
+    text.ApplyAlign();
+    TextRenderer::GetInstance()->Draw(&text, 7);
 }
 
 /* The error screen: a full-screen fill, "call an attendant", the error's
@@ -243,16 +246,13 @@ void clRsCardT1::DrawError() {
     text.color = ~0U;
     text.SetPos(320.0f, 240.0f);
     text.SetTexture(GetLangText(LANG_CALL_ATTENDANT));
-    text.ApplyAlign();
-    TextRenderer::GetInstance()->Draw(&text, 7);
+    DrawAligned(text);
     text.SetPos(320.0f, 270.0f);
     text.SetTexture(GetLangText(g_printErrorCaptions[error].texture));
-    text.ApplyAlign();
-    TextRenderer::GetInstance()->Draw(&text, 7);
+    DrawAligned(text);
     text.SetPos(320.0f, 300.0f);
     text.SetTexture("E%d", g_printErrorCaptions[error].code);
-    text.ApplyAlign();
-    TextRenderer::GetInstance()->Draw(&text, 7);
+    DrawAligned(text);
 }
 
 /* Waits for the card session to start, follows the write and print until
@@ -419,8 +419,7 @@ void clRsCard::Select() {
     clMnTaskInterface *task = list->Find(TASK_SELECT);
     if (task) {
         selection = dynamic_cast<clMnCardT01 *>(task)->cursor;
-        int result = dynamic_cast<clMnCardT01 *>(task)->timer;
-        SetTimer(result);
+        SetTimer(dynamic_cast<clMnCardT01 *>(task)->timer);
     } else {
         CloseTimerTasks();
         list->Kill(TASK_SELECT);
@@ -455,8 +454,7 @@ void clRsCard::Result() {
     clMnTaskInterface *task = list->Find(TASK_RENEW);
     if (task) {
         selection = dynamic_cast<clMnCardRenew *>(task)->cursor;
-        int result = dynamic_cast<clMnCardRenew *>(task)->timer;
-        SetTimer(result);
+        SetTimer(dynamic_cast<clMnCardRenew *>(task)->timer);
     } else {
         CloseTimerTasks();
         if (selection == 0) {

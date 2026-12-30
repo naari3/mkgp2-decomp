@@ -68,5 +68,5 @@ void Item_Tick_Bero(ItemObject *self) {
         }
         break;
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }

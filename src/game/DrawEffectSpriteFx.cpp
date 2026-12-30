@@ -275,7 +275,7 @@ struct BurstParticle {
 };
 
 /* Defined below. */
-void Effect_ParticleBurst_Draw(DrawEffect *self);
+void Effect_ParticleBurst_Draw(void *arg);
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
 /* The rising text's tuning (.sdata 0x806CF2F8..0x806CF310). */
@@ -287,19 +287,19 @@ float g_risingTextBoostGrowth = 1.5f;
 float g_risingTextMaxScale = 15.0f;
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
 /* Defined below. */
-void Effect_DebrisArray_DrawForward(DrawEffect *);
+void Effect_DebrisArray_DrawForward(void *arg);
 void PompInkDrip_Render(void *arg);
-void PompInkDrip_AddDraw(VfxSlot *self);
+void PompInkDrip_AddDraw(void *arg);
 void Effect_PompSquash_Update(DrawEffect *self);
 void Effect_InkTip_Update(DrawEffect *self);
-void Item_OjamaScreen_Render(ItemObject *self);
-void Item_OjamaScreen_AddDraw(ItemObject *self);
-void Effect_OjamaFrameBoard_Draw(DrawEffect *self);
-void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self);
-void Effect_ParticleBurst_DrawCb(DrawEffect *self);
+void Item_OjamaScreen_Render(void *arg);
+void Item_OjamaScreen_AddDraw(void *arg);
+void Effect_OjamaFrameBoard_Draw(void *arg);
+void Effect_OjamaFrameBoard_DrawCb(void *arg);
+void Effect_ParticleBurst_DrawCb(void *arg);
 void Effect_ParticleBurst_Update(DrawEffect *self);
 void Item_RisingTextSprite_Update(ItemObject *self);
-void Effect_DebrisArray_DrawCb(DrawEffect *self);
+void Effect_DebrisArray_DrawCb(void *arg);
 
 /* Effect_DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako
  * spawns it where the box breaks, at its position and velocity. A
@@ -310,7 +310,7 @@ void Effect_DebrisArray_Update(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->work.responder = new DebrisResponder(self->pos, self->vel);
-        self->slot.draw = reinterpret_cast<void (*)(VfxSlot *)>(Effect_DebrisArray_DrawCb);
+        self->slot.draw = Effect_DebrisArray_DrawCb;
         self->slot.drawArg = self;
         ++self->state;
         /* fall through */
@@ -327,12 +327,14 @@ void Effect_DebrisArray_Update(DrawEffect *self)
     }
 }
 
-void Effect_DebrisArray_DrawCb(DrawEffect *self) {
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))Effect_DebrisArray_DrawForward, self, self->pos.x,
+void Effect_DebrisArray_DrawCb(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_DebrisArray_DrawForward, self, self->pos.x,
                                            self->pos.y, self->pos.z, 0.0f);
 }
 
-void Effect_DebrisArray_DrawForward(DrawEffect *self) {
+void Effect_DebrisArray_DrawForward(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     self->work.responder->Rebind();
 }
 
@@ -341,7 +343,7 @@ void Effect_DebrisArray_DrawForward(DrawEffect *self) {
  * burst, then this one-shot effect frees itself. */
 void Effect_RisingTextAndBurst_Spawn(DrawEffect *self) {
     Vec3_Copy(
-        &(ItemObject_AllocFromPool((void (*)(ItemObject *))Item_RisingTextSprite_Update))->position,
+        &(ItemObject_AllocFromPool(Item_RisingTextSprite_Update))->position,
         &self->pos);
     DrawEffect_SpawnDirect(Effect_ParticleBurst_Update);
     self->Free();
@@ -390,7 +392,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     ScreenToWorld(&pos, self->position);
     float sc = 0.02f * self->scale;
     self->sprite.SetTransform(pos, self->rotation, sc);
-    DrawEffect_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out
@@ -435,7 +437,7 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
             }
             self->work.particles[i].dead = 0;
         }
-        self->slot.draw = (void (*)(VfxSlot *))Effect_ParticleBurst_DrawCb;
+        self->slot.draw = Effect_ParticleBurst_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -476,15 +478,16 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
     }
 }
 
-void Effect_ParticleBurst_DrawCb(DrawEffect *self) {
+void Effect_ParticleBurst_DrawCb(void *arg) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias((void (*)(void *))Effect_ParticleBurst_Draw,
-                                                                     self, p.x, p.y, p.z, 0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(Effect_ParticleBurst_Draw,
+                                                                     arg, p.x, p.y, p.z, 0.0f);
 }
 
 /* Draws the burst's pieces as coloured, turning quads in screen space. */
-void Effect_ParticleBurst_Draw(DrawEffect *self) {
+void Effect_ParticleBurst_Draw(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     float m[4][4];
     float m34[3][4];
     float x;
@@ -532,8 +535,8 @@ void Effect_ParticleBurst_Draw(DrawEffect *self) {
 /* The rotating ring (ef_magnet_glow/_ring.dat) that follows the magnet item
  * (Item_Tick_Magnet.cpp), 0x800B3C8C..0x800B4164: a DrawEffect entry whose
  * work area is a MagnetRingWork (DrawEffect::ring). */
-void Effect_MagnetRing_Draw(DrawEffect *self);
-void Effect_MagnetRing_DrawCb(DrawEffect *self);
+void Effect_MagnetRing_Draw(void *arg);
+void Effect_MagnetRing_DrawCb(void *arg);
 
 /* The ring's per-frame callback. On the first frame it spawns the two
  * magnet effects (FXMODEL_MAGNET_GLOW and FXMODEL_MAGNET_RING, hidden; Draw
@@ -549,7 +552,7 @@ void Effect_MagnetRing_Update(DrawEffect *self) {
         self->ring.slotA->slot.visible = 0;
         self->ring.slotB->slot.visible = 0;
         self->ring.masterPhase = 0.0f;
-        self->slot.draw = (void (*)(VfxSlot *))Effect_MagnetRing_DrawCb;
+        self->slot.draw = Effect_MagnetRing_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     }
@@ -567,9 +570,9 @@ void Effect_MagnetRing_Update(DrawEffect *self) {
  * the 1.0 and the wrap test's 90.0. */
 void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
     if (this != 0) {
-        Mtx_TransposeToMtx44((float(*)[4])ring.mtx, itemMtx);
+        Mtx_TransposeToMtx44(ring.mtx, itemMtx);
         slot.alpha = alpha;
-        Mtx44_GetTranslation_ColMajor(&pos, (float(*)[4])ring.mtx);
+        Mtx44_GetTranslation_ColMajor(&pos, ring.mtx);
 
         ring.masterPhase++;
         if (90.0f < ring.masterPhase) {
@@ -598,22 +601,23 @@ void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
 
 /* Queues Effect_MagnetRing_Draw with the draw manager, sorted at the ring's
  * position one unit toward the camera. */
-void Effect_MagnetRing_DrawCb(DrawEffect *self) {
+void Effect_MagnetRing_DrawCb(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     Vec pos;
     Vec toCamera;
 
     Vec3_Subtract_DestFirst(&toCamera, &g_drawEffectCamera.eye, &self->pos);
-    float mag = Vec3_Magnitude(&toCamera);
-    Vec3_Scale(1.0f / mag, &toCamera, &toCamera);
+    Vec3_Scale(1.0f / Vec3_Magnitude(&toCamera), &toCamera, &toCamera);
     Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
 /* Effect_MagnetRing_Draw (0x800B3C8C size:0x1AC): draws the ring model's three
  * arms, two mirrored pieces each, scaled by their phases, on the ring's
  * matrix. Its callee-saved GPRs follow the declaration order (fx, i, slot ->
  * r30, r29, r28), and m must be declared before xf for the stack layout. */
-void Effect_MagnetRing_Draw(DrawEffect *self) {
+void Effect_MagnetRing_Draw(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     float m[4][4];
     float xf[3][4];
     MagnetRingWork *fx;
@@ -631,7 +635,7 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
             Matrix4_PreMultiplyTranslation((-3.0f), 0.0f, 0.0f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(1.2f, 5.5f, (-0.5f), m, m);
-            Matrix4_Multiply(m, m, (float(*)[4])fx->mtx);
+            Matrix4_Multiply(m, m, fx->mtx);
             Mtx_TransposeFromMtx44(xf, m);
             slot->SetMatrixSource(xf);
             slot->Render();
@@ -641,7 +645,7 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
             Matrix4_PreMultiplyRotZ(DEG_TO_RAD(180.0f), m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation((-1.2f), 5.5f, (-0.5f), m, m);
-            Matrix4_Multiply(m, m, (float(*)[4])fx->mtx);
+            Matrix4_Multiply(m, m, fx->mtx);
             Mtx_TransposeFromMtx44(xf, m);
             slot->SetMatrixSource(xf);
             slot->Render();
@@ -690,7 +694,7 @@ static void NameSprites_Select(int *ids, KartDriver *driver) {
 void Effect_OjamaFrameBoard_Update(DrawEffect *self) {
     if (!self->state) {
         NameSprites_Select(&self->work.handle[0], self->work.driver);
-        self->slot.draw = (void (*)(VfxSlot *))Effect_OjamaFrameBoard_DrawCb;
+        self->slot.draw = Effect_OjamaFrameBoard_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     }
@@ -706,14 +710,15 @@ void Effect_OjamaFrameBoard_Update(DrawEffect *self) {
     }
 }
 
-void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self) {
+void Effect_OjamaFrameBoard_DrawCb(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     Vec at;
     Vec dir;
 
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))Effect_OjamaFrameBoard_Draw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_OjamaFrameBoard_Draw,
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
@@ -725,7 +730,8 @@ void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self) {
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
-void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
+void Effect_OjamaFrameBoard_Draw(void *arg) {
+    DrawEffect *self = (DrawEffect *)arg;
     if (SpriteFx_SetupGX()) {
         float m[4][4];
         unsigned int color = 0xFFFFFF00 | (unsigned int)(255.0f * self->slot.alpha);
@@ -847,7 +853,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN: {
         self->sprite.Init(ITEMMODEL_IT_W_01_OJAMA);
         self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
-        self->draw = (void (*)(void *))Item_OjamaScreen_AddDraw;
+        self->draw = Item_OjamaScreen_AddDraw;
         self->drawArg = self;
         NameSprites_Select(c->names, c->thrower);
         c->timer = 600;
@@ -989,11 +995,11 @@ void Item_OjamaScreen_Update(ItemObject *self) {
 
 /* Queue Item_OjamaScreen_Render in the sorted draw list at the
  * camera-transformed anchor (same shape as PompInkDrip_AddDraw). */
-void Item_OjamaScreen_AddDraw(ItemObject *self) {
+void Item_OjamaScreen_AddDraw(void *arg) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
-        (void (*)(void *))Item_OjamaScreen_Render, self, p.x, p.y, p.z, 0.0f);
+        Item_OjamaScreen_Render, arg, p.x, p.y, p.z, 0.0f);
 }
 
 /* Draws Item_OjamaScreen_Update's three carrots. The models are placed at
@@ -1001,7 +1007,8 @@ void Item_OjamaScreen_AddDraw(ItemObject *self) {
  * the thrower's two sprites (names[]) are drawn as quads through each
  * carrot's matrix. Its tables are initialized locals, whose templates the
  * compiler reads from the first static object of .rodata. */
-void Item_OjamaScreen_Render(ItemObject *self) {
+void Item_OjamaScreen_Render(void *arg) {
+    ItemObject *self = (ItemObject *)arg;
     int i;
     int k;
     Carrots *carrots = (Carrots *)self->work;
@@ -1113,7 +1120,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     }
 
     if (self->sprite.animated) {
-        Mtx_TransposeToMtx44(joint, self->common.target->GetJointByIdx(KARTJOINT_HEAD));
+        self->common.target->GetJointMatrix44(KARTJOINT_HEAD, joint);
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
         Mtx44_Translate(m, m, g_usaMimiEarsOffsets[self->common.target->GetCharaIndex()]);
@@ -1122,7 +1129,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     }
 
-    ItemObject_TickTimers(self->common.timers);
+    Timers_Tick(self->common.timers);
 }
 
 /* One-shot DrawEffect callback that spawns a pump squash
@@ -1168,7 +1175,7 @@ void Effect_InkTip_Update(DrawEffect *self) {
         self->work.timers[0] = 20;
         self->work.timers[1] = Rand_RangeInt(5, 15);
         if (self->work.driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+            self->work.driver->GetRootPosition(&self->work.offset);
         }
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -1182,15 +1189,15 @@ void Effect_InkTip_Update(DrawEffect *self) {
     if (self->work.timers[1] == 0) {
         self->vel.y += -0.1f;
     }
-    self->rot.z = Angle_Wrap(self->rot.z + self->work.roll.step);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    Angle_Turn(self->rot.z, self->work.roll.step);
+    self->Move();
     if (self->work.driver != 0) {
         Vec now;
         Vec delta;
         self->MoveWithKart(now, delta);
     }
     self->PlaceSlot();
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* The pump's squash puff (FXMODEL_POMP_SQUASH) on the hit kart: grows and
@@ -1202,7 +1209,7 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_POMP_SQUASH);
         self->work.ramp.t = 0.0f;
-        Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&self->work.offset);
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.offset);
         self->state++;
         break;
@@ -1257,9 +1264,9 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
 
     AnimState *anim = self->work.animations[0];
     if (anim != 0 && self->work.animations[1] != 0) {
-        int doneA = anim->Step();
-        int doneB = self->work.animations[1]->Step();
-        if ((unsigned char)doneA || (unsigned char)doneB) {
+        bool doneA = anim->Step();
+        bool doneB = self->work.animations[1]->Step();
+        if (doneA || doneB) {
             self->finished = 1;
         }
     } else {
@@ -1277,14 +1284,14 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
         self->work.children[1]->Free();
         self->Free();
     } else {
-        DrawEffect_TickTimers(self->work.timers);
+        self->TickTimers();
     }
 }
 
-void PompInkDrip_AddDraw(VfxSlot *self) {
+void PompInkDrip_AddDraw(void *arg) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(PompInkDrip_Render, self, p.x, p.y,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(PompInkDrip_Render, arg, p.x, p.y,
                                                                      p.z, 0.0f);
 }
 
@@ -1351,7 +1358,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         Vec2_RotateX(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-90.0f), (-45.0f))));
         Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f)));
         if (w->target != 0) {
-            Mtx44_GetTranslation_RowMajor((&w->anchor), w->target->GetKartRootMtx());
+            w->target->GetRootPosition((&w->anchor));
         }
         (w->timers[0]) = 10;
         self->state++;
@@ -1370,14 +1377,14 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     if (w->target != 0) {
         Vec kartPos;
         Vec delta;
-        Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
+        w->target->GetRootPosition(&kartPos);
         Vec3_Subtract_DestFirst(&delta, &kartPos, (&w->anchor));
         Vec3_Add_DestFirst(&self->position, &self->position, &delta);
         Vec3_Copy((&w->anchor), &kartPos);
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    DrawEffect_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* A car of the banana train that stays with the kart the train hit
@@ -1401,7 +1408,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 const char *g_charaPopJointNames[15] = {
@@ -1464,23 +1471,23 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
     }
     self->velocity.y += -0.1f;
     self->Move();
-    self->rotation.x = Angle_Wrap(self->rotation.x + (w->vel.x));
-    self->rotation.y = Angle_Wrap(self->rotation.y + (w->vel.y));
-    self->rotation.z = Angle_Wrap(self->rotation.z + (w->vel.z));
+    Angle_Turn(self->rotation.x, w->vel.x);
+    Angle_Turn(self->rotation.y, w->vel.y);
+    Angle_Turn(self->rotation.z, w->vel.z);
     float m[4][4];
     Matrix4_Identity(m);
-    Mtx44_Translate(m, m, *(&w->anchor));
+    Mtx44_Translate(m, m, w->anchor);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
     self->sprite.SetMatrix(m);
-    DrawEffect_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* Effect type 12: breaks the pop model into its twelve parts. */
 void Effect_CharaPop_SpawnParts(DrawEffect *self) {
     for (int i = 0; i < 12; i++) {
-        ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))Item_CharaPop_Part_Update);
+        ItemObject *obj = ItemObject_AllocFromPool(Item_CharaPop_Part_Update);
         if (obj != 0) {
             obj->variant = i;
             Item_CharaPop_Part_Update(obj);
@@ -1545,7 +1552,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
                 self->slot.alpha = 0.0f;
             }
         }
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
         self->slot.SetPositionFromVec(self->pos);
         self->slot.SetScaleUniform(0.3f * self->scale);
         if (self->work.timers[0]) {
@@ -1637,7 +1644,7 @@ void Effect_FireMovie_Update(DrawEffect *self)
         if (self->work.timers[0] > 110) {
             Float_StepUp(&self->work.fade.level, 0.1f, 1.0f);
             SpriteHandle_SetCornerAlpha(self->work.handle[1],
-                                        (unsigned char)(int)(255.0f * self->work.fade.level));
+                                        (int)(255.0f * self->work.fade.level));
             SpriteHandle_Show(self->work.handle[1]);
         }
         if (self->work.timers[0] > 190) {
@@ -1675,7 +1682,7 @@ static void FadeToBlack(DrawEffect *self) {
         self->Free();
     } else {
         Float_StepUp(&self->work.fade.level, 0.05f, 1.0f);
-        SpriteHandle_SetCornerAlpha(self->work.handle[0], (unsigned char)(int)(255.0f * self->work.fade.level));
+        SpriteHandle_SetCornerAlpha(self->work.handle[0], (int)(255.0f * self->work.fade.level));
         SpriteHandle_RecomputeCull(self->work.handle[0]);
     }
 }

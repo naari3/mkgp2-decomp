@@ -138,7 +138,7 @@ static int RemapPick(const ItemRemapEntry *e, int itemId, ItemObject *itemObj) {
     case 1:
         if (itemObj == 0) return e->values[0];
         {
-            int b = (unsigned char)ItemObject_GetWorkByte(itemObj, 0);
+            int b = ItemObject_GetWorkByte(itemObj, 0);
             if (b < 0 || b >= e->count) b = 0;
             return e->values[b];
         }
@@ -529,7 +529,7 @@ int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner
     if (isPrimary == 0) {
         return desc->itemId;
     }
-    if ((unsigned char)ItemObject_GetWorkByte(itemObj, 0) == 0) {
+    if (ItemObject_GetWorkByte(itemObj, 0) == 0) {
         owner->visual->SetSquashY(0.01f);
         ((clEffectSpeed *)speedEffect)->ApplySpeedScale(0.1f, 0.6f);
     } else {

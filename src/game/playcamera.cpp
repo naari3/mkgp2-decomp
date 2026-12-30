@@ -338,7 +338,7 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
     : active(active_), character(character_), kartType(kartType_), typeRow(kartType_ > 1), startSlot(startSlot_),
       src(src_), firstPersonView(firstPersonView_), snapNext(1),
       view(new (__FILE__, 142) Matrix44),
-      fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
+      fade(0.0f), fadeStep(0.0f), fadeMode(CAMFADE_NONE), holdMode(CAMHOLD_FOLLOW),
       targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
     if (isPlayer == 1) {
         introFade = 1.0f;
@@ -389,21 +389,21 @@ void clPlayCamera::RotateByYaw(float yaw) {
 }
 
 void clPlayCamera::BeginBoostScale() {
-    if (fadeMode == 2) {
+    if (fadeMode == CAMFADE_TO_FAR) {
         return;
     }
     fade = 1.0f;
     fadeStep = 1.0f / 30.0f;
-    fadeMode = 2;
+    fadeMode = CAMFADE_TO_FAR;
 }
 
 void clPlayCamera::BeginFadeCleanup() {
-    if (fadeMode == 1) {
+    if (fadeMode == CAMFADE_TO_NEAR) {
         return;
     }
     fade = 1.0f;
     fadeStep = 1.0f / 60.0f;
-    fadeMode = 1;
+    fadeMode = CAMFADE_TO_NEAR;
 }
 
 int clPlayCamera::TriggerSpinFlash() {
@@ -502,6 +502,14 @@ static double PlayCam_fabsd(double x) {
     return __fabs(x);
 }
 
+/* Takes the course camera's black fade off the screen. */
+static inline void ClearFade(float &weight) {
+    if (weight) {
+        teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+        weight = 0.0f;
+    }
+}
+
 /* The normal camera step: the spin and shake, the speed-effect saturation
  * eased towards its target, then the chase camera (the course camera blend
  * during the intro, the first-person view, ground bumps, the spin's tilt)
@@ -564,10 +572,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             }
         } else if (firstPersonView == 0) {
-            if (courseCamWeight) {
-                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
-                courseCamWeight = 0.0f;
-            }
+            ClearFade(courseCamWeight);
             HSD_CObj *cobj = lineCam->cobj;
             if (cobj != 0) {
                 HSD_CObjClearViewMtx(cobj);
@@ -608,10 +613,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
         } else {
             float x;
             float y;
-            if (courseCamWeight) {
-                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
-                courseCamWeight = 0.0f;
-            }
+            ClearFade(courseCamWeight);
             Matrix44 m;
             Matrix44 m2;
             float out[3][4];
@@ -643,8 +645,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
             float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
-            float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
-            hi = FadedDistance(lo, hi);
+            float hi = FadedDistance(lo, (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo);
             lineCam->LinePath_Step(out[0], x, y, hi);
             PSMTXInverse(out, out);
             lineCam->SetViewMatrix(out);
@@ -665,17 +666,17 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
 /* Steps the distance fade and returns the camera distance between lo and hi. */
 float clPlayCamera::FadedDistance(float lo, float hi) {
     float v;
-    if (fadeMode == 0) {
+    if (fadeMode == CAMFADE_NONE) {
         hi = lo;
     } else {
         Float_StepDown(&fade, fadeStep, 0.0f);
-        if (fadeMode == 1) {
-            v = 1.0f - sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
+        if (fadeMode == CAMFADE_TO_NEAR) {
+            v = 1.0f - sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));
             if (fade <= 0.0f) {
-                fadeMode = 0;
+                fadeMode = CAMFADE_NONE;
             }
         } else {
-            v = sinf(DEG_TO_RAD_D(PlayCam_FadeAngle(fade)));
+            v = sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));
         }
         hi = BlendTo(lo, hi, v);
     }

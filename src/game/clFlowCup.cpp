@@ -5,6 +5,7 @@
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/Rumble.h"
 #include "game/types/CupSide.h"
 #include "game/PlayerData.h"
@@ -25,7 +26,7 @@
  * with -inline deferred: the functions are in reverse address order. */
 
 /* The first trophy of each cup; the next trophy sheets are 8 and 16 on. */
-extern "C" const short g_figureCupLabelIds[8] = {
+extern const short g_figureCupLabelIds[8] = {
     RES_TROPHY_1, RES_TROPHY_1 + 1, RES_TROPHY_1 + 2, RES_TROPHY_1 + 3,
     RES_TROPHY_1 + 4, RES_TROPHY_1 + 5, RES_TROPHY_1 + 6, RES_TROPHY_1 + 7
 };
@@ -36,8 +37,6 @@ struct CupName {
     float xJp;
     float xEn;
 };
-
-extern "C" {
 
 inline void clFlowCup::DrawSide() {
     if (arrowLeft != 0 && showArrowLeft != 0) {
@@ -136,8 +135,7 @@ inline void clFlowCup::UpdateSides() {
     showArrowRight = 0;
     spr = arrowRight;
     if (spr != 0) {
-        float x = g_cupArrowPositions[cursor].x1;
-        spr->SetPos(x, g_cupArrowPositions[cursor].y1);
+        spr->SetPos(g_cupArrowPositions[cursor].x1, g_cupArrowPositions[cursor].y1);
         TurnArrow(arrowRight, g_cupArrowPositions[cursor].rot1);
         if (cursor != 7) {
             showArrowRight = 1;
@@ -160,8 +158,6 @@ inline int clFlowCup::GetRound() {
         round = 4;
     }
     return round;
-}
-
 }
 
 clFlowCup::clFlowCup() {
@@ -606,15 +602,9 @@ int clFlowCup::Update() {
             marks[j].sprites[roundState[j]]->AdvanceAnim(0.0165f);
         }
     }
-    if (message != 0) {
-        message->AdvanceAnim(0.0165f);
-    }
-    if (arrowLeft != 0) {
-        arrowLeft->AdvanceAnim(0.0165f);
-    }
-    if (arrowRight != 0) {
-        arrowRight->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(message);
+    AdvanceSprite(arrowLeft);
+    AdvanceSprite(arrowRight);
     return -1;
 }
 
@@ -626,21 +616,13 @@ void clFlowCup::Draw() {
     int j;
     int k;
 
-    if (pageTitle != 0) {
-        pageTitle->Draw();
-    }
-    if (pageBack != 0) {
-        pageBack->Draw();
-    }
-    if (banner != 0) {
-        banner->Draw();
-    }
-    if (pageCaption != 0) {
-        pageCaption->Draw();
-    }
+    DrawSprite(pageTitle);
+    DrawSprite(pageBack);
+    DrawSprite(banner);
+    DrawSprite(pageCaption);
     for (i = 0; i < 9; i++) {
         if (i != cursor && slots[i].sprite != 0) {
-            DrawTile(slots[i].sprite);
+            DrawSprite(slots[i].sprite);
         }
     }
     if (state != STATE_PAGE_TURN && cursor % 2 == 1) {
@@ -683,9 +665,7 @@ void clFlowCup::Draw() {
             marks[j].sprites[roundState[j]]->Draw();
         }
     }
-    if (message != 0) {
-        message->Draw();
-    }
+    DrawSprite(message);
     if (state == STATE_PAGE_TURN) {
         switchTitle->Draw();
         switchBack->Draw();
@@ -782,6 +762,13 @@ static inline float InterpolateFigurePosition(float start, float delta, int tick
     return start + delta * (float)ticks / 12.0f;
 }
 
+/* Takes the tile off the screen. */
+inline void CupSlot::Free() {
+    delete sprite;
+    state = TILE_NONE;
+    sprite = 0;
+}
+
 /* Steps a cup tile: APPEAR goes on to the idle loop, DISMISS frees it,
  * CHOSEN raises it and then moves it to the middle (320, 260) over 12
  * frames, LEAVE slides it off to the left over 12. */
@@ -800,9 +787,7 @@ unsigned char clFlowCup::TickSlot(int index) {
         slot->sprite->SetLoop(1);
         break;
     case TILE_DISMISS:
-        delete slot->sprite;
-        slot->state = TILE_NONE;
-        slot->sprite = 0;
+        slot->Free();
         return 0;
     case TILE_CHOSEN:
         if (slot->phase == 0) {
@@ -825,9 +810,7 @@ unsigned char clFlowCup::TickSlot(int index) {
         slot->ticks++;
         slot->sprite->SetPos(320.0f - 640.0f * (float)slot->ticks / 12.0f, 260.0f);
         if (slot->ticks >= 12) {
-            delete slot->sprite;
-            slot->state = TILE_NONE;
-            slot->sprite = 0;
+            slot->Free();
         }
         return 0;
     case TILE_UNSELECTED:

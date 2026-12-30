@@ -1,12 +1,11 @@
 #ifndef GAME_CLFLOWITEM_H
 #define GAME_CLFLOWITEM_H
+#include "game/types/clFlowProcess.h"
 
 extern "C" {
 struct clTimerDisp;
 extern struct clTimerDisp *g_timerDisp;
 }
-
-#include "game/types/clFlowProcess.h"
 
 struct ItemGridState;
 struct ItemSelectState;

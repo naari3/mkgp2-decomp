@@ -1,5 +1,6 @@
 #ifndef GAME_HOMINGMARKER_H
 #define GAME_HOMINGMARKER_H
+#include "game/types/Vec.h"
 
 /* game/HomingMarker.cpp: the lock-on marker a homing item shows over its
  * target (KartDriver::homingMarker), and the effect handles it is built
@@ -9,8 +10,6 @@ struct HomingReticle;
 
 /* The lock-on marker a homing item shows over its target,
  * KartDriver::homingMarker (HomingMarker.cpp). */
-
-#include "game/types/Vec.h"
 
 struct KartDriver;
 struct HomingReticle;

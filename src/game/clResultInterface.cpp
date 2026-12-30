@@ -42,7 +42,7 @@ clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     clButtonLamp::GetInstance()->SetStatus(1);
     FlashFx_GetInstance();
     ItemDisplay_GetOrCreate();
-    g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
+    TimerDisp_GetOrCreate();
 }
 clResultInterface::~clResultInterface() {
     TimerDisp_Destroy();
@@ -96,7 +96,7 @@ void clResultInterface::Draw() {
             child->Draw();
         }
         ItemDisplay_GetOrCreate()->Draw();
-        clTimerDisp *msg = g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
+        clTimerDisp *msg = TimerDisp_GetOrCreate();
         msg->Draw();
         DrawScenes();
         for (int i = 0; i <= 7; ++i) {

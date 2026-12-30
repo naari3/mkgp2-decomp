@@ -16,6 +16,9 @@ struct ItemSelectChildEffect {
         x = x_;
         y = y_;
     }
+    void Draw(unsigned char shown);
+    void Show();
+    void Hide();
     ~ItemSelectChildEffect() {
         for (int i=0; i<2; ++i) SpriteHandle_Destroy(handles[i]);
     }
@@ -34,6 +37,8 @@ struct ItemSelectChildOverlay {
     ~ItemSelectChildOverlay();
 
     void SetEnabled(unsigned char enabled);
+    void Place(int &handle, float size, std::auto_ptr<clIntCounter> &alpha, unsigned char shown);
+    void Draw(unsigned char shown);
 };
 struct ItemSelectChildSprite {
     /* state: the race HUD panel's steps, as in clRecDisp; this one slides
@@ -70,8 +75,6 @@ struct ItemSelectChildSprite {
     void SetItem(int item, unsigned char changed);
     void Draw();
     void Update(unsigned char active);
-    void DrawEffect(unsigned char active);
-    void DrawOverlay(unsigned char active);
     void SetWidgetPosition(float x, float y);
 };
 extern "C" {

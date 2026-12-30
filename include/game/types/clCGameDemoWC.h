@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLCGAMEDEMOWC_H
 
 #include "game/types/clCGameDemo.h"
+#include <dolphin/mtx.h>
 
 struct clACamera;
 struct clNormal3D;
@@ -9,7 +10,6 @@ struct KartDriver;
 struct KartVisual;
 struct HSD_JObj;
 struct clWCBlossom;
-#include <dolphin/mtx.h>
 
 /* The WC challenge cup's opening demo (clCGameDemoWC.cpp). */
 struct clCGameDemoWC : clCGameDemo {

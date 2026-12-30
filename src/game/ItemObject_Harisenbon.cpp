@@ -35,7 +35,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 #include "game/DrawEffectFreeInline.h"
 
 /* The animations of the porcupine fish's model. */
@@ -128,7 +127,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                 sub->children[i]->sprite.animated = 0;
             }
         }
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         ItemObject_Harisenbon_Tick_HeldAndHoming(self, sub);
         break;
@@ -209,7 +208,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
             }
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The sub steps of the thrown harisenbon (ITEM_STEP_THROWN; 0 is
@@ -256,7 +255,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
             }
         }
         break;
@@ -334,14 +333,14 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         int res = self->CheckCollision();
         switch (res) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
             if (res == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
+                self->SayBlocked(sub->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (res == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, sub->driver);
+                self->SayDeflected(sub->driver);
             }
             if ((sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) && res == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
@@ -433,7 +432,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
 void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w) {
     Vec kartPos;
 
-    Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
+    w->target->GetRootPosition(&kartPos);
     switch (self->step) {
     case HARISENBON_BOUND_START:
         if (w->rebound) {

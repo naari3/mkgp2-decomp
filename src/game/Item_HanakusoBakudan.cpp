@@ -20,8 +20,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 
 /* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
  * Held at the kart's hand joint (KARTJOINT_HAND) until used, then thrown
@@ -42,7 +40,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_O_01_HANAKUSO_BOM);
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_HanakusoBakudan_HeldAndThrown(self, sub);
         break;
@@ -77,7 +75,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Hidden in the hand until thrown (from hand joint (KARTJOINT_HAND), speed
@@ -99,7 +97,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 sub->launch = 0;
-                KartDriver_GetJointPosition(&self->position, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 self->NextStep();
                 break;
@@ -107,7 +105,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                 break;
             }
             break;
@@ -129,14 +127,12 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
         collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, collision);
         case ITEMCOLL_HELD:
             if (collision == ITEMCOLL_HELD) {
-                Item_SayHeld(self, sub->driver);
+                self->SayHeld(sub->driver);
             }
             self->StrikeAndEnd(collision, &sub->target);
             if (collision != ITEMCOLL_HELD) {
@@ -146,7 +142,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
@@ -191,7 +187,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[0] = 10;
         if (sub->target) {
             Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-            KartDriver_ReadMatrix(kartMtx, sub->target);
+            sub->target->GetRootMatrix44(kartMtx);
             Mtx44_Inverse_GaussJordan(inv, kartMtx);
             Mtx44_TransformVec3(&sub->anchor, inv, self->position);
             Vec3_ScaleXZ(&sub->anchor, &sub->anchor, 6.0f * (1.0f / Vec3_HorizontalMagnitude(&sub->anchor)));
@@ -220,7 +216,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         } else {
             self->sprite.animated = 1;
         }
-        KartDriver_ReadMatrix(m, sub->target);
+        sub->target->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
     }
     self->EaseScale(1.0f);

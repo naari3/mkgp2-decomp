@@ -33,7 +33,6 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* The kannsyaku dama (ITEM_KANNSYAKU_DAMA, it_c_11_kansyakudama.dat):
  * firecracker balls. The held item (Item_Tick_KannsyakuDama) shows over the
@@ -119,7 +118,15 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         break;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
+}
+
+/* Frees the item; the first of the set also gives its budget back. */
+static inline void Vanish(ItemObject *self) {
+    if (self->variant == 0) {
+        self->DecrementCategoryBudget();
+    }
+    self->FreeToPool();
 }
 
 /* One firecracker: flies and homes; a kart or item hit or a push make it
@@ -134,7 +141,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
         self->kind = ITEM_KANNSYAKU_DAMA;
         self->sprite.Init(g_kannsyakuDamaModelIndex[self->variant]);
         sub->active = 1;
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_KannsyakuDama_PieceFlight(self, sub);
         break;
@@ -161,15 +168,12 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (self->variant == 0) {
-            self->DecrementCategoryBudget();
-        }
-        self->FreeToPool();
+        Vanish(self);
         return;
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with
@@ -204,20 +208,19 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 0.8f * sub->driver->GetItemSizeFactor();
-            KartDriver_GetJointPosition(&self->position, sub->driver, KARTJOINT_HAND);
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, sub->driver);
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&sub->dir), 5.0f,
                                            g_kannsyakuDamaPieceBends[self->variant].pitch);
             Vec2_RotateY(&self->velocity, &self->velocity, g_kannsyakuDamaPieceBends[self->variant].yaw);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
             self->HitOnWithShadow();
             sub->timers[0] = 900;
             self->AddHitEntry();
             sub->timers[1] = 0;
             self->subStep++;
         case ITEM_TOSS_FLY:
-            self->velocity.y += -0.1f;
-            self->HomingScanAndSteer(&self->rotation.y, 1);
+            self->FallAndSteer();
             break;
         case ITEM_TOSS_LANDED:
             break;
@@ -227,14 +230,12 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, hit);
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, sub->driver);
+                self->SayDeflected(sub->driver);
             }
             if (self->subStep == ITEM_TOSS_FLY && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
@@ -266,7 +267,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         if (self->subStep == ITEM_TOSS_FLY) {
             if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0, HITFX_NONE);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                self->FaceVelocity();
             }
             if (ItemObject_GetGroundTypeAt(self->position, &gy, &n)) {
                 if (self->position.y < 1.5f * self->scale + gy) {
@@ -290,10 +291,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->RemoveHitEntry(sub->timers[0])) {
             self->HitOff();
-            if (self->variant == 0) {
-                self->DecrementCategoryBudget();
-            }
-            self->FreeToPool();
+            Vanish(self);
         }
     }
 }

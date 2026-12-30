@@ -1,5 +1,6 @@
 /* 0x8011AD98..0x8011BE4C: the mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -39,8 +40,6 @@
 #include "game/ItemChaseInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
@@ -82,7 +81,7 @@ void Item_Tick_Kamen(ItemObject *self) {
             break;
         }
         self->sprite.SetMatrixSourceEnabled(1);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -105,7 +104,7 @@ void Item_Tick_Kamen(ItemObject *self) {
                     self->Discard(&sub->launch);
                     break;
                 default:
-                    KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                    sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
                     break;
                 }
                 break;
@@ -146,14 +145,8 @@ void Item_Tick_Kamen(ItemObject *self) {
     Vec *cam = &g_drawEffectCamera.eye;
     float pitch = Vec3_PitchTo(&self->position, cam);
     float yaw = Vec3_HorizontalYawTo(&self->position, cam);
-    Matrix4_Identity(m);
-    Mtx44_Scale_Uniform(self->scale, m, m);
-    Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-    Matrix4_PreMultiplyRotX(pitch, m, m);
-    Matrix4_PreMultiplyRotY(yaw, m, m);
-    Mtx44_Translate(m, m, self->position);
-    self->sprite.SetMatrix(m);
-    ItemObject_TickTimers(sub->timers);
+    self->PlaceTurned(m, pitch, yaw);
+    Timers_Tick(sub->timers);
 }
 
 /* Flies at its target, bouncing off walls, and turns into the reaction its
@@ -173,23 +166,23 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_ChaseKart(self, 17.0f, 22.0f);
+    self->ChaseKart(17.0f, 22.0f);
     self->EaseScale(2.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
         self->HitOffKeepTarget(&sub->target);
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
-        Item_SayBlocked(self, sub->driver);
+        self->SayBlocked(sub->driver);
         self->HitOff();
         self->SlowAndThrowUp(0.2f, 2.0f);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         self->React(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
@@ -239,7 +232,7 @@ static void PlaySE(ItemObject *self) {
 
 static void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     float kartMtx[4][4];
-    KartDriver_ReadMatrix(kartMtx, sub->target);
+    sub->target->GetRootMatrix44(kartMtx);
     Mtx44_TransformVec3(&self->position, kartMtx, sub->anchor);
 }
 
@@ -266,7 +259,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->Stop();
         sub->t = 0.0f;
-        KartDriver_ReadMatrix(kartMtx, sub->target);
+        sub->target->GetRootMatrix44(kartMtx);
         Mtx44_Inverse_GaussJordan(kartMtx, kartMtx);
         Mtx44_TransformVec3(&sub->anchor, kartMtx, self->position);
         self->step++;

@@ -5,8 +5,6 @@
 
 struct CoinMilestone;
 
-extern "C" {
-
 int CalcEarnedCoins(void);
 int CoinMilestone_FindIndex(int mileage);
 struct CoinMilestone *CoinMilestone_Get(int index); /* 0 outside 0..92 */
@@ -27,7 +25,5 @@ int GetEarnedCoins(void);
 int GetTaExtraBonus(void);
 int GetPositionBonus(void);
 int GetCoinGoalBonus(void);
-
-}
 
 #endif /* GAME_COINMILAGE_H */

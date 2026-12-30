@@ -195,7 +195,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
                 break;
             }
         }
-        if (ground == 4) {
+        if (ground == TERRAIN_WATER_SPLASH) {
             self = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
@@ -316,7 +316,7 @@ void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
             Vec3_Copy(&e->pos, &pos);
             e->pos.y += 1.5f;
             e->work.spray.ground = ground;
-            e->work.target = owner;
+            e->work.item = owner;
         }
         break;
     case TERRAIN_WATER_SPLASH:
@@ -326,7 +326,7 @@ void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
             if (s != 0) {
                 Vec3_Copy(&s->pos, &pos);
                 s->pos.y += 1.0f;
-                s->work.target = owner;
+                s->work.item = owner;
                 s->work.spray.ground = ground;
             }
         }
@@ -383,7 +383,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
         } else {
             self->slot.BindResourceEx(FXMODEL_DORO_L);
         }
-        if ((int)self->work.impact.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.impact.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.4f;
@@ -399,7 +399,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
             self->work.scaled.base = 3.0f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         }
-        if ((int)self->work.impact.ground == TERRAIN_MUD_SPLASH) {
+        if (self->work.impact.ground == TERRAIN_MUD_SPLASH) {
             self->work.scaled.base *= 0.5f;
         }
         self->work.scaled.grow = 1.0f;
@@ -427,11 +427,11 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+    self->Move();
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     self->PlaceSlotUnturned();
     for (int i = 0; i < 4; i++) {
-        DrawEffect_TickTimer(&self->work.timers[i]);
+        Timer_Tick(&self->work.timers[i]);
     }
 }
 
@@ -488,11 +488,11 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
         }
         self->work.scaledFade.grow += 0.1f;
         self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;
-        Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
+        self->Move();
         self->PlaceSlotUnturned();
         break;
     }
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* A puff or drop behind an item: starts full grown at a random place under the
@@ -520,7 +520,7 @@ static inline void ItemSpray_Place(DrawEffect *self)
 void Effect_KartSmokeRing_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->work.target == 0) {
+        if (self->work.item == 0) {
             self->Free();
             return;
         }
@@ -555,7 +555,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
         }
     }
     ItemSpray_Place(self);
-    DrawEffect_TickTimers(self->work.timers);
+    self->TickTimers();
 }
 
 /* Mud (FXMODEL_DORO_L/_S) or water (FXMODEL_TIP_WATER1/2, on
@@ -565,7 +565,7 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
 void Effect_MudOrWater_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->work.target == 0) {
+        if (self->work.item == 0) {
             self->Free();
             return;
         }
@@ -581,12 +581,12 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
             self->slot.BindResourceEx(FXMODEL_DORO_L);
         }
         self->slot.visible = 1;
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.4f;
         }
-        if ((int)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->work.scaled.base = 2.0f * Rand_RangeFloat(0.5f, 1.5f);
         } else {
             self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
@@ -607,6 +607,6 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
     }
     ItemSpray_Place(self);
     for (int i = 0; i < 4; i++) {
-        DrawEffect_TickTimer(&self->work.timers[i]);
+        Timer_Tick(&self->work.timers[i]);
     }
 }

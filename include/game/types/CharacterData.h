@@ -15,9 +15,9 @@ struct CharacterData {
     /* 0x014 */ const char *mirror_model;   /* mirror_<chara>.dat */
     /* 0x018 */ const char **anims;         /* the character's animation files, by animation id */
     /* 0x01C */ float winAnimEnd;     /* end frame of the win animation (driver state 42) */
-    /* 0x020 */ unsigned char goalPose;  /* the hand pose at the goal (1 for Peach) */
+    /* 0x020 */ unsigned char goalHandPose;  /* the hand pose at the goal (HANDPOSE_PA for Peach) */
     /* 0x024 */ float placedAnimEnd;  /* end frame of the placed animation (driver state 43) */
-    /* 0x028 */ unsigned char pose;   /* the start pose; also the time-out pose */
+    /* 0x028 */ unsigned char handPose;   /* the hand pose at the start; also the time-out pose */
 };
 
 #endif /* GAME_TYPES_CHARACTERDATA_H */

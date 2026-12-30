@@ -571,7 +571,7 @@ void RaceSound::Update() {
             }
             break;
         case RSBGM_LAP:
-            if ((unsigned char)SoundMgr_Play(SE_LAP)) {
+            if (SoundMgr_Play(SE_LAP)) {
                 EndMode();
             }
             break;
@@ -598,10 +598,10 @@ void RaceSound::Update() {
             switch (phase) {
             case 0:
                 if (mode == RSBGM_FINISH_ON) {
-                    if ((unsigned char)SoundMgr_Play(SE_GOAL_WIN)) {
+                    if (SoundMgr_Play(SE_GOAL_WIN)) {
                         phase++;
                     }
-                } else if ((unsigned char)SoundMgr_Play(SE_GOAL_LOSE)) {
+                } else if (SoundMgr_Play(SE_GOAL_LOSE)) {
                     phase++;
                 }
                 muted = 1;

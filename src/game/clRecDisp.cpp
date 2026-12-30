@@ -117,7 +117,7 @@ DigitPanel::DigitPanel(int layer_)
     }
     ResCtrl ctrl;
     ctrl.Clear();
-    ctrl.flag = 0;
+    ctrl.centered = 0;
     ctrl.SetPos(0.0f, 0.0f, 1.0f);
     ctrl.resId = RES_CP_REC_DIGIT_0;
     for (int i = 0; i < 10; i++) {

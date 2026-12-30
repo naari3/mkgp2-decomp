@@ -48,7 +48,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
         self->sprite.Init(ITEMMODEL_IT_V_03_BAG);
-        self->StartActiveWithPriority(0);
+        self->StartActiveWithPriority(ITEMPRI_NONE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -92,7 +92,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* On the ground: after 10 frames it walks in a turning circle, turned back
@@ -108,8 +108,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
+        self->BeginTracking();
         self->sprite.castShadow = 1;
         self->sprite.SetAnim(10);
         sub->timers[0] = 900;
@@ -153,11 +152,9 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
     case ITEMCOLL_BLOCKED:
-        if (collision == ITEMCOLL_BLOCKED) {
-            Item_SayBlocked(self, sub->driver);
-        }
+        self->SayIfBlocked(sub, collision);
         if (collision == ITEMCOLL_HIT) {
             ItemTracker_GetTargetKart(self)->CancelItem();
             self->DispatchHit(0, 0, 0);
@@ -167,7 +164,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[1] = 30;
         break;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         Angle_TurnBy(sub->angle, 180.0f);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;

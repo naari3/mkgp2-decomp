@@ -65,7 +65,8 @@
 #include "game/clGameMain.h"
 #include "game/clEzTop.h"
 #include "game/speed_curves.h"
-extern "C++" {
+extern "C" {
+#include "sysdolphin/baselib/mtx.h"
 }
 extern "C" {
 /* .sbss in declaration order (C++; C would lay them out backwards) */
@@ -95,7 +96,7 @@ struct ItemSecondaryLane {
     void Confirm();
     inline void Clear();
     inline ItemSecondaryLane(clCarObject *o, unsigned char act);
-    unsigned char IsReflectLane() const;
+    bool IsReflectLane() const;
     void TickTimeout();
 };
 
@@ -130,8 +131,6 @@ struct ItemStateBlock {
     inline int UpdateCurItem();
     inline ItemStateBlock(clCarObject *o);
 };
-
-#include "sysdolphin/baselib/mtx.h"
 
 /* The items that still take effect while a tibikko gusuri or gunya gummi
  * effect runs (ItemSecondaryLane::Handle); 0-terminated, 13 checked. */
@@ -621,7 +620,7 @@ static void Car_ScaleSpeed(KartMovement *mv, float s) {
 #include "src/game/car_WallPoint.inc"
 /* Respond (the item box hit) reflects unless the lane runs one of four
  * items. */
-inline unsigned char ItemSecondaryLane::IsReflectLane() const {
+inline bool ItemSecondaryLane::IsReflectLane() const {
     for (int i = 0; i < 4; i++) {
         if (itemId == (int)sNoReflectItems[i]) {
             return 0;
@@ -659,7 +658,7 @@ inline float clCarObject::GetEngineVolume() {
                     best = KMH(200.0f);
                 }
             }
-            vol = Saturate<float>(drift * (movement->CalcSpeedWithCoinBonus(0) / (3.6f * best)), 0.0f,
+            vol = Saturate<float>(drift * (GetCurrentSpeed() / (3.6f * best)), 0.0f,
                                   drift);
         } else {
             float rr2 =
@@ -880,19 +879,19 @@ int clCarObject::CancelEffects() {
 
 void clCarObject::SetWheelForce(float value) {
     if (isPlayer) {
-        StrPcb_GetInstance()->SetForceLevel((unsigned char)(127.0f * value));
+        StrPcb_GetInstance()->SetForceLevel(127.0f * value);
     }
 }
 
 void clCarObject::SetWheelDamper(float value) {
     if (isPlayer) {
-        StrPcb_GetInstance()->SetDamperLevel((unsigned char)(127.0f * value));
+        StrPcb_GetInstance()->SetDamperLevel(127.0f * value);
     }
 }
 
 void clCarObject::SetWheelVibration(float value) {
     if (isPlayer) {
-        StrPcb_GetInstance()->SetVibrationLevel((signed char)(127.0f * value));
+        StrPcb_GetInstance()->SetVibrationLevel(127.0f * value);
     }
 }
 
@@ -1005,6 +1004,15 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) {
     }
 }
 
+static inline void UpdateTachometer(unsigned char &isPlayer, std::auto_ptr<KartMovement> &movement, int &coinCount) {
+    if (isPlayer == 1) {
+        KartMovement *mv = movement.get();
+        float max = mv->CalcMaxSpeed(1);
+        Tachometer_UpdateDisplaySpeed(mv->CalcCurrentSpeed(1), max);
+        Tachometer_SetCoinCount(coinCount);
+    }
+}
+
 /* The constructor (exceptions on). Members are owned-pointer holders built
  * from tagged new-expressions; the compiler's extab destroys the built
  * members and bases when a later constructor throws. */
@@ -1060,12 +1068,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
         if (tracker) {
             tracker->PreFinalizeHook(kartSlot);
         }
-        if (isPlayer == 1) {
-            KartMovement *mv = movement.get();
-            float max = mv->CalcMaxSpeed(1);
-            Tachometer_UpdateDisplaySpeed(mv->CalcCurrentSpeed(1), max);
-            Tachometer_SetCoinCount(coinCount);
-        }
+        UpdateTachometer(isPlayer, movement, coinCount);
     }
     if (g_gameMode != GAMEMODE_TA) {
         clCollPlayer::GetInstance()->frame = 0;
@@ -1149,12 +1152,7 @@ void clCarObject::FrameUpdate(
     if (t != 0) {
         t->PreFinalizeHook(kartSlot);
     }
-    if (isPlayer == 1) {
-        KartMovement *mov = movement.get();
-        float maxSpd = mov->CalcMaxSpeed(1);
-        Tachometer_UpdateDisplaySpeed(mov->CalcCurrentSpeed(1), maxSpd);
-        Tachometer_SetCoinCount(coinCount);
-    }
+    UpdateTachometer(isPlayer, movement, coinCount);
 }
 
 /* A kart's frame: warps, the dash pulse when coins came in, steering, the
@@ -1415,7 +1413,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
     }
     const unsigned int &terrainL = movement->GetTerrainL();
     const unsigned int &terrainR = movement->GetTerrainR();
-    if (movement->CalcSpeedWithCoinBonus(0) > 0.0f) {
+    if (GetCurrentSpeed() > 0.0f) {
         if (fwdSpeed < 0.999f || terrainL == 4 || terrainR == 4) {
             if (rumbleCooldown <= 0) {
                 rumbleSign *= -1.0f;
@@ -1741,7 +1739,7 @@ void clCarObject::StartDrift() {
 /* Pushes the kart away from the point (x, y, z) and pulses the wheel.
  * With heavyResists set (every caller passes 1) a kart under
  * ITEMFX_HEAVY_KINOKO skips the first push. */
-void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) {
+void clCarObject::ApplyImpact(bool heavyResists, float x, float y, float z) {
     Matrix44 mtx;
     mtx.Set(movement->orientation);
     Vec3c d(x - mtx.m[3][0], y - mtx.m[3][1], z - mtx.m[3][2]);
@@ -1759,7 +1757,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) {
         }
     }
     d.Scale(-(1.0f / len));
-    if (!driver->GetItemBus()->HasFlag(ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
+    if (!driver->GetItemBus()->HasFlag(ITEMFX_HEAVY_KINOKO) || !heavyResists) {
         d.Scale(0.2f * len);
         movement->AddImpactClamped(d);
         len = 16.0f - len;
@@ -1835,7 +1833,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) {
     if (driver->goalReached == 1) {
         return 0;
     }
-    if ((unsigned char)secondary->IsReflectLane() == 0) {
+    if (secondary->IsReflectLane() == 0) {
         return 0;
     }
     if (isPlayer != 0) {
@@ -1903,7 +1901,7 @@ int clCarObject::HandleObstacleHit(
         return 0;
     }
     ItemEffectBus *bus = driver->GetItemBus();
-    if (!(unsigned char)bus->MarkItemStruck(id)) {
+    if (!bus->MarkItemStruck(id)) {
         return 0;
     }
     switch (stateBlock->TryStart(id, &copy)) {
@@ -1958,12 +1956,12 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     }
     ItemEffectBus *bus = driver->GetItemBus();
-    if (!(unsigned char)bus->MarkItemStruck(id)) {
+    if (!bus->MarkItemStruck(id)) {
         if (drifting == 1) {
             if (bus->HasFlag(ITEMFX_SHIELD) == 1) {
                 stats = teSingleton<clRankLog>::GetInstance();
                 if (stats != 0 && id < ITEM_COUNT) {
-                    stats->OnShieldBlock(kartSlot, (signed char)ItemClass_GetCategory(id));
+                    stats->OnShieldBlock(kartSlot, ItemClass_GetCategory(id));
                 }
             }
         }
@@ -2157,7 +2155,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     }
     clRankLog *log = teSingleton<clRankLog>::GetInstance();
     if (log != 0 && item < ITEM_COUNT) {
-        log->OnItemUsed(kartSlot, (signed char)ItemClass_GetCategory(item));
+        log->OnItemUsed(kartSlot, ItemClass_GetCategory(item));
     }
     return 1;
 }

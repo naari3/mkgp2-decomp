@@ -46,11 +46,11 @@ inline void ItemEffectBus::GetPosition(float *const x, float *const y, float *co
     *z = position[2];
 }
 
-inline void KartVisual::SetVisualState(int r, int restart) {
+inline void KartVisual::SetVisualState(int r, unsigned char restart) {
     if (r == 0) {
         return;
     }
-    if ((unsigned char)restart == 1) {
+    if (restart == 1) {
         visualStateFrames = 0;
     }
     visualState = r;
@@ -190,6 +190,14 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     }
 }
 
+static inline void SetBodyAlpha(unsigned char &tireEffectsEnabled, clNormal3D *&model) {
+    if (tireEffectsEnabled == 1) {
+        model->SetColorAlphaOnly(0.3f);
+    } else {
+        model->SetColorAlphaOnly(0.7f);
+    }
+}
+
 /* SetPrimaryItemVisual for the item that hit the kart: most hits give
  * KARTVIS_HIT, the electric stick's (and its kin's) KARTVIS_SHOCK_BLINK, the
  * high beam's KARTVIS_WHITE_GLOW; the shrinking potion and Boss Galaga shrink
@@ -265,11 +273,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
         case ITEM_TATUMAKI_HIT:
             model->SetJObjPositionXYZ(modelMatrix.v[12], modelMatrix.v[13],
                                             modelMatrix.v[14]);
-            if (tireEffectsEnabled == 1) {
-                model->SetColorAlphaOnly(0.3f);
-            } else {
-                model->SetColorAlphaOnly(0.7f);
-            }
+            SetBodyAlpha(tireEffectsEnabled, model);
             renderFrames = 60;
             break;
         case ITEM_BOSS_GARAGA:
@@ -822,7 +826,7 @@ KartVisual::KartVisual(unsigned char raceKart, KartDriver *drv, float x, float y
 void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     Vec pos = { x, y, z };
     effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
-    effect->SetTarget((int)drv);
+    effect->SetTarget(drv);
     SetMatrixRow(0.0f, 0.0f, 0.0f);
     localMatrix.Identity();
     SetSteer(0.0f);
@@ -863,11 +867,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     primaryItem = -1;
     secondaryItem = -1;
     model = new clNormal3D("tornado.dat", 1);
-    if (tireEffectsEnabled == 1) {
-        model->SetColorAlphaOnly(0.3f);
-    } else {
-        model->SetColorAlphaOnly(0.7f);
-    }
+    SetBodyAlpha(tireEffectsEnabled, model);
     model->SetJObjScaleXYZ(1.0f, 3.0f, 1.0f);
 }
 

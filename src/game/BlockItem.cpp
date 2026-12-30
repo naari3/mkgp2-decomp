@@ -36,7 +36,7 @@
 
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context);
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode);
-extern "C" void Item_Block_Active(ItemObject *item, ItemWorkCommon *context);
+void Item_Block_Active(ItemObject *item, ItemWorkCommon *context);
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
 
 /* The block's tick: held and thrown, then its reaction (shatter on a kart
@@ -61,7 +61,7 @@ void Item_Tick_Block(ItemObject *item) {
             item->sprite.SetJointVisibilityByName("item_m_block_joint", JOBJ_HIDDEN, 0);
             item->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
         }
-        item->StartActiveWithPriority(4);
+        item->StartActiveWithPriority(ITEMPRI_HEAVY);
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Item_Block_Active(item, context);
@@ -97,7 +97,7 @@ void Item_Tick_Block(ItemObject *item) {
         Mtx44_Translate(matrix, matrix, item->position);
         item->sprite.SetMatrix(matrix);
     }
-    ItemObject_TickTimers(context->timers);
+    Timers_Tick(context->timers);
 }
 
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
@@ -115,8 +115,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
     float groundHeight;
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        ++item->step;
-        item->subStep = 0;
+        item->NextStep();
         /* Initialization continues through the holding state. */
     case ITEM_STEP_HELD:
         switch (item->subStep) {
@@ -132,8 +131,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
                 context->launch = 0;
                 context->launched = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, item, 0);
-                ++item->step;
-                item->subStep = 0;
+                item->NextStep();
                 break;
             case ITEM_LAUNCH_DISCARD:
                 item->Discard(&context->launch);
@@ -166,15 +164,13 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         int collision = item->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT: {
-            Item_SayHit(item, context->driver);
+            item->SayHit(context->driver);
         }
         case ITEMCOLL_BLOCKED:
-            if (collision == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(item, context->driver);
-            }
+            item->SayIfBlocked(context, collision);
         case ITEMCOLL_DEFLECTED:
             if (collision == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(item, context->driver);
+                item->SayDeflected(context->driver);
             }
             if (item->subStep == ITEM_TOSS_FLY && collision == ITEMCOLL_DEFLECTED) {
                 context->counter = 0;

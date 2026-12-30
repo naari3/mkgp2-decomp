@@ -1,5 +1,9 @@
 #ifndef GAME_CLPLANEHITMANAGER_H
 #define GAME_CLPLANEHITMANAGER_H
+#include "game/types/Vec.h"
+#include "game/types/SpecialFaceSource.h"
+#include "game/types/teSingleton.h"
+#include <vector>
 
 struct SpecialFaceSource;
 struct clPlaneHitManager;
@@ -8,16 +12,10 @@ struct FaceSourceGroup;
 void clPlaneHitManager_Create(FaceSourceGroup *src, int extra);
 extern "C" {
 
-
 class clPlaneHitManager;
 }
 
-#include "game/types/Vec.h"
-#include "game/types/SpecialFaceSource.h"
-#include "game/types/teSingleton.h"
-
 /* The special collision faces of a course (game/clPlaneHitManager.cpp). */
-#include <vector>
 struct SpecialFaceNative;
 
 class clPlaneHitManager : public teSingleton<clPlaneHitManager> {

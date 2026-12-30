@@ -5,7 +5,7 @@
 
 struct Archive;
 
-int DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, long length, long offset, int stage);
+bool DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, long length, long offset, int stage);
 extern "C" {
 
 int DVDLoad_GetFileLength(const char *path);

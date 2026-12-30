@@ -5,8 +5,6 @@
 
 struct DrawEffect;
 
-extern "C" {
-
 void Effect_Kakukaku_SpawnChildren(DrawEffect *);
 
 void Effect_RakugakiInk_Update(DrawEffect *);
@@ -20,7 +18,5 @@ void Effect_Heart_Update(DrawEffect *self);
 void Effect_WarioGas_Update(DrawEffect *self);
 void Effect_SmokeCloud_Update(DrawEffect *self);
 void Effect_StarRing_Update(DrawEffect *self);
-
-}
 
 #endif /* GAME_DRAWEFFECTSMOKEFX_H */

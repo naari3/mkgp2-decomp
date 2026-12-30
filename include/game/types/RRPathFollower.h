@@ -15,6 +15,7 @@ struct RRPathFollower {
     float endDist;             /* 0x28 */
     RRPathFollower(const Vec *pos);
     void Update(const Vec *pos);
+    void NextRoute();
     float CalcDistance(const Vec *from, const Vec *to);
     void Follow(const Vec *pts, int last, const Vec *pos, Vec *relp);
 };

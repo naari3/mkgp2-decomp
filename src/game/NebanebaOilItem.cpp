@@ -2,6 +2,8 @@
  * it_c_07_neba_oil.dat). */
 
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
+#include "game/DrawEffectFreeInline.h"
 #include "game/ItemTimer.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -38,7 +40,7 @@
 
 /* Defined below. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver);
-static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target);
+static void NebanebaOilItem_SpawnTargetFlash(Vec pos, ItemObject *item);
 static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub);
@@ -57,7 +59,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_C_07_NEBA_OIL);
         self->sprite.SetMatrixSourceEnabled(1);
         sub->matrixEnabled = 1;
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         Item_NebanebaOil_Active(self, sub);
@@ -90,13 +92,9 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
     }
     self->Move();
     if (sub->matrixEnabled != 0) {
-        Matrix4_Identity(mtx);
-        Mtx44_Scale_Uniform(self->scale, mtx, mtx);
-        Matrix4_RotateZXY(mtx, self->rotation);
-        Mtx44_Translate(mtx, mtx, self->position);
-        self->sprite.SetMatrix(mtx);
+        self->Place(mtx);
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
@@ -106,10 +104,7 @@ static void NebanebaOilItem_Fall(float *v, float g) {
 }
 
 inline void ItemWorkCommon::DropChildren() {
-    if (effect != 0) {
-        effect->finished = 1;
-    }
-    effect = 0;
+    DrawEffect_FinishAndClear(&effect);
     ItemTracker_ReleaseLock(child);
     Item_FreeAndClear(&child);
 }
@@ -249,17 +244,11 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                 sub->child->common.timers[0] = 5;
                 break;
             }
-            if (sub->child->common.timers[0] == 0) {
-                ItemTracker_SetTrackPhase(sub->child, 1);
-            }
+            sub->child->BackOnTrackAfter(sub->child->common.timers[0]);
         }
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
-            DrawEffect *fx = sub->effect;
-            if (fx != 0) {
-                fx->finished = 1;
-            }
-            sub->effect = 0;
+            DrawEffect_FinishAndClear(&sub->effect);
             ItemTracker_ReleaseLock(sub->child);
             sub->child->FreeToPool();
             sub->child = 0;
@@ -276,7 +265,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->subStep != NEBANEBA_POOL && self->CheckWallCollision(&wallNormal) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, SE_OIL_HIT, HITFX_MEDIUM);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            self->FaceVelocity();
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(sum, &groundY) != 0) {
@@ -296,7 +285,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                         sub->child->kind = ITEM_NEBANEBA_OIL_HIT;
                         sub->child->sprite.modelIndex = ITEMMODEL_NONE_9B;
                         sub->child->common.active = 1;
-                        sub->child->common.owner = sub->owner;
+                        sub->child->common.ownerSlot = sub->ownerSlot;
                         sub->child->common.driver = sub->driver;
                         ItemTracker_AcquireLock(sub->child);
                         ItemTracker_SetTrackPhase(sub->child, 1);
@@ -351,10 +340,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (self->RemoveHitEntry(sub->timers[0]) != 0) {
             self->HitOff();
-            if (sub->effect != 0) {
-                sub->effect->Free();
-            }
-            sub->effect = 0;
+            DrawEffect_FreeIfAny(&sub->effect);
             ItemTracker_ReleaseLock(sub->child);
             Item_FreeAndClear(&sub->child);
             self->Dispose();
@@ -437,19 +423,19 @@ static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* The oil drop burst of NebanebaOilItem_SpawnHitSplash (below), held on
- * `target` when there is one; only a burst without a target flies apart. */
-static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
+ * `item` when there is one; only a burst without an item flies apart. */
+static void NebanebaOilItem_SpawnTargetFlash(Vec pos, ItemObject *item) {
     for (int i = 0; i < 8; i++) {
         DrawEffect *fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
-            if (target == 0) {
+            if (item == 0) {
                 Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
                 fx->Scatter(-90.0f, -30.0f);
             }
             fx->variant = HITSPLASH_OIL;
             fx->work.driver = 0;
-            fx->work.target = target;
+            fx->work.item = item;
         }
     }
 }
@@ -465,7 +451,7 @@ static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
             fx->Scatter(-90.0f, -30.0f);
             fx->variant = HITSPLASH_OIL;
             fx->work.driver = driver;
-            fx->work.target = 0;
+            fx->work.item = 0;
         }
     }
 }

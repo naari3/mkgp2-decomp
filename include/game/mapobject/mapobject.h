@@ -12,11 +12,9 @@
 #include "game/Cull_SphereInFrustum.h"
 #include "game/types/clModelGroup.h"
 
-extern "C" {
 extern float g_modelCullScale;
-void HSD_JObjReqAnimAll(HSD_JObj *, float);
-void HSD_JObjAnimAll(HSD_JObj *);
-void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
-}
+extern "C" void HSD_JObjReqAnimAll(HSD_JObj *, float);
+extern "C" void HSD_JObjAnimAll(HSD_JObj *);
+extern "C" void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
 
 #endif

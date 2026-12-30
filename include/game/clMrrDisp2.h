@@ -1,18 +1,14 @@
 #ifndef GAME_CLMRRDISP2_H
 #define GAME_CLMRRDISP2_H
+#include "game/FlowScene.h"
+#include "game/types/clCDispInterface.h"
 
 class clMrrDisp2;
 
 clMrrDisp2 *clMrrDisp2_Create(int layer);
 void clMrrDisp2_Load(void);
-extern "C" {
-
-
-}
 
 /* clMrrDisp2: the rival faces above the course bar of the race HUD ("clMrrDisp2::calcCenter error."; game/clMrrDisp2.cpp). */
-#include "game/FlowScene.h"
-#include "game/types/clCDispInterface.h"
 struct KartDriver;
 struct PathManager;
 struct clMrrFace;

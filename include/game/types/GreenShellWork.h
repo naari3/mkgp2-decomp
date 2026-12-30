@@ -21,7 +21,7 @@ struct GreenShellWork {
     /* 0x054 */ unsigned char pad_054[0x8];
     /* 0x05C */ struct ItemObject *setEffect;  /* ItemObject_AllocItemSetEffect */
     /* 0x060 */ unsigned char pad_060[0x34];
-    /* 0x094 */ void *owner;
+    /* 0x094 */ int ownerSlot;
     /* 0x098 */ struct KartDriver *driver;
     /* 0x09C */ struct KartDriver *target;
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */

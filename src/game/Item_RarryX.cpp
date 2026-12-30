@@ -30,7 +30,6 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* Rally-X (ITEM_RARRY_X, it_s_03_rarry_x.dat): held until used, then
  * the kart lets out a smoke screen three times, 30 frames apart
@@ -86,8 +85,8 @@ void Item_Tick_RarryX(ItemObject *self) {
                     ItemObject *o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
                     if (o) {
                         o->common.SetAliasFrom(*w);
-                        KartDriver_GetJointPosition(&j10, w->driver, KARTJOINT_MUFFLER_L);
-                        KartDriver_GetJointPosition(&j11, w->driver, KARTJOINT_MUFFLER_R);
+                        w->driver->GetJointTranslation(KARTJOINT_MUFFLER_L, &j10);
+                        w->driver->GetJointTranslation(KARTJOINT_MUFFLER_R, &j11);
                         Vec3_Lerp(&o->position, j10, j11, 0.5f);
                         o->position.y += 4.0f;
                         o->rotation.y = Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx());
@@ -111,7 +110,7 @@ void Item_Tick_RarryX(ItemObject *self) {
         self->Dispose();
         return;
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* Puffs the Rally-X smoke with SE_ITEM_BURST, then shrinks away. */
@@ -152,7 +151,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         self->kind = ITEM_RARRY_X_HIT;
         self->sprite.InitBillboard(ITEMMODEL_SMOKE_POLY);
         w->active = 1;
-        self->StartActiveWithPriority(1);
+        self->StartActiveWithPriority(ITEMPRI_FRAGILE);
         self->AddHitEntry();
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -170,14 +169,14 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
+                self->SayBlocked(w->driver);
             }
         case ITEMCOLL_DEFLECTED:
             if (hit == ITEMCOLL_DEFLECTED) {
-                Item_SayDeflected(self, w->driver);
+                self->SayDeflected(w->driver);
             }
             self->StrikeAndEnd(hit, &w->target);
             self->React(ITEM_REACT_HIT_KART);
@@ -224,5 +223,5 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }

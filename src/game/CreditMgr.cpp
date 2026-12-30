@@ -54,7 +54,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     if (g_testModeActive == 1) {
         return;
     }
-    if (AmCoin_GetCreditString(0) == 0) {
+    if (CreditMgr_AcceptorIsAbsent()) {
         sound = 0;
     }
     BackupData *cfg = &g_backupData;

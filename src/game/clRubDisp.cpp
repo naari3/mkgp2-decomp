@@ -167,6 +167,14 @@ void clRubMark::Show(int id) {
     }
 }
 
+static inline void StepFrame(int &frame, int &loop) {
+    frame++;
+    if (frame >= 20) {
+        frame = 0;
+        loop++;
+    }
+}
+
 /* Blinks the banner's highlight, a longer first cycle then 6 short ones, and
  * then hides it. */
 void clRubMark::Update() {
@@ -224,11 +232,7 @@ void clRubMark::Update() {
                 fade1->Set(255, 0, 4);
             }
         }
-        frame++;
-        if (frame >= 20) {
-            frame = 0;
-            loop++;
-        }
+        StepFrame(frame, loop);
     }
     if (loop > 6) {
         active = 0;
@@ -270,11 +274,7 @@ void clRubBack::Update() {
                 scale->Set(1.4f, 1.0f, 7);
                 fade->Set(255, 0, 4);
             }
-            frame++;
-            if (frame >= 20) {
-                frame = 0;
-                loop++;
-            }
+            StepFrame(frame, loop);
         }
         if (loop > loops) {
             active = 0;

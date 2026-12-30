@@ -43,6 +43,10 @@
 
 #include "game/ModelJointInline.h"
 extern "C" {
+#include "sysdolphin/baselib/debug.h"
+#include "game/SafeDelete.h"
+}
+extern "C" {
 #pragma push
 #pragma explicit_zero_data on
 float g_dnStartDinoFireDirX = -1.0f;
@@ -54,8 +58,6 @@ float g_dnStartDinoFireDirZ = 0.0f;
  * not. */
 extern const float kEmberRandCenter; /* 0.5f */
 extern const float kEmberRandSpan; /* 0.7f */
-#include "sysdolphin/baselib/debug.h"
-#include "game/SafeDelete.h"
 }
 #pragma pop
 

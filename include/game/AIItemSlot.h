@@ -1,8 +1,6 @@
 #ifndef GAME_AIITEMSLOT_H
 #define GAME_AIITEMSLOT_H
 
-extern "C" {
-
 struct AIItemSlot;
 struct AIItemSlot *AIItemSlot_GetEntry(int idx);
 void AIItemSlot_SetPosition(int idx, const void *src);
@@ -17,8 +15,6 @@ void AIItemSlot_UpdateAll(void);
 
 int AI_GetLapBonusSet(void);
 void AI_SetLapBonusSet(int variant);
-
-}
 
 /* One CPU kart's shared state (g_aiItemSlots[8]): where the AI put it, and
  * the item it was handed / uses on whom. The VS host copies it into the

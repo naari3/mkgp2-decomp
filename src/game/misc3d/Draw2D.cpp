@@ -93,12 +93,7 @@ void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsign
     r.DrawOnce(layer);
 }
 
-void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, float blue, float alpha, int id, unsigned int flags) {
-    if (id < 0) return;
-    ResCtrl r;
-    r.resId = id;
-    r.Show(x, y);
-    r.SetColor(Color_PackRGBA((int)(255.0f * red), (int)(255.0f * green), (int)(255.0f * blue), (int)(255.0f * alpha)));
+static inline void DrawWithFlags(unsigned int &flags, ResCtrl &r, int &layer) {
     if (flags & DRAW2D_ADD) {
         r.blendMode = 1; /* GX_BM_BLEND */
         r.blendSrc = 4;  /* GX_BL_SRCALPHA */
@@ -106,6 +101,15 @@ void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, floa
     }
     if (flags & DRAW2D_TINT) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
+}
+
+void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, float blue, float alpha, int id, unsigned int flags) {
+    if (id < 0) return;
+    ResCtrl r;
+    r.resId = id;
+    r.Show(x, y);
+    r.SetColor(Color_PackRGBA((int)(255.0f * red), (int)(255.0f * green), (int)(255.0f * blue), (int)(255.0f * alpha)));
+    DrawWithFlags(flags, r, layer);
 }
 
 void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, int id, unsigned int flags) {
@@ -131,13 +135,7 @@ void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, fl
     r.Show(x, y);
     r.SetScaleXY(sx, sy);
     r.SetColor(((unsigned char)(255.0f * red) << 24) | ((unsigned char)(255.0f * green) << 16) | ((unsigned char)(255.0f * blue) << 8) | (unsigned char)(255.0f * alpha));
-    if (flags & DRAW2D_ADD) {
-        r.blendMode = 1; /* GX_BM_BLEND */
-        r.blendSrc = 4;  /* GX_BL_SRCALPHA */
-        r.blendDst = 1;  /* GX_BL_ONE: added */
-    }
-    if (flags & DRAW2D_TINT) r.mode = RESCTRL_TEV_TINT;
-    r.DrawOnce(layer);
+    DrawWithFlags(flags, r, layer);
 }
 
 /* Draws sprite id at (x, y) scaled, turned by rotation, with alpha;

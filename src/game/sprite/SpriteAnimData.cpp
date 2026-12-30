@@ -191,9 +191,9 @@ void SprSlot_SetScale(float x, float y) {
     }
 }
 
-void SprSlot_SetUV(void *uv) {
+void SprSlot_SetUV(float *uv) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], (float *)uv);
+        SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], uv);
     }
 }
 

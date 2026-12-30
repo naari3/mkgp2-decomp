@@ -9,21 +9,12 @@
 
 #include "game/DrawEffectPool.h"
 #include "game/KartItem.h"
+#include "game/ItemTimer.h"
 
-static inline void DrawEffect_TickTimer(unsigned int *t)
+/* Counts the effect's four timers down, each to zero. */
+inline void DrawEffect::TickTimers()
 {
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
-/* Counts an effect's four timers down, each to zero. */
-static inline void DrawEffect_TickTimers(unsigned int *timers)
-{
-    DrawEffect_TickTimer(&timers[0]);
-    DrawEffect_TickTimer(&timers[1]);
-    DrawEffect_TickTimer(&timers[2]);
-    DrawEffect_TickTimer(&timers[3]);
+    Timers_Tick(work.timers);
 }
 
 #endif

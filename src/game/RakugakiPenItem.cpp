@@ -39,7 +39,6 @@
 #include "game/ItemKartHoldInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
 #include "game/Lerp.h"
 
@@ -85,7 +84,7 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_J_00_RAKUGAKI_PEN);
-        item->StartActiveWithPriority(2);
+        item->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_RakugakiPen_FlightAndLockOn(item, work);
         break;
@@ -125,7 +124,7 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
     item->Move();
     Vec pos, rot;
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    ItemObject_TickTimers(work->timers);
+    Timers_Tick(work->timers);
 }
 
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
@@ -158,7 +157,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
                 item->Discard(&work->launch);
                 return;
             }
-            KartDriver_GetJointPosition(&work->anchor, work->driver, KARTJOINT_HAND);
+            work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
             break;
         }
         }
@@ -183,8 +182,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             }
             break;
         case ITEM_CHASE_RUN:
-            item->AccelForClass(17.0f, 22.0f);
-            RaceVoice_OnItemMove(&item->position);
+            item->RunOn();
             break;
         }
         JointByName_GetWorldPosition(&joint, &item->sprite, "item_center_joint");
@@ -196,8 +194,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->HitKart(work);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(item, work->driver);
-            item->HitOffKeepTarget(&work->target);
+            item->SayBlockedHitOff(work);
             item->PopUp(0.1f);
             Vec3_Copy(&item->position, &joint);
             item->sprite.SetAnim(PENANIM_HELD);
@@ -206,7 +203,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             item->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(item, work->driver);
+            item->SayDeflected(work->driver);
             work->counter = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position,
                                             item->velocity);
@@ -343,7 +340,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         item->sprite.castShadow = 0;
         item->NextStep();
     case ITEM_STEP_RUN: {
-        Mtx_TransposeToMtx44(joint, work->target->GetJointByIdx(KARTJOINT_HEAD));
+        work->target->GetJointMatrix44(KARTJOINT_HEAD, joint);
         Vec endpoint = { 0.0f, 0.0f, 0.0f };
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
@@ -365,8 +362,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         case RAKUGAKI_MOVE_ON: {
             float yaw = Vec3_ToYaw(&work->anchor);
             Vec2_RotateY(&work->anchor, &work->anchor, -yaw);
-            Vec rotatedPosition = work->anchor;
-            Vec3_Lerp(&work->anchor, endpoint, rotatedPosition, work->t);
+            Vec3_Lerp(&work->anchor, endpoint, work->anchor, work->t);
             Vec2_RotateY(&work->anchor, &work->anchor, Blend(yaw, 0.0f, work->t));
             work->t += work->step;
             if (1.0f < work->t) {
@@ -397,7 +393,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             break;
         }
         Mtx44_TransformVec3(&item->position, joint, work->anchor);
-        Mtx_TransposeToMtx44(orientation, work->target->GetJointByIdx(KARTJOINT_HEAD));
+        work->target->GetJointMatrix44(KARTJOINT_HEAD, orientation);
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
             Angle_Wrap(RakugakiPenItem_Add(0.0f, DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(orientation)));
@@ -408,7 +404,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         }
         if (work->timers[2] == 0 && (work->target->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
             if (work->target != 0) {
-                Mtx44_GetTranslation_RowMajor(&work->anchor, work->target->GetKartRootMtx());
+                work->target->GetRootPosition(&work->anchor);
             }
             JointByName_GetMatrix4x4Transposed(spriteMtx, &item->sprite, "item_center_joint");
             Mtx44_GetTranslation_ColMajor(&item->position, spriteMtx);
@@ -418,7 +414,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             item->sprite.SetAnim(PENANIM_HELD);
             item->sprite.SetSpeed(0.0f);
             Vec root;
-            Mtx44_GetTranslation_RowMajor(&root, work->target->GetKartRootMtx());
+            work->target->GetRootPosition(&root);
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &root);
             Vec3_Set(&work->vel, 0.0f, 2.0f, 0.0f);
             item->step = ITEM_CLING_KNOCKED_OFF;
@@ -435,7 +431,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
         Vec fallingRoot;
-        Mtx44_GetTranslation_RowMajor(&fallingRoot, work->target->GetKartRootMtx());
+        work->target->GetRootPosition(&fallingRoot);
         Vec3_Add_DestFirst(&item->position, &fallingRoot, &work->anchor);
         Angle_TurnBackBy(item->rotation.x, 10.0f);
         break;
@@ -486,7 +482,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         break;
     }
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, work->angle, DEG_TO_RAD(0.5f));
-    item->rotation.x = Angle_Wrap(item->rotation.x + work->turnRate);
+    Angle_Turn(item->rotation.x, work->turnRate);
     if (item->rotation.x < -DEG_TO_RAD(90.0f)) {
         item->rotation.x = DEG_TO_RAD(-90.0f);
     }

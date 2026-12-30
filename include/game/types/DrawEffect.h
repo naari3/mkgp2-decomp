@@ -26,7 +26,7 @@ typedef void (*DrawEffectCallback)(DrawEffect *);
  * common use. */
 struct DrawEffectWork {
     /* 0x00 */ union {
-        void *target;  /* object the effect follows */
+        struct KartDriver *target;  /* kart the effect follows */
         struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
         struct DebrisResponder *responder;  /* item-box debris (Effect_DebrisArray_Update) */
         struct BurstParticle *particles;  /* Effect_ParticleBurst_Update's 36 particles */
@@ -166,7 +166,7 @@ struct MagnetRingWork {
     /* 0x08 */ float masterPhase;  /* counts 0..90 by one a frame */
     /* 0x0C */ float phaseSin;     /* sin-shaped phase */
     /* 0x10 */ float phases[3];    /* per-arm phases */
-    /* 0x1C */ float mtx[16];      /* the item's matrix (4x4) */
+    /* 0x1C */ float mtx[4][4];    /* the item's matrix (4x4) */
 };
 
 struct DustCurve;
@@ -197,7 +197,7 @@ struct DrawEffect {
     };
 
     void ReleaseCallbackResources();
-    DrawEffect *SetTarget(int value);
+    DrawEffect *SetTarget(struct KartDriver *kart);
     void SetAverageTireStrength(float left, float right);
     void SetTerrainTypes(signed char left, signed char right);
     void SetDrawSpecialEffect(unsigned char value);
@@ -211,11 +211,16 @@ struct DrawEffect {
     void Scatter(float low, float high);
     void ThrowFrom(Vec *const &from, float speed, float low, float high);
     void SetSmoke(int size, int kind, struct KartDriver *&driver, float r, float g, float b, int shade);
+    /* game/DrawEffectAccess.h */
+    void TickTimers();
     /* game/DrawEffectSlotInline.h */
     void UpdateSlotRotScale();
     void PlaceSlot();
+    void Move();
+    void MoveOffset();
     void PlaceSlotUnturned();
     void HideInFirstPerson(struct KartDriver *kart);
+    void HideInFirstPerson(); /* of its own kart */
     void LayOnGround(float (*matrix)[4]);
     void HideAndFree();
     void GoTo(int state);
@@ -228,9 +233,7 @@ struct DrawEffect {
     void MoveWithKart(Vec &now, Vec &delta);
     void StandByKart(Vec &kart);
     void ReleaseSprayChildren(DrawEffectWork *group);
-    int AnimDone();
     void ResetShadow();
-    int GetDoneFlag();
     void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const DustCurve *curve, const Vec *globalPosition);
     void PlaceAtNozzle(ItemObject *self);
     void GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z);

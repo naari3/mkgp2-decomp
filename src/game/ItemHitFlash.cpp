@@ -98,12 +98,12 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     Vec parent, delta;
     float t0, t1, s0, s1, s2, a0, a1, a2, blend;
     if (self->work.driver) {
-        Mtx44_GetTranslation_RowMajor(&parent, self->work.driver->GetKartRootMtx());
+        self->work.driver->GetRootPosition(&parent);
     }
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.resource = g_itemHitFlashResources[self->work.flashPart.bank][self->work.flashPart.role][self->work.flashPart.slot];
-        self->slot.BindResourceEx((unsigned char)self->slot.resource);
+        self->slot.BindResourceEx(self->slot.resource);
         if (self->work.flashPart.role == HITFLASH_RING) {
             self->rot.z = DEG_TO_RAD(hitFlashRingRoll[self->work.flashPart.slot]);
         }
@@ -169,13 +169,11 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     if (100.0f < phase) {
         self->scale *= 0.002f * (phase - 100.0f) + 1.0f;
     }
-    Vec pos = self->pos;
-    self->slot.SetPositionFromVec(pos);
+    self->slot.SetPositionFromVec(self->pos);
     self->UpdateSlotRotScale();
     if ((unsigned char)self->slot.resource == FXMODEL_GRAY_HIT) {
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);
-        float inv = 1.0f / Vec3_Magnitude(&delta);
-        Vec3_Scale(0.1f * inv, &delta, &delta);
+        Vec3_SetLength(&delta, &delta, 0.1f);
         Vec3_Add_DestFirst(&delta, &self->pos, &delta);
         self->slot.SetPositionFromVec(delta);
     }

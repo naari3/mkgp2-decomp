@@ -1,5 +1,6 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
+#include "game/ItemLaunchInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -36,7 +37,6 @@
 #include "game/FloatStep.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 #include "game/RandAngleInline.h"
 
 /* Defined below. */
@@ -69,7 +69,7 @@ void Item_Tick_Shell(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_A_05_GOLD_SHELL);
             break;
         }
-        self->hitPriority = 3;
+        self->hitPriority = ITEMPRI_MEDIUM;
         self->hitState = ITEMHIT_OFF;
         if (self->kind == ITEM_GOLD_KOURA) {
             w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
@@ -130,7 +130,7 @@ void Item_Tick_Shell(ItemObject *self) {
         }
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 inline void GreenShellWork::StopRollSE() {
@@ -138,7 +138,7 @@ inline void GreenShellWork::StopRollSE() {
 }
 
 static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
-    self->rotation.y = Angle_Wrap(self->rotation.y + w->spin);
+    Angle_Turn(self->rotation.y, w->spin);
     Angle_TurnBy(w->phase, 30.0f);
     self->rotation.x = DEG_TO_RAD(45.0f) * sinf(w->phase);
     self->EaseScale(1.75f);
@@ -177,11 +177,9 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                self->sprite.SetMatrixSourceEnabled(0);
+                self->LetGo(&w->launch);
                 Item_FreeAndClear(&w->setEffect);
-                KartDriver_GetJointPosition(&self->position, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
                 self->NextStep();
                 break;
@@ -191,7 +189,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
                 self->Finish();
                 break;
             default:
-                KartDriver_GetJointPosition(&w->launchPos, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->launchPos);
                 break;
             }
             break;
@@ -242,24 +240,21 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelForClass(17.0f, 22.0f);
-        RaceVoice_OnItemMove(&self->position);
+        self->RunOn();
         Float_StepUp(&w->spin, DEG_TO_RAD(2.0f), DEG_TO_RAD(60.0f));
         GreenShell_Spin(self, w);
         int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
-            }
+            self->SayIfBlocked(w, hit);
             self->EndHit(&w->target, &w->bounces, hit);
             w->StopRollSE();
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, w->driver);
+            self->SayDeflected(w->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
@@ -402,7 +397,7 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
         return;
     }
     Vec3_AddNormalizedXZ(self, &w->rebound, w->launchPos);
-    Mtx44_GetTranslation_RowMajor(&root, w->target->GetKartRootMtx());
+    w->target->GetRootPosition(&root);
     Vec3_Add_DestFirst(&self->position, &root, &w->rebound);
     GreenShell_Spin(self, w);
 }

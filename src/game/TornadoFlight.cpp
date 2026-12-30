@@ -31,7 +31,6 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* Held and thrown tornadoes keep TORNADO_CHILDREN child sprites in the
  * common child slot and the two slots that follow it. */
@@ -144,7 +143,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         return;
     }
 
-    KartDriver_GetJointPosition(&sub->common.anchor, sub->common.driver, KARTJOINT_HAND);
+    sub->common.driver->GetJointTranslation(KARTJOINT_HAND, &sub->common.anchor);
     Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
@@ -192,7 +191,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         self->kind = ITEM_TATUMAKI_HIT;
         self->sprite.Init(ITEMMODEL_TORNADO);
         self->sprite.animated = 0;
-        self->hitPriority = 5;
+        self->hitPriority = ITEMPRI_KART;
         self->hitState = ITEMHIT_OFF;
         sub->tornado.phase = 0.0f;
         sub->tornado.widthScale = 1.0f;
@@ -311,7 +310,7 @@ void Item_Tornado_Flight(ItemObject *self) {
         }
     }
 
-    ItemObject_TickTimers(sub->common.timers);
+    Timers_Tick(sub->common.timers);
 }
 
 /* The tornado's flight: fades in and runs at its target for 300 frames; a
@@ -349,7 +348,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         self->FadeIn(0.1f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, work->driver);
+            self->SayHit(work->driver);
             self->DispatchHit(0, 0, 0);
             child = ItemObject_AllocFromPool(Item_Tornado_HomingChildTick);
             if (child != 0) {
@@ -359,19 +358,19 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, work->driver);
+            self->SayDeflected(work->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
         case ITEMCOLL_HELD:
-            Item_SayHeld(self, work->driver);
+            self->SayHeld(work->driver);
             work->target = ItemTracker_GetTargetKart(self);
             self->HitOffAndReact(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, work->driver);
+            self->SayBlocked(work->driver);
             /* fall through */
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
@@ -488,7 +487,7 @@ void Item_Tornado_HomingChildTick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        Mtx44_GetTranslation_RowMajor(&kartPos, self->common.driver->GetKartRootMtx());
+        self->common.driver->GetRootPosition(&kartPos);
         Vec3_Subtract_DestFirst(&self->common.anchor, &kartPos, &work->tornado.children[0]->position);
         Vec3_Copy(&work->tornado.previousTargetPosition, &work->tornado.children[0]->position);
         work->tornado.finished = 0;

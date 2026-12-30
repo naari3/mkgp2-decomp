@@ -2,9 +2,9 @@
 #define GAME_TYPES_CLNORMAL3DNODEMANAGER_H
 
 #include "game/types/clNodeManager.h"
+#include "game/types/cLNormal3DWrap_Slot.h"
 
 struct clNormal3D;
-#include "game/types/cLNormal3DWrap_Slot.h"
 
 /* The shared model pool (g_normal3DWrapMgr, 0x24 bytes): archive name ->
  * clNormal3D, plus the slot pool that clNormal3DNodeManager::AcquireSlot /

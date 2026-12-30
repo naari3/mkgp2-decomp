@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void SceneFog_Create(void *desc);
+void SceneFog_Create(struct HSD_FogDesc *desc);
 void SceneFog_Release(void);
 void SceneFog_SetType(int type);
 void SceneFog_SetStart(float start);

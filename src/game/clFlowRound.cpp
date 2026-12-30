@@ -10,6 +10,7 @@
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/Rumble.h"
 #include "game/PlayerData.h"
 
@@ -38,7 +39,6 @@ struct SprFlag {
     void Update();
 };
 
-extern "C" {
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
     short id0;
@@ -159,7 +159,6 @@ extern const RoundArrow kRoundArrows[4] = {
     { 254.0f, 204.0f, -150.0f, 388.0f, 204.0f, -40.0f }, { 384.0f, 195.0f, 150.0f, 0.0f, 0.0f, 0.0f },
 };
 
-}
 /* ASSUMED function boundaries. The file is written from the constructor down
  * and -inline deferred compiles it from the bottom up, which gives the .text
  * order (SetTileState, Draw, Update, destructor, constructor). The
@@ -343,9 +342,7 @@ clFlowRound::clFlowRound() {
     if (mode == ROUNDS_URA) {
         modeFlag = new SprFlag;
     }
-    if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    }
+    MenuInput_Enable();
     FlowTimer_Set(-1.0f);
     FlowCaption_Open(FLOW_ROUND, mode, 0);
     FlowCaption_Decide(0);
@@ -389,7 +386,6 @@ int clFlowRound::Update() {
     int next;
     int round;
     float t;
-    SprFlag *flag;
 
     RumbleUpdate();
     if (nextPhase != 0) {
@@ -434,9 +430,8 @@ int clFlowRound::Update() {
             nextPhase = 1;
             SetRumbleOutput(0, 1);
             if (mode == ROUNDS_URA && this->round <= 1) {
-                flag = modeFlag;
-                if (flag != 0) {
-                    flag->ShowFlag();
+                if (modeFlag != 0) {
+                    modeFlag->ShowFlag();
                 }
             }
         }
@@ -459,14 +454,13 @@ int clFlowRound::Update() {
             PlaceArrows();
             SetTitle(this->round);
             PlaySelectChangeSE();
-            flag = modeFlag;
-            if (flag != 0) {
+            if (modeFlag != 0) {
                 if (mode == ROUNDS_URA && this->round <= 1) {
-                    if (flag->visible == 0) {
-                        flag->ShowFlag();
+                    if (modeFlag->visible == 0) {
+                        modeFlag->ShowFlag();
                     }
                 } else {
-                    flag->Hide();
+                    modeFlag->Hide();
                 }
             }
         }
@@ -516,9 +510,8 @@ int clFlowRound::Update() {
             }
             phaseTimer = 0;
             nextPhase = 1;
-            flag = modeFlag;
-            if (flag != 0) {
-                flag->Hide();
+            if (modeFlag != 0) {
+                modeFlag->Hide();
             }
             SetRumbleOutput(0, 0);
         }
@@ -541,25 +534,14 @@ int clFlowRound::Update() {
         }
         break;
     }
-    flag = modeFlag;
-    if (flag != 0) {
-        flag->Update();
+    if (modeFlag != 0) {
+        modeFlag->Update();
     }
-    if (arrowLeft != 0) {
-        arrowLeft->AdvanceAnim(0.0165f);
-    }
-    if (arrowRight != 0) {
-        arrowRight->AdvanceAnim(0.0165f);
-    }
-    if (guide != 0) {
-        guide->AdvanceAnim(0.0165f);
-    }
-    if (challengeMsg != 0) {
-        challengeMsg->AdvanceAnim(0.0165f);
-    }
-    if (roundLine != 0) {
-        roundLine->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(arrowLeft);
+    AdvanceSprite(arrowRight);
+    AdvanceSprite(guide);
+    AdvanceSprite(challengeMsg);
+    AdvanceSprite(roundLine);
     for (int j = 0; j < 4; j++) {
         UpdateTile(j);
     }
@@ -584,18 +566,10 @@ void clFlowRound::Draw() {
     short cup;
     int i;
 
-    if (guide != 0) {
-        guide->Draw();
-    }
-    if (roundLine != 0) {
-        roundLine->Draw();
-    }
-    if (title != 0) {
-        title->Draw();
-    }
-    if (challengeMsg != 0) {
-        challengeMsg->Draw();
-    }
+    DrawSprite(guide);
+    DrawSprite(roundLine);
+    DrawSprite(title);
+    DrawSprite(challengeMsg);
     cupPanel.DrawOnce(5);
     modePanel.DrawOnce(5);
 
@@ -617,15 +591,15 @@ void clFlowRound::Draw() {
     SprSlot_Commit();
 
     if (round % 2 == 0 && slots[round].spr != 0) {
-        DrawTile(slots[round].spr);
+        DrawSprite(slots[round].spr);
     }
     for (i = 0; i < 4; i++) {
         if (i != round && slots[i].spr != 0) {
-            DrawTile(slots[i].spr);
+            DrawSprite(slots[i].spr);
         }
     }
     if (round % 2 == 1 && slots[round].spr != 0) {
-        DrawTile(slots[round].spr);
+        DrawSprite(slots[round].spr);
     }
     if (modeFlag != 0 && modeFlag->visible != 0) {
         modeFlag->spr->Draw();
@@ -761,6 +735,13 @@ void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     slot->spr->SetScale(scale, scale);
 }
 
+/* Takes the tile off the screen. */
+inline void RoundSlot::Free() {
+    delete spr;
+    state = TILE_NONE;
+    spr = 0;
+}
+
 /* Steps a tile: APPEAR slides it in from the right over 12 frames, CHOSEN
  * goes on to the raised loop, DISMISS and LEAVE free it at the end. */
 void clFlowRound::UpdateTile(int j) {
@@ -784,9 +765,7 @@ void clFlowRound::UpdateTile(int j) {
             break;
         case TILE_DISMISS:
         case TILE_LEAVE:
-            delete slot->spr;
-            slot->state = TILE_NONE;
-            slot->spr = 0;
+            slot->Free();
             break;
         }
     }

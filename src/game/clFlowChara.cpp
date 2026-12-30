@@ -12,6 +12,7 @@
 #include "game/LObjList.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
+#include "game/sprite/OptionalSprite.h"
 #include "game/Rumble.h"
 #include "game/PlayerData.h"
 
@@ -548,25 +549,13 @@ int clFlowChara::Update() {
             sprites[i]->AdvanceAnim(0.0165f);
         }
     }
-    if (header) {
-        header->AdvanceAnim(0.0165f);
-    }
+    AdvanceSprite(header);
     if (display) {
-        if (leftArrow) {
-            leftArrow->AdvanceAnim(0.0165f);
-        }
-        if (rightArrow) {
-            rightArrow->AdvanceAnim(0.0165f);
-        }
-        if (accelBar) {
-            accelBar->AdvanceAnim(0.0165f);
-        }
-        if (weightBar) {
-            weightBar->AdvanceAnim(0.0165f);
-        }
-        if (topSpeedBar) {
-            topSpeedBar->AdvanceAnim(0.0165f);
-        }
+        AdvanceSprite(leftArrow);
+        AdvanceSprite(rightArrow);
+        AdvanceSprite(accelBar);
+        AdvanceSprite(weightBar);
+        AdvanceSprite(topSpeedBar);
         if (normals[selection]) {
             normals[selection]->Exec();
             if (state >= 3 && normals[selection]->GetAnimFrame() >= modelAnimFrames[POSE_END]) {

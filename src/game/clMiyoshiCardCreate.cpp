@@ -100,6 +100,14 @@ inline bool MiyoshiState::IsDone() const {
     return true;
 }
 
+static inline void ShownMileage(MiyoshiState *&state, int &mileage) {
+    if (state->mileage <= 0) {
+        mileage = 0;
+    } else {
+        mileage = state->mileage * 100 - 1;
+    }
+}
+
 /* INPUT_DOWN moves to the next row and INPUT_DECIDE steps the row's value,
  * wrapping. EXIT builds g_playerData from the rows (a mileage step n is
  * n * 100 - 1 coins) and writes it to the card. Returns FLOWJUMP_STAY while
@@ -148,11 +156,7 @@ int clMiyoshi::Update() {
                 break;
             case MiyoshiState::ROW_EXIT: {
                 int mileage;
-                if (state->mileage <= 0) {
-                    mileage = 0;
-                } else {
-                    mileage = state->mileage * 100 - 1;
-                }
+                ShownMileage(state, mileage);
                 g_playerData.Construct(state->character, state->clears50, state->clears100, state->clears150,
                                        state->used, state->gold, state->locTest, sDebugCardWins[state->winsIndex],
                                        mileage, state->allItems);
@@ -196,11 +200,7 @@ inline void DisplayContext::Miyoshi_DrawMenu() {
     DrawText(this, 28, 192, 7, 1.0f, "GOLD          %s", sDebugCardGoldNames[state->gold != 0]);
     DrawText(this, 28, 216, 7, 1.0f, "LOCATION TEST %s", sDebugCardLocTestNames[state->locTest != 0]);
     DrawText(this, 28, 240, 7, 1.0f, "WINS          %d", sDebugCardWins[state->winsIndex]);
-    if (state->mileage <= 0) {
-        mileage = 0;
-    } else {
-        mileage = state->mileage * 100 - 1;
-    }
+    ShownMileage(state, mileage);
     DrawText(this, 28, 264, 7, 1.0f, "MILAGE        %d", mileage);
     DrawText(this, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sDebugCardItemNames[state->allItems != 0]);
     DrawText(this, 28, 312, 7, 1.0f, "EXIT");

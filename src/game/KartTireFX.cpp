@@ -75,6 +75,15 @@ KartTireFX::~KartTireFX() {
     }
 }
 
+static inline void SpinWheels(HSD_JObj *&left, float &angle, HSD_JObj *&right) {
+    if (left) {
+        HSD_JObjSetRotationX(left, angle);
+    }
+    if (right) {
+        HSD_JObjSetRotationX(right, angle);
+    }
+}
+
 /* Puts each tire set on its kart wheel's matrix, turns the wheels by the
  * front and rear spin, shows the joints of each side's stage and draws the
  * model (0 when it did not load). */
@@ -95,18 +104,8 @@ int KartTireFX::ApplyAndRender() {
         HSD_JObjSetUserMtx(tiresetRR, HSD_JObjGetMtxPtr(src[3]));
     }
 
-    if (rotFL) {
-        HSD_JObjSetRotationX(rotFL, frontSpin);
-    }
-    if (rotFR) {
-        HSD_JObjSetRotationX(rotFR, frontSpin);
-    }
-    if (rotRL) {
-        HSD_JObjSetRotationX(rotRL, rearSpin);
-    }
-    if (rotRR) {
-        HSD_JObjSetRotationX(rotRR, rearSpin);
-    }
+    SpinWheels(rotFL, frontSpin, rotFR);
+    SpinWheels(rotRL, rearSpin, rotRR);
     ShowGearStageJObjs();
     HSD_JObjSetMtxDirty(model->GetRootJObj());
     HSD_JObjCheckDependAll(model->GetRootJObj());

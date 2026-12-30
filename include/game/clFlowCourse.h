@@ -16,6 +16,7 @@ struct CoursePulse {
     /* flow_course.cpp */
     inline void FadeIn();
     inline void FadeOut();
+    inline void Update();
     inline float GetAlpha();
 };
 

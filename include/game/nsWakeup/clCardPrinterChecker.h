@@ -2,7 +2,6 @@
 #define GAME_NSWAKEUP_CLCARDPRINTERCHECKER_H
 #include "game/InputButtons.h"
 #include "game/types/nsWakeup.h"
-extern "C" {
 extern const char *const g_printerCheckerTexts[26] = {
     "係員を呼んでください",
     "Please call an attendant",
@@ -31,7 +30,6 @@ extern const char *const g_printerCheckerTexts[26] = {
     "スキップ",
     "Skip"
 };
-}
 namespace nsWakeup {
 struct clCardPrinterChecker : clInterface {
     CardStep step; int result; unsigned char selected, pad19[3]; int frames; float leftX,rightX,y; int choice; std::auto_ptr<PrintState> job; unsigned int started; int error;

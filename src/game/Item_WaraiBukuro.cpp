@@ -1,6 +1,7 @@
 /* 0x801046C4..0x80105CC4: the laughing bag item (ITEM_WARAI_BUKURO,
  * it_j_01_waraibukuro.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -38,8 +39,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 
 /* The animations of the laughing bag's model. */
@@ -92,7 +91,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_J_01_WARAIBUKURO);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->StartActiveWithPriority(2);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
         Item_WaraiBukuro_HeldThrown(self, w);
         break;
@@ -159,7 +158,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         }
         w->fx->WaraiLine_FollowItem(jp, vis, self->scale, self->sprite.alpha);
     }
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 /* In the hand until thrown or discarded; then it homes along the ground
@@ -188,7 +187,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
                 self->Discard(&w->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&w->offset, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->offset);
                 break;
             }
             break;
@@ -207,25 +206,23 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->AccelForClass(17.0f, 22.0f);
-        RaceVoice_OnItemMove(&self->position);
+        self->RunOn();
         self->HomingScanAndSteer(&self->rotation.y, 0);
         self->EaseScale(1.0f);
         switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
             self->DispatchHit(0, &self->position, 0);
             self->HitOffKeepTarget(&w->target);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, w->driver);
-            self->HitOffKeepTarget(&w->target);
+            self->SayBlockedHitOff(w);
             self->PopUp(0.2f);
             self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, w->driver);
+            self->SayDeflected(w->driver);
             w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
@@ -276,7 +273,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
         self->BeginFallFade(&w->timers[0]);
         if (w->target != 0) {
             Vec kartPos;
-            Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
+            w->target->GetRootPosition(&kartPos);
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             Vec3_Copy(&w->vel, &self->velocity);
             self->Stop();
@@ -296,15 +293,12 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     if (w->target == 0) {
         float groundY;
         self->FallUnlessTimeout(-0.1f);
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
-            self->position.y += groundY - w->groundY;
-            w->groundY = groundY;
-        }
+        self->FollowGround(groundY, w->groundY);
     } else {
         Vec kartPos;
         w->vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
-        Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
+        w->target->GetRootPosition(&kartPos);
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     }
     switch (self->mode) {
@@ -358,7 +352,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     float startMag;
     float mag;
 
-    KartDriver_ReadMatrix(m, w->target);
+    w->target->GetRootMatrix44(m);
     Mtx44_GetTranslation_ColMajor(&root, m);
     int boost = 0;
     ItemEffectBus *bus = w->target->itemBus;

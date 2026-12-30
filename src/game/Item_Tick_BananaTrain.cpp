@@ -18,7 +18,6 @@
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartPosition.h"
 /* This unit's .data, 0x804220C8..0x80422188. */
 char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
 
@@ -52,12 +51,12 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             sub->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR);
             if (sub->items[i] != 0) {
-                sub->items[i]->common.owner = sub->owner;
+                sub->items[i]->common.ownerSlot = sub->ownerSlot;
                 sub->items[i]->common.driver = sub->driver;
                 sub->items[i]->parent = self;
                 sub->items[i]->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
                 sub->items[i]->sprite.flags = SPRITE_OWN_ANIM;
-                sub->items[i]->hitPriority = 3;
+                sub->items[i]->hitPriority = ITEMPRI_MEDIUM;
                 sub->items[i]->hitState = ITEMHIT_OFF;
             }
         }
@@ -91,7 +90,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
             sub->items[i]->sprite.TickAnim();
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* In the hand: each car rides its sway joint of the train model (only the
@@ -213,11 +212,9 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         int hit = sub->items[i]->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, sub->driver);
+            self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, sub->driver);
-            }
+            self->SayIfBlocked(sub, hit);
             sub->hitKart = ItemTracker_GetTargetKart(sub->items[i]);
             sub->items[i]->DispatchHit(0, 0, 0);
             for (int j = 0; j < TRIPLE_ITEMS; j++) {
@@ -234,7 +231,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             self->state = ITEM_STATE_DONE;
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             ItemTracker_SetTrackPhase(sub->items[i], 0);
             sub->items[i]->common.timers[0] = 5;
             break;
@@ -243,9 +240,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             break;
         }
 
-        if (sub->items[i]->common.timers[0] == 0) {
-            ItemTracker_SetTrackPhase(sub->items[i], 1);
-        }
+        sub->items[i]->BackOnTrackAfter(sub->items[i]->common.timers[0]);
         if (sub->items[i]->common.timers[0] != 0) {
             sub->items[i]->common.timers[0]--;
         }
@@ -285,7 +280,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         if (i != 0 && sub->items[i - 1] != 0) {
             Vec3_Copy(&tgt, &sub->items[i - 1]->position);
         } else {
-            KartDriver_ReadMatrix(m, sub->driver);
+            sub->driver->GetRootMatrix44(m);
             Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
             Mtx44_TransformVec3(&tgt, m, tgt);
         }

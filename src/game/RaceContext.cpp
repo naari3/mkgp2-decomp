@@ -22,7 +22,7 @@ inline void RaceContextSlot::Clear() {
     id = -1;
     phase = RACESLOT_PHASE_NONE;
     modeTimer = 0;
-    driver = 0;
+    srcMtx = 0;
     driverIndex = 0;
     word88 = 0;
     word8C = 0;
@@ -88,7 +88,7 @@ int RaceContextSlot::TryAcquireTarget(float maxDist, float halfAngle, int selfIn
 /* out = the slot's forward axis (the third column of its matrix) at length
  * `scale`; target is not used. */
 int RaceContextSlot::GetScaledForward(RaceContextSlot *target, Vec *out, float scale) {
-    const float(*matrix)[4] = *srcMtx;
+    const float(*matrix)[4] = srcMtx;
     Vec dir;
 
     dir.x = matrix[0][2];
@@ -122,10 +122,18 @@ inline unsigned char RaceContextSlot::IsAlive() {
     return type != RACESLOT_FREE;
 }
 
+static inline void ClaimSlot(RaceContextSlot *&slot, KartDriver *&ownerKart) {
+    slot->ownerLock = 0x30;
+    slot->scale = 1.0f;
+    slot->targetSlot = 0;
+    slot->ownerKart = ownerKart;
+    slot->targetKart = 0;
+}
+
 /* Fills a free slot for a driver: its type, id, matrix source, owner kart
  * and driver index, with no item, owner or target. A live slot is left
  * alone. */
-static void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[3][4],
+static void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[4],
                                    KartDriver *ownerKart, int driverIndex) {
     RaceContextSlot *slot = &slots[index];
     if (slot->IsAlive() != 1) {
@@ -136,15 +144,11 @@ static void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id,
         slot->item = 0;
         slot->driverIndex = driverIndex;
         slot->ownerIndex = -1;
-        slot->ownerLock = 0x30;
-        slot->scale = 1.0f;
-        slot->targetSlot = 0;
-        slot->ownerKart = ownerKart;
-        slot->targetKart = 0;
+        ClaimSlot(slot, ownerKart);
     }
 }
 
-int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], KartDriver *ownerKart,
+int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[4], KartDriver *ownerKart,
                                   int driverIndex) {
     for (int index = 0; index < RACE_CONTEXT_SLOTS; index++) {
         if (slots[index].type == RACESLOT_FREE) {
@@ -159,7 +163,7 @@ int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], KartD
 
 static void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject *item,
                                  int ownerIndex, KartDriver *ownerKart) {
-    Vec *position = (Vec *)ItemObject_GetPositionPtr(item);
+    Vec *position = ItemObject_GetPositionPtr(item);
     RaceContextSlot *slot = &slots[index];
     /* The external getter can invalidate the free-slot observation. */
     if (slot->IsAlive() != 1) {
@@ -170,11 +174,7 @@ static void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject 
         slot->item = item;
         slot->driverIndex = -1;
         slot->ownerIndex = ownerIndex;
-        slot->ownerLock = 0x30;
-        slot->scale = 1.0f;
-        slot->targetSlot = 0;
-        slot->ownerKart = ownerKart;
-        slot->targetKart = 0;
+        ClaimSlot(slot, ownerKart);
     }
 }
 
@@ -246,14 +246,14 @@ void RaceContextArray::PerFrameUpdate() {
         slot = &slots[k];
         if (slot->IsAlive() == 1) {
             if (slot->srcMtx != 0) {
-                PSMTXCopy(*slot->srcMtx, slot->srcCopy);
+                PSMTXCopy(slot->srcMtx, slot->srcCopy);
                 for (int i = 0; i < 3; i++) {
                     slot->srcCopy[i][3] = 0.0f;
                 }
                 PSMTXTranspose(slot->srcCopy, slot->mtx);
-                slot->pos.x = (*slot->srcMtx)[0][3];
-                slot->pos.y = (*slot->srcMtx)[1][3];
-                slot->pos.z = (*slot->srcMtx)[2][3];
+                slot->pos.x = slot->srcMtx[0][3];
+                slot->pos.y = slot->srcMtx[1][3];
+                slot->pos.z = slot->srcMtx[2][3];
             }
             if (slot->srcPos != 0) {
                 PSMTXIdentity(slot->mtx);

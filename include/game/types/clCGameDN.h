@@ -44,6 +44,7 @@ struct JDCamera {
     float t;
     JDCamera(clCamera *s);
     float Wave() const;
+    void Place(const Vec &at, float vx, float vy, float vz);
     void UpdateJumpCamera();
 };
 
@@ -69,6 +70,7 @@ struct JumpGauge {
     Matrix44 mtx;
     ~JumpGauge();
     void Set(int n);
+    void Start();
     JumpGauge();
     void Update(clCarObject *car);
 };
@@ -98,6 +100,7 @@ struct LandingGrid {
     LandingGrid(const char *m0, const char *m1, const Vec *pos, const float *xs, const float *ys);
     void Update();
     void DrawDigit(GridCell *g);
+    void Draw();
 };
 
 struct clCGameDN : clCGame {
@@ -124,7 +127,7 @@ struct clCGameDN : clCGame {
     JumpGauge *gauge;
     JDCamera *jumpCam;
     unsigned char ready;
-    unsigned char reached;
+    bool reached;
     int endDelay;
     int resultFrames;
     int state;
@@ -148,6 +151,8 @@ struct clCGameDN : clCGame {
     void UpdateGameplay();
     void PredictLanding();
     unsigned char IsLeaving();
+    void StartFlight();
+    void StartFlightInZone();
 
     unsigned char AddDistance();
 };

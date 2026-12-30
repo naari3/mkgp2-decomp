@@ -1,5 +1,6 @@
 /* 0x80113114..0x80113F30: the moustache missile (ITEM_HIGE_MISSILE,
  * it_u_01_hige.dat). */
+#include "game/DrawEffectFreeInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -37,7 +38,6 @@
 #include "game/ItemTicks.h"
 #include "game/ItemSmokeInline.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* The hige missile (ITEM_HIGE_MISSILE, it_u_01_hige.dat). Held up by the
  * kart until used (Item_HigeMissile_Launch); used, it leaves in a puff of
@@ -68,7 +68,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_U_01_HIGE);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -100,10 +100,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (sub->fx != 0) {
-            sub->fx->Free();
-        }
-        sub->fx = 0;
+        DrawEffect_FreeIfAny(&sub->fx);
         self->Dispose();
         return;
     }
@@ -118,7 +115,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
         Mtx_TransposeFromMtx44(m34, m);
         sub->fx->KillerFire_FollowItem(m34);
     }
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub) {
@@ -142,7 +139,7 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
+    sub->target->GetRootPosition(&t);
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     if (sub->timers[0] == 0) {
         if (sub->directHit != 0) {
@@ -192,7 +189,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
         self->SetState(ITEM_STATE_DONE);
         break;
     default:
-        KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+        sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
         break;
     }
 }
@@ -212,19 +209,18 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->AccelForClass(17.0f, 22.0f);
-    RaceVoice_OnItemMove(&self->position.x);
+    self->RunOn();
     self->HomingScanAndSteer(&self->rotation.y, 0);
     self->EaseScale(2.0f);
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        Item_SayHit(self, sub->driver);
+        self->SayHit(sub->driver);
     case ITEMCOLL_BLOCKED:
         self->EndKartHit(sub, collision);
         return;
     case ITEMCOLL_DEFLECTED:
-        Item_SayDeflected(self, sub->driver);
+        self->SayDeflected(sub->driver);
         sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);

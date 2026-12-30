@@ -33,7 +33,6 @@
 #include "game/ItemChaseInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
 
 /* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
@@ -51,7 +50,7 @@ void Item_Tick_KuppaShell(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_N_01_KOOPA_SHELL);
         self->sprite.SetJointVisibilityByName("it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("it_n_01_koware_joint", JOBJ_HIDDEN, 1);
-        self->StartActiveWithPriority(4);
+        self->StartActiveWithPriority(ITEMPRI_HEAVY);
     case ITEM_STATE_ACTIVE:
         Item_KuppaShell_Held(self, w);
         break;
@@ -82,7 +81,7 @@ void Item_Tick_KuppaShell(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(w->timers);
+    Timers_Tick(w->timers);
 }
 
 inline void KuppaShellWork::StopRollSE() {
@@ -117,7 +116,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 self->Discard(&w->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&w->launchPos, w->driver, KARTJOINT_HAND);
+                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->launchPos);
                 break;
             }
             break;
@@ -144,18 +143,13 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            Item_SayHit(self, w->driver);
+            self->SayHit(w->driver);
         case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                Item_SayBlocked(self, w->driver);
-            }
-            if (hit == ITEMCOLL_HIT) {
-                self->DispatchHit(0, 0, 0);
-            }
+            self->HitOrBlocked(w->driver, hit, 0);
             ItemTracker_SetTrackPhase(self, 1);
             break;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, w->driver);
+            self->SayDeflected(w->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
@@ -199,7 +193,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
                 self->velocity.y *= -0.1f;
                 Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f,
                                              self->position.y - gy);
-                Item_TurnWithLean(self);
+                self->TurnWithLean();
             }
         } else {
             self->StopRolling(w, ITEM_REACT_FELL);
@@ -245,7 +239,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
         self->velocity.y *= 0.1f;
         self->rotation.z =
             Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
-        Item_TurnWithLean(self);
+        self->TurnWithLean();
     }
 }
 

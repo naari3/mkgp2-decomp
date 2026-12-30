@@ -24,8 +24,6 @@
 #include "game/ItemTicks.h"
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
-#include "game/KartJointPosition.h"
-#include "game/KartPosition.h"
 #include "game/Lerp.h"
 
 /* The animations of the magic hand's model. */
@@ -65,7 +63,7 @@ void Item_Tick_HandOver(ItemObject *self) {
         return;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* The magic hand's step after ITEM_STEP_THROWN, and the sub steps of both
@@ -121,7 +119,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         }
         break;
     case ITEM_STEP_THROWN: {
-        KartDriver_ReadMatrix(m, sub->driver);
+        sub->driver->GetRootMatrix44(m);
         Mtx44_GetTranslation_ColMajor(&pos, m);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -179,11 +177,11 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
     }
     case HANDOVER_STEAL: {
         Vec pa;
-        KartDriver_GetJointPosition(&pa, sub->target, KARTJOINT_HAND);
+        sub->target->GetJointTranslation(KARTJOINT_HAND, &pa);
         pa.y += sub->target->GetVfxBindHeightOffset();
         pa.y += 3.0f;
         Vec pb;
-        KartDriver_GetJointPosition(&pb, sub->driver, KARTJOINT_HAND);
+        sub->driver->GetJointTranslation(KARTJOINT_HAND, &pb);
         pb.y += sub->driver->GetVfxBindHeightOffset();
         pb.y += 3.0f;
         switch (self->subStep) {

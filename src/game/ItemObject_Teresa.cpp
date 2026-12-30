@@ -36,7 +36,6 @@
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
-#include "game/KartJointPosition.h"
 
 /* The animations of the Boo's model. */
 enum TeresaAnim {
@@ -66,7 +65,7 @@ void Item_Tick_Teresa(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_C_00_TERESA);
-        self->StartActiveWithPriority(3);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         ItemObject_Teresa_Tick_HeldAndHoming(self, sub);
         break;
@@ -105,7 +104,7 @@ void Item_Tick_Teresa(ItemObject *self) {
 
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
+    Timers_Tick(sub->timers);
 }
 
 /* Teresa (Boo) item held in the character's hand, then thrown. Once thrown it
@@ -119,7 +118,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->variant != ITEMORIGIN_HAND) {
-            Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
+            sub->target->GetRootPosition(&kartPos);
             self->rotation.y = Vec3_HorizontalYawTo(&self->position, &kartPos);
             self->scale = 1.0f;
             self->sprite.alpha = 1.0f;
@@ -152,7 +151,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
                 self->Discard(&sub->launch);
                 break;
             default:
-                KartDriver_GetJointPosition(&sub->anchor, sub->driver, KARTJOINT_HAND);
+                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
             }
         }
         break;
@@ -184,12 +183,11 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             self->HitKart(sub);
             return;
         case ITEMCOLL_BLOCKED:
-            Item_SayBlocked(self, sub->driver);
-            self->HitOffKeepTarget(&sub->target);
+            self->SayBlockedHitOff(sub);
             self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            Item_SayDeflected(self, sub->driver);
+            self->SayDeflected(sub->driver);
             sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
@@ -300,7 +298,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         }
     }
     if (sub->target != 0) {
-        Mtx_TransposeToMtx44(root, sub->target->GetJointByIdx(KARTJOINT_TERESA));
+        sub->target->GetJointMatrix44(KARTJOINT_TERESA, root);
         Mtx44_GetTranslation_ColMajor(&trans, root);
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
         Mtx44_TransformVec3(&target, root, target);

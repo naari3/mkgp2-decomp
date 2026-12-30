@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLCGAMEDEMOKP_H
 
 #include "game/types/clCGameDemo.h"
+#include <dolphin/mtx.h>
 
 struct clACamera;
 struct clNormal3D;
@@ -9,7 +10,6 @@ struct KartDriver;
 struct KartVisual;
 struct HSD_JObj;
 struct DemoVfx;
-#include <dolphin/mtx.h>
 
 /* The KP challenge cup's opening demo (clCGameDemoKP.cpp). */
 struct clCGameDemoKP : clCGameDemo {

@@ -272,7 +272,7 @@ clGameSingle::clGameSingle() {
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
     PreloadEffectResources(FXSET_ITEM_HIT);
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
-    for (int i = 0; i < (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5); i++) {
+    for (int i = 0; i < ItemSelect_SlotCount(); i++) {
         unsigned char item = g_itemSelects[0]->GetSlotItemId(i);
         if (item != 0) {
             PreloadItemResources(item);

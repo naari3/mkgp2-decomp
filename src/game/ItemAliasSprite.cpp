@@ -9,8 +9,6 @@
 #include "game/PlayerData.h"
 #include "game/BootDispatcher.h"
 #include "src/game/ItemAliasSprite_tables.inc"
-extern "C" {
-} /* extern "C" */
 
 /* The ids the lookups below take, and the descriptor (the last) that the
  * ids outside them get. */
@@ -111,7 +109,7 @@ const char *Item_GetDescription(int id, int variant) {
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat
  * path for a key. The C one is what the item models (clCSModel) are loaded
  * from. */
-char *ItemRes_GetModelPathByKey(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
+const char *ItemRes_GetModelPathByKey(int key) { return ItemRes_LookupDatPathByKey(key); }
 
 const char *ItemRes_GetDatPathByKey(int key) { return ItemRes_LookupDatPathByKey(key); }
 
@@ -166,26 +164,6 @@ int Item_GetCategory(int idx) {
     return ItemClass_GetCategory(idx);
 }
 
-/* The icon sprite of item, through its alias source; alias gets the alias
- * flag (0 for item 0). Unknown ids give the last descriptor's icon. */
-static int ResolveItem(int item, signed char *alias) {
-    if (alias) {
-        *alias = 0;
-    }
-    unsigned int index;
-    signed char scratch;
-    if (item < 0 || item >= ITEM_LOOKUP_COUNT) {
-        index = ITEM_DESC_UNKNOWN;
-    } else {
-        int source = ItemAlias_DestToSource((unsigned char)item, &scratch);
-        if (alias && item != 0) {
-            *alias = scratch;
-        }
-        index = g_itemIdToIndexTable[source];
-    }
-    return g_itemDescriptors[index].spriteId;
-}
-
 ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     style = style_;
     layer = layer_;
@@ -196,7 +174,7 @@ ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     color = 0xFFFFFFFF;
     active = 1;
     item = 0;
-    resource = ResolveItem(0, &alias);
+    resource = Item_GetIconSprite(0, (unsigned char *)&alias);
     ResCtrl rc;
     rc.Clear();
     rc.resId = RES_ITEM_TILE_UNKNOWN;
@@ -223,7 +201,7 @@ void ItemAliasSprite::SetItem(int item) {
         resource = sAliasSpriteIds[item - ITEM_COUNT];
         alias = 0;
     } else {
-        resource = ResolveItem(this->item, &alias);
+        resource = Item_GetIconSprite(this->item, (unsigned char *)&alias);
     }
 }
 

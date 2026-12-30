@@ -2,8 +2,8 @@
 #define GAME_TYPES_CLFLOWCARDCHECK_H
 
 #include "game/types/clFlowProcess.h"
-struct SpritePairOwner;
 #include "game/FlowCardCheckInterface.h"
+struct SpritePairOwner;
 
 class clFlowCardCheck : public clFlowProcess {
 public:

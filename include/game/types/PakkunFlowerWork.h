@@ -18,10 +18,7 @@ struct PakkunFlowerWork {
     /* 0x07C */ struct KartDriver *homing;
     /* 0x080 */ unsigned char pad_080[0x10];
     /* 0x090 */ unsigned char spawned;
-    /* 0x094 */ union PakkunFlowerOwner {  /* common owner word; pakkun flower uses the slot index */
-        int slot;
-        void *pointer;
-    } owner;
+    /* 0x094 */ int ownerSlot;
     /* 0x098 */ struct KartDriver *driver;
     /* 0x09C */ struct KartDriver *target;
     /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */

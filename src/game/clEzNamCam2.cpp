@@ -537,7 +537,7 @@ inline void clEzNamCam2::CopyCapture() {
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
             capture->buffers->pixels, 320, 240, GX_TF_RGBA8,
-            (unsigned short)((int)left - offsetX),
+            (int)left - offsetX,
             (unsigned short)((int)top - offsetY),
             (unsigned short)((int)right - offsetX),
             (unsigned short)((int)bottom - offsetY), 128, 128, GX_TF_RGB565);
@@ -864,7 +864,7 @@ void clEzNamCam2::DrawPrompt() {
         int resource = RES_NAMCAM_ALIGN_FACE_E;
         if (!english) resource = RES_NAMCAM_ALIGN_FACE;
         rc.resId = resource;
-        rc.flag = 1;
+        rc.centered = 1;
         rc.x = kNamCamConfirm[0].x;
         rc.y = kNamCamConfirm[0].y;
         rc.z = 1.0f;
@@ -876,7 +876,7 @@ void clEzNamCam2::DrawPrompt() {
         int resource = RES_NAMCAM_CAMERA_UNAVAILABLE_E;
         if (!english) resource = RES_NAMCAM_CAMERA_UNAVAILABLE;
         rc.resId = resource;
-        rc.flag = 1;
+        rc.centered = 1;
         rc.x = 320.0f;
         rc.y = 160.0f;
         rc.z = 1.0f;
