@@ -60,6 +60,36 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state);
 void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state);
 void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state);
 
+/* What the end of the flight looks like, by its cause (item->mode). */
+static inline void TickReact(ItemObject *item, ItemWorkCommon *state) {
+    switch (item->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_OnchiSpeaker_HauntHitKart(item, state);
+        break;
+    case ITEM_REACT_BLOCKED:
+        Item_OnchiSpeaker_StickAndFade(item, state);
+        break;
+    case ITEM_REACT_TETHER:
+        OnchiSpeaker_TetherToKart(item, state);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_OnchiSpeaker_StickAndFade(item, state);
+        break;
+    case ITEM_REACT_PUSHED:
+        OnchiSpeaker_OrbitBack(item, state);
+        break;
+    case ITEM_REACT_WALL:
+        Item_OnchiSpeaker_StickAndFade(item, state);
+        break;
+    case ITEM_REACT_FELL:
+        Item_OnchiSpeaker_StickAndFade(item, state);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_OnchiSpeaker_StickAndFade(item, state);
+        break;
+    }
+}
+
 /* The speaker's states: held, then thrown and homing; on the kart it hits
  * it stays and blares (Item_OnchiSpeaker_HauntHitKart), pushed it circles the
  * pusher, and else it fades (Item_OnchiSpeaker_StickAndFade). */
@@ -74,32 +104,7 @@ void Item_Tick_OnchiSpeaker(ItemObject *item) {
         Item_OnchiSpeaker_HeldThrown(item, state);
         break;
     case ITEM_STATE_REACT:
-        switch (item->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_OnchiSpeaker_HauntHitKart(item, state);
-            break;
-        case ITEM_REACT_BLOCKED:
-            Item_OnchiSpeaker_StickAndFade(item, state);
-            break;
-        case ITEM_REACT_TETHER:
-            OnchiSpeaker_TetherToKart(item, state);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_OnchiSpeaker_StickAndFade(item, state);
-            break;
-        case ITEM_REACT_PUSHED:
-            OnchiSpeaker_OrbitBack(item, state);
-            break;
-        case ITEM_REACT_WALL:
-            Item_OnchiSpeaker_StickAndFade(item, state);
-            break;
-        case ITEM_REACT_FELL:
-            Item_OnchiSpeaker_StickAndFade(item, state);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_OnchiSpeaker_StickAndFade(item, state);
-            break;
-        }
+        TickReact(item, state);
         break;
     case ITEM_STATE_DONE:
         item->Dispose();

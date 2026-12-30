@@ -126,6 +126,40 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, SealMissileWork *w) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
+            Item_SealMissile_ClampOnJump(self, w);
+        } else {
+            Item_SealMissile_ClampOn(self, w);
+        }
+        break;
+    case ITEM_REACT_BLOCKED:
+        Item_SealMissile_BounceSettle(self, w);
+        break;
+    case ITEM_REACT_TETHER:
+        Item_SealMissile_TetherToKart(self, w);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_SealMissile_BounceSettle(self, w);
+        break;
+    case ITEM_REACT_PUSHED:
+        Item_SealMissile_OrbitBack(self, w);
+        break;
+    case ITEM_REACT_WALL:
+        Item_SealMissile_BounceSettle(self, w);
+        break;
+    case ITEM_REACT_FELL:
+        Item_SealMissile_BounceSettle(self, w);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_SealMissile_BounceSettle(self, w);
+        break;
+    }
+}
+
 /* The jump seal missile's and the cans' tick: held and launched, then
  * their reaction (clamp on the kart they hit, circle back when pushed, else
  * bounce and settle); moves and places the sprite. */
@@ -144,36 +178,7 @@ void Item_Tick_SealMissile(ItemObject *self) {
         Item_SealMissile_Flight(self, w);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                Item_SealMissile_ClampOnJump(self, w);
-            } else {
-                Item_SealMissile_ClampOn(self, w);
-            }
-            break;
-        case ITEM_REACT_BLOCKED:
-            Item_SealMissile_BounceSettle(self, w);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_SealMissile_TetherToKart(self, w);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_SealMissile_BounceSettle(self, w);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_SealMissile_OrbitBack(self, w);
-            break;
-        case ITEM_REACT_WALL:
-            Item_SealMissile_BounceSettle(self, w);
-            break;
-        case ITEM_REACT_FELL:
-            Item_SealMissile_BounceSettle(self, w);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_SealMissile_BounceSettle(self, w);
-            break;
-        }
+        TickReact(self, w);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();

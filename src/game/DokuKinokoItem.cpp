@@ -46,6 +46,33 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *sub);
 void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *sub);
 void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_DokuKinoko_ReboundOrCarry(self, sub);
+        break;
+    case ITEM_REACT_TETHER:
+        DokuKinokoItem_TetherToKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_DokuKinoko_HitResolve(self, sub);
+        break;
+    case ITEM_REACT_PUSHED:
+        DokuKinokoItem_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_WALL:
+        Item_DokuKinoko_HitResolve(self, sub);
+        break;
+    case ITEM_REACT_FELL:
+        Item_DokuKinoko_HitResolve(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_DokuKinoko_HitResolve(self, sub);
+        break;
+    }
+}
+
 /* The mushroom's states, by the reaction its roll ends in. */
 void Item_Tick_DokuKinoko(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
@@ -69,29 +96,7 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
         Item_DokuKinoko_Active(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_DokuKinoko_ReboundOrCarry(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            DokuKinokoItem_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_DokuKinoko_HitResolve(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            DokuKinokoItem_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_DokuKinoko_HitResolve(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_DokuKinoko_HitResolve(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_DokuKinoko_HitResolve(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         if (self->kind != ITEM_KINOKO_HOU_2_HIT) {

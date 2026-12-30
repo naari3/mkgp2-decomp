@@ -57,6 +57,33 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_PrincessBird_HitRebound(self, sub);
+        break;
+    case ITEM_REACT_TETHER:
+        Item_PrincessBird_TetherToKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_PrincessBird_HitRebound(self, sub);
+        break;
+    case ITEM_REACT_PUSHED:
+        Item_PrincessBird_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_WALL:
+        Item_PrincessBird_HitRebound(self, sub);
+        break;
+    case ITEM_REACT_FELL:
+        Item_PrincessBird_HitRebound(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_PrincessBird_HitRebound(self, sub);
+        break;
+    }
+}
+
 /* The princess bird's tick: held and thrown, then its reaction (circle
  * back when pushed, else the hit rebound); moves and places the sprite. */
 void Item_Tick_PrincessBird(ItemObject *self) {
@@ -72,29 +99,7 @@ void Item_Tick_PrincessBird(ItemObject *self) {
         Item_PrincessBird_HeldThrown(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_PrincessBird_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_PrincessBird_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_PrincessBird_HitRebound(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();

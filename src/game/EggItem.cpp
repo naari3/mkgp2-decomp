@@ -45,6 +45,32 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub);
 void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub);
 void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        EggItem_ReboundHit(self, sub);
+        break;
+    case ITEM_REACT_TETHER:
+        EggItem_TetherToKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_ShellPile_Spawn(self, sub);
+        self->Finish();
+        break;
+    case ITEM_REACT_WALL:
+        Item_ShellPile_Spawn(self, sub);
+        self->Finish();
+        break;
+    case ITEM_REACT_FELL:
+        Item_Egg_OnGroundDrift(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_Egg_OnGroundDrift(self, sub);
+        break;
+    }
+}
+
 /* The egg's states, by the reaction its roll ends in. */
 void Item_Tick_Egg(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
@@ -60,28 +86,7 @@ void Item_Tick_Egg(ItemObject *self) {
         Item_Egg_HeldAndHoming(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            EggItem_ReboundHit(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            EggItem_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_ShellPile_Spawn(self, sub);
-            self->Finish();
-            break;
-        case ITEM_REACT_WALL:
-            Item_ShellPile_Spawn(self, sub);
-            self->Finish();
-            break;
-        case ITEM_REACT_FELL:
-            Item_Egg_OnGroundDrift(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_Egg_OnGroundDrift(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();

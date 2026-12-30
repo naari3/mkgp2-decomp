@@ -77,6 +77,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w);
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
 static inline void TickReact(ItemObject *self, StickyItemWork *w) {
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:

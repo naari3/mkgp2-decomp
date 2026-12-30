@@ -33,6 +33,33 @@ static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_TETHER:
+        Hanakuso_TetherToKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_PUSHED:
+        Hanakuso_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_WALL:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_LANDED:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_FELL:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    }
+}
+
 /* The nose bomb's tick: held and thrown, then its reaction (circle back
  * when pushed, else stick and fade); moves and places the sprite. */
 void Item_Tick_HanakusoBakudan(ItemObject *self) {
@@ -46,29 +73,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
         Item_HanakusoBakudan_HeldAndThrown(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Hanakuso_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Hanakuso_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_LANDED:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();

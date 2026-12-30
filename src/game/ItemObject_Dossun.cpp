@@ -43,6 +43,27 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
 void Item_Dossun_Drop(ItemObject *self, DossunWork *w);
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, DossunWork *w) {
+    switch (self->mode) {
+    case ITEM_REACT_ITEM_HIT:
+        Item_Dossun_Drop(self, w);
+        break;
+    case ITEM_REACT_FELL:
+        Item_Dossun_Drop(self, w);
+        break;
+    case ITEM_REACT_HIT_KART:
+        Item_Dossun_Drop(self, w);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_Dossun_Drop(self, w);
+        break;
+    case ITEM_REACT_TETHER:
+        Dossun_TetherToKart(self, w);
+        break;
+    }
+}
+
 /* Per-frame tick of the Dossun (Thwomp). While ITEM_STATE_ACTIVE it is held
  * or flying; ITEM_STATE_REACT runs its reaction, or reels it back to the
  * kart's teresa joint (KARTJOINT_TERESA) before it is retired. */
@@ -60,23 +81,7 @@ void Item_Tick_Dossun(ItemObject *self) {
         Item_Dossun_HeldOrFly(self, w);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_ITEM_HIT:
-            Item_Dossun_Drop(self, w);
-            break;
-        case ITEM_REACT_FELL:
-            Item_Dossun_Drop(self, w);
-            break;
-        case ITEM_REACT_HIT_KART:
-            Item_Dossun_Drop(self, w);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_Dossun_Drop(self, w);
-            break;
-        case ITEM_REACT_TETHER:
-            Dossun_TetherToKart(self, w);
-            break;
-        }
+        TickReact(self, w);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();

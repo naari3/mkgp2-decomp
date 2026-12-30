@@ -79,6 +79,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* What the end of the flight looks like, by its cause (self->mode). */
 static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:

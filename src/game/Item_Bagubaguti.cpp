@@ -45,6 +45,28 @@ enum BaguAnim {
 static void Item_Bagubaguti_Fade(ItemObject *self);
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetMatrixSourceEnabled(1);
+        self->sprite.SetAnim(BAGUANIM_HELD);
+        self->BeginFadeIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(120.0f), 1.0f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 1.0f, 0.0f, 0);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* The bag's tick: in the hand, then dropped and wandering; at its reaction
  * it fades out. */
 void Item_Tick_Bagubaguti(ItemObject *self) {
@@ -59,24 +81,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->sprite.SetMatrixSourceEnabled(1);
-                self->sprite.SetAnim(BAGUANIM_HELD);
-                self->BeginFadeIn();
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(120.0f), 1.0f);
-                switch (sub->launch) {
-                case ITEM_LAUNCH_RELEASE:
-                    self->Throw(&sub->launch, 1.0f, 0.0f, 0);
-                    break;
-                case ITEM_LAUNCH_DISCARD:
-                    self->Discard(&sub->launch);
-                    break;
-                }
-                break;
-            }
+            TickHeld(self, sub);
             break;
         case ITEM_STEP_LET_GO:
             Item_Bagubaguti_Dropped(self, sub);

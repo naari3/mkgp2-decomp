@@ -43,6 +43,35 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state);
 
+/* What the end of the flight looks like, by its cause (item->mode). */
+static inline void TickReact(ItemObject *item, ItemWorkCommon *state) {
+    switch (item->mode) {
+    case ITEM_REACT_HIT_KART:
+        TaruItem_ReboundHit(item, state);
+        break;
+    case ITEM_REACT_TETHER:
+        TaruItem_TetherToKart(item, state);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        TaruItem_HitByItem(item, state);
+        break;
+    case ITEM_REACT_WALL:
+        TaruItem_HitWall(item, state);
+        break;
+    case ITEM_REACT_FELL:
+        Item_Taru_OnGroundDrift(item, state);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_Taru_OnGroundDrift(item, state);
+        break;
+    case ITEM_REACT_BLOCKED:
+    case ITEM_REACT_UNUSED:
+    case ITEM_REACT_PUSHED:
+    case ITEM_REACT_LANDED:
+        break;
+    }
+}
+
 /* The barrel's tick: held and homing, then its reaction (rebound off a kart,
  * break on an item or a wall, drift on the ground). */
 void Item_Tick_Taru(ItemObject *item) {
@@ -60,31 +89,7 @@ void Item_Tick_Taru(ItemObject *item) {
         Item_Taru_HeldAndHoming(item, state);
         break;
     case ITEM_STATE_REACT:
-        switch (item->mode) {
-        case ITEM_REACT_HIT_KART:
-            TaruItem_ReboundHit(item, state);
-            break;
-        case ITEM_REACT_TETHER:
-            TaruItem_TetherToKart(item, state);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            TaruItem_HitByItem(item, state);
-            break;
-        case ITEM_REACT_WALL:
-            TaruItem_HitWall(item, state);
-            break;
-        case ITEM_REACT_FELL:
-            Item_Taru_OnGroundDrift(item, state);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_Taru_OnGroundDrift(item, state);
-            break;
-        case ITEM_REACT_BLOCKED:
-        case ITEM_REACT_UNUSED:
-        case ITEM_REACT_PUSHED:
-        case ITEM_REACT_LANDED:
-            break;
-        }
+        TickReact(item, state);
         break;
     case ITEM_STATE_DONE:
         item->Dispose();

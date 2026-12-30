@@ -60,6 +60,36 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_BossGaraga_CaptureKart(self, sub);
+        break;
+    case ITEM_REACT_BLOCKED:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_TETHER:
+        Item_BossGaraga_TetherToKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_PUSHED:
+        Item_BossGaraga_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_WALL:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_FELL:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    }
+}
+
 /* The boss's states, by the reaction its flight ends in. */
 void Item_Tick_BossGaraga(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
@@ -72,32 +102,7 @@ void Item_Tick_BossGaraga(ItemObject *self) {
         Item_BossGaraga_HeldThrown(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_BossGaraga_CaptureKart(self, sub);
-            break;
-        case ITEM_REACT_BLOCKED:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_BossGaraga_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_BossGaraga_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();

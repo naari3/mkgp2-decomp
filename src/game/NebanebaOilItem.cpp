@@ -46,6 +46,30 @@ static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub);
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_NebanebaOil_HitResolve(self, sub);
+        break;
+    case ITEM_REACT_TETHER:
+        NebanebaOilItem_TetherToKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_NebanebaOil_HitResolve(self, sub);
+        break;
+    case ITEM_REACT_PUSHED:
+        NebanebaOilItem_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_FELL:
+        Item_NebanebaOil_HitResolve(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_NebanebaOil_HitResolve(self, sub);
+        break;
+    }
+}
+
 /* The oil's states: held, thrown and flying (TickActive), then its
  * reaction: a kart hit, an item hit, a fall or a time-out end in
  * TickHitResolve; pushed, it circles the pusher. */
@@ -65,26 +89,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
         Item_NebanebaOil_Active(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_NebanebaOil_HitResolve(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            NebanebaOilItem_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_NebanebaOil_HitResolve(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            NebanebaOilItem_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_NebanebaOil_HitResolve(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_NebanebaOil_HitResolve(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();
