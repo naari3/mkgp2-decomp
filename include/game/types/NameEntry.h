@@ -52,16 +52,11 @@ struct NameKey {
     }
 };
 
-static inline unsigned int ReadNameCharacter(const void *buffer, unsigned long i) {
-    int offset = (i + 1) * sizeof(unsigned short);
-    return *(const unsigned short *)((const char *)buffer + offset);
-}
-
 struct NameBuf {
     unsigned short c[8];
     int pos;
     bool Add(unsigned short ch);
-    unsigned int Get(unsigned long i) { return ReadNameCharacter(this, i); }
+    unsigned int Get(unsigned long i) { return c[i + 1]; }
     void Back() {
         if (pos > 0) {
             c[pos + 1] = 0x8162;
