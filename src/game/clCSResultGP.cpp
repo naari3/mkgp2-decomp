@@ -77,8 +77,9 @@ clCSResultGP::~clCSResultGP() {
 /* While on: makes a kart model for each ranked slot (the local player's at
  * twice the size), and after 300 frames drives them in from the right one
  * after another (each starts once the one before passes x 510), pops its
- * rank number (sp_res_no_s, 0x96B + place) and then shows its face and
- * name. The rank parts (clCSPartsResultRank) and the goal logo are updated
+ * rank number (RES_RESULT_RANK_0 + place) and then shows its name-camera
+ * photo and name plate, and its entered name; the local player's rank
+ * number flashes. The rank parts (clCSPartsResultRank) and the goal logo are updated
  * after. */
 void clCSResultGP::run() {
     if (goal != 0 && goal->finishState >= 2) {
@@ -105,8 +106,8 @@ void clCSResultGP::run() {
             for (int i = 0; i < 6; i++) {
                 float x;
                 float y;
-                float sy;
-                float sx;
+                float pitch;
+                float yaw;
                 if (e[i].phase == clCSResultGPEntry::PHASE_NONE) {
                     continue;
                 }
@@ -139,8 +140,8 @@ void clCSResultGP::run() {
                     e[i].t += 1.0f;
                     x = -18.0f * e[i].t + 718.0f;
                     y = 350.0f + LUT_SinDeg(45.0f * e[i].t);
-                    sy = 0.0f;
-                    sx = DEG_TO_RAD(-90.0f);
+                    pitch = 0.0f;
+                    yaw = DEG_TO_RAD(-90.0f);
                     if (x < off + g_resultGPSlotX[i]) {
                         x = off + g_resultGPSlotX[i];
                         e[i].phase++;
@@ -152,8 +153,8 @@ void clCSResultGP::run() {
                     e[i].t += 1.0f;
                     x = off + g_resultGPSlotX[i];
                     y = 350.0f;
-                    sy = 0.1f * (MTXDegToRad(10.0f) * e[i].t);
-                    sx = DEG_TO_RAD(82.0f) * (e[i].t / 10.0f) + -DEG_TO_RAD(90.0f);
+                    pitch = 0.1f * (MTXDegToRad(10.0f) * e[i].t);
+                    yaw = DEG_TO_RAD(82.0f) * (e[i].t / 10.0f) + -DEG_TO_RAD(90.0f);
                     if (e[i].t <= 8.0f) {
                         s = 1.5f * LUT_SinDeg(11.25f * e[i].t);
                     } else {
@@ -175,12 +176,12 @@ void clCSResultGP::run() {
                     e[i].t += 1.0f;
                     y = 350.0f;
                     x = off + g_resultGPSlotX[i];
-                    sy = MTXDegToRad(10.0f);
-                    sx = MTXDegToRad(-8.0f);
+                    pitch = MTXDegToRad(10.0f);
+                    yaw = MTXDegToRad(-8.0f);
                     if (slot->icon >= 0) {
                         float ix = 10.0f + x;
                         Draw2D_SpriteScaled(layer + 1, ix, 370.0f, 0.75f * g_faceIconScaleX,
-                                            0.75f * g_faceIconScaleY, slot->icon + 0x2B00);
+                                            0.75f * g_faceIconScaleY, slot->icon + RES_NAMCAM_PHOTO_0);
                         Draw2D_SpriteScaled(layer + 1, ix, 370.0f, 0.75f, 0.75f,
                                             FaceEffect_GetNameRes(slot->slot, slot->character, 0));
                     }
@@ -189,7 +190,7 @@ void clCSResultGP::run() {
                     Draw2D_Sprite(layer + 1, nx, 380.0f, i + RES_RESULT_RANK_0);
                     if (slot->localPlayer) {
                         Draw2D_SpriteRGBA(layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f,
-                                          0.8f * LUT_SinDeg(2.0f * e[i].t), i + 0x96B, DRAW2D_TINT);
+                                          0.8f * LUT_SinDeg(2.0f * e[i].t), i + RES_RESULT_RANK_0, DRAW2D_TINT);
                     }
                     if (e[i].t >= 90.0f) {
                         e[i].t = 0.0f;
@@ -198,8 +199,8 @@ void clCSResultGP::run() {
                 }
                 }
                 e[i].obj->SetViewOffset(x, y);
-                e[i].obj->SetRotationY(sx);
-                e[i].obj->SetRotationX(sy);
+                e[i].obj->SetRotationY(yaw);
+                e[i].obj->SetRotationX(pitch);
                 e[i].obj->Animate();
             }
         }
