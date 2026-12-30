@@ -19,7 +19,7 @@
 /* Yoshi's tongue (ITEM_BERO, yoshi_bero.dat). It waits on the kart; each use
  * (used) plays the tongue animation from the head joint
  * (KARTJOINT_HEAD); a kart it catches meanwhile loses its item
- * (KartDriver::CancelItem) as a hit, which sets the user's itemResult. The
+ * (KartDriver::CancelItem) as a hit, and the user's usesLeft becomes 1. The
  * launch flag frees it. */
 void Item_Tick_Bero(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
