@@ -33,8 +33,8 @@ public:
     unsigned int mPressed;     /* 0x08 */
     unsigned int mHeld;        /* 0x0C */
     unsigned int mPrev;        /* 0x10 */
-    int mRepeatA;              /* 0x14 */
-    int mRepeatB;              /* 0x18 */
+    int mBlueDebounce;         /* 0x14: frames a blue item press is still ignored */
+    int mRedDebounce;          /* 0x18: the same for the red one */
     float mSteering;           /* 0x1C */
     float mAccelerator;        /* 0x20 */
     float mBrake;              /* 0x24 */
