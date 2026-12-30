@@ -2,8 +2,8 @@
  * course. Each child of the course's KP_castle_KP_fb_null_joint gives one
  * fireball its three points; it leaps out of the lava and back (a lava
  * splash at both ends), drawn as red_sphere.dat inside an animated
- * bubble_fire.dat, with a trail of bubble_fire_drop.dat billboards. Deferred compilation emits the definitions in reverse source
- * order. */
+ * bubble_fire.dat, with a trail of bubble_fire_drop.dat billboards.
+ * Deferred compilation emits the definitions in reverse source order. */
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_RenderMode.h"

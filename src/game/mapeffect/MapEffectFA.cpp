@@ -157,8 +157,8 @@ extern const MapEffectDef g_magicEffectDefs[6];
 
 /* Kamek fades in over 30 frames once active, casts (phase 161 to 240,
  * setting released at 210) and fades out over 50 frames, always turned
- * toward the camera. Sound 0x35 plays once during the cast when the
- * camera is within about 1130 units. The six spell parts play their key
+ * toward the camera. SE_FA_CAST plays once during the cast when the
+ * camera is within about 1130 units (on X and Z). The six spell parts play their key
  * lists; after its list the first part bobs with the phase. */
 void MapEffectFA::Update() {
     if (g_mapEffectFASharedModel == 0) {
