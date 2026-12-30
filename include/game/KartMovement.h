@@ -122,7 +122,7 @@ struct KartMovement {
     float GetWheelDrop(int i);
     void SetTravelProgress(float p);
     void LeaveGround();
-    unsigned char TryJump(float f);
+    unsigned char TryJump(float strength);
     void SyncPrevMatrices();
     void ClearVelocity()
     {

@@ -744,11 +744,11 @@ void SpriteHandle_SetPos(int handle, float x, float y) {
     }
 }
 
-void SpriteHandle_SetRot(int handle, float r) {
+void SpriteHandle_SetRot(int handle, float angle) {
     if (handle != 0) {
         SpriteHandle *sprite = GetHandle(handle);
-        if (sprite->rot != r) {
-            sprite->rot = r;
+        if (sprite->rot != angle) {
+            sprite->rot = angle;
             sprite->dirty = 1;
         }
     }
@@ -785,11 +785,11 @@ void SpriteHandle_SetRGB(int handle, unsigned char r, unsigned char g, unsigned 
     }
 }
 
-void SpriteHandle_SetCornerAlpha(int handle, unsigned char a) {
+void SpriteHandle_SetCornerAlpha(int handle, unsigned char alpha) {
     if (handle != 0) {
         SpriteHandle *sprite = GetHandle(handle);
         for (int i = 0; i < 4; i++) {
-            sprite->color[i] = (sprite->color[i] & 0xFFFFFF00) | a;
+            sprite->color[i] = (sprite->color[i] & 0xFFFFFF00) | alpha;
         }
     }
 }

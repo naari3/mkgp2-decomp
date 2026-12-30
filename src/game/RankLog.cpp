@@ -847,10 +847,10 @@ void clRankLog::HandleRaceResult(int result, int running) {
 
 void clRankLog::NokoNokoHook(int value, int text) {}
 
-void clRankLog::CaptureRoundContext(int v, float f)
+void clRankLog::CaptureRoundContext(int rank, float time)
 {
-    g_titleRoundRank = v;
-    g_titleRoundTime = f;
+    g_titleRoundRank = rank;
+    g_titleRoundTime = time;
     g_titleRoundCup = g_cupId - 1;
     g_titleRoundLong = g_longRoundFlag;
     g_titleRoundReverse = g_reverseRoundFlag;

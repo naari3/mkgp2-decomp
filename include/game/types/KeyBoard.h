@@ -35,9 +35,9 @@ struct KeyBoard {
     inline int PeekAction();
     inline int TakeAction();
     inline void RestoreLayout();
-    KeyBoard(int a) : kana(a), groups(5) {
+    KeyBoard(int kanaMode) : kana(kanaMode), groups(5) {
         group = -1;
-        page = (unsigned char)a == 1 ? 0 : 2;
+        page = (unsigned char)kanaMode == 1 ? 0 : 2;
         shift = 0;
         lastCol = -1;
         RestoreLayout();

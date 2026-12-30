@@ -27,22 +27,22 @@ struct FadeTrack {
     } pace;
     float value;
     float Get() { return value; }
-    /* Start from f towards e; t restarts at 0. */
-    void Set(float f, float e, float s) {
-        from = f;
-        to = e;
-        pace.speed = s;
+    /* Start from start towards end; t restarts at 0. */
+    void Set(float start, float end, float speed) {
+        from = start;
+        to = end;
+        pace.speed = speed;
         pace.t = 0.0f;
-        value = f;
+        value = start;
         active = 1;
     }
     /* Start with every field given (t0 may resume mid-way). */
-    void SetAll(float f, float e, float s, float t0, float v) {
-        from = f;
-        to = e;
-        pace.speed = s;
+    void SetAll(float start, float end, float speed, float t0, float current) {
+        from = start;
+        to = end;
+        pace.speed = speed;
         pace.t = t0;
-        value = v;
+        value = current;
         active = 1;
     }
     void Step() {

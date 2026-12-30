@@ -25,7 +25,7 @@ struct clCGameMR : clCGame {
     unsigned char active, ambienceOn, finished;
     bool goalReached;
     int resultFrame; /* frames since finishing (from -50 after the goal); the result is shown at 0 */
-    int x38;
+    int x38;  /* nothing reads or writes it */
     SuikaBallObj *suikaBall;
     GoalSegment *goalLine;
     clSea *sea;       /* 0x44 */

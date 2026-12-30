@@ -12,7 +12,7 @@ struct CoinShotTrail {
 };
 struct CoinShot {
     int active;
-    int x4;
+    int x4;      /* cleared with the shot (CGameCoin.hpp), never read */
     int timer;
     ShotVec pos;
     ShotVec vel;

@@ -14,7 +14,7 @@ void SpriteHandle_SetScale(int handle, float x, float y);
 void SpriteLayer_SetResource(int handle, int id);
 void SpriteHandle_DrawAllLayersThunk1(void);
 void SpriteHandle_DrawLayerMask(unsigned int mask);
-void SpriteHandle_SetRot(int handle, float r);
+void SpriteHandle_SetRot(int handle, float angle);
 void SpriteHandle_SetUV(int handle, float *uv);
 void SpriteHandlePool_GC(void);
 void SpriteHandle_InitSystem(void);
@@ -26,7 +26,7 @@ void SpriteHandle_DrawSingleLayer(int);
 void SpriteHandle_RecomputeCull(int handle);
 void SpriteHandle_ResetAll(void);
 void SpriteHandle_SetVisible(int handle, unsigned char on);
-void SpriteHandle_SetCornerAlpha(int handle, unsigned char a);
+void SpriteHandle_SetCornerAlpha(int handle, unsigned char alpha);
 void SpriteHandle_SetPos(int handle, float x, float y);
 
 unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2 = 0);

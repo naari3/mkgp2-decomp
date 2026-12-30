@@ -104,7 +104,7 @@ struct KartVisual {
     void SetPrimaryItemVisual(int item, int restart);
     void SetSecondaryItemVisual(int item, int restart);
     void ClearItemVisual(int item);
-    void SetSecondaryVisualState(int v, unsigned char reset);
+    void SetSecondaryVisualState(int state, unsigned char reset);
     void SetScale(unsigned char now, float x, float y, float z);
     void TriggerWheelScaleAnim(float v);
     void SetSpinAngle(float v);
@@ -114,8 +114,8 @@ struct KartVisual {
     void SetModelMatrix(const float *m);
     void SetSteer(float v);
     void SetMatrixRow(float x, float y, float z);
-    void ResetTireStrength(float a, float b);
-    void SetTireStrengthAndRate(float a, float b);
+    void ResetTireStrength(float strength, float rate);
+    void SetTireStrengthAndRate(float strength, float rate);
     void SuppressTireEffect();
     void SetFullTireStrength(unsigned char on);
     void SetTargetLean(float v);
@@ -132,7 +132,7 @@ struct KartVisual {
     void EndRenderOverride();
     void FlushRenderIfReady();
     void FlushPendingRender();
-    void SetVisualState(int r, unsigned char restart);
+    void SetVisualState(int state, unsigned char restart);
     void ReapplyCompact(int item, int restart);
 };
 

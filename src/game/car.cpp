@@ -608,9 +608,9 @@ static void KartDriver_TakeCoins(KartDriver *driver, int count) {
 
 /* Scales the speed and the progress along the speed curve (kept within the
  * table's maximum). */
-static void Car_ScaleSpeed(KartMovement *mv, float s) {
-    mv->velocity.Scale(s);
-    mv->speedCurve.SetProgress(s * mv->speedCurve.progress);
+static void Car_ScaleSpeed(KartMovement *mv, float scale) {
+    mv->velocity.Scale(scale);
+    mv->speedCurve.SetProgress(scale * mv->speedCurve.progress);
 }
 
 /* The functions of the parts, in files of their own: the unit is built with

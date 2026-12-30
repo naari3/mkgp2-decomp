@@ -12,7 +12,7 @@ public:
     void initStartRace();
     void Reset();
     void ResetRaceStagingState();
-    void CaptureRoundContext(int v, float f);
+    void CaptureRoundContext(int rank, float time);
     void IncJumpCount(int slot);
     void OnDriftEnd(int slot, float seconds);
     void OnItemBoxHit(int slot);

@@ -20,7 +20,7 @@
 
 class clCntScheduleInterface {
 public:
-    clCntScheduleInterface(int d) : dur(d) {}
+    clCntScheduleInterface(int frames) : dur(frames) {}
     virtual ~clCntScheduleInterface() {}
 
     int dur;
@@ -28,7 +28,7 @@ public:
 
 class clCntSchedulerInterface {
 public:
-    clCntSchedulerInterface(bool l) : loop(l) {}
+    clCntSchedulerInterface(bool loops) : loop(loops) {}
     virtual ~clCntSchedulerInterface() {}
     virtual bool Done() = 0;
     virtual void Update() = 0;

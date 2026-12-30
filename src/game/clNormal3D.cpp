@@ -852,17 +852,17 @@ void clNormal3D::SetJointScale(HSD_JObj *jobj, float x, float y, float z) {
     }
 }
 
-void clNormal3D::SetColorAlphaOnly(float a, HSD_JObj *model)
+void clNormal3D::SetColorAlphaOnly(float alpha, HSD_JObj *model)
 {
     if (model == 0) {
         model = this->model ? this->model : root;
     }
-    if (colorR != 1.0f || colorG != 1.0f || colorB != 1.0f || colorA != a) {
+    if (colorR != 1.0f || colorG != 1.0f || colorB != 1.0f || colorA != alpha) {
         colorR = 1.0f;
         colorG = 1.0f;
         colorB = 1.0f;
-        colorA = a;
-        MJObj_SetColorRGBA_Float((MJObj *)model, 1.0f, 1.0f, 1.0f, a);
+        colorA = alpha;
+        MJObj_SetColorRGBA_Float((MJObj *)model, 1.0f, 1.0f, 1.0f, alpha);
     }
 }
 

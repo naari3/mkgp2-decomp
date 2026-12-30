@@ -41,7 +41,7 @@ struct clMnCardInfo {
     u8 a2[6]; u8 b2[6]; u8 c2[6][4]; u8 d2[6][4];
     u8 a3[6]; u8 b3[6]; u8 c3[6][4]; u8 d3[6][4];
     u8 a4[6]; u8 b4[6]; u8 c4[6][4]; u8 d4[6][4]; u8 f4[6][4];
-    int x134[6];
+    int x134[6];  /* cleared by Init; nothing else reads it (nor a1..f4, whose meaning is not known) */
     char pad14c[0xC];
     short name[6];          /* the card name, copied out by CopyName */
     int chara;

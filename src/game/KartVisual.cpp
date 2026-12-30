@@ -47,14 +47,14 @@ inline void ItemEffectBus::GetPosition(float *const x, float *const y, float *co
     *z = position[2];
 }
 
-inline void KartVisual::SetVisualState(int r, unsigned char restart) {
-    if (r == 0) {
+inline void KartVisual::SetVisualState(int state, unsigned char restart) {
+    if (state == 0) {
         return;
     }
     if (restart == 1) {
         visualStateFrames = 0;
     }
-    visualState = r;
+    visualState = state;
     if (visualState == KARTVIS_HIT) {
         drawSpecialEffect = 1;
     }
@@ -417,14 +417,14 @@ void KartVisual::ClearItemVisual(int item) {
     }
 }
 
-void KartVisual::SetSecondaryVisualState(int v, unsigned char reset) {
-    if (v == 0) {
+void KartVisual::SetSecondaryVisualState(int state, unsigned char reset) {
+    if (state == 0) {
         return;
     }
     if (reset == 1) {
         secondaryVisualStateFrames = 0;
     }
-    secondaryVisualState = v;
+    secondaryVisualState = state;
 }
 
 /* the kart's model matrix: scale, lean, then the position. GC/2.6
@@ -518,14 +518,14 @@ void KartVisual::SetMatrixRow(float x, float y, float z) {
     matrixRow.Set(x, y, z);
 }
 
-void KartVisual::ResetTireStrength(float a, float b) {
-    SetTireStrengthAndRate(a, b);
+void KartVisual::ResetTireStrength(float strength, float rate) {
+    SetTireStrengthAndRate(strength, rate);
     tireStrength = initialTireStrength;
 }
 
-void KartVisual::SetTireStrengthAndRate(float a, float b) {
-    initialTireStrength = Saturate<float>(a, 0.0f, 1.0f);
-    tireRate = Saturate<float>(b, 0.0f, 1.0f);
+void KartVisual::SetTireStrengthAndRate(float strength, float rate) {
+    initialTireStrength = Saturate<float>(strength, 0.0f, 1.0f);
+    tireRate = Saturate<float>(rate, 0.0f, 1.0f);
 }
 
 void KartVisual::SuppressTireEffect() {

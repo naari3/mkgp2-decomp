@@ -1430,11 +1430,11 @@ int KartDriver::AddRearTireSpin(float value) {
     return 1;
 }
 
-static void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
+static void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float value) {
     Vec scale;
-    scale.x = s;
-    scale.y = s;
-    scale.z = s;
+    scale.x = value;
+    scale.y = value;
+    scale.z = value;
     HSD_JObjSetScale(jobj, &scale);
 }
 

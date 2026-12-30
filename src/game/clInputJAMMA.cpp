@@ -93,14 +93,14 @@ void clInputJAMMA::SetBrakeCalibration(int raw) {
     DebugPrintf("clInputJAMMA::L %d %d\n", g_brakeCenterRaw, 0x4000);
 }
 
-static inline void PedalLevel(int &d, float &v, int &range) {
-    if (d != 0) {
-        v = (float)d / (float)range;
+static inline void PedalLevel(int &raw, float &level, int &range) {
+    if (raw != 0) {
+        level = (float)raw / (float)range;
     }
-    if (v < 0.0f) {
-        v = 0.0f;
-    } else if (v > 1.0f) {
-        v = 1.0f;
+    if (level < 0.0f) {
+        level = 0.0f;
+    } else if (level > 1.0f) {
+        level = 1.0f;
     }
 }
 

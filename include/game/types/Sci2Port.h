@@ -154,7 +154,7 @@ public:
         m_rxBuf = 0;
     }
 
-    unsigned char m_b0;
+    unsigned char m_b0; /* m_b0, m_b3: nothing reads or writes them */
     BITFIELDS5(unsigned char m_pad1:3, unsigned char m_parityOdd:1, unsigned char m_parityOn:1, unsigned char m_stop2:1, unsigned char m_dataBits:2)
     BITFIELDS2(unsigned char m_cts:1, unsigned char m_pad2:7)
     unsigned char m_b3;

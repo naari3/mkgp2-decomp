@@ -19,7 +19,7 @@ int Fraction_GetDigit(int value, int pos);
 
 class clFloatCntScheduler : public clCntSchedulerInterface {
 public:
-    clFloatCntScheduler(clFloatCntSchedule *h, bool l);
+    clFloatCntScheduler(clFloatCntSchedule *first, bool loops);
     virtual bool Done();
     virtual void Update();
     virtual ~clFloatCntScheduler() {}

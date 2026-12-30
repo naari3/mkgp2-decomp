@@ -80,12 +80,12 @@ void clFloatCntSchedule::Append(int dur, float to) {
     tail->next.reset(new clFloatCntSchedule(dur, from, to));
 }
 
-void clIntCounter::Set(int f, int t, short d) {
-    range.from = f;
-    range.to = t;
-    duration = d;
+void clIntCounter::Set(int from, int to, short frames) {
+    range.from = from;
+    range.to = to;
+    duration = frames;
     frame = 0;
-    range.rate = ((t - f) << 16) / d;
+    range.rate = ((to - from) << 16) / frames;
 }
 
 /* from at frame 0 and before, to from duration on, linear in between (the
@@ -107,12 +107,12 @@ int clIntCounter::Value() {
     return result;
 }
 
-void clFloatCounter::Set(float f, float t, short d) {
-    range.from = f;
-    range.to = t;
-    duration = d;
+void clFloatCounter::Set(float from, float to, short frames) {
+    range.from = from;
+    range.to = to;
+    duration = frames;
     frame = 0;
-    range.rate = (8.0f * (t - f)) / d;
+    range.rate = (8.0f * (to - from)) / frames;
 }
 
 /* As clIntCounter::Value; the rate is kept times 8. */
@@ -131,8 +131,8 @@ float clFloatCounter::Value() const {
     return value;
 }
 
-clFloatCntScheduler::clFloatCntScheduler(clFloatCntSchedule *h, bool l)
-    : clCntSchedulerInterface(l), head(h), cur(head), tween(new clFloatCounter) {
+clFloatCntScheduler::clFloatCntScheduler(clFloatCntSchedule *first, bool loops)
+    : clCntSchedulerInterface(loops), head(first), cur(head), tween(new clFloatCounter) {
     Load();
 }
 

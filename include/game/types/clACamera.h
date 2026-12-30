@@ -37,16 +37,16 @@ struct clACamera : clCamera {
         speed = -1.0f;
         frame = 0.0f;
     }
-    clACamera(const char *path, float s, float f) : clCamera(path) {
-        speed = s;
-        frame = f;
+    clACamera(const char *path, float animSpeed, float startFrame) : clCamera(path) {
+        speed = animSpeed;
+        frame = startFrame;
     }
     virtual ~clACamera() {}
-    void Start(float f, float s) {
+    void Start(float startFrame, float animSpeed) {
         if (cobj) {
             restart = 1;
-            frame = f;
-            speed = s;
+            frame = startFrame;
+            speed = animSpeed;
             HSD_CObjAddAnim(cobj, Scene3DDesc_CameraAnim(desc));
             HSD_CObjReqAnim(cobj, frame);
             HSD_CObjAnim(cobj);

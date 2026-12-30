@@ -40,9 +40,9 @@ struct clCSPartsInerface {
             obj = l;
         }
     }
-    /* Sprite id at the part's place on its layer, white at alpha a. */
-    void DrawSprite(int id, float a) {
-        Draw2D_SpriteRGBA(obj, x, y, 1.0f, 1.0f, 1.0f, a, id);
+    /* Sprite id at the part's place on its layer, white at alpha. */
+    void DrawSprite(int id, float alpha) {
+        Draw2D_SpriteRGBA(obj, x, y, 1.0f, 1.0f, 1.0f, alpha, id);
     }
 };
 

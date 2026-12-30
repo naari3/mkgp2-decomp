@@ -88,7 +88,7 @@ struct BackupFreeCard {
 struct BackupData {
     /* 0x000 */ unsigned char version;
     /* 0x004 */ int listenSocket; /* PcbListener's open socket, kept from its destructor to the next constructor; -1 for none */
-    /* 0x008 */ int w08; /* set to 0 with the defaults; boot reinitialises the backup when it is not 0 */
+    /* 0x008 */ int invalid; /* set to 0 with the defaults; boot reinitialises the backup when it is not 0 */
     /* 0x00C */ unsigned int coinsSeen;
     /* 0x010 */ unsigned int creditsSeen;
     int : 32; /* unnamed, so not copied; keeps `time` at 0x18 where long long is 4-aligned */

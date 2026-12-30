@@ -92,7 +92,7 @@ void GameBoot_Init(void) {
     g_backupReadDesc.size = sizeof(BackupData);
     g_backupReadDesc.flags = 0x11;
     if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 ||
-        g_backupData.version != BACKUP_VERSION || g_backupData.w08 != 0) {
+        g_backupData.version != BACKUP_VERSION || g_backupData.invalid != 0) {
         Backup_ClearAll();
         Backup_PublishShadowCopy_Inline();
         CreditMgr_ResetState(1);
@@ -471,7 +471,7 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.coinsSeen = coins.totalCoins;
     g_backupData.creditsSeen = coins.serviceCredits;
     g_backupData.version = BACKUP_VERSION;
-    g_backupData.w08 = 0;
+    g_backupData.invalid = 0;
     g_backupData.listenSocket = -1;
     g_backupData.time = OSGetTime();
     return 1;

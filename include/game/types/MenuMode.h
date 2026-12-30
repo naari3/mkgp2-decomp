@@ -20,7 +20,7 @@ struct MenuModeBase : clSceneInterface {
 struct MenuWidget {
     char pad[0x3c]; float x, y;
     MenuWidget(int);
-    void SetPosition(float a, float b) { x=a; y=b; }
+    void SetPosition(float px, float py) { x=px; y=py; }
 };
 struct MenuScene : MenuModeBase {
     virtual void _key();

@@ -871,9 +871,9 @@ void KartMovement::PitchUpAndLift(float, float, float) {
     orientation.m[3][2] = position.z;
 }
 
-/* Starts a jump of strength f while at least two wheels touch and no jump is
- * under way. Returns 1 when it jumped. */
-unsigned char KartMovement::TryJump(float f) {
+/* Starts a jump of the given strength while at least two wheels touch and
+ * no jump is under way. Returns 1 when it jumped. */
+unsigned char KartMovement::TryJump(float strength) {
     float zero;
 
     int n = 0;
@@ -885,7 +885,7 @@ unsigned char KartMovement::TryJump(float f) {
     if (n <= 1 || liftVelocity.y > (zero = 0.0f)) {
         return 0;
     }
-    liftVelocity.y = 12.5f * (1.0f - orientation.m[1][1]) + 12.5f * f;
+    liftVelocity.y = 12.5f * (1.0f - orientation.m[1][1]) + 12.5f * strength;
     SetVec(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
     LeaveGround();
     return 1;

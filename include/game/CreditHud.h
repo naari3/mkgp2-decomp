@@ -15,7 +15,7 @@ extern "C++" {
 }
 
 struct CreditHud {
-    int x0;
+    int x0;  /* nothing reads or writes it */
     std::auto_ptr<Sprite> sprite;
     short *coin10;
     short *coin1;

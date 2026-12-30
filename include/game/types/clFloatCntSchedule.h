@@ -14,7 +14,7 @@
 
 class clFloatCntSchedule : public clCntScheduleInterface {
 public:
-    clFloatCntSchedule(int d, float f, float t) : clCntScheduleInterface(d), from(f), to(t) {}
+    clFloatCntSchedule(int frames, float start, float end) : clCntScheduleInterface(frames), from(start), to(end) {}
     virtual ~clFloatCntSchedule() {}
     void Append(int dur, float to);
 
