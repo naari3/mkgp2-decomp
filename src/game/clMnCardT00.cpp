@@ -34,7 +34,6 @@ void clMnCardT00::InsertCard() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     unsigned char busy = YesNo_GetPromptActive();
     int prev = cursor;
-    unsigned char retry;
 
     if (MsgPopup_GetCurrent() == -1) {
         cursor += MenuInput_GetDir(input);
@@ -60,7 +59,7 @@ void clMnCardT00::InsertCard() {
         }
     }
     if (done == 1) {
-        retry = 1;
+        unsigned char retry = 1;
         if (timer <= 1) {
             retry = 0;
         }

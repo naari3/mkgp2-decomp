@@ -888,10 +888,8 @@ void clEzNamCam2::DrawPrompt() {
  * press or after g_namCamReviewTime), wait for the linked cabinets, keep the
  * photo, fade out. Until the flash the latest camera picture is loaded each frame. */
 void clEzNamCam2::Update() {
-    NamCamImage *image;
     void *pixels;
     NamCamSession *capture;
-    NamCamBuffers *source;
     void *sourcePixels;
     NamCamBuffers *buffer;
     if (done) return;
@@ -954,15 +952,15 @@ void clEzNamCam2::Update() {
         if (loadDelay > 0) --loadDelay;
         if (loadDelay <= 0) {
             char *handle;
-            unsigned char descriptor[12];
             if (NamCam_PollImage(&handle, 0) == 1) {
+                unsigned char descriptor[12];
                 if (NamCam_LoadImage(handle, capture->pixels, descriptor) == 1) {
-                    source = capture->buffers.get();
+                    NamCamBuffers *source = capture->buffers.get();
                     sourcePixels = capture->pixels;
                     memcpy(source->descriptor, descriptor, 12);
                     memcpy(source->pixels, sourcePixels, source->size);
                     buffer = (NamCamBuffers *)capture->buffers.get();
-                    image = capture->image.get();
+                    NamCamImage *image = capture->image.get();
                     pixels = buffer->pixels;
                     unsigned short *size = (unsigned short *)buffer->descriptor;
                     DCFlushRange(pixels, GXGetTexBufferSize(size[2], size[3], GX_TF_RGBA8, GX_FALSE, 0));

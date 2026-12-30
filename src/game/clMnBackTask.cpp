@@ -738,12 +738,10 @@ void clMnTimeLightsSpr::Draw() {}
 clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
     : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), x(586.0f), y(55.0f), fade(new clIntCounter),
       timer(0), unused28(0) {
-    clMnTaskManager *l;
-    int lay;
     PreloadResource(RES_SEL_TIMER_RING);
     for (int i = 0; i < 15; i++) {
-        l = list.get();
-        lay = layer;
+        clMnTaskManager *l = list.get();
+        int lay = layer;
         l->Add(new clMnTimeLightsSpr(i, lay), 0);
         clMnTaskInterface *t = list->Find(i);
         if (t) {
@@ -795,11 +793,10 @@ void clMnTimeSprTask::run() {
             }
         }
         if (frac == 0) {
-            clMnTaskManager *list;
             int secs = timer / 60;
             int id = TASK_SECONDS + secs;
             if (this->list->Find(id) == 0) {
-                list = this->list.get();
+                clMnTaskManager *list = this->list.get();
                 int layer = this->layer;
                 list->Add(new clMnTimeNumSpr(id, layer, secs), 0);
                 clMnTaskInterface *t = this->list->Find(id);

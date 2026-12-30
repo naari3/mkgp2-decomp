@@ -82,10 +82,10 @@ void CoinCounter::Show() {
 /* Keeps the panel's text on the coins still needed (in coins or yen by the
  * operator setting); closes when enough are in or the panel closed. */
 void CoinCounter::Update() {
-    char buf[0x80];
     int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);
     window->Update(teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE);
     if (done != 1) {
+        char buf[0x80];
         int idx = g_backupData.options.coin ? 1 : 0;
         if (isEnglishVersion() == 0) {
             sprintf(buf, g_continueCreditFormats[idx], coinsNeeded);

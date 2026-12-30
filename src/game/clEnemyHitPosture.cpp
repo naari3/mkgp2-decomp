@@ -531,14 +531,12 @@ float *HitPostureMgr::GetPush() { return push; }
 
 /* Starts a posture with no item (only when no item effect is running). */
 inline void HitPostureMgr::ForceAction(int state) {
-    ItemEffectBus *bus;
-    int t;
     if (item == 0) {
-        bus = kart->itemBus;
+        ItemEffectBus *bus = kart->itemBus;
         EnemyItemTable::Get();
         this->state = state;
         cur = actions[state];
-        t = cur->Start(item);
+        int t = cur->Start(item);
         if (state == POSTURE_SLIP) {
             bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
         }
@@ -703,15 +701,14 @@ unsigned char DriveBehavior::ShouldSpin() { return spin; }
 /* Replaces the queue with two steps: a plain one lasting the posture's time
  * (kEnemyPostureDurations), then the item's drive type for its duration. */
 void DriveBehavior::QueueItemReaction(int id) {
-    DriveStep q;
-    DriveStep p;
-
     if (item != 0) {
         remaining = 0;
         item = 0;
         queue.clear();
     }
     if (remaining <= 0 && item == 0) {
+        DriveStep q;
+        DriveStep p;
         switch (EnemyItemTable::Get()->GetDriveType(id)) {
         case DRIVE_WEAVE:
         case DRIVE_WEAVE_B:

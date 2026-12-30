@@ -63,13 +63,13 @@ static int Col_GetType(const CollisionObject *o) { return o->type; }
 /* The farthest point of the box (its half size grown by margin) in
  * direction dir; the origin for other shapes. */
 inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
-    Vec ext;
-    Vec row;
     if (Col_GetType(this) != COLL_BOX) {
         out->x = 0.0f;
         out->y = 0.0f;
         out->z = 0.0f;
     } else {
+        Vec ext;
+        Vec row;
         SetVec(&ext, margin, margin, margin);
         BoxSupport(&ext, dir, out, row);
     }

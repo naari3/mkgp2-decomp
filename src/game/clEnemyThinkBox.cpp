@@ -363,12 +363,10 @@ static inline void ResetNearest(AIPairRecord *record) {
 /* Refreshes every pair record against the player kart: rank difference,
  * nearest waypoint, nearest other kart and the squared ground distance. */
 static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float py, float pz) {
-    KartDriver *driver;
-    AIPairRecord *p;
     for (i = 0; i < 8; ++i) {
-        p = &g_aiPairRecords[i];
+        AIPairRecord *p = &g_aiPairRecords[i];
         if (p && p->driver) {
-            driver = p->driver;
+            KartDriver *driver = p->driver;
             float (*mtx)[4] = driver->GetKartRootMtx();
             float z, y;
             float x = mtx[0][3];
@@ -692,18 +690,16 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         int rank;
         KartDriver *driver;
         int candidateRank;
-        int targetRank;
         int i;
-        int distance;
-        AIPairRecord *base;
         AddBonus(min, max, bonus);
         rank = record->driver->rank;
         if (rank > 0) {
             AIPairRecord *other = 0;
-            distance = 1;
+            int distance = 1;
             i = 0;
-            base = g_aiPairRecords;
+            AIPairRecord *base = g_aiPairRecords;
             while (i < 8) {
+                int targetRank;
                 other = &base[i];
                 driver = other->driver;
                 if (driver && (candidateRank = driver->rank, targetRank = rank - distance, targetRank == candidateRank)) {
@@ -913,7 +909,6 @@ static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
     if (record && record->driver) {
         float (*m)[4] = record->driver->GetKartRootMtx();
         float z, y;
-        AIPairRecord *other;
         Vec from;
         float x = m[0][3];
         y = m[1][3];
@@ -922,7 +917,7 @@ static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
         ResetNearest(record);
         SetVec(&from, x, y, z);
         for (int i = 0; i < 8; ++i) {
-            other = &g_aiPairRecords[i];
+            AIPairRecord *other = &g_aiPairRecords[i];
             if (record != other && other->driver) {
                 float (*n)[4] = other->driver->GetKartRootMtx();
                 Vec to;
@@ -990,7 +985,6 @@ static float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(se
 /* The hosting cabinet's frame: refresh the pair records and hand out the group bonus. */
 void clEnemyThinkBoxVSsvr::Update() {
     KartDriver *player;
-    AIPairRecord *record;
     int i;
     CountFrame();
     if (GetPlayerCarObject())
@@ -1006,6 +1000,7 @@ void clEnemyThinkBoxVSsvr::Update() {
     UpdateRecords(i, &position, 0.0f, position.z);
     int setting = GroupBonusRule_Find();
     if (setting >= 0) {
+        AIPairRecord *record;
         int states[8];
         int count = 0;
         float range = GetRangeSq(setting);
@@ -1065,26 +1060,20 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
  * kart, or the first one if another computer DK is ahead (meant so).
  * Bug: the check compares the kart's own rank with itself, so it is never true. */
 void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
-    clEnemyThink *ctrl;
-    AIPairRecord *record;
     clEnemyParam *param;
     int cup;
-    int drank;
     int round;
     unsigned char usePrimary;
-    KartDriver *reference;
-    float bonus;
-    float min;
-    float max;
     if (frame < g_aiStartPhaseFrames) {
         SetInitialSpeed(kart);
     } else {
-        ctrl = g_enemyThinks[kart];
-        record = &g_aiPairRecords[kart];
+        KartDriver *reference;
+        clEnemyThink *ctrl = g_enemyThinks[kart];
+        AIPairRecord *record = &g_aiPairRecords[kart];
         param = GetEnemyParam();
-        min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
-        max = param->GetBaseSpeedMax(cup, round);
-        drank = ctrl->GetDriver()->rank;
+        float min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
+        float max = param->GetBaseSpeedMax(cup, round);
+        int drank = ctrl->GetDriver()->rank;
         usePrimary = 1;
         for (int i = 0; i < 8; ++i) {
             clEnemyThink *other = g_enemyThinks[i];
@@ -1098,7 +1087,7 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
             reference = car->GetDriver();
         else
             reference = partnerCar->GetDriver();
-        bonus = AI_CalcDistanceSpeedBonus(kart, reference->rank, drank);
+        float bonus = AI_CalcDistanceSpeedBonus(kart, reference->rank, drank);
         AddBonus(min, max, bonus);
         bonus = ctrl->LapBonus(kart);
         AddBonus(min, max, bonus);
@@ -1171,11 +1160,10 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
 typedef Vec AIVec;
 /* The nearest other kart of record (into record), with p as scratch. */
 static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
-    AIPairRecord *other;
     float (*m)[4];
     ResetNearest(record);
     for (int j = 0; j < 8; ++j) {
-        other = &g_aiPairRecords[j];
+        AIPairRecord *other = &g_aiPairRecords[j];
         if (record != other && other->driver) {
             m = other->driver->GetKartRootMtx();
             float px = m[0][3];
@@ -1196,13 +1184,12 @@ static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
 
 /* A client cabinet's frame: only waypoints and nearest karts; the host decides the rest. */
 void clEnemyThinkBoxVScli::Update() {
-    AIPairRecord *record;
-    AIVec p;
-    AIVec pos;
     CountFrame();
     for (int i = 0; i < 8; ++i) {
-        record = &g_aiPairRecords[i];
+        AIPairRecord *record = &g_aiPairRecords[i];
         if (record && record->driver) {
+            AIVec p;
+            AIVec pos;
             float (*m)[4] = record->driver->GetKartRootMtx();
             float x = m[0][3];
             float y = m[1][3];
@@ -1237,20 +1224,17 @@ void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
     clEnemyThink *ctrl;
     AIPairRecord *record;
     clEnemyParam *param;
-    int cup;
-    int round;
-    float bonus;
-    float min;
-    float max;
     if (frame < g_aiStartPhaseFrames) {
         SetInitialSpeed(kart);
     } else {
+        int cup;
+        int round;
         ctrl = g_enemyThinks[kart];
         record = &g_aiPairRecords[kart];
         param = GetEnemyParam();
-        min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
-        max = param->GetBaseSpeedMax(cup, round);
-        bonus = DistanceBonus(ctrl, kart);
+        float min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
+        float max = param->GetBaseSpeedMax(cup, round);
+        float bonus = DistanceBonus(ctrl, kart);
         AddBonus(min, max, bonus);
         bonus = ctrl->LapBonus(kart);
         AddBonus(min, max, bonus);

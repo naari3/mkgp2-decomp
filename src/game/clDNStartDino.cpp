@@ -1212,10 +1212,10 @@ inline void Ember::SetPosition(const Vec *position, float velocityZ) {
 inline void Hinoko::DrawHinoko() {
     if (model && joints[0] && joints[1] && joints[2] && Cull_SphereVisible(pos, 800.0f)) {
         for (int c = 0; c < 3; c++) {
-            Mtx em;
             GXChannel ch(joints[c], HSD_JObjGetDObj(joints[c]), RENDER_XLU, 1);
             for (int i = 0; i < 20; i++) {
                 if (embers[i].active && embers[i].color == c) {
+                    Mtx em;
                     PSMTXScale(em, embers[i].scale, embers[i].scale, embers[i].scale);
                     Mtx_SetTranslation(em, embers[i].pos);
                     model->SetColorAlphaOnly(embers[i].alpha);
@@ -1288,7 +1288,6 @@ clDNStartDino::~clDNStartDino() {
  * the start dinosaur breathes fire from both nostrils while the camera can
  * see it: 180 frames of fire, then a rest of 125. */
 void clDNStartDino::Update() {
-    Vec local;
     if (gate == 0 || fire == 0) {
         return;
     }
@@ -1319,6 +1318,7 @@ void clDNStartDino::Update() {
         hinoko->active = 0;
     }
     if (fireOn == 1) {
+        Vec local;
         local.x = g_dnStartDinoFireDirX;
         local.y = g_dnStartDinoFireDirY;
         local.z = g_dnStartDinoFireDirZ;
@@ -1436,11 +1436,11 @@ void clDNStartDino::MovePuff(FirePuff *p) {
  * frame. */
 void clDNStartDino::UpdateVisible() {
     Vec eye;
-    Vec challengeEye;
 
     hideFire = 1;
     hideGate = 1;
     if (g_cupId >= CUP_MR_CHALLENGE) {
+        Vec challengeEye;
         GetCourseScene3D()->GetEyePosition(&challengeEye);
         float z = challengeEye.z;
         hideGate = 0;
@@ -1470,8 +1470,6 @@ void clDNStartDino::UpdateVisible() {
 /* The start gate while in view, and its fire puffs and embers while the
  * fire is. */
 void clDNStartDino::Draw() {
-    Mtx m;
-
     if (hideGate == 1) {
         return;
     }
@@ -1485,6 +1483,7 @@ void clDNStartDino::Draw() {
         GXChannel ch(fire->GetRootJObj(), HSD_JObjGetDObj(fire->GetRootJObj()), RENDER_XLU, 1);
         for (int i = 0; i < 20; i++) {
             if (puffs[i].active) {
+                Mtx m;
                 PSMTXScale(m, puffs[i].scale, puffs[i].scale, puffs[i].scale);
                 Mtx_SetTranslation(m, puffs[i].pos);
                 fire->SetColorAlphaOnly(puffs[i].alpha);

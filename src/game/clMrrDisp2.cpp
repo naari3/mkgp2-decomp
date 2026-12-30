@@ -491,7 +491,6 @@ clMrrDisp2 *clMrrDisp2_Create(int layer) { return new clMrrDisp2(layer); }
  * computer karts' five item lists for this round. */
 void clMrrDisp2_Load(void) {
     int round, cup, mode;
-    int *items;
     PreloadResource(RES_CP_FACE_MARIO);
     PreloadResource(RES_CP_MARK_DOWN);
     PreloadResource(RES_CP_ROUND_FRAME);
@@ -503,7 +502,7 @@ void clMrrDisp2_Load(void) {
             round = g_roundIndex;
             cup = g_cupId;
             mode = g_gameMode;
-            items = GetEnemyParam()->GetItemList(mode, cup, round, i);
+            int *items = GetEnemyParam()->GetItemList(mode, cup, round, i);
             while (*items != -1) {
                 PreloadResource(Item_GetResourceId(*items));
                 ++items;
