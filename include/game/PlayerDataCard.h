@@ -17,8 +17,6 @@ unsigned char PlayerData_IsCurrentCupStageCleared(struct PlayerData *p);
 /* RankLog's title checks read the streak as a signed byte; with the
  * definition's int its code changes */
 int PlayerData_GetStreak(struct PlayerData *p);
-/* round of cup in class cc is cleared. */
-unsigned char PlayerData_HasReachedRound(struct PlayerData *p, int cc, int cup, int round);
 /* mode is never read; every caller passes 1 */
 /* Unpacks a card's track data (raw, CARD_TRACK_BYTES) into self: the current
  * format directly, a version 0/1 card through LegacyCardData. With publish 1

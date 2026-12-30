@@ -147,7 +147,7 @@ int ItemUnlockGrid_FindRow(int id) {
     PlayerData *playerData = &g_playerData;
     for (int row = 0; row < 13; ++row) {
         for (int column = 0; column < 6; ++column) {
-            if (id == PlayerData_ResolveUnlockedIdByIndex(playerData, g_itemUnlockGrid[row][column])) {
+            if (id == playerData->ResolveUnlockedIdByIndex(g_itemUnlockGrid[row][column])) {
                 return row;
             }
         }

@@ -5581,3 +5581,4 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `accelAhead` (the rival is behind, level with or ahead of the player; the old names said the opposite). New inline
   members, no symbols: `ItemObject::SetSubStep`/`NextSubStep`, helpers of `KartDriver::ItemStateMachine`/`UseItem`,
   `clFlowCup`, `clCGameKP/DK/MR/WC`, `RIRival`, `clPlayCamera`.
+- 2026-12-30 lane 2: `PlayerData_ResolveUnlockedIdByIndex(pd, idx)` -> `PlayerData::ResolveUnlockedIdByIndex(idx)` (ResolveUnlockedIdByIndex__10PlayerDataFi), `PlayerData_HasReachedRound(pd, cc, cup, round)` -> `PlayerData::HasReachedRound(cc, cup, round)` (HasReachedRound__10PlayerDataFiii); callers in 12 files write `pd->...`. mkgp2-pc: port/patches/src/game/clFlowItem.cpp.patch has `PlayerData_ResolveUnlockedIdByIndex(&g_playerData, slots[n].item)` as context (now `g_playerData.ResolveUnlockedIdByIndex(slots[n].item)`).

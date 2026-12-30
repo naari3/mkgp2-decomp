@@ -223,7 +223,7 @@ confirmed:
             if (all == 1) {
                 m = ROUND_INDEX_LAST;
             }
-            if (!PlayerData_HasReachedRound(&g_playerData, g_ccClass, g_cupId, m)) {
+            if (!g_playerData.HasReachedRound(g_ccClass, g_cupId, m)) {
                 clear = 1;
             }
         }

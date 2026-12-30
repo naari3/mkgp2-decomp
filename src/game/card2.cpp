@@ -309,7 +309,7 @@ static inline int CompletionStage(void) {
     return stage;
 }
 /* The cup's round 3, its last front round, is cleared (cupRank 4), as
- * PlayerData_HasReachedRound(p, cc, cup, 3). */
+ * p->HasReachedRound(cc, cup, 3). */
 inline unsigned char PlayerData::RankReached(int cc, int cup) {
     int rank;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
@@ -371,7 +371,6 @@ inline unsigned char PlayerData::AllCupsCompleteSigned(int cc) {
 }
 
 /* defined further down; -inline deferred inlines it into PlayerData::HasItem */
-int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx);
 
 /* The default player names (.data 0x8049B608); their strings come right
  * before PlayerData::Construct's pool slot. */
@@ -569,7 +568,7 @@ unsigned char PlayerData::HasItem(int id, unsigned char aliases) {
     int i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
         if (unlockFlags[i] == 1) {
-            int item = PlayerData_ResolveUnlockedIdByIndex(this, i);
+            int item = ResolveUnlockedIdByIndex(i);
             unsigned char found = 0;
             if (aliases == 0) {
                 if (id == item) {
@@ -792,7 +791,7 @@ void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKo
 /* The ItemId that unlock slot idx stands for: its kItemBaseIdTable id, or
  * the first kItemUnlockRemap upgrade whose extra flag the card has; 0 for
  * a slot out of range. */
-int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx) {
+int PlayerData::ResolveUnlockedIdByIndex(int idx) {
     int id;
     int i;
     int r;
@@ -804,7 +803,7 @@ int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx) {
     id = kItemBaseIdTable[idx];
     remap = kItemUnlockRemap;
     for (i = 0; i < 3; i++, remap++) {
-        r = self->CheckRemap(remap, id);
+        r = CheckRemap(remap, id);
         if (r >= 0) {
             id = r;
             break;
@@ -1087,7 +1086,7 @@ inline unsigned char PlayerData::AllCupsCleared(int cc) {
         if (cup == CUP_RB) {
             continue;
         }
-        if (!PlayerData_HasReachedRound(this, cc, cup, 3)) {
+        if (!HasReachedRound(cc, cup, 3)) {
             ok = 0;
             break;
         }
@@ -1100,7 +1099,7 @@ unsigned char card_unpack(PlayerData *self, Bitpack *pack, unsigned char publish
 
 /* The functions, written last first: with -inline deferred the compiler
  * emits them in reverse order, and inlines the ones defined further down
- * (PlayerData_HasReachedRound into its callers). IsCupCleared150 keeps the
+ * (PlayerData::HasReachedRound into its callers). IsCupCleared150 keeps the
  * test written out: as a call of it, registers differ (12 lines). */
 
 extern "C" {
@@ -1122,7 +1121,7 @@ unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
 /* Whether the cup's rank in class cc opens round (0..3, the ura rounds
  * 4..7): the rank must be above the round, the ura ones counting one more
  * for the cleared cup between them (CUPRANK_CLEARED). */
-unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round) {
+unsigned char PlayerData::HasReachedRound(int cc, int cup, int round) {
     int need;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
@@ -1135,14 +1134,14 @@ unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int rou
     if (round >= 4) {
         need++;
     }
-    if (p->cupRank[cc][cup] >= need) {
+    if (cupRank[cc][cup] >= need) {
         return 1;
     }
     return 0;
 }
 
 unsigned char PlayerData::RoundIsUnlocked(int round) {
-    return PlayerData_HasReachedRound(this, g_ccClass, g_cupId, round);
+    return HasReachedRound(g_ccClass, g_cupId, round);
 }
 
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
@@ -1150,7 +1149,7 @@ unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
 }
 
 /* Whether the cup's last round (the ura one with ura) is open in 150cc:
- * PlayerData_HasReachedRound for round 3 or 7 written out. */
+ * PlayerData::HasReachedRound for round 3 or 7 written out. */
 unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     int round = 7;
     int need;
@@ -1331,7 +1330,7 @@ int card_pack(PlayerData *self, unsigned char *out, int mode) {
     bitpack_write_field(&pack, self->kart, "TA-RECORD-KART", 0);
     int count = 0;
     for (int cup = 1; cup < 8; cup++) {
-        if (PlayerData_HasReachedRound(self, g_ccClass, cup, 0) == 1) {
+        if (self->HasReachedRound(g_ccClass, cup, 0) == 1) {
             count++;
         }
     }

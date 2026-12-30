@@ -160,8 +160,7 @@ inline void RefillChoice::SelectChoice(int slot, const int *resources) {
     selected = 1;
     timer = 0;
     groups[CHOICE_ICON]->Reload(slot + SPR_ANI_ITEMICON_SEL_1_OK);
-    short resource = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
-        GridItem(g_itemGridIds, column, row)));
+    short resource = Item_GetIconSprite(playerData->ResolveUnlockedIdByIndex(GridItem(g_itemGridIds, column, row)));
     groups[CHOICE_ICON]->SetAnimParamCached(resources[slot], resource);
     groups[CHOICE_ICON]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resource);
     slots[slot][0] = column;
@@ -191,7 +190,7 @@ inline int ItemSelectState::RecordRefill(PlayerData *playerData,
     slots[slotIndex].col = column;
     slots[slotIndex].row = row;
     slots[slotIndex].item = GridItem(g_itemGridIds, column, row);
-    item = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData, slots[slotIndex].item));
+    item = Item_GetIconSprite(playerData->ResolveUnlockedIdByIndex(slots[slotIndex].item));
     return column;
 }
 
@@ -299,7 +298,7 @@ inline void ItemGridState::InitializeItem(PlayerData *player, int *ids, int i) {
         id = player->selected[i];
     ids[i] = id;
     itemIndices[i] = id;
-    resources[i] = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player, id));
+    resources[i] = Item_GetIconSprite(player->ResolveUnlockedIdByIndex(id));
 }
 
 inline unsigned char RefillChoice::ChoiceOccupied() {
@@ -328,7 +327,7 @@ int RefillChoice::AdvanceRow() {
     PlayerData *player = ChoicePlayerData();
     done = player->unlockFlags[GridItem(g_itemGridIds, column, row)];
     int resource = (short)Item_GetIconSprite(
-        PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row)));
+        player->ResolveUnlockedIdByIndex(GridItem(g_itemGridIds, column, row)));
     if (!done) resource = RES_ITEM_TILE_UNKNOWN;
     groups[CHOICE_ICON]->SetAnimParamCached(this->resource, resource);
     groups[CHOICE_ICON]->sprite->SetLoop(1);
@@ -446,7 +445,7 @@ RefillChoice::RefillChoice() {
             if (column >= 10) id = ItemUnlock_Get(character, row);
             else id = g_itemGridIds[row][column];
             if (player->unlockFlags[id] == 1) {
-                int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, id);
+                int descriptor = player->ResolveUnlockedIdByIndex(id);
                 text.SetTexture(Item_GetShortDescription(descriptor, 0));
                 TexMgr_Apply(&text);
                 text.SetTexture(Item_GetShortDescription(descriptor, 1));
@@ -497,7 +496,7 @@ void RefillChoice::Update() {
                 PlaceText(groups[CHOICE_INFO], RES_SYSFONT_DIGIT_0 + 4, text[3], pos);
                 int row = this->row;
                 int column = this->column;
-                int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row));
+                int descriptor = player->ResolveUnlockedIdByIndex(GridItem(g_itemGridIds, column, row));
                 text[0]->SetTexture(Item_GetLocalizedName(descriptor));
                 text[1]->SetTexture(Item_GetShortDescription(descriptor, 0));
                 text[2]->SetTexture(Item_GetShortDescription(descriptor, 1));
@@ -557,8 +556,7 @@ void RefillChoice::MoveCursor(int step) {
             }
         } while (occupied == 1);
         done = player->unlockFlags[GridItem(g_itemGridIds, column, row)];
-        int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,
-            GridItem(g_itemGridIds, column, row)));
+        int resource = (short)Item_GetIconSprite(player->ResolveUnlockedIdByIndex(GridItem(g_itemGridIds, column, row)));
         if (!done) resource = RES_ITEM_TILE_UNKNOWN;
         groups[CHOICE_ICON]->SetAnimParamCached(this->resource, resource);
         groups[CHOICE_ICON]->sprite->SetLoop(1);
@@ -727,7 +725,7 @@ void ItemGridState::InitSprites() {
         int group = i + 3;
         groups[group]->sprite->alpha = 0.0f;
         groups[group]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[i]);
-        int item = PlayerData_ResolveUnlockedIdByIndex(player, itemIndices[i]);
+        int item = player->ResolveUnlockedIdByIndex(itemIndices[i]);
         int field = Item_GetOverlayIcon(item);
         groups[group]->SetAnimParamCached(RES_ITEM_OVERLAY_0, field < 0 ? -1 : field + RES_ITEM_OVERLAY_0);
         field = Item_GetTier(item);
@@ -810,7 +808,7 @@ ItemSelectState::ItemSelectState() {
             int idx = row * 11 + col;
             unsigned int resource = RES_ITEM_TILE_UNKNOWN;
             int index = GridItem(g_itemGridIds, col, row);
-            if (player->unlockFlags[index] == 1) resource = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player, index));
+            if (player->unlockFlags[index] == 1) resource = Item_GetIconSprite(player->ResolveUnlockedIdByIndex(index));
             itemSprites[idx] = MakeCell(resource, &choiceY[row]);
         }
     }
@@ -862,9 +860,9 @@ static void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s) {
 ItemSelectState::~ItemSelectState() {
     PlayerData *player = &g_playerData;
     StoreSelection(player, slots);
-    g_roundItemChoices[0] = PlayerData_ResolveUnlockedIdByIndex(&g_playerData, slots[0].item);
-    g_roundItemChoices[1] = PlayerData_ResolveUnlockedIdByIndex(&g_playerData, slots[1].item);
-    g_roundItemChoices[2] = PlayerData_ResolveUnlockedIdByIndex(&g_playerData, slots[2].item);
+    g_roundItemChoices[0] = g_playerData.ResolveUnlockedIdByIndex(slots[0].item);
+    g_roundItemChoices[1] = g_playerData.ResolveUnlockedIdByIndex(slots[1].item);
+    g_roundItemChoices[2] = g_playerData.ResolveUnlockedIdByIndex(slots[2].item);
     if (refill) {
         delete refill;
         refill = 0;
@@ -880,7 +878,7 @@ ItemSelectState::~ItemSelectState() {
         }
     for (int i = 0; i < 66; i++) {
         SpriteHandle_Destroy(itemSprites[i]);
-        ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, i % 11, i / 11))));
+        ReleaseResource(Item_GetIconSprite(player->ResolveUnlockedIdByIndex(GridItem(g_itemGridIds, i % 11, i / 11))));
     }
     for (int i = 0; i < SPRITE_COUNT; i++) SpriteHandle_Destroy(sprites[i]);
     ReleaseResource(RES_ITEMSEL_PANEL);
@@ -958,8 +956,7 @@ void ItemSelectState::Update() {
                 slots[slotIndex].row = row;
                 slots[slotIndex].item = GridItem(g_itemGridIds, i, row);
                 refill->SelectChoice(slotIndex, choiceResources);
-                int item = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
-                    slots[slotIndex].item));
+                int item = Item_GetIconSprite(playerData->ResolveUnlockedIdByIndex(slots[slotIndex].item));
                 groups[SELECT_PICK + slotIndex]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
                 Sprite *sprite = groups[SELECT_PICK + slotIndex]->sprite;
                 sprite->SetPos(choiceX[i], choiceY[row]);
@@ -1187,7 +1184,7 @@ int clFlowItem::Update() {
         }
         if (itemSelection->shownFlag == 1) {
             for (i = 0; i < 3; i++) {
-                id = PlayerData_ResolveUnlockedIdByIndex(pd, pd->selected[0]);
+                id = pd->ResolveUnlockedIdByIndex(pd->selected[0]);
                 ok = pd->HasItem(id);
                 if (ok == 0) {
                     break;

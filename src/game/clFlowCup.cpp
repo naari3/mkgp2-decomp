@@ -224,7 +224,7 @@ clFlowCup::clFlowCup() {
         PlayerData *pd = &g_playerData;
         int n = 0;
         for (int k = 1; k < 9; k++) {
-            if (PlayerData_HasReachedRound(pd, g_ccClass, k, 7) == 1) {
+            if (pd->HasReachedRound(g_ccClass, k, 7) == 1) {
                 n++;
             }
         }

@@ -479,7 +479,7 @@ static int CurrentNameScore(void) {
     for (long i = 0; i < 2; i++) {
         for (j = 1; j < 9; j++) {
             for (k = 0; k < 8; k++) {
-                if (PlayerData_HasReachedRound(&g_playerData, i, j, k) == 1) {
+                if (g_playerData.HasReachedRound(i, j, k) == 1) {
                     score++;
                 }
             }

@@ -95,7 +95,7 @@ static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f,
 /* The icon of cell i of the item page's 5 x 12 grid (row i / 12, column i %
  * 12). */
 inline int PlayerData::CardRes(int i) {
-    return Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(this, kCards[i / 12][i % 12]));
+    return Item_GetIconSprite(ResolveUnlockedIdByIndex(kCards[i / 12][i % 12]));
 }
 
 /* Puts the cursor frames (grp 4 to 6) on the selected cell and the row
@@ -140,7 +140,7 @@ static void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     res = RES_ITEM_TILE_UNKNOWN;
     int unlocked = ItemUnlock_Get(id, j + 1);
     if (pd->unlockFlags[unlocked] == 1) {
-        res = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, unlocked));
+        res = (short)Item_GetIconSprite(pd->ResolveUnlockedIdByIndex(unlocked));
     }
 }
 
@@ -506,7 +506,7 @@ clFlowCCItem::clFlowCCItem() :
             int i = row * 12 + col;
             int res = RES_ITEM_TILE_UNKNOWN;
             if (pd->unlockFlags[kCards[row][col]] == 1) {
-                res = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[row][col]));
+                res = Item_GetIconSprite(pd->ResolveUnlockedIdByIndex(kCards[row][col]));
             }
             cards[i].Clear();
             cards[i].resId = res;
@@ -683,7 +683,7 @@ void clFlowCCItem::Select(int delta) {
                 cursorRow = 0;
             }
         } while (pd->unlockFlags[kCards[cursorRow][cursorColumn]] != 1);
-        int item = PlayerData_ResolveUnlockedIdByIndex(pd, kCards[cursorRow][cursorColumn]);
+        int item = pd->ResolveUnlockedIdByIndex(kCards[cursorRow][cursorColumn]);
         int res = (short)Item_GetIconSprite(item);
         grp[4]->SetAnimParamCached(resId, res);
         grp[4]->sprite->SetLoop(1);
@@ -821,11 +821,11 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
     for (int i = 0; i < 6; i++) {
         if (kCharaGroups[which][i] == -1) {
             ReleaseResource(
-                (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(0, 0))));
+                (short)Item_GetIconSprite(pd->ResolveUnlockedIdByIndex(ItemUnlock_Get(0, 0))));
         } else {
             for (int j = 0; j < 5; j++) {
                 int index = ItemUnlock_Get(kCharaGroups[which][i], j + 1);
-                ReleaseResource((short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, index)));
+                ReleaseResource((short)Item_GetIconSprite(pd->ResolveUnlockedIdByIndex(index)));
             }
         }
     }
@@ -951,9 +951,8 @@ void clFlowCCCharaItem::Select(int delta) {
             }
             return;
         }
-        int item = !special ? PlayerData_ResolveUnlockedIdByIndex(
-                                  pd, ItemUnlock_Get(kCharaGroups[which][cursorGroup], cursorSlot + 1))
-                            : PlayerData_ResolveUnlockedIdByIndex(pd, 60);
+        int item = !special ? pd->ResolveUnlockedIdByIndex(ItemUnlock_Get(kCharaGroups[which][cursorGroup], cursorSlot + 1))
+                            : pd->ResolveUnlockedIdByIndex(60);
         short res = Item_GetIconSprite(item);
         grp[8]->SetAnimParamCached(resId, res);
         grp[1]->SetAnimParamCached(resId, res);

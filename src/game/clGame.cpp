@@ -4568,7 +4568,7 @@ void PlayerData_ResetForFlow(void)
 
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
 {
-    return PlayerData_ResolveUnlockedIdByIndex(&g_playerData, index);
+    return g_playerData.ResolveUnlockedIdByIndex(index);
 }
 
 void PlayerData_ApplyItemUnlockById(int id)
