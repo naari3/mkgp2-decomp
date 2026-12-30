@@ -1178,8 +1178,8 @@ void clEnemyRunInterface::PickStartDash() {
 /*
  * PhysicsState byte-field setters.
  *
- *   clEnemyRunInterface::SetBrake @ 0x801EC99C: stb r4, 0x88(r3); blr
- *   clEnemyRunInterface::SetAccel @ 0x801EC9A4: stb r4, 0x64(r3); blr
+ *   clEnemyRunInterface::SetBrake: stb r4, 0x88(r3); blr
+ *   clEnemyRunInterface::SetAccel: stb r4, 0x64(r3); blr
  */
 void clEnemyRunInterface::SetAccel(unsigned char value) {
     active = value;

@@ -1,8 +1,8 @@
 /*
- * The AI enemy parameters @ 0x801DC888..0x801DE7B0: the rule tables and
- * their lookups, the two singletons (the per-player parameters and the
- * item-list table clEnemyParam) with their release and getter, and the
- * per-race item-list and speed tuning tables.
+ * The AI enemy parameters: the rule tables and their lookups, the two
+ * singletons (the per-player parameters and the item-list table clEnemyParam)
+ * with their release and getter, and the per-race item-list and speed tuning
+ * tables.
  */
 #include "game/clEnemyParam.h"
 #include "game/DegToRad.h"
@@ -37,9 +37,8 @@ clEnemyParam *g_clEnemyParam;
 clEnemyParam4Player *g_enemyParam4Player;
 int g_aiLapBonusSet;
 
-/* The hit cooldown and path rule lookups (0x801DC888): they search tables
- * this file defines, and their counts stand between the other tables'
- * counts. */
+/* The hit cooldown and path rule lookups: they search tables this file
+ * defines, and their counts stand between the other tables' counts. */
 extern int g_aiHitCooldownCount;
 extern HitCooldownEntry g_aiHitCooldownTable[];
 
@@ -3712,7 +3711,7 @@ inline clEnemyParam::~clEnemyParam() {
 }
 
 /*
- * GetEnemyParam @ 0x801DE73C (size 0x74).
+ * GetEnemyParam (size 0x74).
  *
  * Lazy-init singleton getter for the global clEnemyParam slot table: on
  * first call it creates the 0x18-byte object (six slots, all -1) and

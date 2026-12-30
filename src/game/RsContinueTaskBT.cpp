@@ -1,5 +1,5 @@
 /*
- * Network battle continue scene @ 0x8024E344..0x8024F40C.
+ * Network battle continue scene.
  *
  * clRsContinueTaskBT derives from clMnCardT0Interface. The compiler emits
  * its vtable (__vt__18clRsContinueTaskBT) and RTTI. It

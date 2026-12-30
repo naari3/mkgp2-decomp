@@ -18,7 +18,7 @@
 #include "game/unused_zero.h"
 
 /*
- * 0x802280F8..0x80228FB0: clDNFlash (Dino Dino Jungle camera flashes),
+ * clDNFlash (Dino Dino Jungle camera flashes),
  * src/game/clDNFlash.cpp.
  * Flash points are read from DNA_cameraF_trans.dat into a 3x3 grid of
  * areas; while the player is near, flashes pop at random points of the

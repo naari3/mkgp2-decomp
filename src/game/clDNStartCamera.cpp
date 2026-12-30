@@ -24,11 +24,10 @@
 #include "game/SafeDelete.h"
 
 /*
- * 0x8022929C..0x80229998: clDNStartCamera (Dino Dino Jungle start-line
- * cameramen). Ten cameramen turn to face the player while the player is in
- * the start area, and six of them fire flashes (the clDNFlash FlashPart
- * helpers) at random intervals. The TU owns .rodata 0x803D08F0..0x803D0DB0,
- * addressed off one hoisted base.
+ * clDNStartCamera (Dino Dino Jungle start-line cameramen). Ten cameramen turn
+ * to face the player while the player is in the start area, and six of them
+ * fire flashes (the clDNFlash FlashPart helpers) at random intervals. The TU
+ * owns .rodata 0x803D08F0..0x803D0DB0, addressed off one hoisted base.
  */
 
 struct KartDriver;

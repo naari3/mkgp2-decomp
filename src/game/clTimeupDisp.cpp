@@ -1,6 +1,6 @@
 /*
- * clTimeupDisp (0x8020E2D8..0x8020F02C): the "time up" logo task (resource
- * RES_TIMEUP_LOGO) and the clTimeupTime task it runs in a clCTaskManager.
+ * clTimeupDisp: the "time up" logo task (resource RES_TIMEUP_LOGO) and the
+ * clTimeupTime task it runs in a clCTaskManager.
  *
  * Real classes: the compiler emits the base lists, vtables and RTTI of
  * clTimeupDisp, clTimeupTime and clTimeupInterface, the weak

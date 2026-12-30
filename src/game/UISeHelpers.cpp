@@ -1,6 +1,6 @@
 /*
- * UI sound-effect helpers @ 0x801FE150..0x801FE3BC: small SoundMgr_Play
- * wrappers used by the menu and result scenes, one unit.
+ * UI sound-effect helpers: small SoundMgr_Play wrappers used by the menu and
+ * result scenes, one unit.
  */
 #include "game/SoundIds.h"
 #include "game/UISeHelpers.h"

@@ -8,7 +8,7 @@
 #include "game/SafeDelete.h"
 
 /*
- * 0x80219FF4..0x8021A430: fading two-sprite flash (singleton g_flashFx).
+ * fading two-sprite flash (singleton g_flashFx).
  */
 
 /* The ring's animations: the opening, played once, then the loop. */

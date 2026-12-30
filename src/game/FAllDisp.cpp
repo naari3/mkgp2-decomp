@@ -1,8 +1,8 @@
 /*
- * 0x80231D4C..0x802321D4: clFAllDisp ("fall"), the pulsing drop-point mark
- * (RES_DROP_POINT, tpl2_drop_point) that shows where the held item will land. The
- * local player's KartDriver shows it while it holds a pie, a dropped item or
- * the Killer 2 (KartItem.cpp).
+ * clFAllDisp ("fall"), the pulsing drop-point mark (RES_DROP_POINT,
+ * tpl2_drop_point) that shows where the held item will land. The local
+ * player's KartDriver shows it while it holds a pie, a dropped item or the
+ * Killer 2 (KartItem.cpp).
  */
 #include "game/FlowScene.h"
 #include "game/GameIds.h"

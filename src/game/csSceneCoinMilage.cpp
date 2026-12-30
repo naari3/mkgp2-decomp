@@ -1,6 +1,6 @@
 /*
- * csSceneCoinMilage.cpp (0x8021F088..0x80224ECC): clCSSceneCoinMilage, the
- * coin mileage scene after a race, and the menu nodes it draws.
+ * csSceneCoinMilage.cpp: clCSSceneCoinMilage, the coin mileage scene after a
+ * race, and the menu nodes it draws.
  *
  * After a race the scene rains coins, adds up the coins earned this game
  * into the coin mileage, then walks through every item the new mileage

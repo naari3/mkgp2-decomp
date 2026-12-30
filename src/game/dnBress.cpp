@@ -1,11 +1,11 @@
 /*
- * 0x80226954..0x802280F8: clDNBress (dnBress.cpp), the dinosaur's fire
- * breath on Dino Dino Jungle (its joint is named DNA_ef_ice_joint). When the
- * race leader (or the player) comes close, the dinosaur animation plays and
- * breath particles are spawned through pointer-to-member tables: white puffs
- * that turn red, with one of two motions picked by the reverse-course flag.
- * The breath is drawn and heard only while the player is inside
- * g_dnBressPlayerAreaRect. Four smoke puffs rise from a box beside it.
+ * clDNBress (dnBress.cpp), the dinosaur's fire breath on Dino Dino Jungle (its
+ * joint is named DNA_ef_ice_joint). When the race leader (or the player) comes
+ * close, the dinosaur animation plays and breath particles are spawned through
+ * pointer-to-member tables: white puffs that turn red, with one of two motions
+ * picked by the reverse-course flag. The breath is drawn and heard only while
+ * the player is inside g_dnBressPlayerAreaRect. Four smoke puffs rise from a
+ * box beside it.
  *
  * One TU (docs/notes/rtti_classes.md, "clDNBress"): deferred code generation,
  * so the definitions are in reverse address order. Its .rodata starts with the

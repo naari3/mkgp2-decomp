@@ -1,5 +1,5 @@
-/* clMnCardT01 (0x801FB720..0x801FC614): the card menu's buy screen: asks
- * whether to buy a card and, once the coins are in, writes a new one. */
+/* clMnCardT01: the card menu's buy screen: asks whether to buy a card and,
+ * once the coins are in, writes a new one. */
 #include "game/ItemDisplay.h"
 #include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"

@@ -1,7 +1,7 @@
 /*
- * The race HUD manager @ 0x80253294..0x80254398: part factory, draw passes,
- * per-frame update, the result overlays, the display setters, the
- * constructor and destructor, and the scene list lookups.
+ * The race HUD manager: part factory, draw passes, per-frame update, the
+ * result overlays, the display setters, the constructor and destructor, and
+ * the scene list lookups.
  *
  * The manager owns a clCTaskManager (list) and HUD_PART_COUNT (23) part slots (parts).
  * The task list members this unit uses are generated here; the linker keeps
@@ -109,7 +109,7 @@ HudManager::~HudManager() {
 }
 
 /*
- * HUD manager: time left (timer and warning second) @ 0x80253FD8.
+ * HUD manager: time left (timer and warning second).
  */
 
 void HudManager::SetTimeLeft(float v) {
@@ -154,7 +154,7 @@ void HudManager::SetTotalLaps(int totalLaps) {
 void HudManager::SetBestLapTime(float time) { bestLapTime = time; }
 
 /*
- * HUD manager: forward the current lap time to the clRecDisp @ 0x80253EC4..0x80253F2C.
+ * HUD manager: forward the current lap time to the clRecDisp.
  */
 
 void HudManager::SetLapTime(float v) {
@@ -182,7 +182,7 @@ void HudManager::SetRacePosition(int newPosition) {
 
 /*
  * HUD manager: pass the coin count to the coin counter (slot 8)
- * @ 0x80253E18..0x80253E68.
+ *.
  */
 
 void HudManager::SetCoinCount(int value) {
@@ -197,7 +197,7 @@ void HudManager::SetCoinCount(int value) {
 void HudManager::ShowFinalLap() { list->Contains(0xF); }
 
 /*
- * HUD manager: result overlay tasks @ 0x80253BE4..0x80253DF0.
+ * HUD manager: result overlay tasks.
  *
  * Each entry point adds one overlay task to the manager's list unless a
  * task with that id is already there, then starts hiding the race parts.
@@ -277,7 +277,7 @@ void HudManager::RegisterOverlay(int kind, unsigned char flag) {
 }
 
 /*
- * HUD manager: start the slide-out of the visible parts @ 0x802537E8..0x80253B14.
+ * HUD manager: start the slide-out of the visible parts.
  */
 
 void HudManager::HideAll() {

@@ -1,10 +1,9 @@
 /*
- * 0x802253EC..0x8022664C: clCSSceneNextRaceBT, the scene before the next
- * versus race on linked cabinets: a scrolling "waiting for host" text, the
- * player icons of clCSPartsContPlayerBT, a countdown and the coin popup
- * (NetJoinPopup) the player can open while waiting.
- * Built with -inline deferred: the functions stand in the reverse of their
- * .text order. */
+ * clCSSceneNextRaceBT, the scene before the next versus race on linked
+ * cabinets: a scrolling "waiting for host" text, the player icons of
+ * clCSPartsContPlayerBT, a countdown and the coin popup (NetJoinPopup) the
+ * player can open while waiting. Built with -inline deferred: the functions
+ * stand in the reverse of their .text order. */
 #include "game/SpriteAnimIds.h"
 #include "game/clCSSceneNextRaceBT.h"
 #include "game/FlowPanelMsg.h"
@@ -40,10 +39,11 @@
 #include "game/SafeDelete.h"
 
 /*
- * 0x802253EC..0x8022664C: clCSSceneNextRaceBT, the next versus race scene (vtable
- * __vt__19clCSSceneNextRaceBT, base clSceneInterface __vt__16clSceneInterface). Scrolls a "waiting
- * for host" text, waits for the host PCB through a clCSPartsContPlayerBT and lets the
- * player open a coin popup (NetJoinPopup) while waiting.
+ * clCSSceneNextRaceBT, the next versus race scene (vtable
+ * __vt__19clCSSceneNextRaceBT, base clSceneInterface
+ * __vt__16clSceneInterface). Scrolls a "waiting for host" text, waits for the
+ * host PCB through a clCSPartsContPlayerBT and lets the player open a coin
+ * popup (NetJoinPopup) while waiting.
  */
 
 struct SpriteBox;

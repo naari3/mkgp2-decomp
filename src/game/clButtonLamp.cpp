@@ -1,8 +1,7 @@
 /*
- * The button lamps (clButtonLamp, types/clButtonLamp.h), 0x801DABFC..
- * 0x801DAF38: Update (steady and blinking modes), then the
- * singleton g_buttonLamp's Destroy and GetInstance, which end
- * the unit.
+ * The button lamps (clButtonLamp, types/clButtonLamp.h): Update
+ * (steady and blinking modes), then the singleton g_buttonLamp's Destroy and
+ * GetInstance, which end the unit.
  */
 #include "game/types/operator_new.h"
 #include "game/Debug.h"

@@ -1,7 +1,6 @@
 /*
- * The AI path follower @ 0x801DB994..0x801DC510: the small accessors, the
- * update and init, and the static initializer of the two cooldown
- * constants that closes the unit.
+ * The AI path follower: the small accessors, the update and init, and the
+ * static initializer of the two cooldown constants that closes the unit.
  */
 #include "game/types/KartDriver.h"
 #include "game/GameIds.h"

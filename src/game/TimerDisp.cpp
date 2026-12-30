@@ -1,7 +1,6 @@
 /*
- * 0x802321D4..0x80232884: clTimerDisp, the countdown clock (pulsing ring
- * sprites 0xA3..0xA6 plus a two-digit number) shown in the corner of the
- * card / continue screens.
+ * clTimerDisp, the countdown clock (pulsing ring sprites 0xA3..0xA6 plus a
+ * two-digit number) shown in the corner of the card / continue screens.
  */
 
 #include "game/SpriteAnimIds.h"

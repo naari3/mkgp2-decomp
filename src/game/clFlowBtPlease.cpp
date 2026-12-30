@@ -1,7 +1,6 @@
 /*
  * clFlowBtPlease: the flow scene that shows the cup and the player plates
- * before the race starts (0x801D1800..0x801D3480)
- * (nsFlowBtPlease::clPlayerPlate).
+ * before the race starts (nsFlowBtPlease::clPlayerPlate).
  *
  * `-inline deferred`, definitions in reverse address order. The rows are
  * a std::list<nsMenuUtil::clMenuNode *> (MSL headers), walked by the same

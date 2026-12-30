@@ -1,11 +1,10 @@
 /*
- * 0x801D7920..0x801D878C: clFlowKart, the kart select step of the menu
- * flow: the chosen character's normal or original kart in 3D, its stats by
- * enhancement level (g_kartSelectStatTable), its weight class and the
- * coin mileage of its enhancements.
- * The class's methods, tables and compiler-made RTTI are all here; the
- * definitions are in reverse target-address order (deferred generation),
- * and the mangled symbols keep their link names through
+ * clFlowKart, the kart select step of the menu flow: the chosen character's
+ * normal or original kart in 3D, its stats by enhancement level
+ * (g_kartSelectStatTable), its weight class and the coin mileage of its
+ * enhancements. The class's methods, tables and compiler-made RTTI are all
+ * here; the definitions are in reverse target-address order (deferred
+ * generation), and the mangled symbols keep their link names through
  * tools/extab_user_renames.json.
  */
 #include "game/SpriteAnimIds.h"

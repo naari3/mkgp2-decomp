@@ -4,10 +4,10 @@
 
 /*
  * clMnTaskManager, the menu's task list, and clMnTaskInterface, the base of
- * its tasks (0x802041C4..0x80204474). One file: the class names follow each
- * other in .rodata from an 8-byte boundary (0x803C2548), where the names of
- * clMnPopup.cpp end. Built with -inline deferred like clMnPopup.cpp: the
- * functions are written highest address first.
+ * its tasks. One file: the class names follow each other in .rodata from an
+ * 8-byte boundary, where the names of clMnPopup.cpp end. Built with -inline
+ * deferred like clMnPopup.cpp: the functions are written highest address
+ * first.
  */
 
 clMnTaskInterface::clMnTaskInterface(int id_) : clYTaskInterface(id_) {}

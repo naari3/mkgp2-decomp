@@ -1,9 +1,8 @@
 /*
- * 0x8020D1C0..0x8020DAA0: the join screen of a linked battle, the battle
- * twin of clFlowFigure: the "versus entry open" banner (RES_VS_ENTRY_OPEN),
- * the number of joined cabinets (kPeerDigitAnims) and the countdown
- * of the sync table; a coin inserted meanwhile sets g_pcbCreditChanged.
- * Step picks the next sync target.
+ * the join screen of a linked battle, the battle twin of clFlowFigure: the
+ * "versus entry open" banner (RES_VS_ENTRY_OPEN), the number of joined
+ * cabinets (kPeerDigitAnims) and the countdown of the sync table; a coin
+ * inserted meanwhile sets g_pcbCreditChanged. Step picks the next sync target.
  */
 
 #include "game/SpriteAnimIds.h"

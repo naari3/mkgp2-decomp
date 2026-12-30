@@ -1,9 +1,8 @@
 /*
- * 0x801FD800..0x801FE150: clCardErrCheck (the card error watcher of the
- * menus and the race HUD) and the CardErr_Check* functions, one per card
- * job: each turns the job's result (CardRwResult) into the error number
- * shown (g_cardErrorCode) and what the caller does next (g_cardErrorAction),
- * starting the job again where it can.
+ * clCardErrCheck (the card error watcher of the menus and the race HUD) and
+ * the CardErr_Check* functions, one per card job: each turns the job's result
+ * (CardRwResult) into the error number shown (g_cardErrorCode) and what the
+ * caller does next (g_cardErrorAction), starting the job again where it can.
  */
 
 #include "game/FlowScene.h"

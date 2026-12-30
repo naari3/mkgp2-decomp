@@ -1,6 +1,6 @@
 /*
- * The credit counter HUD @ 0x80218B5C..0x80218F40: draw, update, the
- * active slot setter, destructor, constructor and the resource preload.
+ * The credit counter HUD: draw, update, the active slot setter, destructor,
+ * constructor and the resource preload.
  */
 #include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"

@@ -1,6 +1,6 @@
-/* clMnCardRenew (0x80241C1C..0x80242DEC, with its __sinit): the prompt to renew a card that
- * has no plays left, paid with coins or free play, then the write or the
- * eject. The binary names this file "MnCardRenew.cpp". */
+/* clMnCardRenew: the prompt to renew a card that has no plays left, paid with
+ * coins or free play, then the write or the eject. The binary names this file
+ * "MnCardRenew.cpp". */
 #include "game/SpriteAnimIds.h"
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"

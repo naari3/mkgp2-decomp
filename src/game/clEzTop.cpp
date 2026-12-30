@@ -1,7 +1,7 @@
 /*
- * clEzTop: the debug race-setup mode (0x801F4EB0..0x801F6454). It owns a
- * clEzTopForText scene (a clEzTopInterface, which is a clSceneInterface)
- * that lists the race settings as text and edits them.
+ * clEzTop: the debug race-setup mode. It owns a clEzTopForText scene (a
+ * clEzTopInterface, which is a clSceneInterface) that lists the race settings
+ * as text and edits them.
  *
  * `-inline deferred`, definitions mostly in reverse address order: the
  * dynamic_cast in clEzTop's constructor makes the clEzTopInterface /

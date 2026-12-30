@@ -1,12 +1,12 @@
 /*
- * 0x802300C8..0x80230644: clEName3D, the driver name plate shown with a
- * rival's face icon, and clENo3D, the player-number badge next to it.
- * Owns .rodata 0x803DAE88..0x803DAF98, the name table plus both vtables in
- * .data 0x804EE1C8..0x804EE248 and .sdata2 0x806DB680..0x806DB6DC: the short
- * names (-rostr), the badge offsets, the float pool and the "clENo3D" RTTI
- * name. Built with -inline deferred, so clENo3D comes first in the source.
- * Each class has an empty Update: clENo3D's lies between the two classes,
- * clEName3D's (0x802300C8) is defined last.
+ * clEName3D, the driver name plate shown with a rival's face icon, and
+ * clENo3D, the player-number badge next to it. Owns .rodata
+ * 0x803DAE88..0x803DAF98, the name table plus both vtables in .data
+ * 0x804EE1C8..0x804EE248 and .sdata2 0x806DB680..0x806DB6DC: the short names
+ * (-rostr), the badge offsets, the float pool and the "clENo3D" RTTI name.
+ * Built with -inline deferred, so clENo3D comes first in the source. Each
+ * class has an empty Update: clENo3D's lies between the two classes,
+ * clEName3D's is defined last.
  */
 
 #include "game/types/Vec2.h"
@@ -40,8 +40,8 @@ static const Vec2 kOffset[2] = {{7.0f, 0.0f}, {14.0f, 0.0f}};
 
 static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 
-/* clENo3D (0x80230400..0x80230644): the player-number badge drawn next to a
- * rival's face icon in network battle mode. */
+/* clENo3D: the player-number badge drawn next to a rival's face icon in
+ * network battle mode. */
 clENo3D::clENo3D(KartDriver *k, int p) {
     kart = k;
     pos.Set(0.0f, 0.0f, 0.0f);
@@ -93,7 +93,7 @@ void clENo3D::Draw() {
 
 void clENo3D::Update() {}
 
-/* clEName3D (0x802300CC..0x80230400). */
+/* clEName3D. */
 clEName3D::clEName3D(KartDriver *k, int p) {
     kart = k;
     pos.Set(0.0f, 0.0f, 0.0f);
@@ -155,5 +155,5 @@ void clEName3D::Draw() {
     }
 }
 
-/* clEName3D::Update (0x802300C8); the last definition comes first. */
+/* clEName3D::Update; the last definition comes first. */
 void clEName3D::Update() {}

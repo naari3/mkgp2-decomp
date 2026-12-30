@@ -1,7 +1,7 @@
 /*
- * 0x8020F220..0x8020F44C: the card session of a race: flag reset and
- * getters, the step (start the card write, poll it, then eject when asked)
- * and the one print of the race results on the card face.
+ * the card session of a race: flag reset and getters, the step (start the card
+ * write, poll it, then eject when asked) and the one print of the race results
+ * on the card face.
  */
 
 #include "game/CardSession.h"

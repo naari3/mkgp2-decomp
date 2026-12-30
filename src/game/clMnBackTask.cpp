@@ -1,8 +1,8 @@
 /*
- * Menu tasks @ 0x801FEBD8..0x80202180: the select background (clMnBackTask,
- * which fades in the 150cc model), the steering wheel and pedal prompt
- * animations (clMnHandle*, clMnPedal*) and the menu time-limit counter
- * (clMnTimeSprTask with its digits and lights).
+ * Menu tasks: the select background (clMnBackTask, which fades in the 150cc
+ * model), the steering wheel and pedal prompt animations (clMnHandle*,
+ * clMnPedal*) and the menu time-limit counter (clMnTimeSprTask with its digits
+ * and lights).
  */
 
 #include "game/clMnBackTask.h"
