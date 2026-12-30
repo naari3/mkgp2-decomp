@@ -112,6 +112,9 @@ clJobRunner *clEzTop_Create() {
     return new clEzTop;
 }
 
+/* Hands the settings chosen on the debug top screen to the race: course,
+ * character and CPU slots, items, mode, round, timer, kart and the CPU
+ * strength (enemyLevel 0, 1, 2 = lap bonus set 1, 0, 2). */
 clEzTop::~clEzTop() {
     delete display;
     SetTimerModeEnabled(timer);
@@ -200,6 +203,9 @@ void clEzTop::Draw() {
     }
 }
 
+/* Takes the current race settings as defaults and opens the settings
+ * scene, the menu system or the text screen as g_ezTopUseMenuSystem says,
+ * with those settings. */
 clEzTop::clEzTop() {
     scene = 0;
     DisplayBuffers_Reset();

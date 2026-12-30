@@ -171,6 +171,8 @@ void FlashPart::Tick() {
     }
 }
 
+/* Loads the camera flash model, then sorts the points of the
+ * DNA_cameraF_trans.dat path into the 3 x 3 areas (at most 30 each). */
 clDNFlash::clDNFlash(HSD_JObj *) {
     fx = 0;
     timer = 0;

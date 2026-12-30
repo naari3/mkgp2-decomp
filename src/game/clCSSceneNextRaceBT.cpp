@@ -246,6 +246,9 @@ clSceneInterface *clCSSceneNextRaceBT_Create(void) { return new clCSSceneNextRac
 
 void clCSSceneNextRaceBT::Destroy() { delete this; }
 
+/* The wait before the next battle race: the waiting players, a picture
+ * panel, the scrolling "waiting for others" line and the skip/cancel
+ * prompt; syncs as the battle entry and counts a play. */
 clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     state = STATE_INTRO;
     time = 0.0f;

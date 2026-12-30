@@ -244,6 +244,25 @@ clEnemyRunInterface/clEnemyThinkBox, all of which change the object; the three
 `return; } else {` pairs (VsBonus_IsEnabled, clEnemyThinkBox's speed bonus,
 clFlowBtPlease::Update) are two-way returns, kept.
 
+## Copies left written out (lane 3 range, 12-30)
+
+`tools/helpers/repeated_runs.py`, `repeated_code.py copies` and `dup_bodies.py`
+over the files from 0x801D0000 on. Shared now: clEzTopForText's settings that
+wrap on decide (StepSetting), clMrrItem's pulse (Pulse). These change the
+object as a helper, each tried as a static inline (the target allocates other
+registers, same size):
+- FlowCardCheck.cpp: the loops over `grp` (AdvanceAnim, Draw, SAFE_DELETE),
+  five pages each; also as a template on the count.
+- CardReward.cpp: MakeShuffledItems's shuffle as a call of Shuffle.
+- clEnemyRunInterface.cpp: Update's speed approach as AccelInterpolate or as
+  an ApproachSpeed step.
+Not tried, because the copies are whole small functions of different classes
+(clMnHandleTask/clMnPedalSprTask::Close, clNoDisp/clNameDisp::Start, the
+Yes/No pairs of the card menus) or big state machines of two classes
+(DigitPanel::Update and clRecDisp::Update). AreaIndexV/SpawnArea,
+FindFirst/FindLast and LookupWide/wchar_to_card_char are separate functions in
+the target.
+
 ## Kinds of odd code left (lane 1, 12-29)
 
 From reading 60 functions picked at random across src/game (spread over

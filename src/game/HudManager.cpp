@@ -111,7 +111,6 @@ HudManager::~HudManager() {
 /*
  * HUD manager: time left (timer and warning second).
  */
-
 void HudManager::SetTimeLeft(float v) {
     if (parts[HUD_TIMER]) {
         dynamic_cast<clTimDisp *>(parts[HUD_TIMER])->SetTimeLeft(v);
@@ -135,7 +134,6 @@ void HudManager::SetTimeLeft(float v) {
 }
 
 /* Cache the current lap and forward it to the clLapDisp in the lap slot. */
-
 void HudManager::SetCurrentLap(int currentLap) {
     lap = currentLap;
     if (parts[HUD_LAP] != 0) {
@@ -144,7 +142,6 @@ void HudManager::SetCurrentLap(int currentLap) {
 }
 
 /* Forward the lap count to the clLapDisp in the lap slot. */
-
 void HudManager::SetTotalLaps(int totalLaps) {
     if (parts[HUD_LAP] != 0) {
         dynamic_cast<clLapDisp *>(parts[HUD_LAP])->SetTotalLaps(totalLaps);
@@ -156,7 +153,6 @@ void HudManager::SetBestLapTime(float time) { bestLapTime = time; }
 /*
  * HUD manager: forward the current lap time to the clRecDisp.
  */
-
 void HudManager::SetLapTime(float v) {
     lapTime = v;
     if (parts[HUD_RECORD]) {
@@ -173,7 +169,6 @@ void HudManager::SetSpeedPercent(float) {}
 void HudManager::SetScale(float) {}
 
 /* Forward the race position to the clRnkDisp in the rank slot. */
-
 void HudManager::SetRacePosition(int newPosition) {
     if (parts[HUD_RANK] != 0) {
         dynamic_cast<clRnkDisp *>(parts[HUD_RANK])->SetPosition(newPosition);
@@ -184,7 +179,6 @@ void HudManager::SetRacePosition(int newPosition) {
  * HUD manager: pass the coin count to the coin counter (slot 8)
  *.
  */
-
 void HudManager::SetCoinCount(int value) {
     if (parts[HUD_COIN]) {
         dynamic_cast<clCoinDisp *>(parts[HUD_COIN])->SetCoins(value);
@@ -193,7 +187,6 @@ void HudManager::SetCoinCount(int value) {
 
 /* HudManager: the final-lap banner hook. Only the scene-list lookup is
  * left (the callers set g_finalLapBannerShown themselves). */
-
 void HudManager::ShowFinalLap() { list->Contains(0xF); }
 
 /*
@@ -202,7 +195,6 @@ void HudManager::ShowFinalLap() { list->Contains(0xF); }
  * Each entry point adds one overlay task to the manager's list unless a
  * task with that id is already there, then starts hiding the race parts.
  */
-
 void HudManager::ShowFinish() {
     if (ResultOverlayDone()) {
         if (g_gameMode != GAMEMODE_VS) {
@@ -253,7 +245,6 @@ inline void clCDispInterface::SetMirrorPath(PathManager *path) {
 
 /* HUD parts are created lazily; the course and mirror displays then get the
  * path. */
-
 void HudManager::RegisterOverlay(int kind, unsigned char flag) {
     if (!parts[kind]) {
         parts[kind] = CreatePart(kind, flag);
@@ -279,7 +270,6 @@ void HudManager::RegisterOverlay(int kind, unsigned char flag) {
 /*
  * HUD manager: start the slide-out of the visible parts.
  */
-
 void HudManager::HideAll() {
     int gm = g_gameMode;
     HidePart(HUD_RECORD, 0);
@@ -289,12 +279,12 @@ void HudManager::HideAll() {
     HidePart(HUD_TITLE, 0);
     HidePart(HUD_NAME, 0);
     HidePart(HUD_CARD_NO, 0);
-    if (gm == 1) {
+    if (gm == GAMEMODE_TA) {
         HidePart(HUD_COURSE, 0);
         HidePart(HUD_LAP, 0);
         HidePart(HUD_TIMER, 5);
         HidePart(HUD_FACE_RANK, 0);
-    } else if (gm == 2) {
+    } else if (gm == GAMEMODE_VS) {
         HidePart(HUD_RANK, 0);
         HidePart(HUD_COURSE, 0);
         HidePart(HUD_LAP, 0);
@@ -318,7 +308,6 @@ void HudManager::HideAll() {
  * own phase, runs the final-seconds time warning (digit popup + SE 3) while
  * the timer part exists, then updates the manager's scene list.
  */
-
 void HudManager::FrameUpdate() {
     for (int i = 0; i < HUD_PART_COUNT; i++) {
         if (parts[i] != 0) {

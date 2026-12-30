@@ -35,6 +35,8 @@ struct KartDriver;
 /* Deferred code generation: the definitions below are in reverse address
  * order (docs/notes/rtti_classes.md, clDNFlash). */
 
+/* The cameramen at the start (at the joint at, if given): their ten joints
+ * and six flash joints, each flash with a random start delay. */
 clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     char name[0x40];
 

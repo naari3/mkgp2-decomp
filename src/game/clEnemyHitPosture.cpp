@@ -414,6 +414,7 @@ void clEnemyHitJump::Update() {
     trans.SetTranslation(0.0f, Scaled(sinf(DegToRad(180.0f) * ((float)(20 - timer) / 20.0f)), 5.0f), 0.0f);
 }
 
+/* Creates one action for every hit posture and indexes them by posture. */
 HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
     EnemyItemTable::Get();
     this->kart = kart;
