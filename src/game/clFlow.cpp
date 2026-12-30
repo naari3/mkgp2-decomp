@@ -643,7 +643,7 @@ int clFlow::Update() {
     FlowTimer_UpdateDigits();
     if (g_flowCoinSprite) {
         int coins = CreditMgr_GetCoinCount(0, g_flowCoinPlayer);
-        int cost = CreditMgr_GetCoinsPerCredit(g_flowCoinPlayer);
+        int cost = CreditMgr_GetCoinsPerStart(g_flowCoinPlayer);
         int coinTens = coins / 10;
         int coinUnits = coins % 10;
         int costTens = cost / 10;
@@ -1061,7 +1061,7 @@ void FlowCoinDisplay_Show(int player) {
     if (player == -1 && g_flowCoinSprite == 0) return;
     if (player != -1) {
         int coins = CreditMgr_GetCoinCount(0, player);
-        int cost = CreditMgr_GetCoinsPerCredit(player);
+        int cost = CreditMgr_GetCoinsPerStart(player);
         g_flowCoinPlayer = player;
         int coinsTens = coins / 10;
         int coinsUnits = coins % 10;

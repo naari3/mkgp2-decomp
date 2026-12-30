@@ -29,10 +29,10 @@
 #include "game/KeepWithin.h"
 
 static const DemoEntry demoEntries[4] = {
-    {12, 7, 0, 0, 0, "playlog7_short.bin"},
-    {11, 8, 0, 0, 0, "playlog8_short.bin"},
-    {12, 7, 1, 0, 0, "playlog7_long.bin"},
-    {11, 8, 1, 0, 0, "playlog8_long.bin"},
+    {CHARA_MAMETCH, CUP_YI, 0, 0, 0, "playlog7_short.bin"},
+    {CHARA_WALUIGI, CUP_DN, 0, 0, 0, "playlog8_short.bin"},
+    {CHARA_MAMETCH, CUP_YI, 1, 0, 0, "playlog7_long.bin"},
+    {CHARA_WALUIGI, CUP_DN, 1, 0, 0, "playlog8_long.bin"},
 };
 
 static void FillDemoItemList() {

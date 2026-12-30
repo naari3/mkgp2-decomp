@@ -6,7 +6,9 @@ public:
     virtual ~clInputInterface();
     virtual int Update();
     virtual float GetSteering();
-    virtual float GetDefaultFloat();
+    /* A second analog axis; only the developers' map viewer reads it (forward
+     * and back), and the cabinet input (clInputJAMMA) leaves it at 0. */
+    virtual float GetSecondAxis();
     virtual float GetAccelerator();
     virtual float GetBrake();
     virtual unsigned char IsPressed(unsigned int mask);

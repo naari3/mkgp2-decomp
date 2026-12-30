@@ -58,9 +58,9 @@ extern "C" {
  * the section anchor, which is what schedules the pool address early in the
  * clStaffrollTask ctor. */
 extern "C" {
-extern const int kResultKartOrder[13];
-extern const float kResultModelPosA[3];
-extern const float kResultModelPosB[3];
+extern const int kResultKartOrder[CHARA_COUNT];
+extern const Vec kResultModelPosA;
+extern const Vec kResultModelPosB;
 extern const float kStaffRollColors[3][4];
 extern const int EndingIntroSpriteIds[6];
 extern const PopupAnim g_titlePopupAnims[4];
@@ -264,7 +264,7 @@ extern "C" extern const float kStaffRollColors[][4];
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
 
 extern "C" {
-extern const short g_resultFrameAnimBase[4];
+extern const short g_resultFrameAnimBase[3];
 }
 
 struct ResultKartSlot {
@@ -393,10 +393,10 @@ inline ResultFlakes::ResultFlakes() {
     a = new clCSModel("it_l_00_star.dat", 1);
     b = new clCSModel("k_kira13.dat", 1);
     a->SetScreenScale(0.0f, 1.0f);
-    { const Vec *v = (const Vec *)kResultModelPosA; a->SetPos(kResultModelPosA[0], v->y, v->z); }
+    a->SetPos(kResultModelPosA.x, kResultModelPosA.y, kResultModelPosA.z);
     a->SetScale(0.05f, 0.05f, 0.05f);
     b->SetScreenScale(0.0f, 1.0f);
-    { const Vec *v = (const Vec *)kResultModelPosB; b->SetPos(kResultModelPosB[0], v->y, v->z); }
+    b->SetPos(kResultModelPosB.x, kResultModelPosB.y, kResultModelPosB.z);
     b->SetScale(0.035f, 0.035f, 0.035f);
     for (int i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }

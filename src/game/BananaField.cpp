@@ -154,7 +154,7 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
 
 /* Poses the banana model once (frame 153, turned half round, 2.5 times its
  * size) and places a banana at each point of spawn table course (0 the WC
- * challenge, 1 its ura version, from IsUraCourseFromSubMode),
+ * challenge, 1 its ura version, from IsUraRound),
  * dropped onto the ground where there is ground below it. */
 BananaField::BananaField(int course) {
 

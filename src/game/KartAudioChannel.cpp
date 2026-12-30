@@ -58,8 +58,10 @@ const int kCharVoiceSeBase[CHARA_COUNT] = {
     SE_VOICE_MAMETCH /* CHARA_MAMETCH */
 };
 
-/* The ids past ITEM_NO_EQUIP have no names yet. */
-const int kUnvoicedItems[6] = { ITEM_HIGH_BEAM, ITEM_HIGH_BEAM_HIT, 0xA7, 0x10A, ITEM_CONGA, 0xFB };
+/* The long horn and conga items, each by its own id and by its card alias. */
+const int kUnvoicedItems[6] = {
+    ITEM_HIGH_BEAM, ITEM_HIGH_BEAM_HIT, ITEM_HIGH_BEAM_ALIAS, ITEM_HIGH_BEAM_HIT_ALIAS, ITEM_CONGA, ITEM_CONGA_ALIAS
+};
 
 const SurfaceSE kSurfaceSeTable[13] = {
     { TERRAINF_WOODROAD, 126 }, { TERRAINF_ISIDATAMI, 119 }, { TERRAINF_WATER, 118 }, { TERRAINF_WATER_SPLASH, 118 },

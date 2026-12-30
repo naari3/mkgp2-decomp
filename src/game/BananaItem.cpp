@@ -36,7 +36,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/DrawEffectFreeInline.h"
 
-extern unsigned char g_bananaModelIndex[6];
+extern unsigned char g_bananaModelIndex[5];
 
 /* The unit's initialised small data. */
 unsigned char g_bananaModelIndex[] = { /* by variant */
@@ -44,8 +44,7 @@ unsigned char g_bananaModelIndex[] = { /* by variant */
     ITEMMODEL_IT_A_06_BANANA_GOLD,
     ITEMMODEL_IT_R_03_JUMBO_BANANA,
     ITEMMODEL_IT_A_01_BANANA,
-    ITEMMODEL_IT_A_04_DOKU_BANANA_HOU,
-    0
+    ITEMMODEL_IT_A_04_DOKU_BANANA_HOU
 };
 
 /* The joints each variant shows and hides: the two banana bodies and the

@@ -160,65 +160,65 @@ extern SpawnRow g_yiLandShortRevCoinsClass2[];
 extern SpawnRow g_yiLandLongRevCoinsClass2[];
 extern SpawnRow g_dnStadiumShortRevCoinsClass2[];
 extern SpawnRow g_dnStadiumLongRevCoinsClass2[];
-extern float g_mrHighwayFinishLine[];
-extern float g_mrHighwayRevFinishLine[];
+extern Vec g_mrHighwayFinishLine[];
+extern Vec g_mrHighwayRevFinishLine[];
 extern Vec g_mrHighwayStartPos[];
 extern Vec g_mrHighwayRevStartPos[];
-extern float g_dkJungleFinishLine[];
-extern float g_dkJungleRevFinishLine[];
+extern Vec g_dkJungleFinishLine[];
+extern Vec g_dkJungleRevFinishLine[];
 extern Vec g_dkJungleStartPos[];
 extern Vec g_dkJungleRevStartPos[];
-extern float g_wcDcityFinishLine[];
-extern float g_wcDcityRevFinishLine[];
+extern Vec g_wcDcityFinishLine[];
+extern Vec g_wcDcityRevFinishLine[];
 extern Vec g_wcDcityStartPos[];
 extern Vec g_wcDcityRevStartPos[];
-extern float g_pcLandShortFinishLine[];
-extern float g_pcLandLongFinishLine[];
-extern float g_pcLandShortRevFinishLine[];
-extern float g_pcLandLongRevFinishLine[];
+extern Vec g_pcLandShortFinishLine[];
+extern Vec g_pcLandLongFinishLine[];
+extern Vec g_pcLandShortRevFinishLine[];
+extern Vec g_pcLandLongRevFinishLine[];
 extern Vec g_pcLandShortStartPos[];
 extern Vec g_pcLandLongStartPos[];
 extern Vec g_pcLandShortRevStartPos[];
 extern Vec g_pcLandLongRevStartPos[];
-extern float g_kpCastleFinishLine[];
-extern float g_kpCastleRevFinishLine[];
+extern Vec g_kpCastleFinishLine[];
+extern Vec g_kpCastleRevFinishLine[];
 extern Vec g_kpCastleStartPos[];
 extern Vec g_kpCastleRevStartPos[];
-extern float g_rbRoadFinishLine[];
-extern float g_rbRoadRevFinishLine[];
+extern Vec g_rbRoadFinishLine[];
+extern Vec g_rbRoadRevFinishLine[];
 extern Vec g_rbRoadStartPos[];
 extern Vec g_rbRoadRevStartPos[];
-extern float g_yiLandFinishLine[];
-extern float g_yiLandRevFinishLine[];
+extern Vec g_yiLandFinishLine[];
+extern Vec g_yiLandRevFinishLine[];
 extern Vec g_yiLandStartPos[];
 extern Vec g_yiLandRevStartPos[];
 extern CourseObject g_yiLandShortObjects[];
 extern CourseObject g_yiLandLongObjects[];
-extern float g_dnStadiumFinishLine[];
-extern float g_dnStadiumRevFinishLine[];
+extern Vec g_dnStadiumFinishLine[];
+extern Vec g_dnStadiumRevFinishLine[];
 extern Vec g_dnStadiumStartPos[];
 extern Vec g_dnStadiumRevStartPos[];
 extern CourseObject g_dnStadiumShortObjects[];
 extern CourseObject g_dnStadiumLongObjects[];
 extern CourseObject g_dnStadiumShortRevObjects[];
 extern CourseObject g_dnStadiumLongRevObjects[];
-extern float g_mrHighwayChallengeFinishLine[];
+extern Vec g_mrHighwayChallengeFinishLine[];
 extern Vec g_mrHighwayChallengeStartPos[];
-extern float g_dkJungleChallengeFinishLine[];
+extern Vec g_dkJungleChallengeFinishLine[];
 extern Vec g_dkJungleChallengeStartPos[];
-extern float g_pcLandChallengeFinishLine[];
+extern Vec g_pcLandChallengeFinishLine[];
 extern Vec g_pcLandChallengeStartPos[];
 extern CourseObject g_pcLandChallengeObjects[];
-extern float g_kpCastleChallengeFinishLine[];
+extern Vec g_kpCastleChallengeFinishLine[];
 extern Vec g_kpCastleChallengeStartPos[];
-extern float g_dnStadiumChallengeFinishLine[];
-extern float g_dnStadiumChallengeRevFinishLine[];
+extern Vec g_dnStadiumChallengeFinishLine[];
+extern Vec g_dnStadiumChallengeRevFinishLine[];
 extern Vec g_dnStadiumChallengeStartPos[];
 extern Vec g_dnStadiumChallengeRevStartPos[];
 extern CourseObject g_dnStadiumChallengeObjects[];
-extern float g_testCourseFinishLine[];
+extern Vec g_testCourseFinishLine[];
 extern Vec g_testCourseStartPos[];
-extern float g_testCourseRevFinishLine[];
+extern Vec g_testCourseRevFinishLine[];
 extern Vec g_testCourseRevStartPos[];
 extern const char *g_testCourseJointNames[];
 extern const char *g_mrHighwayJointNames[];
@@ -2837,13 +2837,13 @@ SpawnRow g_dnStadiumLongRevCoinsClass2[11] = {
     { 4566.432f, 0.0f, -1783.66f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-float g_mrHighwayFinishLine[6] = {
-    -168.36354f, -168.36354f, 676.16223f,
-    90.98934f, -18.3598f, 676.15027f,
+Vec g_mrHighwayFinishLine[2] = {
+    { -168.36354f, -168.36354f, 676.16223f },
+    { 90.98934f, -18.3598f, 676.15027f },
 };
-float g_mrHighwayRevFinishLine[6] = {
-    -168.3632f, -19.2255f, 611.1592f,
-    90.99015f, -19.12683f, 611.15063f,
+Vec g_mrHighwayRevFinishLine[2] = {
+    { -168.3632f, -19.2255f, 611.1592f },
+    { 90.99015f, -19.12683f, 611.15063f },
 };
 Vec g_mrHighwayStartPos[8] = {
     { 30.0f, 0.0f, 1240.0f },
@@ -2865,13 +2865,13 @@ Vec g_mrHighwayRevStartPos[8] = {
     { 30.0f, 0.0f, -340.0f },
     { -30.0f, 0.0f, -390.0f },
 };
-float g_dkJungleFinishLine[6] = {
-    -250.0f, 0.0f, 300.0f,
-    250.0f, 0.0f, 300.0f,
+Vec g_dkJungleFinishLine[2] = {
+    { -250.0f, 0.0f, 300.0f },
+    { 250.0f, 0.0f, 300.0f },
 };
-float g_dkJungleRevFinishLine[6] = {
-    -250.0f, 0.0f, 230.0f,
-    250.0f, 0.0f, 230.0f,
+Vec g_dkJungleRevFinishLine[2] = {
+    { -250.0f, 0.0f, 230.0f },
+    { 250.0f, 0.0f, 230.0f },
 };
 Vec g_dkJungleStartPos[8] = {
     { 27.0f, 0.0f, 610.0f },
@@ -2893,13 +2893,13 @@ Vec g_dkJungleRevStartPos[8] = {
     { -33.0f, 0.0f, -330.0f },
     { 27.0f, 0.0f, -380.0f },
 };
-float g_wcDcityFinishLine[6] = {
-    -150.0f, 0.0f, -450.0f,
-    150.0f, 0.0f, -450.0f,
+Vec g_wcDcityFinishLine[2] = {
+    { -150.0f, 0.0f, -450.0f },
+    { 150.0f, 0.0f, -450.0f },
 };
-float g_wcDcityRevFinishLine[6] = {
-    -150.0f, 0.0f, -500.0f,
-    150.0f, 0.0f, -500.0f,
+Vec g_wcDcityRevFinishLine[2] = {
+    { -150.0f, 0.0f, -500.0f },
+    { 150.0f, 0.0f, -500.0f },
 };
 Vec g_wcDcityStartPos[8] = {
     { 30.0f, 0.0f, -280.0f },
@@ -2921,21 +2921,21 @@ Vec g_wcDcityRevStartPos[8] = {
     { 30.0f, 0.0f, 1070.0f },
     { -30.0f, 0.0f, 1120.0f },
 };
-float g_pcLandShortFinishLine[6] = {
-    -300.0f, 0.0f, -1410.0f,
-    300.0f, 0.0f, -1410.0f,
+Vec g_pcLandShortFinishLine[2] = {
+    { -300.0f, 0.0f, -1410.0f },
+    { 300.0f, 0.0f, -1410.0f },
 };
-float g_pcLandLongFinishLine[6] = {
-    -4136.0f, 0.0f, -3828.0f,
-    -3570.0f, 0.0f, -3897.5f,
+Vec g_pcLandLongFinishLine[2] = {
+    { -4136.0f, 0.0f, -3828.0f },
+    { -3570.0f, 0.0f, -3897.5f },
 };
-float g_pcLandShortRevFinishLine[6] = {
-    -300.0f, 0.0f, -1465.0f,
-    300.0f, 0.0f, -1465.0f,
+Vec g_pcLandShortRevFinishLine[2] = {
+    { -300.0f, 0.0f, -1465.0f },
+    { 300.0f, 0.0f, -1465.0f },
 };
-float g_pcLandLongRevFinishLine[6] = {
-    -4110.2f, 0.0f, -3706.1f,
-    -3554.5f, 0.0f, -3823.5f,
+Vec g_pcLandLongRevFinishLine[2] = {
+    { -4110.2f, 0.0f, -3706.1f },
+    { -3554.5f, 0.0f, -3823.5f },
 };
 Vec g_pcLandShortStartPos[8] = {
     { 30.0f, 0.0f, -1020.0f },
@@ -2977,13 +2977,13 @@ Vec g_pcLandLongRevStartPos[8] = {
     { -3591.6f, 0.0f, -3141.2f },
     { 10000.0f, 0.0f, 850.0f },
 };
-float g_kpCastleFinishLine[6] = {
-    -1315.0f, 0.0f, 923.5f,
-    -963.0f, 0.0f, 923.5f,
+Vec g_kpCastleFinishLine[2] = {
+    { -1315.0f, 0.0f, 923.5f },
+    { -963.0f, 0.0f, 923.5f },
 };
-float g_kpCastleRevFinishLine[6] = {
-    -1315.0f, 0.0f, 858.0f,
-    -963.0f, 0.0f, 858.0f,
+Vec g_kpCastleRevFinishLine[2] = {
+    { -1315.0f, 0.0f, 858.0f },
+    { -963.0f, 0.0f, 858.0f },
 };
 Vec g_kpCastleStartPos[8] = {
     { -1102.0f, 0.0f, 1062.0f },
@@ -3005,13 +3005,13 @@ Vec g_kpCastleRevStartPos[8] = {
     { -1178.0f, 0.0f, 820.0f },
     { -1102.0f, 0.0f, 770.0f },
 };
-float g_rbRoadFinishLine[6] = {
-    4830.0f, 0.0f, 1060.5f,
-    5247.5f, 0.0f, 1060.5f,
+Vec g_rbRoadFinishLine[2] = {
+    { 4830.0f, 0.0f, 1060.5f },
+    { 5247.5f, 0.0f, 1060.5f },
 };
-float g_rbRoadRevFinishLine[6] = {
-    4830.0f, 0.0f, 935.5f,
-    5247.5f, 0.0f, 935.5f,
+Vec g_rbRoadRevFinishLine[2] = {
+    { 4830.0f, 0.0f, 935.5f },
+    { 5247.5f, 0.0f, 935.5f },
 };
 Vec g_rbRoadStartPos[8] = {
     { 5028.5f, 0.0f, 1332.0f },
@@ -3033,13 +3033,13 @@ Vec g_rbRoadRevStartPos[8] = {
     { 4950.0f, 0.0f, 352.0f },
     { 5057.0f, 0.0f, 302.0f },
 };
-float g_yiLandFinishLine[6] = {
-    -708.5f, 0.0f, -2635.0f,
-    -278.5f, 0.0f, -2635.0f,
+Vec g_yiLandFinishLine[2] = {
+    { -708.5f, 0.0f, -2635.0f },
+    { -278.5f, 0.0f, -2635.0f },
 };
-float g_yiLandRevFinishLine[6] = {
-    -708.5f, 0.0f, -2933.0f,
-    -278.5f, 0.0f, -2933.0f,
+Vec g_yiLandRevFinishLine[2] = {
+    { -708.5f, 0.0f, -2933.0f },
+    { -278.5f, 0.0f, -2933.0f },
 };
 Vec g_yiLandStartPos[8] = {
     { -463.5f, 0.0f, -2391.0f },
@@ -3067,13 +3067,13 @@ CourseObject g_yiLandShortObjects[1] = {
 CourseObject g_yiLandLongObjects[1] = {
     { 0 },
 };
-float g_dnStadiumFinishLine[6] = {
-    460.0f, 0.0f, -4500.0f,
-    840.0f, 0.0f, -4500.0f,
+Vec g_dnStadiumFinishLine[2] = {
+    { 460.0f, 0.0f, -4500.0f },
+    { 840.0f, 0.0f, -4500.0f },
 };
-float g_dnStadiumRevFinishLine[6] = {
-    460.0f, 0.0f, -4600.0f,
-    840.0f, 0.0f, -4600.0f,
+Vec g_dnStadiumRevFinishLine[2] = {
+    { 460.0f, 0.0f, -4600.0f },
+    { 840.0f, 0.0f, -4600.0f },
 };
 Vec g_dnStadiumStartPos[8] = {
     { 630.0f, 0.0f, -4030.0f },
@@ -3107,23 +3107,23 @@ CourseObject g_dnStadiumShortRevObjects[1] = {
 CourseObject g_dnStadiumLongRevObjects[1] = {
     { 0 },
 };
-float g_mrHighwayChallengeFinishLine[6] = {
-    -193.71014f, 0.0f, 479.0942f,
-    139.86423f, 0.0f, 484.46054f,
+Vec g_mrHighwayChallengeFinishLine[2] = {
+    { -193.71014f, 0.0f, 479.0942f },
+    { 139.86423f, 0.0f, 484.46054f },
 };
 Vec g_mrHighwayChallengeStartPos[1] = {
     { 1998.2329f, -195.0f, 451.14886f },
 };
-float g_dkJungleChallengeFinishLine[6] = {
-    -250.0f, 0.0f, 170.0f,
-    250.0f, 0.0f, 170.0f,
+Vec g_dkJungleChallengeFinishLine[2] = {
+    { -250.0f, 0.0f, 170.0f },
+    { 250.0f, 0.0f, 170.0f },
 };
 Vec g_dkJungleChallengeStartPos[1] = {
     { 30.0f, 0.0f, 310.0f },
 };
-float g_pcLandChallengeFinishLine[6] = {
-    -250.0f, 0.0f, -170.0f,
-    250.0f, 0.0f, -170.0f,
+Vec g_pcLandChallengeFinishLine[2] = {
+    { -250.0f, 0.0f, -170.0f },
+    { 250.0f, 0.0f, -170.0f },
 };
 Vec g_pcLandChallengeStartPos[1] = {
     { 0.0f, 0.0f, 0.0f },
@@ -3132,20 +3132,20 @@ CourseObject g_pcLandChallengeObjects[2] = {
     { 0, { 0 }, -1.0f, -1.0f, 0, 0, "PCA_challenge.dat", "PC_land_PCA_challenge_joint" },
     { 0 },
 };
-float g_kpCastleChallengeFinishLine[6] = {
-    -193.71014f, 0.0f, 479.0942f,
-    139.86423f, 0.0f, 484.46054f,
+Vec g_kpCastleChallengeFinishLine[2] = {
+    { -193.71014f, 0.0f, 479.0942f },
+    { 139.86423f, 0.0f, 484.46054f },
 };
 Vec g_kpCastleChallengeStartPos[1] = {
     { 0.0f, 0.0f, 370.0f },
 };
-float g_dnStadiumChallengeFinishLine[6] = {
-    -400.0f, 0.0f, -6500.0f,
-    -800.0f, 0.0f, -1500.0f,
+Vec g_dnStadiumChallengeFinishLine[2] = {
+    { -400.0f, 0.0f, -6500.0f },
+    { -800.0f, 0.0f, -1500.0f },
 };
-float g_dnStadiumChallengeRevFinishLine[6] = {
-    -400.0f, 0.0f, -1500.0f,
-    -800.0f, 0.0f, -6500.0f,
+Vec g_dnStadiumChallengeRevFinishLine[2] = {
+    { -400.0f, 0.0f, -1500.0f },
+    { -800.0f, 0.0f, -6500.0f },
 };
 Vec g_dnStadiumChallengeStartPos[1] = {
     { 600.0f, 0.0f, -1200.0f },
@@ -3189,9 +3189,9 @@ const char *g_debugCupLabels[17] = {
     "PC land Challenge", "KP castle Challenge", "RB road Challenge", "YI land Challenge",
     "DN stadium Challenge",
 };
-float g_testCourseFinishLine[6] = {
-    -142.0f, 0.0f, 906.0f,
-    80.0f, 0.0f, 906.0f,
+Vec g_testCourseFinishLine[2] = {
+    { -142.0f, 0.0f, 906.0f },
+    { 80.0f, 0.0f, 906.0f },
 };
 Vec g_testCourseStartPos[8] = {
     { 30.0f, 0.0f, 1060.0f },
@@ -3203,9 +3203,9 @@ Vec g_testCourseStartPos[8] = {
     { 30.0f, 0.0f, 1360.0f },
     { -30.0f, 0.0f, 1410.0f },
 };
-float g_testCourseRevFinishLine[6] = {
-    -142.0f, 0.0f, 906.0f,
-    80.0f, 0.0f, 906.0f,
+Vec g_testCourseRevFinishLine[2] = {
+    { -142.0f, 0.0f, 906.0f },
+    { 80.0f, 0.0f, 906.0f },
 };
 Vec g_testCourseRevStartPos[8] = {
     { 30.0f, 0.0f, 1060.0f },
@@ -4387,7 +4387,7 @@ LatestResult g_latestRaceResult;
 unsigned char g_displayContextBanks[0x20000]; /* four 0x8000 banks */
 PlayerData g_playerData;
 PlayerData g_playerDataBackup;
-unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide) */
+unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide; as int[4] the clear changes) */
 RankSlot g_rankSlots[8];
 
 /* --- Functions, last address first: clGame and its singleton, the frame
@@ -6182,7 +6182,7 @@ const char *GetCourseModelFilename(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].modelTimer[g_courseVariantIdx];
 }
 
-float *GetFinishLineSegment(void)
+Vec *GetFinishLineSegment(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6358,9 +6358,9 @@ void RaceResult_StoreLatest(int charId, int pos, float score, float time)
     g_latestRaceResult.entry.time = time;
 }
 
-void SetRaceResultLatestPtr(int rank)
+void SetRaceResultLatest(int result)
 {
-    g_raceResultLatest = rank;
+    g_raceResultLatest = result;
 }
 
 int GetDisplayBufferIndex(void)

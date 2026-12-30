@@ -388,7 +388,7 @@ inline void ItemObject::MoveToKartFront(KartDriver *target, Vec &out) {
         kartCenter.y += 5.0f;
         Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
         float dist = Vec3_HorizontalMagnitude(&fromKart);
-        float scale = 10.0f * target->GetBoostFxSizeFactor();
+        float scale = 10.0f * target->GetKartSizeFactor();
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
         KartDriver_GetJoint13_WorldPos(&kartCenter, target);
@@ -595,9 +595,10 @@ float KartDriver::GetItemSizeFactor()
     return 1.5f;
 }
 
-/* The kart's size by character, 1.2 for Bowser and DK, 1.1 for Wario: the boost
- * flame's scale and how far from the kart items stop. */
-float KartDriver::GetBoostFxSizeFactor() const
+/* The kart's size by character, 1.2 for Bowser and DK, 1.1 for Wario: the
+ * scale of the boost flame and other kart effects, and how far from the kart
+ * items stop. */
+float KartDriver::GetKartSizeFactor() const
 {
     switch (chara) {
     case CHARA_MARIO: return 1.0f;
@@ -1642,7 +1643,7 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
     driver->GetRootPosition(&kartPos);
     Vec3_Subtract_DestFirst(&toTarget, &target, &kartPos);
     float mag = Vec3_HorizontalMagnitude(&toTarget);
-    float reach = 15.0f * driver->GetBoostFxSizeFactor();
+    float reach = 15.0f * driver->GetKartSizeFactor();
     if (mag) {
         mag = 1.0f / mag;
         Vec3_ScaleXZ(&toTarget, &toTarget, mag * reach);

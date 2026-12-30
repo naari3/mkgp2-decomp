@@ -599,28 +599,33 @@ const ClSoundDef g_soundDefs[CLSOUND_DEFS] = {
     { 0x202, 0x15, 2, 200.0f, 1200.0f, 0xCB, 0, 0x2000, 0x1E, 0, 0 },
     { 0x1FA, 0x15, 2, 200.0f, 1200.0f, 0xCB, 0, 0x2000, 0x1E, 0, 0 }
 };
-const char *const kBgmDspFilenameTable[42] = {
-    "bgm01_demoL.dsp", "bgm01_demoR.dsp",
-    "bgm03_sysSltL.dsp", "bgm03_sysSltR.dsp",
-    "bgm07_sysendL.dsp", "bgm07_sysendR.dsp",
-    "bgm08_chasysL.dsp", "bgm08_chasysR.dsp",
-    "bgm09_chagamL.dsp", "bgm09_chagamR.dsp",
-    "bgm11_stg1_1L.dsp", "bgm11_stg1_1R.dsp",
-    "bgm11_stg1_1sL.dsp", "bgm11_stg1_1sR.dsp",
-    "bgm13_stg2_1L.dsp", "bgm13_stg2_1R.dsp",
-    "bgm13_stg2_1sL.dsp", "bgm13_stg2_1sR.dsp",
-    "bgm15_stg3_1L.dsp", "bgm15_stg3_1R.dsp",
-    "bgm15_stg3_1sL.dsp", "bgm15_stg3_1sR.dsp",
-    "bgm17_stg4_1L.dsp", "bgm17_stg4_1R.dsp",
-    "bgm17_stg4_1sL.dsp", "bgm17_stg4_1sR.dsp",
-    "bgm19_stg5_1L.dsp", "bgm19_stg5_1R.dsp",
-    "bgm19_stg5_1sL.dsp", "bgm19_stg5_1sR.dsp",
-    "bgm21_stg6_1L.dsp", "bgm21_stg6_1R.dsp",
-    "bgm21_stg6_1sL.dsp", "bgm21_stg6_1sR.dsp",
-    "bgm22_stg7L.dsp", "bgm22_stg7R.dsp",
-    "bgm22_stg7sL.dsp", "bgm22_stg7sR.dsp",
-    "bgm23_stg8L.dsp", "bgm23_stg8R.dsp",
-    "bgm23_stg8sL.dsp", "bgm23_stg8sR.dsp"
+/* By BgmId: the left and right stream files; no right one plays in mono. */
+struct ClBgmFiles {
+    const char *left;
+    const char *right;
+};
+const ClBgmFiles kBgmDspFilenameTable[21] = {
+    {"bgm01_demoL.dsp", "bgm01_demoR.dsp"},
+    {"bgm03_sysSltL.dsp", "bgm03_sysSltR.dsp"},
+    {"bgm07_sysendL.dsp", "bgm07_sysendR.dsp"},
+    {"bgm08_chasysL.dsp", "bgm08_chasysR.dsp"},
+    {"bgm09_chagamL.dsp", "bgm09_chagamR.dsp"},
+    {"bgm11_stg1_1L.dsp", "bgm11_stg1_1R.dsp"},
+    {"bgm11_stg1_1sL.dsp", "bgm11_stg1_1sR.dsp"},
+    {"bgm13_stg2_1L.dsp", "bgm13_stg2_1R.dsp"},
+    {"bgm13_stg2_1sL.dsp", "bgm13_stg2_1sR.dsp"},
+    {"bgm15_stg3_1L.dsp", "bgm15_stg3_1R.dsp"},
+    {"bgm15_stg3_1sL.dsp", "bgm15_stg3_1sR.dsp"},
+    {"bgm17_stg4_1L.dsp", "bgm17_stg4_1R.dsp"},
+    {"bgm17_stg4_1sL.dsp", "bgm17_stg4_1sR.dsp"},
+    {"bgm19_stg5_1L.dsp", "bgm19_stg5_1R.dsp"},
+    {"bgm19_stg5_1sL.dsp", "bgm19_stg5_1sR.dsp"},
+    {"bgm21_stg6_1L.dsp", "bgm21_stg6_1R.dsp"},
+    {"bgm21_stg6_1sL.dsp", "bgm21_stg6_1sR.dsp"},
+    {"bgm22_stg7L.dsp", "bgm22_stg7R.dsp"},
+    {"bgm22_stg7sL.dsp", "bgm22_stg7sR.dsp"},
+    {"bgm23_stg8L.dsp", "bgm23_stg8R.dsp"},
+    {"bgm23_stg8sL.dsp", "bgm23_stg8sR.dsp"}
 };
 
 extern SoundEvent g_soundQueue[SOUND_QUEUE_LEN];
@@ -635,7 +640,6 @@ unsigned char g_soundReverbOn;
 /* defined further down in this file, with its other zero data */
 extern ClStreamSlot ClSound_ActiveStreams[4];
 
-typedef struct ClBgmFiles { const char* left; const char* right; } ClBgmFiles;
 
 /* Volumes, 0x80 = full (.sdata). */
 unsigned char g_soundSystemVolume = 0x80;
@@ -1706,11 +1710,10 @@ unsigned char clSound::playStream(unsigned int id, unsigned char rate) {
             }
             ClSound_ActiveStreams[i].handle = -1;
         }
-        const ClBgmFiles *files = (const ClBgmFiles *)kBgmDspFilenameTable;
-        if (files[id].right) {
-            ClSound_ActiveStreams[i].handle = clStream::playStereo(files[id].left, files[id].right, rate);
+        if (kBgmDspFilenameTable[id].right) {
+            ClSound_ActiveStreams[i].handle = clStream::playStereo(kBgmDspFilenameTable[id].left, kBgmDspFilenameTable[id].right, rate);
         } else {
-            ClSound_ActiveStreams[i].handle = clStream::playMono(files[id].left, rate, 0);
+            ClSound_ActiveStreams[i].handle = clStream::playMono(kBgmDspFilenameTable[id].left, rate, 0);
         }
         ClSound_ActiveStreams[i].id = id;
         if (ClSound_ActiveStreams[i].handle != -1) {

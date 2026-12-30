@@ -1214,14 +1214,14 @@ inline void clCGameKP::StartLaneChange(int target) {
 inline void clCGameKP::ShowResult() {
     if (defeated) {
         StopKoopa(koopa);
-        hud->ShowChallengeResult(1, RecordResult(1, 0), debris->CountActive());
+        hud->ShowChallengeResult(1, RecordResult(1, 0), debris->CountBroken());
         SetCourseScene3D(defeatDemo->scene);
         g_raceEnded = 1;
         g_lakituStartAnimDone = 0;
     } else {
         StopKoopa(koopa);
         playerKart->StartPose();
-        hud->ShowChallengeResult(0, RecordResult(0, 0), debris->CountActive());
+        hud->ShowChallengeResult(0, RecordResult(0, 0), debris->CountBroken());
         scene->SetMode(CAMERA_ORBIT);
         RaceSound_OnFinish(0);
         g_lakituStartAnimDone = 0;
@@ -1231,7 +1231,7 @@ inline void clCGameKP::ShowResult() {
 /* Ends the game when all blocks are down or the time is over. */
 inline void clCGameKP::CountTimeDown() {
     if (IsRaceStarted() && demoMode == 0) {
-        if (debris->AllActive()) {
+        if (debris->AllBroken()) {
             demoMode = 1;
             defeated = true;
             StopRumble();
@@ -1427,7 +1427,7 @@ int clCGameKP::Update() {
                     }
                     audio->PlayVoice(CHARAVOICE_HIT_RIVAL);
                     playerKart->AnimShellHit();
-                    if (debris->CountActive() < 4) {
+                    if (debris->CountBroken() < 4) {
                         DebugPrintf("Hit No = %d\n", hit);
                         int shotKind = CoinShotKindFor(hit);
                         particles->Spawn(shotKind, shellPos, 30.0f);
@@ -1518,7 +1518,7 @@ int clCGameKP::Update() {
     if (demoMode != 0) {
         if (demoFrame == 0) {
             int coins = 0;
-            int debrisCount = debris->CountActive();
+            int debrisCount = debris->CountBroken();
             CoinTable *divisor = MiniGame_GetCoinTable();
             if (divisor != 0) {
                 if (debrisCount > 0 && debrisCount <= 4) {

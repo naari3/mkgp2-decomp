@@ -55,7 +55,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         this->SetTimer(1200);
         coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_NEXT_RACE);
         changed = 0;
-        int coins = CreditMgr_GetCoinsPerCredit(1);
+        int coins = CreditMgr_GetCoinsPerStart(1);
         if (coins > 1 && coins != coinsNeeded) changed = 1;
         creditReady = 0;
         expired = 0;
@@ -224,7 +224,7 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     item = 0;
     CupRoundTable *p = CupRoundTable::GetInstance();
     if (p != 0) {
-        course = p->GetCourse(cup, round);
+        course = p->GetLongRound(cup, round);
         variant = p->GetVariant(cup, round);
         item = CardReward_Pick(cup, round);
         if (item <= 0 || item >= ITEM_COUNT) {

@@ -133,10 +133,10 @@ struct ItemStateBlock {
 
 /* The items that still take effect while a tibikko gusuri or gunya gummi
  * effect runs (ItemSecondaryLane::Handle); 0-terminated, 13 checked. */
-short g_itemsUsableUnderTibikkoGunya[14] = {
+short g_itemsUsableUnderTibikkoGunya[13] = {
     ITEM_STAR, ITEM_SPECIAL_COIN_M, ITEM_SPECIAL_COIN_L, ITEM_CAKE, ITEM_NIKU,
     ITEM_NINNIKU, ITEM_MELON, ITEM_GENKI_KINOKO, ITEM_OISII_BANANA, ITEM_FAIRY,
-    ITEM_MONSTER_ESA, ITEM_EIYO_DRINK, ITEM_MAME_DRINK, 0
+    ITEM_MONSTER_ESA, ITEM_EIYO_DRINK, ITEM_MAME_DRINK
 };
 
 /* The item tables CarObject's item state block looks an item up in (by id,
@@ -341,6 +341,8 @@ static const Vec sSweepHalfExtentA = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepCentreA = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepHalfExtentB = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepCentreB = { 0.0f, 0.0f, 0.0f };
+/* 278 to 289 here and in the tables below are effects of their own, not the
+ * ITEM_*_X2 and _X3 icons that share the numbers. */
 static const ItemRemapEntry sItemRemapTable[7] = {
     {1, ITEM_NAZO_NO_TAMAGO, 3, {ITEM_DASH_KINOKO, ITEM_TERESA, ITEM_BLACK_KOURA}},
     {0, ITEM_DOKU_KINOKO, 2, {279, ITEM_DASH_KINOKO, -1}},

@@ -542,8 +542,10 @@ const char *g_dkDemoJointNames[2] = {
     "DK_demo_donkey_null_joint", "DK_demo_mario_null_joint",
 };
 static const CourseItemEvent kDemoItemEvents[7] = {
-    {695.0f, 2, 50, 1}, {719.0f, 2, 50, 0}, {750.0f, 3, 57, 1}, {779.0f, 3, 57, 0},
-    {800.0f, 4, 8, 1}, {839.0f, 4, 8, 0}, {-1.0f, -1, -1, 0},
+    {695.0f, 2, ITEM_BANANA, 1}, {719.0f, 2, ITEM_BANANA, 0},
+    {750.0f, 3, ITEM_TARAI, 1}, {779.0f, 3, ITEM_TARAI, 0},
+    {800.0f, 4, ITEM_DENGEKI_STICK, 1}, {839.0f, 4, ITEM_DENGEKI_STICK, 0},
+    {-1.0f, -1, -1, 0},
 };
 
 /* The key frames of the sprite tracks below, one list per sprite. */
@@ -2943,8 +2945,8 @@ inline void clCSPartsSales::Release() {
     delete this;
 }
 
-/* two frame clear colours, RGB */
-static const unsigned char kClearColors[8] = {0, 0, 0, 255, 255, 255, 0, 0};
+/* The two frame clear colours, RGB: black and white. */
+static const unsigned char kClearColors[2][3] = {{0, 0, 0}, {255, 255, 255}};
 static const CourseModeInfo g_salesPages[SALES_CUTS] = {
     {1, -1, 0, 0, 0, 0, "cut0"},
     {120, ATTRACT_CUT1, 1, 0, 0, 0, "cut1"},
@@ -3226,8 +3228,9 @@ void clCSPartsSales2::Update() {
             return;
         }
     }
-    int k = g_salesPages[mode].clearColor * 3;
-    Frame_SetClearColor(kClearColors[k], kClearColors[k + 1], kClearColors[k + 2], 0);
+    Frame_SetClearColor(kClearColors[g_salesPages[mode].clearColor][0],
+                        kClearColors[g_salesPages[mode].clearColor][1],
+                        kClearColors[g_salesPages[mode].clearColor][2], 0);
     int next = mode + 1;
     if (next < SALES_CUTS && g_salesPages[mode].time - 15 <= timer) {
         LoadModeModel(next);
@@ -3681,7 +3684,12 @@ void clCSPartsSales2::LoadModeModel(int mode) {
     }
 }
 clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
-    int ids[4] = { 316, 314, 218, 217 };
+    int ids[4] = {
+    SPR_JP_AT_ANIM_CO_LOGO_NIN,
+    SPR_JP_AT_ANIM_CO_LOGO_BNGNAME,
+    SPR_AT_ANIM_CO_LOGO_NAM,
+    SPR_AT_ANIM_CO_LOGO_BNGMARK
+};
 
     SpriteHandle_ResetAll();
     done = 0;

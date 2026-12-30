@@ -110,7 +110,8 @@ const char *ItemRes_GetModelPathByKey(int key) { return ItemRes_LookupDatPathByK
 
 const char *ItemRes_GetDatPathByKey(int key) { return ItemRes_LookupDatPathByKey(key); }
 
-/* Raw item-unlock table queries. The 13 rows each contain six item IDs. */
+/* Raw item-unlock table queries. The 13 rows (characters) each contain six
+ * unlock slots. */
 unsigned char ItemUnlock_Contains(int id) {
     for (int row = 0; row < 13; ++row) {
         for (int column = 1; column < 6; ++column) {

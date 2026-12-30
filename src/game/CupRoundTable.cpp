@@ -43,9 +43,9 @@ void CupRoundTable::Destroy(void) {
     }
 }
 
-int CupRoundTable::GetCourse(int cup, int roundIndex) {
+int CupRoundTable::GetLongRound(int cup, int roundIndex) {
     cup--;
-    return CupRoundParamTable[cup][roundIndex].course;
+    return CupRoundParamTable[cup][roundIndex].longRound;
 }
 
 int CupRoundTable::GetVariant(int cup, int roundIndex) {

@@ -6,6 +6,7 @@
  * -inline deferred (base list and vtable come before the factory's jump table
  * in .data), so the functions are written from the last address to the first.
  */
+#include "game/SoundIds.h"
 #include "game/MiniGame.h"
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
@@ -488,7 +489,7 @@ int clCGame::Update() {}
  * table when playing with a card. 0 when any of them is unknown. */
 int MiniGame_GetTimerValue() {
     int cup = CupIndex();
-    int ura = IsUraCourseFromSubMode();
+    int ura = IsUraRound();
     int cc = g_ccClass;
     if (cup < 0 || ura < 0 || cc < 0) {
         return 0;
@@ -502,13 +503,13 @@ int MiniGame_GetTimerValue() {
 /* The distance the jump-distance game (clCGameDN) must reach; the table
  * lookup is gone in this build, so it is always 0. */
 int MiniGame_GetTargetDistance() {
-    if (CupIndex() < 0 || IsUraCourseFromSubMode() < 0) {
+    if (CupIndex() < 0 || IsUraRound() < 0) {
         return 0;
     }
     return 0;
 }
 
-int IsUraCourseFromSubMode() {
+int IsUraRound() {
     return g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
 }
 
@@ -549,7 +550,7 @@ clCGame::~clCGame() {
  * play table when cards are in use. */
 const void *MiniGame_GetCourseData() {
     int course = course_index();
-    int ura = IsUraCourseFromSubMode();
+    int ura = IsUraRound();
     int cc = g_ccClass;
 
     if (course < 0 || ura < 0 || cc < 0) {
@@ -563,7 +564,7 @@ const void *MiniGame_GetCourseData() {
 
 union CoinTable *MiniGame_GetCoinTable() {
     int course = course_index();
-    int ura = IsUraCourseFromSubMode();
+    int ura = IsUraRound();
     int cc = g_ccClass;
 
     if (course < 0 || ura < 0 || cc < 0) {
@@ -621,7 +622,7 @@ static void CheckCard(int round, int cc, int cup) {
 int clCGame::RecordResult(unsigned char goal, int text) {
     clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
-    int afterFinal = IsUraCourseFromSubMode();
+    int afterFinal = IsUraRound();
     if (goal) {
         if (CupIndexAt(&g_cupId) >= 0) {
             if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, afterFinal) == 1) {
@@ -630,7 +631,7 @@ int clCGame::RecordResult(unsigned char goal, int text) {
             PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 1);
         }
         PlayStats_OnMissionResult_Stub();
-        CheckCard(IsUraCourseFromSubMode(), g_ccClass, CupIndexOf(g_cupId));
+        CheckCard(IsUraRound(), g_ccClass, CupIndexOf(g_cupId));
         if (hook != 0) {
             hook->NokoNokoHook(0, text);
         }
@@ -646,19 +647,19 @@ int clCGame::RecordResult(unsigned char goal, int text) {
 
 /* Win and lose voice per character. */
 const int g_miniGameResultSounds[CHARA_COUNT][2] = {
-    { 234, 219 }, /* CHARA_MARIO */
-    { 255, 249 }, /* CHARA_LUIGI */
-    { 268, 270 }, /* CHARA_WARIO */
-    { 297, 293 }, /* CHARA_PEACH */
-    { 318, 303 }, /* CHARA_BOWSER */
-    { 340, 338 }, /* CHARA_TOAD */
-    { 361, 345 }, /* CHARA_DK */
-    { 382, 367 }, /* CHARA_YOSHI */
-    { 403, 397 }, /* CHARA_PACMAN */
-    { 424, 420 }, /* CHARA_MSPACMAN */
-    { 445, 441 }, /* CHARA_BLINKY */
-    { 467, 452 }, /* CHARA_WALUIGI */
-    { 488, 473 } /* CHARA_MAMETCH */
+    { SE_VOICE_MARIO + 19, SE_VOICE_MARIO + 4 },
+    { SE_VOICE_LUIGI + 19, SE_VOICE_LUIGI + 13 },
+    { SE_VOICE_WARIO + 11, SE_VOICE_WARIO + 13 },
+    { SE_VOICE_PEACH + 19, SE_VOICE_PEACH + 15 },
+    { SE_VOICE_BOWSER + 19, SE_VOICE_BOWSER + 4 },
+    { SE_VOICE_TOAD + 19, SE_VOICE_TOAD + 17 },
+    { SE_VOICE_DK + 19, SE_VOICE_DK + 3 },
+    { SE_VOICE_YOSHI + 19, SE_VOICE_YOSHI + 4 },
+    { SE_VOICE_PACMAN + 19, SE_VOICE_PACMAN + 13 },
+    { SE_VOICE_MSPACMAN + 19, SE_VOICE_MSPACMAN + 15 },
+    { SE_VOICE_BLINKY + 19, SE_VOICE_BLINKY + 15 },
+    { SE_VOICE_WALUIGI + 19, SE_VOICE_WALUIGI + 4 },
+    { SE_VOICE_MAMETCH + 19, SE_VOICE_MAMETCH + 4 }
 };
 
 static void PlayFinishSounds(int character, int won) {

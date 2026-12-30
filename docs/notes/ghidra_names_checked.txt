@@ -83,7 +83,7 @@ HeartCompoundItem_TickReleasePhase
 HeartCompoundItem_Update
 InitBGM
 InitRumbleController
-IsUraCourseFromSubMode
+IsUraRound
 IsValidResourceId
 ItemAliasTable_LookupSlotIndex
 ItemAlias_DestToSource
@@ -328,7 +328,7 @@ Jyugemu_ReverseFlag_Tick
 CreditMgr_DrawCoinCreditBanner
 CreditMgr_TryConfirmPlay
 CreditMgr_GetCoinCount
-CreditMgr_GetCoinsPerCredit
+CreditMgr_GetCoinsPerStart
 CreditMgr_GetCreditCount
 CreditMgr_SetActiveSlot
 CreditMgr_PollAcceptor

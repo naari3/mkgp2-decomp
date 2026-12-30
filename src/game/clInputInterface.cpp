@@ -11,7 +11,7 @@ float clInputInterface::GetSteering() {
     return 0.0f;
 }
 
-float clInputInterface::GetDefaultFloat() {
+float clInputInterface::GetSecondAxis() {
     return 0.0f;
 }
 

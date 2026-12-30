@@ -154,10 +154,10 @@ void clRsContinueTaskBT::Select() {
     if (timeLeft > 0.5f) {
         int c = CreditMgr_GetCoinCount(0);
         if (coins != c) {
-            if (coins < CreditMgr_GetCoinsPerCredit(-1)) {
+            if (coins < CreditMgr_GetCoinsPerStart(-1)) {
                 g_pcbCreditChanged = 1;
             }
-            if (coins == CreditMgr_GetCoinsPerCredit(-1) - 1) {
+            if (coins == CreditMgr_GetCoinsPerStart(-1) - 1) {
                 choice->Update(0, 0);
                 choice->Choose(0, 0);
                 CreditMgr_TryConfirmPlay(1);

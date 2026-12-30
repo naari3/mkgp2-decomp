@@ -14,6 +14,7 @@
  * in that order (generation: Show, FrameUpdate, Destroy, ~clFloatCounter,
  * Init, ~clCounterInterface). */
 #include <dolphin/gx/GXEnum.h>
+#include "game/SoundIds.h"
 #include "game/DegToRad.h"
 #include "game/HitMessageOverlay.h"
 #include "game/RaceSound.h"
@@ -33,8 +34,17 @@ extern "C" {
 /* Sound effect per character, the frame-update scale per name kind and the
  * camera photo resources (a local of Show). */
 extern const int g_hitCharaSE[11] = {
-    235, 256, 277, 298, 319, 341, 362, 383,
-    404, 425, 446
+    SE_VOICE_MARIO + 20,
+    SE_VOICE_LUIGI + 20,
+    SE_VOICE_WARIO + 20,
+    SE_VOICE_PEACH + 20,
+    SE_VOICE_BOWSER + 20,
+    SE_VOICE_TOAD + 20,
+    SE_VOICE_DK + 20,
+    SE_VOICE_YOSHI + 20,
+    SE_VOICE_PACMAN + 20,
+    SE_VOICE_MSPACMAN + 20,
+    SE_VOICE_BLINKY + 20
 };
 extern const float g_hitMessageScales[3] = {
     1.3f, 1.0f, 1.0f

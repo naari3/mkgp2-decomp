@@ -6,6 +6,7 @@
 #include "game/types/SpawnRow.h"
 #include "game/types/RankEntry.h"
 #include "game/types/CourseObject.h"
+#include "game/types/Vec.h"
 
 struct KartModelFiles;
 struct CharacterData;
@@ -20,7 +21,7 @@ struct SpawnRow *GetCourseItemBoxes(void);
 struct clCamera *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);
-float *GetFinishLineSegment(void);
+Vec *GetFinishLineSegment(void);
 void *GetDisplayContext(int);
 struct KartModelFiles *GetKartModelNameEntry(int chara, int kart = -1);
 int GetKartSlotCharId(int i);
@@ -57,7 +58,7 @@ void SetKartVariant(int);
 int PcbRole_PromoteToClientConfirmed(void);
 void SetLocalPcbRole(int role);
 void SetPlayerCarObject(struct clCarObject *p);
-void SetRaceResultLatestPtr(int rank);
+void SetRaceResultLatest(int result); /* a RACERESULT_* code or the rank in the result table */
 void SetRaceStartFlag(unsigned char v);
 void SetReverseRoundFlag(int v);
 void SetSyncTarget(int);

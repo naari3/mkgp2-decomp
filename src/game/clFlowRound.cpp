@@ -110,14 +110,13 @@ static int s_roundAnim[18] = {
     SPR_TAB_C_ROUNDIMG_NONSEL_LOOP, SPR_TAB_ROUNDIMG_NONSEL_LOOP, SPR_TAB_N_ROUNDIMG_NONSEL_LOOP
 };
 
-static short s_roundTitle[10] = {
+static short s_roundTitle[9] = {
     RES_ROUND_BANNER_YI, RES_ROUND_BANNER_MR, RES_ROUND_BANNER_DN, RES_ROUND_BANNER_DK, RES_ROUND_BANNER_WC,
-    RES_ROUND_BANNER_PC, RES_ROUND_BANNER_KP, RES_ROUND_BANNER_RB, 0, 0
+    RES_ROUND_BANNER_PC, RES_ROUND_BANNER_KP, RES_ROUND_BANNER_RB, 0
 };
-short g_cupRoundResRow[10] = {
-    -1, 1, 3, 4, 5, 6, 7, 0,
-    2, 0
-};
+/* By CupId: the cup's row of s_roundRes, s_roundTitle and g_cupBannerRes, which
+ * stand in the order of the cup select screen (YI, MR, DN, DK, ...). */
+short g_cupRoundResRow[9] = { -1, 1, 3, 4, 5, 6, 7, 0, 2 };
 short g_cupBannerRes[8] = {
     RES_CUP_LOGO_YI, RES_CUP_LOGO_MR, RES_CUP_LOGO_DN, RES_CUP_LOGO_DK, RES_CUP_LOGO_WC, RES_CUP_LOGO_PC,
     RES_CUP_LOGO_KP, RES_CUP_LOGO_RB

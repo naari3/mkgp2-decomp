@@ -50,7 +50,7 @@ clCGameDemoRB::clCGameDemoRB() {
     visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
     joint = map->ResolveJointByName(g_challengeDemoRLPlayerJoint);
     ProcessSystemTick(0);
-    if (IsUraCourseFromSubMode() == 0) {
+    if (IsUraRound() == 0) {
         obj = new clNormal3D(g_roboMarioBFile, 0);
     } else {
         obj = new clNormal3D(g_roboMarioWFile, 0);

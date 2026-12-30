@@ -220,7 +220,7 @@ int PathManager::UpdateAll()
     PathEntry *own;
     float u[3], t;
 
-    float *finish = GetFinishLineSegment();
+    Vec *finish = GetFinishLineSegment();
     if (!cursor.HasPathLoaded()) return -1;
     if (g_gameMode == GAMEMODE_VS) {
         for (count = 0; count < PATH_KARTS; count++) {
@@ -310,8 +310,8 @@ int PathManager::UpdateAll()
         if (g_gameMode == GAMEMODE_VS && !g_isCommHost) {
             if (e->lap != CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
         } else if (e->maxProgress > cursor.GetTotalCount()-10 && e->crossedEnd == 1) {
-            if (Math_Segment2DIntersect(e->previous[0], e->previous[2], *e->px, *e->pz, finish[0],
-                                        finish[2], finish[3], finish[5], &t, u) == 1)
+            if (Math_Segment2DIntersect(e->previous[0], e->previous[2], *e->px, *e->pz, finish[0].x,
+                                        finish[0].z, finish[1].x, finish[1].z, &t, u) == 1)
                 crossed = 1;
         }
         if (crossed) {

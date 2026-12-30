@@ -309,7 +309,7 @@ struct KartDriver {
 
     void GrantItemIfBounded(int id, unsigned char force);
     int CancelItem();
-    float GetBoostFxSizeFactor() const;
+    float GetKartSizeFactor() const;
     float GetItemSizeFactor();
     float GetFxSizeFactor() const;
     float GetVfxBindHeightOffset() const;

@@ -266,7 +266,7 @@ inline void ChoicePanel::RefreshLayout() {
 inline void ChoicePanel::UpdateCredits() {
     if (state < STATE_START_CONFIRM && creditOn == 1) {
         int needed = CreditMgr_GetCoinsNeeded(creditMgr);
-        bool unavailable = needed <= 0 || CreditMgr_GetCoinsPerCredit(creditMgr) == -1;
+        bool unavailable = needed <= 0 || CreditMgr_GetCoinsPerStart(creditMgr) == -1;
         if (!unavailable && credits != needed) {
             credits = needed;
             if (!isEnglishVersion()) {

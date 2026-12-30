@@ -130,8 +130,10 @@ AnimEntry g_inkDripAnimB[6] = {
     { ANIMTRACK_END, 0 }
 };
 
-const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF,
-    0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
+const unsigned char g_particleBurstColors[6][3] = {
+    { 0xFF, 0xFF, 0xFF }, { 0xFF, 0x00, 0x00 }, { 0x00, 0xFF, 0x00 },
+    { 0x00, 0x00, 0xFF }, { 0xFF, 0xFF, 0x00 }, { 0xFF, 0x00, 0xFF }
+};
 
 /* state.h leaves it out: the GX enum header does not go with every unit that
  * includes state.h (clCSSceneTest.cpp). */
@@ -493,7 +495,7 @@ void Effect_ParticleBurst_Draw(void *arg) {
             x = 0.0021f * (p->x - 320.0f);
             y = -0.0021f * (p->y - 240.0f);
             z = p->z - 1.0f;
-            const unsigned char *color = ((const unsigned char(*)[3])g_particleBurstColors)[i % 6];
+            const unsigned char *color = g_particleBurstColors[i % 6];
             int red = color[0];
             int green = color[1];
             int blue = color[2];

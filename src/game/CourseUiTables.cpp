@@ -2,7 +2,7 @@
  * round labels, course name sprites and the record cursor's x position. */
 #include "game/GameIds.h"
 #include "game/CourseUiTables.h"
-const short g_courseBgImages[17][8][2] = {
+const short g_courseBgImages[CUP_COUNT][8][2] = {
     {
         { RES_BG_MR_1A, RES_BG_MR_1B }, { RES_BG_MR_2A, RES_BG_MR_2B }, { RES_BG_MR_3A, RES_BG_MR_3B },
         { RES_BG_MR_4A, RES_BG_MR_4B }, { RES_BG_MR_1A, RES_BG_MR_1B }, { RES_BG_MR_5A, RES_BG_MR_5B },
@@ -57,9 +57,9 @@ const short g_courseBgImages[17][8][2] = {
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } }, /* CUP_YI_CHALLENGE */
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } } /* CUP_DN_CHALLENGE */
 };
-const short g_cupNameSprites[18] = {
+const short g_cupNameSprites[CUP_COUNT] = {
     RES_CUP_NAME_YI, RES_CUP_NAME_MR, RES_CUP_NAME_DK, RES_CUP_NAME_WC, RES_CUP_NAME_PC, RES_CUP_NAME_KP,
-    RES_CUP_NAME_RB, RES_CUP_NAME_YI, RES_CUP_NAME_DN, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    RES_CUP_NAME_RB, RES_CUP_NAME_YI, RES_CUP_NAME_DN, 0, 0, 0, 0, 0, 0, 0, 0
 };
 const short g_roundLabelAnimIds[8] = {
     RES_ROUND_DIGIT_1, RES_ROUND_DIGIT_1 + 1, RES_ROUND_DIGIT_1 + 2, RES_ROUND_DIGIT_1 + 3,

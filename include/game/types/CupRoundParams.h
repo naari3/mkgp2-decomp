@@ -6,7 +6,7 @@
  * passes to SetCourseParams (longRound, variant, reverse). unused6 is never
  * read. */
 struct CupRoundParams {
-    short course;
+    short longRound;
     short variant;
     short reverse;
     short unused6;
