@@ -5,7 +5,7 @@
 
 struct ItemSuppressionEntry {
     KartCond cond;
-    int remainingLaps; /* laps left + 1, -1 for any */
+    int lap;           /* the lap, counted from 1; -1 for any */
     int minWaypoint;   /* the waypoint index range */
     int maxWaypoint;
 };

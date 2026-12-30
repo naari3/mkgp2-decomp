@@ -69,7 +69,7 @@ extern ItemSuppressionEntry g_itemSuppressionTable[];
 
 /* Lap speed bonus rules and their shared AI parameter pool. */
 struct AILapRule {
-    signed char cc, round, kart, remainingLaps;
+    signed char cc, round, kart, lap; /* lap counts from 1; -1 = any */
     int minWaypoint; /* the waypoint index range the rule covers */
     int maxWaypoint;
     signed char excludedRank;
@@ -4088,16 +4088,16 @@ float EnemyStartDash_GetSpeed(int idx) {
  * converted at the call, which makes that copy read the bonus through an
  * index with the member offset added (`addi; lfsx`), as the target does. */
 /* The first row of a lap-bonus table (ended by cc -100) that matches; writes
- * its bonus and returns 1. remainingLaps and excludedRank are stored one too high. */
+ * its bonus and returns 1. lap and excludedRank count from 1, lapsDone and rank from 0. */
 static unsigned char FindBonus(signed char cc, const AILapRule *const table, signed char round,
-                                     int kart, signed char laps, int waypoint, signed char rank, float *bonus) {
+                                     int kart, signed char lapsDone, int waypoint, signed char rank, float *bonus) {
     int i = 0;
     for (; table[i].cc != -100; ++i) {
         const AILapRule *p = &table[i];
         if ((p->cc == -1 || cc == p->cc) &&
             (p->round == -1 || round == p->round) &&
             (p->kart == -1 || kart == -1 || kart == p->kart) &&
-            (p->remainingLaps == -1 || laps == p->remainingLaps - 1) &&
+            (p->lap == -1 || lapsDone == p->lap - 1) &&
             p->minWaypoint <= waypoint && p->maxWaypoint >= waypoint &&
             (p->excludedRank == -1 || rank != p->excludedRank - 1)) {
             *bonus = table[i].bonus;
@@ -4111,14 +4111,14 @@ static unsigned char FindBonus(signed char cc, const AILapRule *const table, sig
  * (docs/regalloc_patterns.md section 134). `course` is a block local each
  * time: with `cup - 1` written inside the subscript the constant is folded
  * into the load displacement. */
-/* The speed bonus of a computer kart from its laps left, its waypoint index
+/* The speed bonus of a computer kart from the laps it has done, its waypoint index
  * (rows give a min / max) and rank. GP looks in the course's table, then the round's
  * fallback; the other modes in the common table, then the class's. Cups past 9
  * (the challenge cups) use the table of cup - 9; set 0 is used while
  * g_raceCounter is 0. */
-float AI_CalcLapSpeedBonus(int kart, int lapsArg, int waypoint, int rankArg) {
+float AI_CalcLapSpeedBonus(int kart, int lapsDoneArg, int waypoint, int rankArg) {
     signed char rank = rankArg;
-    signed char laps = lapsArg;
+    signed char lapsDone = lapsDoneArg;
     int variant;
     int cup;
     signed char round = g_roundIndex;
@@ -4129,24 +4129,24 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int waypoint, int rankArg) {
     float bonus = 0.0f;
     if (g_gameMode == GAMEMODE_GP) {
         int course = cup - 1;
-        if (!FindBonus(g_ccClass, kAILapBonusRuleTable_RaceCourse[variant][course], round, kart, laps, waypoint, rank, &bonus)) {
+        if (!FindBonus(g_ccClass, kAILapBonusRuleTable_RaceCourse[variant][course], round, kart, lapsDone, waypoint, rank, &bonus)) {
             int course = cup - 1;
-            FindBonus(g_ccClass, kAILapBonusRuleTable_RaceFallback[variant][course][round], round, kart, laps, waypoint, rank, &bonus);
+            FindBonus(g_ccClass, kAILapBonusRuleTable_RaceFallback[variant][course][round], round, kart, lapsDone, waypoint, rank, &bonus);
         }
-    } else if (!FindBonus(g_ccClass, kAILapBonusRules_NonRaceCommon, round, kart, laps, waypoint, rank, &bonus)) {
+    } else if (!FindBonus(g_ccClass, kAILapBonusRules_NonRaceCommon, round, kart, lapsDone, waypoint, rank, &bonus)) {
         int course = cup - 1;
-        FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, laps, waypoint, rank, &bonus);
+        FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, lapsDone, waypoint, rank, &bonus);
     }
     return bonus;
 }
 
-/* 0 when a rule forbids this kart to use items now (its laps left, the
- * row's value being one too high, -1 for any, and its waypoint index in the
- * row's range); 1 otherwise. */
-unsigned char AI_CheckItemSuppression(int kart, int laps, int waypoint) {
+/* 0 when a rule forbids this kart to use items now (the lap it is on,
+ * which the row counts from 1 and lapsDone from 0, -1 for any, and its
+ * waypoint index in the row's range); 1 otherwise. */
+unsigned char AI_CheckItemSuppression(int kart, int lapsDone, int waypoint) {
     for (int i = 0; i < g_itemSuppressionCount; i++) {
         if (KartCond_Matches(g_itemSuppressionTable[i].cond, kart)) {
-            if (g_itemSuppressionTable[i].remainingLaps == -1 || laps == g_itemSuppressionTable[i].remainingLaps - 1) {
+            if (g_itemSuppressionTable[i].lap == -1 || lapsDone == g_itemSuppressionTable[i].lap - 1) {
                 if (g_itemSuppressionTable[i].minWaypoint <= waypoint && waypoint <= g_itemSuppressionTable[i].maxWaypoint) {
                     return 0;
                 }

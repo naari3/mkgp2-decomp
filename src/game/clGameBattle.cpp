@@ -852,7 +852,7 @@ int clGameBattle::Update()
         if (g_isCommHost == 1) {
             slot->rouletteResult = g_itemSelects[i]->result;
         }
-        if (send != 0 && send->choice.bytes.phase < LINKPHASE_FINAL_LAP && g_carObjects[i]->GetDriver()->lap == 1) {
+        if (send != 0 && send->choice.bytes.phase < LINKPHASE_FINAL_LAP && g_carObjects[i]->GetDriver()->lapsLeft == 1) {
             send->choice.bytes.phase = LINKPHASE_FINAL_LAP;
         }
     }

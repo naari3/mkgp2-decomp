@@ -57,7 +57,7 @@ PathFollower::~PathFollower() {}
 
 /* GP only: picks the racing line a CPU kart follows. A course rule can
  * force a path while its condition holds (behind or ahead of the player,
- * first, second-to-last or final lap); otherwise the path is the one for the
+ * first, second or final lap); otherwise the path is the one for the
  * kart's current rank. After a switch it waits g_pathFollowerCooldown frames.
  * A rule that stops holding only clears the mode; the rank path comes back
  * on the next frame. */
@@ -89,20 +89,20 @@ void PathFollower::Update() {
             rank = -1;
         }
         return;
-    case RULE_FINAL_LAP:
-        if (g_totalLaps - driver->lap != 0) {
-            mode = RULE_NONE;
-            rank = -1;
-        }
-        return;
     case RULE_FIRST_LAP:
-        if (g_totalLaps - 1 != g_totalLaps - driver->lap) {
+        if (g_totalLaps - driver->lapsLeft != 0) {
             mode = RULE_NONE;
             rank = -1;
         }
         return;
-    case RULE_SECOND_TO_LAST_LAP:
-        if (g_totalLaps - driver->lap != 1) {
+    case RULE_FINAL_LAP:
+        if (g_totalLaps - 1 != g_totalLaps - driver->lapsLeft) {
+            mode = RULE_NONE;
+            rank = -1;
+        }
+        return;
+    case RULE_SECOND_LAP:
+        if (g_totalLaps - driver->lapsLeft != 1) {
             mode = RULE_NONE;
             rank = -1;
         }
@@ -129,17 +129,8 @@ void PathFollower::Update() {
                 return;
             }
             break;
-        case RULE_FINAL_LAP:
-            if (g_totalLaps - driver->lap == 0) {
-                mode = RULE_FINAL_LAP;
-                path = PathRule_GetPath(candidate);
-                ResetFollower();
-                cooldown = g_pathFollowerCooldown;
-                return;
-            }
-            break;
         case RULE_FIRST_LAP:
-            if (g_totalLaps - 1 == g_totalLaps - driver->lap) {
+            if (g_totalLaps - driver->lapsLeft == 0) {
                 mode = RULE_FIRST_LAP;
                 path = PathRule_GetPath(candidate);
                 ResetFollower();
@@ -147,9 +138,18 @@ void PathFollower::Update() {
                 return;
             }
             break;
-        case RULE_SECOND_TO_LAST_LAP:
-            if (g_totalLaps - driver->lap == 1) {
-                mode = RULE_SECOND_TO_LAST_LAP;
+        case RULE_FINAL_LAP:
+            if (g_totalLaps - 1 == g_totalLaps - driver->lapsLeft) {
+                mode = RULE_FINAL_LAP;
+                path = PathRule_GetPath(candidate);
+                ResetFollower();
+                cooldown = g_pathFollowerCooldown;
+                return;
+            }
+            break;
+        case RULE_SECOND_LAP:
+            if (g_totalLaps - driver->lapsLeft == 1) {
+                mode = RULE_SECOND_LAP;
                 path = PathRule_GetPath(candidate);
                 ResetFollower();
                 cooldown = g_pathFollowerCooldown;

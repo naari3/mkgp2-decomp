@@ -454,7 +454,7 @@ void KartDriver::Init()
     itemKind = ITEMTARGET_NONE;
     finished = 0;
     SetParticipantIndex(-1);
-    lap = 999;
+    lapsLeft = 999;
     rankFixed = 0;
     rank = 0;
     raceSlot = 0;
@@ -2204,7 +2204,7 @@ float KartDriver::GetVelocityMagnitude() {
 
 /* The laps still to go (never below 0). */
 void KartDriver::SetRemainingLaps(int laps) {
-    lap = (laps < 0) ? 0 : laps;
+    lapsLeft = (laps < 0) ? 0 : laps;
 }
 
 /* Adds the driver to the ranking once; later calls return the same rank. */

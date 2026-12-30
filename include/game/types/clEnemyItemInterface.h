@@ -16,7 +16,7 @@ public:
     virtual bool CanUse() = 0;
     virtual int IsEnabled() = 0;
     KartDriver *kart;
-    int visual, kartId, characterId; /* the KartVisual pointer, kart id and character id clEnemyThink passes */
+    int visual, kartId, unusedFlag; /* the KartVisual pointer, the kart id, and clEnemyThink's flag (0 from every caller; never read) */
     int selfId, targetId, pendingItem, state, cooldown, grantedItem;
     inline clEnemyItemInterface(unsigned int, int, int, int);
 };

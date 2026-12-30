@@ -26,7 +26,7 @@ struct KartDriver;
 struct ItemEffectBus;
 class clEnemyThink : public clItemBoxResponder, clHitReaction {
 public:
-    clEnemyThink(int chara, int id, int character, int slot);
+    clEnemyThink(int chara, int id, int flag, int slot);
     virtual int Respond(float *x, float *y, float *z);
     virtual ~clEnemyThink();
     virtual unsigned char ApplyIncomingItem(ItemObject *item, int id);
@@ -69,7 +69,8 @@ public:
     Vec3c previous;                  /* 0x3C */
     float matrix[3][4];                   /* 0x48 */
     PathManager *path;                    /* 0x78 */
-    int pathId, kartId, characterId;
+    int pathId, kartId;
+    int unusedFlag; /* flag % 10: the manager's flag, 0 from all three callers; never read */
     int slot;                             /* 0x88: the kart slot again (clEnemyThinkBox passes i twice) */
     float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
     unsigned char itemBoxHit;                 /* 0x94: set when an item box hits */

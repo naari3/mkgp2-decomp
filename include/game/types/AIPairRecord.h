@@ -17,7 +17,7 @@ enum {
 };
 
 struct AIPairRecord {
-    /* 0x00 */ int kartId;
+    /* 0x00 */ int pathId;  /* the kart's path id (PathManager), -1 = none; nothing reads it */
     /* 0x04 */ struct KartDriver *driver;
     /* 0x08 */ int rankDifference;  /* this kart's rank minus the player's: < 0 ahead (catch-up eases off) */
     /* 0x0C */ int waypoint;

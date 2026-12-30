@@ -150,7 +150,7 @@ clEnemyThinkBoxInterface *ThinkBox_Create() {
 static void ResetPairRecords()
 {
     for (int i = 0; i < 8; i++) {
-        g_aiPairRecords[i].kartId = -1;
+        g_aiPairRecords[i].pathId = -1;
         g_aiPairRecords[i].driver = 0;
         g_aiPairRecords[i].rankDifference = 0;
         g_aiPairRecords[i].waypoint = 0;
@@ -183,7 +183,7 @@ static void InitializeSlot(int i, int flag) {
         if (g_pathSystem && !g_enemyThinks[i]) {
             clEnemyThink *ctrl = new clEnemyThink(character, i, flag, i);
             g_enemyThinks[i] = ctrl;
-            g_aiPairRecords[i].kartId = ctrl->GetPathId();
+            g_aiPairRecords[i].pathId = ctrl->GetPathId();
             g_aiPairRecords[i].driver = ctrl->GetDriver();
             if (g_gameMode == GAMEMODE_GP) {
                 if (GetSlotTuning(i)->avoidMode == 1)
@@ -195,13 +195,15 @@ static void InitializeSlot(int i, int flag) {
             ctrl->PickStartDash();
         }
     } else if (driver >= 0 && driver <= 3) {
-        g_aiPairRecords[i].driver = CarObjects_FindBySlot(driver, &g_aiPairRecords[i].kartId);
+        g_aiPairRecords[i].driver = CarObjects_FindBySlot(driver, &g_aiPairRecords[i].pathId);
     }
     g_aiPairRecords[i].paceState = AI_PACE_FREE;
     g_aiPairRecords[i].paceTimer = -1;
 }
 
-/* No computer karts in time attack: then nothing is loaded and box stays empty. */
+/* No computer karts in time attack: then nothing is loaded and box stays
+ * empty. flag (0 from all three callers) is passed to every clEnemyThink,
+ * which only stores it. */
 clEnemyThinkManager::clEnemyThinkManager(PathManager *path, clObjCollChecker *coll, int flag) {
     g_pseudoRandomCounter = 0;
     g_pathSystem = path;
@@ -411,13 +413,13 @@ static void FrameFindRank(int &index, int rank, KartDriver *&driver, AIPairRecor
     }
 }
 
-/* Both karts' progress as waypoint + (total laps - lap) * waypoints per lap. */
+/* Both karts' progress as waypoint + laps done * waypoints per lap. */
 static void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *rival,
     AIPairRecord *record, int &playerProgress, int &rivalProgress) {
     int count = g_pathSystem->cursor.GetTotalCount();
-    int playerLap = player->lap;
+    int playerLap = player->lapsLeft;
     int total = g_totalLaps;
-    int rivalLap = rival->lap;
+    int rivalLap = rival->lapsLeft;
     playerProgress = waypoint;
     int playerRemaining = total - playerLap;
     rivalProgress = record->waypoint;
@@ -625,12 +627,12 @@ static void SetInitialSpeed(int kart) {
     ctrl->SetSpeed(min, max);
 }
 
-/* The speed bonus for the laps left, the waypoint and the rank. */
+/* The speed bonus for the laps done, the waypoint and the rank. */
 inline float clEnemyThink::LapBonus(int kart) {
-    int lap;
+    int lapsLeft;
     int rank = GetDriver()->rank;
-    lap = GetDriver()->lap;
-    return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, GetWaypointIndex(), rank);
+    lapsLeft = GetDriver()->lapsLeft;
+    return AI_CalcLapSpeedBonus(kart, g_totalLaps - lapsLeft, GetWaypointIndex(), rank);
 }
 
 inline float clEnemyThinkBoxInterface::DistanceBonus(clEnemyThink *ctrl, int kart) {
@@ -848,15 +850,15 @@ static void Decrement(int timer, int &result) {
 /* Whether a GP computer kart uses its item now: when its item timer has run
  * out (any target), or when the last player kart is in the item's reach and the
  * rank's chance roll succeeds (a failed roll waits 120 frames). Nothing while
- * a rule (laps left, waypoint index) forbids items or after a hit. Item
+ * a rule (lap, waypoint index) forbids items or after a hit. Item
  * categories 1-4 are used on the kart itself. */
 void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int rank;
-    int laps = g_totalLaps - ctrl->GetDriver()->lap;
+    int lapsDone = g_totalLaps - ctrl->GetDriver()->lapsLeft;
     int waypoint = ctrl->GetWaypointIndex();
     rank = ctrl->GetDriver()->rank;
-    if (!AI_CheckItemSuppression(kart, laps, waypoint)) return;
+    if (!AI_CheckItemSuppression(kart, lapsDone, waypoint)) return;
     int hitTimer;
     Decrement(ctrl->hitTimer, hitTimer);
     ctrl->hitTimer = hitTimer;
@@ -1108,12 +1110,12 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
         Decrement(ctrl->itemTimer, timer);
         ctrl->itemTimer = timer;
         if (decisionValue <= 0) {
-            int laps = g_totalLaps - ctrl->GetDriver()->lap;
+            int lapsDone = g_totalLaps - ctrl->GetDriver()->lapsLeft;
             int waypoint = ctrl->GetWaypointIndex();
             decisionValue = ctrl->GetDriver()->rank;
             int use = 0;
             KartDriver *target = ctrl->GetDriver();
-            if (AI_CheckItemSuppression(kart, laps, waypoint)) {
+            if (AI_CheckItemSuppression(kart, lapsDone, waypoint)) {
                 if (timer <= 0)
                     use = 1;
                 else if (record->nearestDriver) {

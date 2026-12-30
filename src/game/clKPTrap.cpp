@@ -166,7 +166,7 @@ void clKPTrap::Update() {
         if (e->state == GROW_WAIT && e->trigger) {
             for (int k = 0; k < 8; k++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(k);
-                if (kart && kart->lap < g_totalLaps) {
+                if (kart && kart->lapsLeft < g_totalLaps) {
                     Vec p;
                     KartDriver_ReadPosition(kart, &p);
                     if (e->trigger->Contains(&p)) {

@@ -67,9 +67,9 @@ float g_enemyType2SteerGain = DegToRad(5.0f);
 }
 
 /* A computer kart's driving state, standing on the ground at kart's start
- * position and facing the course's start yaw. A character out of 0..9
- * counts as 0. */
-clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,int kart,int pathIndex,int character) {
+ * position and facing the course's start yaw. flag is clEnemyThink's (always 0)
+ * and is only stored. */
+clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,int kart,int pathIndex,int flag) {
     path.reset(new PathFollower(owner,kart));
     this->owner = owner;
     this->visual = visual;
@@ -100,10 +100,10 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     unused12C.Set(0.0f,0.0f,0.0f);
     spinLift.Set(0.0f,0.0f,0.0f);
     spinFall.Set(0.0f,0.0f,0.0f);
-    if (character < 0 || character >= 10)
-        characterId = 0;
+    if (flag < 0 || flag >= 10)
+        unusedFlag = 0;
     else
-        characterId = character;
+        unusedFlag = flag;
     GetStartPosition(kartId,&position.x,&position.y,&position.z);
     Vec ground = {0.0f, 0.0f, 0.0f};
     ground.x = position.x;
@@ -1301,8 +1301,8 @@ int clEnemyRunInterface::GetWaypointIndex() const {
     return -1;
 }
 
-clEnemyRunType1::clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character)
-    : clEnemyRunInterface(owner, visual, kart, pathIndex, character) {}
+clEnemyRunType1::clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int flag)
+    : clEnemyRunInterface(owner, visual, kart, pathIndex, flag) {}
 
 float clEnemyRunType1::CalcSteering(float scale) {
     int round = g_roundIndex;
@@ -1320,8 +1320,8 @@ float clEnemyRunType1::CalcSteering(float scale) {
     return result;
 }
 
-clEnemyRunType2::clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character)
-    : clEnemyRunInterface(owner, visual, kart, pathIndex, character) {}
+clEnemyRunType2::clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int flag)
+    : clEnemyRunInterface(owner, visual, kart, pathIndex, flag) {}
 
 float clEnemyRunType2::CalcSteering(float input) {
     int round = g_roundIndex;

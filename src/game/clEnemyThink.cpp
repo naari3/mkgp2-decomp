@@ -72,7 +72,7 @@ float g_enemyThinkTurnAngle = DegToRad(6.5f);
 /* 0x801E83C8, 0x801E81D8. Under -sym on the weak ~clEnemyItemInterface and
  * the std::auto_ptr destructors are their headers' .text, after this file's
  * (rtti_classes.md, "clEnemyThink"). */
-clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
+clEnemyThink::clEnemyThink(int chara, int id, int flag, int slot)
     : clItemBoxResponder(&position.x), clHitReaction() {
     driver.reset(new KartDriver(6, chara, matrix, id, 0, 0));
     visual.reset(new KartVisual(0, driver.get(), 0.0f, 0.0f, chara, 0, 0.0f));
@@ -85,7 +85,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     path = g_pathSystem;
     pathId = -1;
     kartId = id;
-    characterId = character % 10;
+    unusedFlag = flag % 10;
     this->slot = slot;
     SetTargetSpeed(0.0f, 0.0f);
     itemBoxHit = 0;
@@ -126,12 +126,12 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     int cup = g_cupId;
     KartTuningEntry *tuning = GetEnemyParam()->GetKartTuningEntry(cup, round, id);
     if (tuning->runType % 2 == 1) {
-        run.reset(new clEnemyRunType2(driver.get(), visual.get(), kartId, pathId, characterId));
+        run.reset(new clEnemyRunType2(driver.get(), visual.get(), kartId, pathId, unusedFlag));
     } else {
-        run.reset(new clEnemyRunType1(driver.get(), visual.get(), kartId, pathId, characterId));
+        run.reset(new clEnemyRunType1(driver.get(), visual.get(), kartId, pathId, unusedFlag));
     }
     if (IsTimerModeEnabled() == 1) {
-        item.reset(new clEnemyItemDegu(driver.get(), visual.get(), kartId, characterId));
+        item.reset(new clEnemyItemDegu(driver.get(), visual.get(), kartId, unusedFlag));
     }
 }
 

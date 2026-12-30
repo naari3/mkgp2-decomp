@@ -21,14 +21,15 @@ struct Matrix44;
 struct RivalAvoidanceCandidate;
 class clEnemyRunInterface {
 public:
-    clEnemyRunInterface(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
+    clEnemyRunInterface(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int flag);
     virtual ~clEnemyRunInterface();
     virtual float CalcSteering(float input);
 
     std::auto_ptr<PathFollower> path;
     KartDriver *owner;
     KartVisual *visual;
-    int kartId,pathId,characterId;
+    int kartId,pathId;
+    int unusedFlag; /* clEnemyThink's flag, 0 from every caller; never read */
     Vec corners[4];             /* 0x1C: ground probe points (clEnemyRunInterface::AlignToGround) */
     Vec3c position,previous;
     unsigned char driving;  /* 0 while a hit posture holds the kart: no movement or pushes */
@@ -111,14 +112,14 @@ public:
 
 class clEnemyRunType1 : public clEnemyRunInterface {
 public:
-    clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
+    clEnemyRunType1(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int flag);
     virtual ~clEnemyRunType1() {}
     virtual float CalcSteering(float input);
 };
 
 class clEnemyRunType2 : public clEnemyRunInterface {
 public:
-    clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
+    clEnemyRunType2(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int flag);
     virtual ~clEnemyRunType2();
     virtual float CalcSteering(float input);
 };
