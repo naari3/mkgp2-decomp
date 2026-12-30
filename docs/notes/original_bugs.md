@@ -103,6 +103,7 @@ last section.
 | `DrawEffect::Kakukaku_FollowItem` | DrawEffectSmokeFx.cpp | The two glows of the kart part items get a rising, swelling motion and an alpha worked out for them, and then their alpha is set to 0 whatever it was. Only the smoke is ever seen. | asm |
 | `DrawEffect::Kakukaku_FollowItem` | DrawEffectSmokeFx.cpp | For the effects at the rear wheels (variant 0) the factor for how far the smoke is moved toward the camera is never set: it is whatever f28 held in the caller. | asm |
 | `KartFx_LandSmoke_Update` | DrawEffectKartFx.cpp | `(!outer * (size * random)) ? 0.4f : 0.45f`: the brackets are missing, so the size given to each puff of a landing (0.5, 1 or 1.6, dealt out at random by `DispatchLandingFx`) and its random factor only decide between two constants. All puffs of a ring are the same size. | asm |
+| `TextManager::ApplyAlign` | TextRenderer_Draw.cpp | Measures every glyph a full cell wide (`fadds f31, f31, f1` for each, no test), but TextRenderer::Draw advances the normal font's one-byte glyphs by the narrow cell (12 of 16 pixels in Japanese, 10 of 12 in English). Centred or right-aligned text with one-byte characters (numbers, Latin letters) therefore sits too far left: by 2 pixels (Japanese) or 1 pixel (English) per such character before the last, when centred. Only the last glyph is measured by its own width. | asm |
 
 ## Reads and writes outside an array
 
