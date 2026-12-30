@@ -217,12 +217,6 @@ inline void Coin::StartHoming() {
     }
 }
 
-/* One frame of the course's coins. First each kart (with fewer than 99
- * coins) picks up the idle coins within 24 units, or within 240 units with
- * the coin magnet bit set, which sends them homing instead. Then every coin
- * steps its state: waiting to respawn (at most one coin starts rising every
- * 5 frames), rising for 30 frames, bobbing while idle, flying to its owner
- * when collected, and the dropped coins' wait and fall. */
 /* Back in its row after the respawn wait, one coin every 5 frames. */
 inline void Coin::WaitRespawn() {
     if (timer > 0.0f) {
@@ -305,7 +299,8 @@ inline void Coin::AgeSparks() {
  * picks up the idle coins within 24 units (240 with the magnet, which makes
  * them home in); then every coin takes its state's step: the respawn wait,
  * rising, the idle bob, collecting (counts the coin, plays its sound, rises
- * over the kart with sparkles), homing and dropping. */
+ * over the kart with sparkles), homing and dropping (at most one coin
+ * starts rising every 5 frames, and rises for 30). */
 void CoinSystem_UpdateAll() {
     Coin *c;
     /* a is shared by the pickup loop (the range) and the switch cases (a
@@ -335,7 +330,7 @@ void CoinSystem_UpdateAll() {
             toKart.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
             /* Through the getter the pointer stays a late temp, so the
-             * sparkle pointer in case 3 reuses its saved register. */
+             * sparkle pointer in the COIN_COLLECT case reuses its saved register. */
             ItemEffectBus *flags = kart->GetItemBus();
             if (flags->HasFlag(ITEMFX_MAGNET)) {
                 a = 57600.0f;
