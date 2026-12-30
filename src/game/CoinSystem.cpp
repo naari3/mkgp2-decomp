@@ -288,6 +288,19 @@ inline void Coin::CountForOwner() {
     }
 }
 
+/* The sparks of a coin being collected: each live one falls 2 a frame and
+ * dies after 10. */
+inline void Coin::AgeSparks() {
+    for (int i = 0; i < COIN_SPARKS; i++) {
+        if (sparks[i].life >= 0.0f) {
+            sparks[i].offset.y -= 2.0f;
+            if ((sparks[i].life += 1.0f) > 10.0f) {
+                sparks[i].life = -1.0f;
+            }
+        }
+    }
+}
+
 /* One frame of the course coins. Each race kart with fewer than 99 coins
  * picks up the idle coins within 24 units (240 with the magnet, which makes
  * them home in); then every coin takes its state's step: the respawn wait,
@@ -379,14 +392,7 @@ void CoinSystem_UpdateAll() {
             c->cur.y = 20.0f * b + (10.0f + c->owner->GetKartRootMtx()[1][3]);
             c->cur.z = c->owner->GetKartRootMtx()[2][3];
             c->scale = 1.0f - b;
-            for (int i = 0; i < COIN_SPARKS; i++) {
-                if (c->sparks[i].life >= 0.0f) {
-                    c->sparks[i].offset.y -= 2.0f;
-                    if ((c->sparks[i].life += 1.0f) > 10.0f) {
-                        c->sparks[i].life = -1.0f;
-                    }
-                }
-            }
+            c->AgeSparks();
             if (((int)c->timer & 3) == 0) {
                 for (int i = 0; i < COIN_SPARKS; i++) {
                     if (c->sparks[i].life < 0.0f) {
