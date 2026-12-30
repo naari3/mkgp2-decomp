@@ -1577,6 +1577,12 @@ inline void KartDriver::PlayJumpAnim(int anim) {
                  g_kartAnimJumpFrameEnd);
 }
 
+/* The surprised animations. */
+inline void KartDriver::PlaySurpriseAnim(int anim, float frameEnd) {
+    SetAnimState(anim, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut,
+                 frameEnd);
+}
+
 /* The driver uses `item`: the animation once, blending out from frameEnd. */
 inline void KartDriver::PlayItemAnim(int anim, ItemClassRow *item, float frameEnd) {
     SetAnimState(anim, item, 0, 1.0f, 0.1f, 0.1f, frameEnd);
@@ -1647,13 +1653,13 @@ int KartDriver::SurpriseB() {
         return 0;
     }
     if (holdPose == HOLDPOSE_EMPTY) {
-        SetAnimState(KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
+        PlaySurpriseAnim(KARTANIM_SURPRISE, g_kartAnimSurpriseFrameEnd);
     } else if (holdPose == HOLDPOSE_FART) {
-        SetAnimState(KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
+        PlaySurpriseAnim(KARTANIM_FART_SURPRISE, g_kartAnimSurpriseFrameEnd);
     } else if (holdPose == HOLDPOSE_PICK) {
-        SetAnimState(KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
+        PlaySurpriseAnim(KARTANIM_PICK_SURPRISE, g_kartAnimSurpriseFrameEnd);
     } else {
-        SetAnimState(KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
+        PlaySurpriseAnim(KARTANIM_ITEM_SURPRISE, g_kartAnimSurpriseFrameEnd);
     }
     animFrame = 0.0f;
     wallHitTimer = 60;
@@ -1672,13 +1678,13 @@ int KartDriver::SurpriseA() {
         return 0;
     }
     if (holdPose == HOLDPOSE_EMPTY) {
-        SetAnimState(KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseFrameEnd);
+        PlaySurpriseAnim(KARTANIM_SURPRISE, 30.0f + g_kartAnimSurpriseFrameEnd);
     } else if (holdPose == HOLDPOSE_FART) {
-        SetAnimState(KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
+        PlaySurpriseAnim(KARTANIM_FART_SURPRISE, g_kartAnimSurpriseFrameEnd);
     } else if (holdPose == HOLDPOSE_PICK) {
-        SetAnimState(KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
+        PlaySurpriseAnim(KARTANIM_PICK_SURPRISE, g_kartAnimSurpriseFrameEnd);
     } else {
-        SetAnimState(KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseFrameEnd);
+        PlaySurpriseAnim(KARTANIM_ITEM_SURPRISE, 30.0f + g_kartAnimSurpriseFrameEnd);
     }
     animFrame = 30.0f;
     wallHitTimer = 60;

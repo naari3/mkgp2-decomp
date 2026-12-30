@@ -71,6 +71,7 @@ struct KPPlayerKart {
     void HideHand(HSD_JObj *hand);
     void DriveLean(int set);
     void StartAnim(int anim, const float &speed, const float &inStep, const float &outStep, const float &end);
+    void PlayJumpAnim(int anim);
 };
 
 typedef char KPPlayerKart_size_check[sizeof(KPPlayerKart) == 0x168 ? 1 : -1];

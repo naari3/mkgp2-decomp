@@ -92,6 +92,10 @@ inline void KPPlayerKart::StartAnim(int anim, const float &speed, const float &i
     frame = 0.0f;
 }
 
+inline void KPPlayerKart::PlayJumpAnim(int anim) {
+    StartAnim(anim, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+}
+
 int KPPlayerKart::AnimFireballHit() {
     StartAnim(KARTANIM_DAMAGE, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageFrameEnd);
     return 1;
@@ -104,13 +108,13 @@ int KPPlayerKart::AnimJump() {
         return 0;
     }
     if (animBase == 0) {
-        StartAnim(KARTANIM_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+        PlayJumpAnim(KARTANIM_JUMP);
     } else if (animBase == HOLDPOSE_FART) {
-        StartAnim(KARTANIM_FART_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+        PlayJumpAnim(KARTANIM_FART_JUMP);
     } else if (animBase == HOLDPOSE_PICK) {
-        StartAnim(KARTANIM_PICK_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+        PlayJumpAnim(KARTANIM_PICK_JUMP);
     } else {
-        StartAnim(KARTANIM_ITEM_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+        PlayJumpAnim(KARTANIM_ITEM_JUMP);
     }
     return 1;
 }
