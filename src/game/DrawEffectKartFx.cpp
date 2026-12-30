@@ -535,9 +535,9 @@ void KartFx_TipFire_Update(DrawEffect *self)
     self->HideInFirstPerson();
 }
 
-/* Grains (FXMODEL_CH_A_02_TUBU) from a muffler. Normal grains fly out
- * in a random cone and fall; the 0x190 variant flies toward the camera. The
- * sprite is rotated to face its screen-space velocity. */
+/* Grains (FXMODEL_CH_A_02_TUBU) from a muffler, flying out in a random
+ * cone and falling, or flying at the camera (grain.towardCamera). The sprite is
+ * rotated to face its screen-space velocity. */
 void KartFx_Tubu_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -1519,7 +1519,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
     self->HideInFirstPerson();
 }
 
-/* Mud (FXMODEL_DORO_L/_S) or, for the type-4 variant, water drops
+/* Mud (FXMODEL_DORO_L/_S) or, on splashing water, water drops
  * (FXMODEL_TIP_WATER1/2) thrown from a wheel joint. They burst out, slow
  * down, drop and fade. */
 void KartFx_MudOrWaterTip_Update(DrawEffect *self)
@@ -1950,8 +1950,8 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     }
 }
 
-/* The drift blur (FXMODEL_DRIFT_BLUR) under the front (variant 0) or rear
- * (variant 1) tire pair, trailing after the kart and kept on the ground.
+/* The drift blur (FXMODEL_DRIFT_BLUR) under the front (DRIFTBLUR_FRONT) or
+ * rear tire pair, trailing after the kart and kept on the ground.
  * Fades over five frames; per-character colours for original karts. */
 void KartFx_DriftBlur_Update(DrawEffect *self) {
     float offsetMatrix[4][4], root[4][4], matrix[4][4];
@@ -2925,8 +2925,8 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
     self->HideInFirstPerson();
 }
 
-/* The burst tire (FXMODEL_TIRE_CRASH) on the left (variant 0) or right
- * side when ITEMFX_PUNCTURE starts. */
+/* The burst tire (FXMODEL_TIRE_CRASH) on the left (DRAWFXSIDE_LEFT) or
+ * right side when ITEMFX_PUNCTURE starts. */
 void KartFx_TireCrash_Update(DrawEffect *self) {
     Vec position;
     Vec direction;
