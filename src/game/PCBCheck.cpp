@@ -271,7 +271,7 @@ static void PCBComm_UpdateSync(void)
         if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) != 0 &&
             PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) < FLOW_ENTRY &&
             g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_NONE &&
-            PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 3) {
+            PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == SYNC_MOVIE_START) {
             g_pcbSyncTable.ready = 0;
             break;
         }
@@ -759,7 +759,7 @@ int BootPCBCheck_Init(void) {
     }
     SetSyncTarget(SYNC_BOOT_PCB_CHECK);
     g_pcbListener->Rearm();
-    g_bootPcbCheckFrames = 0xE10;
+    g_bootPcbCheckFrames = 3600;
     return 1;
 }
 
