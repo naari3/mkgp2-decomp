@@ -27,7 +27,8 @@ those in the source on 2026-12-30.
   src/game/car.cpp). It refuses (-1) while an item is held, queued or still
   rolling, or while `KartDriver::noItems` is set.
 - `RollSlot` picks the slot: `ItemRoulette_TickAndGetCounter() % 3`, moved on
-  by one if it equals the last slot. Note: `% 3` also in five-choice mode.
+  by one if it equals the last slot. Note: `% 3` also in five-choice mode,
+  an original slip (docs/notes/original_bugs.md).
   The counter (`g_itemRouletteCounter`) is `rand() % 100` each frame in a
   solo race (clGameSingle.cpp), and in versus it counts up by one per call.
 - The spin lasts 120 frames (`timer`); the display cycles the slots every

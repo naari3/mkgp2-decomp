@@ -365,6 +365,7 @@ void ItemSelect::DrawHud() {
     }
 }
 
+/* Original slip: % 3 even with five choices (original_bugs.md). */
 inline void ItemSelect::RollSlot() {
     slot = ItemRoulette_TickAndGetCounter() % 3;
     if (slot == lastSlot) {
