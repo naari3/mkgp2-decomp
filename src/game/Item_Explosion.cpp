@@ -1,5 +1,4 @@
-/* The items that are only an effect and a hit area: explosions, smoke clouds
- * (the _HIT forms) and the surprise ball's burst. */
+
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemFinish.h"

@@ -2,8 +2,7 @@
  * clCGameDemoDN, the demo scene of the jump-distance minigame (clCGameDN) in
  * the Dino Dino Jungle stadium (challenge_demo_dn.dat): the player's kart, the
  * stadium's flashes, lens flare and start camera, and the first three of the
- * stadium props (the Waluigi TV hangs from its joint).
- */
+ * stadium props. */
 
 #include "game/DemoKartScene.h"
 #include "game/InputButtons.h"
@@ -20,9 +19,9 @@
 #include "game/JObjInline.h"
 #include "game/DemoSceneInline.h"
 
-/* The demo scene's model file and the joint the Waluigi TV hangs from. */
+/* The demo scene's model file and the joint the kart rides on. */
 const char *g_demoDNDatName = "challenge_demo_dn.dat";
-const char *g_demoDNWaluigiJointName = "DN_stadium_waluigi_null_joint";
+const char *g_demoDNPlayerJointName = "DN_stadium_waluigi_null_joint";
 /* The stadium props loaded with the scene. */
 const char *g_demoDNStadiumModels[9] = {
     "DNA_waluigi_tv.dat", "DNA_audience_all.dat", "DNA_dino_f.dat",
@@ -31,7 +30,7 @@ const char *g_demoDNStadiumModels[9] = {
 };
 
 /* The intro of the Dino challenge game: the stadium camera run with the
- * player's kart on Waluigi's joint. Only the first 3 of
+ * player's kart on g_demoDNPlayerJointName. Only the first 3 of
  * g_demoDNStadiumModels are loaded. */
 clCGameDemoDN::clCGameDemoDN() {
     first = 1;
@@ -45,7 +44,7 @@ clCGameDemoDN::clCGameDemoDN() {
     PSMTXIdentity(matrix);
     DemoScene_Load(scene, map, g_demoDNDatName);
     DemoScene_CreateKart(driver, visual, matrix, 0);
-    joint = map->ResolveJointByName(g_demoDNWaluigiJointName);
+    joint = map->ResolveJointByName(g_demoDNPlayerJointName);
     g_playerRenderObj = driver;
     objs.push_back(new clDNFlash(map->ResolveJointByName("DN_stadium_DNA_all_joint")));
     objs.push_back(new clDNLensflare);

@@ -5666,3 +5666,5 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `TitleDisplay_GetOrCreate`, `ItemDisplay_Destroy` -> `TitleDisplay_Destroy`, `g_pItemDisplay` -> `g_pTitleDisplay`,
   `styleId` -> `layer`, `SetStyle` -> `SetLayer`, `currentItemId` -> `title`, `pendingItemId` -> `pendingTitle`.
   `HandOverWork::takerState` -> `takenItem`.
+
+2026-12-30 (fakematch thread): `clRsCard::Result` -> `clRsCard::Renew`; `g_demoDNWaluigiJointName` -> `g_demoDNPlayerJointName`.

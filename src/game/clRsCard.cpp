@@ -91,8 +91,8 @@ struct clRsCard : clSceneInterface {
     void CloseTasks();
     virtual void Draw();
     void RewriteOldCard();
-    void Result();
-    void SetTimer(int result);
+    void Renew();
+    void SetTimer(int seconds);
     void CloseTimerTasks();
     void Name();
     void Select();
@@ -405,11 +405,11 @@ inline void clRsCard::CloseTimerTasks() {
     }
 }
 
-/* Shows result on the prompt's timer. */
-inline void clRsCard::SetTimer(int result) {
+/* Shows the seconds left on the prompt's clock. */
+inline void clRsCard::SetTimer(int seconds) {
     clMnTaskInterface *task = list->Find(TASK_TIMER);
     if (task) {
-        task->SetTaskTimer(result);
+        task->SetTaskTimer(seconds);
     }
 }
 
@@ -450,7 +450,7 @@ void clRsCard::Name() {
  * closes: renewed, the print; declined, close, except that a card of an
  * older version gets its backed-up data (g_playerDataBackup) back and is
  * printed. */
-void clRsCard::Result() {
+void clRsCard::Renew() {
     clMnTaskInterface *task = list->Find(TASK_RENEW);
     if (task) {
         selection = dynamic_cast<clMnCardRenew *>(task)->cursor;
@@ -537,7 +537,7 @@ void clRsCard::Update() {
             Name();
             break;
         case STATE_RENEW:
-            Result();
+            Renew();
             break;
         case STATE_PRINT:
             if (!list->Find(TASK_PRINT)) {

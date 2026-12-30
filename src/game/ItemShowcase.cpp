@@ -21,7 +21,7 @@
 #include "game/ItemPoseInline.h"
 #include "game/FloatStep.h"
 
-/* Separate programs share the compiler-generated section base. */
+/* The three sparkles, each with its own keys. */
 static const CSAnimKey sparkleA[9] = {
     { CSANIM_WAIT, 45, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 241.0f, 156.0f, 0.3f, 0.3f, MTXDegToRad(-90.0f), 1.0f, 1.0f, 1.0f, 0.5f },
