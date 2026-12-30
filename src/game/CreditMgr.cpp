@@ -74,7 +74,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     }
     if (event == INSERT_COIN) {
         int coins = CreditMgr_GetCoinCount(1);
-        int per = CreditMgr_GetCoinsPerCredit(g_creditQueriedSlot);
+        int per = CreditMgr_GetCoinsPerStart(g_creditQueriedSlot);
         if (per == -1) {
             event = INSERT_CREDIT;
         } else if (coins % per == 0) {
@@ -194,7 +194,7 @@ int CreditMgr_GetCoinsNeeded(int slot) {
 
 /* The coins a start of slot costs (0 when the card service is free, -1 in
  * free play, at most 99). */
-int CreditMgr_GetCoinsPerCredit(int slot) {
+int CreditMgr_GetCoinsPerStart(int slot) {
     CoinConfig cfg;
     CoinSlot st[4];
     int n;

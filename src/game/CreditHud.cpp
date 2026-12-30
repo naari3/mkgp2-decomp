@@ -74,7 +74,7 @@ void CreditHud::Update() {
             free = 1;
         }
         int coins = CreditMgr_GetCoinCount(0);
-        int per = CreditMgr_GetCoinsPerCredit(-1);
+        int per = CreditMgr_GetCoinsPerStart(-1);
         if (free == 1) {
             per = 0;
         }
