@@ -1887,7 +1887,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         if (ready == 0) {
             status = StrPcb_GetInstance()->TimerTick();
-            if (status != 0) {
+            if (status != STRPCB_TICK_WAIT) {
                 ready = 1;
             }
             return 1;
@@ -1930,7 +1930,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
             DrawText(text, 375, 120, 7, 1.0f, "%03d", da / 64);
             DrawText(text, 375, 144, 7, 1.0f, "%03d", db / 64);
             DrawText(text, 42, 408, 4, 1.0f, "         GO TO [SWITCH TEST]");
-            if (status == 2) {
+            if (status == STRPCB_TICK_ERROR) {
                 DrawText(text, 42, 312, 4, 1.0f, "             !!WARNING!!");
                 DrawText(text, 42, 336, 4, 1.0f, "         PCB INITIALIZE ERROR");
             }
@@ -1995,18 +1995,18 @@ int clTestMode::SwitchTest_Page(int phase, int startCursor)
                 DrawText(text, 350, 168, 7, 1.0f, "OFF");
             }
             DrawText(text, 350, 192, 7, 1.0f, "%d", steer);
-            if (steer >= 0x180) {
+            if (steer >= 384) {
                 DrawText(text, 434, 192, 2, 1.0f, "RIGHT OK");
             }
-            if (steer <= -0x180) {
+            if (steer <= -384) {
                 DrawText(text, 434, 192, 2, 1.0f, "LEFT OK");
             }
             DrawText(text, 350, 216, 7, 1.0f, "%d", accel);
-            if (accel >= 0x140) {
+            if (accel >= 320) {
                 DrawText(text, 434, 216, 2, 1.0f, "OK");
             }
             DrawText(text, 350, 240, 7, 1.0f, "%d", brake);
-            if (brake >= 0x140) {
+            if (brake >= 320) {
                 DrawText(text, 434, 240, 2, 1.0f, "OK");
             }
             if (pl->IsHeld(INPUT_ITEM)) {

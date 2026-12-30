@@ -10,6 +10,13 @@ enum StrPcbLamp {
     STRPCB_LAMP_RED = 0x08   /* the CANCEL button (g_backupData.panel.itemButtonRed) */
 };
 
+/* StrPcb::TimerTick's result. */
+enum {
+    STRPCB_TICK_WAIT = 0,  /* still waiting for the board */
+    STRPCB_TICK_READY = 1, /* running, or there is no board (intensity off) */
+    STRPCB_TICK_ERROR = 2  /* no answer within 3600 frames */
+};
+
 /* StrPcb::status's other bits. */
 enum {
     STRPCB_OUT_CABINET = 0x70, /* the cabinet number (g_strPcbCabinetIdBits) */

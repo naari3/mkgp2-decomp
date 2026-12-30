@@ -398,16 +398,15 @@ inline u8 StrPcb::IsRunning() {
 
 /* Each frame after BeginTimedNeutral: retries ForceRun once a second until
  * the board is ready, then keeps it at the neutral defaults; after 3600
- * frames without an answer it sets the error. Returns 2 on that error, 1
- * without a board or once running, else 0. */
+ * frames without an answer it sets the error (STRPCB_TICK_ERROR). */
 int StrPcb::TimerTick() {
     if (intensityMode == 0) {
-        return 1;
+        return STRPCB_TICK_READY;
     }
     if (neutralTimeout-- <= 0) {
         linkState = STRPCB_ERROR;
         stickyError = 1;
-        return 2;
+        return STRPCB_TICK_ERROR;
     }
     if (neutralDone == 0) {
         if (neutralTimeout % 60 == 1) {
@@ -422,10 +421,10 @@ int StrPcb::TimerTick() {
             ResetNeutralDefault();
         }
         if (IsRunning() == 1) {
-            return 1;
+            return STRPCB_TICK_READY;
         }
     }
-    return 0;
+    return STRPCB_TICK_WAIT;
 }
 
 inline void StrPcb::SetCommError() {

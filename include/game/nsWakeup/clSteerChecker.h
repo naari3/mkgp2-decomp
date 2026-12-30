@@ -32,9 +32,9 @@ struct clSteerChecker : clInterface {
     clSteerChecker() : step(__ptmf_null), result(0) {}
     int StepStatus() {
         switch (int status = StrPcb_GetInstance()->TimerTick()) {
-        case 0: return CHECK_BUSY;
-        case 1: step = PMF_OF_AS(CardStep, &clSteerChecker::StepCommCheck); result = 0; return CHECK_OK;
-        case 2: step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); result = 2; return CHECK_ERROR;
+        case STRPCB_TICK_WAIT: return CHECK_BUSY;
+        case STRPCB_TICK_READY: step = PMF_OF_AS(CardStep, &clSteerChecker::StepCommCheck); result = 0; return CHECK_OK;
+        case STRPCB_TICK_ERROR: step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); result = 2; return CHECK_ERROR;
         default:
             DebugPrintf("error exec mode %d\n", status);
             step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); result = 3; return CHECK_ERROR;
