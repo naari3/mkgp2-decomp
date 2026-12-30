@@ -57,7 +57,9 @@ def run(path, write):
                 table = re.search(r'=\s*\{|\benum\b|\bstruct\b|\bclass\b|\bnamespace\b|\bunion\b|^\{.*,$', t)
                 extern = re.match(r'(extern|namespace)\b', t)
                 if not extern:
-                    col = here if head or t[0] == '{' else owner
+                    # an if or a loop under an if without braces is a statement of its own
+                    own = head or re.match(r'\{|(if|for|while|switch|do)\b', t)
+                    col = here if own else owner
                     stack.append(('data' if table or paren else 'code', col))
                 else:
                     stack.append(('open', here))
@@ -67,7 +69,8 @@ def run(path, write):
             owner = here
         if stack and stack[-1][0] == 'open':
             stack = []
-        start = paren == 0 and bool(re.search(r'[;{}:]$', t))
+        # a colon ends a label, not the head of a constructor with an initializer list
+        start = paren == 0 and bool(re.search(r'[;{}]$|^(case\b.*|\w+\s*):$', t))
         # the body of an if or a loop without braces sits deeper: leave it alone
         if not start and re.match(r'(if|for|while|else|do)\b', t):
             start = False

@@ -900,9 +900,9 @@ ItemSelectState::~ItemSelectState() {
     }
     for (int i = 0; i < SELECT_GROUPS; i++)
         if (groups[i]) {
-        delete groups[i];
-        groups[i] = 0;
-    }
+            delete groups[i];
+            groups[i] = 0;
+        }
     for (int i = 0; i < 66; i++) {
         SpriteHandle_Destroy(itemSprites[i]);
         ReleaseResource(Item_GetIconSprite(player->ResolveUnlockedIdByIndex(GridItem(g_itemGridIds, i % 11, i / 11))));
