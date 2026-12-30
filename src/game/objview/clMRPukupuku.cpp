@@ -1,7 +1,7 @@
 /* clMRPukupuku (0x8018791C..0x80187D2C): the three Cheep Cheeps
  * ("pukupuku", MRA_puku.dat) that leap out of the water by the Mario cup's
- * course, each along its own arc (g_pukupukuArcs) for 90 frames, wiggling,
- * then under water for 60 frames before the next leap. Deferred emission
+ * course on the long round, each along its own arc (g_pukupukuArcs) for 90
+ * frames, wiggling, then under water for 60 frames before the next leap. Deferred emission
  * reverses these out-of-line definitions. */
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -36,7 +36,7 @@ clMRPukupuku::clMRPukupuku() {
         slots[i].pos.x = 0.0f;
         slots[i].pos.y = 0.0f;
         slots[i].pos.z = 0.0f;
-        slots[i].bob = 0.0f;
+        slots[i].pitch = 0.0f;
         slots[i].yaw = 0.0f;
         slots[i].roll = 0.0f;
         slots[i].t = 0.0f;
@@ -54,8 +54,10 @@ clMRPukupuku::~clMRPukupuku() {
     DebugPrintf(" DeleteMapEffect : clMRPukupuku\n");
 }
 
-/* Each of the three Cheep Cheeps jumps along its arc over 90 frames,
- * nose up then down and wiggling, then waits 60 frames. */
+/* Each of the three Cheep Cheeps jumps along its arc over 90 frames, its
+ * pitch going from -90 to +90 degrees and its heading wiggling 30
+ * degrees each way six times, then waits 60 frames. The first leap starts
+ * at once, from the start of the arc. */
 void clMRPukupuku::Update() {
     if (slots == 0) {
         return;
@@ -73,7 +75,7 @@ void clMRPukupuku::Update() {
             Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos,
                               s->t);
             s->yaw = atan2f(s->pos.x - ox, s->pos.z - oz);
-            s->bob = MTXDegToRad(180.0f) * LookupSin(MTXDegToRad(90.0f) * s->t) - MTXDegToRad(90.0f);
+            s->pitch = MTXDegToRad(180.0f) * LookupSin(MTXDegToRad(90.0f) * s->t) - MTXDegToRad(90.0f);
             s->yaw += MTXDegToRad(30.0f) * LookupSin(6.0f * (MTXDegToRad(360.0f) * s->t));
             if (s->t > 1.0f) {
                 s->timer = 60;
@@ -82,8 +84,8 @@ void clMRPukupuku::Update() {
     }
 }
 
-/* Draws each puffer fish that is out of the water and in view, with its
- * bob, heading and roll. */
+/* Draws each Cheep Cheep that is out of the water and in view (a 20-unit
+ * sphere), with its pitch, heading and roll. */
 void clMRPukupuku::Draw() {
     if (slots == 0) {
         return;
@@ -92,7 +94,7 @@ void clMRPukupuku::Draw() {
         PukupukuPlacement *p = &slots[i];
         if (p->timer == 0 && Cull_SphereVisible(&p->pos, 20.0f)) {
             model->SetJObjPositionVec(&p->pos);
-            model->SetJObjRotationX(p->bob);
+            model->SetJObjRotationX(p->pitch);
             model->SetJObjRotationY(p->yaw);
             model->SetJObjRotationZ(p->roll);
             model->RenderJObjTree(7);

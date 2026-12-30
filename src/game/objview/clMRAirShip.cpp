@@ -1,5 +1,5 @@
 /* clMRAirShip (0x801869F8..0x80187754): the two airships (red and green)
- * over the Mario cup's course (MRA_airship_A/B/C.dat by course variant),
+ * over the Mario cup's course (MRA_airship_A/B/C.dat for the day, sunset (_tw) and night variants),
  * each flying a closed Bezier path through its own points with its lights
  * and propellers animated. Deferred generation emits these definitions in
  * reverse order. Class tables, RTTI records and name strings
@@ -126,10 +126,12 @@ clMRAirShip::~clMRAirShip() {
     DebugPrintf(" DeleteMapEffect : clMRAirShip\n");
 }
 
-/* Flies each airship along its closed path, one curve segment every 300
- * frames (a quadratic curve through three path points), facing where it
- * goes; turns the propellers 15 degrees a frame and advances the two slow
- * phases. */
+/* Flies each airship along its closed path, one segment every 300 frames:
+ * a quadratic Bezier from the midpoint of points n and n+1 to the midpoint of
+ * n+1 and n+2 with n+1 as its control point, so the segments join smoothly
+ * and the ship never passes through the path points themselves. The ship
+ * faces where it goes; the propellers turn 15 degrees a frame, and the night
+ * light's two phases take 500 and 5000 frames. */
 void clMRAirShip::Update() {
     if (object == 0 || paths == 0) {
         return;
@@ -176,9 +178,9 @@ inline void AirShipPathState::Swing(float swing, float turn) {
     }
 }
 
-/* Draws each airship whose 400-unit sphere (150 above its path point) is in
- * view: sets the swing and turn of the night light from the two phases and the
- * propeller spin (both sides), then draws the ships' opaque parts
+/* Draws each airship whose 400-unit sphere (150 above the ship) is in view:
+ * swings the night light up to 60 degrees each way and turns it once round
+ * per 5000 frames, spins both propellers, then draws the ships' opaque parts
  * (pass mask 1) and after them the edged and translucent parts (6). */
 void clMRAirShip::Draw() {
     unsigned char visible[AIRSHIPS];

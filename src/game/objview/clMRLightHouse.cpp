@@ -1,6 +1,6 @@
 /* clMRLightHouse (0x80187754..0x8018791C): the lighthouse beam of the Mario
- * Highway course (MRA_lighthouse_C.dat), at a fixed place, turning once
- * every 1000 frames. */
+ * Highway course (MRA_lighthouse_C.dat), made only for the night variant
+ * (g_courseVariantIdx 2), at a fixed place, turning once every 1000 frames. */
 #include "game/DegToRad.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/clNormal3D.h"
