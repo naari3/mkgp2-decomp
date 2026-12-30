@@ -15,8 +15,8 @@ struct clCGame : clJobRunner {
     virtual void Draw();
     /* The challenge results, shared by the mini-games (clCGame.cpp). */
     unsigned char HandleBrakeInput(bool brake);
-    void SaveResult(int coins, bool won);
-    int CalcResultText(unsigned char goal, int text);
+    void PlayResultSounds(int coins, bool won);
+    int RecordResult(unsigned char goal, int text);
     int TransitionToResult();
     /* Inline steps some of the challenges share (game/ChallengeDrive.h,
      * game/ChallengeFrame.h). */

@@ -95,7 +95,7 @@ void Effect_WaterRing_Update(DrawEffect *self) {
 
 /* Owns two yellow aura planes (eff_tip_aura_yellow.dat) (spawned on the first
  * tick) and keeps each one pushed a fixed distance from the parent along the
- * camera->parent direction. */
+ * line to the camera, one behind it and one before it. */
 void Effect_YellowAura_Update(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     float dist[2] = { 6.0f, -6.0f };
@@ -156,7 +156,7 @@ void Effect_FogSpawner_Update(DrawEffect *self) {
 }
 
 /* A fog plane (FXMODEL_KIRI) with a random roll. It fades in over 15 frames,
- * then keeps growing and fades out once its timer runs down. */
+ * then grows on while it fades out over 15 more. */
 void Effect_Fog_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -216,7 +216,8 @@ void Effect_IsekiFire_Init(DrawEffect *self) {
 }
 
 /* Tumbling feather (FXMODEL_FEATHER_YELLOW or FXMODEL_PEACH_FEATHER) with
- * random spin rates. It bobs by |f(yaw)|, lives 120 frames and then fades
+ * random spin rates. It falls faster or slower as it
+ * tumbles, lives 120 frames and then fades
  * out. */
 void Effect_Feather_Update(DrawEffect *self) {
     switch (self->state) {
@@ -288,44 +289,44 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
 static inline void PickSmokeSize(DrawEffect *self) {
     if (self->variant == COURSESMOKE_SMALL) {
         Vec3_Set(&self->slot.color, 0.6f, 0.6f, 0.7f);
-        self->work.sparkle.base = Rand_RangeFloat(1.5f, 2.5f);
+        self->work.courseSmoke.base = Rand_RangeFloat(1.5f, 2.5f);
         Vec3_Set(&self->vel, 0.0f, Rand_RangeFloat(0.15f, 0.25f), Rand_RangeFloat(0.05f, 0.15f));
         Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f));
         self->work.timers[0] = 600;
-        self->work.sparkle.fadeStep = 0.02f;
-        self->work.sparkle.peakAlpha = 0.3f;
+        self->work.courseSmoke.fadeStep = 0.02f;
+        self->work.courseSmoke.peakAlpha = 0.3f;
     } else {
         Vec3_Set(&self->slot.color, 0.9f, 0.9f, 1.0f);
-        self->work.sparkle.base = Rand_RangeFloat(30.0f, 45.0f);
+        self->work.courseSmoke.base = Rand_RangeFloat(30.0f, 45.0f);
         Vec3_Set(&self->vel, 0.0f, 1.0f, Rand_RangeFloat(0.9f, 1.0f));
         Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f));
         self->work.timers[0] = 500;
-        self->work.sparkle.fadeStep = 0.01f;
-        self->work.sparkle.peakAlpha = 0.5f;
+        self->work.courseSmoke.fadeStep = 0.01f;
+        self->work.courseSmoke.peakAlpha = 0.5f;
         self->slot.flags = SPRITE_ALWAYS_VISIBLE;
     }
 }
 
-/* Sparkle spray puff (FXMODEL_SMOKE_NORMAL_W) with a random roll that drifts
- * backward. Variant 0 is a small long-lived puff; other variants are large,
+/* Course smoke puff (FXMODEL_SMOKE_NORMAL_W) with a random roll that rises and
+ * drifts to -z. Variant 0 is a small long-lived puff; other variants are large,
  * grow slowly and fade in to half opacity. */
 void Effect_Smoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
-        self->work.sparkle.grow = 1.0f;
+        self->work.courseSmoke.grow = 1.0f;
         self->slot.alpha = 0.0f;
         self->TiltAtRandom(180.0f);
         PickSmokeSize(self);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->variant != COURSESMOKE_SMALL) {
-            self->work.sparkle.grow += 0.002f;
+            self->work.courseSmoke.grow += 0.002f;
         }
         if (self->work.timers[0] != 0) {
-            self->slot.alpha += self->work.sparkle.peakAlpha / 20.0f;
-            KeepAtMost(self->slot.alpha, self->work.sparkle.peakAlpha);
-        } else if (self->FadeStepToZero(self->work.sparkle.fadeStep)) {
+            self->slot.alpha += self->work.courseSmoke.peakAlpha / 20.0f;
+            KeepAtMost(self->slot.alpha, self->work.courseSmoke.peakAlpha);
+        } else if (self->FadeStepToZero(self->work.courseSmoke.fadeStep)) {
             self->Free();
             return;
         }
@@ -333,7 +334,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
     }
 
     self->Move();
-    self->scale = self->work.sparkle.base * self->work.sparkle.grow;
+    self->scale = self->work.courseSmoke.base * self->work.courseSmoke.grow;
     self->PlaceSlot();
     self->TickTimers();
 }

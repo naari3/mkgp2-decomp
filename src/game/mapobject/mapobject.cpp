@@ -300,6 +300,7 @@ static const Vec sPathPoints_MRA_fruitsship_A[16] = {
     { 580.0f, -330.0f, -1450.0f },
     { 940.0f, -330.0f, -1880.0f },
     { 1390.0f, -330.0f, -2270.0f },
+    /* Original bug: the fifth point again, far from its neighbours. */
     { 980.0f, -330.0f, -50.0f },
     { 1810.0f, -330.0f, -2370.0f },
     { 2160.0f, -330.0f, -2130.0f },

@@ -34,8 +34,8 @@ static float ChildLineScale(float inverseLength, float offset, float childScale,
     return factor * offset;
 }
 
-/* One curve per child. */
-GrowFadeCurve g_dustBurstCurves[4] = {
+/* The surprise ball's burst: one curve per child. */
+GrowFadeCurve g_surpriseBallCurves[4] = {
     { { 0.0f, 2.0f, 5.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 0.0f } },
     { { 2.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 2.0f }, { 0.0f, 1.0f, 0.0f } },
     { { 5.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 0.0f } },
@@ -44,7 +44,7 @@ GrowFadeCurve g_dustBurstCurves[4] = {
 
 /* One segment of a curve: row points at its start time in the GrowFadeCurve, so
  * the sizes are at row[3] and row[4], the alphas at row[6] and row[7]. */
-static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
+static void ApplySurpriseBallStage(DrawEffect **slot, const float *row, float phase) {
     if (row[0] <= phase && phase < row[1]) {
         float ratio = phase - row[0];
         ratio *= 1.0f / (row[1] - row[0]);
@@ -54,22 +54,22 @@ static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
     }
 }
 
-/* Child i of a dust group: inside its curve's time range its size and
- * alpha follow the curve's two segments, outside it is hidden; child 3
- * also sits 1 unit from the parent towards globalPosition. */
+/* Child i of the surprise ball's burst: inside its curve's time range its size
+ * and alpha follow the curve's two segments, outside it is hidden; child 3 also
+ * sits 1 unit from the parent towards the camera's eye. */
 inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
-                               const GrowFadeCurve *curve, const Vec *globalPosition) {
+                               const GrowFadeCurve *curve, const Vec *eye) {
     if (group->children[i]) {
         if (curve->time[0] <= group->clock.time && group->clock.time < curve->time[2]) {
             for (int stage = 0; stage < 2; ++stage) {
-                ApplyDustStage(&group->children[i], &curve->time[stage], group->clock.time);
+                ApplySurpriseBallStage(&group->children[i], &curve->time[stage], group->clock.time);
             }
         } else {
             group->children[i]->scale = 0.0f;
             group->children[i]->slot.alpha = 0.0f;
         }
         if (i == 3) {
-            Vec3_Subtract_DestFirst(delta, globalPosition, &pos);
+            Vec3_Subtract_DestFirst(delta, eye, &pos);
             float magnitude = Vec3_Magnitude(delta);
             if (magnitude) {
                 Vec3_Scale(1.0f / magnitude, delta, delta);
@@ -128,7 +128,7 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
     }
     for (i = 0; i < 4; ++i) {
         Vec delta;
-        self->UpdateChild(group, &delta, i, &g_dustBurstCurves[i], &g_drawEffectCamera.eye);
+        self->UpdateChild(group, &delta, i, &g_surpriseBallCurves[i], &g_drawEffectCamera.eye);
     }
 }
 
@@ -283,8 +283,9 @@ void Effect_HeartChild_Update(DrawEffect *self) {
 
 /* The heart item's six small hearts, two trails of three (each smaller and
  * further behind than the last) on either side, 4 x scale out from the
- * effect at the source matrix's position. Mode 0 turns them round it 5
- * degrees a frame; mode 1 holds them at the sides. Each bobs by 10 degrees
+ * effect at the source matrix's position. Before the item is used
+ * (heartRing.used 0) they turn round it 5 degrees a frame; after, they stay
+ * at the sides. Each bobs by 10 degrees
  * as it goes and remembers where it was. */
 void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, float scale, float opacity) {
     Vec translation;
@@ -371,7 +372,8 @@ void Effect_Heart_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
-/* A new puff of the cloud: near the cloud's place and drifting along with it. */
+/* A new puff of the cloud: near the cloud's place and drifting along with
+ * it. */
 static inline void StartPuff(DrawEffect *self, DrawEffect *puff) {
     puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
     Vec3_Copy(&puff->pos, &self->pos);
@@ -637,8 +639,9 @@ void Effect_OilPool_Update(DrawEffect *self) {
 /* Effect_RakugakiInk_Update's states once it has grown. */
 enum { RAKUGAKIINK_HOLD = 2, RAKUGAKIINK_FADE = 3 };
 
-/* FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left where a field item drops. Grows
- * to 2x while drifting down, holds for 120 frames, then fades out. */
+/* FXMODEL_IT_J_00_RAKUGAKI_PEN_INK blot, thrown by the rakugaki pen and
+ * the pump shot. Grows to 2x while falling, holds for 120 frames, then
+ * fades out. */
 void Effect_RakugakiInk_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -677,8 +680,9 @@ void Effect_RakugakiInk_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
-/* The kakukaku tyre's smoke and glow (FXMODEL_KAKUKAKU_SMOKE / _GLOW) at
- * one rear wheel, hidden until the owner places them. */
+/* The smoke and the two glows (FXMODEL_KAKUKAKU_SMOKE / _GLOW) of a kart part
+ * item (Item_KartPart) or of one rear wheel under its spell, hidden until
+ * the owner places them. */
 void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     int i;
@@ -714,8 +718,9 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
 /* Drives one kakukaku tyre effect (kakukaku_glow/_smoke.dat) and its three
  * sub-children. The parent trails `pos` on a 0.1 leash, and each child sits
  * on the parent-to-camera line, scaled per item (variant, an ItemId: the old
- * handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle
- * a flicker phase. */
+ * handle and the two tyre items; 0 for a wheel). The two glows
+ * (children 1 and 2) also rise and swell in and out over 120 frames.
+ * Original bug: that is never seen, as their alpha is set to 0 right after. */
 void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     if (this != 0) {
         Vec diff;
@@ -734,7 +739,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
         for (int i = 0; i < 3; i++) {
             if (group->children[i] != 0) {
                 Vec dir;
-                float lineFactor;
+                float lineFactor; /* original bug: never set for a wheel's effect (variant 0) */
                 group->children[i]->slot.alpha = alpha;
                 switch (variant) {
                 case 0:

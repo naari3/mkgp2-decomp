@@ -8,6 +8,8 @@
 
 /* SpritePairOwner: alpha fade speed per tick. */
 
+/* Two looping sprites and two resource handles on layer; a negative id
+ * leaves that one out. */
 SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontHandle, int layer) {
     alpha = 1.0f;
     speed = 0.0f;

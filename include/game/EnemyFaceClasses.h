@@ -40,6 +40,13 @@ struct clEFace3D {
 };
 
 struct clEnemyFace : clCDispInterface {
+    /* state: Start asks the faces to go (STATE_STOPPING); the next update
+     * stops them (STATE_STOPPED) and nothing is drawn or updated again. */
+    enum State {
+        STATE_RUNNING = 1,
+        STATE_STOPPING = 2,
+        STATE_STOPPED = 3
+    };
     virtual void Update();
     int state;
     int prio;   /* sprite draw priority, passed to the name plate and badge */
@@ -65,7 +72,7 @@ struct clEnemyFace : clCDispInterface {
 
 struct FaceRequest {
     KartDriver *kart;
-    int arg;
+    int item; /* the item that hit the kart, for clEFacePoly::Trigger */
 };
 
 #endif /* GAME_ENEMYFACECLASSES_H */

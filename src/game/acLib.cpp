@@ -10,7 +10,7 @@
 #include <dolphin/gx/GXManage.h>
 
 struct MediaConfig {
-    int busy;
+    int service; /* booted in test mode: the coin switches are not read */
     unsigned char port0;
     unsigned char port1;
     int (*onReset)(unsigned int error);
@@ -45,9 +45,9 @@ extern "C" {
 NetResetState *Net_GetResetState(void);
 void DVDCmd67Sync(void *info, int hot);
 void DIKey_Restore(void);
-int AmJvs_GetCoins(unsigned char board, int *a, unsigned char *b);
+int AmJvs_GetCoins(unsigned char board, int *counters, unsigned char *count);
 int AmJvs_GetSwitches(unsigned char board, unsigned char **data, unsigned char *players, unsigned char *bits);
-void AmCoin_UpdateChute(int id, unsigned char b, int a, unsigned int pressed);
+void AmCoin_UpdateChute(int id, unsigned char count, int counters, unsigned int pressed);
 MediaRequest *AmCoin_PopEvent(void);
 int AmSys_IsReady(void); /* amsys.c returns u32; acLib tests it signed (cmpwi) */
 int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
@@ -80,8 +80,10 @@ void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
 /* Starts the AM system and the JVS chain (polling until it is up) and sets
  * the coin chutes by the number of I/O boards: one board, or two with the
  * second board's chute on port 1. Returns 0, or AmSys_Init's error. */
-int AcLib_Init(int a, int b, AmOptions *opts) {
+int AcLib_Init(int service, int netArg, AmOptions *opts) {
     g_acLibCoinInputDisabled = 0;
+    /* Bug: only the first 8 of the 32 pulse timers are cleared
+     * (docs/notes/original_bugs.md). */
     for (int i = 0; i < 8; i++) {
         g_coinHistory[i] = 0;
         g_coinPulseTimers[i] = 0;
@@ -91,8 +93,8 @@ int AcLib_Init(int a, int b, AmOptions *opts) {
         return 1;
     }
     memset(&g_mediaConfig, 0, sizeof(g_mediaConfig));
-    g_mediaConfig.busy = a;
-    int ret = AmSys_Init(a, b, opts);
+    g_mediaConfig.service = service;
+    int ret = AmSys_Init(service, netArg, opts);
     if (ret != 0) {
         return ret;
     }
@@ -155,13 +157,13 @@ static void AcLib_RunMediaRequest(void) {
     }
 }
 
-/* Once a frame: JVS, coin switches of up to two boards, one queued coin
- * request (decrementing a board's coin counter), the coin backup, and the
- * reset check. */
+/* Once a frame: JVS; outside test mode the coin switches of up to two
+ * boards, one queued coin request (decrementing a board's coin counter) and
+ * the coin backup; then the reset check. */
 int AcLib_Update(void) {
     if (AmSys_IsReady()) {
         AmJvs_Update();
-        if (g_mediaConfig.busy == 0) {
+        if (g_mediaConfig.service == 0) {
             int boards = AmJvs_GetNodeCount();
             if (boards) {
                 AcLib_PollBoardCoins(boards, 1);
@@ -199,14 +201,14 @@ static void ReadCoinPulse(unsigned int service, unsigned int *counts, int channe
  * is now off counts as one coin, reported to the chute as 8 frames of
  * pulse unless the player's service switch is on. */
 int AcLib_PollBoardCoins(int board, int id) {
-    int a;
+    int counters;
     unsigned char *data;
-    unsigned char b;
+    unsigned char count;
     unsigned char players;
     unsigned char bits;
 
     board = (unsigned char)board;
-    if (AmJvs_GetCoins(board, &a, &b)) {
+    if (AmJvs_GetCoins(board, &counters, &count)) {
         return 1;
     }
     if (AmJvs_GetSwitches(board, &data, &players, &bits)) {
@@ -262,7 +264,7 @@ int AcLib_PollBoardCoins(int board, int id) {
             ReadCoinPulse(service, g_coinPulseTimers, channel, pressed);
         }
     }
-    AmCoin_UpdateChute(id, b, a, pressed);
+    AmCoin_UpdateChute(id, count, counters, pressed);
     return 0;
 }
 

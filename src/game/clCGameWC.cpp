@@ -127,7 +127,7 @@ clCGameWC::clCGameWC() {
     finished = 0;
     cleared = false;
     resultFrame = 0;
-    x48 = 0;
+    unused48 = 0;
     banana = new BananaField(IsUraCourseFromSubMode());
     prevPos.x = 0.0f;
     prevPos.y = 0.0f;
@@ -152,7 +152,8 @@ inline void clCGameWC::CheckBanana(float (*m)[4], Vec &cur, Vec &delta) {
     }
 }
 
-/* Around the start line the kart steers itself along the course, at full speed. */
+/* Around the start line the kart steers itself along the course, at full
+ * speed. */
 inline void clCGameWC::SteerFromStart(float &steer, float &accel, Vec &pos) {
     if (RC_InsideStartQuad(&pos, *edges) == 1) {
         int yaw = car->movement->yaw;

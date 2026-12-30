@@ -977,8 +977,8 @@ int clCarObject::GetBoostLevel() const {
     return boost->GetLevel();
 }
 
-/* The chase camera: simple during body damage; otherwise its saturation
- * target grows with the coins (full at 15), capped by the speed against
+/* The chase camera: simple during body damage; otherwise its pull back
+ * grows with the coins (full at 15), capped by the speed against
  * the top speed, and 1.5 more on the banana train; then the race camera's
  * viewport follows the kart. */
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) {
@@ -994,9 +994,9 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) {
         if (bus->HasFlag(ITEMFX_BANANA_TRAIN) == 1) {
             trainBonus = 1.5f;
         }
-        camera->SetTargetSaturation(Saturate<float>(trainBonus + (float)coinCount / 15.0f, 0.0f, ratio + trainBonus));
+        camera->SetTargetSpeedPull(Saturate<float>(trainBonus + (float)coinCount / 15.0f, 0.0f, ratio + trainBonus));
         camera->Tick(lineCam, worldObj);
-        g_raceCamera->SetViewport(movement->orientation.m[3][0], movement->orientation.m[3][1],
+        g_raceShadow->SetViewport(movement->orientation.m[3][0], movement->orientation.m[3][1],
                                   movement->orientation.m[3][2], movement->orientation.m[2][0],
                                   movement->orientation.m[2][1], movement->orientation.m[2][2]);
     }
@@ -1153,6 +1153,41 @@ void clCarObject::FrameUpdate(
     UpdateTachometer(isPlayer, movement, coinCount);
 }
 
+/* The hit cooldowns: ITEMFX_UNHITTABLE while an item hit's cooldown runs or
+ * body damage plays, ITEMFX_KART_HIT_COOLDOWN after a kart hit. */
+inline void clCarObject::StepHitCooldowns(ItemEffectBus *bus) {
+    if (itemHitCooldown > 0 || stateBlock->damage->IsActive() == 1) {
+        if (itemHitCooldown > 0) {
+            itemHitCooldown--;
+        }
+        bus->OrMask(ITEMFX_UNHITTABLE);
+    } else {
+        bus->ClearMask(ITEMFX_UNHITTABLE);
+    }
+    if (kartHitCooldown > 0) {
+        kartHitCooldown--;
+        bus->OrMask(ITEMFX_KART_HIT_COOLDOWN);
+    } else {
+        bus->ClearMask(ITEMFX_KART_HIT_COOLDOWN);
+    }
+    if (wallHitCooldown > 0) {
+        wallHitCooldown--;
+    }
+}
+
+/* While body damage plays: no inputs, no surface sounds or tyre marks, and
+ * 45 frames of item hit cooldown after it. */
+inline void clCarObject::HoldForDamage() {
+    steerInput = 0.0f;
+    accelInput = 0.0f;
+    brakeInput = 0.0f;
+    audio->SetLoopVolume(0.0f);
+    audio->SetSurfaceSE(0, 0.0f, 0);
+    visual->SetTerrainTypes(0, 0);
+    visual->ResetTireStrength(0.0f, 0.0f);
+    itemHitCooldown = 45;
+}
+
 /* A kart's frame: warps, the dash pulse when coins came in, steering, the
  * speed effect's timer and the hit cooldowns (ITEMFX_UNHITTABLE while hit or
  * damaged, ITEMFX_KART_HIT_COOLDOWN after a kart hit). While a body-damage
@@ -1173,33 +1208,10 @@ void clCarObject::MainUpdate(unsigned int buttons) {
     steerInput = steering->TickAndGet();
     steerInput = Saturate<float>(steerInput, -1.0f, 1.0f);
     speed->TickTimer();
-    if (itemHitCooldown > 0 || stateBlock->damage->IsActive() == 1) {
-        if (itemHitCooldown > 0) {
-            itemHitCooldown--;
-        }
-        bus->OrMask(ITEMFX_UNHITTABLE);
-    } else {
-        bus->ClearMask(ITEMFX_UNHITTABLE);
-    }
-    if (kartHitCooldown > 0) {
-        kartHitCooldown--;
-        bus->OrMask(ITEMFX_KART_HIT_COOLDOWN);
-    } else {
-        bus->ClearMask(ITEMFX_KART_HIT_COOLDOWN);
-    }
-    if (wallHitCooldown > 0) {
-        wallHitCooldown--;
-    }
+    StepHitCooldowns(bus);
     switch (stateBlock->UpdateCurItem()) {
     case CAR_EFFECT_RUNNING:
-        steerInput = 0.0f;
-        accelInput = 0.0f;
-        brakeInput = 0.0f;
-        audio->SetLoopVolume(0.0f);
-        audio->SetSurfaceSE(0, 0.0f, 0);
-        visual->SetTerrainTypes(0, 0);
-        visual->ResetTireStrength(0.0f, 0.0f);
-        itemHitCooldown = 45;
+        HoldForDamage();
         break;
     case CAR_EFFECT_ENDED:
         ApplyWaitingItem(bus, effectTable->Apply(stateBlock->effect.itemId, 0, stateBlock->effect.duration));
@@ -1321,10 +1333,10 @@ void clCarObject::ProcessWarp() {
     }
 }
 
-/* After the goal (OnGoal) ITEMFX_REIKONKA stays set. The coin bonus to the top speed grows
- * 0.4 / 15 a coin up to 0.4 at 15 coins (plus the boost blend in VS) and
- * eases 0.1 a frame towards that. Losing a place sets ITEMFX_RANK_LOST for
- * the frame; ITEMFX_JUMP_FUUIN keeps the hop input off; the boost's item
+/* After the goal (OnGoal) ITEMFX_REIKONKA stays set. The coin bonus to the top
+ * speed grows 0.4 / 15 a coin up to 0.4 at 15 coins (plus the boost blend in
+ * VS) and eases 0.1 a frame towards that. Losing a place sets ITEMFX_RANK_LOST
+ * for the frame; ITEMFX_JUMP_FUUIN keeps the hop input off; the boost's item
  * event 0x40 is cleared when the boost ends. */
 void clCarObject::UpdateCoinBonus() {
 
@@ -1373,6 +1385,28 @@ void clCarObject::UpdateCoinBonus() {
     }
 }
 
+/* The position, render matrix and wheels go to the driver model. */
+inline void clCarObject::PlaceDriver() {
+    Matrix44 mtxC;
+
+    position.Set(movement->orientation.m[3][0], movement->orientation.m[3][1], movement->orientation.m[3][2]);
+    visual->SetSpinAngle(movement->driveWheelSpin);
+    visual->ComposeRenderMatrix(&movement->previous, &mtxC);
+    Mtx4x4_TransposeTo4x3(&mtxC, worldMatrix);
+    KartDriver *drv = driver.get();
+    drv->SetWheel0TranslateY(-movement->GetWheelDrop(0));
+    drv = driver.get();
+    drv->SetWheel1TranslateY(-movement->GetWheelDrop(1));
+    drv = driver.get();
+    drv->SetWheel2TranslateY(-movement->GetWheelDrop(2));
+    drv = driver.get();
+    drv->SetWheel3TranslateY(-movement->GetWheelDrop(3));
+    drv = driver.get();
+    drv->SetFrontTireSpinAndPropeller(visual->GetSpinAngle());
+    drv = driver.get();
+    drv->SetRearTireSpin(visual->GetSpinAngle());
+}
+
 /* The physics step and what follows from it: the steering board shakes
  * while the kart turns hard or drives on terrain 4; the landing sound, and a
  * landed hop starts a drift; a wall bump costs a coin and ends the drift,
@@ -1384,7 +1418,6 @@ void clCarObject::UpdateCoinBonus() {
  * driver model and its item state machine runs. */
 void clCarObject::PerFrameStep(unsigned int buttons) {
     Matrix44 previous;
-    Matrix44 mtxC;
     Vec v_scaled = { 0.0f, 0.0f, 0.0f };
 
     v_scaled.x = (1.0f / 60.0f) * movement->velocity.x;
@@ -1480,28 +1513,47 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
             audio->PlayVoice(CHARAVOICE_DRIFT_SHIELD);
         }
     }
-    position.Set(movement->orientation.m[3][0], movement->orientation.m[3][1], movement->orientation.m[3][2]);
-    visual->SetSpinAngle(movement->driveWheelSpin);
-    visual->ComposeRenderMatrix(&movement->previous, &mtxC);
-    Mtx4x4_TransposeTo4x3(&mtxC, worldMatrix);
-    KartDriver *drv = driver.get();
-    drv->SetWheel0TranslateY(-movement->GetWheelDrop(0));
-    drv = driver.get();
-    drv->SetWheel1TranslateY(-movement->GetWheelDrop(1));
-    drv = driver.get();
-    drv->SetWheel2TranslateY(-movement->GetWheelDrop(2));
-    drv = driver.get();
-    drv->SetWheel3TranslateY(-movement->GetWheelDrop(3));
-    drv = driver.get();
-    drv->SetFrontTireSpinAndPropeller(visual->GetSpinAngle());
-    drv = driver.get();
-    drv->SetRearTireSpin(visual->GetSpinAngle());
+    PlaceDriver();
     if (isPlayer == 1) {
         HSD_FObjForceLinearInterp(0);
     }
     driver->ItemStateMachine_Timed(buttons, -shownSteering, 0.0f);
     HSD_FObjForceLinearInterp(1);
     boost->Tick();
+}
+
+/* Counts the air time; past its limit the kart may fall at 80 instead of 35. */
+inline void clCarObject::StepAirTime() {
+    if (movement->airborne == 1) {
+        airTime += 1.0f / 60.0f;
+        if (airTimeLimit > 0.0f && airTime > airTimeLimit) {
+            movement->maxFallSpeed = 80.0f;
+        }
+    } else {
+        airTime = 0.0f;
+        movement->maxFallSpeed = 35.0f;
+    }
+}
+
+/* The tyre sound: growing or shrinking tyres, or broken ones. */
+inline void clCarObject::PlayTireSound() {
+    int st = visual->wheelScaleChange;
+    int mode = TIRESE_NONE;
+    if (st != 0) {
+        if (st == 1) {
+            mode = TIRESE_GROW;
+        } else {
+            mode = TIRESE_SHRINK;
+        }
+    }
+    if (driver->itemBus->HasFlag(ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE) == 1) {
+        mode = TIRESE_BROKEN;
+    }
+    if (mode == TIRESE_NONE) {
+        audio->StopTireSE(1);
+    } else {
+        audio->PlayTireSE(mode);
+    }
 }
 
 /* The kart's look and sound for the frame: the post-effect texture scroll
@@ -1579,47 +1631,24 @@ void clCarObject::Tick() {
         visual->ResetTireStrength(0.0f, 0.0f);
         visual->SuppressTireEffect();
     }
-    if (movement->airborne == 1) {
-        airTime += 1.0f / 60.0f;
-        if (airTimeLimit > 0.0f && airTime > airTimeLimit) {
-            movement->maxFallSpeed = 80.0f;
-        }
-    } else {
-        airTime = 0.0f;
-        movement->maxFallSpeed = 35.0f;
-    }
+    StepAirTime();
     if (boost->IsActive() == 0 && engineVolume > 0.78f) {
         engineVolume -= 0.002f;
         KeepAtLeast(engineVolume, 0.78f);
     }
     float volume = GetEngineVolume();
     audio->SetEngineVolume(volume);
-    int st = visual->wheelScaleChange;
-    int mode = TIRESE_NONE;
-    if (st != 0) {
-        if (st == 1) {
-            mode = TIRESE_GROW;
-        } else {
-            mode = TIRESE_SHRINK;
-        }
-    }
-    if (driver->itemBus->HasFlag(ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE) == 1) {
-        mode = TIRESE_BROKEN;
-    }
-    if (mode == TIRESE_NONE) {
-        audio->StopTireSE(1);
-    } else {
-        audio->PlayTireSE(mode);
-    }
+    PlayTireSound();
     visual->Tick(kartSlot);
     audio->Update();
 }
 
 /* Draws driver, kart (with the reflection scroll on the better karts) and
- * tyres, unless the player's first-person view is not ready; the TA ghost
+ * tyres; in the player's first-person view only during the intro shots. The
+ * TA ghost
  * is made invisible first. */
 void clCarObject::Render(int) {
-    if (firstPersonView == 0 || isPlayer == 0 || camera->IsRenderReady() == 1) {
+    if (firstPersonView == 0 || isPlayer == 0 || camera->IsIntroPlaying() == 1) {
         if (kartSlot == RACESLOT_TA_GHOST) {
             visual->SetSecondaryVisualState(KARTVIS_INVISIBLE, 0);
         }

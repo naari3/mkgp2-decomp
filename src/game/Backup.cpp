@@ -87,10 +87,10 @@ void GameBoot_Init(void) {
     Backup_ClearBookkeeping();
     g_backupShadowCopy = g_backupData;
     memcpy(g_backupReadDesc.id, "MARIO KART", 8);
-    g_backupReadDesc.size = 0x6a20;
+    g_backupReadDesc.size = sizeof(BackupData);
     g_backupReadDesc.flags = 0x11;
     if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 ||
-        g_backupData.version != 15 || g_backupData.w08 != 0) {
+        g_backupData.version != BACKUP_VERSION || g_backupData.w08 != 0) {
         Backup_ClearAll();
         Backup_PublishShadowCopy_Inline();
         CreditMgr_ResetState(1);
@@ -166,7 +166,7 @@ static int in_window(OSCalendarTime *time) {
     }
     if (g_backupData.schedule.day[day].hour != 0) {
         start = g_backupData.schedule.day[day].hour * 60 + g_backupData.schedule.day[day].minute;
-        now += 0x5A0;
+        now += 24 * 60;
         if (start - 10 <= now && now <= start + 10) {
             return 1;
         }
@@ -230,21 +230,21 @@ int Backup_ClearHiScores(void)
     if (g_backupBusy != 0) {
         return 0;
     }
-    for (int i = 0; i < 2; i++) {
-        for (int course = 0; course < 9; course++) {
-            for (int j = 0; j < 2; j++) {
-                for (int k = 0; k < 2; k++) {
-                    HiScoreName *names = g_backupData.names[i][course][j][k];
-                    float *times = g_backupData.times[i][course][j][k];
+    for (int cls = 0; cls < 2; cls++) {
+        for (int cup = 0; cup < CUP_MR_CHALLENGE; cup++) {
+            for (int longRound = 0; longRound < 2; longRound++) {
+                for (int reverse = 0; reverse < 2; reverse++) {
+                    HiScoreName *names = g_backupData.names[cls][cup][longRound][reverse];
+                    float *times = g_backupData.times[cls][cup][longRound][reverse];
                     for (int rank = 0; rank < 50; rank++) {
                         times[rank] = 599.999f;
                         if (rank < 10) {
                             HiScoreName *rec = &names[rank];
                             for (int k = 0; k < 6; k++) rec->name[k] = 0;
-                            for (int c = 0; c < wcslen((const unsigned short *)g_defaultHiScoreNames[course]) && c < 5; c++) {
-                                rec->name[c] = g_defaultHiScoreNames[course][c];
+                            for (int c = 0; c < wcslen((const unsigned short *)g_defaultHiScoreNames[cup]) && c < 5; c++) {
+                                rec->name[c] = g_defaultHiScoreNames[cup][c];
                             }
-                            rec->kart = sDefaultHiScoreKarts[course];
+                            rec->kart = sDefaultHiScoreKarts[cup];
                             for (int n = 0; n < 3; n++) {
                                 rec->extra[n] = 0;
                             }
@@ -452,8 +452,8 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.brakeCalib = 0;
     g_backupData.panel.itemButtonBlue = 1;
     g_backupData.panel.itemButtonRed = 1;
-    g_backupData.panel.namCamOffsetY = 0x0C;
-    g_backupData.panel.namCamOffsetX = -0x10;
+    g_backupData.panel.namCamOffsetY = 12;
+    g_backupData.panel.namCamOffsetX = -16;
     g_backupData.freeCard.buy = 0;
     g_backupData.freeCard.renew = 0;
     g_backupData.freeCard.rewrite = 0;
@@ -468,7 +468,7 @@ int Backup_LoadFromMemoryOrInit(void)
     AmCoin_GetStats(&coins);
     g_backupData.coinsSeen = coins.totalCoins;
     g_backupData.creditsSeen = coins.serviceCredits;
-    g_backupData.version = 0x0F;
+    g_backupData.version = BACKUP_VERSION;
     g_backupData.w08 = 0;
     g_backupData.listenSocket = -1;
     g_backupData.time = OSGetTime();

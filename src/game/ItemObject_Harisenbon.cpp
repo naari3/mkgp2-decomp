@@ -256,9 +256,9 @@ static inline void TickPlanted(ItemObject *self, HarisenbonWork *work) {
         work->timers[0] = 900;
         work->phase = HARISENBON_PHASE_PLANTED;
         self->AddHitEntry();
-        work->smoke = DrawEffect_SpawnDirect(Effect_StarRing_Update);
-        if (work->smoke != 0) {
-            Vec3_Copy(&work->smoke->pos, &self->position);
+        work->starRing = DrawEffect_SpawnDirect(Effect_StarRing_Update);
+        if (work->starRing != 0) {
+            Vec3_Copy(&work->starRing->pos, &self->position);
         }
         self->mode++;
     case ITEM_STEP_RUN:
@@ -295,11 +295,10 @@ static inline void Chase(ItemObject *self, HarisenbonWork *work) {
     }
 }
 
-/* Harisenbon held in the character's hand, then thrown. Thrown it homes in
- * and lunges; work->phase is its phase (0 thrown, 1 lunging, 2 falling, 3
- * planted with a smoke ring). Hits steal or knock the target per the
- * ItemCollision result, walls bounce it, and a planted one ends when its hit
- * entry expires. */
+/* Harisenbon held in the character's hand, then thrown. Thrown it homes in and
+ * lunges; work->phase is its HarisenbonPhase. Hits steal or knock the target
+ * per the ItemCollision result, walls bounce it, and a planted one ends when
+ * its hit entry expires. */
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *work) {
     Vec normal;
     int landed;
@@ -364,7 +363,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             self->HitOffKeepTarget(&work->target);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
-            DrawEffect_FinishAndClear(&work->smoke);
+            DrawEffect_FinishAndClear(&work->starRing);
             if (work->phase == HARISENBON_PHASE_THROWN || work->phase == HARISENBON_PHASE_LUNGING) {
                 work->rebound = 1;
             } else {
@@ -375,7 +374,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             return;
         case ITEMCOLL_HELD:
             self->ReportHitKeepTarget(&work->driver, &work->target);
-            DrawEffect_FinishAndClear(&work->smoke);
+            DrawEffect_FinishAndClear(&work->starRing);
             self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -385,7 +384,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         self->BackOnTrackAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
-            DrawEffect_FinishAndClear(&work->smoke);
+            DrawEffect_FinishAndClear(&work->starRing);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
                 self->KnockUp(0.2f);
@@ -426,7 +425,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         }
         if (work->phase == HARISENBON_PHASE_PLANTED && self->RemoveHitEntry(work->timers[0])) {
             self->HitOff();
-            DrawEffect_FinishAndClear(&work->smoke);
+            DrawEffect_FinishAndClear(&work->starRing);
             self->SetState(ITEM_STATE_DONE);
             self->mode = ITEM_REACT_TIMEOUT;
         }

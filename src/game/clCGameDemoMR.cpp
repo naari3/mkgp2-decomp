@@ -24,24 +24,24 @@ clCGameDemoMR::clCGameDemoMR() {
     time = 0.0f;
     scene = 0;
     lightsOwner = -1;
-    normal = 0;
+    map = 0;
     driver = 0;
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_Load(scene, normal, g_challengeMapMHFile);
+    DemoScene_Load(scene, map, g_challengeMapMHFile);
     DemoScene_CreateKart(driver, visual, matrix, 0);
-    joint = normal->ResolveJointByName(g_challengeDemoMHPlayerJoint);
+    joint = map->ResolveJointByName(g_challengeDemoMHPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("MH_challenge_obj.dat", 0);
     obj->SetAnimLoop();
-    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
+    DemoScene_FinishSetup(&scene, &map, &lightsOwner);
 }
 
 clCGameDemoMR::~clCGameDemoMR() {
     DemoScene_Detach(lightsOwner);
     delete scene;
-    delete normal;
+    delete map;
     delete obj;
     delete visual;
     delete driver;
@@ -58,7 +58,7 @@ int clCGameDemoMR::Update() {
     } else if ((time += 1.0f) >= 260.0f) {
         return SCENE_CHALLENGE;
     }
-    DemoScene_Seek(normal, scene, time);
+    DemoScene_Seek(map, scene, time);
     obj->SetAnimFrame(time);
     obj->Exec();
     Vec prev;
@@ -92,7 +92,7 @@ int clCGameDemoMR::Update() {
 void clCGameDemoMR::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
-        normal->RenderJObjTree(7);
+        map->RenderJObjTree(7);
         obj->RenderJObjTree(7);
         driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();

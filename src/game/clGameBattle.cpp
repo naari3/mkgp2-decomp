@@ -486,7 +486,7 @@ inline void clGameBattle::PublishRouletteSlots() {
  * the goal, the stored result and the finish camera; after the goal the frames
  * since it are counted. */
 inline void clGameBattle::StepLapOrGoal() {
-    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == RACERESULT_RUNNING) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) {
                 GetPlayerCarObject()->ToggleFirstPersonView();
@@ -731,7 +731,7 @@ int clGameBattle::Update()
         /* client: take the CPU karts from the host */
         int n = 0;
         for (int i = 0; i < 8; i++) {
-            if (RaceSlot_GetDriverId(i) == 6) {
+            if (RaceSlot_GetDriverId(i) == RACESLOT_CPU_KART) {
                 CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
                 AIItemSlot *e = &g_aiItemSlots[i];
                 AIItemSlot_SetPosition(i, rank);
@@ -750,7 +750,7 @@ int clGameBattle::Update()
         /* host: publish the CPU karts */
         int n = 0;
         for (int i = 0; i < 8; i++) {
-            if (RaceSlot_GetDriverId(i) == 6) {
+            if (RaceSlot_GetDriverId(i) == RACESLOT_CPU_KART) {
                 CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
                 AIItemSlot *e = &g_aiItemSlots[i];
                 float *pos = AIItemSlot_GetEntry(i)->pos;

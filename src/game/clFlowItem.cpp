@@ -224,6 +224,8 @@ inline void ItemSelectState::ApplyFade(float fade) {
     prompt->color = 0xffffff00 | alpha;
 }
 
+/* A pale blue sprite at 0.6 of its size, one screen width (640) to the left
+ * of the screen's edge, at height *y. */
 static unsigned int MakeCell(unsigned int resource, const float *y) {
     ResCtrl cell;
     cell.resId = resource;
@@ -249,6 +251,7 @@ inline void ItemGridState::PresentationParams() {
     }
 }
 
+/* The first text of each row is red, the other three white. */
 inline void ItemGridState::SetTextAlpha(int alpha) {
     unsigned char bits = alpha;
     unsigned int color = 0xffffff00 | bits;
@@ -334,6 +337,7 @@ int RefillChoice::AdvanceRow() {
 /* clFlowItem: the item-award flow scene that owns the selection.      */
 /* ------------------------------------------------------------------ */
 
+/* Not drawn any more from count 3 on. */
 inline void RefillChoice::Draw() {
     if (count < 3) {
         for (int i = 0; i < 4; i++) {
@@ -450,9 +454,12 @@ static inline void PlaceText(SpriteAnimHandle *&group, int id, TextManager *&tex
     text->SetPos(pos.x, pos.y);
 }
 
+/* Frames without a move before the info panel shows, and of its fade. */
+enum { INFO_DELAY = 40, INFO_FADE = 5 };
+
 /* The item's name and description fade in over 5 frames. */
 inline void RefillChoice::FadeInfo() {
-    if (phase >= 45) phase = 45;
+    if (phase >= INFO_DELAY + INFO_FADE) phase = INFO_DELAY + INFO_FADE;
     float fade = (phase - 40.0f) / 5.0f;
     groups[CHOICE_INFO]->sprite->alpha = fade;
     int alpha = 255.0f * fade;
@@ -503,8 +510,8 @@ void RefillChoice::Update() {
     }
     MoveCursor(horizontal);
     if (done == 1) {
-        if (++phase >= 40) {
-            if (phase == 40) {
+        if (++phase >= INFO_DELAY) {
+            if (phase == INFO_DELAY) {
                 PlayerData *player = ChoicePlayerData();
                 SpriteAnimSample pos;
                 PlaceText(groups[CHOICE_INFO], RES_BLANK, text[0], pos);
@@ -884,6 +891,8 @@ static void StoreSelection(PlayerData *player, const ItemSelectState::Slot *slot
     for (int i = 0; i < 3; i++) player->selected[i] = slot[i].item;
 }
 
+/* Stores the three chosen items in the player data and as the round's
+ * choices, then deletes the groups, icons and sprites. */
 ItemSelectState::~ItemSelectState() {
     PlayerData *player = &g_playerData;
     StoreSelection(player, slots);

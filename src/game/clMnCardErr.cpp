@@ -15,6 +15,8 @@ int g_cardErrorAction;
 
 }
 
+/* Two lines: "call an attendant", then "card empty" or the error code,
+ * in Japanese or English. */
 clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     float x;
     texts = new TextManager[2];

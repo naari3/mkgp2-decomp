@@ -170,6 +170,8 @@ fail:
     Reset();
 }
 
+/* The sea of the MR course: the day, twilight or night model of the
+ * variant (day in the challenge). */
 clSea::clSea() {
     DebugPrintf(" CreateMapEffect : clSea\n");
     model = 0;

@@ -75,34 +75,34 @@ extern Vec g_pumpMountOffsets[CHARA_COUNT];
 static const char sNozzleJoint[] = "item_jnt26_1_joint";
 static const char sBodyJoint[] = "item_jnt25_1_joint";
 
-int g_pumpAnimACh8Keys[4] = { 0, 9, 15, -2 };
-float g_pumpAnimACh8Values[3] = { 1.0f, 1.3f, 1.0f };
-int g_pumpAnimACh9Keys[5] = { 0, 4, 10, 15, -2 };
-float g_pumpAnimACh9Values[4] = { 1.0f, 2.0f, 1.0f, 1.0f };
-int g_pumpAnimACh10Keys[6] = { 0, 6, 10, 13, 15, -2 };
-float g_pumpAnimACh10Values[5] = { 1.0f, 2.0f, 1.2f, 1.0f, 1.0f };
-AnimEntry g_pumpAnimA[7] = {
-    { ANIMTRACK_KEYS, &g_pumpAnimACh8Keys },
-    { ANIMTRACK_SCALE_X, &g_pumpAnimACh8Values },
-    { ANIMTRACK_KEYS, &g_pumpAnimACh9Keys },
-    { ANIMTRACK_SCALE_Y, &g_pumpAnimACh9Values },
-    { ANIMTRACK_KEYS, &g_pumpAnimACh10Keys },
-    { ANIMTRACK_SCALE_Z, &g_pumpAnimACh10Values },
+int g_pumpBodyScaleXKeys[4] = { 0, 9, 15, -2 };
+float g_pumpBodyScaleXValues[3] = { 1.0f, 1.3f, 1.0f };
+int g_pumpBodyScaleYKeys[5] = { 0, 4, 10, 15, -2 };
+float g_pumpBodyScaleYValues[4] = { 1.0f, 2.0f, 1.0f, 1.0f };
+int g_pumpBodyScaleZKeys[6] = { 0, 6, 10, 13, 15, -2 };
+float g_pumpBodyScaleZValues[5] = { 1.0f, 2.0f, 1.2f, 1.0f, 1.0f };
+AnimEntry g_pumpBodyScaleAnim[7] = {
+    { ANIMTRACK_KEYS, &g_pumpBodyScaleXKeys },
+    { ANIMTRACK_SCALE_X, &g_pumpBodyScaleXValues },
+    { ANIMTRACK_KEYS, &g_pumpBodyScaleYKeys },
+    { ANIMTRACK_SCALE_Y, &g_pumpBodyScaleYValues },
+    { ANIMTRACK_KEYS, &g_pumpBodyScaleZKeys },
+    { ANIMTRACK_SCALE_Z, &g_pumpBodyScaleZValues },
     { ANIMTRACK_END, 0 }
 };
-int g_pumpAnimBCh8Keys[5] = { 0, 4, 9, 15, -2 };
-float g_pumpAnimBCh8Values[4] = { 1.0f, 1.1f, 1.55f, 1.0f };
-int g_pumpAnimBCh9Keys[6] = { 0, 5, 10, 12, 15, -2 };
-float g_pumpAnimBCh9Values[5] = { 1.0f, 0.25f, 1.625f, 0.84f, 1.0f };
-int g_pumpAnimBCh10Keys[6] = { 0, 5, 10, 12, 15, -2 };
-float g_pumpAnimBCh10Values[5] = { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f };
-AnimEntry g_pumpAnimB[7] = {
-    { ANIMTRACK_KEYS, &g_pumpAnimBCh8Keys },
-    { ANIMTRACK_SCALE_X, &g_pumpAnimBCh8Values },
-    { ANIMTRACK_KEYS, &g_pumpAnimBCh9Keys },
-    { ANIMTRACK_SCALE_Y, &g_pumpAnimBCh9Values },
-    { ANIMTRACK_KEYS, &g_pumpAnimBCh10Keys },
-    { ANIMTRACK_SCALE_Z, &g_pumpAnimBCh10Values },
+int g_pumpNozzleScaleXKeys[5] = { 0, 4, 9, 15, -2 };
+float g_pumpNozzleScaleXValues[4] = { 1.0f, 1.1f, 1.55f, 1.0f };
+int g_pumpNozzleScaleYKeys[6] = { 0, 5, 10, 12, 15, -2 };
+float g_pumpNozzleScaleYValues[5] = { 1.0f, 0.25f, 1.625f, 0.84f, 1.0f };
+int g_pumpNozzleScaleZKeys[6] = { 0, 5, 10, 12, 15, -2 };
+float g_pumpNozzleScaleZValues[5] = { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f };
+AnimEntry g_pumpNozzleScaleAnim[7] = {
+    { ANIMTRACK_KEYS, &g_pumpNozzleScaleXKeys },
+    { ANIMTRACK_SCALE_X, &g_pumpNozzleScaleXValues },
+    { ANIMTRACK_KEYS, &g_pumpNozzleScaleYKeys },
+    { ANIMTRACK_SCALE_Y, &g_pumpNozzleScaleYValues },
+    { ANIMTRACK_KEYS, &g_pumpNozzleScaleZKeys },
+    { ANIMTRACK_SCALE_Z, &g_pumpNozzleScaleZValues },
     { ANIMTRACK_END, 0 }
 };
 
@@ -139,8 +139,8 @@ void Item_Tick_Pump(ItemObject *self) {
             work->child->sprite.Init(g_pumpStandModelIndex);
             work->child->sprite.SetMatrixSourceEnabled(1);
         }
-        work->animA = AnimStatePool_Alloc(g_pumpAnimA);
-        work->animB = AnimStatePool_Alloc(g_pumpAnimB);
+        work->animA = AnimStatePool_Alloc(g_pumpBodyScaleAnim);
+        work->animB = AnimStatePool_Alloc(g_pumpNozzleScaleAnim);
         self->SetState(ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

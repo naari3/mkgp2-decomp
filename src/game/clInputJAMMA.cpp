@@ -58,8 +58,8 @@ clInputJAMMA::clInputJAMMA(int port) {
     mPressed = 0;
     mHeld = 0;
     mPrev = 0;
-    mRepeatA = 0;
-    mRepeatB = 0;
+    mBlueDebounce = 0;
+    mRedDebounce = 0;
     mSteering = 0.0f;
     mAccelerator = 0.0f;
     mBrake = 0.0f;
@@ -143,9 +143,9 @@ void clInputJAMMA::Read() {
 
     if (g_backupData.panel.itemButtonBlue == 1) {
         if (mPrev & INPUT_ITEM_BLUE) {
-            mRepeatA = 0x12;
-        } else if (mRepeatA != 0) {
-            mRepeatA--;
+            mBlueDebounce = 18;
+        } else if (mBlueDebounce != 0) {
+            mBlueDebounce--;
             if (bits & INPUT_ITEM_BLUE) {
                 bits &= ~INPUT_ITEM_BLUE;
             }
@@ -156,9 +156,9 @@ void clInputJAMMA::Read() {
 
     if (g_backupData.panel.itemButtonRed == 1) {
         if (mPrev & INPUT_ITEM_RED) {
-            mRepeatB = 0x12;
-        } else if (mRepeatB != 0) {
-            mRepeatB--;
+            mRedDebounce = 18;
+        } else if (mRedDebounce != 0) {
+            mRedDebounce--;
             if (bits & INPUT_ITEM_RED) {
                 bits &= ~INPUT_ITEM_RED;
             }

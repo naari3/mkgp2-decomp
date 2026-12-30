@@ -138,8 +138,8 @@ static inline void TickHeld(ItemObject *self, TeresaWork *work) {
 /* Teresa (Boo) item held in the character's hand, then thrown. Once thrown it
  * homes in on the tracked target and, on a hit, steals that kart's item (the
  * ItemCollision result picks the outcome) and switches to the track-to-kart
- * state. Wall hits, landing and timeouts end it with their own end codes in
- * mode. */
+ * state. A wall, a fall or the end of its 300 frames end it, each with its own
+ * reaction in mode. */
 void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *work) {
     Vec kartPos;
 
@@ -220,7 +220,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *work) {
     }
 }
 
-/* Plays animation 4, slows down, and fades out after 40 frames. */
+/* Vanishes: slows down and fades out after 40 frames. */
 static void Teresa_Fade(ItemObject *self, TeresaWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -244,10 +244,9 @@ enum TeresaBoundStep {
 };
 
 /* Teresa (Boo) item that flies to the target kart's teresa joint
- * (KARTJOINT_TERESA) and follows it. It plays its laugh animations, then
- * fades out. If the target becomes invincible (status flag 0x10000) it bursts
- * into six pieces and vanishes; while the target is not in the stolen state
- * its lifetime is cut short. */
+ * (KARTJOINT_TERESA) and follows it, laughing, then fades out. If another
+ * item strikes the kart (ITEMFX_ITEM_STRUCK) it bursts into six puffs of
+ * smoke; once the kart loses ITEMFX_TERESA it leaves early. */
 void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *work) {
 
     switch (self->step) {

@@ -40,8 +40,9 @@
  * kart's hand joint (KARTJOINT_HAND) with its own bend
  * (g_kannsyakuDamaPieceBends), falling and steering by
  * ItemObject::HomingScanAndSteer. A piece that hits a kart or an item bursts
- * (Effect_Kansyakudama_Update); pushed, it circles the pusher; a fall or the
- * hit registry dropping it make it fall and fade. */
+ * (Effect_Kansyakudama_Update); pushed, it circles the pusher; a fall makes it
+ * fall and fade; when its 900 frames are up or the hit registry drops it, it
+ * is just gone. */
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { DEG_TO_RAD(-7.0f), DEG_TO_RAD(12.0f), 0.0f },
     { DEG_TO_RAD(-8.5f), DEG_TO_RAD(8.0f), 0.0f },
@@ -132,8 +133,8 @@ static inline void Vanish(ItemObject *self) {
     self->FreeToPool();
 }
 
-/* One firecracker: flies and homes; a kart or item hit or a push make it
- * pop, a fall or a time-out make it fall and fade. */
+/* One firecracker: flies and homes; a kart or an item makes it pop, a push
+ * makes it circle the pusher, a fall makes it fall and fade. */
 void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     int cb;

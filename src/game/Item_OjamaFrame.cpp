@@ -1,6 +1,6 @@
 /* The nuisance frame (ITEM_OJAMA_FRAME, it_w_01_ojama.dat): held in the hand,
  * thrown, then homes on a kart and circles it. It carries a board
- * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the
+ * (Effect_OjamaFrameBoard_Update) that shows the thrower's pictures; the
  * item always faces the camera and copies its matrix and alpha to the board. */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemLaunchInline.h"
@@ -46,7 +46,7 @@
 /* Defined below. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *work);
 static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *work);
-static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *work);
+static void Item_OjamaFrame_SpinDown(ItemObject *self, ItemWorkCommon *work);
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *work);
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *work);
 
@@ -120,16 +120,16 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
             Item_OjamaFrame_OrbitKart(self, work);
             break;
         case ITEM_REACT_BLOCKED:
-            Item_TickSpinFall(self, work);
+            Item_OjamaFrame_SpinDown(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item_TickSpinFall(self, work);
+            Item_OjamaFrame_SpinDown(self, work);
             break;
         case ITEM_REACT_PUSHED:
             Item_OjamaFrame_OrbitBack(self, work);
             break;
         case ITEM_REACT_WALL:
-            Item_TickSpinFall(self, work);
+            Item_OjamaFrame_SpinDown(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
             Item_OjamaFrame_GroundFade(self, work);
@@ -280,7 +280,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* Blocked, hit by an item or pushed: spins and fades after 10 frames. */
-static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *work) {
+static void Item_OjamaFrame_SpinDown(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->rotation.z = DEG_TO_RAD(45.0f);

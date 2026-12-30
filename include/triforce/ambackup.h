@@ -16,6 +16,9 @@ typedef struct BackupConfig {
 #define BACKUP_PREFER_SECOND 0x04 /* read the second copy when both check out */
 #define BACKUP_BLOCK_MODE    0x10 /* DMA instead of one register access a byte */
 
+/* What the Backup* calls return while another one holds the backup. */
+#define AMBACKUP_BUSY 5
+
 #ifdef __cplusplus
 extern "C" {
 #endif

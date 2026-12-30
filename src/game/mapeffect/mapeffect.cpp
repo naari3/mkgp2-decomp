@@ -740,30 +740,38 @@ inline clMapEffectDK::~clMapEffectDK() {
     SoundMgr_StopIfPlaying(SE_AMBIENCE_DK);
 }
 
-/* DK jungle: sound 0x27 plays at a random volume (64-127) and pan after a
- * random 60-1059 frame pause; the pause and the volume read the same
+/* A random jungle call (sound 0x27) at a random volume and pan once delay
+ * has run out and the last one has ended. pan is declared first: the other
+ * order swaps the two registers. */
+static inline void DK_TickRandomCall(int &delay, int &volIdx, int &panIdx) {
+    if (delay > 0) {
+        delay--;
+    } else if (!SoundMgr_IsActive(SE_DK_RANDOM_AMBIENCE)) {
+        delay = (int)(1000.0f * g_randTable64[volIdx]) + 60;
+        unsigned char pan;
+        unsigned char vol = (int)(64.0f * g_randTable64[volIdx]) + 64;
+        pan = 127.0f * g_randTable48[panIdx];
+        SoundMgr_PlaySE(SE_DK_RANDOM_AMBIENCE);
+        SoundMgr_SetVolume(SE_DK_RANDOM_AMBIENCE, vol);
+        SoundMgr_SetPan(SE_DK_RANDOM_AMBIENCE, pan);
+        if (++volIdx >= 0x40) {
+            volIdx = 0;
+        }
+        if (++panIdx >= 0x30) {
+            panIdx = 0;
+        }
+    }
+}
+
+/* DK jungle: DK_TickRandomCall plays sound 0x27 at a random volume (64-127)
+ * and pan after a random 60-1059 frame pause; the pause and the volume read the same
  * random entry, so a long pause always comes with a loud call. Sound 0x2C
  * plays before the race starts and fades out after. */
 inline void clMapEffectDK::Update() {
     if (parts) {
         parts->Update();
     }
-    if (seDelay > 0) {
-        seDelay--;
-    } else if (!SoundMgr_IsActive(SE_DK_RANDOM_AMBIENCE)) {
-        seDelay = (int)(1000.0f * g_randTable64[volumeRand]) + 60;
-        unsigned char vol = (int)(64.0f * g_randTable64[volumeRand]) + 64;
-        unsigned char pan = 127.0f * g_randTable48[panRand];
-        SoundMgr_PlaySE(SE_DK_RANDOM_AMBIENCE);
-        SoundMgr_SetVolume(SE_DK_RANDOM_AMBIENCE, vol);
-        SoundMgr_SetPan(SE_DK_RANDOM_AMBIENCE, pan);
-        if (++volumeRand >= 0x40) {
-            volumeRand = 0;
-        }
-        if (++panRand >= 0x30) {
-            panRand = 0;
-        }
-    }
+    DK_TickRandomCall(seDelay, volumeRand, panRand);
     if (!IsRaceStarted()) {
         if (!done) {
             done = SoundMgr_PlaySE(SE_AMBIENCE_DK);
@@ -1202,22 +1210,7 @@ inline clMapEffectDKC::~clMapEffectDKC() {
  * the race starts. */
 inline void clMapEffectDKC::Update() {
     if (!IsRaceStarted()) {
-        if (wait > 0) {
-            wait--;
-        } else if (!SoundMgr_IsActive(SE_DK_RANDOM_AMBIENCE)) {
-            wait = (int)(1000.0f * g_randTable64[volIdx]) + 60;
-            unsigned char vol = (int)(64.0f * g_randTable64[volIdx]) + 64;
-            unsigned char pan = 127.0f * g_randTable48[panIdx];
-            SoundMgr_PlaySE(SE_DK_RANDOM_AMBIENCE);
-            SoundMgr_SetVolume(SE_DK_RANDOM_AMBIENCE, vol);
-            SoundMgr_SetPan(SE_DK_RANDOM_AMBIENCE, pan);
-            if (++volIdx >= 0x40) {
-                volIdx = 0;
-            }
-            if (++panIdx >= 0x30) {
-                panIdx = 0;
-            }
-        }
+        DK_TickRandomCall(wait, volIdx, panIdx);
         if (!done) {
             done = SoundMgr_PlaySE(SE_AMBIENCE_DK);
         }

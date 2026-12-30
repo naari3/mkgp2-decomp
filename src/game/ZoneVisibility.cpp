@@ -298,6 +298,8 @@ inline void Zone::Append(Zone *zone) {
     }
 }
 
+/* The draw zones of the course model root: the zone table and joint names
+ * for the cup, long round and reverse flags (none on the MR and DK cups). */
 ZoneVisibility::ZoneVisibility(clNormal3D *root) {
     const ZoneDesc *desc;
     int i;

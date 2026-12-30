@@ -243,7 +243,8 @@ enum TaraiDropSubStep {
     TARAI_DROP = 2    /* falls onto it */
 };
 
-/* Enter the retreat phase with the requested number of remaining drops. */
+/* The tarai leaves the kart (TARAI_RETREAT); with a count of 0, so after its
+ * last drop, it first hops up. */
 static void TaraiItem_BeginRetreat(ItemObject *self, ItemWorkCommon *work, unsigned char count)
 {
     self->SetStep(TARAI_RETREAT);
@@ -260,7 +261,7 @@ static inline void SpawnRing(ItemObject *self, ItemWorkCommon *work)
     }
 }
 
-/* Held back by a barrier: pulled in, then gone. */
+/* ITEMCOLL_HELD: pulled into the kart, then gone. */
 static inline void TickTether(ItemObject *self, ItemWorkCommon *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -314,7 +315,8 @@ void Item_Tarai_DropOnKart(ItemObject *self, ItemWorkCommon *work)
         work->lift += work->gravity;
         if (work->lift <= 0.0f) work->lift = 0.0f;
         {
-            /* How far above the head joint it rides, by character. */
+            /* How far above the head joint it rides, by character; the last
+             * two have no entry (docs/notes/original_bugs.md). */
             float heights[11] = {
                 2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
             };
@@ -386,6 +388,7 @@ void Item_Tarai_DropOnKart(ItemObject *self, ItemWorkCommon *work)
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void TaraiItem_OrbitBack(ItemObject *self, ItemWorkCommon *work)
 {
     self->OrbitHitter(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));

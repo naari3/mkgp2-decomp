@@ -5,6 +5,10 @@
 #include <dolphin.h>
 #include <string.h>
 
+/* The network board, which Net_AddDevice adds behind a 0x29 media board;
+ * AmSys asks it for the cabinet's IP. The trace flags log only its traffic. */
+#define AMNET_ID_NETWORK 0xA9
+
 typedef struct NetTrace {
     /* 0x00 */ u8 flags;
     /* 0x01 */ u8 seq;
@@ -28,7 +32,8 @@ typedef struct NetChan {
 
 typedef struct NetDev {
     /* 0x00 */ u8 id;
-    /* 0x01 */ u8 kind;
+    /* 0x01 */ u8 kind; /* Net_SetupDevice: 1 board 0x21, 2 board 0x29, 3 the network board;
+                           indexes g_amNetAfterSendHandlers */
     /* 0x02 */ u8 pad2[2];
     /* 0x04 */ u32 flags;
     /* 0x08 */ u32 cmdAddr;
@@ -182,11 +187,11 @@ static inline void DevWaitIdle(u32 addr, NetPacket* stat) {
 }
 
 static inline void DevSend(void* buf, u32 addr, u8 id) {
-    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 1) && id == AMNET_ID_NETWORK) {
         TraceAdd('W', 'R', buf, addr, 0x20);
     }
     DevWrite(buf, addr, 0x20);
-    if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 4) && id == AMNET_ID_NETWORK) {
         DCInvalidateRange(buf, 0x20);
         TraceAdd('W', '2', buf, -1, -1);
     }

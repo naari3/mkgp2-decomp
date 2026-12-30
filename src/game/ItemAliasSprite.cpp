@@ -161,6 +161,7 @@ int Item_GetCategory(int idx) {
     return ItemClass_GetCategory(idx);
 }
 
+/* Starts without an item: both sprites are the "unknown item" tile, hidden. */
 ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     style = style_;
     layer = layer_;
@@ -188,7 +189,8 @@ ItemAliasSprite::~ItemAliasSprite() {
 }
 
 /* Sets the item shown: ids past ITEM_COUNT up to 0x136 use their own
- * sprites, other ids out of range show item 0. */
+ * sprites, other ids out of range show item 0. No item has the ids 0x130
+ * (ITEM_ID_END) to 0x136, but the table has a sprite for them too. */
 void ItemAliasSprite::SetItem(int item) {
     this->item = item;
     if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < 0x137))) {

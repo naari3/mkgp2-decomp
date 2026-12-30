@@ -308,6 +308,11 @@ static inline void CreateHintSprites() {
     g_flowHintVariant = 9;
 }
 
+/* Starts the menu flow with its first screen: the title, or after a paid
+ * continue a later one. A battle guest and a versus player go to the class
+ * select, in Grand Prix mode (a guest only when no one else is there), a
+ * Grand Prix player to the character select, or, with g_continueAfterGpClear,
+ * to the cup select when the cup is cleared and else to the round select. */
 clFlow::clFlow() {
     Frame_SetClearColor(0, 0, 0, 0);
     ReleaseSceneResources();
@@ -367,6 +372,8 @@ inline void clFlow::StopMenuBGM() {
     }
 }
 
+/* Releases the caption images and every sprite the screens share: coin
+ * display, background, banner, guide, caption, hints and timer. */
 clFlow::~clFlow() {
     ReleaseResource(RES_JOU_CAPTION_CANCEL);
     ReleaseResource(RES_JOU_CAPTION_CANCEL_WIDE);
@@ -528,6 +535,7 @@ static inline void TickHint() {
     }
 }
 
+/* The level goes from 0 to 5 on the way in and back on the way out. */
 static inline void TickScreenFade() {
     if (g_screenFadeIn) {
         if (g_screenFadeLevel < 5) ++g_screenFadeLevel;
@@ -698,6 +706,8 @@ inline void clFlow::DrawScreenFade() {
     }
 }
 
+/* The shared sprites behind the screen, the screen itself and the fade; the
+ * timer, coin display and hint are drawn after the fade. */
 void clFlow::Draw() {
     DrawSprite(g_flowBgSprite);
     DrawSprite(g_flowBannerSprite);
@@ -938,6 +948,7 @@ int FlowCaption_Close(short value) {
     return 1;
 }
 
+/* Starts the menu music unless it has been started. */
 int InitBGM(void) {
     if (g_flowBgmStarted != 0) {
         return 0;

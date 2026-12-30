@@ -82,8 +82,10 @@ public:
     int SwitchTest_Page(int phase, int startCursor);
     int LampTestIndiv_Page(int phase, int startCursor);
     int CameraTest_Page(int phase, int startCursor);
+    void StepCameraOffset();
     int MonitorTest_Page(int phase, int startCursor);
     int SpeakerTest_Page(int phase, int startCursor);
+    void ApplySoundSettings();
     int CardRW_TestTopMenu_Page(int phase, int startCursor);
     int CardRW_CleaningTest_Page(int phase, int startCursor);
     void NextCleaningStep();
@@ -126,6 +128,8 @@ public:
     void DrawStaffGhostCounts();
     int Bookkeeping_CharacterPage(int phase, int startCursor);
     int BackupMemoryInitialize_Page(int phase, int startCursor);
+    void DrawClearLine(int line, int y, const char *name, const char *no, const char *ask, const char *yes,
+                       const char *done);
     int SystemInfo_UI(int phase, int startCursor);
     int UI_PageDispatcher(int phase);
     /* The card R/W status line that ten card pages print. */

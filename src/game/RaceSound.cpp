@@ -68,6 +68,7 @@ enum RaceSoundBgmRequest {
     RSBGM_FINISH_ON = 6    /* the same with SE 0x1C (RaceSound_OnFinish(1)) */
 };
 
+/* The race music of kind: the BGM list of the cup and the card's volume. */
 RaceSound::RaceSound(unsigned char kind) {
     this->kind = kind;
     volume = clSound::cardVolumeLevel(-1);

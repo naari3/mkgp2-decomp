@@ -53,23 +53,23 @@ enum GummiAnim {
  * homing for 300 frames (Item_GunyaGummi_Thrown); off a wall it bounces on
  * the spot (Item_GunyaGummi_BounceInPlace) until it lands or falls. A kart
  * it hits or that blocks it gets the hit as it bounces off
- * (Item_GunyaGummi_ReboundOffKart); an item, a wall, landing, a fall or the
- * end of its time squash it (Item_GunyaGummi_SquashOnLanding); pushed, it
+ * (Item_GunyaGummi_ReboundOffKart); an item, landing, a fall or the end of
+ * its time squash it (Item_GunyaGummi_SquashOnLanding); pushed, it
  * circles the pusher. */
 
-int g_gunyaGummiHeldAnimCh8Keys[6] = { 0, 1, 12, 42, 60, -2 };
-float g_gunyaGummiHeldAnimCh8Values[5] = { 0.6f, 0.55f, 0.33f, 1.15f, 0.6f };
-int g_gunyaGummiHeldAnimCh9Keys[6] = { 0, 1, 15, 40, 60, -2 };
-float g_gunyaGummiHeldAnimCh9Values[5] = { 0.8f, 0.86f, 1.16f, 0.4f, 0.8f };
-int g_gunyaGummiHeldAnimCh10Keys[6] = { 0, 1, 21, 47, 60, -2 };
-float g_gunyaGummiHeldAnimCh10Values[5] = { 0.56f, 0.56f, 0.88f, 0.36f, 0.56f };
+int g_gunyaGummiHeldScaleXKeys[6] = { 0, 1, 12, 42, 60, -2 };
+float g_gunyaGummiHeldScaleXValues[5] = { 0.6f, 0.55f, 0.33f, 1.15f, 0.6f };
+int g_gunyaGummiHeldScaleYKeys[6] = { 0, 1, 15, 40, 60, -2 };
+float g_gunyaGummiHeldScaleYValues[5] = { 0.8f, 0.86f, 1.16f, 0.4f, 0.8f };
+int g_gunyaGummiHeldScaleZKeys[6] = { 0, 1, 21, 47, 60, -2 };
+float g_gunyaGummiHeldScaleZValues[5] = { 0.56f, 0.56f, 0.88f, 0.36f, 0.56f };
 AnimEntry g_gunyaGummiHeldAnim[7] = {
-    { ANIMTRACK_KEYS, &g_gunyaGummiHeldAnimCh8Keys },
-    { ANIMTRACK_SCALE_X, &g_gunyaGummiHeldAnimCh8Values },
-    { ANIMTRACK_KEYS, &g_gunyaGummiHeldAnimCh9Keys },
-    { ANIMTRACK_SCALE_Y, &g_gunyaGummiHeldAnimCh9Values },
-    { ANIMTRACK_KEYS, &g_gunyaGummiHeldAnimCh10Keys },
-    { ANIMTRACK_SCALE_Z, &g_gunyaGummiHeldAnimCh10Values },
+    { ANIMTRACK_KEYS, &g_gunyaGummiHeldScaleXKeys },
+    { ANIMTRACK_SCALE_X, &g_gunyaGummiHeldScaleXValues },
+    { ANIMTRACK_KEYS, &g_gunyaGummiHeldScaleYKeys },
+    { ANIMTRACK_SCALE_Y, &g_gunyaGummiHeldScaleYValues },
+    { ANIMTRACK_KEYS, &g_gunyaGummiHeldScaleZKeys },
+    { ANIMTRACK_SCALE_Z, &g_gunyaGummiHeldScaleZValues },
     { ANIMTRACK_END, 0 }
 };
 
@@ -115,7 +115,7 @@ static inline void TickReact(ItemObject *self, BounceItemWork *work) {
     }
 }
 
-/* The gummy's states: thrown, then bouncing; it rebounds off the kart it
+/* The gummy's states: held, thrown, then bouncing; it rebounds off the kart it
  * hits, circles a kart that pushes it, and else tips over flat and fades. */
 void Item_Tick_GunyaGummi(ItemObject *self) {
     BounceItemWork *work = (BounceItemWork *)self->work;
@@ -157,9 +157,8 @@ static inline void FreeAnim(BounceItemWork *work) {
     work->anim = 0;
 }
 
-/* Item held in the driver's hand: spawn its scaling anim state, follow the
- * hand joint while held, and either launch it (phase 1) or drop it (phase
- * 2). */
+/* In the hand, wobbling, until it is thrown (ITEM_LAUNCH_RELEASE) or taken
+ * away (ITEM_LAUNCH_DISCARD). */
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *work) {
     Mtx44 scale;
     Mtx44 m;
@@ -206,8 +205,9 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *work) {
     work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
 }
 
-/* Flies at its target, bouncing off walls (SE_ITEM_HIT), and turns into the
- * reaction its collision gives. */
+/* Flies at its target until its collision gives a reaction; the first wall it
+ * meets sends it into its bounce (GUNYA_BOUNCE). SE_ITEM_HIT is started twice
+ * there: Item_BounceOffWall plays it too. */
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
     Vec wallResult;
 

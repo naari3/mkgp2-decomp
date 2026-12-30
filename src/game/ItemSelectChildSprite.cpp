@@ -64,7 +64,7 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
 ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     : item(0), effect(0), overlay(0), slide(new clFloatCounter), timer(new clIntCounter) {
     state = STATE_WAIT;
-    phase = 0;
+    blink = 0;
     y = 220.0f;
     scale = 1.0f;
     color = -1;
@@ -79,8 +79,8 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     }
     slide->Set(220.0f, 0.0f, 7);
     mode = mode_;
-    countdown = 0;
-    fade = new clFloatCounter;
+    growStep = 0;
+    grow = new clFloatCounter;
     item = new ItemAliasSprite(1, 3);
     effect = new ItemSelectChildEffect;
     ResCtrl sheet;
@@ -103,24 +103,26 @@ ItemSelectChildSprite::~ItemSelectChildSprite() {
     delete overlay;
     delete effect;
     delete item;
-    delete fade;
+    delete grow;
 }
 
-inline void ItemSelectChildSprite::TickFade() {
-    if (countdown >= 10 && countdown <= 20) {
-        fade->Step();
-        if (countdown == 14) {
-            fade->Set(0.8f, 0.4f, 5);
+/* After the roulette starts: the panel grows, from frame 4 on goes half the way
+ * back and stays there. */
+inline void ItemSelectChildSprite::TickGrow() {
+    if (growStep >= 10 && growStep <= 20) {
+        grow->Step();
+        if (growStep == 14) {
+            grow->Set(0.8f, 0.4f, 5);
         }
-        if (++countdown >= 20) {
-            countdown = 1;
+        if (++growStep >= 20) {
+            growStep = 1;
         }
     }
 }
 
 /* Blinks the icon: dark up to frame 5 of each round, then normal. */
 inline void ItemSelectChildSprite::TickGlow() {
-    if (phase != 0) {
+    if (blink != 0) {
         int value = timer->Value();
         if (value <= 5) {
             color = 0x7f7f7fff;
@@ -132,9 +134,9 @@ inline void ItemSelectChildSprite::TickGlow() {
         }
         timer->Step();
         if (timer->Done()) {
-            ++phase;
-            if (phase > 3) {
-                phase = 0;
+            ++blink;
+            if (blink > 3) {
+                blink = 0;
                 timer->Set(0, 0, 1);
             } else {
                 timer->frame = 0;
@@ -152,8 +154,8 @@ static inline unsigned char StepTo(std::auto_ptr<clFloatCounter> &slide, float &
 
 /* The held-item frame: slides in during the countdown, pops at "GO", slides
  * out at the end of the race. A new item blinks three times (25-frame
- * phases, darker for the first 5 frames of each); the roulette dims the
- * frame; the seal overlay shows while the item seal (ITEMFX_ITEM_FUUIN) is on. */
+ * rounds, darker for the first 5 frames of each); it is larger while the
+ * roulette runs; the seal overlay shows while the item seal (ITEMFX_ITEM_FUUIN) is on. */
 void ItemSelectChildSprite::Update(unsigned char active) {
     switch (state) {
     case STATE_WAIT:
@@ -205,11 +207,11 @@ void ItemSelectChildSprite::Update(unsigned char active) {
         return;
     }
     TickGlow();
-    TickFade();
-    if (countdown >= 30 && countdown <= 40) {
-        fade->Step();
-        if (++countdown >= 40) {
-            countdown = 0;
+    TickGrow();
+    if (growStep >= 30 && growStep <= 40) {
+        grow->Step();
+        if (++growStep >= 40) {
+            growStep = 0;
         }
     }
     unsigned char enabled = 0;
@@ -256,7 +258,7 @@ void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
         effect->Show();
     } else {
         if (changed) {
-            phase = 1;
+            blink = 1;
             timer->Set(0, 25, 25);
         }
         effect->Hide();
@@ -264,14 +266,16 @@ void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
     }
 }
 
+/* The panel grows by 0.8 (TickGrow). */
 void ItemSelectChildSprite::OnRouletteStart() {
-    countdown = 10;
-    fade->Set(fade->Value(), 0.8f, 5);
+    growStep = 10;
+    grow->Set(grow->Value(), 0.8f, 5);
 }
 
+/* The panel shrinks back to its size in 10 frames. */
 void ItemSelectChildSprite::OnItemDecided() {
-    countdown = 30;
-    fade->Set(fade->Value(), 0.0f, 10);
+    growStep = 30;
+    grow->Set(grow->Value(), 0.0f, 10);
 }
 
 /* Expanded inside ItemSelectChildSprite::Update; the stand-alone copy is emitted
@@ -368,7 +372,7 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     float y = baseY - this->y;
     scale = this->scale;
     x = this->x;
-    scale += fade->Value();
+    scale += grow->Value();
     float posX, posY;
     GetPosition(1, x, y, posX, posY);
     item->SetItemPos(posX, posY);

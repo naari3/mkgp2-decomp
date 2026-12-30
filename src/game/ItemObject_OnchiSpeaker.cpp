@@ -121,7 +121,7 @@ void Item_Tick_OnchiSpeaker(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* Held/launch/homing state for the Onchi Speaker item. */
+/* An item struck the speaker. */
 static void PlayImpactSound(ItemObject *self) {
     SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
 }
@@ -153,8 +153,8 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* In the hand until thrown or dropped, then flies at its target, bouncing
- * off walls, and turns into the reaction its collision gives. */
+/* In the hand until thrown or dropped, then flies at its target for 300
+ * frames, until a kart, an item, a wall or a fall ends the flight. */
 void Item_OnchiSpeaker_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
     Vec wall;
     switch (self->step) {
@@ -320,10 +320,10 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *self, ItemWorkCommon *work) {
                 break;
             }
         } else if (work->timers[2] == 0) {
-            DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_KlaxonNote_Update);
-            if (smoke) {
-                JointByName_GetWorldPosition(&smoke->pos, &self->sprite, "item_speaker2_joint");
-                smoke->work.driver = work->target;
+            DrawEffect *note = DrawEffect_SpawnDirect(Effect_KlaxonNote_Update);
+            if (note) {
+                JointByName_GetWorldPosition(&note->pos, &self->sprite, "item_speaker2_joint");
+                note->work.driver = work->target;
             }
             work->timers[2] = 10;
         }
@@ -340,11 +340,11 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *self, ItemWorkCommon *work) {
         self->rotation.y =
             Angle_Wrap(BlendTo(yaw, self->rotation.y, work->t));
         if (work->timers[1] == 0) {
-            ItemEffectBus *input = work->target->itemBus;
-            if (!input->HasFlag(ITEMFX_ONCHI_HIT)) {
+            ItemEffectBus *items = work->target->itemBus;
+            if (!items->HasFlag(ITEMFX_ONCHI_HIT)) {
                 work->timers[0] = 0;
             }
-            if (input->HasFlag(ITEMFX_ITEM_STRUCK)) {
+            if (items->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 DrawEffect_FreeAndClear(&work->effect);
                 self->SetStep(ITEM_CLING_KNOCKED_OFF);
             }
@@ -384,9 +384,7 @@ static void OnchiSpeaker_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
     self->ReturnToOwnerStopAnim(&work->height, &work->lift, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* DrawEffectItemFx.h declares these two, but it gives
- * DrawEffect::OnchiSoundWave_FollowItem the pointer form, against this
- * unit's by-value view further down. */
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void OnchiSpeaker_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

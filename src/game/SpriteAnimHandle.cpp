@@ -49,11 +49,11 @@ unsigned char IsCardPlayAvailable(void) {
     return 1;
 }
 
-void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int enabled, float x, float y) {
+void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int loop, float x, float y) {
     if (!*self) {
         *self = new Sprite(resource->id);
         (*self)->SetPos(x, y);
-        (*self)->SetLoop(enabled);
+        (*self)->SetLoop(loop);
     }
 }
 

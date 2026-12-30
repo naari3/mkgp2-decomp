@@ -26,14 +26,11 @@
 #include "game/bitread/TaPassword.h"
 #include "game/PlayStats.h"
 
-extern "C++" {
-}
-
 struct clResult : clJobRunner {
     virtual int Update();
     virtual void Draw();
     virtual ~clResult();
-    int mode;
+    int mode; /* the game mode the result is for */
     clSceneInterface *scene;
     CreditHud *display;
     clResult() {
@@ -48,16 +45,16 @@ struct clResult : clJobRunner {
         g_continueAfterGpClear = 0;
         g_continueAsBattleGuest = 0;
         if (g_gameMode == GAMEMODE_GP)
-            mode = 0;
+            mode = GAMEMODE_GP;
         else if (g_gameMode == GAMEMODE_TA)
-            mode = 1;
+            mode = GAMEMODE_TA;
         else
-            mode = 2;
+            mode = GAMEMODE_VS;
         int selected = mode;
         if (!scene) switch (selected) {
-            case 0: scene = new clResultType00; break;
-            case 1: scene = new clResultType01; break;
-            case 2: scene = new clResultType02; break;
+            case GAMEMODE_GP: scene = new clResultType00; break;
+            case GAMEMODE_TA: scene = new clResultType01; break;
+            case GAMEMODE_VS: scene = new clResultType02; break;
             }
     }
 };
@@ -94,8 +91,8 @@ static inline void ReleaseScene(clSceneInterface *&s) {
 }
 
 /* Runs the result scene; when it is done, frees the race's sprites and
- * resources and returns 4 if the cup's challenge game follows (g_cupId is
- * moved to it), else 3. -2 while running. */
+ * resources and goes to the race again if the cup's challenge game follows
+ * (g_cupId is moved to it), else to SCENE_KART2. */
 int clResult::Update() {
     SprSlot_ClearAll();
     if (scene->done) {

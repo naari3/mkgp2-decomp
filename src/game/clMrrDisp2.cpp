@@ -168,6 +168,14 @@ void clMrrItem::Trigger() {
     }
 }
 
+/* One pulse of the marker over ten frames: zoom and size from from to to,
+ * the flash from flashFrom to flashTo. */
+static inline void Pulse(clMrrItem *item, float from, float to, int flashFrom, int flashTo) {
+    item->zoom->Set(from, to, 10);
+    item->size->Set(from, to, 10);
+    item->flash->Set(flashFrom, flashTo, 10);
+}
+
 /* Steps the counters and the icon's states: it pops in at 1.5 and settles,
  * on use pops again and then flies up (thrown), stays and pulses (self) or
  * drops down and fades (dropped). */
@@ -214,16 +222,12 @@ void clMrrItem::Update() {
             } else {
                 switch (category) {
                 case USE_THROWN:
-                    zoom->Set(1.0f, 1.2f, 10);
-                    size->Set(1.0f, 1.2f, 10);
-                    flash->Set(0, 255, 10);
+                    Pulse(this, 1.0f, 1.2f, 0, 255);
                     offset->Set(-59.0f, -59.0f, 1);
                     state = STATE_PULSE;
                     break;
                 case USE_SELF:
-                    zoom->Set(1.0f, 1.2f, 10);
-                    size->Set(1.0f, 1.2f, 10);
-                    flash->Set(0, 255, 10);
+                    Pulse(this, 1.0f, 1.2f, 0, 255);
                     state = STATE_PULSE;
                     break;
                 default:
@@ -242,13 +246,9 @@ void clMrrItem::Update() {
             break;
         case STATE_PULSE:
             if (reached == 1.2f) {
-                zoom->Set(1.2f, 1.0f, 10);
-                size->Set(1.2f, 1.0f, 10);
-                flash->Set(255, 0, 10);
+                Pulse(this, 1.2f, 1.0f, 255, 0);
             } else {
-                zoom->Set(1.0f, 1.2f, 10);
-                size->Set(1.0f, 1.2f, 10);
-                flash->Set(0, 255, 10);
+                Pulse(this, 1.0f, 1.2f, 0, 255);
             }
             break;
         }

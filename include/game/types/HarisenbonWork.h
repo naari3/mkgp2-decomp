@@ -32,7 +32,7 @@ struct HarisenbonWork {
         Vec vel;  /* bound: rebound velocity */
     };
     /* 0x040 */ Vec offset;  /* bound: position in the kart's frame */
-    /* 0x04C */ struct DrawEffect *smoke;
+    /* 0x04C */ struct DrawEffect *starRing;
     /* 0x050 */ unsigned char pad_050[0xC];
     /* 0x05C */ struct ItemObject *children[2];  /* the B and C parts */
     /* 0x064 */ unsigned char pad_064[0x18];

@@ -31,6 +31,8 @@ inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     holder->Draw();
 }
 
+/* The GP round info screen: the course background, the item choices of the
+ * round and the round number, as fading menu nodes. */
 clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(FLOW_GP_PLEASE);
     active = 0;

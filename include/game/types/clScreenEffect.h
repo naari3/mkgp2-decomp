@@ -15,7 +15,7 @@ struct TransitionFade {
     unsigned char Tick();
 };
 struct TransitionIris {
-    unsigned char closing;
+    unsigned char opening; /* 0 while the iris closes, 1 once it opens again */
     float remaining, radius, step;
     unsigned int unused, alpha;
     unsigned char Tick();
@@ -39,7 +39,7 @@ struct TransitionFadeInit : TransitionFade {
     ~TransitionFadeInit() {}
 };
 struct TransitionIrisInit : TransitionIris {
-    TransitionIrisInit() { remaining = 0.0f; step = 0.0f; closing = 1; }
+    TransitionIrisInit() { remaining = 0.0f; step = 0.0f; opening = 1; }
     ~TransitionIrisInit() {}
 };
 struct TransitionShake {

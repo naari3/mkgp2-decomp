@@ -43,12 +43,12 @@ enum WanwanAnim {
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
 static void FadeAlpha(ItemObject *self);
 static void Fall(ItemObject *self);
-static float TipForward(float x);
-static void Slow(ItemObject *self);
+static float TipBackward(float x);
+static void EaseToSize(ItemObject *self);
 void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work);
 
-/* Falls and follows the ground, tipping over (hit by an item or a wall) or
- * pitching with its motion, slowing, and fades out once its delay is up. */
+/* Falls and follows the ground, tipping over backwards (hit by an item or a
+ * wall) or pitching with its motion, and fades out once its delay is up. */
 static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     float groundY;
 
@@ -74,10 +74,10 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = TipForward(self->rotation.x);
+        self->rotation.x = TipBackward(self->rotation.x);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = TipForward(self->rotation.x);
+        self->rotation.x = TipBackward(self->rotation.x);
         break;
     case ITEM_REACT_FELL:
         self->rotation.x =
@@ -88,7 +88,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
             AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), DEG_TO_RAD(5.0f));
         break;
     }
-    Slow(self);
+    EaseToSize(self);
 }
 
 /* The chomp's tick: its run, then its reaction (fade out on an item, a wall,
@@ -176,9 +176,10 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
  * work->timers[1] has run out, it steers each frame towards the middle of two
  * wall probes 45 degrees either side and turns away from walls straight
  * ahead. The next 180 frames it keeps its heading, and after that its next
- * landing ends the run. Hitting a kart, being hit, a wall, the last landing
- * or falling off ends the run: the item moves to ITEM_STATE_REACT with a mode
- * saying which. */
+ * landing ends the run. Karts it hits do not stop it, and a wall only does so
+ * after the first 600 frames (until then it bounces off). Being hit, that
+ * wall, the last landing or falling off end the run: the item moves to
+ * ITEM_STATE_REACT with a mode saying which. */
 void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
     Vec probes[2];
     Vec hitPos;
@@ -367,11 +368,11 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-static void Slow(ItemObject *self) {
+static void EaseToSize(ItemObject *self) {
     self->EaseScale(1.5f);
 }
 
-static float TipForward(float x) {
+static float TipBackward(float x) {
     return Angle_Wrap(x - DEG_TO_RAD(6.0f));
 }
 
@@ -383,9 +384,8 @@ static void FadeAlpha(ItemObject *self) {
     self->sprite.alpha -= 0.05f;
 }
 
-/* The launch tick's tether and fade-out blocks. Plain static functions
- * defined ahead of Item_Wanwan_Active: they are generated (and their
- * constants pooled) first, then inlined into Item_Tick_Wanwan and dropped. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

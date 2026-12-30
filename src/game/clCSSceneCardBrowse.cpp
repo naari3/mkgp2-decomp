@@ -198,6 +198,9 @@ void clCSSceneCardBrowse::Destroy() {
     delete this;
 }
 
+/* The card data browser: the player's character, camera, volume, last item
+ * and win/loss digits from g_playerData, the page tabs and pedal prompts,
+ * and the page textures preloaded. */
 clCSSceneCardBrowse::clCSSceneCardBrowse() {
     int i;
     SpriteHandle_ResetAll();

@@ -350,6 +350,8 @@ clFlowCourse::clFlowCourse() {
  * (docs/thread_tips.md). */
 enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
 
+/* In versus the selected slot (two to a cup, short and long course) becomes
+ * the cup, the round and the reverse and long flags on the way out. */
 clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
     MenuInput_Disable();

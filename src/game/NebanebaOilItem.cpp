@@ -39,32 +39,32 @@
 
 /* Defined below. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver);
-static void NebanebaOilItem_SpawnTargetFlash(Vec pos, ItemObject *self);
+static void NebanebaOilItem_SpawnDrops(Vec pos, ItemObject *self);
 static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
 static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
-void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *work);
+void Item_NebanebaOil_FallAndFade(ItemObject *self, ItemWorkCommon *work);
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work);
 
 /* What the end of the flight looks like, by its cause (self->mode). */
 static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:
-        Item_NebanebaOil_HitResolve(self, work);
+        Item_NebanebaOil_FallAndFade(self, work);
         break;
     case ITEM_REACT_TETHER:
         NebanebaOilItem_TetherToKart(self, work);
         break;
     case ITEM_REACT_ITEM_HIT:
-        Item_NebanebaOil_HitResolve(self, work);
+        Item_NebanebaOil_FallAndFade(self, work);
         break;
     case ITEM_REACT_PUSHED:
         NebanebaOilItem_OrbitBack(self, work);
         break;
     case ITEM_REACT_FELL:
-        Item_NebanebaOil_HitResolve(self, work);
+        Item_NebanebaOil_FallAndFade(self, work);
         break;
     case ITEM_REACT_TIMEOUT:
-        Item_NebanebaOil_HitResolve(self, work);
+        Item_NebanebaOil_FallAndFade(self, work);
         break;
     }
 }
@@ -101,8 +101,7 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
- * ground height (groundY). */
+/* One frame of falling: `g` is added to the vertical speed. */
 static void NebanebaOilItem_Fall(float *v, float g) {
     *v += g;
 }
@@ -132,7 +131,8 @@ static inline void KeepPoolBelow(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* On landing the second object becomes the wide pool that karts run into. */
+/* On landing the second object would become the wide pool that karts run into,
+ * but nothing ever makes that object (docs/notes/original_bugs.md). */
 static inline void SpreadPool(ItemWorkCommon *work) {
     if (work->child != 0) {
         work->child->common.SetAliased(work->aliased);
@@ -147,7 +147,8 @@ static inline void SpreadPool(ItemWorkCommon *work) {
     }
 }
 
-/* What the pool hit this frame. */
+/* What the pool hit this frame. Never runs: nothing makes the pool's object
+ * (docs/notes/original_bugs.md). */
 static inline void CheckPool(ItemObject *self, ItemWorkCommon *work) {
     int hit = work->child->CheckCollision();
     switch (hit) {
@@ -207,8 +208,9 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* In the hand until thrown or dropped, then flies at its target, bouncing off
- * walls (SE_OIL_HIT), and turns into the reaction its collision gives. */
+/* In the hand until thrown or dropped; thrown, it falls to the ground
+ * (bouncing off walls, SE_OIL_HIT), shows its pool there and lies for the
+ * rest of its 900 frames. A kart that touches the blob is hit and ends it. */
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
     int hit;
     ItemObject *child;
@@ -294,11 +296,11 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 self->KnockUp(0.2f);
                 SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position);
-                NebanebaOilItem_SpawnTargetFlash(self->position, 0);
+                NebanebaOilItem_SpawnDrops(self->position, 0);
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            NebanebaOilItem_SpawnTargetFlash(self->position, self->hitBy);
+            NebanebaOilItem_SpawnDrops(self->position, self->hitBy);
             self->React(ITEM_REACT_PUSHED);
             return;
         }
@@ -380,7 +382,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* The end: stops, falls (not on a time-out) and fades. */
-void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *work) {
+void Item_NebanebaOil_FallAndFade(ItemObject *self, ItemWorkCommon *work) {
     Vec kartTrans;
 
     switch (self->step) {
@@ -442,7 +444,7 @@ static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
 
 /* The oil drop burst of NebanebaOilItem_SpawnHitSplash (below), held on
  * `item` when there is one; only a burst without an item flies apart. */
-static void NebanebaOilItem_SpawnTargetFlash(Vec pos, ItemObject *self) {
+static void NebanebaOilItem_SpawnDrops(Vec pos, ItemObject *self) {
     for (int i = 0; i < 8; i++) {
         DrawEffect *fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {

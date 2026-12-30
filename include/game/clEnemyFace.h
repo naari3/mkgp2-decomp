@@ -7,6 +7,6 @@ struct clEnemyFace;
 
 clEnemyFace *EnemyFace_Create(PathManager *path, int prio);
 void EnemyFace_Preload();
-void EnemyFace_Request(KartDriver *kart, int resource);
+void EnemyFace_Request(KartDriver *kart, int item);
 
 #endif /* GAME_CLENEMYFACE_H */

@@ -159,8 +159,8 @@ static inline void LiftOff(ItemObject *self, DossunWork *work) {
     }
 }
 
-/* The Dossun's active state (DossunStep). An item that hits it while it
- * rises sends it into the drop reaction, as does rising off the ground. */
+/* The Dossun's active state (DossunStep). An item that hits it sends it
+ * into the drop reaction, as does having no ground below it once it is up. */
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *work) {
     Vec normal;
     Vec next;
@@ -325,6 +325,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *work) {
         case ITEMCOLL_BLOCKED:
             self->SayBlocked(work->driver);
         case ITEMCOLL_DEFLECTED:
+            /* Checked a second time (docs/notes/original_bugs.md). */
             if (self->CheckCollision() == ITEMCOLL_DEFLECTED) {
                 self->SayDeflected(work->driver);
             }
@@ -461,8 +462,9 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *work) {
     self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, DEG_TO_RAD(1.0f));
 }
 
-/* A plain static helper of Item_Tick_Dossun, inlined there:
- * defined here, its constants open the unit's pool. */
+/* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
+ * the target's teresa joint (KARTJOINT_TERESA); the target gets the item.
+ * Defined after its user: its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *work) {
     self->ReturnToOwner(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

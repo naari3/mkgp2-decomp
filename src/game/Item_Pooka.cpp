@@ -108,10 +108,11 @@ void Item_Tick_Pooka(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    float grip = 1.0f / work->size;
-    self->sprite.SetJointScaleByName("item_left_reg_chn2_joint", grip, grip, grip);
-    self->sprite.SetJointScaleByName("item_light_reg_chn3_joint", grip, grip, grip);
-    self->sprite.SetJointScaleByName("item_tail_chn1_joint", grip, grip, grip);
+    /* The feet and the tail keep their size while the body swells. */
+    float unswollen = 1.0f / work->size;
+    self->sprite.SetJointScaleByName("item_left_reg_chn2_joint", unswollen, unswollen, unswollen);
+    self->sprite.SetJointScaleByName("item_light_reg_chn3_joint", unswollen, unswollen, unswollen);
+    self->sprite.SetJointScaleByName("item_tail_chn1_joint", unswollen, unswollen, unswollen);
     Timers_Tick(work->timers);
 }
 
@@ -159,6 +160,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *work) {
     Item_GrowScale(self, work, &work->growRatio);
 }
 
+/* Leaves the burst balloon effect in the item's place and ends the item. */
 static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *work) {
     DrawEffect *balloon = DrawEffect_SpawnDirect(Effect_PookaBalloon_Update);
     if (balloon != 0) {
@@ -195,7 +197,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
- * (ITEM_LAUNCH_DISCARD), then rolls at its target for 300 frames, swelling,
+ * (ITEM_LAUNCH_DISCARD), then rolls straight on for 300 frames, swelling,
  * and turns into the reaction its collision gives. */
 void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
@@ -286,6 +288,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
         return;
     }
     self->FallUnlessTimeout(-0.1f);
+    /* Never set here: only a kart hit sets it (docs/notes/original_bugs.md). */
     if (work->directHit != 0) {
         float groundY;
         if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {

@@ -62,9 +62,9 @@ void (*g_amNetAfterSendHandlers[5])(void) = {NULL, Net_AfterSendKind1, Net_After
 static inline void SendPacket(void* buf, NetDev* dev) {
     u32 addr = dev->statAddr;
     u8 id = dev->id;
-    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) TraceAdd('W', 'R', buf, addr, 0x20);
+    if ((g_amNetTrace[0].flags & 1) && id == AMNET_ID_NETWORK) TraceAdd('W', 'R', buf, addr, 0x20);
     DevWrite(buf, addr, 0x20);
-    if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 4) && id == AMNET_ID_NETWORK) {
         DCInvalidateRange(buf, 0x20);
         TraceAdd('W', '2', buf, -1, -1);
     }
@@ -77,7 +77,7 @@ static inline void ClearPacket(NetDev* dev) {
     u32 addr = dev->cmdAddr;
     u8 id = dev->id;
     memset(buf, 0, 0x20);
-    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) TraceAdd('C', 'L', buf, addr, 0x20);
+    if ((g_amNetTrace[0].flags & 2) && id == AMNET_ID_NETWORK) TraceAdd('C', 'L', buf, addr, 0x20);
     DevSend(buf, addr, id);
 }
 
@@ -119,7 +119,7 @@ s32 Net_SendChannelImpl(u8 channel) {
     dev = FindDev(devId);
     DevWaitIdle(dev->statAddr, AlignPacket(raw));
     pkt = TxPacket((u32)channel);
-    if ((g_amNetTrace[0].flags & 2) && devId == 0xA9) {
+    if ((g_amNetTrace[0].flags & 2) && devId == AMNET_ID_NETWORK) {
         TraceAdd('T', 'R', pkt, dev->statAddr, 0x20);
     }
     SendPacket(pkt, dev);
@@ -561,14 +561,14 @@ static inline void ResetDevClear(u32 addr, NetDev* dev) {
     buf = ALIGN32(raw);
     id = dev->id;
     memset(buf, 0, 0x20);
-    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 2) && id == AMNET_ID_NETWORK) {
         TraceAdd('C', 'L', buf, addr, 0x20);
     }
-    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 1) && id == AMNET_ID_NETWORK) {
         TraceAdd('W', 'R', buf, addr, 0x20);
     }
     DevWrite(buf, addr, 0x20);
-    if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 4) && id == AMNET_ID_NETWORK) {
         DCInvalidateRange(buf, 0x20);
         TraceAdd('W', '2', buf, -1, -1);
     }
@@ -637,7 +637,7 @@ static inline void InitializeDevClear(u32 addr, NetDev* dev) {
     buf = ALIGN32(raw);
     id = dev->id;
     memset(buf, 0, 0x20);
-    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 2) && id == AMNET_ID_NETWORK) {
         TraceAdd('C', 'L', buf, addr, 0x20);
     }
     DevSend(buf, addr, id);
@@ -654,7 +654,7 @@ static inline void InitializeDevCommand(NetDev* dev) {
     addr = dev->cmdAddr;
     id = dev->id;
     memset(buf, 0, 0x20);
-    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 2) && id == AMNET_ID_NETWORK) {
         TraceAdd('C', 'L', buf, addr, 0x20);
     }
     DevSend(buf, addr, id);
@@ -747,7 +747,7 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
         InitializeDevClear(dev->statAddr, dev);
         return 0;
     }
-    case 0xA9: {
+    case AMNET_ID_NETWORK: {
         v = ReadDeviceWord(0x80000160);
         if (v & 1) {
             return 5;
@@ -784,14 +784,14 @@ static inline void ResetDevAddress(u32* address, NetDev* dev) {
     addr = *address;
     id = dev->id;
     memset(buf, 0, 0x20);
-    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 2) && id == AMNET_ID_NETWORK) {
         TraceAdd('C', 'L', buf, addr, 0x20);
     }
-    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 1) && id == AMNET_ID_NETWORK) {
         TraceAdd('W', 'R', buf, addr, 0x20);
     }
     DevWrite(buf, addr, 0x20);
-    if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
+    if ((g_amNetTrace[0].flags & 4) && id == AMNET_ID_NETWORK) {
         DCInvalidateRange(buf, 0x20);
         TraceAdd('W', '2', buf, -1, -1);
     }
@@ -826,9 +826,9 @@ u8 Net_AddDevice(u8 id) {
     case 0x21:
         return 0;
     case 0x29:
-        if (FindDev(0xA9) == NULL && g_amNet.numDev < 2) {
-            g_amNet.dev[g_amNet.numDev++].id = 0xA9;
-            return 0xA9;
+        if (FindDev(AMNET_ID_NETWORK) == NULL && g_amNet.numDev < 2) {
+            g_amNet.dev[g_amNet.numDev++].id = AMNET_ID_NETWORK;
+            return AMNET_ID_NETWORK;
         }
         return 0;
     }

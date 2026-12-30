@@ -49,16 +49,16 @@ enum KamenAnim {
     KAMENANIM_SHOW = 9
 };
 
-/* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
- * in versus mode, else a random one). Held until used, then thrown (speed
- * 5) and flying for 300 frames (Item_Kamen_Homing). On a kart it slides to
- * a spot 20 up and 10 ahead of it, flashes big, then drops onto the kart and
- * bursts in smoke as the hit (Item_Kamen_StickToKart). A blocking kart, an
- * item or a wall make it spin down; pushed, it circles the pusher; its time
- * up, it fades on the ground. */
+/* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one in
+ * versus mode, else a random one). Held until used, then thrown (speed 5) and
+ * flying for 300 frames (Item_Kamen_Homing). On a kart it slides to a spot 20
+ * up and 10 ahead of it, shows its animation, then drops onto the kart and
+ * bursts in smoke as the hit (Item_Kamen_StickToKart). A blocking kart, an item
+ * or a wall make it drop; pushed, it circles the pusher; its time up, it fades
+ * on the ground. */
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *work);
 static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *work);
-static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *work);
+static void Item_Kamen_SpinDown(ItemObject *self, ItemWorkCommon *work);
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *work);
 
@@ -89,8 +89,9 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* The mask's states: one of three masks (always the first in versus), held
- * and thrown at speed 5, then homing; it sticks to the kart it hits, and
- * spins down when blocked, hit by an item or pushed. */
+ * and thrown at speed 5, then homing; it sticks to the kart it hits,
+ * drops when blocked, hit by an item or against a wall, and circles the kart
+ * that pushes it. */
 void Item_Tick_Kamen(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     Mtx44 m;
@@ -132,16 +133,16 @@ void Item_Tick_Kamen(ItemObject *self) {
             Item_Kamen_StickToKart(self, work);
             break;
         case ITEM_REACT_BLOCKED:
-            Item_TickSpinFall(self, work);
+            Item_Kamen_SpinDown(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item_TickSpinFall(self, work);
+            Item_Kamen_SpinDown(self, work);
             break;
         case ITEM_REACT_PUSHED:
             Item_Kamen_OrbitBack(self, work);
             break;
         case ITEM_REACT_WALL:
-            Item_TickSpinFall(self, work);
+            Item_Kamen_SpinDown(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
             Item_Kamen_GroundFade(self, work);
@@ -160,8 +161,8 @@ void Item_Tick_Kamen(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* Flies at its target, bouncing off walls, and turns into the reaction its
- * collision gives. */
+/* Flies at its target for 300 frames, bobbing up and down, until a kart, an
+ * item or a wall ends the flight; with no ground below it, it is just gone. */
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *work) {
     Vec wallResult;
 
@@ -316,8 +317,9 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *work) {
     self->EaseScale(1.5f);
 }
 
-/* Blocked, hit by an item or pushed: spins and fades after 10 frames. */
-static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *work) {
+/* Blocked, hit by an item or against a wall: falls, tilted 45 degrees, and
+ * fades after 10 frames. */
+static void Item_Kamen_SpinDown(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->rotation.z = DEG_TO_RAD(45.0f);

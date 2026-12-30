@@ -38,18 +38,18 @@ clCGameDemoDN::clCGameDemoDN() {
     time = 0.0f;
     scene = 0;
     lightsOwner = -1;
-    normal = 0;
+    map = 0;
     driver = 0;
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_Load(scene, normal, g_demoDNDatName);
+    DemoScene_Load(scene, map, g_demoDNDatName);
     DemoScene_CreateKart(driver, visual, matrix, 0);
-    joint = normal->ResolveJointByName(g_demoDNWaluigiJointName);
+    joint = map->ResolveJointByName(g_demoDNWaluigiJointName);
     g_playerRenderObj = driver;
-    objs.push_back(new clDNFlash(normal->ResolveJointByName("DN_stadium_DNA_all_joint")));
+    objs.push_back(new clDNFlash(map->ResolveJointByName("DN_stadium_DNA_all_joint")));
     objs.push_back(new clDNLensflare);
-    objs.push_back(new clDNStartCamera(normal->ResolveJointByName("DN_stadium_DNA_all_joint")));
+    objs.push_back(new clDNStartCamera(map->ResolveJointByName("DN_stadium_DNA_all_joint")));
     ProcessSystemTick(0);
     clNormal3D *m = 0;
     for (int i = 0; i < 3; i++) {
@@ -57,7 +57,7 @@ clCGameDemoDN::clCGameDemoDN() {
         m->SetAnimLoop();
         models.push_back(m);
     }
-    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
+    DemoScene_FinishSetup(&scene, &map, &lightsOwner);
 }
 
 clCGameDemoDN::~clCGameDemoDN() {
@@ -75,13 +75,14 @@ clCGameDemoDN::~clCGameDemoDN() {
         delete *m;
     }
     delete scene;
-    delete normal;
+    delete map;
     delete visual;
     delete driver;
     DemoScene_ReleaseManagers();
 }
 
-/* Plays 270 frames (cancel skips) and returns 0xF when done, -2 meanwhile.
+/* Plays 270 frames (cancel skips) and returns SCENE_CHALLENGE when done,
+ * FLOWJUMP_STAY meanwhile.
  * The kart's speed for its wheel animation comes from how far the joint
  * moved. The asin of the summed cross product is computed and thrown away
  * (a left-over turn angle; a cross product's sum is no angle anyway). */
@@ -91,7 +92,7 @@ int clCGameDemoDN::Update() {
     } else if ((time += 1.0f) >= 270.0f) {
         return SCENE_CHALLENGE;
     }
-    DemoScene_Seek(normal, scene, time);
+    DemoScene_Seek(map, scene, time);
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     DemoScene_PlaceOnJoint(joint, matrix, 1.0f);
@@ -131,7 +132,7 @@ int clCGameDemoDN::Update() {
 void clCGameDemoDN::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
-        normal->RenderJObjTree(7);
+        map->RenderJObjTree(7);
         for (clNormal3D **m = models.begin(); m != models.end(); m++) {
             (*m)->RenderJObjTree(7);
         }

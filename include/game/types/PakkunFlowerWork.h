@@ -1,19 +1,19 @@
 #ifndef GAME_TYPES_PAKKUNFLOWERWORK_H
 #define GAME_TYPES_PAKKUNFLOWERWORK_H
 
-/* The pakkun flower stores its hand and flight state in the common item work area. */
+/* Work area (ItemObject::work) of the piranha plant, ITEM_PAKKUN_FLOWER. */
 typedef struct PakkunFlowerWork PakkunFlowerWork;
 struct PakkunFlowerWork {
     /* 0x000 */ unsigned char thrown;
     /* 0x001 */ unsigned char hits;
     /* 0x004 */ unsigned int timers[4];
-    /* 0x014 */ float pace;
+    /* 0x014 */ float headScale;
     /* 0x018 */ float tether;
     /* 0x01C */ float tetherScale;
     /* 0x020 */ unsigned char pad_020[0x2C];
     /* 0x04C */ struct DrawEffect *fx;
     /* 0x050 */ unsigned char pad_050[0xC];
-    /* 0x05C */ struct ItemObject *hand;  /* hand part, ITEM_PAKKUN_FLOWER_HIT */
+    /* 0x05C */ struct ItemObject *head;  /* the head, an object of its own (ITEM_PAKKUN_FLOWER_HIT) */
     /* 0x060 */ unsigned char pad_060[0x1C];
     /* 0x07C */ struct KartDriver *homing;
     /* 0x080 */ unsigned char pad_080[0x10];

@@ -7,7 +7,7 @@ struct DrawEffect;
 void Effect_GlowTrail_Update(DrawEffect *);
 void Effect_SmokePiece_Update(DrawEffect *);
 void Effect_HitSplash_Update(DrawEffect *);
-void Effect_KartOrbitSpark_Update(DrawEffect *);
+void Effect_KartSparkle_Update(DrawEffect *);
 void Effect_SparkSprayCompound_Update(DrawEffect *);
 
 #endif /* GAME_DRAWEFFECTHITFX_H */

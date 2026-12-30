@@ -25,7 +25,9 @@ static void JvsTx_OnTransferDone(s32 chan, u32 err, OSContext* ctx);
 void JvsRx_DecodeReplies(void);
 
 /* Clears the baseboard and node state and wakes the baseboard: two empty
- * SI transfers, retried until they go through. */
+ * SI transfers, each retried until it goes through or the u8 try counter
+ * wraps to 0; the two loops share the counter, so the second only gets what
+ * the first left of its 256. */
 void JvsIo_Init(void) {
     int i;
     BOOL ok;
@@ -77,8 +79,8 @@ void JvsIo_Init(void) {
     tx.boardInfo[2] = 0;
     tx.boardInfo[1] = 0;
     tx.boardInfo[0] = 0;
-    R[1].state = 0x80;
-    R[0].state = 0x80;
+    R[1].state = JVSRING_UNSET;
+    R[0].state = JVSRING_UNSET;
     for (i = 0; i < 16; i++) {
         cmd.cur[i] = 0;
         cmd.next[i] = 1;
@@ -115,18 +117,18 @@ u8 JvsRing_GetByte(int ch) {
 /* Bytes waiting on channel ch. 0xFFFF after an overrun (the ring is then
  * emptied and receiving starts again). */
 u16 JvsRing_Count(u8 ch) {
-    if (R[ch].state == 0) {
+    if (R[ch].state == JVSRING_OK) {
         if (R[ch].rd <= R[ch].wr) {
             return R[ch].wr - R[ch].rd;
         }
         return R[ch].size + R[ch].wr - R[ch].rd;
     }
-    if (R[ch].state == 1) {
+    if (R[ch].state == JVSRING_OVERRUN) {
         R[ch].wr = 0;
         R[ch].rd = 0;
-        R[ch].state = 0;
+        R[ch].state = JVSRING_OK;
     }
-    return 0xFFFF;
+    return JVSRING_COUNT_OVERRUN;
 }
 
 /* Gives channel ch its receive ring. */
@@ -138,7 +140,7 @@ void JvsRing_Init(u8 ch, u8* buf, u16 size) {
     R[ch].uartStat0 = 0;
     R[ch].uartStat1 = 0;
     R[ch].uartStat2 = 0;
-    R[ch].state = 0;
+    R[ch].state = JVSRING_OK;
 }
 
 /* BaseReq_*: commands to the Triforce baseboard itself (packet 0x70), as
@@ -427,8 +429,8 @@ void JvsRx_DecodeReplies(void) {
             R[1].uartStat0 = tx.packet[i][2]; R[1].uartStat1 = tx.packet[i][3]; R[1].uartStat2 = tx.packet[i][4]; break;
         case 0x31:
             for (rx0 = 0; rx0 < tx.packet[i][1]; rx0++) {
-                if (R[0].wr + 1 == R[0].rd + (R[0].rd == 0) * R[0].size) R[0].state = 1;
-                else if (R[0].state == 0) {
+                if (R[0].wr + 1 == R[0].rd + (R[0].rd == 0) * R[0].size) R[0].state = JVSRING_OVERRUN;
+                else if (R[0].state == JVSRING_OK) {
                     R[0].buf[R[0].wr++] = tx.packet[i][rx0 + 2];
                     if (R[0].wr >= R[0].size) R[0].wr = 0;
                 }
@@ -436,8 +438,8 @@ void JvsRx_DecodeReplies(void) {
             break;
         case 0x32:
             for (rx1 = 0; rx1 < tx.packet[i][1]; rx1++) {
-                if (R[1].wr + 1 == R[1].rd + (R[1].rd == 0) * R[1].size) R[1].state = 1;
-                else if (R[1].state == 0) {
+                if (R[1].wr + 1 == R[1].rd + (R[1].rd == 0) * R[1].size) R[1].state = JVSRING_OVERRUN;
+                else if (R[1].state == JVSRING_OK) {
                     R[1].buf[R[1].wr++] = tx.packet[i][rx1 + 2];
                     if (R[1].wr >= R[1].size) R[1].wr = 0;
                 }

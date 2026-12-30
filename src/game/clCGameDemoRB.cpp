@@ -38,17 +38,17 @@ clCGameDemoRB::clCGameDemoRB() {
     time = 0.0f;
     scene = 0;
     lightsOwner = -1;
-    normal = 0;
+    map = 0;
     obj = 0;
     driver = 0;
     visual = 0;
     PSMTXIdentity(matrix);
     joint = 0;
-    DemoScene_Load(scene, normal, g_challengeMapRLFile);
+    DemoScene_Load(scene, map, g_challengeMapRLFile);
     DemoScene_CreateKart(driver, visual, matrix, 1);
     visual->ResetTireStrength(0.0f, 1.0f);
     visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
-    joint = normal->ResolveJointByName(g_challengeDemoRLPlayerJoint);
+    joint = map->ResolveJointByName(g_challengeDemoRLPlayerJoint);
     ProcessSystemTick(0);
     if (IsUraCourseFromSubMode() == 0) {
         obj = new clNormal3D(g_roboMarioBFile, 0);
@@ -56,13 +56,13 @@ clCGameDemoRB::clCGameDemoRB() {
         obj = new clNormal3D(g_roboMarioWFile, 0);
     }
     obj->SetAnimLoop();
-    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
+    DemoScene_FinishSetup(&scene, &map, &lightsOwner);
 }
 
 clCGameDemoRB::~clCGameDemoRB() {
     DemoScene_Detach(lightsOwner);
     delete scene;
-    delete normal;
+    delete map;
     delete obj;
     delete visual;
     delete driver;
@@ -78,7 +78,7 @@ int clCGameDemoRB::Update() {
     } else if ((time += 1.0f) >= 490.0f) {
         return SCENE_CHALLENGE;
     }
-    DemoScene_Seek(normal, scene, time);
+    DemoScene_Seek(map, scene, time);
     obj->SetAnimFrame(time);
     obj->Exec();
     Vec prev;
@@ -114,7 +114,7 @@ int clCGameDemoRB::Update() {
 void clCGameDemoRB::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
-        normal->RenderJObjTree(7);
+        map->RenderJObjTree(7);
         driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
         obj->RenderJObjTree(7);

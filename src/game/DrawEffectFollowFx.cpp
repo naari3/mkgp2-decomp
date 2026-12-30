@@ -1,7 +1,8 @@
 /* DrawEffect callbacks, mostly effects that follow an item or a kart: the
- * magnet rings (ef_9syu_*), the klaxon wave, the pooka balloon, the star
- * rings, the refresh standby glow, the boss garaga beam, the guru swirl, the
- * shield spheres, the uso alarm lights, the shell shards and the ink splats. */
+ * absorbing swirl and rings (ef_9syu_*), the klaxon wave, the pooka's burst,
+ * the star rings, the refresh standby glow, the boss garaga beam, the guru
+ * swirl, the shield spheres, the uso alarm lights, the shell shards and the ink
+ * splats. */
 #include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -27,7 +28,7 @@
 #include "game/KeepWithin.h"
 
 /* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
- * first four at random. */
+ * five at random; the sixth is not used. */
 unsigned char g_greenShellShardResIds[6] = {
     FXMODEL_IT_A_00_GREEN_SHELL_PIECE1, FXMODEL_IT_A_00_GREEN_SHELL_PIECE2, FXMODEL_IT_A_00_GREEN_SHELL_PIECE3,
     FXMODEL_IT_A_00_GREEN_SHELL_PIECE4, FXMODEL_IT_A_00_GREEN_SHELL_PIECE5, 0
@@ -37,13 +38,15 @@ unsigned char g_goldShellShardResIds[6] = {
     FXMODEL_IT_A_05_GOLD_SHELL_PIECE4, FXMODEL_IT_A_05_GOLD_SHELL_PIECE5, 0
 };
 
-/* `work.children` of the magnet's rings and of the star item's: the rings
+/* `work.children` of the absorbing rings and of the star item's: the rings
  * first, then this part. */
 enum { KYUUSYUU_WIND = 4, MUTEKI_SPRAY = 2 };
 
-/* The magnet's rings (KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU),
- * two rings (FXMODEL_9SYU_RING) and the wind (FXMODEL_9SYU_WIND) that
- * DrawEffect::Kyuusyuu_FollowItem places each frame; frees them when finished. */
+/* The absorbing swirl and rings (9syu: kyuusyuu, to absorb;
+ * KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU), two rings
+ * (FXMODEL_9SYU_RING) and the wind (FXMODEL_9SYU_WIND) that
+ * DrawEffect::Kyuusyuu_FollowItem places each frame; frees them when
+ * finished. */
 void Effect_Kyuusyuu_Init(DrawEffect *self) {
     int i, j;
     DrawEffectWork *group = &self->work;
@@ -190,8 +193,8 @@ void DrawEffect::Kyuusyuu_FollowItem(Vec position, float scale, float alpha) {
     }
 }
 
-/* The klaxon's wave (FXMODEL_KLAXON_WAVE) around the item
- * (ItemObject_Klaxon.cpp). */
+/* One wave of the klaxon (FXMODEL_KLAXON_WAVE, ItemObject_Klaxon.cpp): a
+ * ring that spreads flat over the ground and moves with the kart. */
 void Effect_KlaxonWave_Update(DrawEffect *self) {
     float root[4][4];
     float inverse[4][4];
@@ -237,8 +240,9 @@ static inline void ShowChild(DrawEffect *&child, DrawEffect *&self) {
     child->slot.visible = self->slot.visible;
 }
 
-/* The Pooka's balloon on a kart (Item_Pooka.cpp): the balloon, the small
- * and large bursts and the explosion (FXMODEL_IT_S_01_POOKA_*). */
+/* The Pooka bursting (Item_Pooka.cpp), 24 frames: the balloon, the small and
+ * large bursts and the explosion (FXMODEL_IT_S_01_POOKA_*) one after the
+ * other, moving with the kart if there is one. */
 void Effect_PookaBalloon_Update(DrawEffect *self) {
     int i;
     DrawEffectWork *group = &self->work;
@@ -405,8 +409,8 @@ void DrawEffect::MutekiRings_FollowItem(Vec position, float scale, float alpha) 
     }
 }
 
-/* The glow (FXMODEL_REFRESH_STANDBY) of an item waiting to be used
- * (ItemObject_Tick.cpp). */
+/* The glow (FXMODEL_REFRESH_STANDBY) of a drink or another item for the kart
+ * itself, waiting to be used. */
 void Effect_RefreshStandby_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -706,7 +710,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
-/* The ink of the two sides, purple and yellow by turns. */
+/* The ink for its side, purple or yellow. */
 static inline void BindInk(DrawEffect *self, int even) {
     if (even) {
         if (!self->work.inkSplat.left) {
@@ -721,7 +725,7 @@ static inline void BindInk(DrawEffect *self, int even) {
     }
 }
 
-/* One ink blot of the pump shot (Item_PumpShot.cpp, FXMODEL_INK_*): flung
+/* One ink blot of the pump shot or the rakugaki pen (FXMODEL_INK_*): flung
  * out to the left or right as seen from the camera, then falling. */
 void Effect_InkSplat_Update(DrawEffect *self) {
     switch (self->state) {

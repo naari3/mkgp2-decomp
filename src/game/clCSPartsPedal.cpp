@@ -22,13 +22,13 @@
 #include "game/types/clCSPartsPedal.h"
 
 clCSPartsPageChange::clCSPartsPageChange() {
-    flags = 2;
+    flags = CSPARTS_FRESH;
     timer = 0.0f;
 }
 
 void clCSPartsPageChange::Update() {
-    if (flags & 2) {
-        flags &= ~2;
+    if (flags & CSPARTS_FRESH) {
+        flags &= ~CSPARTS_FRESH;
         return;
     }
     timer += 1.0f;
@@ -103,13 +103,13 @@ void clCSPartsPageChange::Draw() {
 }
 
 clCSPartsHandle::clCSPartsHandle(int mode) {
-    flags = ((mode << 2) & 4) | 2;
+    flags = ((mode << 2) & CSPARTS_CAPTION_BELOW) | CSPARTS_FRESH;
     timer = 0.0f;
 }
 
 void clCSPartsHandle::Update() {
-    if (flags & 2) {
-        flags &= ~2;
+    if (flags & CSPARTS_FRESH) {
+        flags &= ~CSPARTS_FRESH;
         return;
     }
     if ((timer += 1.0f) >= 120.0f) {
@@ -118,8 +118,8 @@ void clCSPartsHandle::Update() {
 }
 
 /* The wheel turned one way and back, then the other way and back, over 120
- * frames, and the SELECT caption pulsing every 60 frames on the side flag 4
- * picks. */
+ * frames, and the SELECT caption pulsing every 60 frames beside the wheel or,
+ * with CSPARTS_CAPTION_BELOW, under it. */
 void clCSPartsHandle::Draw() {
     float u;
     float dx;
@@ -160,7 +160,7 @@ void clCSPartsHandle::Draw() {
     if (t >= 60.0f) {
         t -= 60.0f;
     }
-    if ((flags & 4) == 4) {
+    if ((flags & CSPARTS_CAPTION_BELOW) == CSPARTS_CAPTION_BELOW) {
         if (t < 10.0f) {
             u = t / 10.0f;
             sx = 0.8f - 0.1f * u;
@@ -218,13 +218,13 @@ void clCSPartsHandle::Draw() {
 }
 
 clCSPartsPedal::clCSPartsPedal() {
-    flags = 2;
+    flags = CSPARTS_FRESH;
     timer = 0.0f;
 }
 
 void clCSPartsPedal::Update() {
-    if (flags & 2) {
-        flags &= ~2;
+    if (flags & CSPARTS_FRESH) {
+        flags &= ~CSPARTS_FRESH;
         return;
     }
     if ((timer += 1.0f) >= 60.0f) {

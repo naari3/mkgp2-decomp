@@ -19,6 +19,8 @@ enum TimerDigit {
     TIMER_LAST_DIGIT_0 = 0x184C
 };
 
+/* The race timer at (584, 56): the four ring animations and the three
+ * digit sprites, with the parameters of their digit frames. */
 clTimerDisp::clTimerDisp() {
     prio = 4;
     digitSet = DIGITS_LAST;

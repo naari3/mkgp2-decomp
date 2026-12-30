@@ -206,7 +206,7 @@ void clEFacePolyEffect::Start(int item) {
         type = TYPE_DROP_MEDIUM;
         break;
     case POSTURE_LARGE:
-        type = TYPE_BOUNCE;
+        type = TYPE_FLIP;
         break;
     case POSTURE_SLIP:
         type = TYPE_SPIN;
@@ -258,9 +258,9 @@ void clEFacePolyEffect::Start(int item) {
         type = TYPE_KAMEN;
         int mask = owner->GetMaskVariant();
         if (mask < 0) {
-            anim = 4;
+            picture = PICTURE_MASK;
         } else {
-            anim = mask + 4;
+            picture = mask + PICTURE_MASK;
         }
         break;
     }
@@ -321,7 +321,7 @@ inline void clEFacePolyEffect::ClearIfFaded() {
 inline void clEFacePolyEffect::UpdHanakuso() {
     switch (state) {
     case ITEMFACE_START:
-        anim = 8;
+        picture = PICTURE_HANAKUSO;
         state = ITEMFACE_FADE_IN;
         break;
     case ITEMFACE_FADE_IN:
@@ -368,7 +368,7 @@ inline void clEFacePolyEffect::UpdKamen() {
 inline void clEFacePolyEffect::UpdPump() {
     switch (state) {
     case ITEMFACE_START:
-        anim = 1;
+        picture = PICTURE_PUMP;
         state = ITEMFACE_FADE_IN;
         break;
     case ITEMFACE_FADE_IN:
@@ -388,7 +388,7 @@ inline void clEFacePolyEffect::UpdPump() {
 inline void clEFacePolyEffect::UpdPie() {
     switch (state) {
     case ITEMFACE_START:
-        anim = 0;
+        picture = PICTURE_PIE;
         state = ITEMFACE_FADE_IN;
         break;
     case ITEMFACE_FADE_IN:
@@ -411,8 +411,8 @@ void clEFacePolyEffect::Update() {
     case TYPE_DROP_MEDIUM:
         UpdDrop();
         break;
-    case TYPE_BOUNCE:
-        UpdBounce();
+    case TYPE_FLIP:
+        UpdFlip();
         break;
     case TYPE_SPIN:
         UpdSpin();
@@ -437,7 +437,7 @@ void clEFacePolyEffect::Update() {
         break;
     case TYPE_RAKUGAKI_PEN:
     case TYPE_DODEKA_ENPITU:
-        UpdSlide();
+        UpdDrawing();
         break;
     case TYPE_KAMEN:
         UpdKamen();
@@ -454,7 +454,7 @@ void clEFacePolyEffect::Update() {
         switch (state) {
         case HIGEFACE_START:
             RiseStart(pos2);
-            anim = 7;
+            picture = PICTURE_HIGE;
             state = HIGEFACE_RISE;
             break;
         case HIGEFACE_RISE:
@@ -554,7 +554,7 @@ static inline void RollForward(float &angle) {
     }
 }
 
-/* state in UpdBounce. */
+/* state in UpdFlip. */
 enum FaceFlipStep {
     FACEFLIP_ROLL,
     FACEFLIP_ROLL_TO_TIP,
@@ -563,7 +563,7 @@ enum FaceFlipStep {
 };
 
 /* Somersaults for 120 frames, then rights itself. */
-void clEFacePolyEffect::UpdBounce() {
+void clEFacePolyEffect::UpdFlip() {
     switch (state) {
     case FACEFLIP_ROLL:
         RollForward(rot.x);
@@ -629,7 +629,7 @@ void clEFacePolyEffect::UpdSpin() {
 
 /* UpdDrop, then rolls until the kart is no longer struck. */
 void clEFacePolyEffect::UpdSquash() {
-    if (state >= HIGEFACE_START) {
+    if (state >= SQUASHFACE_ROLL) {
         rot.z += 8.0f;
         if (rot.z >= 360.0f) {
             rot.z -= 360.0f;
@@ -642,7 +642,7 @@ void clEFacePolyEffect::UpdSquash() {
     }
     UpdDrop();
     if (type == TYPE_NONE) {
-        state = HIGEFACE_START;
+        state = SQUASHFACE_ROLL;
     }
 }
 
@@ -789,19 +789,19 @@ void clEFacePolyEffect::FadeOutFast() { alpha -= 0.04f; }
 /* The scribble pen or the giant pencil draws on the face, which then keeps
  * the scribble for 600 frames. Bug: the pen's tilt, 210 or 150, is given in
  * degrees to PSMTXRotRad, which takes radians. */
-void clEFacePolyEffect::UpdSlide() {
+void clEFacePolyEffect::UpdDrawing() {
     switch (state) {
-    case SLIDEFACE_PEN:
+    case DRAWFACE_PEN:
         switch (sub) {
         case PENFACE_START:
             timer = 0;
             if (type == TYPE_RAKUGAKI_PEN) {
-                mode = PEN_RAKUGAKI;
+                pen = PEN_RAKUGAKI;
                 pos2 = sPosA;
                 penScale = 1.5f;
                 sub = PENFACE_DRAW;
             } else {
-                mode = PEN_PENCIL;
+                pen = PEN_PENCIL;
                 pos2 = sPosB;
                 penScale = 1.5f;
                 sub = PENFACE_SWING;
@@ -809,9 +809,9 @@ void clEFacePolyEffect::UpdSlide() {
             break;
         case PENFACE_DRAW:
             if (done == 1) {
-                state = SLIDEFACE_DRAWN;
-                mode = PEN_NONE;
-                anim = 2;
+                state = DRAWFACE_DRAWN;
+                pen = PEN_NONE;
+                picture = PICTURE_PEN;
             }
             break;
         case PENFACE_SWING:
@@ -826,22 +826,22 @@ void clEFacePolyEffect::UpdSlide() {
             penScale -= 0.02f;
             pos2.x += 0.1f;
             if (++timer >= 30) {
-                state = SLIDEFACE_DRAWN;
+                state = DRAWFACE_DRAWN;
                 timer = 0;
-                mode = PEN_NONE;
-                anim = 3;
+                pen = PEN_NONE;
+                picture = PICTURE_PENCIL;
             }
             break;
         }
         break;
-    case SLIDEFACE_DRAWN:
+    case DRAWFACE_DRAWN:
         if (++timer >= 600) {
             Clear();
             return;
         }
         break;
     }
-    if (mode != PEN_NONE) {
+    if (pen != PEN_NONE) {
         Mtx sc, rot;
         PSMTXRotRad(rot, 'X', type == TYPE_RAKUGAKI_PEN ? 210.0f : 150.0f);
         PSMTXScale(sc, penScale, penScale, penScale);
@@ -863,6 +863,8 @@ static void RiseStart(Vec3c &v) {
     v.y = -30.0f;
 }
 
+/* Loads the pen and pencil models and the name and photo images. When the
+ * name is an emblem, its palette index is kept too. */
 clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
     hasPal = 0;
     nameRes = name;
@@ -887,6 +889,7 @@ clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
     }
 }
 
+/* Also gives back the palette slot of the emblem. */
 clEFacePoly::~clEFacePoly() {
     for (int i = 0; i < 2; i++) {
         SAFE_DELETE(models[i]);
@@ -1194,11 +1197,11 @@ void clEFacePoly::DrawPoly() {
         return;
     }
     if (this->scale <= 0.0f) {
-        if (effect->mode == clEFacePolyEffect::PEN_RAKUGAKI) {
+        if (effect->pen == clEFacePolyEffect::PEN_RAKUGAKI) {
             if (++timer >= 160) {
                 effect->done = 1;
             }
-        } else if (effect->mode == clEFacePolyEffect::PEN_PENCIL) {
+        } else if (effect->pen == clEFacePolyEffect::PEN_PENCIL) {
             if (++timer >= 360) {
                 effect->done = 1;
             }
@@ -1296,7 +1299,7 @@ void clEFacePoly::DrawPoly() {
         offset.z += offset.z;
         DrawFaceQuad(vertexBase, uvBase, &offset, 0xffffffff);
     }
-    int kind = effect->anim;
+    int kind = effect->picture;
     if (kind != -1) {
         FaceMtx copy;
         BuildOverlayQuads(vertexBase, alternateBase, scale, translation, temporary, copy);
@@ -1309,7 +1312,7 @@ void clEFacePoly::DrawPoly() {
     }
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
     GXSetCullMode(GX_CULL_BACK);
-    DrawPen(effect->mode, projection, translation, temporary);
+    DrawPen(effect->pen, projection, translation, temporary);
 }
 
 /*

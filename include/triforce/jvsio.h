@@ -10,6 +10,8 @@ extern "C" {
 #endif
 
 unsigned char JvsRing_GetByte(int ch);
+/* What JvsRing_Count gives after an overrun. */
+#define JVSRING_COUNT_OVERRUN 0xFFFF
 unsigned short JvsRing_Count(unsigned char ch);
 void JvsRing_Init(unsigned char ch, unsigned char* buf, unsigned short size);
 int BaseReq_UartWrite(unsigned char ch, unsigned char* data, unsigned char len);

@@ -269,7 +269,8 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *work) {
 
 /* Bounce-off/settle motion of a dropped item. Bound to a kart it keeps its
  * offset and falls; free it settles on the ground. It fades out after 10
- * frames (at once after ITEM_REACT_TIMEOUT) and spins by kind. */
+ * frames (at once after ITEM_REACT_TIMEOUT) and tumbles by
+ * its reaction. */
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -418,10 +419,10 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *work) {
     float startYaw;
 
     work->target->GetRootMatrix44(m, &root);
-    int boost = 0;
+    int struck = 0;
     ItemEffectBus *bus = work->target->itemBus;
     if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
-        boost = 1;
+        struck = 1;
     }
     flags = bus->mask;
     int laugh = LAUGH_NONE;
@@ -485,7 +486,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *work) {
         Vec3_Set(&forward, 0.0f, 0.0f, -10.0f);
         Mtx44_TransformVec3(&forward, m, forward);
         self->rotation.y = Vec3_HorizontalYawTo(&self->position, &forward);
-        if (boost && work->timers[1] == 0) {
+        if (struck && work->timers[1] == 0) {
             Vec3_Subtract_DestFirst(&work->offset, &self->position, &root);
             self->NextStep();
             return;

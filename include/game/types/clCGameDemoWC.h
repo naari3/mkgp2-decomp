@@ -17,7 +17,7 @@ struct clCGameDemoWC : clCGameDemo {
     float time;
     clACamera *scene;
     int lightsOwner;
-    clNormal3D *normal;
+    clNormal3D *map;
     KartDriver *driver;
     KartVisual *visual;
     Mtx matrix;

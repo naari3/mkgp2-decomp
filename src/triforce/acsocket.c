@@ -750,7 +750,7 @@ s32 acPollResponse(s32 s) {
         } else {
             r = NetSock_PollReply(k->id);
         }
-        if (r != -5) {
+        if (r != NETSOCK_ERR_PENDING) {
             sem = &State.sem;
             OSWaitSemaphore(sem);
             k->ready = 1;

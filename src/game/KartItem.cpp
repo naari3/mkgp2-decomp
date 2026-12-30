@@ -466,7 +466,7 @@ void KartDriver::Init()
     velocity.x = 0.0f;
     velocity.y = 0.0f;
     velocity.z = 0.0f;
-    chargeIconPending = 0;
+    swingPending = 0;
     itemBus = 0;
     hitReaction = 0;
     shadow = 0;
@@ -492,9 +492,9 @@ void KartDriver::Init()
 
 inline void KartDriver::DetachModel()
 {
-    clShadow *camera = g_raceCamera;
-    if (camera != 0 && shadow != 0) {
-        camera->DeleteObject(shadow->GetRootJObj());
+    clShadow *raceShadow = g_raceShadow;
+    if (raceShadow != 0 && shadow != 0) {
+        raceShadow->DeleteObject(shadow->GetRootJObj());
     }
 }
 
@@ -673,8 +673,8 @@ inline void KartDriver::FindCannonJoints() {
     }
 }
 
-/* The driver's joints; a special driver (special: 0 or more) has only the head and
- * the hands. */
+/* The driver's joints; a special driver (special: 0 or more) has only the head
+ * and the hands. */
 inline void KartDriver::FindDriverJoints(int characterId, int special) {
     if (special >= 0) {
         info = driver->ResolveJointByName(g_jointNameInfo);
@@ -770,13 +770,13 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
     FindDriverJoints(characterId, special);
     itemBus = new ItemEffectBus(this);
     FindSpecialJoints(characterId, kartType);
-    if (g_raceCamera) {
+    if (g_raceShadow) {
         if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED)
             shadow = new clNormal3D(sSpShadowFiles[characterId], 0);
         else
             shadow = new clNormal3D(sShadowFiles[characterId], 0);
-        clShadow *camera = g_raceCamera;
-        camera->AddObject(shadow->GetRootJObj());
+        clShadow *raceShadow = g_raceShadow;
+        raceShadow->AddObject(shadow->GetRootJObj());
     } else
         shadow = 0;
     accessory = new clNormal3D(sBazookaModelFile, 0);
@@ -860,10 +860,10 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     FindHandJoints(characterId);
     itemBus = new ItemEffectBus(this);
     FindSpecialJoints(characterId, kartType);
-    if (g_raceCamera) {
+    if (g_raceShadow) {
         shadow = new clNormal3D(sShadowFiles[characterId], 0);
-        clShadow *camera = g_raceCamera;
-        camera->AddObject(shadow->GetRootJObj());
+        clShadow *raceShadow = g_raceShadow;
+        raceShadow->AddObject(shadow->GetRootJObj());
     } else
         shadow = 0;
     accessory = 0;
@@ -1583,6 +1583,7 @@ void KartDriver::GetJointMatrixTransposed(int idx, float out[4][4]) {
     }
 }
 
+/* idx -1 is the kart's root. */
 void KartDriver::GetJointPosition(int idx, Vec *out) {
     float(*mtx)[4];
     if (idx == -1) {
@@ -1944,7 +1945,7 @@ unsigned char KartDriver::EquipItem(int item) {
         targetPicker->Init((signed char)effect);
     }
     a2BC = -1.0f;
-    chargeIconPending = 0;
+    swingPending = 0;
     seSlots[slot]->Init(this, this->slot, contextSlot, item);
     SetAnimState(KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn,
                  g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
@@ -1958,7 +1959,7 @@ unsigned char KartDriver::EquipItem(int item) {
             mslDisp->flag = 1;
         }
     }
-    chargeIconPending = 0;
+    swingPending = 0;
     return 1;
 }
 
@@ -2130,7 +2131,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         equipTimer = 44;
     }
     if (itemClass->category == ITEMCAT_THROW) {
-        chargeIconPending = 1;
+        swingPending = 1;
     }
     if (throwBack == 1) {
         this->throwBack = 1;
@@ -2206,6 +2207,7 @@ void KartDriver::SetRemainingLaps(int laps) {
     lap = (laps < 0) ? 0 : laps;
 }
 
+/* Adds the driver to the ranking once; later calls return the same rank. */
 int KartDriver::RecordFinishRank(unsigned char finished) {
     if (rankFixed == 1) {
         return rank;
@@ -2310,9 +2312,9 @@ int KartDriver::ReleaseHeldItem(int releaseMode) {
     return 1;
 }
 
-/* The fire breath (ITEM_HONOO_NO_MOTO):
- * steps the held item effect and keeps
- * its trailing sound effect following the kart until the item is cleared. */
+/* The fire breath (ITEM_HONOO_NO_MOTO): starts at frame 5 of the animation,
+ * repeats frames 15 to 85 once for each use left, then ends. The sound
+ * follows the kart. */
 int KartDriver::TickHonooNoMoto() {
     if (currentISESlot == -1) {
         return 0;
@@ -2342,8 +2344,8 @@ int KartDriver::TickHonooNoMoto() {
     return 1;
 }
 
-/* The conga drum (ITEM_CONGA): steps the beat of the held item effect and
- * clears the item once the stun has run its course. */
+/* The conga drum (ITEM_CONGA): repeats frames 10 to 190 of the animation once
+ * for each use left and ends at 200. */
 int KartDriver::TickConga() {
     if (currentISESlot == -1) {
         return 0;
@@ -2372,21 +2374,21 @@ inline void KartDriver::SpendUse() {
     }
 }
 
-/* The hammer swing (KARTANIM_HAMMER):
- * runs the repeating stage timer, playing the hit sound for item kinds 4/5
- * and clearing the item when its uses run out. */
+/* The hammer swing (KARTANIM_HAMMER): the animation holds one 20-frame swing
+ * for each side. At frame 13 of a swing one use is spent (the two toy hammers
+ * sound then), at 19 the next swing starts. */
 int KartDriver::TickHammerAttack() {
     if (stageTimer <= 0.0f) {
-        float scale = 0.0f;
+        float side = 0.0f;
 
-        if (stageLength < 0.0f) {
+        if (attackSide < 0.0f) {
             if (targetPicker != 0 && targetPicker->GetTarget() != 0) {
-                scale = targetPicker->GetTarget()->side;
+                side = targetPicker->GetTarget()->side;
             }
         } else {
-            scale = stageLength;
+            side = attackSide;
         }
-        animFrame = 20.0f * scale + animSpeed;
+        animFrame = 20.0f * side + animSpeed;
         StopItemSound();
     }
     stageTimer += animSpeed;
@@ -2422,8 +2424,9 @@ inline void KartDriver::TickStage(float hit, float rearm) {
     }
 }
 
-/* The spring punch (ITEM_BIYOYON_PUNCH);
- * waits out the wind-up, then runs the stage timer like TickBeroAttack. */
+/* The spring punch (ITEM_BIYOYON_PUNCH): ten frames of wind-up, then one
+ * 20-frame punch for each side as in TickHammerAttack. For a target sides 1
+ * and 2 are swapped, for attackSide they are not. */
 int KartDriver::TickBiyoyonPunch() {
     if (animFrame < 10.0f) {
         animFrame += animSpeed;
@@ -2433,45 +2436,44 @@ int KartDriver::TickBiyoyonPunch() {
         return 1;
     }
     if (stageTimer <= 0.0f) {
-        float scale = 0.0f;
+        float side = 0.0f;
 
-        if (stageLength < 0.0f) {
+        if (attackSide < 0.0f) {
             if (targetPicker != 0 && targetPicker->GetTarget() != 0) {
-                int rank = targetPicker->GetTarget()->side;
+                int targetSide = targetPicker->GetTarget()->side;
 
-                if (rank == 1) {
-                    rank = 2;
-                } else if (rank == 2) {
-                    rank = 1;
+                if (targetSide == 1) {
+                    targetSide = 2;
+                } else if (targetSide == 2) {
+                    targetSide = 1;
                 }
-                scale = rank;
+                side = targetSide;
             }
         } else {
-            scale = stageLength;
+            side = attackSide;
         }
-        animFrame = 20.0f * scale + 10.0f + animSpeed;
+        animFrame = 20.0f * side + 10.0f + animSpeed;
         StopItemSound();
     }
     TickStage(16.0f, 19.0f);
     return 1;
 }
 
-/* The tongue attack (ITEM_BERO, in
- * KARTANIM_BIYOYONPUNCH): runs the repeating stage timer, clearing the
- * item when its uses run out. */
+/* The tongue attack (ITEM_BERO, in KARTANIM_BIYOYONPUNCH): as
+ * TickHammerAttack, with 30 frames for each side. */
 int KartDriver::TickBeroAttack() {
     if (stageTimer <= 0.0f) {
-        float scale = 0.0f;
+        float side = 0.0f;
 
-        if (stageLength < 0.0f) {
+        if (attackSide < 0.0f) {
             if (targetPicker != 0 && targetPicker->GetTarget() != 0) {
-                scale = targetPicker->GetTarget()->side;
+                side = targetPicker->GetTarget()->side;
                 seSlots[currentISESlot]->SetHomingTarget(targetPicker->GetTarget()->kart, this);
             }
         } else {
-            scale = stageLength;
+            side = attackSide;
         }
-        animFrame = 30.0f * scale + animSpeed;
+        animFrame = 30.0f * side + animSpeed;
         StopItemSound();
     }
     TickStage(26.0f, 29.0f);
@@ -2534,7 +2536,7 @@ void KartDriver::SetAnimState(int state, ItemClassRow *item, unsigned char loop,
     animItem = item;
     stageTimer = 0.0f;
     usesLeft = 10;
-    stageLength = -1.0f;
+    attackSide = -1.0f;
     stageArmed = 1;
     float *m = *model->GetJObjLocalMatrix();
     if (state == KARTANIM_ITEM_ATTACK) {

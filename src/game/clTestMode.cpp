@@ -52,6 +52,15 @@ enum { BLINK_SHOWN = 30, BLINK_PERIOD = 50 };
 /* clTestMode::sub while a card test runs: no menu line is selected. */
 enum { CARDTEST_NO_LINE = 100 };
 
+/* clTestMode::state on the card reader menu (CardRW_TestTopMenu_Page); from
+ * 1 up it is the step of g_cardRwTopSteps being run. */
+enum CardTopState {
+    CARDTOP_IDLE = -2,       /* the menu takes input */
+    CARDTOP_ASK_STATUS = -1, /* the status request is sent again until it goes */
+    CARDTOP_WAIT_STATUS = 0,
+    CARDTOP_EJECT = 5        /* g_cardRwTopSteps' card_eject_init */
+};
+
 /* The top menu (pageCursor). The lines above EXIT open the page
  * TESTPAGE_GAME_OPTIONS + line. */
 enum TopLine {
@@ -1145,6 +1154,20 @@ enum CardCreatePhase {
     CARDCREATE_WRITE = 2, /* card_rw_state_machine until it is done */
     CARDCREATE_DONE = 3
 };
+/* CardCreateState::cursor: the lines of the debug card page, top down. */
+enum CardCreateLine {
+    CCLINE_CHARACTER,
+    CCLINE_50CC,
+    CCLINE_100CC,
+    CCLINE_150CC,
+    CCLINE_USED,
+    CCLINE_GOLD,
+    CCLINE_LOCATION_TEST,
+    CCLINE_WINS,
+    CCLINE_MILAGE,
+    CCLINE_NORMAL_ITEM,
+    CCLINE_EXIT
+};
 struct CardCreateState {
     int phase; /* enum CardCreatePhase */
     int cursor;
@@ -1375,14 +1398,14 @@ clTestMode::clTestMode(int pageId_)
     sub = 0;
     data = &g_backupData;
     region = g_backupData.options.region;
-    state = -2;
+    state = CARDTOP_IDLE;
     ready = 0;
     status = 1;
     if ((~AmJvs_GetBaseStatus() & 1) != 0) {
         ready = 1;
     }
     if (pageId_ == -1) {
-        pageCursor = 10;
+        pageCursor = TOPLINE_EXIT;
         next = 0;
         openedByExtra = 0;
         PreloadResource(RES_NAMCAM_GUIDE_MARIO);
@@ -1409,6 +1432,7 @@ clTestMode::~clTestMode()
     if (openedByExtra == 0) {
         ReleaseResource(RES_NAMCAM_GUIDE_MARIO);
     }
+    /* Deletes only a null context (docs/notes/original_bugs.md). */
     if (g_displayContext == 0) {
         delete g_displayContext;
         g_displayContext = 0;
@@ -1455,13 +1479,13 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
                 pageCursor = TOPLINE_GAME_OPTIONS;
             }
             if (region == REGION_ENG && pageCursor == TOPLINE_CARD_TEST) {
-                pageCursor = 7;
+                pageCursor = TOPLINE_CARD_TEST + 3; /* past the three card lines */
             }
             if (rwAvailable == 0 && pageCursor == TOPLINE_CARD_TEST) {
-                pageCursor = 5;
+                pageCursor = TOPLINE_CARD_TEST + 1;
             }
             if (rwOn == 0 && pageCursor == TOPLINE_CARD_TEST) {
-                pageCursor = 5;
+                pageCursor = TOPLINE_CARD_TEST + 1;
             }
         }
         if (player->IsPressed(INPUT_TEST)) {
@@ -1887,7 +1911,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         if (ready == 0) {
             status = StrPcb_GetInstance()->TimerTick();
-            if (status != 0) {
+            if (status != STRPCB_TICK_WAIT) {
                 ready = 1;
             }
             return 1;
@@ -1930,7 +1954,7 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
             DrawText(text, 375, 120, 7, 1.0f, "%03d", da / 64);
             DrawText(text, 375, 144, 7, 1.0f, "%03d", db / 64);
             DrawText(text, 42, 408, 4, 1.0f, "         GO TO [SWITCH TEST]");
-            if (status == 2) {
+            if (status == STRPCB_TICK_ERROR) {
                 DrawText(text, 42, 312, 4, 1.0f, "             !!WARNING!!");
                 DrawText(text, 42, 336, 4, 1.0f, "         PCB INITIALIZE ERROR");
             }
@@ -1995,18 +2019,18 @@ int clTestMode::SwitchTest_Page(int phase, int startCursor)
                 DrawText(text, 350, 168, 7, 1.0f, "OFF");
             }
             DrawText(text, 350, 192, 7, 1.0f, "%d", steer);
-            if (steer >= 0x180) {
+            if (steer >= 384) {
                 DrawText(text, 434, 192, 2, 1.0f, "RIGHT OK");
             }
-            if (steer <= -0x180) {
+            if (steer <= -384) {
                 DrawText(text, 434, 192, 2, 1.0f, "LEFT OK");
             }
             DrawText(text, 350, 216, 7, 1.0f, "%d", accel);
-            if (accel >= 0x140) {
+            if (accel >= 320) {
                 DrawText(text, 434, 216, 2, 1.0f, "OK");
             }
             DrawText(text, 350, 240, 7, 1.0f, "%d", brake);
-            if (brake >= 0x140) {
+            if (brake >= 320) {
                 DrawText(text, 434, 240, 2, 1.0f, "OK");
             }
             if (pl->IsHeld(INPUT_ITEM)) {
@@ -2089,6 +2113,26 @@ int clTestMode::LampTestIndiv_Page(int phase, int startCursor)
     return 1;
 }
 
+/* SERVICE while V or H POSITION is being edited: one step UP/LEFT
+ * (timer 0) or DOWN/RIGHT (timer 1), within -12..12 and -16..16. */
+inline void clTestMode::StepCameraOffset() {
+    if (cursor == CAMERALINE_V_POSITION) {
+        if (timer == 0) {
+            if (--data->panel.namCamOffsetY < -12) {
+                data->panel.namCamOffsetY = -12;
+            }
+        } else if (++data->panel.namCamOffsetY > 12) {
+            data->panel.namCamOffsetY = 12;
+        }
+    } else if (timer == 0) {
+        if (--data->panel.namCamOffsetX < -16) {
+            data->panel.namCamOffsetX = -16;
+        }
+    } else if (++data->panel.namCamOffsetX > 16) {
+        data->panel.namCamOffsetX = 16;
+    }
+}
+
 /* Test mode: the camera picture. Until the cabinet number is on the
  * outputs it shows "CAMERA IP INITIALIZE WAIT"; then it starts a capture
  * and draws each new image, ITEM switches between MIRROR (live) and PHOTO
@@ -2159,21 +2203,7 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                 }
             }
             if (pl->IsPressed(INPUT_SERVICE)) {
-                if (cursor == CAMERALINE_V_POSITION) {
-                    if (timer == 0) {
-                        if (--data->panel.namCamOffsetY < -12) {
-                            data->panel.namCamOffsetY = -12;
-                        }
-                    } else if (++data->panel.namCamOffsetY > 12) {
-                        data->panel.namCamOffsetY = 12;
-                    }
-                } else if (timer == 0) {
-                    if (--data->panel.namCamOffsetX < -16) {
-                        data->panel.namCamOffsetX = -16;
-                    }
-                } else if (++data->panel.namCamOffsetX > 16) {
-                    data->panel.namCamOffsetX = 16;
-                }
+                StepCameraOffset();
             }
         }
     }
@@ -2186,13 +2216,14 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
             const char *modes[2] = {"MIRROR", "PHOTO"};
             DrawLines(g_cameraTestItems, -1);
             DrawText(text, 280, 264, 7, 1.0f, "%s", modes[sub]);
-            unsigned char colX = 2;
-            unsigned char colY = 2;
+            /* Each value in colour 2 at its default (12, -16), else 4. */
+            unsigned char vColor = 2;
+            unsigned char hColor = 2;
             if (data->panel.namCamOffsetY != 12) {
-                colX = 4;
+                vColor = 4;
             }
             if (data->panel.namCamOffsetX != -16) {
-                colY = 4;
+                hColor = 4;
             }
             if (timer == -1) {
                 if (cursor != CAMERALINE_V_POSITION) {
@@ -2201,14 +2232,14 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                     DrawText(text, 42, 336, 7, 1.0f, "V POSITION");
                 }
                 DrawText(text, 42, 336, 7, 1.0f, "                UP    DOWN    [    ]");
-                DrawText(text, 42, 336, colX, 1.0f, "                               % 04d", -data->panel.namCamOffsetY);
+                DrawText(text, 42, 336, vColor, 1.0f, "                               % 04d", -data->panel.namCamOffsetY);
                 if (cursor != CAMERALINE_H_POSITION) {
                     DrawText(text, 42, 360, 7, 1.0f, "H POSITION");
                 } else if (blink <= BLINK_SHOWN) {
                     DrawText(text, 42, 360, 7, 1.0f, "H POSITION");
                 }
                 DrawText(text, 42, 360, 7, 1.0f, "                LEFT  RIGHT   [    ]");
-                DrawText(text, 42, 360, colY, 1.0f, "                               % 04d", data->panel.namCamOffsetX);
+                DrawText(text, 42, 360, hColor, 1.0f, "                               % 04d", data->panel.namCamOffsetX);
                 if (cursor != CAMERALINE_EXIT) {
                     DrawText(text, 42, 384, 7, 1.0f, "EXIT");
                 } else if (blink <= BLINK_SHOWN) {
@@ -2230,7 +2261,7 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                         DrawText(text, 42, 336, 7, 1.0f, "                      DOWN");
                     }
                 }
-                DrawText(text, 42, 336, colX, 1.0f, "                               % 04d", -data->panel.namCamOffsetY);
+                DrawText(text, 42, 336, vColor, 1.0f, "                               % 04d", -data->panel.namCamOffsetY);
                 DrawText(text, 42, 360, 7, 1.0f, "H POSITION                    [    ]");
                 if (cursor != CAMERALINE_H_POSITION) {
                     DrawText(text, 42, 360, 7, 1.0f, "                LEFT  RIGHT");
@@ -2246,7 +2277,7 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                         DrawText(text, 42, 360, 7, 1.0f, "                      RIGHT");
                     }
                 }
-                DrawText(text, 42, 360, colY, 1.0f, "                               % 04d", data->panel.namCamOffsetX);
+                DrawText(text, 42, 360, hColor, 1.0f, "                               % 04d", data->panel.namCamOffsetX);
                 DrawText(text, 42, 384, 7, 1.0f, "EXIT");
             }
             if (g_cameraTestImage != 0) {
@@ -2311,6 +2342,15 @@ int clTestMode::MonitorTest_Page(int phase, int startCursor)
     return 1;
 }
 
+/* Sets the volumes and stream buses the page shows, for the test sound. */
+inline void clTestMode::ApplySoundSettings() {
+    clSound::setSystemVolume((data->sound.volume << 7) / 15);
+    clSound::setGameVolume((data->sound.volume << 7) / 15);
+    clSound::setAttractVolume((data->sound.attractVolume << 7) / 15);
+    clStream::setBus0Volume(data->sound.soundMode);
+    clStream::setBus1Volume(data->sound.soundOption);
+}
+
 /* Test mode: the sound page. TEST steps the GAME and ATTRACT volumes
  * (0..15, the defaults 12 and 8 drawn green) and saves on EXIT. REQUEST:
  * SERVICE picks a test sound (0 none, 1 the speaker check, played as
@@ -2319,7 +2359,7 @@ int clTestMode::MonitorTest_Page(int phase, int startCursor)
  * stops it. */
 int clTestMode::SpeakerTest_Page(int phase, int startCursor)
 {
-    int streams[2] = {5, 0};
+    int streams[2] = {BGM_STG1, BGM_DEMO}; /* REQUEST 2 (game) and 3 (attract) */
     if (phase == TESTPHASE_ENTER) {
         cursor = SOUNDLINE_EXIT;
         sub = 0;
@@ -2365,11 +2405,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
             }
             if (pl->IsPressed(INPUT_TEST)) {
                 if (sub != 0) {
-                    clSound::setSystemVolume((data->sound.volume << 7) / 15);
-                    clSound::setGameVolume((data->sound.volume << 7) / 15);
-                    clSound::setAttractVolume((data->sound.attractVolume << 7) / 15);
-                    clStream::setBus0Volume(data->sound.soundMode);
-                    clStream::setBus1Volume(data->sound.soundOption);
+                    ApplySoundSettings();
                     if (sub == 3) {
                         clSound::setAttractMode(1);
                     } else {
@@ -2499,12 +2535,12 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             if (!CardPrintJob_TickFontTransfer()) return 1;
             error = Sci2Card_GetJobResult();
             if (error != CARDRW_OK)
-                state = -2;
-            else if (state == -2) {
+                state = CARDTOP_IDLE;
+            else if (state == CARDTOP_IDLE) {
                 if (!Sci2Card_BeginStatus())
-                    state = -1;
+                    state = CARDTOP_ASK_STATUS;
                 else
-                    state = 0;
+                    state = CARDTOP_WAIT_STATUS;
             }
             if (error != CARDRW_ERR_LINK) {
                 g_printFontSent = 1;
@@ -2512,20 +2548,20 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             }
             return 1;
         }
-        if (state == -1) {
-            if (Sci2Card_BeginStatus() == 1) state = 0;
+        if (state == CARDTOP_ASK_STATUS) {
+            if (Sci2Card_BeginStatus() == 1) state = CARDTOP_WAIT_STATUS;
             return 1;
         }
-        if (state == 0) {
+        if (state == CARDTOP_WAIT_STATUS) {
             if (!Sci2Card_WaitStatus()) return 1;
             if (Sci2Card_GetJobResult() != CARDRW_OK) {
-                state = -2;
+                state = CARDTOP_IDLE;
                 return 1;
             }
             if (!Sci2Card_IsCardInReader())
-                state = -2;
+                state = CARDTOP_IDLE;
             else {
-                state = 5;
+                state = CARDTOP_EJECT;
                 tick = g_cardRwTopSteps[state].tick;
             }
             return 1;
@@ -2534,7 +2570,7 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             if (tick() == 1) {
                 ++state;
                 tick = g_cardRwTopSteps[state].tick;
-                if (tick == 0) state = -2;
+                if (tick == 0) state = CARDTOP_IDLE;
             }
             return 1;
         }
@@ -3661,40 +3697,40 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
         st = createState;
         if (st->phase == CARDCREATE_EDIT) {
             if (up == 1) {
-                st->cursor = WrapInRange(st->cursor + 1, 0, 10);
+                st->cursor = WrapInRange(st->cursor + 1, 0, CCLINE_EXIT);
             } else if (ok == 1) {
                 switch (st->cursor) {
-                case 0:
+                case CCLINE_CHARACTER:
                     st->character = WrapInRange(st->character + 1, 0, 12);
                     break;
-                case 1:
+                case CCLINE_50CC:
                     st->cc[0] = WrapInRange(st->cc[0] + 1, 0, 2);
                     break;
-                case 2:
+                case CCLINE_100CC:
                     st->cc[1] = WrapInRange(st->cc[1] + 1, 0, 2);
                     break;
-                case 3:
+                case CCLINE_150CC:
                     st->cc[2] = WrapInRange(st->cc[2] + 1, 0, 2);
                     break;
-                case 4:
+                case CCLINE_USED:
                     st->flag[0] = st->flag[0] != 1;
                     break;
-                case 5:
+                case CCLINE_GOLD:
                     st->flag[1] = st->flag[1] != 1;
                     break;
-                case 6:
+                case CCLINE_LOCATION_TEST:
                     st->flag[2] = st->flag[2] != 1;
                     break;
-                case 7:
+                case CCLINE_WINS:
                     st->rank = WrapInRange(st->rank + 1, 0, 16);
                     break;
-                case 8:
+                case CCLINE_MILAGE:
                     st->coins = WrapInRange(st->coins + 1, 0, 40);
                     break;
-                case 9:
+                case CCLINE_NORMAL_ITEM:
                     st->extra = st->extra != 1;
                     break;
-                case 10:
+                case CCLINE_EXIT:
                     ShownCoins(st, coins);
                     g_playerData.Construct(st->character, st->cc[0], st->cc[1], st->cc[2],
                         st->flag[0], st->flag[1], st->flag[2], sDebugCardWins[st->rank],
@@ -3738,7 +3774,7 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
             DrawText(text, 28, 264, 7, 1.0f, "MILAGE        %d", coins);
             DrawText(text, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sDebugCardItemNames[st->extra != 0]);
             DrawText(text, 28, 312, 7, 1.0f, "EXIT");
-            if (st->cursor == 10) {
+            if (st->cursor == CCLINE_EXIT) {
                 y = 312;
             } else {
                 y = (st->cursor + 3) * 24;
@@ -4410,6 +4446,36 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
     return 1;
 }
 
+/* One line of the initialize page: the line's name, blinking on the
+ * cursor; on the cursor during the question its NO or YES answer blinks
+ * after it, and after a YES it says COMPLETE!. */
+inline void clTestMode::DrawClearLine(int line, int y, const char *name, const char *no, const char *ask,
+                                      const char *yes, const char *done) {
+    if (cursor == line) {
+        if (sub == 0) {
+            if (blink <= BLINK_SHOWN) {
+                DrawText(text, 42, y, 7, 1.0f, name);
+            }
+        } else if (sub == 1) {
+            if (blink <= BLINK_SHOWN) {
+                DrawText(text, 42, y, 7, 1.0f, no);
+            } else {
+                DrawText(text, 42, y, 7, 1.0f, ask);
+            }
+        } else if (sub == 2) {
+            if (blink <= BLINK_SHOWN) {
+                DrawText(text, 42, y, 7, 1.0f, yes);
+            } else {
+                DrawText(text, 42, y, 7, 1.0f, ask);
+            }
+        } else {
+            DrawText(text, 42, y, 7, 1.0f, done);
+        }
+    } else {
+        DrawText(text, 42, y, 7, 1.0f, name);
+    }
+}
+
 /* Test mode: clears the high scores, the bookkeeping or the whole backup
  * after a NO / YES question (sub 1 NO, 2 YES, then COMPLETE! shown for
  * 1.5 seconds), and saves. */
@@ -4461,82 +4527,19 @@ int clTestMode::BackupMemoryInitialize_Page(int phase, int startCursor)
                     Backup_PublishShadowCopy_Inline();
                 }
             }
-        } else if (++sub > 0x5A) {
+        } else if (++sub > 90) { /* COMPLETE! for about 1.5 s */
             sub = 0;
         }
     }
     if (phase == TESTPHASE_DRAW) {
         DrawLines(g_backupInitItems, -1);
         if (text != 0) {
-            if (cursor == CLEARLINE_HI_SCORE) {
-                if (sub == 0) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE");
-                    }
-                } else if (sub == 1) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE?  NO");
-                    } else {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE?");
-                    }
-                } else if (sub == 2) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE?  YES");
-                    } else {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE?");
-                    }
-                } else {
-                    DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE   COMPLETE!");
-                }
-            } else {
-                DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE");
-            }
-            if (cursor == CLEARLINE_BOOKKEEPING) {
-                if (sub == 0) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE");
-                    }
-                } else if (sub == 1) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE?  NO");
-                    } else {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE?");
-                    }
-                } else if (sub == 2) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE?  YES");
-                    } else {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE?");
-                    }
-                } else {
-                    DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE   COMPLETE!");
-                }
-            } else {
-                DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE");
-            }
-            if (cursor == CLEARLINE_ALL) {
-                if (sub == 0) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE");
-                    }
-                } else if (sub == 1) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE?  NO");
-                    } else {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE?");
-                    }
-                } else if (sub == 2) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE?  YES");
-                    } else {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE?");
-                    }
-                } else {
-                    DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE   COMPLETE!");
-                }
-            } else {
-                DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE");
-            }
+            DrawClearLine(CLEARLINE_HI_SCORE, 72, "HI-SCORE INITIALIZE", "HI-SCORE INITIALIZE?  NO", "HI-SCORE INITIALIZE?",
+                          "HI-SCORE INITIALIZE?  YES", "HI-SCORE INITIALIZE   COMPLETE!");
+            DrawClearLine(CLEARLINE_BOOKKEEPING, 120, "BOOKKEEPING INITIALIZE", "BOOKKEEPING INITIALIZE?  NO", "BOOKKEEPING INITIALIZE?",
+                          "BOOKKEEPING INITIALIZE?  YES", "BOOKKEEPING INITIALIZE   COMPLETE!");
+            DrawClearLine(CLEARLINE_ALL, 168, "BACKUP MEMORY INITIALIZE", "BACKUP MEMORY INITIALIZE?  NO", "BACKUP MEMORY INITIALIZE?",
+                          "BACKUP MEMORY INITIALIZE?  YES", "BACKUP MEMORY INITIALIZE   COMPLETE!");
             if (cursor == CLEARLINE_EXIT) {
                 if (blink <= BLINK_SHOWN) {
                     DrawText(text, 42, 240, 7, 1.0f, "EXIT");

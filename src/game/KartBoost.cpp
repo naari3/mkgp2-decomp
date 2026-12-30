@@ -47,7 +47,7 @@ void KartBoost::Apply(int level, float duration) {
         kart->response = 0.6f;
         kart->SetLevel(this->level, 0.0f);
         body->SetDashFx(1);
-        camera->BeginBoostScale();
+        camera->BeginPullBack();
         if (isPlayer == 1) {
             teSingleton<clScreenEffect>::GetInstance()->Start(0.25f, SCREENFX_SHAKE);
             camera->SetHeightOffset(-3.0f);
@@ -80,7 +80,7 @@ void KartBoost::Tick() {
                 owner->speedCurve.speedClass = SPEEDCLASS_NORMAL;
             }
             body->SetDashFx(0);
-            camera->BeginFadeCleanup();
+            camera->BeginReturn();
         }
     }
 }

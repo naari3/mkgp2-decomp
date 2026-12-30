@@ -18,6 +18,15 @@ typedef struct CoinEvent {
     u32 value;
 } CoinEvent;
 
+/* What StatusQueue holds; nothing in this game reads the queue back. */
+#define AMCOIN_STATUS_COINS 1  /* coins went in, no new credit */
+#define AMCOIN_STATUS_CREDIT 2 /* a credit was added */
+
+/* CoinState::dirty, the parts AmCoin_TakeDirty reports. */
+#define AMCOIN_PART_CONFIG 0
+#define AMCOIN_PART_SLOTS 1
+#define AMCOIN_PART_STATS 2
+
 typedef struct StatusQueue {
     u32 head;
     u32 tail;
@@ -42,7 +51,7 @@ typedef struct CoinState {
     /* 0x000 */ CoinConfig cfg;
     /* 0x020 */ CoinSlot slot[4];
     /* 0x060 */ CoinStats stats;
-    /* 0x0A0 */ u32 dirty[3]; /* changed since the last save: 0 config, 1 slots, 2 stats (AmCoin_TakeDirty) */
+    /* 0x0A0 */ u32 dirty[3]; /* changed since the last save, by AMCOIN_PART_* (AmCoin_TakeDirty) */
     /* 0x0AC */ u32 numChutes;
     /* 0x0B0 */ u32 chuteMode[3];
     /* 0x0BC */ CoinChute chute[3];

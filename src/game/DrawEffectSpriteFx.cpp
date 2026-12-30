@@ -1,6 +1,6 @@
-/* Effect callbacks: toon smoke, the character pop, particle bursts, debris,
- * the pump's ink, the ojama screen and frame, rising text, the magnet ring and
- * item models drawn on a kart (banana train, rabbit ears). */
+/* Effect callbacks: toon smoke, the character pop, what jumps out of the
+ * surprise box, the pump's ink, the nuisance frames on the screen, the magnet
+ * ring, item models on a kart (banana train, rabbit ears) and screen fades. */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -83,66 +83,60 @@ Vec g_usaMimiEarsOffsets[CHARA_COUNT] = {
 };
 
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
-int g_twinOverlayAnimA_track0[5] = {
+int g_inkDripAnimA_keys[5] = {
     0, 2, 150, 210, -1
 };
-float g_twinOverlayAnimA_track8[4] = {
+float g_inkDripAnimA_scaleX[4] = {
     1.0f, 1.4f, 1.4f, 1.4f
 };
-float g_twinOverlayAnimA_track9[4] = {
+float g_inkDripAnimA_scaleY[4] = {
     1.0f, 1.4f, 2.4f, 2.4f
 };
-float g_twinOverlayAnimA_track11[4] = {
+float g_inkDripAnimA_alpha[4] = {
     1.0f, 1.0f, 1.0f, 0.0f
 };
-AnimEntry g_twinOverlayAnimA[5] = {
-    { ANIMTRACK_KEYS, &g_twinOverlayAnimA_track0 },
-    { ANIMTRACK_SCALE_X, &g_twinOverlayAnimA_track8 },
-    { ANIMTRACK_SCALE_Y, &g_twinOverlayAnimA_track9 },
-    { ANIMTRACK_VALUE, &g_twinOverlayAnimA_track11 },
+AnimEntry g_inkDripAnimA[5] = {
+    { ANIMTRACK_KEYS, &g_inkDripAnimA_keys },
+    { ANIMTRACK_SCALE_X, &g_inkDripAnimA_scaleX },
+    { ANIMTRACK_SCALE_Y, &g_inkDripAnimA_scaleY },
+    { ANIMTRACK_VALUE, &g_inkDripAnimA_alpha },
     { ANIMTRACK_END, 0 }
 };
 
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
-int g_twinOverlayAnimB_track0[4] = {
+int g_inkDripAnimB_keys[4] = {
     0, 7, 210, -1
 };
-float g_twinOverlayAnimB_track8[3] = {
+float g_inkDripAnimB_scaleX[3] = {
     0.1f, 1.0f, 1.0f
 };
-float g_twinOverlayAnimB_track9[3] = {
+float g_inkDripAnimB_scaleY[3] = {
     0.1f, 1.0f, 2.0f
 };
 
 /* key frame times, ended by -1 (ANIMTRACK_KEYS) */
-int g_twinOverlayAnimB_track0b[4] = {
+int g_inkDripAnimB_alphaKeys[4] = {
     0, 150, 210, -1
 };
-float g_twinOverlayAnimB_track11[3] = {
+float g_inkDripAnimB_alpha[3] = {
     1.0f, 1.0f, 0.0f
 };
-AnimEntry g_twinOverlayAnimB[6] = {
-    { ANIMTRACK_KEYS, &g_twinOverlayAnimB_track0 },
-    { ANIMTRACK_SCALE_X, &g_twinOverlayAnimB_track8 },
-    { ANIMTRACK_SCALE_Y, &g_twinOverlayAnimB_track9 },
-    { ANIMTRACK_KEYS, &g_twinOverlayAnimB_track0b },
-    { ANIMTRACK_VALUE, &g_twinOverlayAnimB_track11 },
+AnimEntry g_inkDripAnimB[6] = {
+    { ANIMTRACK_KEYS, &g_inkDripAnimB_keys },
+    { ANIMTRACK_SCALE_X, &g_inkDripAnimB_scaleX },
+    { ANIMTRACK_SCALE_Y, &g_inkDripAnimB_scaleY },
+    { ANIMTRACK_KEYS, &g_inkDripAnimB_alphaKeys },
+    { ANIMTRACK_VALUE, &g_inkDripAnimB_alpha },
     { ANIMTRACK_END, 0 }
 };
 
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF,
     0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
-/*
- * Two-sprite overlay effect: Update spawns two DrawEffect children and two
- * AnimState instances, registers PompInkDrip_AddDraw as the draw callback;
- * AddDraw queues Render in the sorted draw list; Render draws the child sprite
- * twice, billboarded towards the camera at two fixed screen offsets.
- */
 /* state.h leaves it out: the GX enum header does not go with every unit that
  * includes state.h (clCSSceneTest.cpp). */
 extern "C" void HSD_StateSetCullMode(GXCullMode mode);
-/* GX state for the carrot and ribbon trails: camera view matrix, alpha
+/* GX state for the pictures on the nuisance frames: camera view matrix, alpha
  * blend, one texture; position (f32), color (rgba8) and texcoord (f32)
  * sent direct. 0 when there is no current camera. */
 static unsigned char SpriteFx_SetupGX() {
@@ -183,8 +177,9 @@ static void ScreenToWorld(Vec *out, Vec screen) {
     Vec3_Copy(out, &view);
 }
 
-/* A carrot's matrix: scaled down and turned to face the camera. */
-static void Carrot_Billboard(float m[4][4]) {
+/* A nuisance frame's matrix on the screen: scaled down and turned to face
+ * the camera. */
+static void OjamaFrame_Billboard(float m[4][4]) {
     Vec eye, at;
     float yaw;
     g_courseScene3D->GetEyePosition(&eye);
@@ -197,23 +192,25 @@ static void Carrot_Billboard(float m[4][4]) {
     Matrix4_PreMultiplyRotY(yaw, m, m);
 }
 
-struct Carrots {
+/* The three nuisance frames on a kart's screen (Item_OjamaScreen_Update). */
+struct OjamaScreenWork {
     KartDriver *thrower;   /* 0x00 */
     KartDriver *victim;    /* 0x04 the kart whose screen they cover */
-    int names[2];          /* 0x08 the two name sprites (NameSprites_Select) */
+    int pictures[2];          /* 0x08 on each frame (BoardPictures_Select) */
     int timer;             /* 0x10 */
     int skipDelay;         /* 0x14 */
     int holdDelay;         /* 0x18 */
-    int counter;           /* 0x1C */
+    int counter;           /* 0x1C counts down; never set */
     Vec2 pos[3];           /* 0x20 */
     float yaw[3];          /* 0x38 */
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 };
 
-/* What a ribbon's front sprite shows. */
-enum { RIBBON_FACE = 0, RIBBON_CAP = 1, RIBBON_OTHER = 2 };
-static int Ribbon_GetKind(int id) {
+/* What a board's front picture shows. */
+enum { EMBLEM_FACE = 0, EMBLEM_CAP = 1, EMBLEM_OTHER = 2 };
+/* A character's face, a cap or anything else (a wig). */
+static int Emblem_GetKind(int id) {
     switch (id) {
     case RES_CP_FACE_MARIO:
     case RES_CP_FACE_LUIGI:
@@ -230,7 +227,7 @@ static int Ribbon_GetKind(int id) {
     case RES_CP_FACE_MAMETCH:
     case RES_CP_FACE_ROBO_BLACK:
     case RES_CP_FACE_ROBO_WHITE:
-        return RIBBON_FACE;
+        return EMBLEM_FACE;
     case RES_CP_MARIO_CAP:
     case RES_CP_CAP_LUIGI:
     case RES_CP_CAP_PACMAN:
@@ -244,9 +241,9 @@ static int Ribbon_GetKind(int id) {
     case RES_CP_CAP_WARIO:
     case RES_CP_CAP_DK:
     case RES_CP_CAP_BOWSER:
-        return RIBBON_CAP;
+        return EMBLEM_CAP;
     default:
-        return RIBBON_OTHER;
+        return EMBLEM_OTHER;
     }
 }
 
@@ -273,14 +270,14 @@ struct BurstParticle {
 void Effect_ParticleBurst_Draw(void *arg);
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
-/* The rising text's tuning. */
-unsigned int g_risingTextDuration = 15; /* boost frames */
-float g_risingTextVelocityY = -25.0f;   /* start velocity */
-float g_risingTextBoostAccel = 2.0f;
-float g_risingTextAccel = 0.4f;
-float g_risingTextBoostGrowth = 1.5f;
-float g_risingTextMaxScale = 15.0f;
-float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
+/* How the surprise box's popup moves and grows. */
+unsigned int g_bikuriPopupDuration = 15; /* boost frames */
+float g_bikuriPopupVelocityY = -25.0f;   /* start velocity */
+float g_bikuriPopupBoostAccel = 2.0f;
+float g_bikuriPopupAccel = 0.4f;
+float g_bikuriPopupBoostGrowth = 1.5f;
+float g_bikuriPopupMaxScale = 15.0f;
+float g_bikuriPopupGrowth;        /* growth after the boost (zero: .sbss, never set) */
 /* Defined below. */
 void Effect_DebrisArray_DrawForward(void *arg);
 void PompInkDrip_Render(void *arg);
@@ -293,7 +290,7 @@ void Effect_OjamaFrameBoard_Draw(void *arg);
 void Effect_OjamaFrameBoard_DrawCb(void *arg);
 void Effect_ParticleBurst_DrawCb(void *arg);
 void Effect_ParticleBurst_Update(DrawEffect *self);
-void Item_RisingTextSprite_Update(ItemObject *self);
+void Item_BikuriPopup_Update(ItemObject *self);
 void Effect_DebrisArray_DrawCb(void *arg);
 
 /* Effect_DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako
@@ -334,22 +331,21 @@ void Effect_DebrisArray_DrawForward(void *arg) {
 }
 
 /* What the bikuri hako shows the kart it hits (Item_BikuriHako, when that
- * kart draws effects): the rising text sprite at the box and the screen
- * burst, then this one-shot effect frees itself. */
-void Effect_RisingTextAndBurst_Spawn(DrawEffect *self) {
+ * kart draws effects): the popup and the screen burst, then this one-shot
+ * effect frees itself. The box's place given to the popup is not used, it
+ * starts in the middle of the screen. */
+void Effect_BikuriPopupAndBurst_Spawn(DrawEffect *self) {
     Vec3_Copy(
-        &(ItemObject_AllocFromPool(Item_RisingTextSprite_Update))->position,
+        &(ItemObject_AllocFromPool(Item_BikuriPopup_Update))->position,
         &self->pos);
     DrawEffect_SpawnDirect(Effect_ParticleBurst_Update);
     self->Free();
 }
 
-/* Screen-space text sprite (ITEMMODEL_IT_W_04_EFFECT) that rises from the
- * screen centre while growing, then is freed once it leaves the top of the
- * 640x480 view. Speed and growth come from the tunable globals in .sdata.
- * Screen coords are unprojected through the course scene's cached projection
- * matrix. */
-void Item_RisingTextSprite_Update(ItemObject *self) {
+/* What jumps out at the player (ITEMMODEL_IT_W_04_EFFECT): from the middle
+ * of the 640x480 screen it shoots up and grows for 15 frames, then falls and
+ * is freed once it is well below the screen (y points down). */
+void Item_BikuriPopup_Update(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -357,23 +353,23 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
         self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
         self->sprite.SetAnim(3);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
-        self->velocity.y = g_risingTextVelocityY;
+        self->velocity.y = g_bikuriPopupVelocityY;
         self->scale = 0.0f;
-        (work->timers[0]) = g_risingTextDuration;
+        (work->timers[0]) = g_bikuriPopupDuration;
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         if ((work->timers[0]) != 0) {
-            self->velocity.y += g_risingTextBoostAccel;
+            self->velocity.y += g_bikuriPopupBoostAccel;
         } else {
-            self->velocity.y += g_risingTextAccel;
+            self->velocity.y += g_bikuriPopupAccel;
         }
         self->position.y += self->velocity.y;
         if ((work->timers[0]) != 0) {
-            self->scale += g_risingTextBoostGrowth;
+            self->scale += g_bikuriPopupBoostGrowth;
         } else {
-            self->scale += g_risingTextGrowth;
+            self->scale += g_bikuriPopupGrowth;
         }
-        KeepAtMost(self->scale, g_risingTextMaxScale);
+        KeepAtMost(self->scale, g_bikuriPopupMaxScale);
         if (720.0f < self->position.y) {
             self->FreeToPool();
             return;
@@ -388,7 +384,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out
+/* The screen burst of Effect_BikuriPopupAndBurst_Spawn: 36 pieces thrown out
  * of the screen centre, half of them a little later and behind, falling until
  * they leave the screen. */
 void Effect_ParticleBurst_Update(DrawEffect *self) {
@@ -535,29 +531,29 @@ void Effect_MagnetRing_DrawCb(void *arg);
  * frees them and itself. */
 void Effect_MagnetRing_Update(DrawEffect *self) {
     if (self->state == DRAWEFFECT_STATE_SETUP) {
-        self->ring.slotA = DrawEffect_SpawnDirect(Effect_Noop_Update);
-        self->ring.slotB = DrawEffect_SpawnDirect(Effect_Noop_Update);
-        self->ring.slotA->slot.BindResource(FXMODEL_MAGNET_GLOW);
-        self->ring.slotB->slot.BindResource(FXMODEL_MAGNET_RING);
-        self->ring.slotA->slot.visible = 0;
-        self->ring.slotB->slot.visible = 0;
+        self->ring.glow = DrawEffect_SpawnDirect(Effect_Noop_Update);
+        self->ring.arms = DrawEffect_SpawnDirect(Effect_Noop_Update);
+        self->ring.glow->slot.BindResource(FXMODEL_MAGNET_GLOW);
+        self->ring.arms->slot.BindResource(FXMODEL_MAGNET_RING);
+        self->ring.glow->slot.visible = 0;
+        self->ring.arms->slot.visible = 0;
         self->ring.masterPhase = 0.0f;
         self->slot.draw = Effect_MagnetRing_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     }
     if (self->finished != 0) {
-        self->ring.slotA->Free();
-        self->ring.slotB->Free();
+        self->ring.glow->Free();
+        self->ring.arms->Free();
         self->Free();
     }
 }
 
 /* Called by the magnet item each frame: copies the item's matrix, takes
  * the item's alpha for the pieces, puts the ring at the item and advances
- * the master phase, the sin phase and the three staggered arm phases.
- * The master phase is advanced with `++`: `+= 1.0f` swaps the registers of
- * the 1.0 and the wrap test's 90.0. */
+ * the master phase, a wave that nothing uses and the three staggered arms'
+ * sizes. The master phase is advanced with `++`: `+= 1.0f` swaps the registers
+ * of the 1.0 and the wrap test's 90.0. */
 void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
     if (this != 0) {
         Mtx_TransposeToMtx44(ring.mtx, itemMtx);
@@ -569,22 +565,22 @@ void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
             ring.masterPhase -= 90.0f;
         }
 
-        ring.phaseSin = ring.masterPhase;
-        while (30.0f < ring.phaseSin) {
-            ring.phaseSin -= 30.0f;
+        ring.wave = ring.masterPhase;
+        while (30.0f < ring.wave) {
+            ring.wave -= 30.0f;
         }
-        ring.phaseSin /= 30.0f;
-        ring.phaseSin = sinf(DEG_TO_RAD(360.0f) * ring.phaseSin);
+        ring.wave /= 30.0f;
+        ring.wave = sinf(DEG_TO_RAD(360.0f) * ring.wave);
 
         float stag[3] = { 0.0f, 15.0f, 30.0f };
 
         for (int i = 0; i < 3; ++i) {
-            ring.phases[i] = ring.masterPhase + stag[i];
-            while (45.0f < ring.phases[i]) {
-                ring.phases[i] -= 45.0f;
+            ring.armScales[i] = ring.masterPhase + stag[i];
+            while (45.0f < ring.armScales[i]) {
+                ring.armScales[i] -= 45.0f;
             }
-            ring.phases[i] /= 45.0f;
-            ring.phases[i] = 1.5f * (1.0f - ring.phases[i]);
+            ring.armScales[i] /= 45.0f;
+            ring.armScales[i] = 1.5f * (1.0f - ring.armScales[i]);
         }
     }
 }
@@ -614,12 +610,12 @@ static inline void RenderAt(cLNormal3DWrap_Slot *slot, float (*m)[4], float (*ro
     slot->Render();
 }
 
-/* Draws the ring model's three arms, two mirrored pieces each, scaled by their
- * phases, on the ring's matrix. */
+/* Draws the ring model's three arms, two mirrored pieces each, at their sizes,
+ * on the ring's matrix. The glow is never drawn. */
 void Effect_MagnetRing_Draw(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
 
-    DrawEffect *actor = self->ring.slotB;
+    DrawEffect *actor = self->ring.arms;
     MagnetRingWork *fx = &self->ring;
     if (actor != 0) {
         int i;
@@ -628,7 +624,7 @@ void Effect_MagnetRing_Draw(void *arg) {
         for (i = 0; i < 3; i++) {
             float m[4][4];
             float rowMajor[3][4];
-            float scale = 0.4f * fx->phases[i];
+            float scale = 0.4f * fx->armScales[i];
             Matrix4_Identity(m);
             Matrix4_PreMultiplyTranslation(-3.0f, 0.0f, 0.0f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
@@ -647,14 +643,14 @@ void Effect_MagnetRing_Draw(void *arg) {
     }
 }
 
-/* Picks the name sprite and the voice-line sprite of a kart's driver and
- * preloads them: ids[0] the name, ids[1] the line. Shared by the carrots of
- * Item_OjamaScreen_Update and the ojama frame's board, so its table is emitted
- * once. */
-static void NameSprites_Select(int *ids, KartDriver *driver) {
+/* Picks and preloads the two pictures of a kart's driver: ids[0] the
+ * character's (or its wig's) emblem, ids[1] the player's NamCam photo, -1
+ * without one. Shared by the frames of Item_OjamaScreen_Update and the ojama
+ * frame's board, so its table is emitted once. */
+static void BoardPictures_Select(int *ids, KartDriver *driver) {
     ids[0] = -1;
     ids[1] = -1;
-    int lines[4] = {
+    int photos[4] = {
         RES_NAMCAM_PHOTO_0, RES_NAMCAM_PHOTO_0 + 1, RES_NAMCAM_PHOTO_0 + 2, RES_NAMCAM_PHOTO_0 + 3
     };
     int slot = driver->slot;
@@ -662,12 +658,12 @@ static void NameSprites_Select(int *ids, KartDriver *driver) {
         if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamPhotoTaken &&
             slot != RACESLOT_CPU_KART) {
             ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
-            ids[1] = lines[slot];
+            ids[1] = photos[slot];
         }
     } else if (g_gameMode == GAMEMODE_VS && slot != RACESLOT_CPU_KART &&
                PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
         ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 1);
-        ids[1] = lines[slot];
+        ids[1] = photos[slot];
     }
     if (ids[0] == -1 && ids[1] == -1) {
         ids[0] = FaceEffect_GetNameRes(RACESLOT_CPU_KART, driver->chara, 0);
@@ -683,11 +679,11 @@ static void NameSprites_Select(int *ids, KartDriver *driver) {
 
 /* The board that ITEM_OJAMA_FRAME carries (Item_Tick_OjamaFrame spawns it and
  * sets work.driver to the thrower). On its first tick it picks and preloads
- * the thrower's two sprites (NameSprites_Select) and installs the draw
+ * the thrower's two sprites (BoardPictures_Select) and installs the draw
  * callback; once finished it releases them and frees itself. */
 void Effect_OjamaFrameBoard_Update(DrawEffect *self) {
     if (!self->state) {
-        NameSprites_Select(&self->work.handle[0], self->work.driver);
+        BoardPictures_Select(&self->work.handle[0], self->work.driver);
         self->slot.draw = Effect_OjamaFrameBoard_DrawCb;
         self->slot.drawArg = self;
         self->state++;
@@ -710,10 +706,10 @@ void Effect_OjamaFrameBoard_DrawCb(void *arg) {
 }
 
 /* Draws the ojama frame's board. It sets up a one-texture, vertex-colour GX
- * pass, then draws the back panel (work.handle[1], the line sprite) and the
- * front picture (work.handle[0], the name sprite) as quads through the
- * effect's transposed world matrix. Front sprites outside Ribbon_GetKind's
- * kind 0 are rebuilt from the texture's own size, centred on the panel.
+ * pass, then draws the photo at the back (work.handle[1]) and the
+ * emblem in front of it (work.handle[0]) as quads through the effect's
+ * transposed world matrix. A face fills the board; caps and wigs keep the
+ * texture's own size, centred on it.
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
@@ -763,9 +759,9 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
         if (self->work.handle[0] != -1) {
             Vec out[4];
             int id = self->work.handle[0];
-            int kind = Ribbon_GetKind(id);
+            int kind = Emblem_GetKind(id);
 
-            if (kind == RIBBON_FACE) {
+            if (kind == EMBLEM_FACE) {
                 for (int i = 0; i < 4; i++) {
                     Mtx44_TransformVec3(&out[i], m, pts[i]);
                 }
@@ -778,7 +774,7 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
                 float scale = 1.0f / (1.4f * g_faceIconScaleX);
                 float off = 0.0f;
 
-                if (kind == RIBBON_CAP) {
+                if (kind == EMBLEM_CAP) {
                     off = 10.0f;
                 }
                 ResourceTable_GetSizeXY(id, &sx, &sy);
@@ -823,9 +819,9 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
 
 /* Item_OjamaScreen_Update's karts: the thrower and the kart it hit. */
 void Item_OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDriver *victim) {
-    Carrots *carrots = (Carrots *)self->work;
-    carrots->thrower = thrower;
-    carrots->victim = victim;
+    OjamaScreenWork *screen = (OjamaScreenWork *)self->work;
+    screen->thrower = thrower;
+    screen->victim = victim;
 }
 
 static inline void TurnUpTo30(float &yaw) {
@@ -837,7 +833,7 @@ static inline void TurnBackUpTo30(float &yaw) {
 }
 
 /* After a bounce off an edge: some degrees nearer to the diagonal, so that
- * the text does not run along the edge. */
+ * the frame does not run along the edge. */
 static inline void Veer(float &yaw) {
     float angle = yaw;
     if (angle < -DEG_TO_RAD(90.0f)) {
@@ -865,19 +861,19 @@ static inline void Veer(float &yaw) {
     }
 }
 
-static inline void FreeName(int name) {
+static inline void FreePicture(int name) {
     if (name != -1) {
         ReleaseResource(name);
     }
 }
 
 /* What ITEM_OJAMA_FRAME puts on the screen of the kart it hits
- * (Item_OjamaFrame spawns it; ITEMMODEL_IT_W_01_OJAMA). Three carrots wander
- * around the screen, bouncing off its edges, while the horn SE loops; once
- * the timer runs out they leave the screen and the effect frees itself. Picks
- * the character voice lines on its first frame. */
+ * (Item_OjamaFrame spawns it; ITEMMODEL_IT_W_01_OJAMA). Three such frames
+ * wander around the screen, bouncing off its edges, while SE_OJAMA_SCREEN
+ * loops; once the timer runs out they leave the screen and the effect frees
+ * itself. Picks the thrower's pictures on its first frame. */
 void Item_OjamaScreen_Update(ItemObject *self) {
-    Carrots *carrots = (Carrots *)self->work;
+    OjamaScreenWork *screen = (OjamaScreenWork *)self->work;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
@@ -885,108 +881,108 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
         self->draw = Item_OjamaScreen_AddDraw;
         self->drawArg = self;
-        NameSprites_Select(carrots->names, carrots->thrower);
-        carrots->timer = 600;
-        carrots->skipDelay = 3;
-        carrots->holdDelay = 3;
+        BoardPictures_Select(screen->pictures, screen->thrower);
+        screen->timer = 600;
+        screen->skipDelay = 3;
+        screen->holdDelay = 3;
         for (int i = 0; i < 3; i++) {
             float yaw[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
-            carrots->pos[i].x = 320.0f;
-            carrots->pos[i].y = 240.0f;
-            carrots->yaw[i] = yaw[i];
-            carrots->gone[i] = 0;
+            screen->pos[i].x = 320.0f;
+            screen->pos[i].y = 240.0f;
+            screen->yaw[i] = yaw[i];
+            screen->gone[i] = 0;
         }
-        carrots->se = -1;
+        screen->se = -1;
         self->state++;
     }
     case ITEM_STATE_ACTIVE:
         break;
     }
 
-    if (carrots->se < 0) {
-        carrots->se = SoundMgr_FindFreeSEChannel(SE_OJAMA_SCREEN);
-        if (carrots->se >= 0) {
-            SoundMgr_PlaySE_Positional(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, carrots->se);
+    if (screen->se < 0) {
+        screen->se = SoundMgr_FindFreeSEChannel(SE_OJAMA_SCREEN);
+        if (screen->se >= 0) {
+            SoundMgr_PlaySE_Positional(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, screen->se);
         }
     } else {
-        SoundMgr_SetPos_WithChannel(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, carrots->se);
+        SoundMgr_SetPos_WithChannel(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, screen->se);
     }
 
     for (int i = 0; i < 3; i++) {
-        if (carrots->gone[i]) {
+        if (screen->gone[i]) {
             continue;
         }
-        carrots->pos[i].x += 10.0f * sinf(carrots->yaw[i]);
-        carrots->pos[i].y += 10.0f * cosf(carrots->yaw[i]);
-        if (carrots->timer != 0) {
+        screen->pos[i].x += 10.0f * sinf(screen->yaw[i]);
+        screen->pos[i].y += 10.0f * cosf(screen->yaw[i]);
+        if (screen->timer != 0) {
             int hit = 0;
-            if (carrots->pos[i].x < 50.0f || 590.0f < carrots->pos[i].x) {
-                if (carrots->pos[i].x < 50.0f) {
-                    carrots->pos[i].x = 50.0f;
+            if (screen->pos[i].x < 50.0f || 590.0f < screen->pos[i].x) {
+                if (screen->pos[i].x < 50.0f) {
+                    screen->pos[i].x = 50.0f;
                 } else {
-                    carrots->pos[i].x = 590.0f;
+                    screen->pos[i].x = 590.0f;
                 }
-                carrots->yaw[i] = Angle_Wrap(carrots->yaw[i]);
-                carrots->yaw[i] *= -1.0f;
-                carrots->yaw[i] = Angle_Wrap(carrots->yaw[i]);
+                screen->yaw[i] = Angle_Wrap(screen->yaw[i]);
+                screen->yaw[i] *= -1.0f;
+                screen->yaw[i] = Angle_Wrap(screen->yaw[i]);
                 hit = 1;
             }
-            if (carrots->pos[i].y < 140.0f || 520.0f < carrots->pos[i].y) {
-                if (carrots->pos[i].y < 140.0f) {
-                    carrots->pos[i].y = 140.0f;
+            if (screen->pos[i].y < 140.0f || 520.0f < screen->pos[i].y) {
+                if (screen->pos[i].y < 140.0f) {
+                    screen->pos[i].y = 140.0f;
                 } else {
-                    carrots->pos[i].y = 520.0f;
+                    screen->pos[i].y = 520.0f;
                 }
-                Angle_TurnBy(carrots->yaw[i], 90.0f);
-                carrots->yaw[i] *= -1.0f;
-                Angle_TurnBackBy(carrots->yaw[i], 90.0f);
+                Angle_TurnBy(screen->yaw[i], 90.0f);
+                screen->yaw[i] *= -1.0f;
+                Angle_TurnBackBy(screen->yaw[i], 90.0f);
                 hit = 1;
             }
             if (hit) {
-                Veer(carrots->yaw[i]);
+                Veer(screen->yaw[i]);
             }
         } else {
-            if (carrots->pos[i].x < -640.0f) {
-                carrots->gone[i] = 1;
+            if (screen->pos[i].x < -640.0f) {
+                screen->gone[i] = 1;
             }
-            if (carrots->pos[i].y < -480.0f) {
-                carrots->gone[i] = 1;
+            if (screen->pos[i].y < -480.0f) {
+                screen->gone[i] = 1;
             }
-            if (1280.0f < carrots->pos[i].x) {
-                carrots->gone[i] = 1;
+            if (1280.0f < screen->pos[i].x) {
+                screen->gone[i] = 1;
             }
-            if (960.0f < carrots->pos[i].y) {
-                carrots->gone[i] = 1;
+            if (960.0f < screen->pos[i].y) {
+                screen->gone[i] = 1;
             }
         }
     }
 
-    if (carrots->skipDelay == 0 && carrots->victim->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
-        carrots->timer = 0;
+    if (screen->skipDelay == 0 && screen->victim->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
+        screen->timer = 0;
     }
-    if (carrots->holdDelay == 0 && !carrots->victim->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
-        carrots->timer = 0;
+    if (screen->holdDelay == 0 && !screen->victim->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
+        screen->timer = 0;
     }
 
-    if (carrots->gone[0] && carrots->gone[1] && carrots->gone[2]) {
-        SoundMgr_EndSE(SE_OJAMA_SCREEN, carrots->se);
-        FreeName(carrots->names[0]);
-        FreeName(carrots->names[1]);
+    if (screen->gone[0] && screen->gone[1] && screen->gone[2]) {
+        SoundMgr_EndSE(SE_OJAMA_SCREEN, screen->se);
+        FreePicture(screen->pictures[0]);
+        FreePicture(screen->pictures[1]);
         self->FreeToPool();
         return;
     }
 
-    if (carrots->timer != 0) {
-        carrots->timer--;
+    if (screen->timer != 0) {
+        screen->timer--;
     }
-    if (carrots->skipDelay != 0) {
-        carrots->skipDelay--;
+    if (screen->skipDelay != 0) {
+        screen->skipDelay--;
     }
-    if (carrots->holdDelay != 0) {
-        carrots->holdDelay--;
+    if (screen->holdDelay != 0) {
+        screen->holdDelay--;
     }
-    if (carrots->counter != 0) {
-        carrots->counter--;
+    if (screen->counter != 0) {
+        screen->counter--;
     }
 }
 
@@ -999,24 +995,24 @@ void Item_OjamaScreen_AddDraw(void *arg) {
         Item_OjamaScreen_Render, arg, place.x, place.y, place.z, 0.0f);
 }
 
-/* Draws Item_OjamaScreen_Update's three carrots. The models are placed at
+/* Draws Item_OjamaScreen_Update's three frames. The models are placed at
  * their screen points projected through the course camera and rendered, then
- * the thrower's two sprites (names[]) are drawn as quads through each
- * carrot's matrix. Its tables are initialized locals, whose templates the
- * compiler reads from the first static object of .rodata. */
+ * the thrower's two pictures are drawn as quads through each frame's matrix.
+ * Its tables are initialized locals, whose templates the compiler reads from
+ * the first static object of .rodata. */
 void Item_OjamaScreen_Render(void *arg) {
     ItemObject *self = (ItemObject *)arg;
     int i;
-    Carrots *carrots = (Carrots *)self->work;
+    OjamaScreenWork *screen = (OjamaScreenWork *)self->work;
     float rowMajor[3][3][4];
     float m[3][4][4];
 
     for (i = 0; i < 3; i++) {
         float depth[3] = { 0.0f, 0.01f, 0.02f };
         Vec pos;
-        Vec3_Set(&pos, carrots->pos[i].x, carrots->pos[i].y, depth[i]);
+        Vec3_Set(&pos, screen->pos[i].x, screen->pos[i].y, depth[i]);
         ScreenToWorld(&pos, pos);
-        Carrot_Billboard(m[i]);
+        OjamaFrame_Billboard(m[i]);
         Mtx44_Translate(m[i], m[i], pos);
         Mtx_TransposeFromMtx44(rowMajor[i], m[i]);
     }
@@ -1034,8 +1030,8 @@ void Item_OjamaScreen_Render(void *arg) {
                        { -1.61452f, 1.54501f, 0.087359995f }, { 1.58029f, 1.54501f, 0.087359995f },
                        { 1.58029f, 5.03625f, 0.087359995f }, { -1.61452f, 5.03625f, 0.087359995f } };
         int uvIdx[4][2] = { { 0, 1 }, { 1, 1 }, { 1, 0 }, { 0, 0 } };
-        if (carrots->names[1] != -1) {
-            if (!FaceEffect_IsEmblemId(carrots->names[0])) {
+        if (screen->pictures[1] != -1) {
+            if (!FaceEffect_IsEmblemId(screen->pictures[0])) {
                 for (corner = 0; corner < 4; corner++) {
                     pts[corner].y += 0.47f;
                 }
@@ -1055,9 +1051,9 @@ void Item_OjamaScreen_Render(void *arg) {
             }
         }
         for (i = 1; i >= 0; i--) {
-            if (carrots->names[i] != -1) {
+            if (screen->pictures[i] != -1) {
                 float uv[2][2];
-                if (!Resource_LoadTexUV(carrots->names[i], uv[0])) {
+                if (!Resource_LoadTexUV(screen->pictures[i], uv[0])) {
                     return;
                 }
                 for (int j = 0; j < 3; j++) {
@@ -1076,7 +1072,8 @@ void Item_OjamaScreen_Render(void *arg) {
 
 /* The rabbit ears a kart hit by the usa mimi wears on its driver's head
  * (it_w_02_rabbit_jump.dat with the carrot hidden), for 600 frames. They go
- * early once the kart loses ITEMFX_USA_MIMI, or when an item strikes it
+ * early once the kart has lost ITEMFX_USA_MIMI (looked at from the 60th frame
+ * on), or when an item strikes it
  * (ITEMFX_ITEM_STRUCK, from the third frame on), which also clears
  * ITEMFX_USA_MIMI. While visible they follow the kart's KARTJOINT_HEAD,
  * scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
@@ -1254,7 +1251,8 @@ static inline void StepInkDrip(DrawEffect *self, AnimState *anim) {
     }
 }
 
-/* The two sheets of ink that run down the driver's view. */
+/* The ink that runs down the driver's view. The first child and the first
+ * animation are not drawn; that animation only helps to time the end. */
 static inline void StartInkDrip(DrawEffect *self) {
     self->slot.flags = SPRITE_ALWAYS_VISIBLE;
     self->work.children[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
@@ -1262,8 +1260,8 @@ static inline void StartInkDrip(DrawEffect *self) {
     self->work.children[1]->slot.BindResource(FXMODEL_POMP_INK_TARE);
     self->work.children[0]->slot.visible = 0;
     self->work.children[1]->slot.visible = 0;
-    self->work.animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);
-    self->work.animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
+    self->work.animations[0] = AnimStatePool_Alloc(g_inkDripAnimA);
+    self->work.animations[1] = AnimStatePool_Alloc(g_inkDripAnimB);
     self->slot.draw = PompInkDrip_AddDraw;
     self->slot.drawArg = self;
     self->work.inkDrip.ending = 0;
@@ -1274,8 +1272,8 @@ static inline void StartInkDrip(DrawEffect *self) {
 }
 
 /* The ink over a kart's screen after a pump shot hit it (FXMODEL_POMP_INK_TARE
- * and the twin overlay animations); fades when the kart is struck or after
- * 60 frames once ITEMFX_PUMP_HIT ends. */
+ * and the two animations); fades when the kart is struck (looked at from the
+ * 3rd frame on) or has lost ITEMFX_PUMP_HIT (from the 60th). */
 void Effect_PompInkDrip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1433,10 +1431,10 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* One of the twelve parts of the character "pop" model (ITEMMODEL_AT_DEMO_CUT10, joints
- * g_charaPopJointNames) flying off: the other joints are hidden, the part
- * keeps its offset from the model origin and is flung outward with a spin for
- * 55 frames. */
+/* One of the twelve parts of the character "pop" model
+ * (ITEMMODEL_AT_DEMO_CUT10, joints g_charaPopJointNames) flying off: the other
+ * joints are hidden, the part keeps its offset from the model origin and is
+ * flung outward with a spin for 55 frames. */
 void Item_CharaPop_Part_Update(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     switch (self->state) {
@@ -1498,20 +1496,22 @@ void Effect_CharaPop_SpawnParts(DrawEffect *self) {
     self->Free();
 }
 
-static const int celebDelay[17] = {1, 2, 3, 5, 7, 9, 13, 16, 18, 10, 10, 10, 10, 18, 27, 36, 47};
-static const int celebAnim[17] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1};
-static const int celebDuration[17] = {15, 15, 15, 15, 15, 15, 22, 24, 24, 15, 30, 30, 30, 30, 30, 30, 30};
-static const int celebX0[17] = {160, 187, 116, 134, 188, 169, 215, 102, 157, 147, 160, 171, 160, 189, 197, 148, 160};
-static const int celebX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147, 352, -50, 19, -4, 338, 380, 19};
-static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
-static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
+/* The 17 toon smoke pops: frames to wait, model (0 or 1: the _S one), frames it
+ * lasts, and where it starts and ends on a 320x240 screen. */
+static const int kToonSmokeDelay[17] = {1, 2, 3, 5, 7, 9, 13, 16, 18, 10, 10, 10, 10, 18, 27, 36, 47};
+static const int kToonSmokeModel[17] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1};
+static const int kToonSmokeDuration[17] = {15, 15, 15, 15, 15, 15, 22, 24, 24, 15, 30, 30, 30, 30, 30, 30, 30};
+static const int kToonSmokeX0[17] = {160, 187, 116, 134, 188, 169, 215, 102, 157, 147, 160, 171, 160, 189, 197, 148, 160};
+static const int kToonSmokeX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147, 352, -50, 19, -4, 338, 380, 19};
+static const int kToonSmokeY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
+static const int kToonSmokeY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
 /* Effect_ToonSmoke_Update's third state: the delay is over. */
 enum { TOONSMOKE_PUFF = 2 };
 
-/* Places the puff and works out its speed from the table. */
+/* Binds the puff's model. */
 static inline void StartToonSmoke(DrawEffect *self) {
-    if (celebAnim[self->variant] == 0) {
+    if (kToonSmokeModel[self->variant] == 0) {
         self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE);
     } else {
         self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S);
@@ -1520,24 +1520,23 @@ static inline void StartToonSmoke(DrawEffect *self) {
 
 /* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll
  * (DRAWFX_TOON_SMOKE): waits its delay, then grows, drifts from its start to
- * its end point and fades. Its per-pop tables are file statics, read from the
- * first static object of .rodata (the speed table) with addi+lwzx. The pop
+ * its end point and fades. The pop
  * number is the effect's variant and its countdown timers[0]. */
 void Effect_ToonSmoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         StartToonSmoke(self);
-        self->work.timers[0] = celebDelay[self->variant] - 1;
+        self->work.timers[0] = kToonSmokeDelay[self->variant] - 1;
         self->slot.alpha = 1.0f;
         self->scale = 0.2f;
         self->slot.visible = 0;
-        self->pos.x += 0.1f * ((float)celebX0[self->variant] - 160.0f);
-        self->pos.y += 0.1f * ((float)celebY0[self->variant] - 120.0f);
+        self->pos.x += 0.1f * ((float)kToonSmokeX0[self->variant] - 160.0f);
+        self->pos.y += 0.1f * ((float)kToonSmokeY0[self->variant] - 120.0f);
         self->pos.y += 10.0f;
         self->vel.x =
-            0.1f * ((float)(celebX1[self->variant] - celebX0[self->variant]) / (float)celebDuration[self->variant]);
+            0.1f * ((float)(kToonSmokeX1[self->variant] - kToonSmokeX0[self->variant]) / (float)kToonSmokeDuration[self->variant]);
         self->vel.y =
-            0.1f * ((float)(celebY1[self->variant] - celebY0[self->variant]) / (float)celebDuration[self->variant]);
+            0.1f * ((float)(kToonSmokeY1[self->variant] - kToonSmokeY0[self->variant]) / (float)kToonSmokeDuration[self->variant]);
         self->vel.z = 0.0f;
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
@@ -1545,17 +1544,17 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
             --self->work.timers[0];
         }
         if (!self->work.timers[0]) {
-            self->work.timers[0] = celebDuration[self->variant];
+            self->work.timers[0] = kToonSmokeDuration[self->variant];
             ++self->state;
         }
         break;
     case TOONSMOKE_PUFF:
         self->slot.visible = 1;
-        if ((int)(celebDuration[self->variant] - self->work.timers[0]) < 5) {
+        if ((int)(kToonSmokeDuration[self->variant] - self->work.timers[0]) < 5) {
             Float_StepUp(&self->scale, 0.2f, 1.0f);
         } else {
-            self->scale += (1.2f - 1.0f) / (float)(celebDuration[self->variant] - 5);
-            if (self->FadeStep(1.0f / (float)(celebDuration[self->variant] - 5))) {
+            self->scale += (1.2f - 1.0f) / (float)(kToonSmokeDuration[self->variant] - 5);
+            if (self->FadeStep(1.0f / (float)(kToonSmokeDuration[self->variant] - 5))) {
                 self->slot.alpha = 0.0f;
             }
         }
@@ -1572,6 +1571,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
     }
 }
 
+/* Replaces itself with 17 smoke effects, one of each variant. */
 void Effect_ToonSmoke_SpawnAll(DrawEffect *parent) {
     for (int i = 0; i < 17; ++i) {
         DrawEffect *child = DrawEffect_SpawnDirect(Effect_ToonSmoke_Update);
@@ -1592,9 +1592,12 @@ static inline void FillScreenBlack(ResCtrl &sheet) {
     sheet.SetColor(0);
 }
 
+/* Frames of Effect_FireMovie_Update; the fade to black starts in mid-movie. */
+enum { FIRE_MOVIE_FRAMES = 68, FIRE_MOVIE_START = 82, FIRE_MOVIE_FADE = 110, FIRE_MOVIE_END = 190 };
+
 /* Sprite resource ids of the fire movie, one per frame
  * (tpl2_c26_fire_mov_00.tpl .. _67.tpl, 320x240 each). */
-const int g_fireMovieFrames[68] = {
+const int g_fireMovieFrames[FIRE_MOVIE_FRAMES] = {
     2774, 2775, 2776, 2777, 2778, 2779, 2780, 2781,
     2782, 2783, 2784, 2785, 2786, 2787, 2788, 2789,
     2790, 2791, 2792, 2793, 2794, 2795, 2796, 2797,
@@ -1638,28 +1641,28 @@ void Effect_FireMovie_Update(DrawEffect *self)
     }
     case DRAWEFFECT_STATE_RUN: {
         self->work.timers[0]++;
-        int frame = self->work.timers[0] - 82;
+        int frame = self->work.timers[0] - FIRE_MOVIE_START;
         int ahead = frame + 2;
         int behind = frame - 1;
-        if (frame >= 0 && frame < 68) {
+        if (frame >= 0 && frame < FIRE_MOVIE_FRAMES) {
             SpriteLayer_SetResource(self->work.handle[0], g_fireMovieFrames[frame]);
             SpriteHandle_Show(self->work.handle[0]);
         } else {
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
-        if (ahead >= 0 && ahead < 68) {
+        if (ahead >= 0 && ahead < FIRE_MOVIE_FRAMES) {
             PreloadResource(g_fireMovieFrames[ahead]);
         }
-        if (behind >= 0 && behind < 68) {
+        if (behind >= 0 && behind < FIRE_MOVIE_FRAMES) {
             ReleaseResource(g_fireMovieFrames[behind]);
         }
-        if (self->work.timers[0] > 110) {
+        if (self->work.timers[0] > FIRE_MOVIE_FADE) {
             Float_StepUp(&self->work.fade.level, 0.1f, 1.0f);
             SpriteHandle_SetCornerAlpha(self->work.handle[1],
                                         (int)(255.0f * self->work.fade.level));
             SpriteHandle_Show(self->work.handle[1]);
         }
-        if (self->work.timers[0] > 190) {
+        if (self->work.timers[0] > FIRE_MOVIE_END) {
             SpriteHandle_Destroy(self->work.handle[0]);
             SpriteHandle_Destroy(self->work.handle[1]);
             self->Free();

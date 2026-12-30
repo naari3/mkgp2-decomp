@@ -17,8 +17,8 @@ enum { COINS_VIEW_UNLOCK = 4000 };
 struct CoinMilestone {
     int threshold;
     int type;
-    int param;
-    CoinMilestone(int threshold_, int type_, int param_) : threshold(threshold_), type(type_), param(param_) {}
+    int index; /* the n-th of its type: the row of the ticket or character table */
+    CoinMilestone(int threshold_, int type_, int index_) : threshold(threshold_), type(type_), index(index_) {}
 };
 
 extern "C" {

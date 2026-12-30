@@ -244,6 +244,50 @@ clEnemyRunInterface/clEnemyThinkBox, all of which change the object; the three
 `return; } else {` pairs (VsBonus_IsEnabled, clEnemyThinkBox's speed bonus,
 clFlowBtPlease::Update) are two-way returns, kept.
 
+## Copies left written out (lane 3 range, 12-30)
+
+`tools/helpers/repeated_runs.py`, `repeated_code.py copies` and `dup_bodies.py`
+over the files from 0x801D0000 on. Shared now: clEzTopForText's settings that
+wrap on decide (StepSetting), clMrrItem's pulse (Pulse). These change the
+object as a helper, each tried as a static inline (the target allocates other
+registers, same size):
+- FlowCardCheck.cpp: the loops over `grp` (AdvanceAnim, Draw, SAFE_DELETE),
+  five pages each; also as a template on the count.
+- CardReward.cpp: MakeShuffledItems's shuffle as a call of Shuffle.
+- clEnemyRunInterface.cpp: Update's speed approach as AccelInterpolate or as
+  an ApproachSpeed step.
+Not tried, because the copies are whole small functions of different classes
+(clMnHandleTask/clMnPedalSprTask::Close, clNoDisp/clNameDisp::Start, the
+Yes/No pairs of the card menus) or big state machines of two classes
+(DigitPanel::Update and clRecDisp::Update). AreaIndexV/SpawnArea,
+FindFirst/FindLast and LookupWide/wchar_to_card_char are separate functions in
+the target.
+
+## Long functions split into named steps (lane 1 range, 12-30)
+
+Taken (the object stays the same): clTestMode::StepCameraOffset
+(CameraTest_Page), ApplySoundSettings (SpeakerTest_Page), DrawClearLine
+(BackupMemoryInitialize_Page, three copies); clCarObject::PlaceDriver
+(PerFrameStep), StepAirTime and PlayTireSound (Tick), StepHitCooldowns and
+HoldForDamage (MainUpdate); Coin::CountForOwner and AgeSparks
+(CoinSystem_UpdateAll); Race_DrawHud (RaceFrame.h, clGameBattle::Draw).
+Not taken, because main.dol changes:
+
+- clTestMode: the V/H POSITION lines of CameraTest_Page as one inline build
+  96 bytes longer; the closing window line of CloseSetting_Page as an inline,
+  given (y, hour, minute) or (y, day), changes the function.
+- car.cpp: the wall bump of PerFrameStep builds 96 bytes longer as an inline
+  member; the post-effect scroll of Tick, the turn upright of MainUpdate
+  (CAR_EFFECT_NONE) and the left/right flinch of Collide change the function.
+- CoinSystem_UpdateAll: the spark spawn of COIN_COLLECT, with or without the
+  ageing loop, changes the function; the homing and drop cases share the
+  function's float locals and stay written out, with a note each.
+- clGameSingle::Draw keeps its HUD block: through Race_DrawHud with player 0
+  it changes. WarpDashMgr's two zone loaders as one inline build 160 bytes
+  shorter.
+
+clGame.cpp stays one file (one original unit); headings now mark its parts.
+
 ## Kinds of odd code left (lane 1, 12-29)
 
 From reading 60 functions picked at random across src/game (spread over
@@ -500,6 +544,36 @@ in Item.cpp (Item_OrbitAnchorKart) and KartItem.cpp (ItemHandler_Star): any
 `return (int)self;`).
 
 
+## Marks tried again after bitpack_init (12-30)
+
+bitpack_init matched once an inline took `&self->schema[i]`. The same idea,
+an inline whose parameter becomes the user variable, does not help these:
+
+- TextRenderer::Draw (`draw.text` / `draw.layer`): accessors by value, by
+  reference and by pointer for the glyph, block inlines for drawing and
+  advancing, 900 random mixes of declaration order, types and loop form: 25
+  lines, only registers (24 with a `short` layer, which adds an extsh). The
+  whole body as an inline taking text and layer: 90 and more.
+- clEzNamCam2::TickCountdown (`voiceTime`): 50 helpers around the decrement
+  and the digit placement. When `--timer` itself is the argument, also in a
+  helper that takes the timer or the scene, every register is right and only
+  the reload is missing (5 lines); with the reload it is 45.
+- DrawEffectKartFx shield loop: see the comment there (2 lines, order only).
+- KartMovement::CollisionUpdate (`fabsf(vx / vz)`): formclimb.py over the
+  velocity turned by TransformCorner or Matrix44::TransformPoint, 12 unused
+  values from the old velocity, their place and type, a copy of the old
+  velocity and the angle's form, 1054 forms: 16 (formclimb's count, two for a
+  changed line) at best, registers only, and still with the fabsf quotient.
+- The four goto marks: the paid block written in place ends up in the middle
+  of the function, the original has it behind the return. No choice of
+  wording moves it, so there is nothing for formclimb to search. The same
+  goes for the unrolled calls (a loop with a call is never unrolled) and the
+  stand-in classes.
+- clFlowBtPlease `rankingMirrorX`: the [8][2] form is still 8 lines off at
+  best (row and entry getters: 10 and 26), so the mark stays. The flat index
+  is now `CourseIndex` (CourseUiTables.h), shared with
+  Course_GetRecordCursorX.
+
 ## Shared steps in the item, effect, menu and challenge files (12-30)
 
 `extract_blocks.py find` over every function of 45 lines or more in these
@@ -525,3 +599,29 @@ tried and does not keep the object, so try it again only in a new form:
   own position and velocity, `FlyFreeFor`) in 30 item files: as a helper the
   two Vec copies for the call change places on the stack (20 or more lines
   everywhere, ten forms tried).
+
+### Lane 2's range (0x80140000-0x801D0000 and the card files), 12-30
+
+`inline_calls.py` (also `--own`) and `repeated_shapes.py [--across] 5` over
+the range: DrawSprite, Timers_Start, DK_TickRandomCall (mapeffect.cpp) and
+FindCloseChasers (RaceVoice.cpp) are calls now. Repeats kept as they are,
+because a helper changes the object:
+
+- clCSSceneAttract.cpp the logo draw of clCSPartsNintendo and clCSPartsNamco
+  (`Logo_Draw`): the three Vec initialisers and the two matrices take other
+  stack slots (13 to 26 lines, also with the matrices passed in).
+- RaceVoice.cpp: in RaceVoice_Update the call-state block after
+  VoiceEvent_PushRace, in RaceVoice_OnItemHitKart the calls once the named
+  target is hit, in RaceVoice_CheckGoalTrigger the Z166 call with three
+  endings. Each helper stays an out-of-line function (the caller is past the
+  inliner's size limit), 96 to 387 lines.
+- FlowCardCheck.cpp clFlowCCCharaItem::SetPageCharaGroup as a call of
+  SetCharaGroupForPlayer or SetCharaGroup: 75 and 87 lines in Select.
+- Not tried, each needs a different return or member set: Sprite.cpp the
+  layer collection of two draws (`return;` against `return 0;`), the two
+  clCSSceneAttract constructors' field resets, Sci2CardRW.cpp the start of
+  the two card face line builders, the paired arrow and timer runs in
+  clFlowChara.cpp and clCSSceneAccolade.cpp.
+
+Comments: the 19 functions of 40 lines or more without one (all
+constructors) have one now.

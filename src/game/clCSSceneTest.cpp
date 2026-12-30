@@ -444,6 +444,8 @@ void clCSSceneTest::Destroy() {
     delete this;
 }
 
+/* A test scene of kind id: a result screen (GP, TA, challenge with value
+ * cups set as cleared) or a sprite test panel. */
 clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
     SpriteHandle_ResetAll();
     active = 0;

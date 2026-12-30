@@ -165,34 +165,34 @@ inline JumpGauge::JumpGauge() {
 }
 
 inline LandingGrid::~LandingGrid() {
-    delete markers[0];
-    delete markers[1];
+    delete models[0];
+    delete models[1];
 }
 
-/* The two marker models and 15 empty cells, 5 to a row. */
+/* The coin and spark models and 15 empty places, 5 to a row. */
 inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, const float *xs, const float *ys) {
-    markers[0] = 0;
+    models[0] = 0;
     next = 0;
     pending = 0;
     delay = 0;
     spin = 0.0f;
-    sparkle = 0;
-    markers[0] = new clCSModel(m0, 1);
-    markers[0]->SetScreenScale(0.0f, 1.0f);
-    markers[0]->SetScale(0.015f, 0.015f, 0.015f);
-    markers[0]->SetPos(pos->x, pos->y, pos->z);
-    markers[1] = new clCSModel(m1, 1);
-    markers[1]->SetScreenScale(0.0f, 1.0f);
-    markers[1]->SetScale(0.015f, 0.015f, 0.015f);
-    markers[1]->SetPos(pos->x, pos->y, pos->z);
+    sparkRnd = 0;
+    models[0] = new clCSModel(m0, 1);
+    models[0]->SetScreenScale(0.0f, 1.0f);
+    models[0]->SetScale(0.015f, 0.015f, 0.015f);
+    models[0]->SetPos(pos->x, pos->y, pos->z);
+    models[1] = new clCSModel(m1, 1);
+    models[1]->SetScreenScale(0.0f, 1.0f);
+    models[1]->SetScale(0.015f, 0.015f, 0.015f);
+    models[1]->SetPos(pos->x, pos->y, pos->z);
     for (int i = 0; i < 15; i++) {
-        cells[i].x = cells2[i].x = xs[i % 5];
-        cells[i].y = cells2[i].y = ys[i / 5];
-        cells[i].rot = cells2[i].rot = 0.0f;
-        cells[i].alpha = cells2[i].alpha = 0.0f;
-        cells[i].frame = cells2[i].frame = 0;
-        cells[i].visible = cells2[i].visible = 0;
-        for (int k = 0; k < 5; k++) cells[i].slots[k].age = cells2[i].slots[k].age = -1;
+        rising[i].x = settled[i].x = xs[i % 5];
+        rising[i].y = settled[i].y = ys[i / 5];
+        rising[i].rot = settled[i].rot = 0.0f;
+        rising[i].alpha = settled[i].alpha = 0.0f;
+        rising[i].frame = settled[i].frame = 0;
+        rising[i].visible = settled[i].visible = 0;
+        for (int k = 0; k < 5; k++) rising[i].sparks[k].age = settled[i].sparks[k].age = -1;
     }
 }
 
@@ -440,7 +440,7 @@ void JumpGauge::Update(clCarObject *car) {
     }
 }
 
-inline void GridSlot::Tick(float rise) {
+inline void CoinSpark::Tick(float rise) {
     if (age >= 0) {
         y += rise;
         if (++age >= 10) {
@@ -449,47 +449,48 @@ inline void GridSlot::Tick(float rise) {
     }
 }
 
-/* The coins won: one more cell appears every 10 frames (with a sound) while
- * pending > 0, sparkles and then turns into a spinning coin. Only when card
- * play is available. */
+/* The coins won: every 10 frames, while pending > 0, one more coin starts to
+ * rise (with a sound), leaving a spark every 4 frames. It is gone after 40
+ * frames; from frame 50 on the settled coin fades in at its place. Only when
+ * card play is available. */
 void LandingGrid::Update() {
     if (IsCardPlayAvailable()) {
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 5; j++) {
-                cells[i].slots[j].Tick(0.3f);
+                rising[i].sparks[j].Tick(0.3f);
             }
-            if (cells[i].visible > 0) {
-                cells[i].y -= 0.5f * LUTTrig_SinDeg(2.25f * cells[i].frame);
-                cells[i].rot += 10.0f;
-                cells[i].alpha = 1.0f - cells[i].frame / 40.0f;
-                if ((cells[i].frame & 3) == 0) {
+            if (rising[i].visible > 0) {
+                rising[i].y -= 0.5f * LUTTrig_SinDeg(2.25f * rising[i].frame);
+                rising[i].rot += 10.0f;
+                rising[i].alpha = 1.0f - rising[i].frame / 40.0f;
+                if ((rising[i].frame & 3) == 0) {
                     for (int j = 0; j < 5; j++) {
-                        if (cells[i].slots[j].age < 0) {
-                            cells[i].slots[j].age = 0;
-                            cells[i].slots[j].x =
-                                10.0f * LUT_Sin12Bit(360.0f * g_randTable64[sparkle]) + cells[i].x;
-                            cells[i].slots[j].y =
-                                5.0f * LUT_Sin12Bit(360.0f * g_randTable64[sparkle]) + cells[i].y;
-                            StepRand64(sparkle);
+                        if (rising[i].sparks[j].age < 0) {
+                            rising[i].sparks[j].age = 0;
+                            rising[i].sparks[j].x =
+                                10.0f * LUT_Sin12Bit(360.0f * g_randTable64[sparkRnd]) + rising[i].x;
+                            rising[i].sparks[j].y =
+                                5.0f * LUT_Sin12Bit(360.0f * g_randTable64[sparkRnd]) + rising[i].y;
+                            StepRand64(sparkRnd);
                             break;
                         }
                     }
                 }
-                if (cells[i].frame >= 50) {
-                    cells2[i].visible = 1;
-                    cells[i].visible = 0;
+                if (rising[i].frame >= 50) {
+                    settled[i].visible = 1;
+                    rising[i].visible = 0;
                 }
-                if (cells[i].frame < 300) {
-                    cells[i].frame++;
+                if (rising[i].frame < 300) {
+                    rising[i].frame++;
                 }
             }
-            if (cells2[i].visible > 0) {
-                if (cells2[i].frame < 40) {
-                    cells2[i].alpha = cells2[i].frame / 40.0f;
+            if (settled[i].visible > 0) {
+                if (settled[i].frame < 40) {
+                    settled[i].alpha = settled[i].frame / 40.0f;
                 }
-                cells2[i].rot = spin;
-                if (cells2[i].frame < 300) {
-                    cells2[i].frame++;
+                settled[i].rot = spin;
+                if (settled[i].frame < 300) {
+                    settled[i].frame++;
                 }
             }
         }
@@ -498,7 +499,7 @@ void LandingGrid::Update() {
             spin -= 360.0f;
         }
         if (pending > 0 && delay <= 0) {
-            cells[next].visible = 1;
+            rising[next].visible = 1;
             next++;
             pending--;
             delay = 10;
@@ -624,13 +625,13 @@ inline void clCGameDN::ShowResult() {
     int ok = MiniGame_GetTargetDistance();
     ok = distance >= (float)ok;
     if (reached) {
-        hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
+        hud->ShowChallengeResult(1, RecordResult(1, ok), (int)distance);
         car->GetDriver()->ResetOnGoal();
     } else {
-        hud->ShowChallengeResult(0, CalcResultText(0, ok), (int)distance);
+        hud->ShowChallengeResult(0, RecordResult(0, ok), (int)distance);
         car->GetDriver()->ResetOnTimeout();
     }
-    SaveResult(coinCount, reached);
+    PlayResultSounds(coinCount, reached);
     timer->Exit();
     scene->SetMode(CAMERA_ORBIT);
     g_lakituStartAnimDone = 0;
@@ -638,7 +639,8 @@ inline void clCGameDN::ShowResult() {
 
 /* The mode's frame. The time limit runs only until the flight and runs slow
  * during a hop. After the end: the result and coins are shown and saved, and
- * the mode returns the next scene once the result overlay is done (-2 until then). */
+ * the mode returns the next scene once the result overlay is done (-2 until
+ * then). */
 int clCGameDN::Update() {
     Vec eye, interest;
 
@@ -687,32 +689,32 @@ struct TransitionEffect;
 class clItemBoxManager;
 class clDrawManager;
 
-/* Draws the marker and the trail that fades behind it. */
-inline void LandingGrid::DrawDigit(GridCell *cells) {
-    GridCell *part = cells;
-    markers[0]->SetScreenPos(part->x, cells->y);
-    markers[0]->SetRotationY(MTXDegToRad(part->rot));
-    markers[0]->SetAlpha(part->alpha);
-    markers[0]->Draw();
+/* Draws a coin and its sparks, which fade over their 10 frames. */
+inline void LandingGrid::DrawCoin(GridCoin *coin) {
+    GridCoin *part = coin;
+    models[0]->SetScreenPos(part->x, coin->y);
+    models[0]->SetRotationY(MTXDegToRad(part->rot));
+    models[0]->SetAlpha(part->alpha);
+    models[0]->Draw();
     for (int i = 0; i < 5; i++) {
-        GridSlot *t = &part->slots[i];
+        CoinSpark *t = &part->sparks[i];
         if (t->age >= 0) {
-            markers[1]->SetScreenPos(t->x, t->y);
-            markers[1]->SetAlpha(1.0f - (float)t->age / 10.0f);
-            markers[1]->Draw();
+            models[1]->SetScreenPos(t->x, t->y);
+            models[1]->SetAlpha(1.0f - (float)t->age / 10.0f);
+            models[1]->Draw();
         }
     }
 }
 
-/* The visible digits of both rows, on cabinets with cards. */
+/* The rising and the settled coins, on cabinets with cards. */
 inline void LandingGrid::Draw() {
     if (IsCardPlayAvailable()) {
         for (int i = 0; i < 15; i++) {
-            if (cells[i].visible) {
-                DrawDigit(&cells[i]);
+            if (rising[i].visible) {
+                DrawCoin(&rising[i]);
             }
-            if (cells2[i].visible) {
-                DrawDigit(&cells2[i]);
+            if (settled[i].visible) {
+                DrawCoin(&settled[i]);
             }
         }
     }
@@ -738,6 +740,7 @@ void clCGameDN::Draw() {
 
 /* Per-frame physics, gameplay state machine and landing prediction. */
 
+/* To 0 up to 360 degrees. */
 static float WrapAngle(float a) {
     while (a >= 360.0f) {
         a -= 360.0f;
@@ -999,11 +1002,11 @@ static float DistXZ(const Vec *from, const Vec *to) {
     return sqrtf((from->x - to->x) * (from->x - to->x) + (from->z - to->z) * (from->z - to->z));
 }
 
-/* Expanded in both places of UpdateGameplay that call it; the
- * stand-alone copy is still emitted (it numbers the sqrt doubles, 3.6f and 100.0f
- * in the float pool before the caller's 6.0f) and dropped by the linker.
- * Adds this frame's ground distance (3.6 / 100 per unit) and pays the next
- * coin step of the table once it is reached; 1 when it did. */
+/* Expanded in both places of UpdateGameplay that call it; the stand-alone copy
+ * is still emitted (it numbers the sqrt doubles, 3.6f and 100.0f in the float
+ * pool before the caller's 6.0f) and dropped by the linker. Adds this frame's
+ * ground distance (3.6 / 100 per unit) and pays the next coin step of the table
+ * once it is reached; 1 when it did. */
 unsigned char clCGameDN::AddDistance() {
     float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos;

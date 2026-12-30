@@ -34,6 +34,7 @@ void UiSE_Backspace(void) { SoundMgr_Play(SE_NAME_BACKSPACE); }
 /* The entered card name is not allowed. */
 void UiSE_NameRejected(void) { SoundMgr_Play(SE_NAME_REJECTED); }
 
+/* The time warning sound at 180, 120 and 60; nothing at other values. */
 void UiSE_CountdownTick(int time) {
     if (time == 180 || time == 120 || time == 60) {
         SoundMgr_Play(SE_TIME_WARNING);

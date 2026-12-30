@@ -83,6 +83,7 @@
 #include "game/InputMgr.h"
 #include "game/types/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
+#include "game/CoinMilestone.h"
 #include "game/CoinSystem.h"
 #include "game/clDrawManager.h"
 #include "sysdolphin/baselib/state.h"
@@ -180,7 +181,7 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("light", heap);
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_raceLight);
     Frame_SetHook(0, camera);
-    g_raceCamera = camera;
+    g_raceShadow = camera;
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
     ProcessSystemTick("OK shadow!");
     GetRaceContextPtr()->ClearSlots();
@@ -379,7 +380,7 @@ clGameSingle::~clGameSingle() {
  * the round recorded on the card and the finish camera; a second after the
  * goal the scene moves on. */
 inline void clGameSingle::StepLapOrGoal() {
-    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == RACERESULT_RUNNING) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) {
                 g_carObjects[0]->ToggleFirstPersonView();
@@ -490,6 +491,8 @@ int clGameSingle::Update() {
 
         accel = QuantizeInput(pad->GetAccelerator());
         brake = QuantizeInput(pad->GetBrake());
+        /* Below 150cc, both pedals left up for 4 s after the start give full
+         * throttle until one is pressed again. */
         if (g_ccClass != CCCLASS_150) {
             if (!IsRaceStarted()) {
                 g_prevFrameTimestampLo = (unsigned int)now;
@@ -523,7 +526,7 @@ int clGameSingle::Update() {
     g_carObjects[0]->ApplyInput(steer, accel, brake, started);
     g_carObjects[0]->FrameUpdate(held);
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, accel);
-    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= COINS_VIEW_UNLOCK) {
         g_carObjects[0]->ToggleFirstPersonView();
     }
     ai->Update();

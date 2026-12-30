@@ -95,4 +95,4 @@ short Round_GetLabelAnimId(int round) { return g_roundLabelAnimIds[round]; }
  * even rounds and selections are the first, odd ones the second. */
 short Course_GetNameSprite(int cup, int round) { return g_courseNameSprites[cup - 1][round % 2]; }
 
-float Course_GetRecordCursorX(int cup, int longRound) { return g_courseRecordCursorX[(cup - 1) * 2 + longRound]; }
+float Course_GetRecordCursorX(int cup, int longRound) { return g_courseRecordCursorX[CourseIndex(cup, longRound)]; }

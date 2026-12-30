@@ -9,7 +9,7 @@ struct KartDriver;
 struct JyugemuReverseFlag {
     clNormal3D *model;
     KartDriver *driver;
-    unsigned char state;
+    unsigned char shown; /* the sign is down: 180 frames of driving the wrong way */
     int timer;
     float phase;
 

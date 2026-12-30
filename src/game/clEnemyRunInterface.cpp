@@ -66,6 +66,9 @@ float g_enemyPushLimit = Tuned(833.3334f);
 float g_enemyType2SteerGain = DegToRad(5.0f);
 }
 
+/* A computer kart's driving state, standing on the ground at kart's start
+ * position and facing the course's start yaw. A character out of 0..9
+ * counts as 0. */
 clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,int kart,int pathIndex,int character) {
     path.reset(new PathFollower(owner,kart));
     this->owner = owner;
@@ -854,6 +857,12 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     this->push.Scale(scale);
 }
 
+/* Puts the kart on the ground: the four corners, turned by yaw, are dropped
+ * onto the terrain (a deeper probe when the first misses, 0 when both do),
+ * and the orientation is rebuilt from them. A spinning kart keeps its own
+ * lift and fall until it comes down to the ground, then is grounded with a
+ * 20-frame collision pause; otherwise the kart falls by 0.12 a frame and
+ * lands on the ground, or is marked airborne while above it. */
 void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, float yaw) {
     airborne = 0;
     unsigned char wasAirborne = spinning;

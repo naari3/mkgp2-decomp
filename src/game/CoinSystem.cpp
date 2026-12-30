@@ -217,12 +217,6 @@ inline void Coin::StartHoming() {
     }
 }
 
-/* One frame of the course's coins. First each kart (with fewer than 99
- * coins) picks up the idle coins within 24 units, or within 240 units with
- * the coin magnet bit set, which sends them homing instead. Then every coin
- * steps its state: waiting to respawn (at most one coin starts rising every
- * 5 frames), rising for 30 frames, bobbing while idle, flying to its owner
- * when collected, and the dropped coins' wait and fall. */
 /* Back in its row after the respawn wait, one coin every 5 frames. */
 inline void Coin::WaitRespawn() {
     if (timer > 0.0f) {
@@ -262,11 +256,51 @@ inline void Coin::Rise() {
     }
 }
 
+/* The collected coin counts for its kart (a Mario coin also for the round
+ * result of a local player, and a pending challenge bonus turns it into
+ * one), with the coin sound for a local player. */
+inline void Coin::CountForOwner() {
+    if (mode == COIN_KIND_MARIO) {
+        g_coinsCollectedBySlot[owner->slot]++;
+        if (owner->localPlayer == 1 && !g_raceEnded) {
+            RoundResult_GetInstance()->coins++;
+        }
+    }
+    count = owner->coins;
+    owner->coins++;
+    VoiceSystem_CountCoinStreak();
+    if (g_coinChallengeBonusPending[0] == 1) {
+        g_coinChallengeBonusPending[0] = 0;
+        mode = COIN_KIND_MARIO;
+    }
+    if (owner->localPlayer == 1) {
+        if (mode == COIN_KIND_MARIO) {
+            SoundMgr_Restart(SE_MARIO_COIN);
+        } else {
+            SoundMgr_Restart(SE_COIN);
+        }
+    }
+}
+
+/* The sparks of a coin being collected: each live one falls 2 a frame and
+ * dies after 10. */
+inline void Coin::AgeSparks() {
+    for (int i = 0; i < COIN_SPARKS; i++) {
+        if (sparks[i].life >= 0.0f) {
+            sparks[i].offset.y -= 2.0f;
+            if ((sparks[i].life += 1.0f) > 10.0f) {
+                sparks[i].life = -1.0f;
+            }
+        }
+    }
+}
+
 /* One frame of the course coins. Each race kart with fewer than 99 coins
  * picks up the idle coins within 24 units (240 with the magnet, which makes
  * them home in); then every coin takes its state's step: the respawn wait,
  * rising, the idle bob, collecting (counts the coin, plays its sound, rises
- * over the kart with sparkles), homing and dropping. */
+ * over the kart with sparkles), homing and dropping (at most one coin
+ * starts rising every 5 frames, and rises for 30). */
 void CoinSystem_UpdateAll() {
     Coin *c;
     /* a is shared by the pickup loop (the range) and the switch cases (a
@@ -296,7 +330,7 @@ void CoinSystem_UpdateAll() {
             toKart.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
             /* Through the getter the pointer stays a late temp, so the
-             * sparkle pointer in case 3 reuses its saved register. */
+             * sparkle pointer in the COIN_COLLECT case reuses its saved register. */
             ItemEffectBus *flags = kart->GetItemBus();
             if (flags->HasFlag(ITEMFX_MAGNET)) {
                 a = 57600.0f;
@@ -336,6 +370,7 @@ void CoinSystem_UpdateAll() {
             c->Rise();
             break;
         case COIN_IDLE:
+            /* The idle bob and sway, a 240-frame cycle. */
             b = c->timer / 240.0f;
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * b);
             c->WrapSpin();
@@ -346,40 +381,14 @@ void CoinSystem_UpdateAll() {
             break;
         case COIN_COLLECT:
             if (c->timer == 0.0f) {
-                if (c->mode == COIN_KIND_MARIO) {
-                    g_coinsCollectedBySlot[c->owner->slot]++;
-                    if (c->owner->localPlayer == 1 && !g_raceEnded) {
-                        RoundResult_GetInstance()->coins++;
-                    }
-                }
-                c->count = c->owner->coins;
-                c->owner->coins++;
-                VoiceSystem_CountCoinStreak();
-                if (g_coinChallengeBonusPending[0] == 1) {
-                    g_coinChallengeBonusPending[0] = 0;
-                    c->mode = COIN_KIND_MARIO;
-                }
-                if (c->owner->localPlayer == 1) {
-                    if (c->mode == COIN_KIND_MARIO) {
-                        SoundMgr_Restart(SE_MARIO_COIN);
-                    } else {
-                        SoundMgr_Restart(SE_COIN);
-                    }
-                }
+                c->CountForOwner();
             }
             b = c->timer / 20.0f;
             c->cur.x = c->owner->GetKartRootMtx()[0][3];
             c->cur.y = 20.0f * b + (10.0f + c->owner->GetKartRootMtx()[1][3]);
             c->cur.z = c->owner->GetKartRootMtx()[2][3];
             c->scale = 1.0f - b;
-            for (int i = 0; i < COIN_SPARKS; i++) {
-                if (c->sparks[i].life >= 0.0f) {
-                    c->sparks[i].offset.y -= 2.0f;
-                    if ((c->sparks[i].life += 1.0f) > 10.0f) {
-                        c->sparks[i].life = -1.0f;
-                    }
-                }
-            }
+            c->AgeSparks();
             if (((int)c->timer & 3) == 0) {
                 for (int i = 0; i < COIN_SPARKS; i++) {
                     if (c->sparks[i].life < 0.0f) {
@@ -402,6 +411,8 @@ void CoinSystem_UpdateAll() {
             }
             break;
         case COIN_HOMING: {
+            /* Pulled by the magnet: flies towards where the kart will be in
+             * 60 frames, faster as it goes, and is collected within 24. */
             c->StartHoming();
             c->spin += DEG_TO_RAD(15.0f);
             c->WrapSpin();
@@ -431,6 +442,9 @@ void CoinSystem_UpdateAll() {
             break;
         case COIN_DROP:
         case COIN_DROP_2: {
+            /* A coin the kart lost: thrown out from the kart (the view
+             * direction turned by the coin's angle) and up in an arc for 20
+             * frames, shrinking after 10, then it waits to respawn. */
             float t = c->timer / 20.0f;
             KartDriver_ReadPosition(c->owner, &c->cur);
             if (GetCourseScene3D() != 0) {
@@ -470,6 +484,7 @@ void CoinSystem_UpdateAll() {
             }
         } break;
         case COIN_HOMING_NEAR: {
+            /* As COIN_HOMING over a 30-frame lead, collected within 15. */
             c->StartHoming();
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * (c->timer / 40.0f));
             c->WrapSpin();

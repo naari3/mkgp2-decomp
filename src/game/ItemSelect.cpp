@@ -86,6 +86,7 @@ void ItemSelect::Reset(unsigned char newValue) {
     isPlayer = newValue;
 }
 
+/* Puts the item in the first empty slot. Returns 0 when all are taken. */
 int ItemSelect::AddSlotItem(int itemId, int uses) {
     for (int i = 0; i < ItemSelect_SlotCount() + 1; i++) {
         if (slots[i].itemId == 0) {
@@ -236,6 +237,8 @@ inline void ItemSelect::GiveItem(clCarObject *car, int item) {
     PutGivenItem(item);
 }
 
+/* Uses the slot's item if it has uses left and the car can use it, and starts
+ * the cooldown of 30. Returns whether it was used. */
 inline unsigned char ItemSelect::UseItem(clCarObject *car, int slot, float value) {
     if (slots[slot].uses <= 0) {
         return 0;

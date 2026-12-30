@@ -127,9 +127,11 @@ void KartVisual::TriggerShadowArea() {
 }
 
 /* Shows the item's effect on the kart: the giant mushroom's scale-up, or a
- * KartVisualState (KARTVIS_HEAVY and KARTVIS_INVISIBLE, the heavy and
- * invisible mushrooms', in the secondary state). restart 1 starts the
- * state's frame count again. */
+ * KartVisualState (KARTVIS_SLIPPERY, KARTVIS_POWER_GLOW or
+ * KARTVIS_WHITE_GLOW; the heavy and invisible mushrooms' KARTVIS_HEAVY and
+ * KARTVIS_INVISIBLE in the secondary state, counted in
+ * g_kartVisualSecondaryCount). restart 1 starts the state's frame count
+ * again. */
 void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     ItemVisualChange change = item == primaryItem ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;

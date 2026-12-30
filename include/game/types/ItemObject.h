@@ -7,7 +7,7 @@
 #include "game/types/SpriteSlot.h"
 #include "game/types/Vec.h"
 
-struct PakkunFlowerReturnState {
+struct PakkunFlowerHunt {
     unsigned char state;
     unsigned char step;
 };
@@ -81,7 +81,7 @@ struct ItemObject {
         unsigned char work[0x100];
         ItemWorkCommon common;
         PakkunFlowerWork pakkunFlower;
-        struct PakkunFlowerReturnState flowerReturn;  /* hand part of the pakkun flower, ITEM_PAKKUN_FLOWER_HIT */
+        struct PakkunFlowerHunt flowerHunt;  /* head of the pakkun flower, ITEM_PAKKUN_FLOWER_HIT */
         struct {
             unsigned char pad_00[0x20];
             float radiusScale;  /* scales both ends of the kart collision cone */
@@ -267,8 +267,8 @@ enum ItemCollisionResult {
 };
 
 /* ItemObject::mode in ITEM_STATE_REACT: what the item reacts to, set with
- * ItemObject::React by the item's own active tick. The same value means the same
- * cause in every item; what each item does then is its own. */
+ * ItemObject::React by the item's own active tick. The same value means the
+ * same cause in every item; what each item does then is its own. */
 enum ItemReaction {
     ITEM_REACT_HIT_KART = 0, /* ITEMCOLL_HIT, often ITEMCOLL_BLOCKED too */
     ITEM_REACT_BLOCKED = 1,  /* ITEMCOLL_BLOCKED */
@@ -320,8 +320,9 @@ enum ItemHandStep {
     ITEM_STEP_LET_GO = 1
 };
 
-/* The steps of an item bouncing off the kart it hit (ItemObject::PrepareHitRebound
- * at step 0): it slides off along the hit, then fades out. */
+/* The steps of an item bouncing off the kart it hit
+ * (ItemObject::PrepareHitRebound at step 0): it slides off along the hit, then
+ * fades out. */
 enum ItemReboundStep {
     ITEM_REBOUND_SLIDE = 1,
     ITEM_REBOUND_FADE = 2

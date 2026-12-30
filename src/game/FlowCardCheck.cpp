@@ -253,6 +253,9 @@ static inline void PlaceItemTexts(TextManager *(&text)[8], const Vec2 (&pos)[8])
     text[7]->SetPos(pos[7].x, pos[7].y);
 }
 
+/* Page 1/8 of the card check (basic data): the camera and live settings
+ * from the card, the name, plays left, coins and title, and the
+ * pedal/handle prompt. */
 clFlowCCDate::clFlowCCDate() : camera(1), live(1), brakeLatched(0), flashTimer(0), indicator(0) {
     int i;
     indicator = new SpritePairOwner(SPR_ANI_PEDAL_B, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_SELECT, RES_JOU_CAPTION_SELECT, 6);

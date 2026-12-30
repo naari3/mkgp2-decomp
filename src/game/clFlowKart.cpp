@@ -38,15 +38,12 @@
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/types/teSingleton.h"
-#include "game/sprite/OptionalSprite.h"
 #include "game/KeepWithin.h"
 /* .rodata 0x8039E508..0x8039E9F8 */
 /* The shared tables come first. */
 static const Vec s_position = { 10.0f, -5.5f, 3.0f };
 
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 inline void clFlowKart::ApplyInput(clMenuInput *state) { selection += state->dir; }
-struct FKParams { int v[5]; };
 
 signed char g_kartSelectStatTable[3][CHARA_COUNT][3] = {
     { /* level 0 */

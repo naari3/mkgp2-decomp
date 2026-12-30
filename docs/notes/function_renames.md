@@ -5583,3 +5583,51 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `clFlowCup`, `clCGameKP/DK/MR/WC`, `RIRival`, `clPlayCamera`.
 - 2026-12-30 lane 2: `PlayerData_ResolveUnlockedIdByIndex(pd, idx)` -> `PlayerData::ResolveUnlockedIdByIndex(idx)` (ResolveUnlockedIdByIndex__10PlayerDataFi), `PlayerData_HasReachedRound(pd, cc, cup, round)` -> `PlayerData::HasReachedRound(cc, cup, round)` (HasReachedRound__10PlayerDataFiii); callers in 12 files write `pd->...`. mkgp2-pc: port/patches/src/game/clFlowItem.cpp.patch has `PlayerData_ResolveUnlockedIdByIndex(&g_playerData, slots[n].item)` as context (now `g_playerData.ResolveUnlockedIdByIndex(slots[n].item)`).
 - 2026-12-30 lane 2: `Sci2Card_bss_805AC5F0` -> `g_cardRwUnused` (Sci2CardRW.cpp, 16 bytes of .bss nothing uses). New header include/game/clAttract.h declares clAttract_Create; g_flowTitleActive is declared in PCBCheck.h, clCSPartsGoal_Load and clCSPartsResultRank_Preload in their class headers.
+- 2026-12-30 fakematch thread: `clEFacePolyEffect::UpdBounce` -> `UpdFlip` (0x8022EB30, a somersault) and `UpdSlide` ->
+  `UpdDrawing` (0x8022D210, the pen or pencil draws on the face); members `mode` -> `pen`, `anim` -> `picture` with
+  `enum FacePicture`. `KartDriver::stageLength` -> `attackSide` (which side the hammer, punch and tongue strike to).
+  `ItemSelectChildSprite`: `phase` -> `blink`, `fade` -> `grow` (added to the scale, not an alpha), `countdown` ->
+  `growStep`. `LandingGrid` (clCGameDN): `cells`/`cells2` -> `rising`/`settled`, `markers` -> `models`, `GridCell` ->
+  `GridCoin`, `GridSlot` -> `CoinSpark`, `DrawDigit` -> `DrawCoin`.
+- 2026-12-30 (fable thread), challenge games and race camera re-read: `g_raceCamera` -> `g_raceShadow` (it is the
+  `clShadow` of the race). `clCGame::SaveResult` -> `PlayResultSounds` (saves nothing), `clCGame::CalcResultText` ->
+  `RecordResult` (records the result on the card). `clPlayCamera`: `IsRenderReady` -> `IsIntroPlaying`,
+  `BeginBoostScale` -> `BeginPullBack`, `BeginFadeCleanup` -> `BeginReturn`, `SetTargetSaturation` ->
+  `SetTargetSpeedPull`; members `saturation` -> `speedPull`, `introFade` -> `introLeft`, `courseCamWeight` ->
+  `blackAlpha`. Data: `g_biribiriGlowYOffset` -> `g_biribiriUfoYOffset`, `g_miniGameCoinStepsA/B/C/D<n>` ->
+  `g_miniGameCoinStepsMR/WC/PC/DN<n>`. Members: clCGameMR `slots` -> `figures`, `state` -> `resultFrame`, `bgmOn` ->
+  `ambienceOn`; clCGamePC `visible` -> `started`, `resultTimer` -> `resultFrame`; `RIRivalInfo::driftBoost` ->
+  `startBoost`; clCGameDemo* `normal` -> `map`; clCGameDemoKP `extra` -> `boss`, `joint` -> `bossJoint`, `anchor` ->
+  `playerJoint`.
+- 2026-12-30 (fable thread), item files re-read: `Item_JigenBakudan_OnHitFlush` -> `_GoOff`, `Item_JigenBakudan_OnImpact`
+  -> `_FallAndFade`, `Item_PakkunFlower_ReturnAndAcquireTarget` -> `_Hunt`, `Item_PakkunFlower_LaunchAndTickStateMachine`
+  -> `_HeldThrownPlanted`, `Item_SpawnHitBurstParticles` -> `Item_RakugakiPen_SplashInk`. Data: `g_pumpAnimA/B...` ->
+  `g_pumpBody/NozzleScale...` (Ch8/9/10 are X/Y/Z). Members: `PakkunFlowerWork::hand` -> `head` (the plant's head),
+  `pace` -> `headScale`; `ItemObject::flowerReturn` -> `flowerHunt`; `HarisenbonWork::smoke` -> `starRing`;
+  `KPPlayerKart` `hand` -> `pose`, `effect` -> `blendPose`, `parts` -> `anims`. Type `PaceKey` -> `ScaleCurve4`.
+- 2026-12-30 (fable thread), more item files: `Item_Tick_BananaTriple` -> `Item_Tick_Banana` (the single bananas; the
+  triple one is the banana train), `Item_BananaTriple_HeldAndHoming/StuckOnDriver/OnImpact` ->
+  `Item_Banana_HeldThrown/ReboundOffKart/FallAndFade`, `g_bananaTripleModelIndex/JointNames` -> `g_banana...`,
+  `Item_GreenShell_Held` -> `_HeldThrown`, `Item_NebanebaOil_HitResolve` and `Item_DokuKinoko_HitResolve` ->
+  `_FallAndFade`, `Item_Taru_OnGroundDrift` and `Item_Egg_OnGroundDrift` -> `_RollAndFade`. Members:
+  `GreenShellWork::eff` -> `trail`, `BananaWork::landed` is the same byte as `rebound` and is gone.
+- 2026-12-30 (fable thread), effect callbacks re-read: `Effect_KartOrbitSpark_Update` -> `Effect_KartSparkle_Update` (it does
+  not circle), `Effect_KartSmokeRing_Update` -> `Effect_ItemDust_Update`, `Effect_MudOrWaterTier_Update` ->
+  `Effect_MudOrWaterDrop_Update`. Data: `g_dustBurstCurves` -> `g_surpriseBallCurves`, `g_driftExplosionJointNames` ->
+  `g_explosionDropJointNames`.
+- 2026-12-30 (fable thread), `DrawEffectSpriteFx.cpp` re-read: `Item_RisingTextSprite_Update` -> `Item_BikuriPopup_Update`,
+  `Effect_RisingTextAndBurst_Spawn` -> `Effect_BikuriPopupAndBurst_Spawn`, `g_risingText...` -> `g_bikuriPopup...`,
+  `g_twinOverlayAnimA/B...` -> `g_inkDripAnimA/B...` (track 8/9/11 are scale X, scale Y, alpha), `celeb...` ->
+  `kToonSmoke...`. Members: `MagnetRingWork` `slotA/slotB/phaseSin/phases` -> `glow/arms/wave/armScales`;
+  `DrawEffectParams_sparkle` -> `DrawEffectParams_courseSmoke`.
+- 2026-12-30 (fable thread), `DrawEffectKartFx.cpp` re-read: `KartFx_KartTint_Update` -> `KartFx_ScreenTint_Update` (it
+  colours the screen, not the kart), `Effect_MutekiStarVfxA/B_Update` -> `Effect_MutekiStarTrail/Orbit_Update`. Data:
+  `g_starAuraCharScales` -> `g_tipFireCharScales`, `g_kartTrailCharScales/Scale` -> `g_driftGlowCharScales/Scale`,
+  `g_boostRayCharScales` -> `g_driftBlurCharScales`, `g_boostRayBaseColors` -> `g_driftBlurKartColors`,
+  `g_subFlameCurves` -> `g_sideWaterCurves`, `g_smokeSparkOffset` -> `g_kartSmokeOffset`, `g_flashOrbitParams` ->
+  `g_kartFireSideOffsets`, `g_driftSparkColors` -> `g_dashLineColors`, `g_boostChargePlacements` ->
+  `g_swingPlacements`, `g_itemStatusScales` -> `g_freezeKartScales`. Type `ChargePlacement` (and its header) ->
+  `SwingPlacement`. Members: `KartDriver::chargeIconPending` -> `swingPending`; `KartFxState` `flashDelay` ->
+  `flameDelay`, `flashIndex` -> `flamePlace`, `landDelay` -> `smolderTime`, `boostPrevious` -> `flatPrevious`,
+  `auxDelay` -> `curseDelay`, `wheelPrevious` -> `tiyaPrevious`, `wheelDelay` -> `oilDelay`, `hitCooldown` ->
+  `ringCooldown`, `starCooldown` -> `grassCooldown`, `exhaustGrowth` -> `blurGrowth`, `sparkAccum` -> `dashLineAccum`.

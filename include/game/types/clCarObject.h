@@ -106,6 +106,11 @@ public:
     void ApplyImpact(bool heavyResists, float x, float y, float z);
     void Tick();
     void PerFrameStep(unsigned int buttons);
+    void HoldForDamage();
+    void StepHitCooldowns(ItemEffectBus *bus);
+    void PlayTireSound();
+    void StepAirTime();
+    void PlaceDriver();
     void MainUpdate(unsigned int buttons);
     void FrameUpdate(unsigned int buttons);
     void SetReverse(int v);

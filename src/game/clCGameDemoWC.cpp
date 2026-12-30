@@ -36,17 +36,17 @@ clCGameDemoWC::clCGameDemoWC() {
     time = 0.0f;
     scene = 0;
     lightsOwner = -1;
-    normal = 0;
+    map = 0;
     driver = 0;
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_Load(scene, normal, g_challengeMapWCFile);
+    DemoScene_Load(scene, map, g_challengeMapWCFile);
     DemoScene_CreateKart(driver, visual, matrix, 0);
-    joint = normal->ResolveJointByName(g_challengeDemoWCPlayerJoint);
+    joint = map->ResolveJointByName(g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
-    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
+    DemoScene_FinishSetup(&scene, &map, &lightsOwner);
 }
 
 /* The driver's poses at their frames of the demo. */
@@ -78,7 +78,7 @@ int clCGameDemoWC::Update() {
     } else if (270.0f <= (time += 1.0f)) {
         return SCENE_CHALLENGE;
     }
-    DemoScene_Seek(normal, scene, time);
+    DemoScene_Seek(map, scene, time);
     blossom->Update();
     Mtx_GetTranslation(&previous, matrix);
     DemoScene_PlaceOnJoint(joint, matrix, 1.45f);
@@ -98,7 +98,7 @@ int clCGameDemoWC::Update() {
 void clCGameDemoWC::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
-        normal->RenderJObjTree(7);
+        map->RenderJObjTree(7);
         driver->RenderTimed(KART_RENDER_ALL, 1);
         blossom->Draw();
         Scene_DrawItemsAndFlush();
@@ -109,7 +109,7 @@ void clCGameDemoWC::Draw() {
 clCGameDemoWC::~clCGameDemoWC() {
     DemoScene_Detach(lightsOwner);
     delete scene;
-    delete normal;
+    delete map;
     delete blossom;
     delete visual;
     delete driver;

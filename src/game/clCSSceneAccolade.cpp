@@ -408,6 +408,9 @@ clSceneInterface *clCSSceneAccolade_Create(void) {
 void clCSSceneAccolade::Destroy() {
     delete this;
 }
+/* The podium after a race: the platform with the karts of the six ranked
+ * slots, the result stage, arrows and confetti; for a local winner the item
+ * won from the card reward is unlocked and the cup rank checked. */
 clCSSceneAccolade::clCSSceneAccolade() {
     PreviewModel_InitLists();
     InitRumbleController(1);

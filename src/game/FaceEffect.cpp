@@ -361,6 +361,8 @@ unsigned char FaceEffect_IsSlotActive(int slot) {
     return PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed != 0;
 }
 
+/* Idle, with the pencil model and the two crying sprites (the right one
+ * mirrored) ready, and the cut-in resources preloaded. */
 clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     kart = k;
     prio = p;

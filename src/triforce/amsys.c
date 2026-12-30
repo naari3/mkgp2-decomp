@@ -349,7 +349,7 @@ s32 AmSys_SaveCoinBackup(void) {
     }
     if (g_amSys.dirty != 0) {
         r = BackupWriteSlot0(0, bk);
-        if (r == 5) {
+        if (r == 5) { /* AMBACKUP_BUSY (ambackup.h, which this unit cannot include) */
             ret = 6;
         } else if (r != 0) {
             ret = 1;

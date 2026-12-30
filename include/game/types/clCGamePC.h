@@ -19,9 +19,9 @@ public:
     clShadow *shadow;
     HSD_LObj *lights;
     HudManager *hud;
-    unsigned char visible, brake, finished;
+    unsigned char started, brake, finished;
     bool success;
-    int resultTimer;
+    int resultFrame;
     BiribiriObstacles *obstacles;
     ChallengeGoalLine *goal;
     Vec unused;

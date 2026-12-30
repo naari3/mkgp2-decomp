@@ -1,8 +1,7 @@
 /* FlowPanel: the three-line message panel of the flow and card screens
- * (FlowPanel.h lists its users), 0x801D8DF8..0x801DA1C4 in address order: SetText, SetPos, SetLayer, Close,
- * Open, FlowPanel::SetLayout, Draw, Update, Destroy, ctor.
- * One unit: all of them share one float pool. SetLayer and Destroy are
- * extern "C" functions.
+ * (FlowPanel.h lists its users). In address order: FlowPanel_GetTextStyle,
+ * SetPos, SetLayer, Close, Open, SetLayout, Draw, Update, the destructor and
+ * the constructor. One unit: all of them share one float pool.
  *
  * Built with -inline deferred and -rostr, so the definitions below run from
  * the constructor up to SetText (code comes out in reverse). The panel text
@@ -28,7 +27,6 @@
 #include "game/types/mem_fns.h"
 #include "game/types/FlowPanelOffset.h"
 #include "game/SafeDelete.h"
-#include "game/sprite/OptionalSprite.h"
 #include "game/KeepWithin.h"
 
 struct TextManager;
@@ -441,7 +439,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     return 1;
 }
 
-/* Starts the closing animation (frame anim 0xF): clears the texts and
+/* Starts the closing animation (SPR_ANI_BLUE_PLATE01_END): clears the texts and
  * pictures, drops the busy icon and plays the close sound. Does nothing if
  * already closing or closed. */
 void FlowPanel::Close() {
@@ -472,9 +470,7 @@ void FlowPanel::Close() {
     UiSE_PanelClose();
 }
 
-/* FlowPanel (types/FlowPanel.h): set the layer of the panel and of its
- * frame sprite. */
-
+/* Sets the layer of the panel and of its frame sprite. */
 void FlowPanel::SetLayer(int v) {
     layer = v;
     if (frame != 0) {

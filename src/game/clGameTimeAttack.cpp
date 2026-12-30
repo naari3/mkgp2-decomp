@@ -18,6 +18,7 @@
 #include "game/PreloadItemResources.h"
 #include "game/SpriteHandle.h"
 #include "game/CalcSoundDirection.h"
+#include "game/CoinMilestone.h"
 #include "game/CoinSystem.h"
 #include "game/DrawEffectPool.h"
 #include "game/clLineManager.h"
@@ -359,7 +360,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taFirstFrameDone = 0;
     g_finalRacePosition = 0;
     g_currentLap = 1;
-    g_raceResultCode = -2;
+    g_raceResultCode = RACERESULT_RUNNING;
     g_finalLapBannerShown = 0;
     g_lapChangePending = 0;
     ApplyTimeAttackRaceParams();
@@ -580,7 +581,7 @@ int clGameTimeAttack::Update()
     }
     g_carObjects[0]->ApplyInput(steer, accel, brake, started != 0);
     g_carObjects[0]->FrameUpdate(0);
-    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000)
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= COINS_VIEW_UNLOCK)
         g_carObjects[0]->ToggleFirstPersonView();
     CoinSystem_TimedUpdate();
     if (g_taGhostEnabled) {
@@ -635,7 +636,7 @@ int clGameTimeAttack::Update()
             scene->SetEyePosition(&direction);
             scene->SetInterest(&book->target);
         }
-        camera = g_raceCamera;
+        camera = g_raceShadow;
         camera->SetViewport(
             g_carObjects[0]->GetTransformMatrix()[12],
             g_carObjects[0]->GetTransformMatrix()[13],
@@ -658,13 +659,13 @@ int clGameTimeAttack::Update()
     hud->SetCoinCount(g_carObjects[0]->GetDriver()->coins);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     Race_CheckFinalLap(hud);
-    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == RACERESULT_RUNNING) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) g_carObjects[0]->ToggleFirstPersonView();
             g_carObjects[0]->OnGoal();
             g_carObjects[0]->SetIsPlayer(0);
             g_finalRacePosition = g_playerRenderObj->rank;
-            g_raceResultCode = -1;
+            g_raceResultCode = RACERESULT_UNRANKED;
             int rank = TaRecord_InsertResult(g_playerData.name, g_playerData.title,
                                              g_playerData.titleParam, g_playerData.titleName,
                                              GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);

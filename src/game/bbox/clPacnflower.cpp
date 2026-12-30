@@ -37,6 +37,8 @@ extern "C" const Vec sPacnPos[5] = {
 };
 extern "C" const float sPacnRot[5] = {0.6200003f, 0.069999926f, -0.6099996f, 2.8231854f, -2.219989f};
 
+/* The Pac-Man props by the road (MRA_pacnflower.dat on MR, DKA_pacn.dat on
+ * DK), each with its own animation frame. */
 clPacnflower::clPacnflower() {
     DebugPrintf(" CreateMapEffect : clPacnflower\n");
     model = 0;

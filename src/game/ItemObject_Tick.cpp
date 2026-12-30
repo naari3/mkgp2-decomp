@@ -71,7 +71,8 @@ enum UsoAlarmAnim {
     USOALARMANIM_RING = 2
 };
 
-/* ItemObject::variant of the swung items (Item_Tick_Hammer): the row of g_hammerPoses. */
+/* ItemObject::variant of the swung items (Item_Tick_Hammer): the row of
+ * g_hammerPoses. */
 enum HammerKind {
     HAMMERKIND_HAMMER_L = 0,
     HAMMERKIND_HAMMER_M = 1,
@@ -1145,7 +1146,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     }
 
     if (work->timers[1] == 0) {
-        DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartSparkle_Update);
         if (spark != 0) {
             Vec3_Copy(&spark->pos, &self->position);
             spark->work.driver = work->driver;
@@ -1249,7 +1250,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *work) {
             Angle_Wrap(work->angle + Mtx44_GetYawOfPosZ(root) + DEG_TO_RAD(90.0f)), DEG_TO_RAD(90.0f));
     }
     if (work->timers[0] == 0) {
-        DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartSparkle_Update);
         if (spark != 0) {
             Vec3_Copy(&spark->pos, &self->position);
             spark->work.driver = work->driver;

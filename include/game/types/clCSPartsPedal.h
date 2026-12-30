@@ -6,6 +6,12 @@
  * of its string pool. */
 #include "game/types/clCSPartsInerface.h"
 
+/* The prompts' flags. */
+enum {
+    CSPARTS_FRESH = 2,        /* just made: the first Update only clears it */
+    CSPARTS_CAPTION_BELOW = 4 /* clCSPartsHandle: the caption under the wheel, not beside it */
+};
+
 /* The three prompts are 0x20 bytes: the base, flags and timer. */
 class clCSPartsPedal : public clCSPartsInerface {
 public:

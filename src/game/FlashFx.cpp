@@ -7,18 +7,17 @@
 #include "game/types/FlashFx.h"
 #include "game/SafeDelete.h"
 
-/*
- * fading two-sprite flash (singleton g_flashFx).
- */
-
 /* The ring's animations: the opening, played once, then the loop. */
 enum { FLASH_RING_OPEN = SPR_ANI_HBG_001, FLASH_RING_LOOP = SPR_ANI_HBG_002 };
+
+/* FlashFx::state: which of the two the ring plays. */
+enum { FLASH_STATE_OPENING = 0, FLASH_STATE_LOOPING = 1 };
 
 /* The body sprite of each game mode: the unit's .rodata. */
 static const int sFlashBodyRes[4] = { SPR_TAB_HBG, SPR_TAB_HBG3, SPR_TAB_HBG2, 0 };
 
 inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode])), ring(new Sprite(FLASH_RING_OPEN)) {
-    state = 0;
+    state = FLASH_STATE_OPENING;
     alpha = 0.0f;
     speed = 0.0f;
     body->alpha = 0.0f;
@@ -46,10 +45,10 @@ void FlashFx_Destroy(void) {
  * the fade speed (stopping at 0 and 1) and advances both sprites while
  * visible. */
 void FlashFx::Update() {
-    if (state == 0 && !ring->IsPlaying()) {
+    if (state == FLASH_STATE_OPENING && !ring->IsPlaying()) {
         ring->SetupAnim(FLASH_RING_LOOP);
         ring->SetLoop(1);
-        state = 1;
+        state = FLASH_STATE_LOOPING;
     }
     alpha += speed;
     if (alpha > 1.0f) {
@@ -80,7 +79,7 @@ void FlashFx::Show() {
         return;
     }
     speed = 0.025f;
-    state = 0;
+    state = FLASH_STATE_OPENING;
     ring->SetupAnim(FLASH_RING_OPEN);
     ring->SetLoop(0);
     body->SetupAnim(sFlashBodyRes[g_gameMode]);

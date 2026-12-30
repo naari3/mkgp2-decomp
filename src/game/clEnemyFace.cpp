@@ -32,7 +32,7 @@ inline void clCamera::FaceDepthRange() {
 
 /* The floating faces over the linked cabinets' karts: a face, name and rank
  * badge for each of the first four path entries that is another cabinet's player. */
-clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), prio(p), tasks(0) {
+clEnemyFace::clEnemyFace(PathManager *path, int p) : state(STATE_RUNNING), prio(p), tasks(0) {
     for (int i = 0; i < 4; i++) {
         karts[i] = 0;
         faces[i] = 0;
@@ -59,7 +59,7 @@ clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), prio(p), tasks(0)
         order[i] = i;
         labelScale[i] = 1.0f;
         g_enemyFaceRequests[i].kart = 0;
-        g_enemyFaceRequests[i].arg = 0;
+        g_enemyFaceRequests[i].item = 0;
     }
 }
 
@@ -158,20 +158,20 @@ void clEnemyFace::Update() {
         return;
     }
     switch (state) {
-    case 2:
-        state = 3;
+    case STATE_STOPPING:
+        state = STATE_STOPPED;
         break;
-    case 3:
+    case STATE_STOPPED:
         return;
     }
-    if (state >= 3) {
+    if (state >= STATE_STOPPED) {
         return;
     }
     for (int i = 0; i < 4; i++) {
         if (g_enemyFaceRequests[i].kart) {
             for (int k = 0; k < 4; k++) {
                 if (faces[k] && karts[k] == g_enemyFaceRequests[i].kart) {
-                    faces[k]->model->Trigger(g_enemyFaceRequests[i].arg);
+                    faces[k]->model->Trigger(g_enemyFaceRequests[i].item);
                     break;
                 }
             }
@@ -196,14 +196,14 @@ void clEnemyFace::Update() {
     }
 }
 
-/* After the start and while not hidden (state below 3): sorts the four
+/* After the start and until stopped: sorts the four
  * faces, moves each face over its kart with its name and badge at the
  * projected point, then draws the face models in the sorted order. */
 void clEnemyFace::Draw() {
     if (!IsRaceStarted()) {
         return;
     }
-    if (state >= 3) {
+    if (state >= STATE_STOPPED) {
         return;
     }
     Sort();
@@ -229,11 +229,11 @@ void clEnemyFace::Draw() {
 }
 
 void clEnemyFace::Start(int delay) {
-    KeepAtLeast(state, 2);
+    KeepAtLeast(state, STATE_STOPPING);
 }
 
 /* Queues a face reaction (the item hit) for another cabinet's kart; up to four a frame. */
-void EnemyFace_Request(KartDriver *kart, int resource) {
+void EnemyFace_Request(KartDriver *kart, int item) {
     if (kart == 0) {
         return;
     }
@@ -243,7 +243,7 @@ void EnemyFace_Request(KartDriver *kart, int resource) {
     for (int i = 0; i < 4; i++) {
         if (g_enemyFaceRequests[i].kart == 0) {
             g_enemyFaceRequests[i].kart = kart;
-            g_enemyFaceRequests[i].arg = resource;
+            g_enemyFaceRequests[i].item = item;
             return;
         }
     }

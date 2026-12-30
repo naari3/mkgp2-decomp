@@ -134,7 +134,7 @@ int HitMessageOverlay_FrameUpdate()
     g_hitMessageFrame++;
     g_hitMessageSlideTween->TickTween();
     if (g_hitMessageFrame == 166) {
-        g_hitMessageSlideTween->Set(0.0f, 140.0f, 0x10);
+        g_hitMessageSlideTween->Set(0.0f, 140.0f, 16); /* out by frame 182 */
     }
     if (g_hitMessageFrame == 182) {
         g_hitMessageNameRes = -1;

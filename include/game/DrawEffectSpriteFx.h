@@ -21,7 +21,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self);
 void Item_BananaTrainScatter_Update(ItemObject *self);
 void Effect_PompSplat_Spawn(DrawEffect *self);
 void Effect_OjamaFrameBoard_Update(DrawEffect *self);
-void Effect_RisingTextAndBurst_Spawn(DrawEffect *self);
+void Effect_BikuriPopupAndBurst_Spawn(DrawEffect *self);
 void Effect_MagnetRing_Update(DrawEffect *self);
 void Effect_PompInkDrip_Update(DrawEffect *self);
 

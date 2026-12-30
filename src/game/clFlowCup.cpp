@@ -250,6 +250,9 @@ inline void clFlowCup::ResetSlots() {
     }
 }
 
+/* Opens the cup select screen. The first page's last cup is open once
+ * all cups are complete, the second page's once the last round (index 7) of
+ * seven cups is cleared; without a card both are. */
 clFlowCup::clFlowCup() {
     int count;
     SpriteSystem_EnsureInit();
@@ -876,11 +879,11 @@ unsigned char clFlowCup::TickSlot(int index) {
         slot->Free();
         return 0;
     case TILE_CHOSEN:
-        if (slot->phase == 0) {
+        if (slot->phase == CupSlot::CHOSEN_RAISE) {
             ShowTile(slot, index, SPR_TAB_CUPFIG_SEL_STD, 15.0f);
             slot->sprite->SetScale(1.0f);
             slot->phase++;
-        } else if (slot->phase == 1) {
+        } else if (slot->phase == CupSlot::CHOSEN_MOVE) {
             float dx = 320.0f - g_cupIconIds[index].x;
             float dy = 260.0f - g_cupIconIds[index].y;
             slot->ticks++;

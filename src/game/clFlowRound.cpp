@@ -272,6 +272,9 @@ inline void clFlowRound::CreateArrows() {
     showArrowRight = 0;
 }
 
+/* Opens the round select screen of the chosen cup. A page has four tiles:
+ * the open rounds, the next one to clear, and locked ones; the next one can
+ * be picked too, so it counts as unlocked. */
 clFlowRound::clFlowRound() {
     SpriteSystem_EnsureInit();
     short cup = g_cupRoundResRow[g_cupId];

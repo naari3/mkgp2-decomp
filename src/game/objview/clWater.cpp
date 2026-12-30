@@ -184,6 +184,8 @@ static const WaterHideBounds sBounds = { 2000.0f, 5000.0f, -8000.0f, -2000.0f };
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
+/* The water surfaces of the course: the model table of the cup and round
+ * (none on MR, WC and PC). */
 clWater::clWater() {
     DebugPrintf(" CreateMapEffect : clWater\n");
     groups = 0;

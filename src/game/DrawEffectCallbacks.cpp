@@ -1,5 +1,5 @@
-/* DrawEffect callbacks: what the karts' wheels throw up (smoke rings, mud and
- * water), trail dots, the item hit bursts and the shell hit. One unit:
+/* DrawEffect callbacks: what items throw up from the ground they touch (dust,
+ * mud and water, rings on the water) and their flash on a wall. One unit:
  * DrawEffect_ItemHitBurst_Spawn reaches the ground tints through one pooled
  * base, which CW only does for objects its own unit defines. */
 #include "game/DegToRad.h"
@@ -29,9 +29,9 @@ Vec g_groundTintMud = { 0.65f, 0.55f, 0.25f };
 /* Defined below. */
 void Effect_MudOrWater_Update(DrawEffect *self);
 void Effect_ShellHit_Update(DrawEffect *self);
-void Effect_KartSmokeRing_Update(DrawEffect *self);
+void Effect_ItemDust_Update(DrawEffect *self);
 void Effect_WaterRingTimed_Update(DrawEffect *self);
-void Effect_MudOrWaterTier_Update(DrawEffect *self);
+void Effect_MudOrWaterDrop_Update(DrawEffect *self);
 
 static void TransformVelocity(Vec *v, float m[4][4]) {
     Mtx44_TransformVec3(v, m, *v);
@@ -120,11 +120,10 @@ static inline void ThrowWater(DrawEffect *self, Vec &place, float (*m)[4], signe
     }
 }
 
-/* Debris burst when an item hits the ground near the camera. Ground types
- * 1..3 throw explosion pieces tinted per ground type; types 4..5 throw spark
- * tiers, and type 4 also leaves a timed smoke ring. `strength` (HitFxStrength) sets
- * the piece count and the angular spread. Pieces fan out on the local ground
- * slope. */
+/* What an item throws up all round where it hits the ground, within 500 of
+ * the camera: puffs of dust in the ground's colour on road, sand and mud,
+ * drops on the two splash grounds, with a ring on water. `strength`
+ * (HitFxStrength) sets how many. They fly out along the slope. */
 void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
     float m[4][4];
     Vec place;
@@ -201,7 +200,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         waterYaw = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
         waterSpread = 0.5f * speed;
         for (int i = 0; i < count; i++) {
-            self = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
+            self = DrawEffect_SpawnDirect(Effect_MudOrWaterDrop_Update);
             ThrowWater(self, place, m, strength, ground, waterYaw, waterSpread);
             switch (strength) {
             case HITFX_SMALL:
@@ -259,8 +258,9 @@ static inline void SetDust(DrawEffect *effect, Vec &place, signed char kind, sig
     }
 }
 
-/* Spawn the ground-type specific impact effect (debris, smoke ring or sparks)
- * at a hit position near the camera. */
+/* What an item moving along at vel throws up from the ground, within 500 of
+ * the camera: nothing on road, one puff of dust on sand and mud, a ring on
+ * water, and one drop flying on with it on splashing mud. */
 void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     float m[4][4];
     Vec place;
@@ -290,7 +290,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
         SpawnWaterRing(place, kind);
         break;
     case TERRAIN_MUD_SPLASH:
-        effect = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
+        effect = DrawEffect_SpawnDirect(Effect_MudOrWaterDrop_Update);
         if (effect != 0) {
             Vec3_Copy(&effect->pos, &place);
             Vec3_Copy(&effect->vel, &vel);
@@ -305,7 +305,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
 }
 
 /* The dust or splash of an item landing at `at` (within 500 of the camera):
- * a smoke ring on road, sand and mud, four drops on water and mud
+ * a puff of dust on road, sand and mud, four drops on water and mud
  * splashes, by the ground under it. */
 void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 {
@@ -324,7 +324,7 @@ void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     case TERRAIN_ROAD:
     case TERRAIN_SAND:
     case TERRAIN_MUD:
-        effect = DrawEffect_SpawnDirect(Effect_KartSmokeRing_Update);
+        effect = DrawEffect_SpawnDirect(Effect_ItemDust_Update);
         if (effect != 0) {
             Vec3_Copy(&effect->pos, &pos);
             effect->pos.y += 1.5f;
@@ -347,8 +347,8 @@ void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     }
 }
 
-/* The shell hit flash: grows (size 1.5, 3 or 4.5 by work.impact.strength) and fades
- * over 10 frames. */
+/* The shell hit flash: grows (size 1.5, 3 or 4.5 by work.impact.strength) and
+ * fades over 10 frames. */
 void Effect_ShellHit_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -382,11 +382,11 @@ void Effect_ShellHit_Update(DrawEffect *self) {
     self->slot.SetScaleUniform(self->scale);
 }
 
-/* Free-flying spark (FXMODEL_DORO_L/_S, or FXMODEL_TIP_WATER1/2 on
- * TERRAIN_WATER_SPLASH ground, its TerrainType in work.impact.ground) that sinks
- * and drifts with its velocity; size and lifetime (5/15/35 frames) follow the
- * strength in work.impact.strength, TERRAIN_MUD_SPLASH pieces are half size. */
-void Effect_MudOrWaterTier_Update(DrawEffect *self) {
+/* A thrown drop of mud (FXMODEL_DORO_L/_S) or, on TERRAIN_WATER_SPLASH
+ * ground (work.impact.ground), of water (FXMODEL_TIP_WATER1/2): it falls, and
+ * shrinks away after 5, 15 or 35 frames. That time and its size follow
+ * work.impact.strength; mud is half the size. */
+void Effect_MudOrWaterDrop_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if ((int)(unsigned char)self->work.impact.ground == TERRAIN_WATER_SPLASH) {
@@ -528,7 +528,7 @@ static inline void ItemSpray_Place(DrawEffect *self)
  * random offset. The colour comes from the ground's TerrainType in
  * work.spray.ground; it grows and fades once the item stops homing or its
  * 5..10-frame timer runs out. */
-void Effect_KartSmokeRing_Update(DrawEffect *self) {
+void Effect_ItemDust_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->work.item == 0) {

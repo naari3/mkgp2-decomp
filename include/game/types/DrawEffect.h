@@ -100,26 +100,26 @@ struct DrawEffectWork {
         } landSmoke;
         struct {
             signed char kartColors; /* KartFx_DriftBlur_Update: row of s_rayColors */
-        } boostRay;
+        } driftBlur;
         struct {               /* KartFx_Shield_Update */
-            signed char opened;    /* 0: held in the hand */
+            signed char opened;    /* 1: it has had its opening turn */
             signed char seChannel; /* of SE_SHIELD_LOOP; -1: not playing */
         } shield;
         struct {
-            signed char placement; /* KartFx_Swing_Update: row of g_boostChargePlacements */
+            signed char placement; /* KartFx_Swing_Update: row of g_swingPlacements */
         } swing;
         struct {
             signed char count; /* smoke piece spawners: bursts so far */
         } spawner;
-        struct {               /* KartFx_KartTint_Update */
-            signed char color;    /* KartTintColor */
+        struct {               /* KartFx_ScreenTint_Update */
+            signed char color;    /* ScreenTintColor */
             signed char covering; /* the screen quad is coloured */
-        } kartTint;
+        } screenTint;
         struct {
             signed char wide;  /* KartFx_Curse_Update: a larger wisp, off to any side */
         } curse;
         struct {
-            signed char reverse; /* Effect_MutekiStarVfxB_Update: turns the other way */
+            signed char reverse; /* Effect_MutekiStarOrbit_Update: turns the other way */
         } orbitStar;
         struct {               /* Effect_ItemSmoke4Phase_Update */
             signed char period;   /* which of the four first periods */
@@ -159,13 +159,13 @@ struct DrawEffectWork {
 };
 
 /* The work area of the rotating magnet ring that follows the magnet
- * item: its two model effects, the phases and the item's matrix. */
+ * item: its two model effects, the arms' sizes and the item's matrix. */
 struct MagnetRingWork {
-    /* 0x00 */ DrawEffect *slotA;  /* model 0x90, ef_magnet_glow.dat */
-    /* 0x04 */ DrawEffect *slotB;  /* model 0x91, ef_magnet_ring.dat */
+    /* 0x00 */ DrawEffect *glow;   /* ef_magnet_glow.dat; never drawn */
+    /* 0x04 */ DrawEffect *arms;   /* ef_magnet_ring.dat */
     /* 0x08 */ float masterPhase;  /* counts 0..90 by one a frame */
-    /* 0x0C */ float phaseSin;     /* sin-shaped phase */
-    /* 0x10 */ float phases[3];    /* per-arm phases */
+    /* 0x0C */ float wave;     /* one sine every 30 frames; never used */
+    /* 0x10 */ float armScales[3]; /* 1.5 down to 0 every 45 frames, staggered */
     /* 0x1C */ float mtx[4][4];    /* the item's matrix (4x4) */
 };
 
@@ -238,13 +238,13 @@ struct DrawEffect {
     void MoveWithKart(Vec &now, Vec &delta);
     void StandByKart(Vec &kart);
     void ReleaseSprayChildren(DrawEffectWork *group);
-    void ResetShadow();
-    void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const GrowFadeCurve *curve, const Vec *globalPosition);
+    void ResetScreenTint();
+    void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const GrowFadeCurve *curve, const Vec *eye);
     void PlaceAtNozzle(ItemObject *self);
     void GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z);
     void GlowTrail_FollowItem(Vec position, float scale, float intensity);
     void SparkSpray_PlaceChildren(Vec position, float scale, float alpha);
-    void OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha);
+    void OnchiSoundWave_FollowItem(Vec origin, float size, float alpha);
     void RainOrSnow_FollowItem(Vec position, float scale, float alpha);
     void ThunderUp_FollowItem(Vec pos, float scale, float alpha);
     void TipSparkPair_FollowItem(Vec position, float scale, float alpha);

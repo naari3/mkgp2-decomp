@@ -320,9 +320,7 @@ void clFlowNamcam::Draw() {
     SprSlot_SetPos(320.0f, 388.0f);
     SprSlot_Commit();
     if (ticks == 0 && complete == 0) {
-        if (slots[slot] != 0) {
-            slots[slot]->Draw();
-        }
+        DrawSprite(slots[slot]);
         DrawSprite(frameA);
         DrawSprite(frameB);
         DrawSprite(countdownL);

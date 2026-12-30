@@ -78,9 +78,8 @@ struct KartPose {
     float scale;
 };
 
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-
-/* Coin mileage display poses and diagnostic resource pool. */
+/* The coin model's rotation, the y of each breakdown line, and each
+ * character's kart pose. */
 static const float kOrigin[3] = {
     0.0f, 0.0f, 0.0f,
 };
@@ -1023,10 +1022,10 @@ void ItemWnd::ShowTicket() {
         SAFE_DELETE(spr[1]);
         spr[1] = new Sprite(SPR_TAB_NAMCAM_ORI);
         spr[1]->SetPos(320.0f, 258.0f);
-        spr[1]->SetAnimParam(RES_CP_WIG_COLOURFUL, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->param)));
+        spr[1]->SetAnimParam(RES_CP_WIG_COLOURFUL, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->index)));
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
-        SetTicketText(CoinTicket_GetText(entry->param));
+        SetTicketText(CoinTicket_GetText(entry->index));
         texts[0].ApplyAlign();
         texts[1].SetTexture(GetLangText(LANG_FRAME_NOTE));
         texts[1].ApplyAlign();
@@ -1080,7 +1079,7 @@ void ItemWnd::ShowKart() {
     case KARTSHOW_SETUP: {
         SAFE_DELETE(spr[1]);
         label.Clear();
-        const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param));
+        const char *name = Chara_GetName(CoinMilestone_GetChara(entry->index));
         if (entry->type == MILESTONE_ORIGINAL_KART) {
             texts[0].SetTexture(GetLangText(LANG_GOT_KART_1), name);
             texts[1].SetTexture(GetLangText(LANG_GOT_KART_2));
@@ -1827,7 +1826,7 @@ inline void ItemWnd::LoadItem() {
 
 /* Loads the character's kart in the pose of kKartPoses, invisible. */
 inline void ItemWnd::LoadKart() {
-    int k = CoinMilestone_GetChara(entry->param);
+    int k = CoinMilestone_GetChara(entry->index);
     SAFE_DELETE(kartModel);
     kartModel = new clCSOrgKartModel(k, 2, 0, 1);
     kartModel->SetViewOffset(kKartPoses[k].x, kKartPoses[k].y);

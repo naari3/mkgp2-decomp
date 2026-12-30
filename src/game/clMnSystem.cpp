@@ -34,6 +34,8 @@ inline int clRsInfomation::SelectCardMode() {
     return mode;
 }
 
+/* Starts in attract mode, or, when a round result asks for it, goes
+ * straight to the menu (playing its music) or to state 1. */
 clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
     clButtonLamp::GetInstance();
     clButtonLamp::GetInstance()->SetEnabled(1);

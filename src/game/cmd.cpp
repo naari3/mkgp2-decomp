@@ -178,7 +178,8 @@ int InputCmd::ScanAccelAddBrake() {
     return 0;
 }
 
-/* Going back from the newest sample: the accelerator pressed (over 0.8),
+/* Going back from writeIndex (the slot the next sample goes to; see
+ * docs/notes/original_bugs.md): the accelerator pressed (over 0.8),
  * released (under 0.3), pressed and released again, each step within 15
  * samples. */
 int InputCmd::ScanDoubleAccel() {

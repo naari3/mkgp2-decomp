@@ -3871,6 +3871,24 @@ void RaceVoice_TickFirstLapCall(void) {
     }
 }
 
+/* The gap between the closest two of the karts in places 2 to 4 that are
+ * still racing, and their places; gap stays -1 when fewer than two are. */
+static inline void FindCloseChasers(RaceEntry * (&byRank)[8], int &gap, int &a, int &b) {
+    if (byRank[1]->active && byRank[2]->active) {
+        gap = byRank[2]->distance;
+        a = 1;
+        b = 2;
+    } else if (byRank[2]->active && byRank[3]->active) {
+        gap = byRank[3]->distance;
+        a = 2;
+        b = 3;
+    } else if (byRank[1]->active && byRank[3]->active) {
+        gap = byRank[2]->distance + byRank[3]->distance;
+        a = 1;
+        b = 3;
+    }
+}
+
 static inline void CallTopTwo(RaceEntry * (&byRank)[8]) {
     VoiceQueue_PushSimple(VOICE_LIVE_Z028, VOICE_PRIORITY_RANKS);
     VoiceQueue_PushSimple(ItemVoiceCharacterForEntry(byRank[0]),
@@ -3943,19 +3961,7 @@ void RaceVoice_TickFinalLapCall(void) {
                     int first;
                     int second;
                     int gap = -1;
-                    if (byRank[1]->active && byRank[2]->active) {
-                        gap = byRank[2]->distance;
-                        first = 1;
-                        second = 2;
-                    } else if (byRank[2]->active && byRank[3]->active) {
-                        gap = byRank[3]->distance;
-                        first = 2;
-                        second = 3;
-                    } else if (byRank[1]->active && byRank[3]->active) {
-                        gap = byRank[2]->distance + byRank[3]->distance;
-                        first = 1;
-                        second = 3;
-                    }
+                    FindCloseChasers(byRank, gap, first, second);
                     if (gap != -1 && gap <= 0) {
                         VoiceQueue_PushSimple(VOICE_LIVE_Z028, VOICE_PRIORITY_RANKS);
                         VoiceQueue_PushSimple(
@@ -4479,19 +4485,7 @@ unsigned char RaceVoice_TickLeaderCall(void) {
         return 0;
     }
     int gap = -1;
-    if (byRank[1]->active && byRank[2]->active) {
-        gap = byRank[2]->distance;
-        second = 1;
-        third = 2;
-    } else if (byRank[2]->active && byRank[3]->active) {
-        gap = byRank[3]->distance;
-        second = 2;
-        third = 3;
-    } else if (byRank[1]->active && byRank[3]->active) {
-        gap = byRank[2]->distance + byRank[3]->distance;
-        second = 1;
-        third = 3;
-    }
+    FindCloseChasers(byRank, gap, second, third);
     if (gap != -1 && gap <= 0) {
         VoiceQueue_PushSimple(VOICE_LIVE_Z060, VOICE_PRIORITY_RANKS);
         VoiceQueue_PushSimple(RaceVoice_NameOfEntry(byRank[second]), VOICE_PRIORITY_RANKS);

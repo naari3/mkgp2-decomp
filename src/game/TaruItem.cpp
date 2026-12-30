@@ -38,7 +38,7 @@
 static void TaruItem_Shatter(ItemObject *self, ItemWorkCommon *work);
 static void TaruItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 static void TaruItem_ReboundHit(ItemObject *self, ItemWorkCommon *work);
-void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *work);
+void Item_Taru_RollAndFade(ItemObject *self, ItemWorkCommon *work);
 void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *work);
 static void TaruItem_HitByItem(ItemObject *self, ItemWorkCommon *work);
 static void TaruItem_HitWall(ItemObject *self, ItemWorkCommon *work);
@@ -59,10 +59,10 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
         TaruItem_HitWall(self, work);
         break;
     case ITEM_REACT_FELL:
-        Item_Taru_OnGroundDrift(self, work);
+        Item_Taru_RollAndFade(self, work);
         break;
     case ITEM_REACT_TIMEOUT:
-        Item_Taru_OnGroundDrift(self, work);
+        Item_Taru_RollAndFade(self, work);
         break;
     case ITEM_REACT_BLOCKED:
     case ITEM_REACT_UNUSED:
@@ -123,7 +123,8 @@ inline void ItemWorkCommon::StopBarrelRollSE() {
  * homing after launch (ITEM_STEP_THROWN). Structural twin of
  * Item_Egg_HeldAndHoming. work is an ItemWorkCommon: timers[0]
  * life, timers[1] landing burst, timers[2] track timer, bounces = wall
- * bounces left, rollSeCh = SE_TARU_ROLL channel. */
+ * bounces left, rollSeCh = SE_TARU_ROLL channel. In flight reboundHit is 1
+ * once it has touched the ground. */
 void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *work) {
     Vec wallResult;
     int landed;
@@ -260,12 +261,11 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* The barrel rolling loose on the ground. After an optional linger time (none
- * after ITEM_REACT_TIMEOUT) it fades out and hands over to state 3. Otherwise
- * it falls, accelerates (by class), spins, steers its yaw towards the
- * velocity, bounces off walls and, on landing, tilts with the ground and
- * veers down steep slopes. */
-void Item_Taru_OnGroundDrift(ItemObject *self, ItemWorkCommon *work) {
+/* Off the course or out of time: rolls on and fades, after 10 frames (at once
+ * after ITEM_REACT_TIMEOUT). Until it is gone it falls, accelerates (by class),
+ * spins, steers its yaw towards the velocity, bounces off walls and, on
+ * landing, tilts with the ground and veers down steep slopes. */
+void Item_Taru_RollAndFade(ItemObject *self, ItemWorkCommon *work) {
     Vec normal;
     int landed;
     float groundY;

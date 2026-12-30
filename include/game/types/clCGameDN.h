@@ -76,31 +76,32 @@ struct JumpGauge {
     void Begin(clCarObject *car);
 };
 
-struct GridSlot {
-    int age;
+/* One spark behind a rising coin. */
+struct CoinSpark {
+    int age; /* 0 to 9 frames, -1 not shown */
     float x, y;
     int pad;
     void Tick(float rise);
 };
 
-struct GridCell {
+struct GridCoin {
     float x,y,rot,alpha;
     int frame,visible;
-    GridSlot slots[5];
+    CoinSpark sparks[5];
 };
 
 /* The coin grid of the result: pending coins pop in one by one at next. */
 struct LandingGrid {
-    clCSModel *markers[2];
+    clCSModel *models[2]; /* the coin and the spark */
     int next,pending,delay;
     float spin;
-    int sparkle;
+    int sparkRnd; /* index into g_randTable64 */
     ~LandingGrid();
-    GridCell cells[15];
-    GridCell cells2[15];
+    GridCoin rising[15];  /* turns fast and fades out, leaving sparks */
+    GridCoin settled[15]; /* fades in at the place after it and stays */
     LandingGrid(const char *m0, const char *m1, const Vec *pos, const float *xs, const float *ys);
     void Update();
-    void DrawDigit(GridCell *g);
+    void DrawCoin(GridCoin *coin);
     void Draw();
 };
 

@@ -62,7 +62,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *, ItemWorkCommon *);
 
 void Item_RakugakiPen_FlightAndLockOn(ItemObject *, ItemWorkCommon *);
 
-/* What Item_SpawnHitBurstParticles lets fly: five particles, or one. */
+/* What Item_RakugakiPen_SplashInk lets fly: five particles, or one. */
 enum PenBurst {
     PENBURST_UP,    /* ink, up to any side */
     PENBURST_BACK,  /* ink, up and away from an angle */
@@ -70,7 +70,7 @@ enum PenBurst {
     PENBURST_ONE    /* one drop of ink */
 };
 
-void Item_SpawnHitBurstParticles(ItemObject *self, ItemWorkCommon *work, signed char kind, float yaw);
+void Item_RakugakiPen_SplashInk(ItemObject *self, ItemWorkCommon *work, signed char kind, float yaw);
 static void RakugakiPenItem_SpinDownTick(ItemObject *self, ItemWorkCommon *work);
 static void RakugakiPenItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
 static void RakugakiPenItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
@@ -148,8 +148,8 @@ static inline void SpillInk(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
- * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames, with dust
- * and SE_PIE_HIT when it is blocked or hit by an item. */
+ * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames, with ink
+ * splashes when something hits it. */
 void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
     Vec joint, wallNormal, wallPoint, correction, hitPos, approachPos, approachVelocity, burstPos;
     switch (self->step) {
@@ -221,7 +221,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            work->counter = 0;
+            work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
@@ -241,12 +241,12 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
             StopAt(self, joint);
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 self->KnockUp(0.2f);
-                Item_SpawnHitBurstParticles(self, work, PENBURST_UP, 0.0f);
+                Item_RakugakiPen_SplashInk(self, work, PENBURST_UP, 0.0f);
                 SoundMgr_PlaySE_Positional(SE_PIE_HIT, self->position);
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_SpawnHitBurstParticles(self, work, PENBURST_STILL, 0.0f);
+            Item_RakugakiPen_SplashInk(self, work, PENBURST_STILL, 0.0f);
             self->React(ITEM_REACT_PUSHED);
             return;
         }
@@ -260,7 +260,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
             self->Stop();
             Freeze(self);
             work->angle = Vec3_ToYaw(&wallNormal);
-            Item_SpawnHitBurstParticles(self, work, PENBURST_BACK, work->angle);
+            Item_RakugakiPen_SplashInk(self, work, PENBURST_BACK, work->angle);
             SpillInk(self, work);
             self->React(ITEM_REACT_WALL);
             return;
@@ -332,12 +332,12 @@ static float RakugakiPenItem_Add(float a, float b) {
 enum RakugakiBoundSubStep {
     RAKUGAKI_MOVE_ON = 1,  /* slides onto the kart's head */
     RAKUGAKI_BEGIN = 2,    /* animation 4 */
-    RAKUGAKI_SCRIBBLE = 3, /* animation 5, with hit flashes */
+    RAKUGAKI_SCRIBBLE = 3, /* animation 5, ink dripping */
     RAKUGAKI_FINISH = 4    /* animation 6, then fades after 20 frames */
 };
 
 /* On the kart it hit: rides at the kart's KARTJOINT_HEAD playing its scribble
- * animations, with hit flashes, then fades; it is knocked off when the kart
+ * animations, dripping ink, then fades; it is knocked off when the kart
  * is struck by another item. */
 void Item_RakugakiPen_BoundToVictim(ItemObject *self, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
@@ -401,7 +401,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *self, ItemWorkCommon *work) {
             Angle_Wrap(RakugakiPenItem_Add(0.0f, DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(orientation)));
         self->EaseScale(0.8f * work->target->GetItemSizeFactor());
         if (self->subStep == RAKUGAKI_SCRIBBLE && work->timers[1] == 0) {
-            Item_SpawnHitBurstParticles(self, work, PENBURST_ONE, 0.0f);
+            Item_RakugakiPen_SplashInk(self, work, PENBURST_ONE, 0.0f);
             work->timers[1] = 10;
         }
         if (work->timers[2] == 0 && (work->target->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
@@ -453,11 +453,11 @@ static void RakugakiPenItem_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
 
 /* The steps of the pen's spin-down (0 is ITEM_STEP_SETUP). */
 enum RakugakiSpinStep {
-    RAKUGAKI_TURN = 1,    /* 10 frames turning toward its bounce angle */
+    RAKUGAKI_TURN = 1,    /* 10 frames turning to the way the wall faces */
     RAKUGAKI_TIP_OVER = 2 /* tips over, fading after 20 frames */
 };
 
-/* Pushed by a kart or against a wall: turns toward its bounce angle, tips
+/* Against a wall: turns toward the way the wall faces, tips
  * over and fades. */
 static void RakugakiPenItem_SpinDownTick(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
@@ -487,9 +487,9 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *self, ItemWorkCommon *work)
     self->EaseScale(1.0f);
 }
 
-/* Dust or a hit flash where the pen is; the effects belong to the kart the
- * pen holds, and the flash follows whatever hit the pen. */
-void Item_SpawnHitBurstParticles(ItemObject *self, ItemWorkCommon *work, signed char kind, float yaw) {
+/* Ink flies from where the pen is, as `kind` (PenBurst) says; `yaw` is for
+ * PENBURST_BACK. The drops belong to the kart the pen is on. */
+void Item_RakugakiPen_SplashInk(ItemObject *self, ItemWorkCommon *work, signed char kind, float yaw) {
     int count = 1;
 
     if (kind != PENBURST_ONE) {

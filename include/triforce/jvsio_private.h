@@ -3,12 +3,20 @@
 /* Triforce JVS I/O over SI channel 0. */
 #include <dolphin.h>
 
+/* JvsRing::state */
+enum {
+    JVSRING_OK = 0,         /* receiving */
+    JVSRING_OVERRUN = 1,    /* a byte came with the ring full: JvsRing_Count
+                               empties it and reports 0xFFFF once */
+    JVSRING_UNSET = 0x80    /* no ring yet (JvsIo_Init, before JvsRing_Init) */
+};
+
 typedef struct JvsRing {
     /* 0x0 */ u16 size;
     /* 0x2 */ u16 rd;
     /* 0x4 */ u16 wr;
     /* 0x8 */ u8* buf;
-    /* 0xC */ u8 state;
+    /* 0xC */ u8 state; /* JVSRING_* */
     /* 0xD */ u8 uartStat0; /* reply 0x23 / 0x24 (BaseReq_UartStatus) */
     /* 0xE */ u8 uartStat1;
     /* 0xF */ u8 uartStat2;
