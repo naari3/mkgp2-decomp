@@ -172,8 +172,8 @@ void clWCBlossom::Update() {
         if (p->age != -1.0f) {
             PSVECAdd(&p->position, &p->velocity, &p->position);
             PSVECAdd(&p->rotation, &p->spin, &p->rotation);
-            p->position.x += p->sway * LUT_Sin12Bit(p->phase);
-            p->position.z += p->sway * LUT_CosineDeg(p->phase);
+            p->position.x += p->sway * LUT_SinDeg(p->phase);
+            p->position.z += p->sway * LUT_CosDeg(p->phase);
             p->phase += p->phaseStep;
             p->age += p->ageStep;
             if (p->age < 30.0f) {

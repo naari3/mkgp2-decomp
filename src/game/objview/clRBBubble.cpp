@@ -154,7 +154,7 @@ inline void clRBBubble::UpdateParticles() {
             continue;
         }
         p->pos.y += p->speed;
-        p->offset = p->amplitude * LUT_Sin12Bit(p->age * p->frequency);
+        p->offset = p->amplitude * LUT_SinDeg(p->age * p->frequency);
         float start = fadeStart[p->type];
         if (p->age < start) {
             p->alpha = 1.0f;

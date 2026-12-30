@@ -28,7 +28,7 @@
 /* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
 DemoVfx::DemoVfx() {
     model = new clNormal3D("ef_hinokos.dat", 1);
-    JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
+    JObjTree_SetPEPreset(model->GetRootJObj(), PE_PRESET_ADD);
     roots[0] = model->ResolveJointByName("_hinoko_o_joint");
     roots[1] = model->ResolveJointByName("_hinoko_r_joint");
     roots[2] = model->ResolveJointByName("_hinoko_y_joint");

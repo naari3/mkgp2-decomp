@@ -238,7 +238,7 @@ void BananaField::Render() {
     }
     for (b = items; b < items + count; b++) {
         if (b->state == BANANA_HIT) {
-            model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y,
+            model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_SinDeg(4.5f * b->timer) + b->pos.y,
                                             b->pos.z);
             model->SetJObjRotationX(MTXDegToRad((5.0f * b->timer)) * LookupCos(b->angle));
             model->SetJObjRotationZ(MTXDegToRad((5.0f * b->timer)) * LookupSin(b->angle));

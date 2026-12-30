@@ -372,9 +372,9 @@ void CoinSystem_UpdateAll() {
         case COIN_IDLE:
             /* The idle bob and sway, a 240-frame cycle. */
             b = c->timer / 240.0f;
-            c->spin += 0.2f * LUT_Sin12Bit(360.0f * b);
+            c->spin += 0.2f * LUT_SinDeg(360.0f * b);
             c->WrapSpin();
-            c->cur.y = 5.0f * LUT_Sin12Bit(720.0f * b) + (5.5f + c->pos.y);
+            c->cur.y = 5.0f * LUT_SinDeg(720.0f * b) + (5.5f + c->pos.y);
             if ((c->timer += 1.0f) >= 240.0f) {
                 c->timer = 0.0f;
             }
@@ -394,10 +394,10 @@ void CoinSystem_UpdateAll() {
                     if (c->sparks[i].life < 0.0f) {
                         c->sparks[i].life = 0.0f;
                         c->sparks[i].offset.x =
-                            5.0f * LUT_Sin12Bit(360.0f * g_randTable64[g_coinSparkAngleIdx]);
+                            5.0f * LUT_SinDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
                         c->sparks[i].offset.y = 10.0f * g_randTable48[g_coinSparkYIdx];
                         c->sparks[i].offset.z =
-                            5.0f * LUT_CosineDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
+                            5.0f * LUT_CosDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
                         StepRand64(g_coinSparkAngleIdx);
                         StepRand48(g_coinSparkYIdx);
                         break;
@@ -461,7 +461,7 @@ void CoinSystem_UpdateAll() {
             PSMTXMultVec(m, &dir, &dir);
             PSVECScale(&dir, &dir, 50.0f * c->owner->GetVelocityMagnitude() * t);
             PSVECAdd(&c->cur, &dir, &c->cur);
-            float s = LUT_Sin12Bit(180.0f * t);
+            float s = LUT_SinDeg(180.0f * t);
             dir.x = c->owner->GetKartRootMtx()[0][1];
             dir.y = c->owner->GetKartRootMtx()[1][1];
             dir.z = c->owner->GetKartRootMtx()[2][1];
@@ -486,7 +486,7 @@ void CoinSystem_UpdateAll() {
         case COIN_HOMING_NEAR: {
             /* As COIN_HOMING over a 30-frame lead, collected within 15. */
             c->StartHoming();
-            c->spin += 0.2f * LUT_Sin12Bit(360.0f * (c->timer / 40.0f));
+            c->spin += 0.2f * LUT_SinDeg(360.0f * (c->timer / 40.0f));
             c->WrapSpin();
             b = c->owner->GetKartRootMtx()[0][3] + 30.0f * c->owner->GetVelocityPtr()->x;
             a = c->owner->GetKartRootMtx()[1][3] + 30.0f * c->owner->GetVelocityPtr()->y;

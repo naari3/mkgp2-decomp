@@ -212,7 +212,7 @@ unsigned int Menu::ReadInput() {
     return DBGMENU_KEY_NONE;
 }
 
-/* Draws the top menu (dimmed under a popup) and the popup, beside the
+/* Draws the top menu (its cursor steady under a popup) and the popup, beside the
  * cursor line or at the top, then lets each open menu's callback draw. */
 void DbgMenu_DrawAll(void) {
     if (g_dbgMenuRoot == 0) {
@@ -279,8 +279,8 @@ static void DrawBorderFrame(int x, int y, int lines) {
 
 /* Draws the menu in a frame: the title, [cursor/count] and up to nine
  * items, scrolled to keep the cursor in the middle, with a > on the cursor
- * (blinking when dim). */
-void Menu::Draw(int x, int y, unsigned char dim) {
+ * (blinking when blink is set). */
+void Menu::Draw(int x, int y, unsigned char blink) {
     if (count == 0) {
         DrawBorderFrame(x, y, 4);
         DbgConsole_Printf(x + 22, y, "[0000/0000]");
@@ -308,7 +308,7 @@ void Menu::Draw(int x, int y, unsigned char dim) {
         for (i = 0; i < count; i++) {
             if (item != 0) {
                 if (i >= start && i < start + 9) {
-                    if (i == cursor && (g_dbgMenuBlinkTimer <= 15 || !dim)) {
+                    if (i == cursor && (g_dbgMenuBlinkTimer <= 15 || !blink)) {
                         DbgConsole_Printf(x + 1, top + i - start, ">");
                     }
                     DbgConsole_Printf(x + 2, top + i - start, item->name);

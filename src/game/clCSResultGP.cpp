@@ -138,7 +138,7 @@ void clCSResultGP::run() {
                 case clCSResultGPEntry::PHASE_DRIVE_IN:
                     e[i].t += 1.0f;
                     x = -18.0f * e[i].t + 718.0f;
-                    y = 350.0f + LUT_Sin12Bit(45.0f * e[i].t);
+                    y = 350.0f + LUT_SinDeg(45.0f * e[i].t);
                     sy = 0.0f;
                     sx = DEG_TO_RAD(-90.0f);
                     if (x < off + g_resultGPSlotX[i]) {
@@ -155,9 +155,9 @@ void clCSResultGP::run() {
                     sy = 0.1f * (MTXDegToRad(10.0f) * e[i].t);
                     sx = DEG_TO_RAD(82.0f) * (e[i].t / 10.0f) + -DEG_TO_RAD(90.0f);
                     if (e[i].t <= 8.0f) {
-                        s = 1.5f * LUT_Sin12Bit(11.25f * e[i].t);
+                        s = 1.5f * LUT_SinDeg(11.25f * e[i].t);
                     } else {
-                        s = 0.5f * LUT_CosineDeg(45.0f * (e[i].t - 8.0f)) + 1.0f;
+                        s = 0.5f * LUT_CosDeg(45.0f * (e[i].t - 8.0f)) + 1.0f;
                     }
                     Draw2D_SpriteScaled(layer + 1, -20.0f + x, 380.0f, s, s, i + RES_RESULT_RANK_0);
                     if (e[i].t >= 10.0f) {
@@ -189,7 +189,7 @@ void clCSResultGP::run() {
                     Draw2D_Sprite(layer + 1, nx, 380.0f, i + RES_RESULT_RANK_0);
                     if (slot->localPlayer) {
                         Draw2D_SpriteRGBA(layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f,
-                                          0.8f * LUT_Sin12Bit(2.0f * e[i].t), i + 0x96B, DRAW2D_TINT);
+                                          0.8f * LUT_SinDeg(2.0f * e[i].t), i + 0x96B, DRAW2D_TINT);
                     }
                     if (e[i].t >= 90.0f) {
                         e[i].t = 0.0f;

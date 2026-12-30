@@ -34,7 +34,8 @@ the fable thread those from 0x80200000 on.
 - 12-30 (fable thread): DisplayContext, clFlowFigure, clTPLLoad, clSpriteViewer,
   clFlashViewer, CourseUiTables, UISeHelpers, clMnCardErr, DisplayBuffer,
   clFloatCntSchedule, clAdjustmentDraw, clMnCardT0Interface, clButtonLamp,
-  clAdjustment
+  clAdjustment, clMiyazaki, miyazakishare, DbgMenu (both), miyazakiconsole,
+  Draw2D
 
 ## To read, below 0x80200000
 

@@ -189,7 +189,7 @@ void clMRAirShip::Draw() {
     if (object == 0 || paths == 0) {
         return;
     }
-    float swing = MTXDegToRad(60.0f) * LUT_Sin12Bit(360.0f * phase);
+    float swing = MTXDegToRad(60.0f) * LUT_SinDeg(360.0f * phase);
     float turn = MTXDegToRad(360.0f) * phase2;
     for (i = 0; i < AIRSHIPS; i++) {
         Vec probe;

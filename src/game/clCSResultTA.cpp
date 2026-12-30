@@ -63,7 +63,7 @@ inline unsigned char clCSResultTA_Pressed(int mask) {
  * banner is drawn over them. */
 inline void clCSResultTA::DrawRank(float alpha) {
     float t;
-    LUT_Sin12Bit(3.0f * blinkT);
+    LUT_SinDeg(3.0f * blinkT);
     if (slideT > 10.0f) {
         t = 1.0f - Saturate<float>((slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
         Draw2D_SpriteRGBA(layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, alpha, RES_RESULT_TIME);

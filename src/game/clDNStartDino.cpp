@@ -1261,7 +1261,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
     }
     fire = new clNormal3D("koopa_fire.dat", 1);
     if (fire) {
-        JObjTree_SetMObjBufferPreset(fire->GetRootJObj(), 1);
+        JObjTree_SetPEPreset(fire->GetRootJObj(), PE_PRESET_ADD);
         HSD_JObjSetFlags(fire->GetRootJObj(), JOBJ_BILLBOARD);
     }
     for (int i = 0; i < 20; i++) {
@@ -1554,7 +1554,7 @@ Hinoko::Hinoko() {
         joints[0] = model->ResolveJointByName("_hinoko_o_joint");
         joints[1] = model->ResolveJointByName("_hinoko_r_joint");
         joints[2] = model->ResolveJointByName("_hinoko_y_joint");
-        JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
+        JObjTree_SetPEPreset(model->GetRootJObj(), PE_PRESET_ADD);
         HSD_JObjSetFlags(joints[0], JOBJ_BILLBOARD);
         HSD_JObjSetFlags(joints[1], JOBJ_BILLBOARD);
         HSD_JObjSetFlags(joints[2], JOBJ_BILLBOARD);

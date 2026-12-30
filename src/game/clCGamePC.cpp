@@ -147,7 +147,7 @@ inline void BiribiriObstacles::Update() {
         }
         float lift = 0.0f;
         if (g_biribiriObstacles[i].onUfo) {
-            lift = 5.0f * LUT_Sin12Bit(3.0f * obstacles[i].phase) + 5.0f;
+            lift = 5.0f * LUT_SinDeg(3.0f * obstacles[i].phase) + 5.0f;
         }
         obstacles[i].a = g_biribiriObstacles[i].a;
         obstacles[i].b = g_biribiriObstacles[i].b;

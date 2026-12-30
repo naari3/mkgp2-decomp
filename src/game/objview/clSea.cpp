@@ -84,8 +84,8 @@ struct WaveTex {
         for (int i = 0; i < count; i++) {
             dst = &output[i];
             src = &input[indices[i]];
-            GXDATA_SET_F32(&dst->u, ampU * LUT_CosineDeg(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
-            GXDATA_SET_F32(&dst->v, ampV * LUT_Sin12Bit(GXDATA_F32(&src->v) * fv + phaseV) + GXDATA_F32(&src->v));
+            GXDATA_SET_F32(&dst->u, ampU * LUT_CosDeg(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
+            GXDATA_SET_F32(&dst->v, ampV * LUT_SinDeg(GXDATA_F32(&src->v) * fv + phaseV) + GXDATA_F32(&src->v));
         }
     }
 };
@@ -204,7 +204,7 @@ clSea::clSea() {
         return;
     }
     model = new clNormal3D(name, 0);
-    JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
+    JObjTree_SetPEPreset(model->GetRootJObj(), PE_PRESET_ADD);
     wave = new WaveTex(model->ResolveJointByName(joint));
     wave->speedU = 1.0f;
     wave->speedV = 1.2f;

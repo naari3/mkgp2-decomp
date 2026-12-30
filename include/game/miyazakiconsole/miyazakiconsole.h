@@ -90,11 +90,11 @@ struct Menu {
     ~Menu();
     void Clear();
     unsigned int ReadInput();
-    void Draw(int x, int y, unsigned char dim);
+    void Draw(int x, int y, unsigned char blink);
     void DeleteChildren();
     void SetCallback(MenuCallback newCallback);
     void AddItem(const char *name);
-    void AddSoundKinds();
+    void AddCharacters();
     void AddFxIdItem(char *title,unsigned int id);
 };
 

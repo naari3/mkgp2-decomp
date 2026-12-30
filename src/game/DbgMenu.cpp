@@ -27,8 +27,6 @@
 #include "game/clJobRunner.h"
 #include "game/types/DbgPaletteSet.h"
 #include "game/types/ResCtrl.h"
-#include "game/types/ScrollEntry.h"
-#include "game/types/JointEntry.h"
 #include "game/types/Vec.h"
 #include "game/types/DbgParticle.h"
 #include "game/types/ItemShowcase.h"
@@ -79,10 +77,20 @@ public:
     clHidaka() { sel = 8; scene = 0; }
 };
 
-struct ResNode {
-    signed char type;
-    unsigned char pad[3];
-    void *data;
+/* A page of the attract test (clHidaka_test08): its name in the list, the
+ * AttractPage and which cut, logo or demo of it. */
+struct AttractTestPage {
+    char name[0x10];
+    int page;
+    int part;
+};
+
+/* A sprite of the title test (clHidaka_test11). */
+struct TitleTestSprite {
+    int id;
+    float x;
+    float y;
+    float rotation;
 };
 
 extern "C" {
@@ -90,9 +98,9 @@ extern "C" {
 /* The test scenes' tables, in the order they are laid out. */
 /* The head of the unit's .sdata (0x806CF320..0x806CF330). */
 extern "C" {
-int g_sprMng2TestResStopCount = 13;
+int g_sprViewerStopCount = 13;
 float g_dbgParticleResScale[2] = { 0.0f, 1.0f };
-int g_scrollListCount = 6;
+int g_titleTestSpriteCount = 6;
 }
 void *g_dbgLoadedTlut[16] = {
     0,
@@ -112,7 +120,7 @@ void *g_dbgLoadedTlut[16] = {
     0,
     0
 };
-int g_sprMng2TestResStops[13] = {
+int g_sprViewerStops[13] = {
     5305, 144, 239, 333, 423, 7885, 9189, 1014,
     5047, 5049, 1267, 7052, 5041
 };
@@ -127,7 +135,7 @@ AnimEntry g_dbgParticleResTree[4] = {
     { ANIMTRACK_SCALE_Y, &g_dbgParticleResScale },
     { ANIMTRACK_END, 0 }
 };
-ScrollEntry g_scrollListEntries[6] = {
+TitleTestSprite g_titleTestSprites[6] = {
     { 2621, 63.899994f, 239.5f, 0.0f },
     { 2622, 383.9f, 239.5f, 0.0f },
     { 2623, 147.9f, 239.5f, 0.0f },
@@ -137,13 +145,13 @@ ScrollEntry g_scrollListEntries[6] = {
 };
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
-int g_dbgNextPaletteColor;
-int g_dbgSprMng2TestResId;
-float g_scrollListY;
-signed char g_scrollListInit;
+int g_dbgNextTlut;
+int g_sprViewerResId;
+float g_titleTestOffsetY;
+signed char g_titleTestOffsetInit;
 
 /* Defined below. */
-extern void DbgScene_PreloadResourceTree(ResNode *tree);
+extern void DbgScene_PreloadResourceTree(AnimEntry *tree);
 /* defined at the end of this file */
 extern Particle g_dbgParticles[500];
 extern char g_dbgParticleUsed[500];
@@ -184,7 +192,7 @@ public:
     virtual void Draw();
     virtual ~clHidaka_test00();
     clHidaka_test00() {
-        g_dbgSprMng2TestResId = RES_TIMEUP_LOGO;
+        g_sprViewerResId = RES_TIMEUP_LOGO;
         PreloadResource(RES_TIMEUP_LOGO);
     }
 };
@@ -218,26 +226,26 @@ public:
     void UpdateCamera();
     int state;
     int inited;
-    unsigned char quit;
-    unsigned char next;
-    unsigned char save;
-    unsigned char inc;
-    unsigned char dec;      /* inc / dec: steer pressed with the stick on X; */
-    unsigned char pitchInc; /* the pitch and zoom pairs: with it on Y or Z */
-    unsigned char pitchDec;
-    unsigned char zoomInc;
-    unsigned char zoomDec;
+    unsigned char cancel;
+    unsigned char next;       /* the item button */
+    unsigned char test;       /* the item button with both pedals down */
+    unsigned char left;       /* steered left / right without a pedal; */
+    unsigned char right;
+    unsigned char pitchLeft;  /* with the brake held; */
+    unsigned char pitchRight;
+    unsigned char zoomLeft;   /* with the accelerator held */
+    unsigned char zoomRight;
     unsigned char pad15[3];
-    float yawP;
-    float yawN;
+    float yawP;     /* how far (0 to 1) the wheel is turned to the left / right, */
+    float yawN;     /* for the same three cases */
     float pitchP;
     float pitchN;
     float zoomP;
     float zoomN;
     int sel;
     int cup;
-    int lr;
-    int rev;
+    int longRound;
+    int reverse;
     int variant;
     Vec pos;
     Vec target;
@@ -248,13 +256,13 @@ public:
     int mode; /* the viewer mode the overlay names (Draw) */
     int savedMode;
     Vec saved;
-    float t;
-    Vec a;
-    Vec b;
-    Vec c;
-    clMap *env;
-    clCamera *scene;
-    clNormal3D *obj;
+    float flight;
+    Vec startPos;
+    Vec endPos;
+    Vec targetPos;
+    clMap *map;
+    clCamera *camera;
+    clNormal3D *marker;
 public:
     clHidaka_test02() {
         DrawManager_GetOrCreate();
@@ -267,23 +275,23 @@ public:
         inited = 0;
         sel = 0;
         cup = CUP_MR;
-        lr = 0;
-        rev = 0;
+        longRound = 0;
+        reverse = 0;
         variant = 0;
-        env = 0;
-        scene = 0;
-        obj = 0;
+        map = 0;
+        camera = 0;
+        marker = 0;
     }
     int TurnYawPitch();
     int Zoom(int changed);
 };
 
-inline void PaletteSet::NextColor() {
-    int i = g_dbgNextPaletteColor;
-    color = kTlutNames[i];
-    g_dbgNextPaletteColor = i + 1;
-    if (g_dbgNextPaletteColor >= 16) {
-        g_dbgNextPaletteColor = 0;
+inline void PaletteSet::NextTlut() {
+    int i = g_dbgNextTlut;
+    tlut = kTlutNames[i];
+    g_dbgNextTlut = i + 1;
+    if (g_dbgNextTlut >= 16) {
+        g_dbgNextTlut = 0;
     }
 }
 
@@ -295,15 +303,15 @@ static void LoadPaletteSet(PaletteSet &set, const char *name) {
     if (set.pal != 0) {
         int i, rgbOffset, ciOffset;
         set.count = set.pal->numDescriptors;
-        set.rgb = new unsigned char[set.count << 5];
-        set.ci = new unsigned char[set.count * 0xC];
+        set.texObjs = new unsigned char[set.count << 5];
+        set.tlutObjs = new unsigned char[set.count * 0xC];
         for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count; ciOffset += 0xC, rgbOffset += 0x20, i++) {
             if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {
-                set.NextColor();
-                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.rgb + rgbOffset),
-                                       (GXTlutObj *)(set.ci + ciOffset), set.color, i);
+                set.NextTlut();
+                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.texObjs + rgbOffset),
+                                       (GXTlutObj *)(set.tlutObjs + ciOffset), set.tlut, i);
             } else {
-                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.rgb + rgbOffset), i);
+                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.texObjs + rgbOffset), i);
             }
         }
     }
@@ -518,7 +526,7 @@ inline void Particle::ResetParticle(AnimEntry *anim) {
     x = 0.0f;
     y = 0.0f;
     id = -1;
-    type = 0;
+    layer = 0;
     done = 0;
     this->anim.Reset(anim);
 }
@@ -568,7 +576,7 @@ static void Particle_UpdatePool() {
                 ResCtrl r;
                 r.Clear();
                 r.resId = e->id;
-                e->handle = (int)r.CreateHandle(e->type);
+                e->handle = (int)r.CreateHandle(e->layer);
             }
             if (*state == 2 && e->done) {
                 SpriteHandle_Destroy(e->handle);
@@ -604,8 +612,8 @@ static void OrbitOffset(Vec *v, clHidaka_test02 *self, float d) {
     Vec2_RotateY(v, v, self->yaw);
 }
 
-/* Turns the Map Viewer camera by the held yaw and pitch amounts (degrees
- * per frame); returns whether it moved. */
+/* Turns the Map Viewer camera by the held yaw and pitch amounts; returns
+ * whether it moved. */
 inline int clHidaka_test02::TurnYawPitch() {
     int changed = 0;
 
@@ -665,17 +673,17 @@ void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
     if (e->clut != 0) {
         int k;
         for (k = 0; k < 16; k++) {
-            if (color == kTlutNames[k]) {
+            if (tlut == kTlutNames[k]) {
                 break;
             }
         }
-        if (g_dbgLoadedTlut[k] != ci) {
-            GXLoadTlut(ci + idx * 0xC, color);
-            g_dbgLoadedTlut[k] = ci;
+        if (g_dbgLoadedTlut[k] != tlutObjs) {
+            GXLoadTlut(tlutObjs + idx * 0xC, tlut);
+            g_dbgLoadedTlut[k] = tlutObjs;
         }
-        GXLoadTexObj(rgb + idx * 0x20, GX_TEXMAP0);
+        GXLoadTexObj(texObjs + idx * 0x20, GX_TEXMAP0);
     } else {
-        GXLoadTexObj(rgb + idx * 0x20, GX_TEXMAP0);
+        GXLoadTexObj(texObjs + idx * 0x20, GX_TEXMAP0);
     }
     float w = e->tex->width;
     float h = e->tex->height;
@@ -695,40 +703,40 @@ Particle::Particle() : anim(0) {
     handle = 0;
 }
 
-/* Preload what a resource script names. A script is an array of tagged
- * records ending with type 0xD: type 0 counts the ids of a list ending with
- * -1 or -2, type 1 preloads that many ids, type 0xC runs a nested script. */
-void DbgScene_PreloadResourceTree(ResNode *tree)
+/* Preloads the sprites an AnimState description shows: the CURRENT track's
+ * resource ids, one for each key of the KEYS track before it, also in the
+ * descriptions its VALUE4 tracks point to. */
+void DbgScene_PreloadResourceTree(AnimEntry *tree)
 {
     int j;
 
     unsigned int offset = 0;
     signed char count = 1;
-    for (ResNode *node = &tree[0]; node->type != 0xD;
+    for (AnimEntry *node = &tree[0]; node->type != ANIMTRACK_END;
          node = &tree[++offset]) {
         switch (node->type) {
-        case 0: {
+        case ANIMTRACK_KEYS: {
             count = 0;
-            while (((int *)node->data)[count] != -1 && ((int *)node->data)[count] != -2) {
+            while (node->ints[count] != -1 && node->ints[count] != -2) {
                 count++;
             }
             break;
         }
-        case 1: {
+        case ANIMTRACK_CURRENT: {
             for (j = 0; j < count; j++) {
-                PreloadResource(((int *)node->data)[j]);
+                PreloadResource(node->ints[j]);
             }
             break;
         }
-        case 0xC:
-            DbgScene_PreloadResourceTree((ResNode *)node->data);
+        case ANIMTRACK_VALUE4:
+            DbgScene_PreloadResourceTree((AnimEntry *)node->data);
             break;
         }
     }
 }
 
-/* "00:Spr Viewer": steps through the sprite resource ids (with button 4 / 2,
- * to the next or previous g_sprMng2TestResStops entry) and shows the
+/* "00:Spr Viewer": steps through the sprite resource ids (with INPUT_BUTTON3
+ * or INPUT_BUTTON2, to the next or previous g_sprViewerStops entry) and shows the
  * current one in the middle of the screen. */
 unsigned char clHidaka_test00::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
@@ -736,25 +744,25 @@ unsigned char clHidaka_test00::Update() {
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
-    int prev = g_dbgSprMng2TestResId;
+    int prev = g_sprViewerResId;
     if (pad->IsPressed(INPUT_STEER_PLUS) || (pad->IsHeld(INPUT_STEER_PLUS) && pad->IsHeld(INPUT_DECIDE))) {
-        if (++g_dbgSprMng2TestResId >= RES_NAMCAM_PHOTO_0) {
-            g_dbgSprMng2TestResId = 0;
+        if (++g_sprViewerResId >= RES_NAMCAM_PHOTO_0) {
+            g_sprViewerResId = 0;
         }
     } else if (pad->IsPressed(INPUT_STEER_MINUS) || (pad->IsHeld(INPUT_STEER_MINUS) && pad->IsHeld(INPUT_DECIDE))) {
-        if (--g_dbgSprMng2TestResId <= -1) {
-            g_dbgSprMng2TestResId = 0x2AFF;
+        if (--g_sprViewerResId <= -1) {
+            g_sprViewerResId = 0x2AFF;
         }
     } else if (pad->IsPressed(INPUT_BUTTON3) || pad->IsPressed(INPUT_BUTTON2)) {
         int i;
 
-        for (i = 0; i < g_sprMng2TestResStopCount; i++) {
-            if (i == g_sprMng2TestResStopCount - 1) {
-                if (g_sprMng2TestResStops[i] <= g_dbgSprMng2TestResId) {
+        for (i = 0; i < g_sprViewerStopCount; i++) {
+            if (i == g_sprViewerStopCount - 1) {
+                if (g_sprViewerStops[i] <= g_sprViewerResId) {
                     break;
                 }
-            } else if (g_sprMng2TestResStops[i] <= g_dbgSprMng2TestResId &&
-                       g_dbgSprMng2TestResId < g_sprMng2TestResStops[i + 1]) {
+            } else if (g_sprViewerStops[i] <= g_sprViewerResId &&
+                       g_sprViewerResId < g_sprViewerStops[i + 1]) {
                 break;
             }
         }
@@ -764,20 +772,20 @@ unsigned char clHidaka_test00::Update() {
             i--;
         }
         if (i <= -1) {
-            i = g_sprMng2TestResStopCount - 1;
+            i = g_sprViewerStopCount - 1;
         }
-        if (g_sprMng2TestResStopCount <= i) {
+        if (g_sprViewerStopCount <= i) {
             i = 0;
         }
-        g_dbgSprMng2TestResId = g_sprMng2TestResStops[i];
+        g_sprViewerResId = g_sprViewerStops[i];
     }
-    OverlayText(2, 0, 0, "id:%d", g_dbgSprMng2TestResId);
-    if (prev != g_dbgSprMng2TestResId) {
+    OverlayText(2, 0, 0, "id:%d", g_sprViewerResId);
+    if (prev != g_sprViewerResId) {
         ReleaseResource(prev);
     }
     ResCtrl r;
     r.Clear();
-    r.resId = g_dbgSprMng2TestResId;
+    r.resId = g_sprViewerResId;
     r.Show(320.0f, 240.0f);
     r.DrawOnce(1);
     return 0;
@@ -830,18 +838,18 @@ unsigned char clHidaka_test02::Update() {
     return 0;
 }
 
-/* Read pad 0 into this frame's button flags (quit, next, save, inc/dec,
- * pitch, zoom) and stick values. */
+/* Reads pad 0 into this frame's presses (cancel, next, test, left/right) and
+ * how far the wheel is turned. */
 void clHidaka_test02::PollInput() {
-    quit = 0;
+    cancel = 0;
     next = 0;
-    save = 0;
-    inc = 0;
-    dec = 0;
-    pitchInc = 0;
-    pitchDec = 0;
-    zoomInc = 0;
-    zoomDec = 0;
+    test = 0;
+    left = 0;
+    right = 0;
+    pitchLeft = 0;
+    pitchRight = 0;
+    zoomLeft = 0;
+    zoomRight = 0;
     yawP = 0.0f;
     yawN = 0.0f;
     pitchP = 0.0f;
@@ -886,76 +894,76 @@ void clHidaka_test02::PollInput() {
     }
     if (useZ) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            zoomInc = 1;
+            zoomLeft = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            zoomDec = 1;
+            zoomRight = 1;
         }
         zoomP = vn;
         zoomN = vp;
     } else if (useY) {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            pitchInc = 1;
+            pitchLeft = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            pitchDec = 1;
+            pitchRight = 1;
         }
         pitchP = vn;
         pitchN = vp;
     } else {
         if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
-            inc = 1;
+            left = 1;
         }
         if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
-            dec = 1;
+            right = 1;
         }
         yawP = vn;
         yawN = vp;
     }
     if (pad->IsPressed(INPUT_ITEM) == 1) {
         if (pad->IsHeld(INPUT_ACCEL) == 1 && pad->IsHeld(INPUT_BRAKE) == 1) {
-            save = 1;
+            test = 1;
         } else {
             next = 1;
         }
     }
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
-        quit = 1;
+        cancel = 1;
     }
 }
 
-/* The [select] page: `next` steps through the stage, type (short/long),
- * direction and time-of-day rows, inc/dec change the row; `quit` goes on to
- * the viewer. */
+/* The [select] page: next steps through the stage, type (short/long),
+ * direction and time-of-day rows, left/right change the row; cancel goes on
+ * to the viewer. */
 void clHidaka_test02::SelectStage() {
     if (next) {
         sel = (sel + 1) % 4;
     }
-    if (inc) {
+    if (left) {
         switch (sel) {
         case 0:
             cup = (cup + 8) % 9;
             break;
         case 1:
-            lr = (lr + 1) % 2;
+            longRound = (longRound + 1) % 2;
             break;
         case 2:
-            rev = (rev + 1) % 2;
+            reverse = (reverse + 1) % 2;
             break;
         case 3:
             variant = (variant + 3) % 4;
             break;
         }
-    } else if (dec) {
+    } else if (right) {
         switch (sel) {
         case 0:
             cup = (cup + 10) % 9;
             break;
         case 1:
-            lr = (lr + 3) % 2;
+            longRound = (longRound + 3) % 2;
             break;
         case 2:
-            rev = (rev + 3) % 2;
+            reverse = (reverse + 3) % 2;
             break;
         case 3:
             variant = (variant + 5) % 4;
@@ -994,7 +1002,7 @@ void clHidaka_test02::SelectStage() {
         OverlayText(2, 2, row++, "stage:DN_STADIUM");
         break;
     }
-    switch (lr) {
+    switch (longRound) {
     case 0:
         OverlayText(2, 2, row++, "type:SHORT");
         break;
@@ -1002,7 +1010,7 @@ void clHidaka_test02::SelectStage() {
         OverlayText(2, 2, row++, "type:LONG");
         break;
     }
-    switch (rev) {
+    switch (reverse) {
     case 0:
         OverlayText(2, 2, row++, "direction:STRAIGHT");
         break;
@@ -1024,25 +1032,25 @@ void clHidaka_test02::SelectStage() {
         OverlayText(2, 2, row, "timezone:MIDNIGHT");
         break;
     }
-    if (quit) {
+    if (cancel) {
         state = MAPVIEW_SHOW;
         inited = 0;
     }
 }
 
 /* The viewer. The first call loads the chosen course (environment, camera at
- * the start position, a test model, the item boxes). `next` cycles the modes:
- * move all, move the target, move the start (a) or end (b) of a camera path;
- * `save` flies the camera between a and b in 120 frames and comes back. `quit`
+ * the start position, the target marker, the item boxes). next cycles the modes:
+ * move all, move the target, move the start or end of a camera path; test
+ * flies the camera from start to end in 120 frames and comes back. cancel
  * frees it all and returns to the [select] page. */
 void clHidaka_test02::UpdateCamera() {
     if (inited == 0) {
         g_cupId = cup;
-        g_longRoundFlag = lr;
-        SetReverseRoundFlag(rev);
+        g_longRoundFlag = longRound;
+        SetReverseRoundFlag(reverse);
         g_courseVariantIdx = variant;
-        env = new clMap;
-        scene = new clCamera(GetKartModelNameEntry(0)->full);
+        map = new clMap;
+        camera = new clCamera(GetKartModelNameEntry(0)->full);
         GetStartPosition(0, &pos.x, &pos.y, &pos.z);
         pos.y += 20.0f;
         yaw = DEG_TO_RAD(GetCourseStartYaw());
@@ -1050,21 +1058,21 @@ void clHidaka_test02::UpdateCamera() {
         dist = 100.0f;
         OrbitOffset(&target, this, dist);
         Vec3_Add_DestFirst(&target, &pos, &target);
-        obj = new clNormal3D(g_itemDescriptorTable[ITEMMODEL_IT_S_00_POWER_ESA].model, 1);
+        marker = new clNormal3D(g_itemDescriptorTable[ITEMMODEL_IT_S_00_POWER_ESA].model, 1);
         mode = MODE_MOVE_ALL;
-        Vec3_Copy(&c, &target);
-        Vec3_Copy(&a, &pos);
-        Vec3_Copy(&b, &pos);
+        Vec3_Copy(&targetPos, &target);
+        Vec3_Copy(&startPos, &pos);
+        Vec3_Copy(&endPos, &pos);
         clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
         inited = 1;
     }
     if (next) {
         mode = (mode + 1) % 4;
         if (mode == MODE_MOVE_START) {
-            Vec3_Copy(&pos, &a);
+            Vec3_Copy(&pos, &startPos);
         }
         if (mode == MODE_MOVE_END) {
-            Vec3_Copy(&pos, &b);
+            Vec3_Copy(&pos, &endPos);
         }
         yaw = Vec3_HorizontalYawTo(&pos, &target);
         pitch = Vec3_PitchTo(&pos, &target);
@@ -1085,9 +1093,9 @@ void clHidaka_test02::UpdateCamera() {
             Vec v;
             OrbitOffset(&v, this, dist);
             Vec3_Add_DestFirst(&target, &pos, &v);
-            Vec3_Copy(&c, &target);
-            Vec3_Copy(&a, &pos);
-            Vec3_Copy(&b, &pos);
+            Vec3_Copy(&targetPos, &target);
+            Vec3_Copy(&startPos, &pos);
+            Vec3_Copy(&endPos, &pos);
         }
         break;
     }
@@ -1097,7 +1105,7 @@ void clHidaka_test02::UpdateCamera() {
             Vec v;
             OrbitOffset(&v, this, dist);
             Vec3_Add_DestFirst(&target, &pos, &v);
-            Vec3_Copy(&c, &target);
+            Vec3_Copy(&targetPos, &target);
         }
         break;
     }
@@ -1109,28 +1117,28 @@ void clHidaka_test02::UpdateCamera() {
             OrbitOffset(&v, this, dist);
             Vec3_Subtract_DestFirst(&pos, &target, &v);
             if (mode == MODE_MOVE_START) {
-                Vec3_Copy(&a, &pos);
+                Vec3_Copy(&startPos, &pos);
             } else {
-                Vec3_Copy(&b, &pos);
+                Vec3_Copy(&endPos, &pos);
             }
         }
         break;
     }
     case MODE_TEST: {
-        Vec3_Lerp(&pos, b, a, t);
-        t += 1.0f / 120.0f;
-        if (1.0f < t) {
+        Vec3_Lerp(&pos, endPos, startPos, flight);
+        flight += 1.0f / 120.0f;
+        if (1.0f < flight) {
             mode = savedMode;
             Vec3_Copy(&pos, &saved);
         }
         break;
     }
     }
-    if (mode != MODE_TEST && save) {
+    if (mode != MODE_TEST && test) {
         savedMode = mode;
         Vec3_Copy(&saved, &pos);
         mode = MODE_TEST;
-        t = 0.0f;
+        flight = 0.0f;
     }
     int row = 0;
     OverlayText(2, 0, row++, "[viewer]");
@@ -1152,25 +1160,25 @@ void clHidaka_test02::UpdateCamera() {
         break;
     }
     row++;
-    OverlayText(2, 0, row++, "target:%f, %f, %f", c.x, c.y, c.z);
-    OverlayText(2, 0, row++, " start:%f, %f, %f", a.x, a.y, a.z);
-    OverlayText(2, 0, row, "   end:%f, %f, %f", b.x, b.y, b.z);
+    OverlayText(2, 0, row++, "target:%f, %f, %f", targetPos.x, targetPos.y, targetPos.z);
+    OverlayText(2, 0, row++, " start:%f, %f, %f", startPos.x, startPos.y, startPos.z);
+    OverlayText(2, 0, row, "   end:%f, %f, %f", endPos.x, endPos.y, endPos.z);
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_SERVICE)) {
-        DebugPrintf("\t%f, %f, %f, %f\n\n", c.x, c.z, a.x, a.z);
+        DebugPrintf("\t%f, %f, %f, %f\n\n", targetPos.x, targetPos.z, startPos.x, startPos.z);
     }
-    scene->SetEyePosition(&pos);
-    scene->SetInterest(&target);
-    SetCourseScene3D(scene);
+    camera->SetEyePosition(&pos);
+    camera->SetInterest(&target);
+    SetCourseScene3D(camera);
     teSingleton<clItemBoxManager>::GetInstance()->Update();
-    env->UpdateAndCullZones_Timed();
-    if (quit) {
+    map->UpdateAndCullZones_Timed();
+    if (cancel) {
         teSingleton<clItemBoxManager>::DeleteInstance();
-        delete env;
-        env = 0;
-        delete scene;
-        scene = 0;
-        delete obj;
-        obj = 0;
+        delete map;
+        map = 0;
+        delete camera;
+        camera = 0;
+        delete marker;
+        marker = 0;
         state = 0;
         inited = 0;
     }
@@ -1178,34 +1186,34 @@ void clHidaka_test02::UpdateCamera() {
 
 /* Draws the Map Viewer's course with the item boxes and the target marker. */
 void clHidaka_test02::Draw() {
-    if (scene != 0 && env != 0 && scene->Ready()) {
+    if (camera != 0 && map != 0 && camera->Ready()) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        scene->DebugFlush();
-        env->RenderObjects_Timed();
-        env->RenderSubsystemPass2_Timed();
+        camera->DebugFlush();
+        map->RenderObjects_Timed();
+        map->RenderSubsystemPass2_Timed();
         teSingleton<clItemBoxManager>::GetInstance()->Draw();
-        obj->SetJObjFlagsAll(JOBJ_RBILLBOARD);
-        obj->SetJObjPositionVec(&target);
-        obj->SetJObjScaleXYZ(1.0f, 1.0f, 1.0f);
-        obj->DriveAnimMatrix();
-        obj->Exec();
-        obj->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
-        obj->RenderJObjTree(7);
+        marker->SetJObjFlagsAll(JOBJ_RBILLBOARD);
+        marker->SetJObjPositionVec(&target);
+        marker->SetJObjScaleXYZ(1.0f, 1.0f, 1.0f);
+        marker->DriveAnimMatrix();
+        marker->Exec();
+        marker->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
+        marker->RenderJObjTree(7);
         DrawManager_FlushFrame();
-        scene->Render();
+        camera->Render();
     }
 }
 
 /* Frees the course and every manager the Map Viewer started. */
 clHidaka_test02::~clHidaka_test02() {
-    if (env != 0) {
-        delete env;
+    if (map != 0) {
+        delete map;
     }
-    if (scene != 0) {
-        delete scene;
+    if (camera != 0) {
+        delete camera;
     }
-    if (obj != 0) {
-        delete obj;
+    if (marker != 0) {
+        delete marker;
     }
     teSingleton<clItemBoxManager>::DeleteInstance();
     ItemObjectManager_Reset();
@@ -1265,13 +1273,13 @@ void clHidaka_test03::Draw() {
     PaletteSet *set = &g_dbgAkabeiPalette[0];
     TEXDescriptor *e0 = TEXGetPaletteEntry(set->pal, 0);
     TEXDescriptor *e1 = TEXGetPaletteEntry(g_dbgAkabeiPalette[0].pal, 1);
-    GXLoadTexObj(g_dbgAkabeiPalette[0].rgb, GX_TEXMAP0);
+    GXLoadTexObj(g_dbgAkabeiPalette[0].texObjs, GX_TEXMAP0);
     if (e0->clut != 0) {
-        GXLoadTlut(set->ci, 0);
+        GXLoadTlut(set->tlutObjs, 0);
     }
-    GXLoadTexObj(set->rgb + 0x20, GX_TEXMAP1);
+    GXLoadTexObj(set->texObjs + 0x20, GX_TEXMAP1);
     if (e1->clut != 0) {
-        GXLoadTlut(set->ci + 0xC, 1);
+        GXLoadTlut(set->tlutObjs + 0xC, 1);
     }
     float hw = e0->tex->width / 2.0f;
     float hh = e0->tex->height / 2.0f;
@@ -1301,9 +1309,12 @@ clHidaka_test03::~clHidaka_test03() {}
 
 clHidaka_test04::clHidaka_test04() {
     ResetParticlePool();
-    DbgScene_PreloadResourceTree((ResNode *)g_dbgParticleResTree);
+    DbgScene_PreloadResourceTree(g_dbgParticleResTree);
 }
 
+/* "04:Anm Test": starts a particle at a random place each frame. The
+ * description g_dbgParticleResTree has no resource ids, so none of them gets a
+ * sprite and the screen stays empty. */
 unsigned char clHidaka_test04::Update() {
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
@@ -1323,6 +1334,7 @@ clHidaka_test04::~clHidaka_test04() {
     SpriteHandle_ResetAll();
 }
 
+/* "05:TPL Test2": one palette entry as a textured quad, on green. */
 unsigned char clHidaka_test05::Update() {
     return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
@@ -1337,6 +1349,7 @@ void clHidaka_test05::Draw() {
 
 clHidaka_test05::~clHidaka_test05() {}
 
+/* "06:SprMng2 Test": one sprite kept by a handle the constructor makes. */
 unsigned char clHidaka_test06::Update() {
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
@@ -1351,6 +1364,7 @@ void clHidaka_test06::Draw() {
 
 clHidaka_test06::~clHidaka_test06() {}
 
+/* "07:ScrEff Test": a model drawn in the 2D view of the screen. */
 unsigned char clHidaka_test07::Update() {
     return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
@@ -1377,7 +1391,7 @@ unsigned char clHidaka_test08::Update() {
         return 1;
     }
     if (!view) {
-        JointEntry t[0x22] = { { "movie old", ATTRACTPAGE_SALES, 0 }, { "movie all", ATTRACTPAGE_SALES2, -1 },
+        AttractTestPage t[0x22] = { { "movie old", ATTRACTPAGE_SALES, 0 }, { "movie all", ATTRACTPAGE_SALES2, -1 },
                            { "movie cut0", ATTRACTPAGE_SALES2, 0 },
                            { "movie cut1", ATTRACTPAGE_SALES2, 1 },
                            { "movie cut2", ATTRACTPAGE_SALES2, 2 },
@@ -1421,7 +1435,7 @@ unsigned char clHidaka_test08::Update() {
         sel = (sel + 0x22) % 0x22;
         OverlayText(2, 0, 0, "%s", t[sel].name);
         if (pad->IsPressed(INPUT_DECIDE)) {
-            view = new clCSSceneAttract(t[sel].a, t[sel].b);
+            view = new clCSSceneAttract(t[sel].page, t[sel].part);
         }
     } else if (view->UpdatePage()) {
         delete view;
@@ -1478,24 +1492,24 @@ void clHidaka_test10::Draw() {}
 
 clHidaka_test10::~clHidaka_test10() {}
 
-/* "11:Ttl Test": the title animation, with the g_scrollListEntries sprites
- * while button 1 is held. */
+/* "11:Ttl Test": the title animation, with the g_titleTestSprites sprites
+ * while INPUT_DECIDE is held. */
 unsigned char clHidaka_test11::Update() {
-    if (!g_scrollListInit) {
-        g_scrollListInit = 1;
-        g_scrollListY = -0.2f;
+    if (!g_titleTestOffsetInit) {
+        g_titleTestOffsetInit = 1;
+        g_titleTestOffsetY = -0.2f;
     }
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     if (pad->IsHeld(INPUT_DECIDE) == 1) {
-        for (int i = 0; i < g_scrollListCount; i++) {
+        for (int i = 0; i < g_titleTestSpriteCount; i++) {
             ResCtrl r;
             r.Clear();
-            r.resId = g_scrollListEntries[i].id;
-            r.Show(g_scrollListEntries[i].x, g_scrollListY + g_scrollListEntries[i].y);
-            r.rotation = g_scrollListEntries[i].w;
+            r.resId = g_titleTestSprites[i].id;
+            r.Show(g_titleTestSprites[i].x, g_titleTestOffsetY + g_titleTestSprites[i].y);
+            r.rotation = g_titleTestSprites[i].rotation;
             r.DrawOnce(7);
         }
     }
@@ -1551,6 +1565,7 @@ clHidaka_test12::~clHidaka_test12() {
     }
 }
 
+/* "13:Prx Test2": the item get screen's showcase of the prize, until it ends. */
 unsigned char clHidaka_test13::Update() {
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_DECIDE) == 1) {
         return 1;

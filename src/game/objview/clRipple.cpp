@@ -181,7 +181,7 @@ inline void MorphNode::Blend(int side, float blend) {
 inline void MorphNode::Sides(float angles[2]) {
     for (int side = 0; side < 2; side++) {
         float alpha;
-        float blend = 0.5f * (1.0f + LUT_Sin12Bit(angles[side]));
+        float blend = 0.5f * (1.0f + LUT_SinDeg(angles[side]));
         if (angles[side] < 90.0f || angles[side] >= 270.0f) {
             alpha = 2.0f * blend;
         } else {

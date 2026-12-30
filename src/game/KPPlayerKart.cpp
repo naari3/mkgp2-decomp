@@ -452,9 +452,9 @@ int KPPlayerKart::Update(float target) {
     ShowHandPose();
 
     bobPhase += 98.67f;
-    float bob = 0.2f * (bobAmp * LUT_Sin12Bit(bobPhase));
+    float bob = 0.2f * (bobAmp * LUT_SinDeg(bobPhase));
     HSD_JObjSetTranslateY(engine, bob + engineY);
-    bob = 0.08f * (bobAmp * LUT_Sin12Bit(bobPhase));
+    bob = 0.08f * (bobAmp * LUT_SinDeg(bobPhase));
     HSD_JObjSetTranslateY(cartBody, bob + bodyY);
 
     TickAttach();

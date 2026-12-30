@@ -279,8 +279,8 @@ void HomingMarker::Update() {
                     wobble = 0;
                 }
             }
-            cur.x += kWobbleAmplitude[wobble].x * LUT_Sin12Bit(6.0f * phase);
-            cur.y += kWobbleAmplitude[wobble].y * LUT_Sin12Bit(6.0f * phase);
+            cur.x += kWobbleAmplitude[wobble].x * LUT_SinDeg(6.0f * phase);
+            cur.y += kWobbleAmplitude[wobble].y * LUT_SinDeg(6.0f * phase);
         }
         break;
     case HomingReticle::PHASE_LOCKING:

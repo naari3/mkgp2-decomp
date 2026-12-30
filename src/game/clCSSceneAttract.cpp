@@ -1612,7 +1612,7 @@ static inline void Demo_FadeInOut(float &fade, float &t, float in, float out) {
 
 /* The pulse of a caption's glow, 0 to 1. */
 static inline void Demo_Glow(float &glow, float t) {
-    glow = LUT_Sin12Bit(4.5f * t);
+    glow = LUT_SinDeg(4.5f * t);
     if (glow < 0.0f) {
         glow = -glow;
     }
@@ -4234,7 +4234,7 @@ void clCSSceneAttract::Draw() {
         }
         SpriteHandle_DrawSingleLayer(0);
         if (g_attractStatusEntries[index].showCredits) {
-            float s = LUT_Sin12Bit(Saturate<float>(1.5f * bannerT, 0.0f, 180.0f));
+            float s = LUT_SinDeg(Saturate<float>(1.5f * bannerT, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
             CreditMgr_DrawCoinCreditBanner(0, 0xFFFFFF00 | ((unsigned int)(255.0f * s) & 0xFF), n);
             if ((bannerT += 1.0f) >= 120.0f) {

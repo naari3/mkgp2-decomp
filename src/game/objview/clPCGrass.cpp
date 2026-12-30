@@ -111,8 +111,8 @@ void clPCGrass::Update() {
     if (angle >= 60.0f) {
         angle = angle - 60.0f;
     }
-    float odd = 0.3f * AbsValue<float>(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
-    float even = 0.3f * AbsValue<float>(LUT_CosineDeg(3.0f * angle)) + 1.0f;
+    float odd = 0.3f * AbsValue<float>(LUT_SinDeg(3.0f * angle)) + 1.0f;
+    float even = 0.3f * AbsValue<float>(LUT_CosDeg(3.0f * angle)) + 1.0f;
     for (int i = 0; i < count; i++) {
         if (models[i]) {
             int n = 0;

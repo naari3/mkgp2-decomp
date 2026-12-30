@@ -9,10 +9,10 @@ struct ResCtrl;
 struct PaletteSet {
     TEXPalette *pal;
     int count;
-    unsigned char *rgb;
-    unsigned char *ci;
-    int color;
-    void NextColor();
+    unsigned char *texObjs;  /* a GXTexObj (0x20 bytes) an entry */
+    unsigned char *tlutObjs; /* a GXTlutObj (0xC bytes) an entry; set for CI entries */
+    int tlut;                /* the TLUT name (kTlutNames) of the last CI entry */
+    void NextTlut();
 
     void DrawTexturedQuad(ResCtrl *r, int idx);
 };

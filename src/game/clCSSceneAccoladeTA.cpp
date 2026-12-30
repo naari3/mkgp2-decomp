@@ -113,7 +113,7 @@ void clCSSceneAccoladeTA::Destroy() { delete this; }
  * whatever the register holds (the matched code compares it too). */
 void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
-    float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
+    float pulse = 1.0f - LUT_SinDeg(3.0f * x14);
     Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, RES_TA_BAND);
     Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, kCourseNameAnims[g_cupId - 1][g_longRoundFlag]);
     Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, RES_TA_TIME);

@@ -35,7 +35,7 @@ struct HSD_MObj {
     /* 0x04 */ unsigned int rendermode;
     /* 0x08 */ void *tobj;    /* HSD_TObj */
     /* 0x0C */ void *mat;     /* HSD_Material */
-    /* 0x10 */ HSD_PEDesc *pe; /* MObj_SetBuffer copies one in */
+    /* 0x10 */ HSD_PEDesc *pe; /* MObj_SetPEDesc copies one in */
     /* 0x14 */ void *aobj;    /* HSD_AObj */
     /* 0x18 */ void *tevdesc; /* HSD_TExpTevDesc */
     /* 0x1C */ void *texp;    /* HSD_TExp; GXChannel_PushChannelColors reads its constant */
