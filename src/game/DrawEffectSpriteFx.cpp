@@ -183,7 +183,7 @@ static unsigned char SpriteFx_SetupGX() {
 static void ScreenToWorld(Vec *out, Vec screen) {
     Vec view;
     view.x = 0.0021f * (screen.x - 320.0f);
-    view.y = (-0.0021f) * (screen.y - 240.0f);
+    view.y = -0.0021f * (screen.y - 240.0f);
     view.z = screen.z - 1.0f;
     PSMTXMultVec(g_courseScene3D->GetInvViewMatrix(), &view, &view);
     Vec3_Copy(out, &view);
@@ -503,7 +503,7 @@ void Effect_ParticleBurst_Draw(void *arg) {
             float m[4][4];
             float m34[3][4];
             x = 0.0021f * (p->x - 320.0f);
-            y = (-0.0021f) * (p->y - 240.0f);
+            y = -0.0021f * (p->y - 240.0f);
             z = p->z - 1.0f;
             const unsigned char *color = ((const unsigned char(*)[3])g_particleBurstColors)[i % 6];
             int red = color[0];
@@ -628,19 +628,19 @@ void Effect_MagnetRing_Draw(void *arg) {
                       float xf[3][4];
   float scale = 0.4f * fx->phases[i];
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyTranslation((-3.0f), 0.0f, 0.0f, m, m);
+            Matrix4_PreMultiplyTranslation(-3.0f, 0.0f, 0.0f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
-            Matrix4_PreMultiplyTranslation(1.2f, 5.5f, (-0.5f), m, m);
+            Matrix4_PreMultiplyTranslation(1.2f, 5.5f, -0.5f, m, m);
             Matrix4_Multiply(m, m, fx->mtx);
             Mtx_TransposeFromMtx44(xf, m);
             slot->SetMatrixSource(xf);
             slot->Render();
 
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyTranslation((-3.0f), 0.0f, 0.0f, m, m);
+            Matrix4_PreMultiplyTranslation(-3.0f, 0.0f, 0.0f, m, m);
             Matrix4_PreMultiplyRotZ(DEG_TO_RAD(180.0f), m, m);
             Mtx44_Scale_Uniform(scale, m, m);
-            Matrix4_PreMultiplyTranslation((-1.2f), 5.5f, (-0.5f), m, m);
+            Matrix4_PreMultiplyTranslation(-1.2f, 5.5f, -0.5f, m, m);
             Matrix4_Multiply(m, m, fx->mtx);
             Mtx_TransposeFromMtx44(xf, m);
             slot->SetMatrixSource(xf);
@@ -1176,8 +1176,8 @@ void Effect_InkTip_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_TIP_INK);
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f));
-        self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat((-10.0f), 10.0f));
+        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->work.roll.step = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->work.timers[0] = 20;
         self->work.timers[1] = Rand_RangeInt(5, 15);
         if (self->work.driver != 0) {
@@ -1360,10 +1360,10 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
         Vec3_Set(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
-        Vec2_RotateX(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-90.0f), (-45.0f))));
-        Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat((-180.0f), 180.0f)));
+        Vec2_RotateX(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -45.0f)));
+        Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
         if (w->target != 0) {
-            w->target->GetRootPosition((&w->anchor));
+            w->target->GetRootPosition(&w->anchor);
         }
         (w->timers[0]) = 10;
         self->state++;
@@ -1383,9 +1383,9 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         Vec kartPos;
         Vec delta;
         w->target->GetRootPosition(&kartPos);
-        Vec3_Subtract_DestFirst(&delta, &kartPos, (&w->anchor));
+        Vec3_Subtract_DestFirst(&delta, &kartPos, &w->anchor);
         Vec3_Add_DestFirst(&self->position, &self->position, &delta);
-        Vec3_Copy((&w->anchor), &kartPos);
+        Vec3_Copy(&w->anchor, &kartPos);
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
@@ -1459,10 +1459,10 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         if (self->velocity.y < 0.0f) {
             self->velocity.y = 0.0f;
         }
-        (w->vel.x) = (-0.01f) * self->position.y;
-        (w->vel.y) = 0.02f * self->position.x;
-        (w->vel.z) = 0.0f;
-        Vec3_Scale((-1.0f), (&w->anchor), &self->position);
+        w->vel.x = -0.01f * self->position.y;
+        w->vel.y = 0.02f * self->position.x;
+        w->vel.z = 0.0f;
+        Vec3_Scale(-1.0f, &w->anchor, &self->position);
         (w->timers[0]) = 55;
         self->state++;
     }

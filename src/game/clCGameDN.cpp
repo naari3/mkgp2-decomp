@@ -976,7 +976,7 @@ void clCGameDN::UpdateGameplay() {
         }
         break;
     case STATE_STOPPING:
-        if (0.0f == car->GetDriver()->GetVelocityMagnitude()) {
+        if (car->GetDriver()->GetVelocityMagnitude() == 0.0f) {
             jumpCam->state = JDCAM_FOLLOW;
             g_raceEnded = 1;
             reached = true;

@@ -1564,7 +1564,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
     if (item == 0) {
         return 1;
     }
-    if (1.0f == *progress) {
+    if (*progress == 1.0f) {
         return 1;
     }
     *progress += 0.02f;

@@ -71,9 +71,8 @@ const char *Item_GetLocalizedName(int id) {
     }
     if (isEnglishVersion() == 0) {
         return g_itemNameTextJp[index];
-    } else {
-        return g_itemNameTextEn[index];
     }
+    return g_itemNameTextEn[index];
 }
 
 /* An item's short description (three lines; the item screens and
@@ -86,9 +85,8 @@ const char *Item_GetShortDescription(int id, int variant) {
     }
     if (isEnglishVersion() == 0) {
         return g_itemShortDescJp[index][variant];
-    } else {
-        return g_itemShortDescEn[index][variant];
     }
+    return g_itemShortDescEn[index][variant];
 }
 
 /* An item's description (three lines), in Japanese while
@@ -101,9 +99,8 @@ const char *Item_GetDescription(int id, int variant) {
     }
     if (isEnglishVersion() == 0) {
         return g_itemDescTextJp[index][variant];
-    } else {
-        return g_itemDescTextEn[index][variant];
     }
+    return g_itemDescTextEn[index][variant];
 }
 
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat

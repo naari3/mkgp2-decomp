@@ -3334,7 +3334,7 @@ void KartFx_Cream_Update(DrawEffect *self)
                 if (self->variant == CREAM_BIG) self->vel.y -= 0.001f;
                 else self->vel.y -= 0.0015f;
                 if (self->variant == CREAM_BIG) self->work.streamer.stretchY += 0.015f;
-                if (self->pos.y < (-3.0f)) {
+                if (self->pos.y < -3.0f) {
                     self->Free();
                     return;
                 }

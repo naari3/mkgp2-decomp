@@ -1087,7 +1087,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 ScopedTimer copyTimer(METRIC_KART_MOTION);
                 BlendRoots(driver->GetRootJObj());
             }
-        } else if (turnBlend < (-0.9f)) {
+        } else if (turnBlend < -0.9f) {
             turnBank = KARTANIM_TAMB_R;
             StepLoop();
             ScopedTimer timer(METRIC_KART_MOTION);
@@ -1216,7 +1216,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             PSVECNormalize(&camera, &camera);
             float dot = PSVECDotProduct(&camera, &forward);
             if (dot > 0.25f) dot = 0.25f;
-            if (dot < (-0.25f)) dot = -0.25f;
+            if (dot < -0.25f) dot = -0.25f;
             clMslDisp *overlay = mslDisp;
             overlay->x = (int)(560.0f * dot) + 310;
             overlay->y = (int)(120.0f * (float)__fabs(dot)) + 180;
@@ -1242,7 +1242,7 @@ void KartDriver::RenderTimed(int mode, int context) {
 }
 
 inline unsigned char KartDriver::IsHidden() {
-    return !itemBus->HasFlag(ITEMFX_INVISIBLE) ? 0 : 1;
+    return itemBus->HasFlag(ITEMFX_INVISIBLE);
 }
 
 /* Draws one of the coarser models in the kart's place. */
@@ -2681,7 +2681,7 @@ unsigned char KartDriver::IsBehind(Vec *from, Vec *to) {
     dir.z = to->z - from->z;
     PSVECNormalize(&fwd, &fwd);
     PSVECNormalize(&dir, &dir);
-    if (PSVECDotProduct(&fwd, &dir) < (-0.4f)) {
+    if (PSVECDotProduct(&fwd, &dir) < -0.4f) {
         return 1;
     }
     return 0;
