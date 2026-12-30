@@ -49,6 +49,7 @@ enum KumoAnim {
     KUMOANIM_FLY = 2,
     KUMOANIM_OVER_KART = 3
 };
+
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];

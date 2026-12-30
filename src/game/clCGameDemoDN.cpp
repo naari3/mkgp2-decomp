@@ -59,6 +59,7 @@ clCGameDemoDN::clCGameDemoDN() {
     }
     DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
+
 clCGameDemoDN::~clCGameDemoDN() {
     Frame_SetHook(0, 0);
     g_playerRenderObj = 0;

@@ -100,6 +100,7 @@ static const int sUnusedIds[10] = {
     RES_COIN_DIGIT_0, RES_COIN_DIGIT_0 + 1, RES_COIN_DIGIT_0 + 2, RES_COIN_DIGIT_0 + 3, RES_COIN_DIGIT_0 + 4,
     RES_COIN_DIGIT_0 + 5, RES_COIN_DIGIT_0 + 6, RES_COIN_DIGIT_0 + 7, RES_COIN_DIGIT_0 + 8, RES_COIN_DIGIT_0 + 9
 };
+
 /* The counter of shells kicked: the plate, a shell, "x", the count, "/" and
  * the number to reach. */
 enum CounterIcon {
@@ -113,6 +114,7 @@ enum CounterIcon {
     ICON_GOAL_ONES,
     ICON_COUNT
 };
+
 static const IconPos s_iconPos[ICON_COUNT] = {
     { 520.0f, 421.25f }, { 450.0f, 419.25f }, { 485.0f, 421.25f }, { 515.0f, 419.25f },
     { 545.0f, 419.25f }, { 565.0f, 426.25f }, { 580.0f, 433.25f }, { 598.0f, 433.25f },

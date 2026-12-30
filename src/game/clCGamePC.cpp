@@ -72,6 +72,7 @@ struct BiribiriObstacle {
     unsigned char hit;
     unsigned char pad[3];
 };
+
 /* The course's electric (biribiri) obstacles. */
 enum { BIRIBIRI_OBSTACLES = 9 };
 struct BiribiriObstacles {

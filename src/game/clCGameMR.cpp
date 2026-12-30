@@ -111,6 +111,7 @@ struct JointPair {
     const char *model;
     const char *set;
 };
+
 struct JointSetDesc {
     const char *model;
     const char *setModel;
@@ -147,6 +148,7 @@ extern const JointPair g_poihanaJointNames[8] = {
     { "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d2_joint" },
     { "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d3_joint" },
 };
+
 static const JointSetDesc s_jointSets[3] = {
     { "MH_challenge_kinopio.dat", "MH_challenge_kinopio_set.dat", g_kinopioJointNames, 10 },
     { "MH_challenge_monte.dat", "MH_challenge_monte_set.dat", g_monteJointNames, 6 },
@@ -229,6 +231,7 @@ struct GoalSegment {
     float Side(Vec *pos);
     bool IsPassed(Vec *pos);
 };
+
 struct GoalLineSet {
     GoalSegment *lines[4];
     int next;

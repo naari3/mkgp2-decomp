@@ -43,11 +43,13 @@ const unsigned char g_itemHitFlashResources[HITFLASH_BANKS][HITFLASH_ROLES][3] =
       { FXMODEL_BELT_HIT, FXMODEL_BELT_HIT, FXMODEL_BELT_HIT },
       { FXMODEL_SPARK_WHITE, FXMODEL_SPARK_WHITE, 0 } }
 };
+
 static const unsigned char hitFlashKeyIdx[HITFLASH_BANKS][HITFLASH_ROLES][3] = {
     {{0, 0, 0}, {2, 0, 0}, {0, 0, 0}},
     {{1, 1, 0}, {2, 2, 0}, {3, 0, 0}},
     {{1, 1, 0}, {2, 2, 2}, {4, 4, 0}},
 };
+
 static const float hitFlashRingRoll[3] = {0.0f, 20.0f, 100.0f};
 static const float hitFlashDelay[HITFLASH_BANKS][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
 

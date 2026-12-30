@@ -93,6 +93,7 @@ static unsigned char s_unreadItemOrder[120] = {
     ITEM_ENRAKU_HIT, ITEM_NEBANEBA_OIL_HIT, ITEM_PAKKUN_FLOWER_HIT, ITEM_HONOO_NO_MOTO_HIT, ITEM_KILLER_2_HIT,
     ITEM_ONARA_HIT, ITEM_KINOKO_NO_KONA_HIT, ITEM_RARRY_X_HIT, ITEM_BIKUURI_BALL_HIT, ITEM_BOMB_EXPLOSION,
 };
+
 /* Each character's shadow model, and the one of its original kart. */
 static const char *sShadowFiles[CHARA_COUNT] = {
     "mario_shadow.dat",
@@ -109,6 +110,7 @@ static const char *sShadowFiles[CHARA_COUNT] = {
     "waluigi_shadow.dat",
     "mametch_shadow.dat"
 };
+
 static const char *sSpShadowFiles[CHARA_COUNT] = {
     "mario_sp_shadow.dat",
     "luigi_sp_shadow.dat",
@@ -235,6 +237,7 @@ static const char *sRoboMarioMotionFiles[49] = {
     0,
     0
 };
+
 static CharacterData s_specialCharacterEntries[2] = {
     { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, 0.0f, 0 },
     { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, 0.0f, 0 },

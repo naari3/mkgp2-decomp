@@ -46,6 +46,7 @@ enum PieSplash {
     PIESPLASH_BACK,    /* up and away from an angle */
     PIESPLASH_FORWARD  /* the way the pie faces */
 };
+
 static void InitializeParticle(DrawEffect *effect, ItemObject *self, ItemWorkCommon *work, int kind, float angle);
 static void PieItem_SpinDown(ItemObject *self, ItemWorkCommon *work);
 static void PieItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);

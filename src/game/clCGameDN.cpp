@@ -92,10 +92,12 @@ static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
     { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
 };
+
 static const GoalLinePair sGoalLine1 = {
     { { 800.0f, 0.0f, -6500.0f }, { 400.0f, 0.0f, -6500.0f } },
     { { 400.0f, 0.0f, -1500.0f }, { 800.0f, 0.0f, -1500.0f } },
 };
+
 static const GoalLinePair sGoalLine2 = {
     { { 800.0f, 0.0f, -6850.0f }, { 400.0f, 0.0f, -6850.0f } },
     { { 400.0f, 0.0f, -1150.0f }, { 800.0f, 0.0f, -1150.0f } },
@@ -106,6 +108,7 @@ extern const Vec2 g_jumpDistanceHudPos[7] = {
     {330.0f, 63.25f}, {318.0f, 79.25f}, {358.0f, 79.25f}, {399.0f, 79.25f},
     {355.0f, 38.25f}, {380.0f, 38.25f}, {405.0f, 38.25f},
 };
+
 static const float s_gridX[5] = { 490.0f, 523.0f, 556.0f, 589.0f, 622.0f };
 static const float s_gridY[3] = { 43.0f, 78.0f, 113.0f };
 static const Vec s_markerPos = { 0.0f, 0.0f, -5.0f };

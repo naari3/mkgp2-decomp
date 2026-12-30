@@ -1580,6 +1580,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
     Angle_Turn(self->rotation.y, spinY);
     return 0;
 }
+
 /* The item hit its target kart and rebounds: steps it back two frames, stops
  * it (its velocity goes to oldVelocity) and puts it 13 units from the kart, where
  * it slides for 6 frames (not on a CPU kart, nor in first person view). */

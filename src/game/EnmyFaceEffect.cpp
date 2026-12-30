@@ -67,6 +67,7 @@ static const Vec sQuadNormal[16] = {
     {35.649998f, 0.0f, 0.0f},
     {-35.649998f, 0.0f, 0.0f}
 };
+
 static const Vec sQuadStandard[8] = {
     {-35.649998f, 0.0f, 0.0f},
     {35.649998f, 0.0f, 0.0f},
@@ -77,6 +78,7 @@ static const Vec sQuadStandard[8] = {
     {35.649998f, 0.0f, 0.0f},
     {-35.649998f, 0.0f, 0.0f}
 };
+
 static const Vec sQuadRight[8] = {
     {-35.649998f, 0.0f, 0.0f},
     {35.649998f, 0.0f, 0.0f},
@@ -87,6 +89,7 @@ static const Vec sQuadRight[8] = {
     {35.649998f, 0.0f, 0.0f},
     {-35.649998f, 0.0f, 0.0f}
 };
+
 static const Vec sQuadWide[8] = {
     {-50.70222f, 0.0f, 0.0f},
     {50.70222f, 0.0f, 0.0f},
@@ -97,6 +100,7 @@ static const Vec sQuadWide[8] = {
     {50.70222f, 0.0f, 0.0f},
     {-50.70222f, 0.0f, 0.0f}
 };
+
 static const Vec sQuadTop[4] = {
     {-31.0f, 20.0f, 0.0f},
     {31.0f, 20.0f, 0.0f},

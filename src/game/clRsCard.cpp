@@ -140,6 +140,7 @@ inline void clMnTaskInterface::ClosePedalTask() {
 inline void clMnTaskInterface::CloseHandleTask() {
     dynamic_cast<clMnHandleTask *>(this)->Close();
 }
+
 /* The error screen's code and text, by CardRwResult - CARDRW_ERR_EJECT_JAM. */
 extern const PrintErrorCaption g_printErrorCaptions[7] = {
     { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM },
@@ -589,6 +590,7 @@ struct clDroppedScene : clSceneInterface {
     virtual void Update();
     virtual void Draw();
 };
+
 clDroppedScene::~clDroppedScene() {}
 clDroppedScene::clDroppedScene() {
     FadeObj *node = new FadeObj(new Sprite(SPR_ANI_DOWN_CURSOL), 30);

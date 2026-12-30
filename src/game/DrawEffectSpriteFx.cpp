@@ -132,9 +132,6 @@ AnimEntry g_twinOverlayAnimB[6] = {
 
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
-/* Defined below. */
-void Effect_ToonSmoke_Update(DrawEffect *self);
-void Item_CharaPop_Part_Update(ItemObject *self);
 /*
  * Two-sprite overlay effect: Update spawns two DrawEffect children and two
  * AnimState instances, registers PompInkDrip_AddDraw as the draw callback;
@@ -198,6 +195,7 @@ static void Carrot_Billboard(float m[4][4]) {
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotY(yaw, m, m);
 }
+
 struct Carrots {
     KartDriver *thrower;   /* 0x00 */
     KartDriver *victim;    /* 0x04 the kart whose screen they cover */
@@ -211,6 +209,7 @@ struct Carrots {
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 };
+
 /* What a ribbon's front sprite shows. */
 enum { RIBBON_FACE = 0, RIBBON_CAP = 1, RIBBON_OTHER = 2 };
 static int Ribbon_GetKind(int id) {

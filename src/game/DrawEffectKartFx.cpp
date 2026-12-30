@@ -53,7 +53,6 @@
 #include "game/KeepWithin.h"
 
 /* The effect callbacks of this file, in the order they are first named. */
-void KartFx_Shield_Update(DrawEffect *self);
 void KartFx_Cream_Update(DrawEffect *self);
 void KartFx_KlaxonSpark_Update(DrawEffect *self);
 void KartFx_KlaxonNote_Update(DrawEffect *self);
@@ -105,8 +104,6 @@ void Effect_ChangeSmoke_Update(DrawEffect *self);
 void Effect_CurseSmoke_Update(DrawEffect *self);
 void KartFx_KlaxonWaveNote_Update(DrawEffect *self);
 void KartFx_SmokePiece_Update(DrawEffect *self);
-void KartFx_DashLine_Update(DrawEffect *self);
-void KartFx_Swing_Update(DrawEffect *self);
 void KartFx_SideWater_Update(DrawEffect *self);
 
 const float g_starAuraCharScales[15] = {
