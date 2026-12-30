@@ -503,3 +503,25 @@ in Item.cpp (Item_OrbitAnchorKart) and KartItem.cpp (ItemHandler_Star): any
 `return` with a value adds a branch or a `li` (tried 12-24: `return 0;`,
 `return (int)self;`).
 
+
+## Shared steps in the item, effect, menu and challenge files (12-30)
+
+`extract_blocks.py find` over every function of 45 lines or more in these
+files, and helpers for the runs `repeated_shapes.py --across` shows. What was
+tried and does not keep the object, so try it again only in a new form:
+
+- clFlowCup.cpp the number of cups, CreateIcons, Decide; clFlowRound.cpp the
+  tiles, StartSelection, Decide; flow_course.cpp PlaceRows, StartRow while the
+  rows appear, TickIntro.
+- clCSScenePlayDemo.cpp LoadInputs, PlaceKart, CreateCamera; the demo scenes'
+  steering angle and effect tick.
+- clCGameMR.cpp loading, copying and drawing the joints of a SuikaSlot;
+  clCGameDK.cpp through clCGame::DriveKart (it has its own NkShouldHoldBrake
+  in the target).
+- KartItem.cpp the three held turns of ItemStateMachine; the item bus's
+  "raise this effect" (`itemBus->OrMask`) as a helper.
+- DrawEffectKartFx.cpp the pair Mtx44_TransformVec3 + subtract the origin: a
+  helper matches in 2 of its 10 places.
+- SpriteHandle.cpp the TEV stages of DrawDefault (the texture generators, the
+  channels and the vertex format do match as steps).
+- mapobject.cpp clModelPR's placed drawing.
