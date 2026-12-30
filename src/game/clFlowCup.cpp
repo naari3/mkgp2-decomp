@@ -582,7 +582,6 @@ int clFlowCup::Update() {
         break;
     case STATE_PAGE_TURN: {
         float base;
-        const CupIcon *mark;
 
         if (mode == PAGE_SECOND) {
             cupSlideX = -640.0f * ((float)timer / 20.0f);

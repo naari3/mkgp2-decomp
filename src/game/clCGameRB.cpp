@@ -1190,7 +1190,6 @@ int clCGameRB::Update() {
         active = 1;
     }
     GetRaceContextPtr()->PerFrameUpdate();
-    bool flag;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         DriveKart(input, car, scene);

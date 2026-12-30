@@ -72,7 +72,7 @@ def first_name(t, pos):
 def unwrap(t, keep, only=None, reach=()):
     """Drop the blocks; with `only`, those that hold one of these names, and
     take the includes of the headers in `reach` out of the others. SDK
-    includes keep a block of their own."""
+    includes keep a block of their own. Every include stays where it is."""
     old = t
     k = 0
     while True:
@@ -85,20 +85,22 @@ def unwrap(t, keep, only=None, reach=()):
         if guarded or only is not None and not set(FUNC.findall(body)) & only:
             out = [l for l in body.split('\n') if INC.match(l) and INC.match(l)[1] in reach]
             if out and not guarded:
-                body = '\n'.join(l for l in body.split('\n') if l not in out)
-                body = t[s:bs] + body + t[be:e] if body.strip() else ''
-                t = t[:s] + '\n'.join(out) + '\n' + body + t[e:]
-            k += bool(guarded or not out or body)
+                # close the block before each of them and open it again after it
+                body = t[s:bs] + '\n'.join('}\n%s\nextern "C" {' % l if l in out else l for l in body.split('\n')) + t[be:e]
+                body = re.sub(r'^extern "C" \{[^\n]*\n\s*\}[^\n]*\n', '', body, flags=re.M)
+                t = t[:s] + body + t[e:]
+                k += len(BLOCK.findall(body))
+            else:
+                k += 1
             continue
         body = FUNC.sub(lambda m: 'extern "C" ' + re.sub(r'^extern ', '', m[0]) if m[1] in keep else m[0], body)
-        incs = [l for l in body.split('\n') if SDKINC.match(l)]
-        if incs:
-            rest = '\n'.join(l for l in body.split('\n') if not SDKINC.match(l))
-            if not rest.strip():
+        if any(SDKINC.match(l) for l in body.split('\n')):
+            if not any(l.strip() and not SDKINC.match(l) for l in body.split('\n')):
                 k += 1
                 continue
-            body = 'extern "C" {\n' + '\n'.join(incs) + '\n}\n' + rest
-            k += 1
+            # wrap each run of them where it stands
+            body = re.sub(r'(?:^#include [<"](?!game/)[^\n]*\n)+', lambda m: 'extern "C" {\n' + m[0] + '}\n', body, flags=re.M)
+            k += len(BLOCK.findall(body))
         t = t[:s] + body + t[e:]
     t = re.sub(r'^extern "C" (?!\{)(?=[^\n]*\()',
                lambda m: '' if first_name(t, m.end()) not in keep and (only is None or first_name(t, m.end()) in only) else m[0], t, flags=re.M)
