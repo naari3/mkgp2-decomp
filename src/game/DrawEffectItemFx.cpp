@@ -50,9 +50,9 @@ static float stageValue(float start, float end, float fraction) {
     return Lerp(start, end, fraction);
 }
 
-static void interpolate(DrawEffect **child, BazookaBlastCurve *curve, int stage, float age) {
-    if (curve->keys[stage] <= age && age < curve->keys[stage + 1]) {
-        float t = stageFraction(curve->keys[stage], curve->keys[stage + 1], age);
+static void interpolate(DrawEffect **child, GrowFadeCurve *curve, int stage, float age) {
+    if (curve->time[stage] <= age && age < curve->time[stage + 1]) {
+        float t = stageFraction(curve->time[stage], curve->time[stage + 1], age);
         (*child)->scale = stageValue(curve->scale[stage], curve->scale[stage + 1], t);
         (*child)->slot.alpha = stageValue(curve->alpha[stage], curve->alpha[stage + 1], t);
     }
@@ -60,10 +60,10 @@ static void interpolate(DrawEffect **child, BazookaBlastCurve *curve, int stage,
 
 /* Moves child i to the effect and sets its scale and alpha from the two
  * stages of its timing row, or hides it outside them. */
-static void updateChild(BazookaBlastCurve *curve, DrawEffectWork *group, DrawEffect *effect, int i) {
+static void updateChild(GrowFadeCurve *curve, DrawEffectWork *group, DrawEffect *effect, int i) {
     if (group->children[i]) {
         Vec3_Copy(&group->children[i]->pos, &effect->pos);
-        if (curve->keys[0] <= group->clock.time && group->clock.time < curve->keys[2]) {
+        if (curve->time[0] <= group->clock.time && group->clock.time < curve->time[2]) {
             for (int stage = 0; stage < 2; ++stage) {
                 interpolate(&group->children[i], curve, stage, group->clock.time);
             }

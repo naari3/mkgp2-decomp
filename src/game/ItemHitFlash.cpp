@@ -21,6 +21,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemHitFlash.h"
 #include "game/Lerp.h"
+#include "game/types/GrowFadeCurve.h"
 
 /* The first index of the tables below: the flash's colour. */
 enum HitFlashBank { HITFLASH_GREEN, HITFLASH_RED, HITFLASH_BIO, HITFLASH_BANKS };
@@ -28,14 +29,8 @@ enum HitFlashBank { HITFLASH_GREEN, HITFLASH_RED, HITFLASH_BIO, HITFLASH_BANKS }
 /* The second: what the parts are. */
 enum HitFlashRole { HITFLASH_BURST, HITFLASH_RING, HITFLASH_SPARK, HITFLASH_ROLES };
 
-/* The three keys of a flash part: when each is reached (after keyOffset),
- * and the scale and alpha there. */
-struct HitFlashKeys {
-    float time[3];
-    float scale[3];
-    float alpha[3];
-};
-static const HitFlashKeys hitFlashKeys[5] = {
+/* The keys of the flash parts; the times count from keyOffset. */
+static const GrowFadeCurve hitFlashKeys[5] = {
     {1.0f, 5.0f, 7.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 5.0f, 8.0f, 0.5f, 1.2f, 1.2f, 1.0f, 1.0f, 0.0f},
     {1.0f, 6.0f, 10.0f, 0.3f, 0.96f, 1.5f, 1.0f, 1.0f, 0.0f},

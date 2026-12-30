@@ -23,7 +23,7 @@
 #include "game/types/RayColors.h"
 #include "game/types/FlameCurve.h"
 #include "game/types/StatePair.h"
-#include "game/types/BazookaBlastCurve.h"
+#include "game/types/GrowFadeCurve.h"
 
 #include "game/speed_curves.h"
 #include "game/PCBCheck.h"
@@ -680,11 +680,11 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
     for (i = 0; i < 3; i++) {
         if (group->children[i] != 0) {
             Vec3_Copy(&group->children[i]->pos, &self->pos);
-            BazookaBlastCurve *curve = &kBazookaBlastCurves[i];
-            if (curve->keys[0] <= group->clock.time && group->clock.time < curve->keys[2]) {
+            GrowFadeCurve *curve = &kBazookaBlastCurves[i];
+            if (curve->time[0] <= group->clock.time && group->clock.time < curve->time[2]) {
                 for (int j = 0; j < 2; j++) {
-                    if (curve->keys[j] <= group->clock.time && group->clock.time < curve->keys[j + 1]) {
-                        float blend = (group->clock.time - curve->keys[j]) * (1.0f / (curve->keys[j + 1] - curve->keys[j]));
+                    if (curve->time[j] <= group->clock.time && group->clock.time < curve->time[j + 1]) {
+                        float blend = (group->clock.time - curve->time[j]) * (1.0f / (curve->time[j + 1] - curve->time[j]));
                         group->children[i]->scale =
                             blend * (curve->scale[j + 1] - curve->scale[j]) + curve->scale[j];
                         group->children[i]->slot.alpha =

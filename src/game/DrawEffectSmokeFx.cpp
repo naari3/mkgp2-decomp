@@ -8,7 +8,7 @@
 #include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
 #include "game/SoundIds.h"
-#include "game/types/DustCurve.h"
+#include "game/types/GrowFadeCurve.h"
 #include "game/types/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 
@@ -35,14 +35,14 @@ static float ChildLineScale(float inverseLength, float offset, float childScale,
 }
 
 /* One curve per child. */
-DustCurve g_dustBurstCurves[4] = {
+GrowFadeCurve g_dustBurstCurves[4] = {
     { { 0.0f, 2.0f, 5.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 0.0f } },
     { { 2.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 2.0f }, { 0.0f, 1.0f, 0.0f } },
     { { 5.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 0.0f } },
     { { 2.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 2.0f }, { 0.0f, 0.6f, 0.0f } }
 };
 
-/* One segment of a curve: row points at its start time in the DustCurve, so
+/* One segment of a curve: row points at its start time in the GrowFadeCurve, so
  * the sizes are at row[3] and row[4], the alphas at row[6] and row[7]. */
 static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
     if (row[0] <= phase && phase < row[1]) {
@@ -58,11 +58,11 @@ static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
  * alpha follow the curve's two segments, outside it is hidden; child 3
  * also sits 1 unit from the parent towards globalPosition. */
 inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
-                               const DustCurve *curve, const Vec *globalPosition) {
+                               const GrowFadeCurve *curve, const Vec *globalPosition) {
     if (group->children[i]) {
-        if (curve->times[0] <= group->clock.time && group->clock.time < curve->times[2]) {
+        if (curve->time[0] <= group->clock.time && group->clock.time < curve->time[2]) {
             for (int stage = 0; stage < 2; ++stage) {
-                ApplyDustStage(&group->children[i], &curve->times[stage], group->clock.time);
+                ApplyDustStage(&group->children[i], &curve->time[stage], group->clock.time);
             }
         } else {
             group->children[i]->scale = 0.0f;
