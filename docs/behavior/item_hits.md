@@ -1,0 +1,113 @@
+# Being hit, and the item effect states
+
+What happens when an item or a course object reaches a kart, and how the
+effects that follow are kept. Read from the code; names are those in the
+source on 2026-12-30. The kart is `clCarObject` (src/game/car.cpp); the item
+tables and the two effect blocks are in car.cpp and the files it includes,
+src/game/car_ItemStateBlock.inc and src/game/car_ItemEffectTable.inc. The
+effect flags are `ItemEffectBus` (src/game/ItemEffectBus.cpp,
+include/game/ItemEffectBusPrivate.h, include/game/ItemEffectFlags.h).
+Which item the roulette gives is in item_roulette.md.
+
+## The flags
+
+Each kart's `KartDriver::itemBus` holds a 64-bit mask, one bit per effect
+(`ITEMFX_*` in ItemEffectFlags.h): the shields, invincibility, the clouds,
+the face covers, tyre effects, the cooldown bits and so on. Every change goes
+through `ItemEffectBus::Commit`. Other code (the AI, the face effects, the
+HUD, the sounds) only reads these bits.
+
+- `ApplyItemConfirm(item)`: the kart used an item on itself; sets that item's
+  bits.
+- `ApplyItemEventSet(item, mode)`: an item's hit took effect; clears the
+  stuck kin and thunder bits and sets the item's own bit. `mode` is the flat
+  tyre's side for the puncture (`PunctureSide`).
+- `ApplyItemEventClear(item)`: the effect is over.
+- `ClearGroups(groups)` clears whole groups (`ItemEffectGroup`: handling,
+  weather, buffs, bombs).
+
+## An item reaching the kart
+
+`clCarObject::ApplyIncomingItem(item, id)` (car.cpp):
+
+1. Nothing happens during an auto run (`autoRun->HasZone()`), while body
+   damage plays, while the effect table's hit guard runs, or within 45 frames
+   of the last item hit (`itemHitCooldown`).
+2. `ItemEffectBus::MarkItemStruck(id)` sets `ITEMFX_ITEM_STRUCK` for the frame
+   and refuses the hit under `ITEMFX_SHIELD`, `ITEMFX_HANSYA_SHIELD`,
+   `ITEMFX_REIKONKA` or `ITEMFX_ITEM_HIT`. A drifting kart holds the shield
+   (kart_driving.md), so a drift blocks hits; the title statistics count
+   that (`clRankLog::OnShieldBlock`).
+3. The body-damage items go to `ItemStateBlock::TryStart` first. When one
+   starts, the kart stops (`Car_ScaleSpeed(0)`), loses a coin
+   (`LoseHitCoin`), its hop and its own running item are cancelled, and 45
+   frames of item cooldown start.
+4. Every other item goes to `ItemEffectTable::Apply`, which starts a timed
+   effect from the table and also costs a coin.
+
+`clCarObject::HandleObstacleHit` (car.cpp) is the same for course objects;
+only the banana and the electric stick count.
+
+## Body damage (ItemStateBlock)
+
+`ItemStateBlock::TryStartByCategory` (car_ItemStateBlock.inc) looks the item
+up in five tables in car.cpp; only one body-damage action runs at a time.
+The actions are in src/game/CarBodyDamage.cpp (`CarDamageActions`):
+
+| Table | Items | Action |
+| --- | --- | --- |
+| `sProjectileItems` (26) | fireballs, barrel, green shell, blocks, hammers, frying pan, gold shell … | `TryArmImpact`: pushed along the item's direction, at the kart's own speed times 0.3–0.9 |
+| `sTrapItems` (11) | bananas, the electric stick, Rally X … | `TryArmSlip`: a spin-out of 30–60 frames, turning away from the side the item is on |
+| `sExplosionItems` (9) | Bob-omb, bomb blast, black shell, Chain Chomp, the dimension bombs … | `TryArmFly`: thrown up and tumbling; the camera rises |
+| `sTornadoItems` (1) | the tornado | `TornadoLift`: circles and rises, then falls |
+| `sBossGrabItems` (1) | Boss Galaga | `BossGrab` for 60 frames; the camera holds still |
+
+Mario and Luigi are not hit by the M and L blocks (TryStartByCategory).
+While an action plays the kart takes no input (`clCarObject::HoldForDamage`)
+and items pass it by (`ITEMFX_UNHITTABLE`, `StepHitCooldowns`).
+
+## Timed effects (ItemEffectTable)
+
+`ItemEffectTable` (car.cpp, car_ItemEffectTable.inc) has two lanes, so two
+effects can run at once; a lane above holds the one below, which comes back
+when it ends (`TickLanes`, `ItemEffectLane::Resume`).
+
+- `SelectAndDispatch` first turns some items into others (`sItemRemapTable`):
+  the mystery egg (by the item's work byte), the poison mushroom (at random,
+  a hit or a dash) and the mushroom hammers and mushroom powder (at random).
+  A black shell coming out of the remap is sent back as a body-damage hit.
+- The dash mushroom just boosts (`ApplyBoost(SPEEDCLASS_DASH, 3 s)`).
+- Any other item with a row in `sItemEffectDescs` (58 rows) starts it in the
+  row's lane (`OnHit`, `ItemEffectLane::Start`). A row gives: frames the kart
+  is guarded against further hits (`hitGuardFrames`, mostly 30), the length
+  (`defaultDuration`: 300 to 1800 frames, e.g. 1800 for the face covers),
+  whether the kart is slowed to 0.35 of its speed and hops (`slowsKart`), a
+  steering effect (`steerKind`: locked, shaking, sticky, split, delayed …),
+  a speed or grip scale, a screen effect (fade, flash, spin), whether the
+  kart stops dead (`impactKind`), and an extra function (the mushroom boost,
+  the thwomp, the klaxon's jump).
+- `TickStatus` runs the effects that need a frame each: the thunder cloud
+  strikes, big tyres grow and shrink at random every 21 frames, the gummy
+  squashes the kart over 120 frames, the bunny ears hop every half second,
+  the handle kin shakes the wheel and the memai kin blurs the screen.
+
+## Items used on oneself
+
+`ItemSecondaryLane::Handle` (car_ItemEffectTable.inc) takes 38 items: the
+dash mushrooms boost, the star items and the food items end every running
+effect, body damage included, and clear all the flags with `SE_RECOVER`
+(`clCarObject::CancelEffects`), the giant mushroom makes the kart 1.5 times
+bigger, and the shields, invisibility, heavy mushroom, high beam, magnet,
+pump, banana train and so on start their own state. Under the shrinking
+potion or the gummy only 13 items can be used
+(`g_itemsUsableUnderTibikkoGunya`), and none while body damage plays.
+
+## Hitting others by touching them
+
+An invincible or heavy kart hits a plain one it touches as an item
+(`clCarObject::Collide`, kart_driving.md).
+
+## Note
+
+`sItemRemapTable` lists `ITEM_KINOKO_HAMMER` twice. `RemapItem` takes the
+first match, so the second row (hit, hit, dash) is never used.
