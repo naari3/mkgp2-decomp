@@ -1304,8 +1304,6 @@ public:
     clCSPartsExplain();
 };
 
-/* clACamera: the 3D scene that plays its camera animation. */
-
 /* The course demo page: six karts on the course under keyed camera
  * animations, with sprite tracks (CourseSprTrack), a lens flare and
  * confetti. */
@@ -2163,10 +2161,6 @@ void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, floa
     GXPosition2f32(x, y + h);
 }
 
-/* The menu input singleton (clTestMode.cpp keeps it). The unit sees it with its
- * inline destructors and emits weak tables for it, which the linker drops
- * (zero-filled in place, as in the target); the delete in the constructors
- * asks for them. */
 /* Draws the logo, from 117, 154 to 493, 258. */
 static inline void Logo_DrawQuad(GXTexObj *texObj) {
     GXLoadTexObj(texObj, GX_TEXMAP0);
@@ -3972,6 +3966,10 @@ clCSSceneAttract::clCSSceneAttract() {
         StrPcb_GetInstance()->ResetCommandsZero(1);
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
+    /* The menu input singleton (clTestMode.cpp keeps it). Its delete here
+     * and in the other constructor makes the unit emit its inline
+     * destructors and weak tables, which the linker drops (zero-filled in
+     * place, as in the target). */
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         teSingleton<clMenuInput>::DeleteInstance();
     }
