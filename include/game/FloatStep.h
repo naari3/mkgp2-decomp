@@ -26,4 +26,24 @@ static inline void Float_StepTo(float *value, float target, float step)
     }
 }
 
+/* The same for the kart and its driver, whose code compares the other way. */
+static inline void Float_Approach(float &value, float target, float &step)
+{
+    if (value > target) {
+        if ((value -= step) < target) value = target;
+    } else {
+        if ((value += step) > target) value = target;
+    }
+}
+
+/* Moves `value` back to 0. */
+static inline void Float_ApproachZero(float &value, float step)
+{
+    if (value < 0.0f) {
+        if ((value += step) > 0.0f) value = 0.0f;
+    } else if (value > 0.0f) {
+        if ((value -= step) < 0.0f) value = 0.0f;
+    }
+}
+
 #endif /* GAME_FLOATSTEP_H */

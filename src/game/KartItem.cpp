@@ -8,6 +8,7 @@
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/DegToRad.h"
+#include "game/FloatStep.h"
 #include "game/SoundIds.h"
 #include "game/KartItem.h"
 #include "game/types/RaceContextArray.h"
@@ -892,31 +893,13 @@ inline void ItemUseStats::Clear() {
     equipped = 0;
 }
 
-/* Moves `value` towards `target` and stops there. */
-static inline void StepToward(float &value, float target, float &step) {
-    if (value > target) {
-        if ((value -= step) < target) value = target;
-    } else {
-        if ((value += step) > target) value = target;
-    }
-}
-
-/* Moves `value` back to 0. */
-static inline void StepToZero(float &value, float step) {
-    if (value < 0.0f) {
-        if ((value += step) > 0.0f) value = 0.0f;
-    } else if (value > 0.0f) {
-        if ((value -= step) < 0.0f) value = 0.0f;
-    }
-}
-
 /* Eases the steering and how far the driver leans into the turn. */
 inline void KartDriver::SteerPose(float steering) {
-    StepToward(this->steering, steering, g_kartSteerStep);
+    Float_Approach(this->steering, steering, g_kartSteerStep);
     this->steering = steering;
-    StepToward(smoothSteering, steering, g_kartSteerStep);
+    Float_Approach(smoothSteering, steering, g_kartSteerStep);
     if (-0.26f < smoothSteering && smoothSteering < 0.26f) {
-        StepToZero(turnBlend, 0.045f);
+        Float_ApproachZero(turnBlend, 0.045f);
     } else if (smoothSteering < 0.0f) {
         if ((turnBlend -= 0.045f) < -1.0f) turnBlend = -1.0f;
     } else {

@@ -4,6 +4,7 @@
  * one is still pending), the per-frame update (steering lean, the animation
  * blends, the bobbing joints and the attachment bound to a driver joint) and
  * Draw. */
+#include "game/FloatStep.h"
 #include "game/types/HSD_JObj.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
@@ -299,24 +300,10 @@ int KPPlayerKart::Update(float target) {
     }
     kart->DriveAnimMatrix();
 
-    if (steer > target) {
-        if ((steer -= g_kartSteerStep) < target) {
-            steer = target;
-        }
-    } else if ((steer += g_kartSteerStep) > target) {
-        steer = target;
-    }
+    Float_Approach(steer, target, g_kartSteerStep);
 
     if (-0.26f < steer && steer < 0.26f) {
-        if (lean < 0.0f) {
-            if ((lean += 0.045f) > 0.0f) {
-                lean = 0.0f;
-            }
-        } else if (lean > 0.0f) {
-            if ((lean -= 0.045f) < 0.0f) {
-                lean = 0.0f;
-            }
-        }
+        Float_ApproachZero(lean, 0.045f);
     } else if (steer < 0.0f) {
         if ((lean -= 0.045f) < -1.0f) {
             lean = -1.0f;
