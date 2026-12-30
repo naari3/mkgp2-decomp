@@ -1,5 +1,6 @@
 /* Triforce media board service: board-side requests that read and write
  * game memory, plus the two link status blocks. */
+#include <stddef.h>
 #include <triforce/amsrv_private.h>
 
 static NetLinkA LinkA __attribute__((aligned(32)));
@@ -31,7 +32,7 @@ s32 AmSrv_LinkARequest106(void) {
 
 /* Sets up the request block with the board's 6 config words. */
 s32 AmSrv_InitLinkA(u32* cfg) {
-    memset(&LinkA, 0, 0x3C);
+    memset(&LinkA, 0, offsetof(NetLinkA, pad3C));
     OSInitSemaphore(&LinkA.sem, 1);
     LinkA.cfg[0] = cfg[0];
     LinkA.cfg[1] = cfg[1];
@@ -48,7 +49,7 @@ s32 AmSrv_InitLinkA(u32* cfg) {
 
 /* Sets up the second block with the board's 4 config words. */
 s32 AmSrv_InitLinkB(u32* cfg) {
-    memset(&LinkB, 0, 0x30);
+    memset(&LinkB, 0, offsetof(NetLinkB, pad30));
     OSInitSemaphore(&LinkB.sem, 1);
     LinkB.cfg0 = cfg[0];
     LinkB.cfg1 = cfg[1];
