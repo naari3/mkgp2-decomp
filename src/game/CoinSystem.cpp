@@ -60,7 +60,6 @@ int g_coinsCollectedBySlot[4];
 /* This unit's .rodata. */
 
 /* Defined below. */
-static void ReturnToRow(Coin *coin);
 void CoinSystem_UpdateAll();
 
 /* Sets up the course coins. The three clNormal3D models
@@ -217,13 +216,21 @@ inline void Coin::StartHoming() {
     }
 }
 
+/* Puts the coin back on its place in the row, at the start of a state. */
+inline void Coin::ReturnToRow()
+{
+    timer = 0.0f;
+    cur = pos;
+    spin = 0.0f;
+}
+
 /* Back in its row after the respawn wait, one coin every 5 frames. */
 inline void Coin::WaitRespawn() {
     if (timer > 0.0f) {
         timer -= 1.0f;
     } else if (g_coinSparkDelay == 0) {
         state = COIN_RISE;
-        ReturnToRow(this);
+        ReturnToRow();
         scale = 0.0f;
         g_coinSparkDelay = 5;
     }
@@ -621,7 +628,7 @@ void CoinRows_CollectAll()
         if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_RISE) {
             o->state = COIN_IDLE;
             o->scale = 1.0f;
-            ReturnToRow(o);
+            o->ReturnToRow();
         }
     }
 }
@@ -632,15 +639,8 @@ void CoinSystem_RespawnWaitingCoins()
         if (o->state == COIN_RESPAWN_WAIT) {
             o->state = COIN_RISE;
             o->scale = 0.0f;
-            ReturnToRow(o);
+            o->ReturnToRow();
         }
     }
 }
 
-/* Puts the coin back on its place in the row, at the start of a state. */
-static void ReturnToRow(Coin *coin)
-{
-    coin->timer = 0.0f;
-    coin->cur = coin->pos;
-    coin->spin = 0.0f;
-}

@@ -153,9 +153,8 @@ extern PathManager* g_vsPathManager;
  * cabinet's own is the live one), the timers, sound, effects and item
  * models, and the item showcase. Each step is logged with
  * ProcessSystemTick. */
-void VSMode_Init(void* self_)
+void VSMode_Init(clGameBattle *self)
 {
-    clGameBattle* self = (clGameBattle*)self_;
     ProcessSystemTick("start battle load!");
     HSD_RandSeedPtr = &g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;

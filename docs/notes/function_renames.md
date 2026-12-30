@@ -5887,3 +5887,4 @@ Files:
 - 2026-12-30 lane 3, fields only (no symbols): `CourseData::pad_0` -> `name`, `CourseData::collisionBin` -> `lightArchive` (include/game/types/CourseData.h; the getter `GetCollisionBinFilename` keeps its name).
 - 2026-12-30 lane 1, ShellPile.cpp data (local, by the item each breaks): `sPieces37/sPile37` -> `sPiecesTaru/sPileTaru`, `38` -> `GorogorTamago`, `77` -> `NazoNoTamago`, `41` -> `KuppaNoKoura`, `43` -> `BlockL`, `44` -> `BlockM` (symbols.txt too).
 - 2026-12-30 lane 1: clCSSceneAccolade.cpp `sRankPos990` -> `sRankUnusedPos` (no code reads it; symbols.txt too).
+- 2026-12-30 lane 1: `VSMode_Init(void *)` takes `clGameBattle *` (`VSMode_Init__FPv` -> `VSMode_Init__FP12clGameBattle`); CoinSystem.cpp static `ReturnToRow(Coin *)` -> inline `Coin::ReturnToRow()` (no symbol).

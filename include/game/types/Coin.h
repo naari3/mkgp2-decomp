@@ -54,6 +54,7 @@ struct Coin {
     void WaitDrop();
     void CountForOwner();
     void AgeSparks();
+    void ReturnToRow();
 };
 
 #endif /* GAME_TYPES_COIN_H */
