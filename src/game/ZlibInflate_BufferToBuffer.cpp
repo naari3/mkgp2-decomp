@@ -3,8 +3,10 @@
 #include "zlib.h"
 #include "game/types/mem_fns.h"
 
-extern unsigned char g_zlibInBuf[0x6000];  /* input staging buffer */
-extern unsigned char g_zlibOutBuf[0x6000]; /* output staging buffer */
+#define ZLIB_STAGE_SIZE 0x6000
+
+extern unsigned char g_zlibInBuf[ZLIB_STAGE_SIZE];  /* input staging buffer */
+extern unsigned char g_zlibOutBuf[ZLIB_STAGE_SIZE]; /* output staging buffer */
 
 void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen)
 {
@@ -20,7 +22,7 @@ void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen)
         return 0;
     }
     strm.next_out = g_zlibOutBuf;
-    strm.avail_out = 0x6000;
+    strm.avail_out = ZLIB_STAGE_SIZE;
     unsigned char *out = (unsigned char *)dst;
     remain = srcLen - 8;
     const unsigned char *input = (const unsigned char *)src + 8;
@@ -29,11 +31,11 @@ void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen)
         if (strm.avail_in == 0) {
             strm.next_in = g_zlibInBuf;
             /* err holds the size of the next input chunk here. */
-            err = 0x6000;
-            if (remain < 0x6000) {
+            err = ZLIB_STAGE_SIZE;
+            if (remain < ZLIB_STAGE_SIZE) {
                 err = remain;
             }
-            memset(g_zlibInBuf, 0, 0x6000);
+            memset(g_zlibInBuf, 0, ZLIB_STAGE_SIZE);
             memcpy(g_zlibInBuf, input, err);
             strm.avail_in = err;
             remain -= err;
@@ -47,13 +49,13 @@ void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen)
             return 0;
         }
         if (strm.avail_out == 0) {
-            memcpy(out, g_zlibOutBuf, 0x6000);
+            memcpy(out, g_zlibOutBuf, ZLIB_STAGE_SIZE);
             strm.next_out = g_zlibOutBuf;
-            strm.avail_out = 0x6000;
-            out += 0x6000;
+            strm.avail_out = ZLIB_STAGE_SIZE;
+            out += ZLIB_STAGE_SIZE;
         }
     }
-    err = 0x6000 - strm.avail_out;
+    err = ZLIB_STAGE_SIZE - strm.avail_out;
     if (err != 0) {
         memcpy(out, g_zlibOutBuf, err);
     }
@@ -63,5 +65,5 @@ void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen)
     return dst;
 }
 
-unsigned char g_zlibInBuf[0x6000];
-unsigned char g_zlibOutBuf[0x6000];
+unsigned char g_zlibInBuf[ZLIB_STAGE_SIZE];
+unsigned char g_zlibOutBuf[ZLIB_STAGE_SIZE];
