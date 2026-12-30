@@ -3593,8 +3593,8 @@ unsigned char clCSPartsSales2::IsDone() {
     return done;
 }
 
-/* Loads or frees what a script entry of type SCRIPT_FREE_KARTS or above names.
- * */
+/* Loads or frees what a script entry of type SCRIPT_FREE_KARTS or above
+ * names. */
 void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
     switch (part) {
     case SCRIPT_FREE_KARTS:

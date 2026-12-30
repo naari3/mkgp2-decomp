@@ -1122,8 +1122,8 @@ const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
 const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
 const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
 
-/* Colours the puff by the ground and starts it near the kart, at a random size.
- * */
+/* Colours the puff by the ground and starts it near the kart, at a random
+ * size. */
 static inline void Smoke_Setup(DrawEffect *self, Vec &kartPos) {
     self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
     switch (self->work.spray.ground) {

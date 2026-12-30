@@ -1026,9 +1026,9 @@ void RIRival::Tactics() {
     }
 }
 
-/* Moves the target on to the next point once pos is within 150 of it; within
- * endDist (the speed) of the route's end the target runs on 150 ahead of pos.
- * */
+/* Moves the target on to the next point once pos is within 150 of it;
+ * within endDist (the speed) of the route's end the target runs on 150
+ * ahead of pos. */
 inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec *relp) {
     /* The position and the two constants are read inside the loop: the
      * compiler moves all four in front of it, in the target's order (x,

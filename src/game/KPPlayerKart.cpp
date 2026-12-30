@@ -401,8 +401,8 @@ inline void KPPlayerKart::PlayItemHandle(float leanFrame) {
     }
 }
 
-/* The win or lose pose of the results, looped up to the character's end frame.
- * */
+/* The win or lose pose of the results, looped up to the character's end
+ * frame. */
 inline void KPPlayerKart::PlayResultPose() {
     float end;
     pose->DriveAnimAndSkin(frame, 0.0f, anims[animNext]);

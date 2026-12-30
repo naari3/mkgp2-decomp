@@ -302,8 +302,8 @@ SpawnRow g_coinChallengeCoinsClass2[76] = {
     {0.0f, 0.0f, 0.0f, 2}
 };
 
-/* per cc class: the coin table for the normal and the ura course (the same one)
- * */
+/* per cc class: the coin table for the normal and the ura course (the same
+ * one) */
 SpawnRow *g_coinChallengeCoinSets[3][2] = {
     {g_coinChallengeCoinsClass0, g_coinChallengeCoinsClass0},
     {g_coinChallengeCoinsClass1, g_coinChallengeCoinsClass1},
