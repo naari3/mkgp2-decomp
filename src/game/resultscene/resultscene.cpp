@@ -363,9 +363,10 @@ void ResultFlakes::Update() {
     }
 }
 
-/* Draws a staff roll line in the ending font, 15 apart, fading out below
- * 300; letters (either case), digits 2, . < > ( ) + - & and ? for the
- * copyright sign. */
+/* Draws a staff roll line in the ending font, one character every 15,
+ * fading out from y 300 down: letters (either case, upper-case glyphs but
+ * a small i of its own), the one digit 2, . < > ( ) + - & and ? for the
+ * copyright sign; any other character leaves a gap. */
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) {
     if (!text) return;
     unsigned long length = strlen(text);
