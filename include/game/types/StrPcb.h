@@ -121,7 +121,7 @@ public:
     const char *GetErrorCodeString();
     void ResetCommandsZero(u8 resetValues);
     void ResetCommandsNeutral(u8 resetValues);
-    int WaitForState1();
+    int WaitUntilRunning();
     int WaitForLinkState(int state);
     int RunAndWaitIdle();
     void ResetCommandsNeutralDefault();

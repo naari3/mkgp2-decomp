@@ -64,7 +64,7 @@ clGameOver::~clGameOver() {
     ResEntry_ReleaseAll();
     clRom_PurgeAll();
     SpriteSystem_End(0);
-    StrPcb_GetInstance()->WaitForState1();
+    StrPcb_GetInstance()->WaitUntilRunning();
     clButtonLamp::GetInstance()->SetLamp0(0);
 }
 

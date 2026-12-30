@@ -5878,3 +5878,4 @@ Files:
 - 2026-12-30 lane 1: `ItemEffectBus::SnapshotAndFullReset` -> `ItemEffectBus::BeginFrame` (`BeginFrame__13ItemEffectBusFv` 0x80091F58): every kart calls it at the start of its frame; it keeps the old flags and clears only the ones that last a frame.
 - 2026-12-30 lane 1: `clRankLog::ResetPerRound` -> `clRankLog::StartLap` (`StartLap__9clRankLogFii` 0x800A5DA0; the races call it at each new lap with the laps done, parameter `newRound` -> `lapsDone`), `clRankLog::RefreshDerivedStats` -> `clRankLog::CountPlay` (`CountPlay__9clRankLogFv` 0x800A6524; it only calls PlayerData::IncPlayCount).
 - 2026-12-30 lane 1: `clCGame::HandleBrakeInput` -> `clCGame::IsBrakeHeldLong` (`IsBrakeHeldLong__7clCGameFb` 0x80122BB0): 1 once the brake has been held 4 seconds; the challenges then drive at full throttle.
+- 2026-12-30 lane 1: `StrPcb::WaitForState1` -> `StrPcb::WaitUntilRunning` (`WaitUntilRunning__6StrPcbFv` 0x80037CC0; it waits for STRPCB_RUNNING).
