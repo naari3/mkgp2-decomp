@@ -97,20 +97,20 @@ void clCSSceneGetTitle::Draw() {
     }
 }
 
-/* The "new title" window: the title, rank and character from clRankLog,
+/* The "new title" window: the title, its param and name from clRankLog,
  * its name and the global title name as text, and the card sprites. */
 clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     this->mode = mode;
     state = STATE_OPEN;
     timer = 0.0f;
-    flag = Card_IsCardInReader();
+    cardInReader = Card_IsCardInReader();
     timer2 = 0.0f;
     hasTitle = 1;
     titleChanged = 0;
     resource = RES_TITLE_NEW_TITLE_WON;
     title = 0;
-    rank = 0;
-    character = 0;
+    titleParam = 0;
+    titleName = 0;
     sprite = -1;
     countdown = -1.0f;
     alpha = 0.0f;
@@ -120,7 +120,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     }
     clRankLog *tracker = teSingleton<clRankLog>::GetInstance();
     if (tracker) {
-        tracker->GetTitleResult(&title, &rank, &character);
+        tracker->GetTitleResult(&title, &titleParam, &titleName);
     }
     InitRumbleController(1);
     PreloadResource(RES_TITLE_NEW_TITLE_WON);
@@ -136,7 +136,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     anims[1]->sprite->SetLoop(1);
     texts[0] = new TextManager;
     int charId = g_characterId;
-    texts[0]->SetText(teSingleton<clRankLog>::GetInstance()->GetTitleName(title, rank, charId, character));
+    texts[0]->SetText(teSingleton<clRankLog>::GetInstance()->GetTitleName(title, titleParam, charId, titleName));
     texts[0]->color = 0xFFFFFF00;
     texts[0]->font = 1;
     texts[0]->SetAlign(1);

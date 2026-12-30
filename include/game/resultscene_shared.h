@@ -94,16 +94,16 @@ struct clCSPartsGetTitle : clCTaskInterface {
     virtual void run();
     virtual ~clCSPartsGetTitle();
     virtual void Finish();
-    int mode;
+    int mode;  /* the constructor's argument; nothing reads it */
     int state;  /* enum State */
     float timer;
-    unsigned char flag;
-    float timer2;
+    unsigned char cardInReader;  /* Card_IsCardInReader at construction; nothing reads it */
+    float timer2;  /* cleared by the constructor; nothing reads it */
     float countdown;  /* seconds left to answer (TimerDisp), -1 when not shown */
-    int resource;
+    int resource;  /* RES_TITLE_NEW_TITLE_WON; nothing reads it */
     unsigned char hasTitle;
     bool titleChanged;
-    int title, rank, character;
+    int title, titleParam, titleName;  /* clRankLog::GetTitleResult, as PlayerData keeps them */
     int sprite;
     TextManager *texts[2];
     struct SpriteAnimHandle *anims[3];
@@ -203,10 +203,10 @@ static inline bool RSDetail_Accept(ChoicePanel *d) {
 
 inline void clCSPartsGetTitle::SaveTitle() {
     clRankLog *t = teSingleton<clRankLog>::GetInstance();
-    if (titleChanged == 1 && t && t->GetTitleResult(&title, &rank, &character) == 1) {
+    if (titleChanged == 1 && t && t->GetTitleResult(&title, &titleParam, &titleName) == 1) {
         g_playerData.title = title;
-        g_playerData.titleParam = rank;
-        g_playerData.titleName = character;
+        g_playerData.titleParam = titleParam;
+        g_playerData.titleName = titleName;
     }
 }
 
