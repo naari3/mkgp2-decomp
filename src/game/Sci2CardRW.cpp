@@ -1080,6 +1080,12 @@ static inline void AddLine(char *output, const char *text, const char *end, int 
     line++;
 }
 
+/* Before the first line of a card face: the face is erased unless the save
+ * rewrites the card in place. */
+static inline void ClearFaceUnlessRewrite(Sci2Card *card) {
+    if (g_cardSaveRewrite == 0) card->SendCmdErase(12, 1);
+}
+
 /* Sends one line of the player's card face; returns the next line. */
 int Sci2Card_BuildScoreCardFaceLine(int line)
 {
@@ -1091,7 +1097,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
     unsigned char highlight = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
-        if (g_cardSaveRewrite == 0) card->SendCmdErase(12, 1);
+        ClearFaceUnlessRewrite(card);
         return line + 1;
     }
     memset(output, 0, sizeof(output));
@@ -1241,7 +1247,7 @@ int Sci2Card_BuildTestCardFaceLine(int line)
     unsigned char update = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
-        if (g_cardSaveRewrite == 0) card->SendCmdErase(12, 1);
+        ClearFaceUnlessRewrite(card);
         return line + 1;
     }
     memset(output, 0, sizeof(output));

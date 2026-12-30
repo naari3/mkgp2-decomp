@@ -107,13 +107,12 @@ lobj.c, and 13 #pragma lines (lane 1, 13:30Z).
 
 ## Still workable
 
-Each row is a next step someone can take today. Counts are from the census
-named in the row, 12-30.
+None left (12-30 16:20Z): every row of this list was taken or settled on
+12-30, by lanes 1 and 3 (the fable thread's and lane 2's rows too). What
+was done is below; what was tried and does not keep the object is under
+Blocked. A new row belongs here only with a next step someone can take.
 
-| # | What | Where (count) | Owner |
-| --- | --- | --- | --- |
-| W7 | **Placeholder argument names no rule explains** (`name_census.py --list check`): most read well as they are (`CollisionObject *a, *b`, `Square(const float &a)`); name the ones where the letter hides a unit or a role. | game_lo: settled (lane 1, 12-30 15:30Z: the item, mode and byte names given; the 44 left are points, sets and corners of small geometry and set helpers, the fable thread's item files, and RankSlot's unread fields); game_mid: settled (lane 1, 12-30: FlowCaption_Open's portrait, TurnBackFrom's dir, UpdateParticle's particle; the rest are points and nodes of small helpers); game_hi and game_shared: settled (lane 3, 12-30: TaRun::Set, the result scene helpers, CoinCounter, SlotIcon, PanelOffsetAt, FindNearestKart, AmJvs_DecCoin named; the 31 + 23 left are the two sides of a pair or collision (`a`, `b`), texture coordinates (`s`, `t`), copies (`o`), a render pass argument every caller passes 0 (`arg`), the C library's own names (`memset`'s `c`, `strlen`'s `s`), and one-line helpers (`Tuned(v)`, `Square(a)`)) | settled |
-| W10 | **Helpers not tried yet in lane 2's range**, each needing a different return or member set: Sprite.cpp's layer collection of two draws, the two clCSSceneAttract constructors' field resets, Sci2CardRW.cpp's start of the two card face line builders, the paired arrow and timer runs in clFlowChara.cpp and clCSSceneAccolade.cpp. | game_mid, card | lane 2 |
+W7, placeholder argument names, is settled in every range: game_lo: settled (lane 1, 12-30 15:30Z: the item, mode and byte names given; the 44 left are points, sets and corners of small geometry and set helpers, the fable thread's item files, and RankSlot's unread fields); game_mid: settled (lane 1, 12-30: FlowCaption_Open's portrait, TurnBackFrom's dir, UpdateParticle's particle; the rest are points and nodes of small helpers); game_hi and game_shared: settled (lane 3, 12-30: TaRun::Set, the result scene helpers, CoinCounter, SlotIcon, PanelOffsetAt, FindNearestKart, AmJvs_DecCoin named; the 31 + 23 left are the two sides of a pair or collision (`a`, `b`), texture coordinates (`s`, `t`), copies (`o`), a render pass argument every caller passes 0 (`arg`), the C library's own names (`memset`'s `c`, `strlen`'s `s`), and one-line helpers (`Tuned(v)`, `Square(a)`)).
 
 Done on 12-30 from this list by lane 1 (byte-identical): W1; W2 (every `typedef struct` of the C++ game units but the C SDK's own, ClSound.cpp's `SND_*` and extlib.cpp's `HSD_VtxDescList`); clFlowClass's sprite ids; the game_lo parts of W3, W4, W7 (what is left there is settled, see each row); W8 in every range (the names left with a number are course numbers, `kSprKeys10..33`; item and character indexes; bit groups, `kGroup02..40`; cursors into the 64- and 48-entry random tables, `rand64` / `rand48`; and members nothing reads), and W5 / W6 of game_lo moved to Blocked. W3 is settled everywhere (read 12-30): clTestMode's top menu lines and `BLINK_FIRST_HIDDEN` became members; the rest are a flow's second sync wait (`FLOW_X + 1`), a resource or voice series plus an index (`RES_CHARASEL_STAR + n`, `SE_VOICE_MARIO + 19`), a group or column plus an index (`ASK_CARD + n`, `TACOL_TITLE + 10`), or one past or before the last (`ATTRACT_KINDS + 1`, `DEMO_FRAMES - 1`). W4 is settled everywhere (read 12-30): `Coin::ReturnToRow` became a method and `VSMode_Init` takes `clGameBattle *`; the rest pass the object to another module's function (`ItemPool_Release`; the ItemTracker calls of the item inlines; Sprite.cpp's `SpriteAnim_DrawFrames` / `SampleTree`, the C side's SpriteAnim API, see Sprite.h), to a function that does not read it (`EndingText_Draw`, `Card_VerifyChecksum`, both `void *unused`), or to the card parser that fills it (`CardSaveData_Parser(LegacyCardData *dest, ..)`, the C parser of the old card layout).
 
@@ -125,6 +124,11 @@ the static release helper CupRoundTable.cpp has (`DestroyInstance`);
 ChoicePanelInline.h (W9, the fable thread's header) names its sprite ids
 (`SPR_ANI_BLUE_PLATE02_START`, `SPR_ANI_SP_CURSOL_START`, ...) and has its
 includes out of the `extern "C"` blocks, which also took its 5 late includes.
+W10 (lane 2's range, taken by lane 3): Sci2CardRW.cpp's two card face
+builders share `ClearFaceUnlessRewrite`; clFlowChara.cpp draws its header,
+arrows and bars through OptionalSprite.h's `DrawSprite`; clCSSceneAccolade
+has `GoAfterPrize` (the state after the prize, two places) and
+`FadeTitleIn(next)` (the title and coin fade-ins).
 Arguments named from their use (W7): `TaRun::Set` (kart, chara, cc,
 reverse, longRound, cup, time), the result scene helpers (`flakes`, `star`,
 `panel`, `half_`), `CoinCounter` and `SlotIcon` (`slot`), `PanelOffsetAt`
@@ -154,6 +158,7 @@ again only if the reason stops holding.
 | Copies left written out in lane 3's range | FlowCardCheck's `grp` loops, CardReward's shuffle, clEnemyRunInterface's speed approach | Tried as helpers and templates: the target allocates other registers. Whole small functions of different classes (clMnHandleTask / clMnPedalSprTask::Close, clNoDisp / clNameDisp::Start, the card menus' Yes/No pairs) cannot share code without a common base the RTTI does not have. |
 | clYokome / CupRoundTable release as `delete` | 2 | A class `operator delete` that clears the static storage (the natural form of "if (p) memset") changes the image. |
 | Two pairs of classes that share long runs (RsContinue00 / RsContinueTaskBT, clCSModel / clCSOrgKartModel) | 2 pairs | Looked at 12-30 (lane 3): the copies are out-of-line members of classes with different bases (clSceneInterface and clMnCardT0Interface; ChooseYes, Draw), each in the image as a function of its own, in two units; clCSOrgKartModel's constructor hides another joint list and loads the driver only on request. The original copied the code; there is nothing to share. |
+| W10 helpers that change the object | 3 | Tried 12-30 (lane 3): Sprite.cpp's layer collection and sort of SpriteAnim_DrawFrames / SampleTree as inline helpers (a sort helper, or a collect helper returning whether it fit in 120): both change the image. clFlowChara's three star rows as one `HideMissingStars(bar, marks, level)`: changes it (each row has its own pointer and counter form). The two clCSSceneAttract logo constructors (clCSPartsNintendo, clCSPartsNamco) are two classes with no common base in the RTTI; their resets are the original's copies. |
 | Long functions not split | the 40 longest from 0x801D0000, and lane 1's list | No block keeps the object as a helper (lists in the history copy, "Long functions split into named steps"). |
 | Shared steps of the item, effect, menu and challenge files | the history copy, "Shared steps ..." | Each tried and changes the object (stack slots, an extra flag). |
 | Weak names from `tools/extab_user_renames.json` | car.cpp 4, KartMovement.cpp 1, MnCardSys.cpp 1 | car.cpp: two copies of MSL's list helpers the linker keeps only with two names; KartMovement.cpp: a Vec3c local grows the frame; MnCardSys.cpp: an RTTI name nothing reads, which our link drops and the original kept. |

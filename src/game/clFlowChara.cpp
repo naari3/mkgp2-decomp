@@ -598,27 +598,15 @@ void clFlowChara::Draw() {
     if (sprites[selection]) {
         sprites[selection]->Draw();
     }
-    if (header) {
-        header->Draw();
-    }
+    DrawSprite(header);
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     if (display) {
-        if (leftArrow) {
-            leftArrow->Draw();
-        }
-        if (rightArrow) {
-            rightArrow->Draw();
-        }
-        if (accelBar) {
-            accelBar->Draw();
-        }
-        if (weightBar) {
-            weightBar->Draw();
-        }
-        if (topSpeedBar) {
-            topSpeedBar->Draw();
-        }
+        DrawSprite(leftArrow);
+        DrawSprite(rightArrow);
+        DrawSprite(accelBar);
+        DrawSprite(weightBar);
+        DrawSprite(topSpeedBar);
         if (owner && owner->Ready()) {
             lightList->ApplyForCObj();
             owner->DebugFlush();
