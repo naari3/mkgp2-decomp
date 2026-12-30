@@ -197,7 +197,7 @@ void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
 }
 
 static float HighBeam_Scale(ItemObject *self) {
-    return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
+    return 1.5f * ((BombWork *)self->work)->driver->GetItemSizeFactor();
 }
 
 /* Scales the light on the wall, where the beam reaches it at reach of dist,
@@ -251,7 +251,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     self->rotation.x = Mtx44_GetPitchOfPosZ(m);
     Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->scale = 10.0f * (1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor());
+    self->scale = 10.0f * (1.5f * ((BombWork *)self->work)->driver->GetItemSizeFactor());
     self->PropagateHitToDriversInRadius(w->driver);
     Vec3_Set(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);

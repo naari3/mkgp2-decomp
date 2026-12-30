@@ -250,6 +250,26 @@ static void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
                                      b->GetTotalScaleZ());
 }
 
+/* Fires a shot at the target from the pump's nozzle. */
+static inline void FireShot(ItemObject *self, LauncherItemWork *sub) {
+    ItemObject *it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT);
+    if (it != 0) {
+        JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
+        it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
+        Angle_Turn(it->rotation.y, sub->swing);
+        it->common.SetUserFrom(*sub);
+        it->common.homing = sub->target;
+    }
+}
+
+/* The splash at the nozzle as it fires. */
+static inline void SplashAtNozzle(ItemObject *self, LauncherItemWork *sub) {
+    DrawEffect *splat = DrawEffect_SpawnDirect(Effect_PompSplat_Spawn);
+    splat->PlaceAtNozzle(self);
+    splat->work.driver = sub->driver;
+    Effect_PompSplat_Spawn(splat);
+}
+
 /* The sub steps of the mounted pump (0 is ITEM_STEP_SETUP). */
 enum PumpMountSubStep {
     PUMP_MOUNT = 1,     /* moves from where it was onto the kart */
@@ -269,7 +289,6 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     float prev[4][4];
     float r[4][4];
     Vec pos;
-    ItemObject *it; /* also holds the burst effect below: a variable of its own allocates differently */
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -355,8 +374,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     }
     if (sub->child != 0) {
         sub->child->sprite.SetMatrix(m);
-        it = sub->child;
-        it->PositionFromMatrix();
+        sub->child->PositionFromMatrix();
         sub->child->sprite.animated = self->sprite.animated;
         sub->child->sprite.alpha = self->sprite.alpha;
     }
@@ -388,19 +406,9 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     self->sprite.animated = visible;
 
     if (sub->fire) {
-        it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT);
-        if (it != 0) {
-            JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
-            it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
-            Angle_Turn(it->rotation.y, sub->swing);
-            it->common.SetUserFrom(*sub);
-            it->common.homing = sub->target;
-        }
+        FireShot(self, sub);
         if (self->sprite.animated) {
-            it = (ItemObject *)DrawEffect_SpawnDirect(Effect_PompSplat_Spawn);
-            ((DrawEffect *)it)->PlaceAtNozzle(self);
-            ((DrawEffect *)it)->work.driver = sub->driver;
-            Effect_PompSplat_Spawn((DrawEffect *)it);
+            SplashAtNozzle(self, sub);
         }
         SoundMgr_PlaySE_Positional(SE_PUMP_FIRE, self->position);
         sub->fire = 0;
