@@ -101,8 +101,6 @@ struct SuikaSlot {
 };
 
 extern const Vec g_suikaBallCheckpoints[4][2];
-struct RaceSound;
-extern RaceSound *g_raceSound;
 Vec g_suikaCamEye;
 Vec g_suikaCamInterest;
 

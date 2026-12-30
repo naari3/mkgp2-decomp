@@ -87,8 +87,6 @@ struct IconSet;
 struct clWater;
 struct clCGameDKCoin;
 
-struct RaceSound;
-extern RaceSound *g_raceSound;
 
 #pragma section R ".extab_user"
 

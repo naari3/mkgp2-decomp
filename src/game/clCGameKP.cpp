@@ -105,8 +105,6 @@ extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
 extern float g_koopaFlameInnerAlpha;
-struct RaceSound;
-extern RaceSound *g_raceSound;
 
 extern float g_koopaFlameScaleMin;
 extern float g_koopaFlameScaleRange;

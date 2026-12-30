@@ -209,8 +209,7 @@ Can still go down:
   in .rodata, `lbl_803F9E14`, `lbl_8048E4E4` in .data); not looked into.
 - prototypes / extern data without a reason comment, none in lane 3's range:
   ClSound.cpp 13 + 2 types (lane 1), clCSResultGP.cpp 2, clFlowTitle.cpp 1
-  (lane 2), clNormal3D.cpp 1, clCGameDK/KP/MR/WC.cpp one extern each (asm
-  thread), sysdolphin cobj.c 3, tobj.c 1, lobj.c 1 (lane 1).
+  (lane 2), clNormal3D.cpp 1, sysdolphin cobj.c 3, tobj.c 1, lobj.c 1 (lane 1).
 
 Stay, with a reason:
 - the one vtable whose class has no original name: clCounterInterface's

@@ -66,8 +66,6 @@
 #include "game/SafeDelete.h"
 #include "game/RaceBeginInline.h"
 
-struct RaceSound;
-extern RaceSound *g_raceSound;
 
 extern const Vec2 g_reverseStartQuad[4] = {
     {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f}
