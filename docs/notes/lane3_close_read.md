@@ -17,6 +17,12 @@ the fable thread those from 0x80200000 on.
   CollisionFile, ModelBank, clMnBackTask, clEzNamCam2, clEzTop, clFlowBtPlease,
   G2DLoad, clEzMenu, clMnCardT0, clMnCardT00, clMnCardT01, clMnCardT02,
   MnCardSys
+- 12-30, items (fable thread): Item, ItemObjectManager, Item_Bagubaguti,
+  Item_BikuuriBall, Item_Pooka, WanwanItem, Item_HigeMissile, ItemObject_Enraku,
+  Item_UsaMimi, ItemHitFlash, HeartCompoundItem, Item_NezumiBakudan,
+  Item_Explosion, Item_KartPart, Item_Kumo and the shared inlines
+  (ItemHitInline.h, ItemReactInline.h). The item ticks had their names and
+  comments right already; what was wrong stood in the shared functions.
 - 12-30, 0x80200000 and up (fable thread; that half is finished):
   clMnLabel, clMnTaskInterface, clObjCollChecker, CardReward, clYokome,
   clFloatCntScheduler, clMnSystem, clFlowFigureBT, clFlowEntryBT, clTimeupDisp,
