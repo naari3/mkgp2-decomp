@@ -263,6 +263,31 @@ Yes/No pairs of the card menus) or big state machines of two classes
 FindFirst/FindLast and LookupWide/wchar_to_card_char are separate functions in
 the target.
 
+## Long functions split into named steps (lane 1 range, 12-30)
+
+Taken (the object stays the same): clTestMode::StepCameraOffset
+(CameraTest_Page), ApplySoundSettings (SpeakerTest_Page), DrawClearLine
+(BackupMemoryInitialize_Page, three copies); clCarObject::PlaceDriver
+(PerFrameStep), StepAirTime and PlayTireSound (Tick), StepHitCooldowns and
+HoldForDamage (MainUpdate); Coin::CountForOwner and AgeSparks
+(CoinSystem_UpdateAll); Race_DrawHud (RaceFrame.h, clGameBattle::Draw).
+Not taken, because main.dol changes:
+
+- clTestMode: the V/H POSITION lines of CameraTest_Page as one inline build
+  96 bytes longer; the closing window line of CloseSetting_Page as an inline,
+  given (y, hour, minute) or (y, day), changes the function.
+- car.cpp: the wall bump of PerFrameStep builds 96 bytes longer as an inline
+  member; the post-effect scroll of Tick, the turn upright of MainUpdate
+  (CAR_EFFECT_NONE) and the left/right flinch of Collide change the function.
+- CoinSystem_UpdateAll: the spark spawn of COIN_COLLECT, with or without the
+  ageing loop, changes the function; the homing and drop cases share the
+  function's float locals and stay written out, with a note each.
+- clGameSingle::Draw keeps its HUD block: through Race_DrawHud with player 0
+  it changes. WarpDashMgr's two zone loaders as one inline build 160 bytes
+  shorter.
+
+clGame.cpp stays one file (one original unit); headings now mark its parts.
+
 ## Kinds of odd code left (lane 1, 12-29)
 
 From reading 60 functions picked at random across src/game (spread over

@@ -42,6 +42,11 @@
 #include "libc/stdlib.h"
 #include "game/Debug.h"
 #include "game/types/namecode_str.h"
+
+/* --- Data, in address order: the per-course tables (item boxes, coins,
+ * start positions, finish lines, joint names, the test course objects),
+ * then the race context's data --- */
+
 /* The speed table every includer of the shared header carries; nothing in this
  * file reads it. */
 
@@ -4384,6 +4389,10 @@ PlayerData g_playerData;
 PlayerData g_playerDataBackup;
 unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot g_rankSlots[8];
+
+/* --- Functions, last address first: clGame and its singleton, the frame
+ * tick --- */
+
 /* clGame: the race context singleton. */
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
  * the static initializer follows it. */
@@ -4498,6 +4507,8 @@ void ProcessSystemTick(const char *msg) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
 }
+
+/* --- The cold reset, the player data hooks and SetCourseParams --- */
 
 extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
@@ -5853,6 +5864,9 @@ int g_itemTripleTable[49][3] = {
     { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
 };
 
+/* --- The course tables' getters and the race, rank and kart-slot
+ * accessors --- */
+
 /* Race/course data accessors: display buffers, race result ranking, the
  * per-course data table (g_courseParamTable, indexed [cup][longRound], with
  * per-reverse and per-variant sub-arrays), kart slots, the random CPU fill and
@@ -6536,7 +6550,6 @@ float GetCourseFarPlane(void)
     return 65535.0f;
 }
 
-/* The time attack demo camera's eye and target for the current course. */
 /* The time attack demo camera's bookend pair of the current course. */
 TaBookend *TaMode_GetDemoCameraBookend(void)
 {
@@ -6549,7 +6562,7 @@ TaBookend *TaMode_GetDemoCameraBookend(void)
     return &g_taDemoCameraBookends[g_cupId][g_longRoundFlag];
 }
 
-/* The card name filter (NameCheck_*). */
+/* --- The card-name check (NameCheck_*): its tables, then the functions --- */
 
 /* First and last letters of short banned words, as somebody hides them: with
  * signs written over the letters in between. */
