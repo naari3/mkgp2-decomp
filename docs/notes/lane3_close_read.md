@@ -12,7 +12,11 @@ the fable thread those from 0x80200000 on.
 - 12-30: clEnemyParam, clEnemyRunInterface, TextRenderer_Draw, FlowCardCheck,
   acLib, clResult, FlashFx, clEnemyFace, clCSSceneAccoladeTA,
   clCSSceneNextRaceBT, clCSSceneGetRace, CupRoundTable, csSceneCoinMilage,
-  FlowPanel, clFlowKart, clMnSetting, clEnemyThinkBox, clEnemyThink
+  FlowPanel, clFlowKart, clMnSetting, clEnemyThinkBox, clEnemyThink,
+  clEnemyHitPosture, PathFollower, PathFollowerAux, PathData, EnemyParamAux,
+  CollisionFile, ModelBank, clMnBackTask, clEzNamCam2, clEzTop, clFlowBtPlease,
+  G2DLoad, clEzMenu, clMnCardT0, clMnCardT00, clMnCardT01, clMnCardT02,
+  MnCardSys
 - 12-30, 0x80200000 and up (fable thread; that half is finished):
   clMnLabel, clMnTaskInterface, clObjCollChecker, CardReward, clYokome,
   clFloatCntScheduler, clMnSystem, clFlowFigureBT, clFlowEntryBT, clTimeupDisp,
@@ -32,9 +36,6 @@ the fable thread those from 0x80200000 on.
   clFloatCntSchedule, clAdjustmentDraw, clMnCardT0Interface, clButtonLamp,
   clAdjustment
 
-## To read, below 0x80200000 (lane 3)
+## To read, below 0x80200000
 
-Computer karts and paths first: clEnemyHitPosture, PathFollower,
-PathFollowerAux, PathData, EnemyParamAux, CollisionFile, ModelBank.
-Then: clEzNamCam2, clMnBackTask, G2DLoad, clEzTop, clFlowBtPlease, clEzMenu,
-clMnCardT02, clMnCardT00, clMnCardT01, clMnCardT0, MnCardSys
+None left: lane 3's half is all read (12-30 06:49Z).

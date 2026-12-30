@@ -37,7 +37,7 @@ struct clMnCardT0 : clMnTaskInterface {
         STATE_NOTICE = 1,
         STATE_FADE_IN = 2,
         STATE_READ = 3,
-        STATE_SAVE = 4,
+        STATE_BUY = 4,
         STATE_RENEW = 5,
         STATE_CLOSE = 8,
         STATE_CLOSING = 9
@@ -45,7 +45,7 @@ struct clMnCardT0 : clMnTaskInterface {
     /* Ids of the tasks in seq (Add / Find). */
     enum Task {
         TASK_READ = 2,
-        TASK_SAVE = 3,
+        TASK_BUY = 3,
         TASK_RENEW = 4,
         TASK_TIMER = 8,
         TASK_PEDAL = 9,
@@ -191,8 +191,8 @@ void clMnCardT0::Advance() {
             MsgPopup_Open(POPUP_NO_NEW_CARDS);
             state = STATE_NOTICE;
         } else {
-            seq->Add(clMnCardT01_Create(TASK_SAVE), 0);
-            state = STATE_SAVE;
+            seq->Add(clMnCardT01_Create(TASK_BUY), 0);
+            state = STATE_BUY;
             clMnLabel_Select(MNLABEL_MAKE_CARD);
         }
     }
@@ -204,8 +204,8 @@ void clMnCardT0::Advance() {
  * finishState when every task and popup is gone. */
 void clMnCardT0::run() {
 
-    int saveTimer;
-    clMnTaskInterface *saveTask;
+    int buyTimer;
+    clMnTaskInterface *buyTask;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     switch (state) {
     case STATE_OPEN:
@@ -239,17 +239,17 @@ void clMnCardT0::run() {
     case STATE_READ:
         Advance();
         break;
-    case STATE_SAVE: {
-        saveTask = seq->Find(TASK_SAVE);
-        if (saveTask) {
-            result = dynamic_cast<clMnCardT01 *>(saveTask)->cursor;
+    case STATE_BUY: {
+        buyTask = seq->Find(TASK_BUY);
+        if (buyTask) {
+            result = dynamic_cast<clMnCardT01 *>(buyTask)->cursor;
         }
-        saveTimer = 0;
-        if (saveTask) {
-            saveTimer = dynamic_cast<clMnCardT01 *>(saveTask)->timer;
+        buyTimer = 0;
+        if (buyTask) {
+            buyTimer = dynamic_cast<clMnCardT01 *>(buyTask)->timer;
         }
-        ShowTimeLeft(saveTimer);
-        if (!saveTask) {
+        ShowTimeLeft(buyTimer);
+        if (!buyTask) {
             state = STATE_CLOSE;
         }
         break;
@@ -293,8 +293,8 @@ struct clMnCard : clSceneInterface {
     virtual void Update();
     virtual void Draw();
     std::auto_ptr<clMnTaskManager> seq;
-    int step;
-    clMnCard() : seq(new clMnTaskManager), step(0) {
+    int result;  /* clMnCardT0's result: the choice on its last screen */
+    clMnCard() : seq(new clMnTaskManager), result(0) {
         SetSyncTarget(FLOW_CARD);
         g_cardMenuStep = 0;
         TextRenderer::GetInstance();
@@ -304,7 +304,7 @@ struct clMnCard : clSceneInterface {
         list->Add(new clMnCardT0, 0);
         clMnTaskInterface *task = seq->Find(0);
         if (task) {
-            dynamic_cast<clMnCardT0 *>(task)->result = step;
+            dynamic_cast<clMnCardT0 *>(task)->result = result;
         }
     }
 };
@@ -326,7 +326,7 @@ void clMnCard::Update() {
     if (done == 0) {
         clMnTaskInterface *p = seq->Find(0);
         if (p != 0) {
-            step = dynamic_cast<clMnCardT0 *>(p)->result;
+            result = dynamic_cast<clMnCardT0 *>(p)->result;
         }
         if (seq->Count() <= 0) {
             done = 1;

@@ -262,9 +262,9 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
 }
 
 /* A plate sliding in from fromX: the name, the wins, the title; the photo
- * frame of the cabinet (frame -1: no photo, the character's face; 0: the photo
- * with the character's headwear; n: the photo with wig n - 1, FaceEffect_GetWigRes). unused is
- * the cabinet's mode byte. */
+ * frame of the cabinet (frame -1: no photo, the character's face; 0: the
+ * photo with the character's headwear; n: the photo with wig n - 1,
+ * FaceEffect_GetWigRes). unused is the cabinet's mode byte. */
 nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX, float panelY,
         int position, int screen, int character, unsigned char originalKart, int unused,
         const char *name, int wins, const char *title, int frame, clCamera *scene_, LObjList *lights_)
