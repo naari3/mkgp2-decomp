@@ -421,6 +421,8 @@ unsigned char DemoRace::Tick() {
     return 0;
 }
 
+/* Draws the race as a race scene does, with the homing markers, and the black
+ * the demo fades to. */
 void DemoRace::Draw() {
     if (done != 1 && ready) {
         if (scene->Ready() == 1) {
@@ -455,6 +457,8 @@ void DemoRace::Draw() {
     }
 }
 
+/* Prints the inputs of a recording as a table for the source, frees the race
+ * and puts the random seed back as it was. */
 DemoRace::~DemoRace() {
     if (recording == 1 && time <= 0.0f) {
         DebugPrintf("//====================================================\n");

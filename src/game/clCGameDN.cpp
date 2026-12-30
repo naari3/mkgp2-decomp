@@ -198,8 +198,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 
 /* int alpha and colour, as ItemAliasSprite.h and SpritePairOwner.h above */
 
-/* Builds the seven digit/label sprites from one local ResCtrl descriptor,
- * resetting it between sprites. */
 /* The descriptor is reset through a null-checking helper. The check folds
  * away, but it splits the block, so the tens digit stays computed before
  * the reset call instead of being substituted into its use. */
@@ -209,6 +207,13 @@ static void ResetDesc(ResCtrl *rc) {
     }
 }
 
+/* Part i of the display at its place on the screen. */
+inline void TimerDisplay::CreatePart(ResCtrl &desc, int i) {
+    desc.Show(g_jumpDistanceHudPos[i].x, g_jumpDistanceHudPos[i].y);
+    digits[i] = desc.CreateHandle(4);
+}
+
+/* A smaller digit, for the distance to reach. */
 inline void TimerDisplay::CreateDigit(ResCtrl &desc, int i, int resId) {
     desc.resId = resId;
     desc.Show(g_jumpDistanceHudPos[i].x, g_jumpDistanceHudPos[i].y);
@@ -216,6 +221,9 @@ inline void TimerDisplay::CreateDigit(ResCtrl &desc, int i, int resId) {
     digits[i] = desc.CreateHandle(4);
 }
 
+/* The panel, the three digits of the distance flown (blank, blank, 0) and the
+ * three of the distance to reach (input), all from one descriptor that is
+ * reset in between. */
 inline TimerDisplay::TimerDisplay(int input) {
     value = 0;
     target = input;
@@ -223,18 +231,14 @@ inline TimerDisplay::TimerDisplay(int input) {
     slide = 0.0f;
     ResCtrl desc;
     desc.resId = RES_DN_DISTANCE_PANEL;
-    desc.Show(g_jumpDistanceHudPos[0].x, g_jumpDistanceHudPos[0].y);
-    digits[0] = desc.CreateHandle(4);
+    CreatePart(desc, 0);
     ResetDesc(&desc);
     desc.resId = RES_BLANK;
-    desc.Show(g_jumpDistanceHudPos[1].x, g_jumpDistanceHudPos[1].y);
-    digits[1] = desc.CreateHandle(4);
-    desc.Show(g_jumpDistanceHudPos[2].x, g_jumpDistanceHudPos[2].y);
-    digits[2] = desc.CreateHandle(4);
+    CreatePart(desc, 1);
+    CreatePart(desc, 2);
     ResetDesc(&desc);
     desc.resId = RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[3].x, g_jumpDistanceHudPos[3].y);
-    digits[3] = desc.CreateHandle(4);
+    CreatePart(desc, 3);
     int digit = (input / 100) % 10;
     ResetDesc(&desc);
     int id = RES_BLANK;
@@ -249,6 +253,8 @@ inline TimerDisplay::TimerDisplay(int input) {
     CreateDigit(desc, 6, input % 10 + RES_DN_DISTANCE_DIGIT_0);
 }
 
+/* The course, the kart with its dash mushroom, the cameras, the three lines
+ * along the way, the distance display and the landing grid. */
 clCGameDN::clCGameDN() {
     Vec pos;
 
