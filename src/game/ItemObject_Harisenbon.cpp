@@ -98,25 +98,6 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     }
 }
 
-static inline void Spawn(ItemObject *self, int &i, HarisenbonWork *sub) {
-    self->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_A);
-    self->sprite.flags = SPRITE_OWN_ANIM;
-    for (i = 0; i < 2; i++) {
-        sub->children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
-        if (sub->children[i] != 0) {
-            if (i == 0) {
-                sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_B);
-            } else {
-                sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_C);
-            }
-            sub->children[i]->sprite.flags = SPRITE_OWN_ANIM;
-            sub->children[i]->sprite.SetMatrixSourceEnabled(1);
-            sub->children[i]->sprite.animated = 0;
-        }
-    }
-    self->StartActiveWithPriority(ITEMPRI_MEDIUM);
-}
-
 /* Harisenbon (it_c_04_harisenbon_A) with its two child parts (harisenbon_B
  * and _C). ITEM_STATE_ACTIVE runs ItemObject_Harisenbon_Tick_HeldAndHoming;
  * ITEM_STATE_REACT plays the ending picked by the ItemReaction in mode
@@ -131,7 +112,22 @@ void Item_Tick_Harisenbon(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        Spawn(self, i, sub);
+        self->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_A);
+        self->sprite.flags = SPRITE_OWN_ANIM;
+        for (i = 0; i < 2; i++) {
+            sub->children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
+            if (sub->children[i] != 0) {
+                if (i == 0) {
+                    sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_B);
+                } else {
+                    sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_C);
+                }
+                sub->children[i]->sprite.flags = SPRITE_OWN_ANIM;
+                sub->children[i]->sprite.SetMatrixSourceEnabled(1);
+                sub->children[i]->sprite.animated = 0;
+            }
+        }
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         ItemObject_Harisenbon_Tick_HeldAndHoming(self, sub);
         break;

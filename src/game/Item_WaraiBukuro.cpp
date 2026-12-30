@@ -387,7 +387,7 @@ static inline void Swing(ItemObject *self, StickyItemWork *w) {
 }
 
 /* Slides around the kart to its place in front of the driver. */
-static inline void SlideHome(ItemObject *self, StickyItemWork *w, float y0, Vec &home) {
+static inline void SlideHome(ItemObject *self, StickyItemWork *w, Vec &home) {
     float mag;
     float startMag;
     float t;
@@ -401,7 +401,7 @@ static inline void SlideHome(ItemObject *self, StickyItemWork *w, float y0, Vec 
     } else {
         Vec3_Set(&w->offset, 0.0f, w->offset.y, mag);
     }
-    y0 = Vec3_ToYaw(&w->offset);
+    float y0 = Vec3_ToYaw(&w->offset);
     t = w->t;
     Vec2_RotateY(&w->offset, &w->offset, -y0 + LerpF(y0, Vec3_ToYaw(&home), t));
     w->t += w->rate;
@@ -468,7 +468,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             }
             self->subStep++;
         case WARAI_SLIDE_HOME:
-            SlideHome(self, w, y0, home);
+            SlideHome(self, w, home);
             break;
         case WARAI_SWAY:
             switch (laugh) {

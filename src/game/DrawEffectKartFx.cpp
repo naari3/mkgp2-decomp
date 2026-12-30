@@ -631,27 +631,6 @@ void KartFx_Tubu_Update(DrawEffect *self)
     self->HideInFirstPerson();
 }
 
-static inline void BazookaBlast_Setup(DrawEffect *self, DrawEffectWork *ext, int &i) {
-    for (i = 0; i < 3; i++) {
-        ext->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-        self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
-        if (ext->children[i] != 0) {
-            switch (i) {
-            case 0:
-                ext->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_FLASH);
-                break;
-            case 1:
-                ext->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_EXP_S);
-                break;
-            case 2:
-                ext->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_EXP_L);
-                break;
-            }
-            Vec3_Set(&ext->children[i]->slot.color, 1.0f, 0.5f, 0.0f);
-        }
-    }
-}
-
 /* A bazooka blast made of three child effects (FXMODEL_BAZOOKA_FLASH, _EXP_S
  * and _EXP_L) pinned to a muffler; each child's scale/alpha follow a
  * 3-key curve over the timer. */
@@ -662,7 +641,24 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
     DrawEffectWork *ext = &self->work;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        BazookaBlast_Setup(self, ext, i);
+        for (i = 0; i < 3; i++) {
+            ext->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
+            if (ext->children[i] != 0) {
+                switch (i) {
+                case 0:
+                    ext->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_FLASH);
+                    break;
+                case 1:
+                    ext->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_EXP_S);
+                    break;
+                case 2:
+                    ext->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_EXP_L);
+                    break;
+                }
+                Vec3_Set(&ext->children[i]->slot.color, 1.0f, 0.5f, 0.0f);
+            }
+        }
         ext->clock.time = 0.0f;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -3012,14 +3008,6 @@ void KartFx_TireCrash_Update(DrawEffect *self) {
     self->HideInFirstPerson();
 }
 
-static inline void Star_Setup(DrawEffectWork *payload, int &i) {
-    for (i = 0; i < 3; ++i) {
-        payload->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-        if (payload->children[i])
-            payload->children[i]->slot.BindResourceEx(FXMODEL_STAR1);
-    }
-}
-
 /* Three stars (FXMODEL_STAR1) circling the dizzy driver's head
  * (ITEMFX_DIZZY). */
 void KartFx_Star_Update(DrawEffect *self) {
@@ -3027,7 +3015,11 @@ void KartFx_Star_Update(DrawEffect *self) {
     DrawEffectWork *payload = &self->work;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        Star_Setup(payload, i);
+        for (i = 0; i < 3; ++i) {
+            payload->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            if (payload->children[i])
+                payload->children[i]->slot.BindResourceEx(FXMODEL_STAR1);
+        }
         payload->turn.yaw = 0.0f;
         self->slot.alpha = 0.0f;
         self->slot.visible = 0;
@@ -4542,13 +4534,13 @@ void DrawEffect::SetPendingTireStrength(float value)
 }
 
 /* Dash lines: one for every 5 units the kart moves. */
-static inline void Master_SpawnDashLines(DrawEffect *eff, KartFxState *fx) {
+static inline void Master_SpawnDashLines(KartFxState *fx) {
     if (5.0f < fx->speed && fx->dashFx != 0) {
         if (fx->kart->effectsEnabled != 0) {
             fx->sparkAccum += 0.2f * fx->speed;
             while (1.0f <= fx->sparkAccum) {
                 fx->sparkAccum -= 1.0f;
-                eff = DrawEffect_SpawnDirect(KartFx_DashLine_Update);
+                DrawEffect *eff = DrawEffect_SpawnDirect(KartFx_DashLine_Update);
                 if (eff != 0) {
                     eff->work.driver = fx->kart;
                 }
@@ -4610,7 +4602,7 @@ void KartFx_Master_Update(DrawEffect *self)
                 eff->work.driver = fx->kart;
             }
         }
-        Master_SpawnDashLines(eff, fx);
+        Master_SpawnDashLines(fx);
         self->DispatchBusFlagFx(fx, bus, enabled);
         self->DispatchDashFx(fx, bus, enabled);
         self->DispatchStateBitFx(fx, bus, enabled);

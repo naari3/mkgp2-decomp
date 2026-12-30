@@ -923,36 +923,6 @@ static inline int NewTile(int slotIndex) {
     return tile;
 }
 
-/* The panel fades in and the item tiles slide in, one diagonal after the
- * other. */
-inline void ItemSelectState::SlideIn(int &row, int &i) {
-    if (phaseFrames >= 8 && phaseFrames <= 15) {
-        float fade = (phaseFrames - 8) / 7.0f;
-        if (fade < 0.0f) fade = 0.0f;
-        ApplyFade(fade);
-    }
-    if (phaseFrames < 25) {
-        for (row = 0; row < 6; ++row) {
-            float y = choiceY[row];
-            for (i = 0; i < 11; ++i) {
-                int offset = 8 - (phaseFrames - (row + i));
-                if (offset > 8) offset = 8;
-                if (offset < 0) offset = 0;
-                SpriteHandle_SetPos(itemSprites[row * 11 + i],
-                    SlideX(offset, choiceX[i]), y);
-            }
-        }
-    }
-    if (phaseFrames >= 15) {
-        SAFE_DELETE(groups[SELECT_OPENING]);
-        SpriteHandle_SetActiveFlag(sprites[SPRITE_PANEL], 1);
-    }
-    if (phaseFrames >= 25) {
-        shownFlag = 1;
-        phase = ItemSelectState::PHASE_WAIT;
-    }
-}
-
 /* The arrows beside the grid follow the chosen row. */
 inline void ItemSelectState::MoveArrows() {
     if (groups[SELECT_ARROW_L]) {
@@ -972,7 +942,31 @@ void ItemSelectState::Update() {
     case ItemSelectState::PHASE_IDLE: break;
     case ItemSelectState::PHASE_WAIT: break;
     case ItemSelectState::PHASE_SLIDE_IN:
-        SlideIn(row, i);
+        if (phaseFrames >= 8 && phaseFrames <= 15) {
+            float fade = (phaseFrames - 8) / 7.0f;
+            if (fade < 0.0f) fade = 0.0f;
+            ApplyFade(fade);
+        }
+        if (phaseFrames < 25) {
+            for (row = 0; row < 6; ++row) {
+                float y = choiceY[row];
+                for (i = 0; i < 11; ++i) {
+                    int offset = 8 - (phaseFrames - (row + i));
+                    if (offset > 8) offset = 8;
+                    if (offset < 0) offset = 0;
+                    SpriteHandle_SetPos(itemSprites[row * 11 + i],
+                        SlideX(offset, choiceX[i]), y);
+                }
+            }
+        }
+        if (phaseFrames >= 15) {
+            SAFE_DELETE(groups[SELECT_OPENING]);
+            SpriteHandle_SetActiveFlag(sprites[SPRITE_PANEL], 1);
+        }
+        if (phaseFrames >= 25) {
+            shownFlag = 1;
+            phase = ItemSelectState::PHASE_WAIT;
+        }
         break;
     case ItemSelectState::PHASE_DIM_IN:
         fadeAlpha = 128.0f * (phaseFrames / 5.0f);
@@ -1199,18 +1193,6 @@ inline void clFlowItem::TickTimer() {
     }
 }
 
-/* The captions: animation, then culling of the plain sprites. */
-inline void clFlowItem::TickSprites(int &i) {
-    for (i = 0; i < 2; i++) {
-        if (bgSpr[i]) {
-            bgSpr[i]->sprite->AdvanceAnim(0.0165f);
-        }
-    }
-    for (i = 0; i < 4; i++) {
-        SpriteHandle_RecomputeCull(hudSpr[i]);
-    }
-}
-
 /* The screen fades to black in 40 frames, then the next scene is set. */
 inline void clFlowItem::TickDone() {
     StopRumble();
@@ -1316,7 +1298,14 @@ int clFlowItem::Update() {
         break;
     }
     frameCounter++;
-    TickSprites(i);
+    for (i = 0; i < 2; i++) {
+        if (bgSpr[i]) {
+            bgSpr[i]->sprite->AdvanceAnim(0.0165f);
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        SpriteHandle_RecomputeCull(hudSpr[i]);
+    }
     itemSelection->Update();
     if (itemGrid) {
         itemGrid->Update();

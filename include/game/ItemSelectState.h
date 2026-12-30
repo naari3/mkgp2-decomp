@@ -31,7 +31,6 @@ struct ItemSelectState {
     ItemSelectState();
     ~ItemSelectState();
     void Update();
-    void SlideIn(int &row, int &i);
     void MoveArrows();
     void InitSprites();
     void FillRemainingSlots();

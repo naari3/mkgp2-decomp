@@ -893,10 +893,10 @@ static inline void ThrowPieces(DrawEffect *self) {
     }
 }
 
-static inline void ExplosionCompound_Setup(DrawEffect *self, DrawEffect *child) {
+static inline void ExplosionCompound_Setup(DrawEffect *self) {
     int i;
     for (i = 0; i < 2; ++i) {
-        child = DrawEffect_SpawnDirect(Effect_ExplosionRedOrWhite_Update);
+        DrawEffect *child = DrawEffect_SpawnDirect(Effect_ExplosionRedOrWhite_Update);
         if (child) {
             child->variant = (unsigned char)i;
             PlaceChild(child, self);
@@ -914,7 +914,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        ExplosionCompound_Setup(self, child);
+        ExplosionCompound_Setup(self);
         child = DrawEffect_SpawnDirect(Effect_ExplosionRing_Update);
         if (child) {
             PlaceChild(child, self);
