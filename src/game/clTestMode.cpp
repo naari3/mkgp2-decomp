@@ -47,7 +47,11 @@
 
 /* clTestMode::blink: the cursor line and the blinking texts are drawn for the
  * first BLINK_SHOWN frames of each BLINK_PERIOD. */
-enum { BLINK_SHOWN = 30, BLINK_PERIOD = 50 };
+enum {
+    BLINK_SHOWN = 30,
+    BLINK_FIRST_HIDDEN = BLINK_SHOWN + 1, /* where a moved cursor starts: hidden at once */
+    BLINK_PERIOD = 50
+};
 
 /* clTestMode::sub while a card test runs: no menu line is selected. */
 enum { CARDTEST_NO_LINE = 100 };
@@ -65,8 +69,16 @@ enum CardTopState {
  * TESTPAGE_GAME_OPTIONS + line. */
 enum TopLine {
     TOPLINE_GAME_OPTIONS,
-    TOPLINE_CARD_TEST = 4,
-    TOPLINE_EXIT = 10
+    TOPLINE_IO_TEST,
+    TOPLINE_MONITOR_TEST,
+    TOPLINE_SOUND_SETTING,
+    TOPLINE_CARD_TEST, /* with the next two, skipped in English (REGION_ENG) */
+    TOPLINE_CARD_COST,
+    TOPLINE_CLOSE_SETTING,
+    TOPLINE_BOOKKEEPING,
+    TOPLINE_DATA_CLEAR,
+    TOPLINE_OTHERS,
+    TOPLINE_EXIT
 };
 
 /* The game options of region 0. */
@@ -1474,18 +1486,18 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
         if (player->IsPressed(INPUT_SERVICE)) {
             signed char rwAvailable = (signed char)data->options.cardRwAvailable;
             signed char rwOn = (signed char)data->options.cardRw;
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++pageCursor > TOPLINE_EXIT) {
                 pageCursor = TOPLINE_GAME_OPTIONS;
             }
             if (region == REGION_ENG && pageCursor == TOPLINE_CARD_TEST) {
-                pageCursor = TOPLINE_CARD_TEST + 3; /* past the three card lines */
+                pageCursor = TOPLINE_BOOKKEEPING; /* past the three card lines */
             }
             if (rwAvailable == 0 && pageCursor == TOPLINE_CARD_TEST) {
-                pageCursor = TOPLINE_CARD_TEST + 1;
+                pageCursor = TOPLINE_CARD_COST;
             }
             if (rwOn == 0 && pageCursor == TOPLINE_CARD_TEST) {
-                pageCursor = TOPLINE_CARD_TEST + 1;
+                pageCursor = TOPLINE_CARD_COST;
             }
         }
         if (player->IsPressed(INPUT_TEST)) {
@@ -1640,7 +1652,7 @@ int clTestMode::GameSetting_Page(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++cursor > OPTION_EXIT) cursor = OPTION_PCB_ID;
             if (data->options.cabinet != 1 && cursor == OPTION_VS_BONUS) ++cursor;
         }
@@ -1722,7 +1734,7 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++cursor > OPTION_ENGA_EXIT) cursor = OPTION_ENGA_PCB_ID;
             if (data->options.cabinet != 1 && cursor == OPTION_ENGA_GAME_MODE) ++cursor;
             if (data->options.cardRwAvailable == 0 && cursor == OPTION_ENGA_CARD_RW) ++cursor;
@@ -1807,7 +1819,7 @@ int clTestMode::GameSetting_Page_Eng(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++cursor > OPTION_ENG_EXIT) cursor = OPTION_ENG_PCB_ID;
             if (data->options.cabinet != 1 && cursor == OPTION_ENG_VS_BONUS) ++cursor;
         }
@@ -1861,7 +1873,7 @@ int clTestMode::IoTest_Page(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             cursor++;
             if (g_bootCountdownFrames != 0 && cursor == IOLINE_CAMERA) {
                 cursor++;
@@ -2063,7 +2075,7 @@ int clTestMode::LampTestIndiv_Page(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++cursor > LAMPLINE_EXIT) {
                 cursor = LAMPLINE_ITEM;
             }
@@ -2179,7 +2191,7 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
         }
         if (timer == -1) {
             if (pl->IsPressed(INPUT_SERVICE)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 if (++cursor > CAMERALINE_EXIT) {
                     cursor = CAMERALINE_V_POSITION;
                 }
@@ -2197,7 +2209,7 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
             }
         } else {
             if (pl->IsPressed(INPUT_TEST)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 if (++timer >= 2) {
                     timer = -1;
                 }
@@ -2307,7 +2319,7 @@ int clTestMode::MonitorTest_Page(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (sub == -1 && pl->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++cursor > MONITORLINE_EXIT) {
                 cursor = MONITORLINE_GRADATION;
             }
@@ -2369,7 +2381,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (timer == -1) {
             if (pl->IsPressed(INPUT_SERVICE)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 if (++cursor > SOUNDLINE_EXIT) {
                     cursor = SOUNDLINE_GAME;
                 }
@@ -2389,7 +2401,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
                     }
                 }
                 if (cursor == SOUNDLINE_TEST) {
-                    blink = BLINK_SHOWN + 1;
+                    blink = BLINK_FIRST_HIDDEN;
                     timer = 0;
                 }
                 if (cursor == SOUNDLINE_EXIT) {
@@ -2426,7 +2438,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
             blink = 0;
             timer--;
             if (timer <= 0 || pl->IsPressed(INPUT_TEST)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 timer = -1;
                 if (sub != 0) {
                     if (sub == 1) {
@@ -2504,7 +2516,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
 /* The service button moves the cursor down, from `last` back to the top. */
 void clTestMode::StepCursor(InputPlayer *input, int last) {
     if (input->IsPressed(INPUT_SERVICE)) {
-        blink = BLINK_SHOWN + 1;
+        blink = BLINK_FIRST_HIDDEN;
         if (++cursor > last) cursor = 0;
     }
 }
@@ -2588,7 +2600,7 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
     if (phase == TESTPHASE_DRAW) {
         if (error != CARDRW_OK) {
             int blink = this->blink;
-            this->blink = BLINK_SHOWN + 1;
+            this->blink = BLINK_FIRST_HIDDEN;
             CardRW_ErrorDisplay(1, 1, 0);
             this->blink = blink;
             DrawBlinking(264, "PLEASE PRESS TEST BUTTON");
@@ -2606,7 +2618,7 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
 /* The service button moves the cursor between the two menu lines. */
 void clTestMode::StepCardTestMenu(InputPlayer *input) {
     if (error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
-        blink = BLINK_SHOWN + 1;
+        blink = BLINK_FIRST_HIDDEN;
         if (++sub > 1) sub = 0;
     }
 }
@@ -2622,7 +2634,7 @@ void clTestMode::ShowCardRwStatus() {
 /* Shows the error of the card reader and goes back to the menu. */
 void clTestMode::FailCardTest() {
     failed = 1;
-    blink = BLINK_SHOWN + 1;
+    blink = BLINK_FIRST_HIDDEN;
     step = 0;
 }
 
@@ -2954,7 +2966,7 @@ int clTestMode::CardRW_PrintTest_Page(int phase, int startCursor)
 
 static inline void NextPageOnService(int &error, InputPlayer *&pl, int &blink, int &sub) {
     if (error == CARDRW_OK && pl->IsPressed(INPUT_SERVICE)) {
-        blink = BLINK_SHOWN + 1;
+        blink = BLINK_FIRST_HIDDEN;
         if (++sub > 1) {
             sub = 0;
         }
@@ -3047,7 +3059,7 @@ int clTestMode::CardDataCheck_UI(int phase, int startCursor)
                     error = st;
                     if (error != CARDRW_OK) {
                         failed = 1;
-                        blink = BLINK_SHOWN + 1;
+                        blink = BLINK_FIRST_HIDDEN;
                         step = CHECKSTEP_MENU;
                     }
                 } else {
@@ -3171,7 +3183,7 @@ inline void clTestMode::StepTransferJob() {
         tick = g_cardTransferSteps[step].tick;
     }
     if (failed && HasFatalError()) {
-        blink = BLINK_SHOWN + 1;
+        blink = BLINK_FIRST_HIDDEN;
     }
 }
 
@@ -3193,7 +3205,7 @@ int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
                     error = BeginCardDataTransfer(1);
                     if (error != CARDRW_OK) {
                         failed = 1;
-                        blink = BLINK_SHOWN + 1;
+                        blink = BLINK_FIRST_HIDDEN;
                         step = TRANSFERSTEP_MENU;
                     }
                 } else {
@@ -3290,7 +3302,7 @@ inline void clTestMode::StepRepairJob() {
         ++step;
         tick = g_dataRepairSteps[step].tick;
     }
-    if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
+    if (failed && HasFatalError()) blink = BLINK_FIRST_HIDDEN;
 }
 
 /* Card test: writes the copy of the last card kept in the backup
@@ -3316,7 +3328,7 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
                         if (error != CARDRW_OK) {
                             failed = 1;
                             step = REPAIRSTEP_PRINT;
-                            blink = BLINK_SHOWN + 1;
+                            blink = BLINK_FIRST_HIDDEN;
                             tick = g_dataRepairSteps[step].tick;
                         }
                     } else {
@@ -3393,7 +3405,7 @@ inline void clTestMode::StepReprintJob() {
         ++step;
         tick = g_reprintSteps[step].tick;
     }
-    if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
+    if (failed && HasFatalError()) blink = BLINK_FIRST_HIDDEN;
 }
 
 /* Card test: prints a card's surface again (g_reprintSteps). */
@@ -3501,7 +3513,7 @@ int clTestMode::CardRW_HardwareInit_Page(int phase, int startCursor)
         if (step == HWINIT_MENU) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
             if (input->IsPressed(INPUT_SERVICE)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 if (++sub > 1) sub = 0;
             }
             if (input->IsPressed(INPUT_TEST)) {
@@ -3622,7 +3634,7 @@ inline void clTestMode::StepRenewJob() {
         ++step;
         tick = g_renewSteps[step].tick;
     }
-    if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
+    if (failed && HasFatalError()) blink = BLINK_FIRST_HIDDEN;
 }
 
 /* Card test: reads a card, ejects it, and writes its data to a newly
@@ -3798,7 +3810,7 @@ int clTestMode::CardCostSetting_Page(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++cursor > COSTLINE_EXIT) {
                 cursor = COSTLINE_BUY;
             }
@@ -3861,7 +3873,7 @@ int clTestMode::CloseSetting_Page(int phase, int startCursor)
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (sub == 0) {
             if (pl->IsPressed(INPUT_SERVICE)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 if (++cursor > CLOSELINE_EXIT) {
                     cursor = CLOSELINE_FIRST_DAY;
                 }
@@ -3961,7 +3973,7 @@ int clTestMode::OperationTime_Page(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++cursor > 1) {
                 cursor = 0;
             }
@@ -4073,7 +4085,7 @@ int clTestMode::Bookkeeping_GrandPrixPage(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (pl->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++cursor > 1) {
                 cursor = 0;
             }
@@ -4336,7 +4348,7 @@ int clTestMode::Bookkeeping_StaffGhostPage(int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *player = GetInputManager()->GetPlayer(0);
         if (player->IsPressed(INPUT_SERVICE)) {
-            blink = BLINK_SHOWN + 1;
+            blink = BLINK_FIRST_HIDDEN;
             if (++cursor > 1) {
                 cursor = 0;
             }
@@ -4489,13 +4501,13 @@ int clTestMode::BackupMemoryInitialize_Page(int phase, int startCursor)
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
         if (sub == 0) {
             if (pl->IsPressed(INPUT_SERVICE)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 if (++cursor > CLEARLINE_EXIT) {
                     cursor = CLEARLINE_HI_SCORE;
                 }
             }
             if (pl->IsPressed(INPUT_TEST)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 if (cursor == CLEARLINE_EXIT) {
                     next = TESTPAGE_TOP;
                 } else {
@@ -4504,13 +4516,13 @@ int clTestMode::BackupMemoryInitialize_Page(int phase, int startCursor)
             }
         } else if (sub == 1 || sub == 2) {
             if (pl->IsPressed(INPUT_SERVICE)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 if (++sub > 2) {
                     sub = 1;
                 }
             }
             if (pl->IsPressed(INPUT_TEST)) {
-                blink = BLINK_SHOWN + 1;
+                blink = BLINK_FIRST_HIDDEN;
                 if (sub == 1) {
                     sub = 0;
                 } else {
