@@ -218,6 +218,7 @@ struct DrawEffect {
     void PlaceSlot();
     void Move();
     void MoveOffset();
+    void TiltAtRandom(float range);
     void PlaceSlotUnturned();
     void HideInFirstPerson(struct KartDriver *kart);
     void HideInFirstPerson(); /* of its own kart */

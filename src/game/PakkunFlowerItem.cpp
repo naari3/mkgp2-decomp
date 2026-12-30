@@ -79,8 +79,8 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         w->spawned = 1;
         self->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN);
-        self->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
+        self->sprite.ShowJoint("item_hati_joint");
+        self->sprite.HideJoint("item_flower_joint");
         self->sprite.SetMatrixSourceEnabled(1);
         w->thrown = 1;
         self->sprite.flags = SPRITE_OWN_ANIM;
@@ -93,8 +93,8 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             w->hand->kind = ITEM_PAKKUN_FLOWER_HIT;
             w->hand->parent = self;
             w->hand->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN_56);
-            w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
-            w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
+            w->hand->sprite.HideJoint("item_hati_joint");
+            w->hand->sprite.ShowJoint("item_flower_joint");
             w->hand->common.ownerSlot = w->ownerSlot;
             w->hand->common.driver = w->driver;
             w->hand->hitPriority = ITEMPRI_HEAVY;

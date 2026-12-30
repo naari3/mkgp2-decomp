@@ -51,8 +51,8 @@ void Item_Tick_Taru(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_R_01_TARU);
-        item->sprite.SetJointVisibilityByName("item_taru_joint", JOBJ_HIDDEN, 0);
-        item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
+        item->sprite.ShowJoint("item_taru_joint");
+        item->sprite.HideJoint("item_hahen_taru_joint");
         item->sprite.SetMatrixSourceEnabled(1);
         state->matrixEnabled = 1;
         item->StartActiveWithPriority(ITEMPRI_HEAVY);

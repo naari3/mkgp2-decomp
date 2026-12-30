@@ -55,11 +55,11 @@ void Item_Tick_Block(ItemObject *item) {
         item->sprite.SetMatrixSourceEnabled(1);
         context->matrixEnabled = 1;
         if (item->kind == ITEM_BLOCK_L) {
-            item->sprite.SetJointVisibilityByName("item2_l_block_joint", JOBJ_HIDDEN, 0);
-            item->sprite.SetJointVisibilityByName("item2_hahen_joint", JOBJ_HIDDEN, 1);
+            item->sprite.ShowJoint("item2_l_block_joint");
+            item->sprite.HideJoint("item2_hahen_joint");
         } else {
-            item->sprite.SetJointVisibilityByName("item_m_block_joint", JOBJ_HIDDEN, 0);
-            item->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
+            item->sprite.ShowJoint("item_m_block_joint");
+            item->sprite.HideJoint("item_hahen_joint");
         }
         item->StartActiveWithPriority(ITEMPRI_HEAVY);
         /* fall through */

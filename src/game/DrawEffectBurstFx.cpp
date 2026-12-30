@@ -169,7 +169,7 @@ void Effect_Fog_Update(DrawEffect *self) {
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         self->work.scaled.grow = 1.0f;
         self->slot.alpha = 0.0f;
-        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->TiltAtRandom(180.0f);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         self->slot.alpha += 1.0f / 15.0f;
@@ -301,7 +301,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
         self->work.sparkle.grow = 1.0f;
         self->slot.alpha = 0.0f;
-        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->TiltAtRandom(180.0f);
         if (self->variant == COURSESMOKE_SMALL) {
             Vec3_Set(&self->slot.color, 0.6f, 0.6f, 0.7f);
             self->work.sparkle.base = Rand_RangeFloat(1.5f, 2.5f);

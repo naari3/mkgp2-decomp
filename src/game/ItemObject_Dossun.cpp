@@ -185,8 +185,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         }
         Vec3_Add_DestFirst(&p, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(p, &gy)) {
-            self->position.y += gy - w->groundY;
-            w->groundY = gy;
+            self->RideGround(gy, w->groundY);
             if (p.y < gy && self->velocity.y < 0.0f) {
                 self->velocity.y = 0.0f;
             }

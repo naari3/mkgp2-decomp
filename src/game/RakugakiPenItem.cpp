@@ -1,6 +1,7 @@
 /* 0x800FD784..0x800FEE8C: the scribble pen item (ITEM_RAKUGAKI_PEN,
  * it_j_00_rakugaki_pen.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/ItemTimer.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -293,8 +294,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     if (work->target == 0) {
         item->FallUnlessTimeout(-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &ground)) {
-            item->position.y += ground - work->groundY;
-            work->groundY = ground;
+            item->RideGround(ground, work->groundY);
         }
     } else {
         work->vel.y += -0.1f;

@@ -1,5 +1,6 @@
 /* 0x8010F40C..0x8011040C: the Pooka item (ITEM_POOKA, it_s_01_pooka.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -289,8 +290,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     self->FallUnlessTimeout(-0.1f);
     if (sub->directHit != 0) {
         if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-            self->position.y += gy - sub->floorY;
-            sub->floorY = gy;
+            self->RideGround(gy, sub->floorY);
         }
     }
     Item_GrowScale(self, sub, &sub->scaleRatio);

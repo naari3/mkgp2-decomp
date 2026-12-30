@@ -52,8 +52,8 @@ void Item_Tick_Egg(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_P_01_GORO_EGG);
-        self->sprite.SetJointVisibilityByName("item_goro_egg_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("item_goro_egg_hahen_joint", JOBJ_HIDDEN, 1);
+        self->sprite.ShowJoint("item_goro_egg_joint");
+        self->sprite.HideJoint("item_goro_egg_hahen_joint");
         self->StartActiveWithPriority(ITEMPRI_HEAVY);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:

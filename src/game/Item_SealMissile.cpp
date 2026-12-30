@@ -423,7 +423,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetJointVisibilityByName("item_kase_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("item_kase_joint");
             self->StartSpriteAnim(SEALANIM_CLAMPED);
             w->timers[0] = 1200;
             w->timers[1] = 0;
@@ -484,7 +484,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             self->StartSpriteAnim(SEALANIM_LET_GO);
-            self->sprite.SetJointVisibilityByName("item_kase_joint", JOBJ_HIDDEN, 0);
+            self->sprite.ShowJoint("item_kase_joint");
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
@@ -558,7 +558,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("item_null2_joint");
             self->sprite.SetMatrixSourceEnabled(1);
             self->sprite.flags = SPRITE_OWN_ANIM;
             self->StartSpriteAnim(SEALANIM_CLAMPED);
@@ -666,7 +666,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             self->StartSpriteAnim(SEALANIM_LET_GO);
-            self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 0);
+            self->sprite.ShowJoint("item_null2_joint");
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);

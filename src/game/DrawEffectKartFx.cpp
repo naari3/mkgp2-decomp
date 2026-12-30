@@ -487,7 +487,7 @@ void KartFx_TipFire_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP: {
         self->slot.BindResourceEx(FXMODEL_TIP_FIRE);
         self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f));
         float pitch = ItemStarAura_GetPitch(self->work.driver);
@@ -1602,7 +1602,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         self->work.offset.z = Rand_RangeFloat(-2.0f, 2.0f);
         self->work.timers[0] = 0;
         Vec3_Scale(0.2f, &self->vel, &self->vel);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.spark.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->state++;
     }
@@ -1663,7 +1663,7 @@ void KartFx_Mud_Update(DrawEffect *self)
         self->work.offset.y = 0.0f;
         self->work.offset.z = 0.0f;
         self->work.timers[0] = 5;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.orbit.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -2494,7 +2494,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
         self->pos.x = 1.7f * screen.x;
         self->pos.y = 1.7f * screen.y;
         self->pos.z = 0.0f;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         Vec3_Set(&self->vel, 0.0f, -0.1f, 0.0f);
         Vec2_RotateZ(&self->vel, &self->vel, self->rot.z);
         self->vel.y *= -1.0f;
@@ -2786,7 +2786,7 @@ void KartFx_ElecSpark_Update(DrawEffect *self) {
             Rand_RangeFloat(5.0f, 15.0f),
             Rand_RangeFloat(10.0f, 15.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.0f);
         self->work.scaled.grow = 0.0f;
         ++self->state;
@@ -2901,7 +2901,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP: {
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
         Vec3_Set(&self->slot.color, 0.5f, 0.5f, 0.5f);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.driver->GetRootMatrix44(matrix);
         Mtx44_TransformVec3(&self->pos, matrix, self->work.offset);
         Mtx44_GetTranslation_ColMajor(&translation, matrix);
@@ -3094,7 +3094,7 @@ void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
         Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
         Vec2_RotateY(&self->vel, &self->vel, self->rot.y);
         self->work.timers[0] = 5;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-45.0f, 45.0f));
+        self->TiltAtRandom(45.0f);
         self->scale = 0.5f;
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
@@ -3502,7 +3502,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
         Vec3_Subtract_DestFirst(&displacement, &joint, &root);
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &displacement);
         Vec3_Scale(0.2f, &self->vel, &self->vel);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         if (self->work.curse.wide == 0)
             self->work.scaled.base = Rand_RangeFloat(0.1f, 0.2f);
         else
@@ -3651,7 +3651,7 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
         self->work.piece.grow = 1.0f;
         self->work.piece.size = 0.2f * Rand_RangeFloat(0.5f, 1.5f);
         self->work.piece.alpha = 0.0f;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.piece.spin = DEG_TO_RAD(Rand_RangeFloat(-2.0f, 2.0f));
         Vec3_Set(&self->vel, 0.0f, 0.0f, 0.2f * Rand_RangeFloat(0.5f, 1.5f));
         Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, 0.0f)));
@@ -4137,7 +4137,7 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
         self->work.flash.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.flash.size = Rand_RangeFloat(0.5f, 1.2f);
         self->work.orbitStar.reverse = Rand_RangeIntMax(15) % 2;
         self->state++;
@@ -4195,7 +4195,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
         self->work.starTrail.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.starTrail.size = Rand_RangeFloat(0.5f, 1.2f);
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         self->work.starTrail.reach = 0.0f;

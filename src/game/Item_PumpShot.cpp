@@ -1,6 +1,7 @@
 /* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
  * shot. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/AngleTurnInline.h"
 #include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
@@ -207,7 +208,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     }
     Matrix4_Identity(rotMtx);
     Matrix4_PreMultiplyRotY(DEG_TO_RAD(90.0f), rotMtx, rotMtx);
-    Mtx_TransposeToMtx44(spriteMtx, self->sprite.matrix);
+    self->GetMatrix44(spriteMtx);
     Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);
     self->sprite.SetMatrix(spriteMtx);
     self->sprite.TickAnim();
@@ -228,7 +229,7 @@ inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
     Vec tr;
 
     JointByName_GetWorldPosition(&jp, &self->sprite, sNozzleJoint);
-    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    self->GetMatrix44(m);
     Mtx44_GetTranslation_ColMajor(&tr, m);
     Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
     slot.SetMatrix(m);
@@ -346,9 +347,9 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     Matrix4_Multiply(m, m, joint);
     if (self->subStep == PUMP_MOUNT) {
         if (sub->child != 0) {
-            Mtx_TransposeToMtx44(prev, sub->child->sprite.matrix);
+            sub->child->GetMatrix44(prev);
         } else {
-            Mtx_TransposeToMtx44(prev, self->sprite.matrix);
+            self->GetMatrix44(prev);
         }
         Mtx44_Lerp(m, m, prev, sub->mount);
     }

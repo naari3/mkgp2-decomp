@@ -319,7 +319,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
         self->work.impactRing.size = 0.8f * Rand_RangeFloat(0.7f, 1.3f);
         self->work.impactRing.fade = 1.0f;
         self->work.impactRing.peakAlpha = 0.6f * Rand_RangeFloat(0.6f, 1.0f);
-        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->TiltAtRandom(180.0f);
         self->work.impactRing.spin = Rand_Angle(-10.0f, 10.0f);
         self->work.timers[0] = 20;
         self->state++;
@@ -496,7 +496,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
                     self->work.orb.rate = 1.0f / Rand_RangeFloat(70.0f, 80.0f);
                 }
             }
-            self->rot.z = Rand_Angle(-180.0f, 180.0f);
+            self->TiltAtRandom(180.0f);
             self->work.timers[0] = 90;
             self->work.itemSmoke.again = 1;
             self->step++;

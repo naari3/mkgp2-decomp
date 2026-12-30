@@ -1,6 +1,7 @@
 /* 0x80116120..0x801172D8: the gummy (ITEM_GUNYA_GUMMI,
  * it_w_05_gunya_gumi.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -172,7 +173,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
             float z = anim->GetTotalScaleZ();
             y = anim->GetTotalScaleY();
             Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, z);
-            Mtx_TransposeToMtx44(m, self->sprite.matrix);
+            self->GetMatrix44(m);
             Matrix4_Multiply(m, scale, m);
             self->sprite.SetMatrix(m);
         }

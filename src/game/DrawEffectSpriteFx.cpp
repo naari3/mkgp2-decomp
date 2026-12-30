@@ -1091,7 +1091,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_02_RABBIT_JUMP);
         self->sprite.SetAnim(1);
-        self->sprite.SetJointVisibilityByName("item_carrot_1_joint", JOBJ_HIDDEN, 1);
+        self->sprite.HideJoint("item_carrot_1_joint");
         self->sprite.SetMatrixSourceEnabled(1);
         self->common.timers[0] = 600;
         self->common.timers[1] = 3;
@@ -1444,7 +1444,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         for (int i = 0; i < 14; i++) {
             if (self->variant != i) {
-                self->sprite.SetJointVisibilityByName(g_charaPopJointNames[i], JOBJ_HIDDEN, 1);
+                self->sprite.HideJoint(g_charaPopJointNames[i]);
             }
         }
         JointByName_GetWorldPosition(&self->position, &self->sprite, g_charaPopJointNames[self->variant]);

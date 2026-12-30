@@ -1,5 +1,6 @@
 /* 0x800F7AFC..0x800F8FD8: the chomp item (ITEM_WANWAN, it_l_05_wanwan.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
@@ -69,8 +70,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     }
     Fall(self);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
-        self->position.y += groundY - work->groundY;
-        work->groundY = groundY;
+        self->RideGround(groundY, work->groundY);
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:

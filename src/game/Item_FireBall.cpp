@@ -1,6 +1,7 @@
 /* 0x80105CC4..0x80107040: the fire balls (ITEM_FIRE_BALL_M,
  * ITEM_FIRE_BALL_L). */
 #include "game/ItemLaunchInline.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -174,7 +175,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         self->sprite.SetRotationQuat(0.0f, 0.0f, 0.0f);
         self->sprite.SetScaleUniform(self->scale * s);
     } else {
-        Mtx_TransposeToMtx44(mA, self->sprite.matrix);
+        self->GetMatrix44(mA);
         Matrix4_Identity(mB);
         Mtx44_Scale_Uniform(s, mB, mB);
         Matrix4_Multiply(mA, mB, mA);
@@ -342,8 +343,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->position.y -= self->velocity.y;
             if (self->AdvanceFallingDrop(0.6f, &landed, &gy)) {
                 self->position.y += self->velocity.y;
-                self->position.y += gy - w->groundY;
-                w->groundY = gy;
+                self->RideGround(gy, w->groundY);
                 if (self->position.y < 0.6f * self->scale + gy) {
                     self->position.y = 0.6f * self->scale + gy;
                     self->velocity.y = 4.0f;
@@ -388,8 +388,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
     self->position.y -= self->velocity.y;
     if (self->AdvanceFallingDrop(0.6f, &landed, &gy)) {
         self->position.y += self->velocity.y;
-        self->position.y += gy - w->groundY;
-        w->groundY = gy;
+        self->RideGround(gy, w->groundY);
         if (self->position.y < 0.6f * self->scale + gy) {
             self->position.y = 0.6f * self->scale + gy;
             self->velocity.y = 4.0f;

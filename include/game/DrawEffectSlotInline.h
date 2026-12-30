@@ -1,6 +1,7 @@
 #ifndef GAME_DRAWEFFECTSLOTINLINE_H
 #define GAME_DRAWEFFECTSLOTINLINE_H
 
+#include "game/DegToRad.h"
 #include "game/Item.h"
 
 /* Updates of a draw effect's VFX slot that the effect ticks repeat. In
@@ -57,6 +58,12 @@ inline void DrawEffect::Move()
 inline void DrawEffect::MoveOffset()
 {
     Vec3_Add_DestFirst(&work.offset, &work.offset, &vel);
+}
+
+/* Turns the sprite by up to `range` degrees to either side. */
+inline void DrawEffect::TiltAtRandom(float range)
+{
+    rot.z = DEG_TO_RAD(Rand_RangeFloat(-range, range));
 }
 
 /* Hide the slot while the race is seen from `kart`'s driver seat (the

@@ -1,6 +1,7 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
 #include "game/ItemLaunchInline.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -330,8 +331,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     }
     self->FallUnlessTimeout(-0.2f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - w->groundY;
-        w->groundY = gy;
+        self->RideGround(gy, w->groundY);
     }
     GreenShell_Spin(self, w);
 }

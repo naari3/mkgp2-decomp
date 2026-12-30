@@ -1,6 +1,7 @@
 /* 0x80113114..0x80113F30: the moustache missile (ITEM_HIGE_MISSILE,
  * it_u_01_hige.dat). */
 #include "game/DrawEffectFreeInline.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -272,8 +273,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - sub->groundY;
-        sub->groundY = gy;
+        self->RideGround(gy, sub->groundY);
     }
     self->EaseScale(2.0f);
 }

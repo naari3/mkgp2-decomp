@@ -1,6 +1,7 @@
 /* 0x800EE120..0x800EF2DC: the tone-deaf speaker item (ITEM_ONCHI_SPEAKER,
  * it_j_02_onchi_speaker.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
@@ -265,8 +266,7 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     if (state->target == 0) {
         item->FallUnlessTimeout(-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &height)) {
-            item->position.y += height - state->height;
-            state->height = height;
+            item->RideGround(height, state->height);
         }
     } else {
         state->vel.y += -0.1f;

@@ -1,6 +1,7 @@
 /* 0x8010DA90..0x8010EA84: the item seal missile (ITEM_ITEM_FUUIN_MISILE,
  * it_e_00_item_seal.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -65,8 +66,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - sub->tetherScale;
-        sub->tetherScale = gy;
+        self->RideGround(gy, sub->tetherScale);
     }
     self->EaseScale(0.6f);
 }

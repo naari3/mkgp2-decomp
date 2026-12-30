@@ -326,8 +326,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - w->groundY;
-        w->groundY = gy;
+        self->RideGround(gy, w->groundY);
     }
     self->EaseScale(2.0f);
 }

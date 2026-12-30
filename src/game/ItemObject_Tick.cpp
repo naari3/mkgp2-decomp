@@ -522,7 +522,7 @@ void Item_Tick_Food(ItemObject *self) {
         break;
     default:
         Vec3_Set(&v, 0.0f, g_foodEffectAnchors[self->variant].y, 0.0f);
-        Mtx_TransposeToMtx44(m, self->sprite.matrix);
+        self->GetMatrix44(m);
         Mtx44_TransformVec3(&v, m, v);
         break;
     }
@@ -618,14 +618,14 @@ void Item_Tick_Mushroom(ItemObject *self) {
             w->fx = DrawEffect_SpawnDirect(Effect_Kyuusyuu_Init);
             break;
         case ITEM_NURUNURU_KINOKO:
-            self->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 1);
+            self->sprite.ShowJoint("item_a_nuru_k_joint");
+            self->sprite.HideJoint("item_b_nuru_effect_joint");
             w->child = ItemObject_AllocFromPool(Item_Tick_Null);
             if (w->child != 0) {
                 w->child->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
                 w->child->sprite.SetTranslateDxDy(0.0f, -(1.0f / 120.0f));
-                w->child->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
-                w->child->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
+                w->child->sprite.HideJoint("item_a_nuru_k_joint");
+                w->child->sprite.ShowJoint("item_b_nuru_effect_joint");
                 w->child->sprite.SetMatrixSourceEnabled(1);
             }
             break;
@@ -727,7 +727,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             }
             Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &w->child->position);
             Vec3_SetLength(&d, &d, 0.1f);
-            Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
+            w->child->GetMatrix44(tm);
             Mtx44_Translate(tm, tm, d);
             w->child->sprite.SetMatrix(tm);
         }
@@ -836,7 +836,7 @@ void Item_Tick_KartGear(ItemObject *self) {
                                    g_kartGearPoses[self->variant].scale);
     self->HideInFirstPerson(w->driver);
     self->sprite.TickAnim();
-    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    self->GetMatrix44(m);
     if (w->fx != 0) {
         switch (self->kind) {
         case ITEM_WARIO_CAR:
@@ -950,9 +950,9 @@ void Item_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_MONSTER_SHIELD:
-            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("itrm_pink_joint");
+            self->sprite.ShowJoint("itrm_orange_joint");
+            self->sprite.HideJoint("itrm_mizuiro_joint");
             sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_USO_ALARM:
@@ -1026,7 +1026,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         self->sprite.SetTransform(self->position, self->rotation, self->scale);
     }
     self->sprite.TickAnim();
-    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    self->GetMatrix44(m);
     if (sub->fx != 0) {
         switch (self->kind) {
         case ITEM_STAR:
@@ -1326,19 +1326,19 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_T_00_MONSTER_SHIELD);
         switch (self->variant) {
         case MSHIELD_GHOST_PINK:
-            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            self->sprite.ShowJoint("itrm_pink_joint");
+            self->sprite.HideJoint("itrm_orange_joint");
+            self->sprite.HideJoint("itrm_mizuiro_joint");
             break;
         case MSHIELD_GHOST_ORANGE:
-            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("itrm_pink_joint");
+            self->sprite.ShowJoint("itrm_orange_joint");
+            self->sprite.HideJoint("itrm_mizuiro_joint");
             break;
         case MSHIELD_GHOST_LIGHT_BLUE:
-            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 0);
+            self->sprite.HideJoint("itrm_pink_joint");
+            self->sprite.HideJoint("itrm_orange_joint");
+            self->sprite.ShowJoint("itrm_mizuiro_joint");
             break;
         }
         self->sprite.alpha = 0.0f;

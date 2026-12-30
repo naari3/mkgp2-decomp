@@ -1,6 +1,7 @@
 /* 0x801092B0..0x8010A384: the petit monster item (ITEM_PETIT_MONSTER,
  * it_t_01_petit_monster.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -68,8 +69,7 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - sub->groundY;
-        sub->groundY = gy;
+        self->RideGround(gy, sub->groundY);
     }
     Angle_TurnBy(self->rotation.y, 20.0f);
     self->EaseScale(5.0f);
@@ -123,11 +123,11 @@ void Item_Tick_PetitMonster(ItemObject *self) {
     if (sub->timers[0] == 0) {
         sub->blinking ^= 1;
         if (sub->blinking) {
-            self->sprite.SetJointVisibilityByName("item_eye1_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("item_eye2_joint", JOBJ_HIDDEN, 1);
+            self->sprite.ShowJoint("item_eye1_joint");
+            self->sprite.HideJoint("item_eye2_joint");
         } else {
-            self->sprite.SetJointVisibilityByName("item_eye1_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("item_eye2_joint", JOBJ_HIDDEN, 0);
+            self->sprite.HideJoint("item_eye1_joint");
+            self->sprite.ShowJoint("item_eye2_joint");
         }
         sub->timers[0] = 30;
     }

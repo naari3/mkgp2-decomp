@@ -50,13 +50,26 @@ inline void ItemObject::Place(float (*work)[4])
     sprite.SetMatrix(work);
 }
 
-/* Moves the item up and down with the ground, whose height was `last`. */
+/* The ground under the item is at `ground` now and was at `last`: the item
+ * goes up or down with it. */
+inline void ItemObject::RideGround(float &ground, float &last)
+{
+    position.y += ground - last;
+    last = ground;
+}
+
+/* The same, wherever there is ground. */
 inline void ItemObject::FollowGround(float &ground, float &last)
 {
     if (ItemObject_GetGroundTypeAt(position, &ground)) {
-        position.y += ground - last;
-        last = ground;
+        RideGround(ground, last);
     }
+}
+
+/* The item's matrix in the row order of the item and effect code. */
+inline void ItemObject::GetMatrix44(float (*out)[4])
+{
+    Mtx_TransposeToMtx44(out, sprite.matrix);
 }
 
 #endif /* GAME_ITEMPLACEINLINE_H */

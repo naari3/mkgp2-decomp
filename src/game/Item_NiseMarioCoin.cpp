@@ -1,6 +1,7 @@
 /* 0x80117E08..0x80118858: the fake Mario coin (ITEM_NISE_MARIO_COIN,
  * it_u_03_coin.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
@@ -122,7 +123,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         if (DEG_TO_RAD(360.0f) <= self->rotation.y) {
             self->rotation.y -= DEG_TO_RAD(360.0f);
         }
-        Mtx_TransposeToMtx44(spriteMtx, self->sprite.matrix);
+        self->GetMatrix44(spriteMtx);
         Matrix4_Identity(rotMtx);
         Matrix4_PreMultiplyRotY(self->rotation.y, rotMtx, rotMtx);
         Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);

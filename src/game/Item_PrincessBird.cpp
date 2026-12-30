@@ -65,8 +65,8 @@ void Item_Tick_PrincessBird(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_M_01_PRINCESS_BIRD);
-        self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 1);
+        self->sprite.ShowJoint("item_null47_1_joint");
+        self->sprite.HideJoint("item_null47_joint");
         self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
         Item_PrincessBird_HeldThrown(self, sub);
@@ -141,8 +141,8 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 0);
+            self->sprite.HideJoint("item_null47_1_joint");
+            self->sprite.ShowJoint("item_null47_joint");
             self->StartSpriteAnim(BIRDANIM_TAKE_OFF);
             ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
             sub->groundY = self->position.y - sub->groundY;

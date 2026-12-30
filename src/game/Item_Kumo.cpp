@@ -1,6 +1,7 @@
 /* 0x8010BF20..0x8010DA90: the cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO,
  * ITEM_AMA_GUMO). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -290,8 +291,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - sub->grow;
-        sub->grow = gy;
+        self->RideGround(gy, sub->grow);
     }
     self->EaseScale(3.0f);
 }

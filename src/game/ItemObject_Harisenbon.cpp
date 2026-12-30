@@ -1,6 +1,7 @@
 /* 0x800E5380..0x800E69E8: the harisenbon item (ITEM_HARISENBON,
  * it_c_04_harisenbon_A..C.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -84,8 +85,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
-        self->position.y += groundY - sub->groundY;
-        sub->groundY = groundY;
+        self->RideGround(groundY, sub->groundY);
     }
     self->velocity.y += -0.1f;
     switch (self->mode) {

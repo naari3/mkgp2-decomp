@@ -48,8 +48,8 @@ void Item_Tick_KuppaShell(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_N_01_KOOPA_SHELL);
-        self->sprite.SetJointVisibilityByName("it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("it_n_01_koware_joint", JOBJ_HIDDEN, 1);
+        self->sprite.ShowJoint("it_n_01_k_koura_null_joint");
+        self->sprite.HideJoint("it_n_01_koware_joint");
         self->StartActiveWithPriority(ITEMPRI_HEAVY);
     case ITEM_STATE_ACTIVE:
         Item_KuppaShell_Held(self, w);

@@ -81,7 +81,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_C_11_KANSYAKUDAMA);
         self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.SetJointVisibilityByName("kansaku_motion_80f_purple_joint", JOBJ_HIDDEN, 1);
+        self->sprite.HideJoint("kansaku_motion_80f_purple_joint");
         self->BeginFadeIn();
         self->sprite.SetAnim(1);
         self->sprite.SetSpeed(0.0f);
