@@ -224,6 +224,45 @@ inline void Coin::StartHoming() {
  * steps its state: waiting to respawn (at most one coin starts rising every
  * 5 frames), rising for 30 frames, bobbing while idle, flying to its owner
  * when collected, and the dropped coins' wait and fall. */
+/* Back in its row after the respawn wait, one coin every 5 frames. */
+inline void Coin::WaitRespawn() {
+    if (timer > 0.0f) {
+        timer -= 1.0f;
+    } else if (g_coinSparkDelay == 0) {
+        state = COIN_RISE;
+        ReturnToRow(this);
+        scale = 0.0f;
+        g_coinSparkDelay = 5;
+    }
+}
+
+/* A lost coin waits its turn, then flies off at a random angle. */
+inline void Coin::WaitDrop() {
+    if (timer > 0.0f) {
+        timer -= 1.0f;
+    } else {
+        timer = 0.0f;
+        rot = DEG_TO_RAD(90.0f) * g_randTable48[g_coinSparkYIdx] - DEG_TO_RAD(45.0f);
+        scale = 0.0f;
+        state = (state == COIN_DROP_WAIT_2) ? COIN_DROP_2 : COIN_DROP;
+        StepRand48(g_coinSparkYIdx);
+    }
+}
+
+/* Half a second rising out of the ground, growing to full size. */
+inline void Coin::Rise() {
+    float t = timer / 30.0f;
+    cur.x = pos.x;
+    cur.y = 5.0f * t + pos.y;
+    cur.z = pos.z;
+    scale = t;
+    if ((timer += 1.0f) >= 30.0f) {
+        state = COIN_IDLE;
+        timer = 0.0f;
+        scale = 1.0f;
+    }
+}
+
 void CoinSystem_UpdateAll() {
     Vec d0;
     float range;
@@ -286,26 +325,10 @@ void CoinSystem_UpdateAll() {
     for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
         switch (c->state) {
         case COIN_RESPAWN_WAIT:
-            if (c->timer > 0.0f) {
-                c->timer -= 1.0f;
-            } else if (g_coinSparkDelay == 0) {
-                c->state = COIN_RISE;
-                ReturnToRow(c);
-                c->scale = 0.0f;
-                g_coinSparkDelay = 5;
-            }
+            c->WaitRespawn();
             break;
         case COIN_RISE:
-            a = c->timer / 30.0f;
-            c->cur.x = c->pos.x;
-            c->cur.y = 5.0f * a + c->pos.y;
-            c->cur.z = c->pos.z;
-            c->scale = a;
-            if ((c->timer += 1.0f) >= 30.0f) {
-                c->state = COIN_IDLE;
-                c->timer = 0.0f;
-                c->scale = 1.0f;
-            }
+            c->Rise();
             break;
         case COIN_IDLE:
             b = c->timer / 240.0f;
@@ -399,15 +422,7 @@ void CoinSystem_UpdateAll() {
         } break;
         case COIN_DROP_WAIT:
         case COIN_DROP_WAIT_2:
-            if (c->timer > 0.0f) {
-                c->timer -= 1.0f;
-            } else {
-                c->timer = 0.0f;
-                c->rot = DEG_TO_RAD(90.0f) * g_randTable48[g_coinSparkYIdx] - DEG_TO_RAD(45.0f);
-                c->scale = 0.0f;
-                c->state = (c->state == COIN_DROP_WAIT_2) ? COIN_DROP_2 : COIN_DROP;
-                StepRand48(g_coinSparkYIdx);
-            }
+            c->WaitDrop();
             break;
         case COIN_DROP:
         case COIN_DROP_2: {
