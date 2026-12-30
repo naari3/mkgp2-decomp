@@ -108,7 +108,7 @@ const Vec2 kCountdownDigitOffsets[2] = {
     { 14.0f, 2.0f }
 };
 
-/* Gauge sprite (vtable __vt__14clMnHandleFont). */
+/* The "select" caption by the wheel (clMnHandleTask). */
 struct clMnHandleFont {
     virtual ~clMnHandleFont();
     void Draw();
@@ -132,7 +132,8 @@ struct clMnHandleFont {
     }
 };
 
-/* Character-class 3D badge (vtable __vt__12clMnBackTask). */
+/* The menus' 3D background: two models of kSelectBgFiles, the second shown
+ * only above 50 cc. */
 struct clMnBackTask : clMnTaskInterface {
     std::auto_ptr<clCamera> scene;
     std::auto_ptr<LObjList> lobj;
@@ -174,12 +175,12 @@ clMnTaskInterface *clMnBackTask_Create(int id) { return new clMnBackTask(id); }
 
 void clMnBackTask::Finish() { delete this; }
 
-/* Fades the 150 cc background model in or out over 10 frames when the
- * class changes, and animates both models. */
+/* Fades the second background model in (100 or 150 cc) or out (50 cc) over
+ * 10 frames when the class changes, and animates both models. */
 void clMnBackTask::run() {
     int cc = g_ccClass;
     if (ccClass != cc) {
-        if (cc != 0) {
+        if (cc != CCCLASS_50) {
             fade->Set(0.0f, 1.0f, 10);
         } else {
             fade->Set(1.0f, 0.0f, 10);

@@ -32,7 +32,7 @@
 extern "C" {
 /* Tuning values, set up by the static initializer at the end of the file. */
 extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, g_enemyUnusedAngle360;
-extern const float g_enemyHitGaragaScale, g_enemyHitSlipAngle, g_enemyWeaveLimit, g_enemyWeaveStep, g_enemyUnusedAngle8;
+extern const float g_enemyHitGaragaAngle, g_enemyHitSlipAngle, g_enemyWeaveLimit, g_enemyWeaveStep, g_enemyUnusedAngle8;
 extern const float g_enemyUnusedAngle0_8, g_enemyVeer20Yaw, g_enemyVeer40Yaw, g_enemyDriveTurnStep, g_enemyUnusedAngle5;
 }
 
@@ -253,7 +253,7 @@ unsigned char clEnemyHitGaraga::LocksSteering() { return 0; }
 /* Spins and shrinks (to 0.2) while lifted up to 16 for the item's duration;
  * the last 10 frames set it down again. */
 void clEnemyHitGaraga::Update() {
-    float k = g_enemyHitGaragaScale;
+    float k = g_enemyHitGaragaAngle; /* the whole turn over the item's duration */
     int d = EnemyItemTable::Get()->GetDuration(item);
     int e = d - timer;
     float scale = 1.0f;
@@ -407,8 +407,6 @@ unsigned char clEnemyHitJump::IsBlocking() { return 0; }
 
 unsigned char clEnemyHitJump::LocksSteering() { return 0; }
 
-/* --- steering actions --- */
-
 /* A hop 5 high over 20 frames. */
 void clEnemyHitJump::Update() {
     trans.SetTranslation(0.0f, Scaled(sinf(DegToRad(180.0f) * ((float)(20 - timer) / 20.0f)), 5.0f), 0.0f);
@@ -530,7 +528,9 @@ float HitPostureMgr::GetScale() { return scale; }
 
 float *HitPostureMgr::GetPush() { return push; }
 
-/* Starts a posture with no item (only when no item effect is running). */
+/* Starts a posture with no item (only when no item effect is running). The
+ * posture's item is set to ITEM_HAMMER_M all the same, so when its timer ends
+ * ClearItem clears that item's event and visual, which were never set. */
 inline void HitPostureMgr::ForceAction(int state) {
     if (item == 0) {
         ItemEffectBus *bus = kart->itemBus;
@@ -541,7 +541,7 @@ inline void HitPostureMgr::ForceAction(int state) {
         if (state == POSTURE_SLIP) {
             bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
         }
-        item = 2;
+        item = ITEM_HAMMER_M;
         timer = t;
     }
 }
@@ -572,8 +572,7 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
     ItemEffectBus *bus = kart->itemBus;
     bus->ApplyItemEventSet(this->item, 0);
     effect->SetSecondaryItemVisual(this->item, 1);
-    /* 0x102 is ITEM_BOSS_GARAGA's third value in g_itemAliasTable */
-    if (item == ITEM_BOSS_GARAGA || item == 0x102) {
+    if (item == ITEM_BOSS_GARAGA || item == ITEM_BOSS_GARAGA_ALIAS) {
         bus->OrMask(ITEMFX_SPIN);
     }
     if (hold) {
@@ -602,7 +601,7 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
         bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
     }
     timer = tbl->GetDuration(this->item);
-    if (this->item != ITEM_BOSS_GARAGA && this->item != 0x102) {
+    if (this->item != ITEM_BOSS_GARAGA && this->item != ITEM_BOSS_GARAGA_ALIAS) {
         timer += t;
     }
 }
@@ -621,7 +620,7 @@ void HitPostureMgr::ClearItem() {
 }
 
 /* ------------------------------------------------------------------------ */
-/* Waypoint behaviour                                                       */
+/* The driving after an item hit (EnemyItemTable's drive types)            */
 /* ------------------------------------------------------------------------ */
 
 extern "C" {
@@ -837,7 +836,7 @@ extern const float g_enemyHitMediumAngle = DegToRad(360.0f);
 extern const float g_enemyHitLargeAngle = DegToRad(720.0f);
 extern const float g_enemyHitFuttobiAngle = DegToRad(360.0f);
 extern const float g_enemyUnusedAngle360 = DegToRad(360.0f);
-extern const float g_enemyHitGaragaScale = DegToRad(1440.0f);
+extern const float g_enemyHitGaragaAngle = DegToRad(1440.0f);
 extern const float g_enemyHitSlipAngle = DegToRad(720.0f);
 extern const float g_enemyWeaveLimit = DegToRad(15.0f);
 extern const float g_enemyWeaveStep = DegToRad(0.8f);

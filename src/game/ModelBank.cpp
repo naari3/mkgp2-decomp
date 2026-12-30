@@ -1,4 +1,6 @@
-/* Frees the global model bank and every model pair it holds. */
+/* The item models of the item boxes (ItemModelSet) and the characters' demo
+ * and select-screen models (clCharSelTank, the model bank), each a lazily
+ * made singleton, and the item id to table index map. */
 #include "game/ModelBank.h"
 #include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
@@ -25,9 +27,9 @@ clCharSelTank *g_modelBank;
 }
 extern "C" clCharSelTank *g_modelBank;
 
-/* --- .data 0x804EB6B0..0x804EBD68: the item id to table index map, and the
- * models (item id, count) of the item boxes, ending with { -1, -1 }: three
- * sets for the service mode and three for normal play. --- */
+/* The item id to table index map, and the models (item, count) of the item
+ * boxes, ending with { -1, -1 }: three sets for play with the card reader
+ * fitted and on, three for play without it. The counts are not read here. */
 unsigned int g_itemIdToIndexTable[328] = {
     0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7,
     0x8, 0x9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF,
@@ -71,13 +73,13 @@ unsigned int g_itemIdToIndexTable[328] = {
     0x13D, 0x13E, 0x13F, 0x140, 0x141, 0x142, 0x143, 0x144,
     0x145, 0x18, 0x1B, 0x7C, 0x7D, 0x7E, 0x7F, 0x0
 };
-static ObjEntry sServiceModels0[] = { { 57, 18 }, { 43, 18 }, { 45, 16 }, { 93, 16 }, { 92, 16 }, { 91, 16 }, { -1, -1 } };
-static ObjEntry sServiceModels1[] = { { 50, 25 }, { 70, 25 }, { 74, 25 }, { 80, 25 }, { -1, -1 } };
-static ObjEntry sServiceModels2[] = { { 8, 20 }, { 61, 35 }, { 78, 35 }, { 46, 10 }, { -1, -1 } };
-static ObjEntry sDefaultModels0[] = { { 43, 15 }, { 45, 15 }, { 93, 15 }, { 92, 15 }, { 91, 15 }, { 115, 6 }, { 114, 6 }, { 113, 13 }, { -1, -1 } };
-static ObjEntry sDefaultModels1[] = { { 57, 12 }, { 108, 12 }, { 60, 12 }, { 85, 12 }, { 78, 11 }, { 61, 12 }, { 62, 12 }, { 58, 2 }, { 46, 5 }, { 48, 5 }, { 49, 5 }, { -1, -1 } };
-static ObjEntry sDefaultModels2[] = { { 50, 14 }, { 105, 13 }, { 74, 13 }, { 64, 13 }, { 80, 14 }, { 8, 13 }, { 28, 9 }, { 25, 9 }, { 29, 2 }, { -1, -1 } };
-extern "C" ObjEntry *g_itemModelSetsService[3] = { sServiceModels0, sServiceModels1, sServiceModels2 };
+static ObjEntry sCardModels0[] = { { ITEM_TARAI, 18 }, { ITEM_TERESA, 18 }, { ITEM_HARISENBON, 16 }, { ITEM_KAKUKAKU_TIYA, 16 }, { ITEM_DEKATIBI_TIYA, 16 }, { ITEM_ONBORO_HANDLE, 16 }, { -1, -1 } };
+static ObjEntry sCardModels1[] = { { ITEM_BANANA, 25 }, { ITEM_GABYOU, 25 }, { ITEM_NEBANEBA_OIL, 25 }, { ITEM_PIE, 25 }, { -1, -1 } };
+static ObjEntry sCardModels2[] = { { ITEM_DENGEKI_STICK, 20 }, { ITEM_MIDORI_KOURA, 35 }, { ITEM_TATUMAKI, 35 }, { ITEM_JIGEN_BAKUDAN_SMALL, 10 }, { -1, -1 } };
+static ObjEntry sDefaultModels0[] = { { ITEM_TERESA, 15 }, { ITEM_HARISENBON, 15 }, { ITEM_KAKUKAKU_TIYA, 15 }, { ITEM_DEKATIBI_TIYA, 15 }, { ITEM_ONBORO_HANDLE, 15 }, { ITEM_AMA_GUMO, 6 }, { ITEM_YUKI_GUMO, 6 }, { ITEM_RAI_UN, 13 }, { -1, -1 } };
+static ObjEntry sDefaultModels1[] = { { ITEM_TARAI, 12 }, { ITEM_BANANA_HOU_2, 12 }, { ITEM_ONCHI_SPEAKER, 12 }, { ITEM_RAKUGAKI_PEN, 12 }, { ITEM_TATUMAKI, 11 }, { ITEM_MIDORI_KOURA, 12 }, { ITEM_BLACK_KOURA, 12 }, { ITEM_GOLD_TARAI, 2 }, { ITEM_JIGEN_BAKUDAN_SMALL, 5 }, { ITEM_HANDLE_KIN, 5 }, { ITEM_MEMAI_KIN, 5 }, { -1, -1 } };
+static ObjEntry sDefaultModels2[] = { { ITEM_BANANA, 14 }, { ITEM_KANNSYAKU_DAMA, 13 }, { ITEM_NEBANEBA_OIL, 13 }, { ITEM_ENRAKU, 13 }, { ITEM_PIE, 14 }, { ITEM_DENGEKI_STICK, 13 }, { ITEM_TOUMEI_KINOKO, 9 }, { ITEM_KYODAIKA_KINOKO, 9 }, { ITEM_HEAVY_KINOKO, 2 }, { -1, -1 } };
+extern "C" ObjEntry *g_itemModelSetsCard[3] = { sCardModels0, sCardModels1, sCardModels2 };
 extern "C" ObjEntry *g_itemModelSetsDefault[3] = { sDefaultModels0, sDefaultModels1, sDefaultModels2 };
 
 extern "C" {
@@ -87,7 +89,7 @@ extern ItemModelSet *g_itemModelSet;
 
 static void ItemModelList(ObjEntry **e, int i) {
     if (CardRwAvailable_Get() && !CardRwOff_Get()) {
-        *e = g_itemModelSetsService[i];
+        *e = g_itemModelSetsCard[i];
     } else {
         *e = g_itemModelSetsDefault[i];
     }
