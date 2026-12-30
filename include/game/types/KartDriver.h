@@ -146,7 +146,7 @@ struct KartDriver {
     /* 0x2C5 */ unsigned char finished;
     /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
     /* 0x2CC */ int coins;
-    /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, RaceSound: player */
+    /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot). Coin.h: human, RaceSound: player */
     /* 0x2D4 */ float turnTransition;  /* 1 at Init; turnTransition/turnBank: KartDriver::ItemStateMachine */
     /* 0x2D8 */ int turnBank;  /* the steering pose group last drawn: KARTANIM_TAMB_CEN (Init), _TAMB_L, _TAMB_R or HANDLE */
     /* 0x2DC */ struct ISESlot *seSlots[10];  /* item effect (ISE) slots */

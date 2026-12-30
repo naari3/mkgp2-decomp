@@ -1,10 +1,9 @@
 #ifndef GAME_ITEMORBITINLINE_H
 #define GAME_ITEMORBITINLINE_H
 
-/* The setup steps of an item that circles back round the kart that hit
- * it or flies back to its owner. In their own header so that only their
- * users carry the inlines. Item_StopNoShadow is also the first step of
- * other reactions. */
+/* The setup steps of an item that circles back round the kart that hit it or
+ * flies back to its owner. In their own header so that only their users carry
+ * the inlines. StopNoShadow is also the first step of other reactions. */
 
 #include "game/types/ItemObject.h"
 #include "game/MathLib.h"

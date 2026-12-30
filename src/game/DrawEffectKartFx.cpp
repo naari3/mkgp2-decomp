@@ -1430,9 +1430,7 @@ static inline void SideWater_Setup(DrawEffect *self) {
 
 /* Side water splash (FXMODEL_SIDEWATER_IN or _OUT) on the kart root while both
  * wheels are in splashing water and the kart is not nearly still. Its height
- * follows a 5-key piecewise-linear curve over the frame counter. The segment
- * loop is unrolled by the compiler and the curve is passed as an expression
- * (regalloc_patterns 62). */
+ * follows a 5-key piecewise-linear curve over the frame counter. */
 void KartFx_SideWater_Update(DrawEffect *self)
 {
     DrawEffect *controller;  /* the kart effect controller (KartFx_Master_Update) */
@@ -3734,13 +3732,9 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
     self->HideInFirstPerson();
 }
 
-/* An oil splash (FXMODEL_OIL_HANE)
- * shot out behind a rear wheel joint (2 or 3 by variant) in kart space,
- * with a little random drift; it sinks and fades out after 10 frames.
- *
- * The local `joints` initializer is the TU's own .sdata2 at 0x806D51B4
- * (4 mod 8), and the 0.0f literal is redirected to the shared pool's 0.0f
- * by postprocess_sdata2.py. */
+/* An oil splash (FXMODEL_OIL_HANE) shot out behind a rear wheel joint (2 or 3
+ * by variant) in kart space, with a little random drift; it sinks and fades out
+ * after 10 frames. */
 void Effect_OilSplash_Update(DrawEffect *self)
 {
     float m[4][4];
@@ -4618,8 +4612,8 @@ const char *g_mutekiStarJointNames[3] = {
  * constants of the code that survives. Under -inline deferred the last
  * function of the file is generated first, so something here used those
  * eight first; no surviving function uses them in that order, and its name
- * and body are not known. With it the unit owns its whole pool (.sdata2 to
- * 0x806D53E0) instead of reading 129 literals from two data-only units. */
+ * and body are not known. With it the unit owns its whole pool instead of
+ * reading 129 literals from two data-only units. */
 void KartFx_Unused(float *params) {
     params[0] = 2.0f;
     params[1] = 0.0f;

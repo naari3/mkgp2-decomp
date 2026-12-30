@@ -578,7 +578,7 @@ void KartVisual::Tick(int display) {
         shadowAreaFrames--;
     }
     if (st->HasOrHadFlag(ITEMFX_KIN_STUCK) == 1) {
-        driver->ReportStuckItem(st->heldItemType);
+        driver->ReportStuckItem(st->stuckItemKind);
     } else {
         driver->ReportStuckItem(-1);
     }

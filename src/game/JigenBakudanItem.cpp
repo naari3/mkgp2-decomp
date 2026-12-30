@@ -480,7 +480,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
                 if (self->kind == ITEM_MEMAI_KIN) bus->OrMask(ITEMFX_MEMAI_KIN);
                 if (self->kind == ITEM_HANDLE_KIN) bus->OrMask(ITEMFX_HANDLE_KIN);
                 bus->OrMask(ITEMFX_KIN_STUCK);
-                bus->heldItemType = self->kind;
+                bus->stuckItemKind = self->kind;
                 KartDriver *effectTarget = work->target;
                 SayWarning(self, work, effectTarget);
                 if (work->timers[0] == 0) {

@@ -602,10 +602,15 @@ void Effect_MagnetRing_DrawCb(void *arg) {
     teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
-/* Effect_MagnetRing_Draw: draws the ring model's three arms, two mirrored
- * pieces each, scaled by their phases, on the ring's matrix. Its callee-saved
- * GPRs follow the declaration order (fx, i, slot -> r30, r29, r28), and m must
- * be declared before xf for the stack layout. */
+/* Draws the model with the matrix `m`, which goes to `rowMajor` for it. */
+static inline void RenderAt(cLNormal3DWrap_Slot *slot, float (*m)[4], float (*rowMajor)[4]) {
+    Mtx_TransposeFromMtx44(rowMajor, m);
+    slot->SetMatrixSource(rowMajor);
+    slot->Render();
+}
+
+/* Draws the ring model's three arms, two mirrored pieces each, scaled by their
+ * phases, on the ring's matrix. */
 void Effect_MagnetRing_Draw(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
 
@@ -624,9 +629,7 @@ void Effect_MagnetRing_Draw(void *arg) {
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(1.2f, 5.5f, -0.5f, m, m);
             Matrix4_Multiply(m, m, fx->mtx);
-            Mtx_TransposeFromMtx44(rowMajor, m);
-            slot->SetMatrixSource(rowMajor);
-            slot->Render();
+            RenderAt(slot, m, rowMajor);
 
             Matrix4_Identity(m);
             Matrix4_PreMultiplyTranslation(-3.0f, 0.0f, 0.0f, m, m);
@@ -634,9 +637,7 @@ void Effect_MagnetRing_Draw(void *arg) {
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(-1.2f, 5.5f, -0.5f, m, m);
             Matrix4_Multiply(m, m, fx->mtx);
-            Mtx_TransposeFromMtx44(rowMajor, m);
-            slot->SetMatrixSource(rowMajor);
-            slot->Render();
+            RenderAt(slot, m, rowMajor);
         }
     }
 }
@@ -1350,9 +1351,7 @@ void PompInkDrip_Render(void *arg) {
             Matrix4_PreMultiplyRotX(pitch, m, m);
             Matrix4_PreMultiplyRotY(yaw, m, m);
             Mtx44_Translate(m, m, pos);
-            Mtx_TransposeFromMtx44(rowMajor, m);
-            wrap->SetMatrixSource(rowMajor);
-            wrap->Render();
+            RenderAt(wrap, m, rowMajor);
         }
     }
 }

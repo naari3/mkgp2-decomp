@@ -33,20 +33,8 @@
 #include <dolphin/gx/GXEnum.h>
 /* clFlowItem: the item-award flow scene (a clFlowProcess) and the item-select
    screen it owns: item grid choice cursor, three-item selection and the result
-   presentation. One original TU: the clFlowItem
-   methods first, then ItemSelectState and ItemGridState. The RTTI names
-   "clFlowItem"/"clFlowProcess" sit in this TU's .rodata pool between the
-   tables and the two message strings, and its .sdata holds the sprite-group
-   descriptors of both halves followed by the two RTTI records, so the halves
-   were one file. Built with -RTTI on -rostr -inline deferred,auto: the
-   compiler emits the vtable, base list and RTTI, and generates the functions
-   last to first, so they are defined below in reverse address order.
-
-   Every table and string below is in the .rodata pool, reached off one section anchor. Split apart, the anchor
-   offsets turn into separate lis/addi pairs, and a pointer past the end of a
-   sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
-   Update__15ItemSelectStateFv and the ItemSelectState ctor only match with the data owned
-   here. */
+   presentation. Built with -inline deferred,auto, which generates the functions
+   last to first. */
 
 /* The question before the item table: choose new items (selected 0) or use
  * the last ones again (1), which are shown on three cards. */
@@ -341,11 +329,6 @@ int RefillChoice::AdvanceRow() {
 /* clFlowItem: the item-award flow scene that owns the selection.      */
 /* ------------------------------------------------------------------ */
 
-/* Each sub-object draw is its own inline (RefillChoice and the others below):
- * the strength-reduced walker of a loop that is the last use of the inline's
- * parameter then reuses the parameter's register (no `mr` copy), as in the
- * target. Loop counters of later loops are separately scoped (`int k`): one
- * shared `i` merges their webs and shifts the callee-saved coloring. */
 inline void RefillChoice::Draw() {
     if (count < 3) {
         for (int i = 0; i < 4; i++) {

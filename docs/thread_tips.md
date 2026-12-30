@@ -16190,6 +16190,12 @@ others stay written out.
 indentation does not follow the braces and moves them (whitespace only). The
 places were left behind by blocks that were extracted or unwrapped by script.
 
+`python3 -I tools/helpers/rewrap_comments.py [--base REV] FILE.cpp ...` fills the
+comment paragraphs again that a script edit left with uneven lines.
+
+Comments in src/game do not give addresses: config/GNLJ82/splits.txt and
+symbols.txt have them, and they do not go stale.
+
 ## Naming locals (12-30)
 
 `tools/helpers/rename_local.py` reads lines `FILE LINE OLD NEW` and renames a

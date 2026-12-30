@@ -20,7 +20,7 @@ struct ItemEffectBus {
     float position[3];
     float bonkPosition[3];
     float lean;       /* how far the kart leans, in radians (KartVisual); nothing reads it */
-    int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while ITEMFX_KIN_STUCK is set (KartVisual) */
+    int stuckItemKind;      /* the germ or time bomb stuck to the kart, for the banner (clRubDisp) */
     int struckFrames;
     ItemEffectBus(struct KartDriver *driver);
     /* Copied by value where the face effects test the hit bits
@@ -44,7 +44,7 @@ struct ItemEffectBus {
         bonkPosition[1] = o.bonkPosition[1];
         bonkPosition[2] = o.bonkPosition[2];
         lean = o.lean;
-        heldItemType = o.heldItemType;
+        stuckItemKind = o.stuckItemKind;
         struckFrames = o.struckFrames;
     }
     ~ItemEffectBus();

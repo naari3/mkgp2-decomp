@@ -52,7 +52,7 @@ inline void ItemObject::ReturnToOwner(float *tether, float *tetherScale, float s
     PullBackThenFinish(tether, *tetherScale, spinX, spinY);
 }
 
-/* Item_ReturnToOwner that also starts the item's sprite animation `anim`. */
+/* ReturnToOwner that also starts the item's sprite animation `anim`. */
 inline void ItemObject::ReturnToOwnerAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY)
 {
     switch (step) {
