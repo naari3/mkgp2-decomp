@@ -147,8 +147,7 @@ inline void clCGameWC::CheckBanana(float (*m)[4], Vec &cur, Vec &delta) {
         memset(&info, 0, sizeof(info));
         info.position = cur;
         info.kind = ITEM_BANANA;
-        car->HandleObstacleHit(
-            &info);
+        car->HandleObstacleHit(&info);
     }
 }
 
@@ -177,8 +176,6 @@ inline void clCGameWC::SteerFromStart(float &steer, float &accel, Vec &pos) {
  * a banana of the field hits it as an ITEM_BANANA would; the goal line or the
  * end of time ends it and pays coins for the time taken. Same frame as
  * clCGameYI::Update. */
-/* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
- * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameWC::Update() {
     Vec pos;
     Vec eye;
@@ -247,12 +244,12 @@ int clCGameWC::Update() {
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultFrame == 0) {
-            int t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
+            int seconds = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             int coins = 0;
             CoinTable *tbl = MiniGame_GetCoinTable();
             if (tbl != 0 && cleared == true) {
                 for (int i = 0; tbl->steps[i].coins > 0; i++) {
-                    if (t <= tbl->steps[i].threshold) {
+                    if (seconds <= tbl->steps[i].threshold) {
                         coins = tbl->steps[i].coins;
                         break;
                     }

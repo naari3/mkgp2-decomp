@@ -1205,8 +1205,8 @@ inline void clCGameRB::CheckGoal() {
     }
 }
 
-/* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
- * CSE'd early and lands before 1.0f in .sdata2. */
+/* One frame of the race; once a kart is over the goal, the result, until its
+ * overlay is done. */
 int clCGameRB::Update() {
     if (active == 0) {
         active = 1;
