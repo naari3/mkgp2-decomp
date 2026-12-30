@@ -275,7 +275,7 @@ clFlowCup::clFlowCup() {
         PlayerData *player = &g_playerData;
         int n = 0;
         for (int k = 1; k < 9; k++) {
-            if (player->HasReachedRound(g_ccClass, k, 7) == 1) {
+            if (player->HasClearedRound(g_ccClass, k, 7) == 1) {
                 n++;
             }
         }
@@ -921,7 +921,7 @@ unsigned char clFlowCup::TickSlot(int index) {
 inline void clFlowCup::RefreshLaurel() {
     if (message) {
         /* Gold from the page's last round on, with the gold trophy. */
-        if (g_playerData.RoundIsUnlocked(mode == PAGE_FIRST ? ROUND_INDEX_LAST_NORMAL : ROUND_INDEX_LAST) == 1) {
+        if (g_playerData.IsRoundCleared(mode == PAGE_FIRST ? ROUND_INDEX_LAST_NORMAL : ROUND_INDEX_LAST) == 1) {
             *labelParam = RES_CUPSEL_LAUREL_GOLD;
             *valueParam = g_figureCupLabelIds[cursor] + 8 + (mode == PAGE_SECOND ? 8 : 0);
         } else {
@@ -964,7 +964,7 @@ void clFlowCup::RefreshUnlocks(int) {
     unsigned char first = 1;
     int offset = mode == PAGE_SECOND ? 4 : 0;
     for (int i = 0; i < 4; i++) {
-        if (g_playerData.RoundIsUnlocked(i + offset)) {
+        if (g_playerData.IsRoundCleared(i + offset)) {
             roundState[i] = ROUND_MARK_OPEN;
             unlockedRounds++;
         } else if (first) {

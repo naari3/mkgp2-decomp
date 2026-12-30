@@ -164,8 +164,8 @@ void CardReward_RollRandomItem(void) {
         int k = 0;
         for (int i = 0; i < 4; i++) {
             if (!pd->HasItem(sSpecialItems[i]) &&
-                pd->HasReachedRound(0, sSpecialItemCups[i], sSpecialItemRounds[i]) &&
-                pd->HasReachedRound(1, sSpecialItemCups[i], sSpecialItemRounds[i])) {
+                pd->HasClearedRound(0, sSpecialItemCups[i], sSpecialItemRounds[i]) &&
+                pd->HasClearedRound(1, sSpecialItemCups[i], sSpecialItemRounds[i])) {
                 list[k++] = sSpecialItems[i];
             }
         }
@@ -207,7 +207,7 @@ int CardReward_Pick(int cup, int round) {
     table += round >= ROUND_INDEX_URA_FIRST ? 1 : 0;
     switch (table) {
     case 0:
-        if (g_playerData.HasReachedRound(cls, cup, round) == 1) {
+        if (g_playerData.HasClearedRound(cls, cup, round) == 1) {
             result = g_cardRewardRandomItem;
         } else {
             result = (g_cardRewardRoundItems + row * 4)[round];
@@ -217,7 +217,7 @@ int CardReward_Pick(int cup, int round) {
         }
         break;
     case 1:
-        if (round == 7 && !g_playerData.HasReachedRound(cls, cup, 7)) {
+        if (round == 7 && !g_playerData.HasClearedRound(cls, cup, 7)) {
             result = g_cardRewardRandomItem;
         }
         break;
@@ -225,7 +225,7 @@ int CardReward_Pick(int cup, int round) {
         result = g_cardRewardRandomItem;
         break;
     case 3:
-        if (round == 7 && !g_playerData.HasReachedRound(cls, cup, 7)) {
+        if (round == 7 && !g_playerData.HasClearedRound(cls, cup, 7)) {
             result = g_cardRewardRandomItem;
         }
         break;

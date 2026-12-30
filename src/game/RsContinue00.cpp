@@ -224,7 +224,7 @@ confirmed:
             if (all == 1) {
                 m = ROUND_INDEX_LAST;
             }
-            if (!g_playerData.HasReachedRound(g_ccClass, g_cupId, m)) {
+            if (!g_playerData.HasClearedRound(g_ccClass, g_cupId, m)) {
                 clear = 1;
             }
         }

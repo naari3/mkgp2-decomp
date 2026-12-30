@@ -308,7 +308,7 @@ static inline int CompletionStage(void) {
     return stage;
 }
 /* The cup's round 3, its last front round, is cleared (cupRank 4), as
- * p->HasReachedRound(cc, cup, 3). */
+ * p->HasClearedRound(cc, cup, 3). */
 inline unsigned char PlayerData::RankReached(int cc, int cup) {
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
@@ -1057,7 +1057,7 @@ inline unsigned char PlayerData::AllCupsCleared(int cc) {
         if (cup == CUP_RB) {
             continue;
         }
-        if (!HasReachedRound(cc, cup, 3)) {
+        if (!HasClearedRound(cc, cup, 3)) {
             ok = 0;
             break;
         }
@@ -1070,7 +1070,7 @@ unsigned char card_unpack(PlayerData *self, Bitpack *pack, unsigned char publish
 
 /* The functions, written last first: with -inline deferred the compiler
  * emits them in reverse order, and inlines the ones defined further down
- * (PlayerData::HasReachedRound into its callers). IsCupCleared150 keeps the
+ * (PlayerData::HasClearedRound into its callers). IsCupCleared150 keeps the
  * test written out: as a call of it, registers differ (12 lines). */
 
 extern "C" {
@@ -1091,9 +1091,8 @@ unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
 
 /* Whether round (0..3, the ura rounds 4..7) of the cup is cleared in class
  * cc: RecordRoundClear raises the rank to round + 1 (round + 2 for the ura
- * ones, past CUPRANK_CLEARED). The name says "reached", but it is the
- * cleared round; the round screens offer the one after it. */
-unsigned char PlayerData::HasReachedRound(int cc, int cup, int round) {
+ * ones, past CUPRANK_CLEARED); the round screens offer the one after it. */
+unsigned char PlayerData::HasClearedRound(int cc, int cup, int round) {
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
@@ -1111,18 +1110,18 @@ unsigned char PlayerData::HasReachedRound(int cc, int cup, int round) {
     return 0;
 }
 
-/* HasReachedRound for the current cup and class: round is cleared (the name
- * says unlocked; the round screens open the round after it). */
-unsigned char PlayerData::RoundIsUnlocked(int round) {
-    return HasReachedRound(g_ccClass, g_cupId, round);
+/* HasClearedRound for the current cup and class (the round screens open the
+ * round after the cleared ones). */
+unsigned char PlayerData::IsRoundCleared(int round) {
+    return HasClearedRound(g_ccClass, g_cupId, round);
 }
 
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
-    return p->RoundIsUnlocked(g_roundIndex >= ROUND_INDEX_URA_FIRST ? 7 : 3);
+    return p->IsRoundCleared(g_roundIndex >= ROUND_INDEX_URA_FIRST ? 7 : 3);
 }
 
 /* Whether the cup's last round (the ura one with ura) is cleared in 150cc:
- * PlayerData::HasReachedRound for round 3 or 7 written out. */
+ * PlayerData::HasClearedRound for round 3 or 7 written out. */
 unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     int round = 7;
     if (ura == 0) {
@@ -1295,7 +1294,7 @@ int card_pack(PlayerData *self, unsigned char *out, int mode) {
     bitpack_write_field(&pack, self->kart, "TA-RECORD-KART", 0);
     int count = 0;
     for (int cup = 1; cup < 8; cup++) {
-        if (self->HasReachedRound(g_ccClass, cup, 0) == 1) {
+        if (self->HasClearedRound(g_ccClass, cup, 0) == 1) {
             count++;
         }
     }
