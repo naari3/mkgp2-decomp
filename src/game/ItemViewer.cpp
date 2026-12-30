@@ -9,6 +9,9 @@
  * (__vt__16clSceneInterface). Built with -inline deferred, so the functions are written
  * in reverse address order (docs/notes/rtti_classes.md, "clItemViewer").
  */
+/* A file setting: zero-initialised data stays in .sdata / .data where it is
+ * written with an initialiser (without it this file's image changes). */
+#pragma explicit_zero_data on
 
 #include "game/GameIds.h"
 #include "game/DegToRad.h"
@@ -31,12 +34,9 @@
 #include "game/SafeDelete.h"
 #include "game/unused_zero.h"
 
-#pragma push
-#pragma explicit_zero_data on
 float g_itemViewerColorR = 0.0f;
 float g_itemViewerColorG = 0.0f;
 float g_itemViewerColorB = 0.0f;
-#pragma pop
 
 /* The two coin models after the ITEM_NO_EQUIP item models. */
 extern const ViewerEntry g_itemViewerEntries[2] = {

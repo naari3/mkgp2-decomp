@@ -1589,7 +1589,6 @@ void TObjTranslate(HSD_TObj *tobj, float x, float y) {
 }
 
 /* ---- Pixel engine settings (0x80182684..0x80182A5C) ---- */
-#pragma push
 /* Pixel engine settings of materials: JObjTree_SetPEDesc walks a JObj tree recursively,
  * JObj_SetPEDesc sets every DObj's material with MObj_SetPEDesc. The calls are
  * auto-inlined into each other; -inline deferred lets a function inline callees
@@ -1657,7 +1656,6 @@ void MObj_SetPEDesc(HSD_MObj *mobj, HSD_PEDesc *src) {
     }
     memcpy(mobj->pe, src, sizeof(HSD_PEDesc));
 }
-#pragma pop
 
 /* ---- The adjust-colour material (0x80181790..0x80182684) ---- */
 

@@ -220,6 +220,10 @@ s32 acRecv(s32 s, u32 off, s32 len, s32 flags) {
     return 0;
 }
 
+/* needed: the functions that stage a request read the board address through
+ * a C++ data member pointer (acsocket_staging.h), so they are compiled as C++
+ * (with extern "C" names); merging these regions or one for the whole file
+ * changes the names or the code of the others. */
 #ifdef __MWERKS__
 #pragma cplusplus on
 #endif

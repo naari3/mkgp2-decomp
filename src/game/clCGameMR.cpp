@@ -103,9 +103,6 @@ extern const Vec g_suikaBallCheckpoints[4][2];
 Vec g_suikaCamEye;
 Vec g_suikaCamInterest;
 
-#pragma section R ".extab_user"
-#pragma section R ".extabindex_user"
-
 /* A figure's joint in the model and in the set model. */
 struct JointPair {
     const char *model;

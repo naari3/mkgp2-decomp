@@ -345,6 +345,36 @@ register names (`r2`, `r3`, `r4`: TRKLoadContext, TRKExceptionHandler,
 __register_fragment), and MusyX's DoCrossTalk (`a`, `b`: only the AX
 effects library's function of the same name is public, not MusyX's).
 
+## The #pragma lines left in src (lane 1, 12-30 13:30Z)
+
+Each one was taken out and the image rebuilt (`ninja`, main.dol compared).
+59 lines before, 48 after.
+
+Taken out, the image stays the same: the empty `push`/`pop` pair in
+miyazakishare.cpp, WarpDashMgr.cpp's `explicit_zero_data on`/`reset`, the
+`#pragma section R ".extab_user"` / `".extabindex_user"` pairs in
+clCGameDK.cpp and clCGameMR.cpp, and KartMovement.cpp's
+`ppc_unroll_instructions_limit 80` (its comment said the constructor needs
+it; no longer true).
+
+Made file settings (one line at the top instead of a region): the
+`explicit_zero_data on` of ItemViewer.cpp, clDNStartDino.cpp and
+dnBress.cpp.
+
+Needed, each with its reason beside it: THPDec.c `__THPGetBit` (optimization
+level 2, scheduling off, no propagation; each one alone changes it),
+mtx.c (debug builds only), Sci2CardRW.cpp `force_active` (16 bytes of .bss
+nothing reads), the `dont_inline` regions of class.c, pobj.c, video.c and
+DebuggerDriver.c (the image calls those functions), jobj.c
+`inline_max_size(600)` and amjvs.c / acsocket.c `opt_unroll_instr_count 16`
+and `opt_lifetimes off` (file settings already), mbstring.c `auto_inline
+off`, __start.c `scheduling off`, acsocket.c's five `cplusplus` regions (a
+C++ member pointer in the staging helper; one region for the file breaks
+the C names), Gecko_ExceptionPPC.cpp's `exception_terminate` /
+`exception_magic` (the runtime's own), and the two `unused(...)` of
+OSInterrupt.c and targimpl.c (mark an unused argument; no effect on the
+code, kept as in the SDK).
+
 ## Names changed after the 12-30 mkgp2-pc sync (lane 1, 12-30)
 
 Done on 12-30 11:05Z, once the sync of 12-30 (mkgp2-pc PR 162) was in:

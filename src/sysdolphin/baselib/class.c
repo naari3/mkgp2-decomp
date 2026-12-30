@@ -155,6 +155,7 @@ HSD_MemoryEntry* GetMemoryEntry(s32 idx)
 
 // mkgp2: the memory piece pool is gone; pieces come straight from the
 // HSD memory callbacks.
+/* needed: the image calls hsdAllocMemPiece, it does not inline it */
 #pragma push
 #pragma dont_inline on
 void* hsdAllocMemPiece(s32 size)

@@ -87,10 +87,6 @@ struct IconSet;
 struct clWater;
 struct clCGameDKCoin;
 
-#pragma section R ".extab_user"
-
-#pragma section R ".extabindex_user"
-
 struct IconPos { float x, y; };
 
 /* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no

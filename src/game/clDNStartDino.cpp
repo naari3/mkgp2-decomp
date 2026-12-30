@@ -11,6 +11,9 @@
  * in reverse address order). Was four units (DNStartDino.cpp, _hinoko,
  * _nm1, _tail) with an undefined Enable(int) as a dummy key.
  */
+/* A file setting: zero-initialised data stays in .sdata / .data where it is
+ * written with an initialiser (without it this file's image changes). */
+#pragma explicit_zero_data on
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clNormal3D.h"
@@ -47,8 +50,6 @@ extern "C" {
 #include "game/SafeDelete.h"
 }
 extern "C" {
-#pragma push
-#pragma explicit_zero_data on
 float g_dnStartDinoFireDirX = -1.0f;
 float g_dnStartDinoFireDirY = 0.0f;
 float g_dnStartDinoFireDirZ = 0.0f;
@@ -59,7 +60,6 @@ float g_dnStartDinoFireDirZ = 0.0f;
 extern const float kEmberRandCenter; /* 0.5f */
 extern const float kEmberRandSpan; /* 0.7f */
 }
-#pragma pop
 
 struct Hinoko {
     unsigned char active;

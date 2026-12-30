@@ -27,13 +27,6 @@
 #include "game/QuadFrame.h"
 #include "game/types/Mtx34Orthonormalize.h"
 #include "game/KeepWithin.h"
-/* A file setting: loops are unrolled up to this many instructions. Without
- * it KartMovement's constructor's inlined matrix product is unrolled two columns at a
- * time instead of four; the other functions come out the same. Any value
- * from 68 to 90 gives this object, below that five functions change and
- * above it UpdateSuspension does. */
-#pragma ppc_unroll_instructions_limit 80
-
 /* Nothing reads this table. */
 extern "C" extern const float g_kartMovementUnusedScales[3] = {1.0f, 0.7f, 0.9f};
 

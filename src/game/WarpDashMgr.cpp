@@ -33,10 +33,8 @@ struct WarpNode {
 };
 } /* extern "C" */
 
-/* The two dash managers; an explicit zero initialiser keeps it in .sdata. */
-#pragma explicit_zero_data on
+/* The two dash managers. */
 extern "C" WarpDashMgr *g_warpDashMgrs[2] = { 0, 0 };
-#pragma explicit_zero_data reset
 
 /* Per-course warp/dash zone tables. The constructor addresses them from the
  * section anchor, so they live here. */

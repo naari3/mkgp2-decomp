@@ -14,6 +14,9 @@
  * radii, turn rates and the smoke box sizes are dynamically initialized
  * (the static initializer at 0x80227FA4 is the compiler's).
  */
+/* A file setting: zero-initialised data stays in .sdata / .data where it is
+ * written with an initialiser (without it this file's image changes). */
+#pragma explicit_zero_data on
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/RaceSound.h"
@@ -62,7 +65,6 @@ static bool InRect(float x, float z, const float *r) {
     return 1;
 }
 
-#pragma explicit_zero_data on
 #include "src/game/clDNBress_anim.inc"
 /* After the animation tables: second in .sdata2, behind kYIA_waterfall_Names.
  * The wind-up frame (by type) at which the breath sound starts at the joint. */
