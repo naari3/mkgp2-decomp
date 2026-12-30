@@ -1304,8 +1304,6 @@ public:
     clCSPartsExplain();
 };
 
-/* clACamera: the 3D scene that plays its camera animation. */
-
 /* The course demo page: six karts on the course under keyed camera
  * animations, with sprite tracks (CourseSprTrack), a lens flare and
  * confetti. */
@@ -1561,8 +1559,9 @@ public:
     float alpha;
 };
 
-/* the characters of the two demo karts */
-static const int kDemoKartCharas[2] = {6, 0};
+/* The characters of the explain page's two karts: Donkey Kong, whose
+ * marker locks on, and Mario. */
+static const int kDemoKartCharas[2] = {CHARA_DK, CHARA_MARIO};
 /* the logo quad's width and height */
 static const float kLogoSize[2] = {269.0f, 16.0f};
 
@@ -1612,7 +1611,7 @@ static inline void Demo_FadeInOut(float &fade, float &t, float in, float out) {
 
 /* The pulse of a caption's glow, 0 to 1. */
 static inline void Demo_Glow(float &glow, float t) {
-    glow = LUT_Sin12Bit(4.5f * t);
+    glow = LUT_SinDeg(4.5f * t);
     if (glow < 0.0f) {
         glow = -glow;
     }
@@ -2163,10 +2162,6 @@ void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, floa
     GXPosition2f32(x, y + h);
 }
 
-/* The menu input singleton (clTestMode.cpp keeps it). The unit sees it with its
- * inline destructors and emits weak tables for it, which the linker drops
- * (zero-filled in place, as in the target); the delete in the constructors
- * asks for them. */
 /* Draws the logo, from 117, 154 to 493, 258. */
 static inline void Logo_DrawQuad(GXTexObj *texObj) {
     GXLoadTexObj(texObj, GX_TEXMAP0);
@@ -3903,6 +3898,8 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
 unsigned char clCSPartsNamcam2::IsDone() {
     return state == STATE_DONE;
 }
+/* Original bug: no comma after "PLAYDEMO", so each name from SALES2 on is
+ * one off and NAMCAM2 (kind 14) reads the closing 0 (original_bugs.md). */
 extern const char *g_attractKindNames[15] = {
     "NINTENDO", "NAMCO", "SALES", "EXPLAIN", "RANKING", "TITLE", "TITLE_C", "NAMCAM", "PLAYDEMOSALES2", "NINTENDO_LOGO", "BNG_NAME", "NAMCO_LOGO", "BNG_LOGO", "NAMCAM2", 0,
 };
@@ -3970,6 +3967,10 @@ clCSSceneAttract::clCSSceneAttract() {
         StrPcb_GetInstance()->ResetCommandsZero(1);
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
+    /* The menu input singleton (clTestMode.cpp keeps it). Its delete here
+     * and in the other constructor makes the unit emit its inline
+     * destructors and weak tables, which the linker drops (zero-filled in
+     * place, as in the target). */
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         teSingleton<clMenuInput>::DeleteInstance();
     }
@@ -4234,7 +4235,7 @@ void clCSSceneAttract::Draw() {
         }
         SpriteHandle_DrawSingleLayer(0);
         if (g_attractStatusEntries[index].showCredits) {
-            float s = LUT_Sin12Bit(Saturate<float>(1.5f * bannerT, 0.0f, 180.0f));
+            float s = LUT_SinDeg(Saturate<float>(1.5f * bannerT, 0.0f, 180.0f));
             int n = PcbSync_CountJoinedPcbsAdvancedKarts();
             CreditMgr_DrawCoinCreditBanner(0, 0xFFFFFF00 | ((unsigned int)(255.0f * s) & 0xFF), n);
             if ((bannerT += 1.0f) >= 120.0f) {

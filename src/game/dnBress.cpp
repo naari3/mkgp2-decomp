@@ -216,7 +216,7 @@ clDNBress::clDNBress(HSD_JObj *) {
     fx = new clNormal3D("ef_dino_bress.dat", 1);
     if (fx) {
         fx->HideJObj(fx->GetRootJObj(), 4);
-        JObjTree_SetMObjBufferPreset(fx->GetRootJObj(), 1);
+        JObjTree_SetPEPreset(fx->GetRootJObj(), PE_PRESET_ADD);
         HSD_JObjSetFlags(fx->GetRootJObj(), JOBJ_BILLBOARD);
     }
     for (int i = 0; i < 20; i++) {

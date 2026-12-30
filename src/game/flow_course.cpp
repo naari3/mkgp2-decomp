@@ -388,7 +388,7 @@ clFlowCourse::~clFlowCourse() {
 
 static inline bool HasRole(const PcbLinkSlot *slot, int role) { return slot->hdr.bytes.head.role == role; }
 static inline RowLayout *PeerCourse(const PcbLinkSlot *slot, int *out) {
-    int selected = slot->info.round.round;
+    int selected = slot->info.course.track;
     *out = selected;
     return &g_courseRowLayouts[selected];
 }

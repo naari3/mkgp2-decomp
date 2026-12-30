@@ -134,8 +134,8 @@ struct RoundArrow {
     float rrot;
 };
 
-/* Cup panel resource per cup, by how far the cup is cleared (locked, unlocked,
- * completed). */
+/* The panel of each cup's challenge game: locked, open, cleared
+ * (ShowCupPanel). */
 extern const short kCupPanelResIds[8][3] = {
     { RES_ROUND_CHALLENGE_MR_LOCKED, RES_ROUND_CHALLENGE_MR_OPEN, RES_ROUND_CHALLENGE_MR_CLEARED }, /* CUP_MR */
     { RES_ROUND_CHALLENGE_DK_LOCKED, RES_ROUND_CHALLENGE_DK_OPEN, RES_ROUND_CHALLENGE_DK_CLEARED }, /* CUP_DK */
@@ -235,7 +235,8 @@ inline void clFlowRound::PickFirstRound(int base) {
     }
 }
 
-/* The cup's panel: closed, open for its last round, or completed. */
+/* The panel of the cup's challenge game: locked, open once the four rounds of
+ * this side are cleared, or cleared itself. */
 inline void clFlowRound::ShowCupPanel() {
     int level = 0;
     if (g_playerData.IsRoundCleared(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {

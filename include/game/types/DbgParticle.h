@@ -11,7 +11,7 @@ struct Particle {
     float x;
     float y;
     int id;
-    int type;
+    int layer; /* the sprite layer it is drawn in */
     unsigned char done;
     unsigned char pad11[3];
     AnimState anim;

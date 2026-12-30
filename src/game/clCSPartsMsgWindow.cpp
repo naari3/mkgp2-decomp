@@ -1,6 +1,6 @@
 /* clCSPartsMsgWindow (0x80141A6C..0x8014219C): the result screens' message
- * window (sprite 0x57F). It pops open, stays until the pedal, the item button
- * or 180 frames, and closes; a subclass draws the message in DrawMessage
+ * window (RES_MSG_WINDOW). It pops open, stays until the pedal, the item
+ * button or 180 frames, and closes; a subclass draws the message in DrawMessage
  * (clCSPartsAppearGhost). The unit emits the class's RTTI and vtable.
  * Deferred definitions are in reverse address order. px2/py2/sx2/sy2 are
  * animated but nothing draws with them. */

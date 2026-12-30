@@ -1143,10 +1143,10 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     if (currentState != KARTANIM_WIN && currentState != KARTANIM_LOSES && holdPose == HOLDPOSE_EMPTY)
         handPose = HANDPOSE_GOO;
     swayPhase += 98.67f;
-    float swayY = 0.2f * (sway * LUT_Sin12Bit(swayPhase));
+    float swayY = 0.2f * (sway * LUT_SinDeg(swayPhase));
     steering = swayY + engineRestY;
     HSD_JObjSetTranslateY(engine, steering);
-    swayY = 0.08f * (sway * LUT_Sin12Bit(swayPhase));
+    swayY = 0.08f * (sway * LUT_SinDeg(swayPhase));
     steering = swayY + bodyRestY;
     HSD_JObjSetTranslateY(body, steering);
     if (model && driver && tireFX) tireFX->AddSpin(spin);
@@ -1201,7 +1201,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     FollowShadow();
     if (barJoint) {
         bouncePhase += 10.0f;
-        double bounce = __fabs(4.5f * LUT_Sin12Bit(bouncePhase));
+        double bounce = __fabs(4.5f * LUT_SinDeg(bouncePhase));
         steering = (float)bounce;
         HSD_JObjSetRotationX(barJoint, DEG_TO_RAD_D(steering));
     }

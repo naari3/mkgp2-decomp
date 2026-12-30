@@ -84,8 +84,8 @@ struct WaveTex {
         for (int i = 0; i < count; i++) {
             dst = &output[i];
             src = &input[indices[i]];
-            GXDATA_SET_F32(&dst->u, ampU * LUT_CosineDeg(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
-            GXDATA_SET_F32(&dst->v, ampV * LUT_Sin12Bit(GXDATA_F32(&src->v) * fv + phaseV) + GXDATA_F32(&src->v));
+            GXDATA_SET_F32(&dst->u, ampU * LUT_CosDeg(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
+            GXDATA_SET_F32(&dst->v, ampV * LUT_SinDeg(GXDATA_F32(&src->v) * fv + phaseV) + GXDATA_F32(&src->v));
         }
     }
 };
@@ -100,7 +100,7 @@ static const char *sNightJoint = "MR_highway_kaimen_ni_joint";
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
 /* Needs the joint's first polygon object to have texture coordinates 0
- * (attribute 13) as two floats (count 1 = GX_TEX_ST, format 4 = GX_F32).
+ * (GX_VA_TEX0) as two floats (GX_TEX_ST, GX_F32).
  * Keeps each vertex's original UV index, renumbers the display list's
  * UV indices 0, 1, 2 and so on, and points a copy of the attribute list
  * at a UV array of its own (one entry per vertex) for UpdateUV to write.
@@ -116,11 +116,11 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     original = handle->verts;
     for (i = 0; (attr = original[i].attr) != 255; i++) {
         VtxDesc *a = &original[i];
-        if (attr == 13) {
-            if (a->count != 1) {
+        if (attr == GX_VA_TEX0) {
+            if (a->count != GX_TEX_ST) {
                 goto fail;
             }
-            if (a->format != GX_TF_RGB565) {
+            if (a->format != GX_F32) {
                 goto fail;
             }
             attrIndex = i;
@@ -204,7 +204,7 @@ clSea::clSea() {
         return;
     }
     model = new clNormal3D(name, 0);
-    JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
+    JObjTree_SetPEPreset(model->GetRootJObj(), PE_PRESET_ADD);
     wave = new WaveTex(model->ResolveJointByName(joint));
     wave->speedU = 1.0f;
     wave->speedV = 1.2f;

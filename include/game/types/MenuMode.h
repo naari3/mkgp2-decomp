@@ -8,7 +8,9 @@
  * includer declares operator new / delete. */
 struct MenuModeBase : clSceneInterface {
     virtual void _key();
-    int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
+    /* startAnim goes to g_lakituStartAnimDone, which nothing reads (the
+     * option does nothing); autoAccelerate only applies with role 0. */
+    int cup, longRound, variant, reverse, startAnim, timer, enemyMax, autoAccelerate;
     int role, itemChoiceMode, items[3], character, kart, mode, roundIndex, cc, timerOn;
     int jumpMode;
     int selection;
@@ -35,7 +37,7 @@ struct GameModeBase {
 struct MenuMode : GameModeBase {
     MenuMode();
     MenuModeBase *scene;
-    int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
+    int cup, longRound, variant, reverse, startAnim, timer, enemyMax, autoAccelerate;
     int role, itemChoiceMode, character, kart, menuId, mode, roundIndex, timerOn, selection;
     CreditHud *display;
 };

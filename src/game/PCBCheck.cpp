@@ -1049,7 +1049,7 @@ static void CountTrackVotes(PcbLinkSlot *peer, int *votes, int role)
     for (int i = 0; i < 16; ++i) votes[i] = 0;
     for (int i = 0; i < LINK_PCBS; ++i, ++peer)
         if (peer->hdr.bytes.head.role == role)
-            ++votes[peer->info.round.round];
+            ++votes[peer->info.course.track];
 }
 
 static void CountReverseVotes(PcbLinkSlot *peer, int *votes, int role)
@@ -1057,7 +1057,7 @@ static void CountReverseVotes(PcbLinkSlot *peer, int *votes, int role)
     for (int i = 0; i < 2; ++i) votes[i] = 0;
     for (int i = 0; i < LINK_PCBS; ++i, ++peer)
         if (peer->hdr.bytes.head.role == role)
-            ++votes[peer->info.round.reverse];
+            ++votes[peer->info.course.reverse];
 }
 
 static void SelectRoleCards(PcbLinkSlot *peer, CardRow *card,
@@ -1426,8 +1426,8 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.status.vsBonus = g_backupData.options.vsBonus;
     slot->info.display.screen = GetDisplayBufferIndex();
     slot->info.display.character = (unsigned char)g_characterId;
-    slot->info.round.round = g_courseSelection;
-    slot->info.round.reverse = (unsigned char)g_reverseRoundFlag;
+    slot->info.course.track = g_courseSelection;
+    slot->info.course.reverse = (unsigned char)g_reverseRoundFlag;
     slot->info.classes.bytes.mode = g_pcbSlotMode;
     slot->info.classes.bytes.cc = g_ccClass;
     slot->info.classes.bytes.allCleared = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);

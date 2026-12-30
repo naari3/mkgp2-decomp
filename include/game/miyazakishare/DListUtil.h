@@ -7,17 +7,20 @@
  * object's faces in world space.
  */
 
-void JObjTranslateDObjs(struct HSD_JObj *jobj, float x, float y);
+/* What JObjTree_SetPEPreset can set: added to the picture, no depth write. */
+enum PEPreset { PE_PRESET_ADD = 1 };
+
+void JObj_TranslateTObjs(struct HSD_JObj *jobj, float x, float y);
 void JObjTree_TranslateTObjs(struct HSD_JObj *jobj, float x, float y);
 void TObjTranslate(struct HSD_TObj *tobj, float x, float y);
-void JObjTree_SetMObjBufferPreset(struct HSD_JObj *jobj, int mode);
+void JObjTree_SetPEPreset(struct HSD_JObj *jobj, int preset); /* a PEPreset */
 void JObjTree_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char v);
 void MObj_SetRenderModeFlags(struct HSD_MObj *mobj, unsigned int flags);
 void MObj_SetAdjustColorAlpha(struct HSD_MObj *mobj, unsigned char alpha);
 void JObj_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char alpha);
 int MObjDefaultClass_Override(void);
 void MObjDefaultClass_Restore(void);
-void JObjTree_SetMObjBuffers(struct HSD_JObj *jobj, struct HSD_PEDesc *src);
+void JObjTree_SetPEDesc(struct HSD_JObj *jobj, struct HSD_PEDesc *src);
 
 struct HSD_JObj;
 struct HSD_MObj;
@@ -29,9 +32,9 @@ struct DListQuad;
 struct DListQuadInfo;
 struct SpecialFaceSource;
 
-/* Table trigonometry. */
-float LUT_Sin12Bit(float angle);
-float LUT_CosineDeg(float x);
+/* Table trigonometry: LUT_ takes degrees, Lookup radians. */
+float LUT_SinDeg(float angle);
+float LUT_CosDeg(float x);
 float LookupSin(float a);
 float LookupCos(float a);
 
@@ -40,10 +43,8 @@ void Curve_SinArcPoint(const struct Vec *start, const struct Vec *peak, const st
                        float t);
 void Curve_QuadBezier(struct Vec *p0, struct Vec *p1, struct Vec *p2, struct Vec *out, float t);
 
-/* JObj trees. */
-/* a buffer setting for JObjTree_SetMObjBuffers (miyazakishare.cpp's data) */
-extern struct HSD_PEDesc g_mobjBufferMode1;
-/* Sets render-mode flags on a material (miyazakishare.cpp). */
+/* The settings JObjTree_SetPEPreset gives for PE_PRESET_ADD. */
+extern struct HSD_PEDesc g_additivePEDesc;
 
 /* Bounds. JObjTree_GetBounds grows min / max (the caller zeroes them) by the
  * vertices of every visible joint of the tree, in world space; 0 without a

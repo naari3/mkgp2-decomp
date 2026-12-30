@@ -21,7 +21,6 @@
 #include "game/SafeDelete.h"
 #include <dolphin/gx/GXManage.h>
 
-/* game/clCSSceneCourceAdj.cpp, the debug course / course map alignment viewer. */
 /* One course of the viewer: its model and scale, and the course map sprite
  * drawn over it (sprite id, scale, angle in degrees). The viewer never reads
  * unused10; by its values it is an offset (x, z) and a scale (x, z). */

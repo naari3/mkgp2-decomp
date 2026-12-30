@@ -931,7 +931,7 @@ inline void clMapEffectKP::Update() {
         if (fragPhase >= 360.0f) {
             fragPhase = 0.0f;
         }
-        float s = LUT_Sin12Bit(fragPhase);
+        float s = LUT_SinDeg(fragPhase);
         float sx = 1.0f - 0.2f * (s < 0.0f ? -s : s);
         HSD_JObj *p = fragJoint;
         for (HSD_JObj *j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
@@ -1130,7 +1130,7 @@ inline clMoveTex::~clMoveTex() {
 inline void clMoveTex::Update() {
     for (int i = 0; i < count; i++) {
         if (joints[i]) {
-            JObjTranslateDObjs(joints[i], table[i].u, table[i].v);
+            JObj_TranslateTObjs(joints[i], table[i].u, table[i].v);
         }
     }
 }

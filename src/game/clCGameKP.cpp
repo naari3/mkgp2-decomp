@@ -1273,7 +1273,7 @@ inline void clCGameKP::TickLaneChange(Vec &pos) {
         laneT += 1.0f;
         if (laneT < 15.0f) {
             yaw = s_laneYaw[lane] + laneT * (s_laneYaw[laneTarget] - s_laneYaw[lane]) / 15.0f;
-            pos.y += 5.0f * LUT_Sin12Bit(12.0f * laneT);
+            pos.y += 5.0f * LUT_SinDeg(12.0f * laneT);
         } else {
             yaw = s_laneYaw[laneTarget];
         }
@@ -1291,7 +1291,7 @@ inline void clCGameKP::TickHop(Vec &pos) {
     if (jumpT >= 0.0f && demoMode == 0) {
         jumpT += 1.0f;
         if (jumpT < 30.0f) {
-            pos.y += 10.0f * LUT_Sin12Bit(6.0f * jumpT);
+            pos.y += 10.0f * LUT_SinDeg(6.0f * jumpT);
         }
         if (jumpT == 30.0f) {
             LandKart(0.5f);

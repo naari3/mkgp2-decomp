@@ -25,12 +25,12 @@ public:
     void Update();
     Matrix44 *GetMatrix();
     unsigned char IsItemLocked();
-    unsigned char IsNoSpin();
+    unsigned char IsNoJump();
     float GetYawBias();
     inline float Weave(float limit, float step); /* the next yaw of a run from side to side */
     float GetTurnStep();
     float GetSpeedFactor();
-    unsigned char ShouldSpin();
+    unsigned char ShouldJump();
     void QueueItemReaction(int id);
     void ApplyDriveType(int item);
 
@@ -40,12 +40,12 @@ public:
     int remaining;
     int direction;
     unsigned char itemLocked;
-    unsigned char noSpin;    /* drive type 9: the run code may not start a spin */
+    unsigned char noJump;    /* drive type 9: the run code may not start a jump */
     float yawBias;
     float turnStep;
     float speedFactor;
     float phase;
-    unsigned char spin;      /* ShouldSpin; set by drive type 12 */
+    unsigned char jump;      /* ShouldJump; set by drive type 12 */
     unsigned char pad29[7];
     Matrix44 mtx;
     std::deque<DriveStep> queue;

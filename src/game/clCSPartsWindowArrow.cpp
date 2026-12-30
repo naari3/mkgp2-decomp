@@ -1,7 +1,7 @@
 /* clCSPartsWindowArrow: .text 0x80146160..0x8014640C. The arrow that
  * slides out of a window to point right or left (clCSPartsYNWindow, the
- * accolade screen): sprite 0x8CD with four animations, the right and the
- * left slide, each also in a copy that starts 10 frames late.
+ * accolade screen): RES_CEREMONY_ARROW with four animations, the right and
+ * the left slide, each also in a copy that starts 10 frames late.
  * Canonical clCSParts base, compiler-emitted vtable and RTTI, with the
  * model descriptor pool preserved. Deferred definitions are in reverse
  * address order, so the arrow's track helpers (0x80146160..0x801461B0)

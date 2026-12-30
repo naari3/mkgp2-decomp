@@ -100,8 +100,9 @@ inline void clKPThunder::ApplyTransform(HSD_JObj *j) {
 }
 
 /* Draws each strike in view at its point: two of the four bolt joints
- * (picked by the point's index) fade out after 5 and 10 frames, and the
- * volcano glow follows the brighter one. */
+ * (picked by the point's index), the second shown from frame 6, fading
+ * out over 60 frames from frame 5 and 10; the volcano glow follows the
+ * brighter one. */
 void clKPThunder::Draw() {
     if (thunder == 0 || volcano == 0) {
         return;

@@ -1,4 +1,5 @@
-/* NokoNoko (the walking Koopa course objects): update, draw and init,
+/* NokoNoko, the Koopa Troopas of the DK STAGE challenge (clCGameDK) that
+ * the player knocks over by driving into them: update, draw and init,
  * 0x80187D2C..0x801891C4. One TU: the pieces share one float pool.
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
@@ -94,9 +95,6 @@ const char *g_nokoNokoAnimFiles[5] = {
 /* .sdata */
 float g_nokoNokoSpeedScale = 1.0f;
 
-/* Walks / turns / falls one NokoNoko, makes it turn back on contact with
- * another NokoNoko, the player or a wall, and keeps it on the ground. */
-
 /* in reverse: .sbss definitions are emitted last first */
 NokoNoko *g_nokonokoHead;
 int g_nokonokoRandIndex;
@@ -189,7 +187,8 @@ void NokoNoko_Init(float value) {
 }
 
 /* Frees every NokoNoko and the four models when enabled, then clears the
- * state and seeds the random table index from the clock (seconds mod 64). */
+ * list, turns NokoNoko off and seeds the random table index from the
+ * clock (seconds mod 64). */
 void NokoNoko_Shutdown(void) {
     if (g_nokonokoEnable) {
         while (g_nokonokoHead != 0) {
@@ -366,8 +365,10 @@ inline void NokoNoko::StartStep() {
 }
 
 /* The constructor (0x801884E8): places a NokoNoko at `pos`, picks its
- * kind from the shared random table and faces it along the nearest path
- * segment. */
+ * kind from the shared random table and turns it to face the nearest path
+ * segment. Original bug: the search measures kNokoNokoPath[0] every time
+ * (no index), so the segment is always point 0 to 1 and the Koopa faces the
+ * line through them (docs/notes/original_bugs.md). */
 NokoNoko::NokoNoko(Vec *pos) {
     Vec d;
     Vec rel;

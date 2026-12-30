@@ -122,6 +122,8 @@ last section.
 | `Item_KannsyakuDama_PieceTick` | Item_KannsyakuDama.cpp | Throws five firecrackers with the first five of seven bends made for an even spread (12, 8, 4, 0, -4, -8, -12 degrees), so they lean to one side. | asm |
 | The fruit ship of the Mario cup short and long courses (`sPathPoints_MRA_fruitsship_A`) | mapobject/mapobject.cpp | Point 13 of its closed path is point 4 again, (980, -330, -50), between (1390, -2270) and (1810, -2370): once a round the ship swings out toward the far end of its loop and back. | asm |
 | `g_popupTextEn` | clMnPopupText.cpp | Typing slips in the English texts: "GStart game with out ", "Game start with out"; `g_charNameTextEn` has "DONKY KONG". | asm |
+| `NokoNoko::NokoNoko` | nokonoko/NokoNoko.cpp | The search for the nearest point of `kNokoNokoPath` measures point 0 every time (no index), so it always picks point 0 and the segment to point 1: every Koopa starts facing the line through those two points (x near 0) instead of along the path near it. The path is used for nothing else. | asm |
+| `g_attractKindNames` (`clCSSceneAttract_DebugPrint`) | clCSSceneAttract.cpp | A missing comma joins "PLAYDEMO" and "SALES2" into one string, so the debug overlay (from the clMiyazaki debug menu) names every kind from SALES2 on one off, and NAMCAM2, which the attract loop uses, gets the terminating null pointer for its `%s`. | asm |
 
 ## Reads and writes outside an array
 

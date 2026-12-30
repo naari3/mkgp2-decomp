@@ -93,7 +93,7 @@ public:
     virtual void Draw();
     virtual ~clEzTop();
     clEzTopInterface *scene;
-    int cup, longRound, variant, reverse, startAnim, timer, enemyMax, randomItem;
+    int cup, longRound, variant, reverse, startAnim, timer, enemyMax, autoAccelerate;
     int role, itemChoiceMode, character, kart, menuId, mode, roundIndex, timerOn, enemyLevel;
     CreditHud *display;
 };
@@ -114,15 +114,16 @@ clJobRunner *clEzTop_Create() {
 }
 
 /* Hands the settings chosen on the debug top screen to the race: course,
- * character and CPU slots, items, mode, round, timer, kart and the CPU
- * strength (enemyLevel 0, 1, 2 = lap bonus set 1, 0, 2). */
+ * character and CPU slots, items, mode, round, timer, kart, the CPU
+ * strength (enemyLevel 0, 1, 2 = lap bonus set 1, 0, 2) and, with role 0,
+ * auto-accelerate. */
 clEzTop::~clEzTop() {
     delete display;
     SetTimerModeEnabled(timer);
     SetCourseParams(cup, longRound, variant, reverse);
     int slot = RaceSlot_FillRandomCpus(0, character, enemyMax);
     g_lakituStartAnimDone = startAnim != 0;
-    g_autoAccelerate = role == 0 ? randomItem != 0 : false;
+    g_autoAccelerate = role == 0 ? autoAccelerate != 0 : false;
     RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
     g_characterId = (CharacterId)character;
     signed char firstItem = g_ezTopDefaultItems[0];
@@ -175,7 +176,7 @@ int clEzTop::Update() {
             character = scene->character;
             enemyMax = scene->enemyMax;
             startAnim = scene->startAnim;
-            randomItem = scene->randomItem;
+            autoAccelerate = scene->autoAccelerate;
             role = scene->role;
             itemChoiceMode = scene->itemChoiceMode;
             for (int i = 0; i < 3; i++) {
@@ -215,7 +216,7 @@ clEzTop::clEzTop() {
     variant = 0;
     reverse = 0;
     startAnim = 1;
-    randomItem = 0;
+    autoAccelerate = 0;
     role = g_localPcbRole;
     timer = 1;
     enemyMax = 5;
@@ -256,7 +257,7 @@ clEzTop::clEzTop() {
         scene->character = character;
         scene->enemyMax = enemyMax;
         scene->startAnim = startAnim;
-        scene->randomItem = randomItem;
+        scene->autoAccelerate = autoAccelerate;
         scene->role = role;
         scene->itemChoiceMode = itemChoiceMode;
         for (int i = 0; i < 3; i++) {
@@ -273,7 +274,7 @@ clEzTopInterface::clEzTopInterface() {
     variant = 0;
     reverse = 0;
     startAnim = 1;
-    randomItem = 0;
+    autoAccelerate = 0;
     role = g_localPcbRole;
     timer = 1;
     enemyMax = 5;

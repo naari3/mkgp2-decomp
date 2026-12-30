@@ -78,10 +78,10 @@ enum EnemyDriveType {
     DRIVE_VEER_40 = 6,
     DRIVE_WEAVE_KEEP = 7,   /* a weave that keeps the current direction */
     DRIVE_ITEM_LOCK = 8,    /* DriveBehavior::IsItemLocked */
-    DRIVE_NO_SPIN = 9,      /* DriveBehavior::IsNoSpin */
+    DRIVE_NO_JUMP = 9,      /* DriveBehavior::IsNoJump */
     DRIVE_SHRINK = 10,      /* the posture matrix scaled to 0.75 */
     DRIVE_SQUASH = 11,      /* the posture matrix squashed and stretched in turn */
-    DRIVE_SPIN = 12         /* DriveBehavior::ShouldSpin */
+    DRIVE_JUMP = 12         /* DriveBehavior::ShouldJump */
 };
 
 #endif /* GAME_ENEMYITEMTABLE_H */

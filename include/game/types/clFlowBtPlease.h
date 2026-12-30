@@ -12,8 +12,8 @@ struct LObjList;
 
 /* The battle "please wait" flow scene (game/clFlowBtPlease.cpp): its rows
  * are kept in a std::list of menu nodes, like clFlowGpPlease's. */
-typedef std::list<nsMenuUtil::clMenuNode *> RankingFlowList;
-typedef RankingFlowList::iterator RankingFlowIter;
+typedef std::list<nsMenuUtil::clMenuNode *> PlateMenuList;
+typedef PlateMenuList::iterator PlateMenuIter;
 
 class clFlowBtPlease : public clFlowProcess {
 public:
@@ -22,7 +22,7 @@ public:
     virtual int Update();
     virtual void Draw();
     int state;
-    RankingFlowList list;
+    PlateMenuList list;
     nsFlowBtPlease::clPlayerPlate *players[4];
     clCamera *world;
     LObjList *lights;

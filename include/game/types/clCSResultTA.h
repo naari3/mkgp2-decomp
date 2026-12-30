@@ -8,18 +8,19 @@ struct clCSPartsResultStage;
 struct clCSPartsAppearGhost;
 struct SpritePairOwner;
 
-/* The time attack result board: the race time and the rank it took
- * (clCSResultTA.cpp). */
+/* The time attack result board: the race time over the cup banner
+ * (clCSResultTA.cpp). The rank the time took in the records is read but
+ * used only in steps never reached. */
 class clCSResultTA : public clCTaskInterface {
 public:
-    /* Update's steps: the rank board, its fade out, the ghost notice, the
+    /* Update's steps: the time board, its fade out, the ghost notice, the
      * record banner (in, then out), the wait for a button, done. Only the
-     * first is ever set before WAIT and DONE: the rank board goes straight
+     * first is ever set before WAIT and DONE: the time board goes straight
      * to WAIT, so the fade out, the ghost notice and the record banner
      * (and the record store in RECORD_IN) are never reached. */
     enum State {
-        STATE_RANK = 0,
-        STATE_RANK_FADE_OUT = 1,
+        STATE_TIME = 0,
+        STATE_TIME_FADE_OUT = 1,
         STATE_GHOST = 2,
         STATE_RECORD_IN = 3,   /* stores the record entry and its title */
         STATE_RECORD_OUT = 4,
@@ -49,7 +50,7 @@ public:
     virtual ~clCSResultTA();
     virtual void Finish() { delete this; }
     virtual void run();
-    void DrawRank(float alpha);
+    void DrawTimeBoard(float alpha);
 };
 
 #endif

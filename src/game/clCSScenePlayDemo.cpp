@@ -5,8 +5,9 @@
 #include "game/clDrawManager.h"
 #include "game/types/InputManager.h"
 #include "game/DrawManagerFrame.h"
-/* clCSScenePlayDemo: the attract play demo, a one-kart DemoRace that replays
- * recorded inputs (types/DemoRace.h). */
+/* clCSScenePlayDemo: the attract play demo, a DemoRace in which the demo's
+ * character, among five computer karts, replays recorded inputs
+ * (types/DemoRace.h). */
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"

@@ -1,10 +1,10 @@
 /*
  * 0x8014388C..0x80143F8C: clCSParts (the model-chain result part, its
  * forwarding virtuals and dtor) and clCSPartsResultRank, the rank badge on
- * the result screen. clCSPartsResultRank_Preload preloads the resources the badge can use.
- * Built with deferred inlining, so functions are emitted in reverse order,
- * and with -sym on: clCSParts's members are in the class body
- * and go to CSParts.h's .text after this file's.
+ * the result screen. clCSPartsResultRank_Preload preloads the resources the
+ * badge can use. Built with deferred inlining, so functions are emitted in
+ * reverse order, and with -sym on: clCSParts's members are in the class
+ * body and go to CSParts.h's .text after this file's.
  */
 #include "game/DegToRad.h"
 #include "game/GameIds.h"
@@ -124,8 +124,7 @@ static const CSAnimKey sEffectKeys3[11] = {
     { CSANIM_GOTO, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }
 };
 
-/* The badges for 2nd to 6th place. */
-/* the big 2nd .. 6th */
+/* The big badges for 2nd to 6th place. */
 static const int sRankSpriteIds[5] = {RES_RESULT_PLACE_2ND, RES_RESULT_PLACE_2ND + 2, RES_RESULT_PLACE_2ND + 4,
                                      RES_RESULT_PLACE_2ND + 6, RES_RESULT_PLACE_2ND + 8};
 

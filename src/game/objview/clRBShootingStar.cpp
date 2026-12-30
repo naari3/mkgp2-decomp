@@ -130,8 +130,8 @@ inline void clRBShootingStar::InitializeMatrix(clCamera *scene, int index) {
     delay = (int)(30.0f + 30.0f * NextRand48(variationIndex));
 }
 
-/* Ages the shooting stars (89 frames each); from frame 20 each drops a
- * sparkle at the next of its 12 trail points every second frame. */
+/* Ages the shooting stars (89 frames each); from frame 20 to 43 each drops
+ * a sparkle every frame, two at each of its 12 trail points in turn. */
 inline void clRBShootingStar::UpdateMatrices(int &i) {
     unsigned int point;
     ShootingStar *p;

@@ -42,8 +42,6 @@ class clRankLog;
 
 }
 
-/* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
-
 /* .rodata 0x80361D60..0x80361ED0 is owned by this TU. */
 extern "C" {
 extern const short g_taRankingColumnNodes[38] = {
@@ -180,11 +178,12 @@ void clCSPartsTARanking::AdjustColumns()
 }
 
 /* Builds the board once: for each of the ten records its place
- * (0x1CDE + row), character icon, five name glyphs, title (22 glyphs,
- * blank when card play is off) and time digits (0x1CE8 + digit), 36 apart
- * from y 90 and starting off screen to the right; then the course banner,
- * the highlight bar on the newest record (0x1CF4), the button sprite and
- * the "skip" caption, and places the reverse mark. */
+ * (RES_TARANK_PLACE_1ST + row), character icon, five name glyphs, title (22
+ * glyphs, blank when card play is off) and time digits (RES_TARANK_DIGIT_0
+ * + digit), 36 apart from y 90 and starting off screen to the right; then
+ * the course banner, the highlight bar on the newest record
+ * (RES_TARANK_HIGHLIGHT), the pedal sprite and the "skip" caption, and
+ * places the reverse mark. */
 void clCSPartsTARanking::Show() {
     float time;
     TaEntry *entry;

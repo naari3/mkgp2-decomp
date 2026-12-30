@@ -99,7 +99,7 @@ struct clCSPartsGetTitle : clCTaskInterface {
     float timer;
     unsigned char flag;
     float timer2;
-    float scale;
+    float countdown;  /* seconds left to answer (TimerDisp), -1 when not shown */
     int resource;
     unsigned char hasTitle;
     bool titleChanged;

@@ -5,10 +5,11 @@
 #include "game/types/Vec.h"
 
 /* One Cheep Cheep of clMRPukupuku (three of them): where it is along its
- * arc, its pitch (bob), turn and roll, and its timer. */
+ * arc and how far along it (t, 0..1), its pitch, turn and roll (always 0),
+ * and the frames left under water. */
 struct PukupukuPlacement {
     Vec pos;
-    float bob, yaw, roll, t;
+    float pitch, yaw, roll, t;
     int timer;
 };
 

@@ -80,8 +80,7 @@ static void WriteField(int field, unsigned char value) {
     WriteBits(g_taPasswordFieldStart[field], g_taPasswordFieldBits[field], value);
 }
 
-/* The password's check digit: its 4-bit groups summed and folded to 4 bits.
- * */
+/* The password's check digit: its 4-bit groups summed and folded to 4 bits. */
 static unsigned char PackedChecksum(void) {
     unsigned int sum = 0;
     for (int i = 0; i < 128; i += 4) {
@@ -131,8 +130,7 @@ static void ShufflePacked(int schedule) {
  * thousandths), the 17-bit coin count and the title into the fields of
  * g_taPasswordBits. Fields 25-29 look meant as filler from the clock, but
  * the masked values lose their set bits in the 0-2 bit fields, so they are
- * always 0. It then
- * shuffles the 5-bit groups by one of six swap lists, rotates groups 1-23
+ * always 0. It then shuffles the 5-bit groups by one of six swap lists, rotates groups 1-23
  * by 0-4 bits (both picked from the clock and stored in fields 24 and 23),
  * writes a 4-bit checksum into the first and last two bits, and turns the
  * groups into text (g_taPasswordText; also g_taPasswordSavedText when

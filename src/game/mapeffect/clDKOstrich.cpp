@@ -120,7 +120,7 @@ void clDKOstrich::Update() {
         case Ostrich::STATE_RUN:
             m->frame += 1.0f;
             if (m->frame > 25.0f) {
-                float t = 1.0f - LUT_CosineDeg(90.0f * ((m->frame - 25.0f) / 155.0f));
+                float t = 1.0f - LUT_CosDeg(90.0f * ((m->frame - 25.0f) / 155.0f));
                 m->pos.x = Lerp(d->start.x, d->end.x, t);
                 m->pos.y = Lerp(d->start.y, d->end.y, t);
                 m->pos.z = Lerp(d->start.z, d->end.z, t);

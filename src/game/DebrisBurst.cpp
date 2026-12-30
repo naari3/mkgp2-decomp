@@ -123,9 +123,9 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
                     groups[g].items[i].alive = 1;
                     float angle = 360.0f * Rand();
                     float speed = 5.0f * Rand();
-                    groups[g].items[i].vel.x = speed * LUT_Sin12Bit(angle);
-                    groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * Rand());
-                    groups[g].items[i].vel.z = speed * LUT_CosineDeg(angle);
+                    groups[g].items[i].vel.x = speed * LUT_SinDeg(angle);
+                    groups[g].items[i].vel.y = speed * LUT_SinDeg(90.0f * Rand());
+                    groups[g].items[i].vel.z = speed * LUT_CosDeg(angle);
                 }
                 groups[g].broken = 1;
                 return g;

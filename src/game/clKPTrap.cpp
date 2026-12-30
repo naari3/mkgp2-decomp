@@ -195,9 +195,9 @@ void clKPTrap::Update() {
             e->t += 0.05f;
             if (e->t < 1.0f) {
                 if (e->t <= 0.75f) {
-                    e->scale = 1.5f * LUT_Sin12Bit(120.0f * e->t);
+                    e->scale = 1.5f * LUT_SinDeg(120.0f * e->t);
                 } else {
-                    e->scale = 0.5f * LUT_Sin12Bit(360.0f * (e->t - 0.75f) + 90.0f) + 1.0f;
+                    e->scale = 0.5f * LUT_SinDeg(360.0f * (e->t - 0.75f) + 90.0f) + 1.0f;
                 }
             } else {
                 e->state = GROW_UP;

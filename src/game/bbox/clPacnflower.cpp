@@ -1,8 +1,10 @@
 /* clPacnflower (0x8018A32C..0x8018A8D4): the Piranha Plant ("pakkun")
- * props by the road: two of MRA_pacnflower.dat on the Mario cup's course,
- * five of DKA_pacn.dat on the DK cup's. A kart within 300 units makes one
- * snap (its animation jumps to frame 45, and sound 41 plays at the loudest
- * of the props set off that frame); sound 40 loops at the nearest one. */
+ * props by the road: two of MRA_pacnflower.dat on the Mario cup's long
+ * round, five of DKA_pacn.dat on the DK cup's short round. A kart within
+ * 300 units makes one snap, and another each time it ends while a kart is
+ * still that near (its animation jumps to frame 45, and
+ * SE_PACNFLOWER_BITE plays at the loudest of the props set off that frame);
+ * SE_PACNFLOWER_LOOP loops at the nearest one. */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/clPacnflower.h"
@@ -37,8 +39,8 @@ extern "C" const Vec sPacnPos[5] = {
 };
 extern "C" const float sPacnRot[5] = {0.6200003f, 0.069999926f, -0.6099996f, 2.8231854f, -2.219989f};
 
-/* The Pac-Man props by the road (MRA_pacnflower.dat on MR, DKA_pacn.dat on
- * DK), each with its own animation frame. */
+/* The Piranha Plants by the road (MRA_pacnflower.dat on MR, DKA_pacn.dat on
+ * DK), each with its own animation frame; none on other cups. */
 clPacnflower::clPacnflower() {
     DebugPrintf(" CreateMapEffect : clPacnflower\n");
     model = 0;
@@ -66,7 +68,7 @@ clPacnflower::clPacnflower() {
         radius = 90.0f;
         yoff = 45.0f;
         break;
-    case CUP_WC: /* no sound props on this course */
+    case CUP_WC: /* none */
         break;
     }
     if (!resource || !pos || !rot || count == 0) {
@@ -91,11 +93,11 @@ clPacnflower::~clPacnflower() {
     DebugPrintf(" DeleteMapEffect : clPacnflower\n");
 }
 
-/* Keeps sound 40 looping at the nearest prop. Each prop loops its idle
- * frames 0-44; a kart within 300 units of an idle one starts its snap at
- * frame 45, which runs to 90 and returns to idle. Sound 41 plays once for
- * the props that snapped this frame, with the volume, pan and surround of
- * the loudest of them. */
+/* Keeps SE_PACNFLOWER_LOOP looping at the nearest prop. Each prop loops
+ * its idle frames 0-44; a kart within 300 units of an idle one starts its
+ * snap at frame 45, which runs to 90 and returns to idle.
+ * SE_PACNFLOWER_BITE plays once for the props that snapped this frame,
+ * with the volume, pan and surround of the loudest of them. */
 void clPacnflower::Update() {
     if (count == 0) {
         return;

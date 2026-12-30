@@ -35,7 +35,7 @@ struct KartMovement {
     /* +0x000 */ int kartSlot;
     /* +0x004 */ const KartParamSet *config;
     /* +0x008 */ SpeedCurve speedCurve;
-    /* +0x02C */ float wallDamping;
+    /* +0x02C */ float wallDamping;  /* velocity factor on a front wall hit; 1 while the VS catch-up (car_BoostVisualBlend.inc) is on */
     /* +0x030 */ unsigned char reverseSteer; /* SetReverse writes it with reverse */
     /* +0x034 */ float unused34;   /* never used */
     /* +0x038 */ float gripLimit;    /* config->gripLimit: the force limit before the kart slides */
@@ -69,9 +69,9 @@ struct KartMovement {
     /* +0x1F8 */ Vec3c impulse;
     /* +0x204 */ Matrix44 unused204; /* set to identity in Init, never read */
     /* +0x244 */ unsigned char hit;  /* set on a collision (KartMovement.cpp), read and cleared by the hit check */
-    /* +0x245 */ unsigned char frontHit;
-    /* +0x246 */ unsigned char rearHit;
-    /* +0x248 */ int hitTimer;
+    /* +0x245 */ unsigned char frontHit;  /* a front corner hit a wall (CollisionUpdate); nothing reads it */
+    /* +0x246 */ unsigned char rearHit;  /* a rear corner hit a wall; nothing reads it */
+    /* +0x248 */ int hitTimer;  /* 15 frames after a front wall hit; the velocity is damped only when it is 0 */
     /* +0x24C */ float unused24C;  /* set to 1 in Init, never read */
     /* +0x250 */ float unused250;  /* cleared in Init, never read */
     /* +0x254 */ unsigned char wheelGrounded[4]; /* KartMovement::UpdateGroundContact: 0 when a wheel is past its suspension limit (off the ground) */
@@ -100,10 +100,10 @@ struct KartMovement {
     /* +0x2F8 */ float gripScale;
     /* +0x2FC */ unsigned char jumpBoost; /* car.cpp sets it when landed goes to 1 with the boost armed and clears it on a hit; PhysicsStep then adds config->boostExtraSpeed */
     /* +0x2FD */ unsigned char spareBoost; /* never set: PhysicsStep tests it beside jumpBoost */
-    /* +0x2FE */ unsigned char atTargetSpeed;
-    /* +0x300 */ float scale;
+    /* +0x2FE */ unsigned char atTargetSpeed;  /* nothing reads it */
+    /* +0x300 */ float scale;  /* scales the collision box; 1.5 under ITEM_KYODAIKA_KINOKO (car_ItemEffectTable.inc), never reset */
     /* +0x304 */ Vec3c wallPoint;  /* where Terrain_RaycastWall hit (CollisionUpdate); car.cpp reads it for the hit sound */
-    /* +0x310 */ Vec3c positionOffset;
+    /* +0x310 */ Vec3c positionOffset;  /* a push car.cpp sets; added to the position each step until the ground update clears it */
     /* +0x31C */ unsigned char unused31C; /* never used */
     /* +0x320 */ KartAudioChannel *audioChannel;
     /* No copy constructor of its own: clCGameDN's jump-distance mode copies

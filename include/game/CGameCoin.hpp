@@ -69,9 +69,9 @@ inline bool CoinShotTrail::Spawn(float turn, float height) {
         return false;
     }
     age = 0;
-    pos.x = 5.0f * LUT_Sin12Bit(360.0f * turn);
+    pos.x = 5.0f * LUT_SinDeg(360.0f * turn);
     pos.y = 10.0f * height;
-    pos.z = 5.0f * LUT_CosineDeg(360.0f * turn);
+    pos.z = 5.0f * LUT_CosDeg(360.0f * turn);
     return true;
 }
 

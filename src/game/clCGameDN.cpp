@@ -468,9 +468,9 @@ void LandingGrid::Update() {
                         if (rising[i].sparks[j].age < 0) {
                             rising[i].sparks[j].age = 0;
                             rising[i].sparks[j].x =
-                                10.0f * LUT_Sin12Bit(360.0f * g_randTable64[sparkRnd]) + rising[i].x;
+                                10.0f * LUT_SinDeg(360.0f * g_randTable64[sparkRnd]) + rising[i].x;
                             rising[i].sparks[j].y =
-                                5.0f * LUT_Sin12Bit(360.0f * g_randTable64[sparkRnd]) + rising[i].y;
+                                5.0f * LUT_SinDeg(360.0f * g_randTable64[sparkRnd]) + rising[i].y;
                             StepRand64(sparkRnd);
                             break;
                         }
