@@ -58,17 +58,17 @@ static inline float QuadCross(float edgeX, float posZ, float edgeZ, float posX) 
     return edgeX * posZ - edgeZ * posX;
 }
 
-static inline unsigned char InQuad(const float *q, const Vec *p) {
+static inline unsigned char InQuad(const float (*q)[2], const Vec *p) {
     float z0, x3, z3, x2, z2, pz, px, x1, z1, x0;
-    x0 = q[0]; px = p->x; z0 = q[1]; z1 = q[3]; x1 = q[2]; pz = p->z;
+    x0 = q[0][0]; px = p->x; z0 = q[0][1]; z1 = q[1][1]; x1 = q[1][0]; pz = p->z;
     if ((QuadCross(x1 - x0, pz - z0, z1 - z0, px - x0) <= 0.0f) == 0) {
         return 0;
     }
-    z2 = q[5]; x2 = q[4];
+    z2 = q[2][1]; x2 = q[2][0];
     if ((QuadCross(x2 - x1, pz - z1, z2 - z1, px - x1) <= 0.0f) == 0) {
         return 0;
     }
-    z3 = q[7]; x3 = q[6];
+    z3 = q[3][1]; x3 = q[3][0];
     if ((QuadCross(x3 - x2, pz - z2, z3 - z2, px - x2) <= 0.0f) == 0) {
         return 0;
     }

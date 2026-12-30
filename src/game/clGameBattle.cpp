@@ -138,7 +138,7 @@ clGameBattle::clGameBattle()
     g_btUnreadFlag = 0;
 }
 
-extern unsigned char g_vsRandSeed[CAR_SLOTS];
+extern int g_vsRandSeed;
 extern int g_vsKartSlot, g_vsSyncPhase;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[CAR_SLOTS], g_roundItemChoices[3];
@@ -157,7 +157,7 @@ void VSMode_Init(void* self_)
 {
     clGameBattle* self = (clGameBattle*)self_;
     ProcessSystemTick("start battle load!");
-    HSD_RandSeedPtr = (int *)g_vsRandSeed;
+    HSD_RandSeedPtr = &g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     g_battleLoadDone = 0;
     SetResourceLoadingFlag(0);
@@ -461,8 +461,8 @@ extern int g_vsNoInputFrames;
 /* both sides seed their random streams from the byte the host sent */
 static void VsSeedRandom(void)
 {
-    memset(g_vsRandSeed, 0, 4);
-    HSD_RandSeedPtr = (int *)g_vsRandSeed;
+    memset(&g_vsRandSeed, 0, sizeof(g_vsRandSeed));
+    HSD_RandSeedPtr = &g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     Rand_SetSeedDebug(SyncSlot_GetRecv()->randomSeed);
     g_tamagoPickCursor = SyncSlot_GetRecv()->randomSeed;
@@ -999,7 +999,7 @@ int clGameBattle::Update()
 /* The unit's small zero data, in address order. */
 unsigned char g_vsFirstFrameDone;
 int g_vsKartSlot;
-unsigned char g_vsRandSeed[CAR_SLOTS];
+int g_vsRandSeed;
 PathManager *g_vsPathManager;
 HSD_LObj *g_vsShadowLight;
 int g_vsSyncPhase;

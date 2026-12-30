@@ -2943,8 +2943,8 @@ inline void clCSPartsSales::Release() {
     delete this;
 }
 
-/* two frame clear colours, RGB */
-static const unsigned char kClearColors[8] = {0, 0, 0, 255, 255, 255, 0, 0};
+/* The two frame clear colours, RGB: black and white. */
+static const unsigned char kClearColors[2][3] = {{0, 0, 0}, {255, 255, 255}};
 static const CourseModeInfo g_salesPages[SALES_CUTS] = {
     {1, -1, 0, 0, 0, 0, "cut0"},
     {120, ATTRACT_CUT1, 1, 0, 0, 0, "cut1"},
@@ -3226,8 +3226,9 @@ void clCSPartsSales2::Update() {
             return;
         }
     }
-    int k = g_salesPages[mode].clearColor * 3;
-    Frame_SetClearColor(kClearColors[k], kClearColors[k + 1], kClearColors[k + 2], 0);
+    Frame_SetClearColor(kClearColors[g_salesPages[mode].clearColor][0],
+                        kClearColors[g_salesPages[mode].clearColor][1],
+                        kClearColors[g_salesPages[mode].clearColor][2], 0);
     int next = mode + 1;
     if (next < SALES_CUTS && g_salesPages[mode].time - 15 <= timer) {
         LoadModeModel(next);

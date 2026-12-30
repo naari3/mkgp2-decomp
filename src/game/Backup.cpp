@@ -61,7 +61,9 @@ int g_taLastInsertedRank; /* last inserted rank */
 const wchar *g_defaultHiScoreNames[9] = {
     W_MARIO, W_MARIO, W_DK, W_WARIO, W_PAC, W_KING, W_PEACH, W_PEACH, W_PEACH
 };
-static const int sDefaultHiScoreKarts[9] = { 0, 0, 6, 2, 8, 4, 3, 3, 3 };
+static const int sDefaultHiScoreKarts[9] = {
+    CHARA_MARIO, CHARA_MARIO, CHARA_DK, CHARA_WARIO, CHARA_PACMAN, CHARA_BOWSER, CHARA_PEACH, CHARA_PEACH, CHARA_PEACH
+};
 /* .bss: the working record, its published copy, the operation clock and
  * the boot read descriptor, in this order. */
 BackupData g_backupData;

@@ -22,7 +22,11 @@
 #include "dolphin/gx/GXManage.h"
 #include "game/types/clCSSceneEnding.h"
 
-extern const int kResultKartOrder[13] = {0, 8, 12, 1, 5, 3, 6, 7, 9, 10, 2, 11, 4};
+extern const int kResultKartOrder[CHARA_COUNT] = {
+    CHARA_MARIO, CHARA_PACMAN, CHARA_MAMETCH, CHARA_LUIGI, CHARA_TOAD,
+    CHARA_PEACH, CHARA_DK, CHARA_YOSHI, CHARA_MSPACMAN,
+    CHARA_BLINKY, CHARA_WARIO, CHARA_WALUIGI, CHARA_BOWSER
+};
 extern const float kResultModelPosA[3] = {0.0f, 0.0f, -5.0f};
 extern const float kResultModelPosB[3] = {0.0f, 0.0f, -5.0f};
 extern const float kStaffRollColors[3][4] = {
@@ -137,8 +141,8 @@ ResultMessageRecord g_resultMessageRecords[99] = {
 };
 #undef STAFF
 /* First sprite of the 13-frame ending picture set per cup half. */
-extern const short g_resultFrameAnimBase[4] = {
-    RES_ENDING_50CC_01, RES_ENDING_100CC_01, RES_ENDING_150CC_01, 0
+extern const short g_resultFrameAnimBase[3] = {
+    RES_ENDING_50CC_01, RES_ENDING_100CC_01, RES_ENDING_150CC_01
 };
 extern const int EndingIntroSpriteIds[6] = {
     SPR_ANI_RES_CLEAR_50CC, SPR_ANI_RES_CLEAR_SP50CC, SPR_ANI_RES_CLEAR_100CC,

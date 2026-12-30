@@ -65,9 +65,9 @@ CupIcon g_cupIconIds[10] = {
 };
 
 /* The cup banner under the tiles (RES_CUPSEL_BANNER_*), by cursor. */
-short g_cupBannerIds[10] = {
+short g_cupBannerIds[9] = {
     RES_CUPSEL_BANNER_YI, RES_CUPSEL_BANNER_MR, RES_CUPSEL_BANNER_DN, RES_CUPSEL_BANNER_DK, RES_CUPSEL_BANNER_WC,
-    RES_CUPSEL_BANNER_PC, RES_CUPSEL_BANNER_KP, RES_CUPSEL_BANNER_RB, 0, 0,
+    RES_CUPSEL_BANNER_PC, RES_CUPSEL_BANNER_KP, RES_CUPSEL_BANNER_RB, 0,
 };
 
 CupName g_cupNames[9] = {

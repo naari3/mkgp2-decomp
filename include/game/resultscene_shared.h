@@ -58,7 +58,7 @@ extern "C" {
  * the section anchor, which is what schedules the pool address early in the
  * clStaffrollTask ctor. */
 extern "C" {
-extern const int kResultKartOrder[13];
+extern const int kResultKartOrder[CHARA_COUNT];
 extern const float kResultModelPosA[3];
 extern const float kResultModelPosB[3];
 extern const float kStaffRollColors[3][4];
@@ -264,7 +264,7 @@ extern "C" extern const float kStaffRollColors[][4];
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
 
 extern "C" {
-extern const short g_resultFrameAnimBase[4];
+extern const short g_resultFrameAnimBase[3];
 }
 
 struct ResultKartSlot {

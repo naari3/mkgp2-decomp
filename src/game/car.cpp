@@ -133,10 +133,10 @@ struct ItemStateBlock {
 
 /* The items that still take effect while a tibikko gusuri or gunya gummi
  * effect runs (ItemSecondaryLane::Handle); 0-terminated, 13 checked. */
-short g_itemsUsableUnderTibikkoGunya[14] = {
+short g_itemsUsableUnderTibikkoGunya[13] = {
     ITEM_STAR, ITEM_SPECIAL_COIN_M, ITEM_SPECIAL_COIN_L, ITEM_CAKE, ITEM_NIKU,
     ITEM_NINNIKU, ITEM_MELON, ITEM_GENKI_KINOKO, ITEM_OISII_BANANA, ITEM_FAIRY,
-    ITEM_MONSTER_ESA, ITEM_EIYO_DRINK, ITEM_MAME_DRINK, 0
+    ITEM_MONSTER_ESA, ITEM_EIYO_DRINK, ITEM_MAME_DRINK
 };
 
 /* The item tables CarObject's item state block looks an item up in (by id,

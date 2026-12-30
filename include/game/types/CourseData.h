@@ -7,7 +7,7 @@
  * (clGame.cpp defines it and its accessors): file names, collision and the
  * two directions' placement tables. */
 struct CourseDir {
-    float *finishLine;          /* 0x00: two points, x y z each */
+    Vec *finishLine;            /* 0x00: its two ends */
     Vec *startPos;            /* 0x04 */
     float startYaw;             /* 0x08 */
     const char *autoDrivePath;              /* 0x0C */

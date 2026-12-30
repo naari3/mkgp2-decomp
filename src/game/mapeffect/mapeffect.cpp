@@ -88,17 +88,17 @@ struct DrawEffect;
 
 /* x, z corners of the quads whose crossing plays or stops the Yoshi Park
  * ambient sounds (YIState.h). */
-extern const float kYIShortRoundSoundQuad[8] = {
-    -3192.7f, -4877.9f, 1499.1f, -7294.8f,
-    -1086.4f, -14322.7f, -5699.2f, -11342.9f,
+extern const float kYIShortRoundSoundQuad[4][2] = {
+    { -3192.7f, -4877.9f }, { 1499.1f, -7294.8f },
+    { -1086.4f, -14322.7f }, { -5699.2f, -11342.9f },
 };
-extern const float kYILongTimerQuad[8] = {
-    -598.0f, -6588.7f, 919.8f, -5959.7f,
-    562.5f, -13816.3f, -1513.1f, -13018.7f,
+extern const float kYILongTimerQuad[4][2] = {
+    { -598.0f, -6588.7f }, { 919.8f, -5959.7f },
+    { 562.5f, -13816.3f }, { -1513.1f, -13018.7f },
 };
-extern const float kYILongLoopQuad[8] = {
-    -1147.2f, -6112.4f, -2561.5f, -7052.4f,
-    -6001.2f, -2236.0f, -4558.4f, -1272.3f,
+extern const float kYILongLoopQuad[4][2] = {
+    { -1147.2f, -6112.4f }, { -2561.5f, -7052.4f },
+    { -6001.2f, -2236.0f }, { -4558.4f, -1272.3f },
 };
 static const MoveTexDesc sMoveTexMR[4] = {
     {"MR_highway_mr_neon_a_joint", 0.0f, 0.01f},

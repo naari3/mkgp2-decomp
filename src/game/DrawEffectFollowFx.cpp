@@ -28,14 +28,14 @@
 #include "game/KeepWithin.h"
 
 /* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
- * five at random; the sixth is not used. */
-unsigned char g_greenShellShardResIds[6] = {
+ * five at random. */
+unsigned char g_greenShellShardResIds[5] = {
     FXMODEL_IT_A_00_GREEN_SHELL_PIECE1, FXMODEL_IT_A_00_GREEN_SHELL_PIECE2, FXMODEL_IT_A_00_GREEN_SHELL_PIECE3,
-    FXMODEL_IT_A_00_GREEN_SHELL_PIECE4, FXMODEL_IT_A_00_GREEN_SHELL_PIECE5, 0
+    FXMODEL_IT_A_00_GREEN_SHELL_PIECE4, FXMODEL_IT_A_00_GREEN_SHELL_PIECE5
 };
-unsigned char g_goldShellShardResIds[6] = {
+unsigned char g_goldShellShardResIds[5] = {
     FXMODEL_IT_A_05_GOLD_SHELL_PIECE1, FXMODEL_IT_A_05_GOLD_SHELL_PIECE2, FXMODEL_IT_A_05_GOLD_SHELL_PIECE3,
-    FXMODEL_IT_A_05_GOLD_SHELL_PIECE4, FXMODEL_IT_A_05_GOLD_SHELL_PIECE5, 0
+    FXMODEL_IT_A_05_GOLD_SHELL_PIECE4, FXMODEL_IT_A_05_GOLD_SHELL_PIECE5
 };
 
 /* `work.children` of the absorbing rings and of the star item's: the rings
