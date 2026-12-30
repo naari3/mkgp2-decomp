@@ -1920,6 +1920,7 @@ static inline void DriftGlow_Fade(DrawEffect *self, KartFxState *payload) {
     }
 }
 
+/* The glow has the spark's colour and a size per character. */
 static inline void DriftGlow_Setup(DrawEffect *self) {
     self->slot.BindResource(FXMODEL_DRIFT_GLOW);
     self->slot.SetMatrixSourceEnabled(1);
@@ -3864,6 +3865,7 @@ static inline void FreezeKart_Glint(DrawEffect *self) {
     }
 }
 
+/* Picks the size of the ice by character. */
 static inline void FreezeKart_Setup(DrawEffect *self) {
     self->slot.BindResource(FXMODEL_FREEZE_KART);
     self->slot.SetMatrixSourceEnabled(1);

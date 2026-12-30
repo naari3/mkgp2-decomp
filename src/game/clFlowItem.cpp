@@ -147,6 +147,7 @@ static int GridItem(const int (*items)[10], int column, int row) {
     return items[row][column];
 }
 
+/* Takes the item under the cursor for this slot. */
 inline void RefillChoice::SelectChoice(int slot, const int *resources) {
     PlayerData *playerData = &g_playerData;
     selected = 1;
@@ -405,6 +406,7 @@ static int ChoiceCharacter() {
     return character;
 }
 
+/* Starts with nothing chosen and loads the descriptions of the unlocked items. */
 RefillChoice::RefillChoice() {
     phase = 0;
     timer = 0;

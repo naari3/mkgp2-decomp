@@ -65,6 +65,7 @@ inline void ItemObjectManager::PlaceCenter(ItemObject *self) {
     }
 }
 
+/* One item's frame: its tick, the model's animation and the follow-up. */
 inline void ItemObjectManager::TickItem(ItemObject *self) {
     if (self->inUse) {
         if (self->tick) {

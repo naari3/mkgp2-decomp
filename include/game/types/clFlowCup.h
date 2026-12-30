@@ -88,6 +88,9 @@ public:
     clFlowCup();
     virtual ~clFlowCup();
     virtual int Update();
+    void ResetState();
+    void CreateRoundMarks();
+    void CreatePage();
     void StartSelection();
     void MoveCursor();
     void CheckDecide();

@@ -1037,6 +1037,7 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
     }
 }
 
+/* Follows the route from the point nearest to pos. */
 void RRPathFollower::Update(const Vec *pos) {
     const Vec *pts = g_rivalRoutes[lane][route].pts;
     int count = g_rivalRoutes[lane][route].count;

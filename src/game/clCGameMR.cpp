@@ -377,6 +377,7 @@ clCGameMR::~clCGameMR() {
     ChallengeGame_ReleaseAll();
 }
 
+/* The course's sounds play until the start. */
 inline void clCGameMR::PlayAmbience() {
     if (!IsRaceStarted()) {
         if (bgmOn == 0) {
@@ -391,6 +392,7 @@ inline void clCGameMR::PlayAmbience() {
     }
 }
 
+/* Cleared or out of time; the camera circles the kart. */
 inline void clCGameMR::ShowResult() {
     if (goalReached) {
         car->GetDriver()->ResetOnGoal();

@@ -158,11 +158,8 @@ inline int clFlowCup::GetRound() {
     return round;
 }
 
-clFlowCup::clFlowCup() {
-    int count;
-    SpriteSystem_EnsureInit();
-    PCBComm_PackAndTriggerCardSnapshot();
-    SetSyncTarget(FLOW_CUP);
+/* Loads the pictures the cup select shows. */
+static inline void PreloadTextures() {
     PreloadResource(g_cupNames[0].level);
     PreloadResource(g_cupNames[0].name);
     PreloadResource(RES_CUPNAME_GLOW);
@@ -183,12 +180,10 @@ clFlowCup::clFlowCup() {
     PreloadResource(RES_TROPHY_GLOW);
     PreloadResource(RES_JOU_PEDALS_0);
     PreloadResource(RES_JOU_PEDALS_GLOW);
-    for (int i = 0; i < 9; i++) {
-        slots[i].state = TILE_NONE;
-        slots[i].phase = 0;
-        slots[i].ticks = 0;
-        slots[i].sprite = 0;
-    }
+}
+
+/* The state before the screen opens; the ura page is first once it is unlocked. */
+inline void clFlowCup::ResetState() {
     cursor = 0;
     nextScene = -1;
     state = STATE_OPEN;
@@ -213,6 +208,51 @@ clFlowCup::clFlowCup() {
     valueParam = 0;
     lastCupOpen = 0;
     lastCupOpenSecond = 0;
+}
+
+/* The marks of the four rounds under the cups. */
+inline void clFlowCup::CreateRoundMarks() {
+    marks[0].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[1].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[2].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[3].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[0].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[1].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[2].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[3].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    for (int i = 0; i < 4; i++) {
+        roundState[i] = ROUND_MARK_HIDDEN;
+    }
+}
+
+/* The page's title and caption, and the ones that slide in when it is turned. */
+inline void clFlowCup::CreatePage() {
+    switchBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchTitle = new Sprite(SPR_TAB_CUPSEL_UBG, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    if (mode == PAGE_SECOND) {
+        pageTitle = new Sprite(SPR_ANI_CUPSEL_UBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    } else {
+        pageTitle = new Sprite(SPR_ANI_CUPSEL_OBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(SPR_ANI_TITLE_FONT_START, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
+    }
+}
+
+clFlowCup::clFlowCup() {
+    int count;
+    SpriteSystem_EnsureInit();
+    PCBComm_PackAndTriggerCardSnapshot();
+    SetSyncTarget(FLOW_CUP);
+    PreloadTextures();
+    for (int i = 0; i < 9; i++) {
+        slots[i].state = TILE_NONE;
+        slots[i].phase = 0;
+        slots[i].ticks = 0;
+        slots[i].sprite = 0;
+    }
+    ResetState();
     lastCupOpen = g_allCupsComplete[g_ccClass];
     if (mode == PAGE_SECOND) {
         lastCupOpen = 1;
@@ -231,17 +271,7 @@ clFlowCup::clFlowCup() {
     if (!IsCardPlayAvailable()) {
         lastCupOpen = lastCupOpenSecond = 1;
     }
-    marks[0].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[1].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[2].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[3].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[0].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[1].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[2].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[3].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    for (int i = 0; i < 4; i++) {
-        roundState[i] = ROUND_MARK_HIDDEN;
-    }
+    CreateRoundMarks();
     message = new Sprite(SPR_TAB_TROPHY, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     labelParam = message->FindParam(RES_CUPSEL_LAUREL_BLUE);
     valueParam = message->FindParam(RES_TROPHY_1_MR);
@@ -252,17 +282,7 @@ clFlowCup::clFlowCup() {
         icons[k]->SetPos(640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
         icons[k]->SetScale(0.7f);
     }
-    switchBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    switchTitle = new Sprite(SPR_TAB_CUPSEL_UBG, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    switchCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    if (mode == PAGE_SECOND) {
-        pageTitle = new Sprite(SPR_ANI_CUPSEL_UBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    } else {
-        pageTitle = new Sprite(SPR_ANI_CUPSEL_OBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption = new Sprite(SPR_ANI_TITLE_FONT_START, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
-    }
+    CreatePage();
     MenuInput_Enable();
     InitBGM();
     FlowTimer_Set(-1.0f);

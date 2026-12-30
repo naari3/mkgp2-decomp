@@ -457,6 +457,7 @@ static inline void StartAbsorb(DrawEffect *self) {
     self->step++;
 }
 
+/* Colours the smoke by the item that hit. */
 static inline void ItemSmoke4Phase_Setup(DrawEffect *self) {
     self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
     self->slot.flags = SPRITE_ALWAYS_VISIBLE;
@@ -885,6 +886,7 @@ static inline void ThrowPieces(DrawEffect *self) {
     }
 }
 
+/* Spawns the red and the white fireball. */
 static inline void ExplosionCompound_Setup(DrawEffect *self) {
     for (int i = 0; i < 2; ++i) {
         DrawEffect *child = DrawEffect_SpawnDirect(Effect_ExplosionRedOrWhite_Update);

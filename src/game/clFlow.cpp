@@ -247,13 +247,8 @@ static inline void ReleaseSceneResources() {
     clRom_PurgeAll();
 }
 
-clFlow::clFlow() {
-    Frame_SetClearColor(0, 0, 0, 0);
-    ReleaseSceneResources();
-    ProcessSystemTick(0);
-    PcbSlot_ResetScratchAreas();
-    CommBroadcast_ClearTable();
-    SyncSlot_Reset();
+/* Loads the captions of the buttons. */
+static inline void PreloadCaptions() {
     PreloadResource(RES_JOU_CAPTION_CANCEL);
     PreloadResource(RES_JOU_CAPTION_CANCEL_WIDE);
     PreloadResource(RES_JOU_CAPTION_BACK);
@@ -262,8 +257,10 @@ clFlow::clFlow() {
     PreloadResource(RES_JOU_CAPTION_ERASE);
     PreloadResource(RES_JOU_CAPTION_OK);
     PreloadResource(RES_JOU_CAPTION_SELECT);
-    ProcessSystemTick(0);
-    finished = 0;
+}
+
+/* Nothing is shown at first: no background, guide, caption, coins or fade. */
+static inline void ResetFlowGlobals() {
     g_flowActive = 1;
     g_flowBgmStarted = 0;
     g_flowBannerState = FLOWBANNER_NONE;
@@ -281,7 +278,10 @@ clFlow::clFlow() {
     g_screenFadeOut = 0;
     g_screenFadeY = 0.0f;
     g_screenFadeLevel = 0;
-    FlowTimer_Set(-1.0f);
+}
+
+/* The digits and the ring of the menu timer. */
+static inline void CreateTimerSprites() {
     g_flowTimerDigitSprites[TIMER_TWO_DIGITS] = new Sprite(SPR_ANI_TIMER_NUMBER_XX, 1, 0);
     g_flowTimerDigitSprites[TIMER_ONE_DIGIT] = new Sprite(SPR_ANI_TIMER_NUMBER_X, 1, 0);
     g_flowTimerDigitSprites[TIMER_RED_DIGIT] = new Sprite(SPR_ANI_TIMER_NUMBER_LAST, 1, 0);
@@ -293,16 +293,34 @@ clFlow::clFlow() {
     g_flowTimerRingSprites[RING_LOOP] = new Sprite(SPR_ANI_TIMER_RING_LOOP, 1, 0);
     g_flowTimerRingSprites[RING_LAST5_START] = new Sprite(SPR_ANI_TIMER_RING_LAST5_START, 1, 0);
     g_flowTimerRingSprites[RING_LAST5_LOOP] = new Sprite(SPR_ANI_TIMER_RING_LAST5_LOOP, 1, 0);
-    {
-        int i;
-        for (i = 0; i < 3; i++) g_flowTimerDigitSprites[i]->SetPos(584.0f, 64.0f);
-        for (i = 0; i < 4; i++) g_flowTimerRingSprites[i]->SetPos(584.0f, 56.0f);
-    }
+    int i;
+    for (i = 0; i < 3; i++) g_flowTimerDigitSprites[i]->SetPos(584.0f, 64.0f);
+    for (i = 0; i < 4; i++) g_flowTimerRingSprites[i]->SetPos(584.0f, 56.0f);
+}
+
+/* The pedal and wheel of the button hint, hidden at first. */
+static inline void CreateHintSprites() {
     g_flowHintSpriteA = new Sprite(SPR_ANI_PEDAL_A, 1, 346.0f, 454.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     g_flowHintSpriteB = new Sprite(SPR_ANI_HANDLE_ROT, 1, 192.0f, 450.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     g_flowHintAlpha = 0.0f;
     g_flowHintFade = 0;
     g_flowHintVariant = 9;
+}
+
+clFlow::clFlow() {
+    Frame_SetClearColor(0, 0, 0, 0);
+    ReleaseSceneResources();
+    ProcessSystemTick(0);
+    PcbSlot_ResetScratchAreas();
+    CommBroadcast_ClearTable();
+    SyncSlot_Reset();
+    PreloadCaptions();
+    ProcessSystemTick(0);
+    finished = 0;
+    ResetFlowGlobals();
+    FlowTimer_Set(-1.0f);
+    CreateTimerSprites();
+    CreateHintSprites();
     ProcessSystemTick(0);
     if (g_continueChosen) {
         if (g_continueAsBattleGuest) {
@@ -740,6 +758,7 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
     return 1;
 }
 
+/* Opens the guide bar with title line value. Returns 0 outside the menus. */
 int FlowGuide_Open(int value) {
     if (!g_flowActive) {
         return 0;
@@ -854,6 +873,7 @@ int FlowCaption_Decide(short value) {
     return 1;
 }
 
+/* Changes the portrait on the character select's base while it is shown. */
 int FlowCaption_SetValue(short value) {
     if (g_flowCaptionSprite == 0) {
         return 0;
@@ -885,6 +905,8 @@ int FlowCaption_Exit(void) {
     return 1;
 }
 
+/* Starts the closing animation; the character select's base closes with the
+ * portrait value. */
 int FlowCaption_Close(short value) {
     if (g_flowCaptionSprite == 0) {
         return 0;

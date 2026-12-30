@@ -169,6 +169,7 @@ inline LandingGrid::~LandingGrid() {
     delete markers[1];
 }
 
+/* The two marker models and 15 empty cells, 5 to a row. */
 inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, const float *xs, const float *ys) {
     markers[0] = 0;
     next = 0;
@@ -608,6 +609,8 @@ inline void clCGameDN::CountTimeDown() {
     }
 }
 
+/* The flight is over: hands out the coins and shows whether the target distance
+ * was reached. */
 inline void clCGameDN::ShowResult() {
     KeepAtMost(coinCount, 15);
     grid->pending = coinCount - grid->next;
