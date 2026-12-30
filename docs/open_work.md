@@ -226,6 +226,20 @@ Stay, with a reason:
 - byte-offset accesses (54), pragmas (16), types defined again in the SDK
   (28): all in sdk/library code, each with its comment.
 
+## Long functions split into named steps (lane 3 range, 12-30)
+
+`tools/helpers/extract_blocks.py find` over the 40 longest functions from
+0x801D0000 on (minus the asm thread's files and card2.cpp). Taken where the
+block is one step a name says: clFaceEffect::AnimatePen and DrawGlow
+(UpdateSpecial), clTimDisp::PickDigitMode (Update). Not taken: state cases of
+a switch that only shorten the function (clCSSceneNextRaceBT, clEzTop,
+csSceneCoinMilage), blocks that need a counter or scratch variable by
+reference (clDNStartDino's puff loop). No block of GroundedMovement,
+clEnemyThink::Update/UpdateItemEffects, DrawPoly, clMapAnim::Update,
+clCSSceneAccoladeTA::Update, AlignToGround, TestPair or clRsCard::Result keeps
+the object. The tool cannot read constructors with an initialiser list
+(clFlowBtPlease, clCSOrgKartModel, clFlowCCCharaItem, clFlowCourse ...).
+
 ## Kinds of odd code left (lane 1, 12-29)
 
 From reading 60 functions picked at random across src/game (spread over
