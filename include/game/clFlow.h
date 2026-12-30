@@ -25,7 +25,7 @@ int FlowGuide_SetText(int value);
 int FlowGuide_Close(void);
 unsigned char FlowGuide_IsActive(void);
 
-int FlowCaption_Open(int kind, unsigned char alt, short param);
+int FlowCaption_Open(int kind, unsigned char alt, short portrait);
 int FlowCaption_Decide(short value);
 int FlowCaption_SetValue(short value);
 int FlowCaption_Exit(void);

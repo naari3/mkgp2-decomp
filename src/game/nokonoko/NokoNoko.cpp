@@ -451,13 +451,13 @@ inline void NokoNoko::TurnBack() {
     turnRate = DEG_TO_RAD(90.0f) / 60.0f;
 }
 
-/* Turns back when what lies in the direction d is ahead. */
-inline void NokoNoko::TurnBackFrom(Vec &d, Vec &fwd) {
-    PSVECNormalize(&d, &d);
+/* Turns back when what lies in the direction dir is ahead. */
+inline void NokoNoko::TurnBackFrom(Vec &dir, Vec &fwd) {
+    PSVECNormalize(&dir, &dir);
     fwd.x = LookupSin(yaw);
     fwd.y = 0.0f;
     fwd.z = LookupCos(yaw);
-    if (PSVECDotProduct(&d, &fwd) > 0.4f) {
+    if (PSVECDotProduct(&dir, &fwd) > 0.4f) {
         TurnBack();
     }
 }

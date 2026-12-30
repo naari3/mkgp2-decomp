@@ -33,7 +33,7 @@ struct clWCSnow : clMapEffectParts {
     float RandomY(float lo, float hi);
     float RandomDelay(float lo, float hi);
     float RandomParam(float lo, float hi);
-    void UpdateParticle(SnowParticle *q, float motion);
+    void UpdateParticle(SnowParticle *particle, float motion);
 };
 
 #endif /* GAME_TYPES_CLWCSNOW_H */

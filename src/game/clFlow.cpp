@@ -849,17 +849,17 @@ static inline void OpenCupPlate(unsigned char alt) {
 
 /* Opens the caption of a flow screen: kind is the flow (FLOW_ROUND,
  * FLOW_CHARA or FLOW_CUP), alt picks the ura version of the round and cup
- * captions, and param is the character portrait. The round caption opens
+ * captions, and portrait is the character portrait. The round caption opens
  * by growing from a line, which is what CAPTION_DECIDED does; the others play
  * their opening. */
-int FlowCaption_Open(int kind, unsigned char alt, short param) {
+int FlowCaption_Open(int kind, unsigned char alt, short portrait) {
     if (g_flowCaptionSprite != 0) {
         return 0;
     }
     g_flowCaptionTimer = 0;
     g_flowCaptionKind = kind;
     g_flowCaptionAlt = alt;
-    g_flowCaptionParam = param;
+    g_flowCaptionParam = portrait;
     if (kind == FLOW_ROUND) {
         OpenCupPlate(alt);
         g_flowCaptionSprite->SetPos(320.0f, 210.0f);
@@ -870,7 +870,7 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
     }
     if (kind == FLOW_CHARA) {
         g_flowCaptionSprite = new Sprite(SPR_ANI_CHARASEL_BASE_START, 1, 0);
-        g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, param);
+        g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, portrait);
         g_flowCaptionSprite->SetPos(320.0f, 348.0f);
     }
     if (kind == FLOW_CUP) {

@@ -92,45 +92,45 @@ inline float clWCSnow::RandomParam(float lo, float hi) {
  * forward motion. It is invisible within 5 of either end of the depth
  * range and fades over the next 5; past an end it wraps to the other end
  * while snowing and dies otherwise. It also dies below the screen. */
-inline void clWCSnow::UpdateParticle(SnowParticle *q, float motion) {
-    q->angle += q->angularSpeed;
+inline void clWCSnow::UpdateParticle(SnowParticle *particle, float motion) {
+    particle->angle += particle->angularSpeed;
     if (motion > 0.0f) {
-        q->depth += motion;
+        particle->depth += motion;
     }
-    float speed = q->speed;
-    q->x += q->amplitude * LUT_SinDeg(q->angle);
-    if (q->x < 0.0f) {
-        q->x += 1.0f;
+    float speed = particle->speed;
+    particle->x += particle->amplitude * LUT_SinDeg(particle->angle);
+    if (particle->x < 0.0f) {
+        particle->x += 1.0f;
     }
-    if (q->x > 1.0f) {
-        q->x -= 1.0f;
+    if (particle->x > 1.0f) {
+        particle->x -= 1.0f;
     }
-    q->y += speed;
-    if (q->depth < -65.0f) {
+    particle->y += speed;
+    if (particle->depth < -65.0f) {
         if (enabled) {
-            q->depth = -3.0f;
-            q->alpha = 0.0f;
+            particle->depth = -3.0f;
+            particle->alpha = 0.0f;
         } else {
-            q->active = 0;
+            particle->active = 0;
         }
-    } else if (q->depth > -3.0f) {
+    } else if (particle->depth > -3.0f) {
         if (enabled) {
-            q->depth = -65.0f;
-            q->alpha = 0.0f;
+            particle->depth = -65.0f;
+            particle->alpha = 0.0f;
         } else {
-            q->active = 0;
+            particle->active = 0;
         }
-    } else if (q->depth < -60.0f || q->depth > -5.0f) {
-        q->alpha = 0.0f;
-    } else if (q->depth < -55.0f) {
-        q->alpha = 1.0f - -0.2f * (q->depth - -55.0f);
-    } else if (q->depth > -10.0f) {
-        q->alpha = 1.0f - -0.2f * (-10.0f - q->depth);
+    } else if (particle->depth < -60.0f || particle->depth > -5.0f) {
+        particle->alpha = 0.0f;
+    } else if (particle->depth < -55.0f) {
+        particle->alpha = 1.0f - -0.2f * (particle->depth - -55.0f);
+    } else if (particle->depth > -10.0f) {
+        particle->alpha = 1.0f - -0.2f * (-10.0f - particle->depth);
     } else {
-        q->alpha = 1.0f;
+        particle->alpha = 1.0f;
     }
-    if (q->y > 1.0f) {
-        q->active = 0;
+    if (particle->y > 1.0f) {
+        particle->active = 0;
     }
 }
 
