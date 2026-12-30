@@ -195,7 +195,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         self->sprite.SetMatrix(m44);
     }
     if (sub->fx != 0) {
-                                                                   Mtx44 m44b;
+        Mtx44 m44b;
         /* The trail effect, 4 above the tack in its own space (the
          * initialiser comes after the parent's launch tables in .rodata:
          * deferred inlining emits those first). */
@@ -299,11 +299,9 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != GABYOU_STUCK) {
-            if (self->CheckWallCollision(&wallNormal) != 0) {
-                Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, HITFX_SMALL);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
-            }
+        if (self->subStep != GABYOU_STUCK && self->CheckWallCollision(&wallNormal) != 0) {
+            Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, HITFX_SMALL);
+            self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(sum, &groundY) != 0) {
@@ -389,11 +387,9 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (sub->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (sub->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->EaseScale(1.5f);
     switch (self->mode) {

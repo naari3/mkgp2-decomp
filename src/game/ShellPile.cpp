@@ -268,11 +268,9 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
 
     self->HideInFirstPerson(w->target);
     self->velocity.y -= 0.01f * w->spin;
-    if (w->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->FreeToPool();
-            return;
-        }
+    if (w->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->FreeToPool();
+        return;
     }
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_Translate(m, m, self->velocity);

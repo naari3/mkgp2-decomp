@@ -868,10 +868,8 @@ void clRankLog::IncJumpCount(int slot)
 
 void clRankLog::OnDriftEnd(int slot, float seconds)
 {
-    if (IsLocalSlot(slot) == 1) {
-        if (seconds >= 5.0f) {
-            g_longDriftDone = 1;
-        }
+    if (IsLocalSlot(slot) == 1 && seconds >= 5.0f) {
+        g_longDriftDone = 1;
     }
 }
 

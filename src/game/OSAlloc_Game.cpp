@@ -110,10 +110,8 @@ void *OSAllocFromHeap(int heap, unsigned long size)
 
     Cell *best = 0;
     for (cell = hd->free; cell != 0; cell = cell->next) {
-        if ((signed)size <= (signed)cell->size) {
-            if (best == 0 || best->size > cell->size) {
-                best = cell;
-            }
+        if ((signed)size <= (signed)cell->size && (best == 0 || best->size > cell->size)) {
+            best = cell;
         }
     }
     cell = best;

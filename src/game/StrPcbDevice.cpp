@@ -374,10 +374,8 @@ u8 StrPcb::GetCommErrorFlag() {
 }
 
 u8 StrPcb::HasError() {
-    if (errorCode[0] == 'E') {
-        if (errorCode[1] != '0' || errorCode[2] != '0') {
-            return 1;
-        }
+    if (errorCode[0] == 'E' && (errorCode[1] != '0' || errorCode[2] != '0')) {
+        return 1;
     }
     return stickyError;
 }

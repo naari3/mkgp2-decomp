@@ -59,11 +59,9 @@ static void DrawRange(PreviewList::const_iterator first, PreviewList::iterator l
 }
 
 inline void PreviewLists::Render(int i) {
-    if (i >= 0 && i < 8) {
-        if (!lists[i].empty()) {
-            DrawRange(lists[i].begin(), lists[i].end());
-            lists[i].clear();
-        }
+    if (i >= 0 && i < 8 && !lists[i].empty()) {
+        DrawRange(lists[i].begin(), lists[i].end());
+        lists[i].clear();
     }
 }
 

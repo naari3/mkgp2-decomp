@@ -346,7 +346,7 @@ void VSMode_Init(void* self_)
     PreloadEffectResources(FXSET_ITEM_HIT);
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
     for (int i = 0; i < 4; ++i) {
-        if (g_itemSelects[i])
+        if (g_itemSelects[i]) {
             for (int slot = 0; slot < ItemSelect_SlotCount(); ++slot) {
                 unsigned char item = g_itemSelects[i]->GetSlotItemId(slot);
                 if (item) {
@@ -354,20 +354,21 @@ void VSMode_Init(void* self_)
                     PreloadResource(Item_GetResourceId(item));
                 }
             }
+        }
     }
     ProcessSystemTick("OK Player Item Model load!");
     {
         int round = g_roundIndex, cup = g_cupId, mode = g_gameMode;
         GetEnemyParam()->FillItemListIds(mode, cup, round);
-    for (int i = 0; i < 4; ++i) {
-        round = g_roundIndex, cup = g_cupId, mode = g_gameMode;
-        int* list = GetEnemyParam()->GetItemList(mode, cup, round, i);
-        while (*list != -1) {
-            PreloadItemResources(*list);
-            PreloadResource(Item_GetResourceId(*list));
-            ++list;
+        for (int i = 0; i < 4; ++i) {
+            round = g_roundIndex, cup = g_cupId, mode = g_gameMode;
+            int* list = GetEnemyParam()->GetItemList(mode, cup, round, i);
+            while (*list != -1) {
+                PreloadItemResources(*list);
+                PreloadResource(Item_GetResourceId(*list));
+                ++list;
+            }
         }
-    }
     }
     ProcessSystemTick("OK ENEMY Item Model load!");
     g_vsReadySent = 0;
@@ -423,7 +424,7 @@ clGameBattle::~clGameBattle() {
         if (camera) delete camera;
         delete environment;
         ProcessSystemTick("car shadow free!");
-    Race_FreeShadowLight(g_vsShadowLight);
+        Race_FreeShadowLight(g_vsShadowLight);
         Race_FreeObjects();
         lakitu = 0;
         flag = 0;

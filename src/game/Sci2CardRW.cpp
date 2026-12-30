@@ -1384,11 +1384,9 @@ unsigned char Sci2Card_PrintCardFace_PollState(void)
             Sci2Card_SetFailCode();
             return 1;
         }
-        if (card->IsCommandDone() == 1) {
-            if (CardFace_Advance() == 1) {
-                Command_Finish(CARDRW_OK);
-                return 1;
-            }
+        if (card->IsCommandDone() == 1 && CardFace_Advance() == 1) {
+            Command_Finish(CARDRW_OK);
+            return 1;
         }
     }
     return 0;

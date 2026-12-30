@@ -510,11 +510,9 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (state->timers[0] == 0) {
-            if (item->FadeStep(0.05f)) {
-                item->Finish();
-                return;
-            }
+        if (state->timers[0] == 0 && item->FadeStep(0.05f)) {
+            item->Finish();
+            return;
         }
         state->delta.y += -0.1f;
         Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);

@@ -187,21 +187,19 @@ unsigned char PcbListener::PollAccept() {
         acAccept(socket, &accepted, (unsigned int *)&addressSize);
         ++pending;
     }
-    if (pending == 1) {
-        if (acPollResponse(socket) == 1) {
-            acceptedSocket = acReadResponse(socket);
-            if (acceptedSocket < 0) {
-                TCPConn_LogError(acceptedSocket, socket, "accept");
-                pending = 0;
-                if (++retries > timeout) {
-                    state = PCBCONN_CLOSE;
-                }
-                return 0;
+    if (pending == 1 && acPollResponse(socket) == 1) {
+        acceptedSocket = acReadResponse(socket);
+        if (acceptedSocket < 0) {
+            TCPConn_LogError(acceptedSocket, socket, "accept");
+            pending = 0;
+            if (++retries > timeout) {
+                state = PCBCONN_CLOSE;
             }
-            state = PCBCONN_ACTIVE;
-            ++pending;
-            return 1;
+            return 0;
         }
+        state = PCBCONN_ACTIVE;
+        ++pending;
+        return 1;
     }
     return 0;
 }

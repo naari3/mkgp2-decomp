@@ -330,10 +330,8 @@ void FlowDispatcher::DrawDebugOverlay() {
  * starts flow entry index, the next entry with a scene, or the debug menu
  * (enum FlowJump), printing the heap use around its construction. */
 void FlowDispatcher::TransitionTo(int index) {
-    if (currentIndex != FLOWJUMP_MENU) {
-        if (current) {
-            delete current;
-        }
+    if (currentIndex != FLOWJUMP_MENU && current) {
+        delete current;
     }
     SpriteHandlePool_GC();
     SpriteHandle_ResetAll();

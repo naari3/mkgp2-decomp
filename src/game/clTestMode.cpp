@@ -1245,11 +1245,9 @@ inline int clTestMode::BeginCardDataTransfer(int st) {
 
 inline void clTestMode::DrawItems(int sel) {
     for (int i = 0; g_cardDataTransferItems[i].text != 0; i++) {
-        if (i != sel || blink <= BLINK_SHOWN) {
-            if (text != 0) {
-                DrawText(text, g_cardDataTransferItems[i].x * 14, g_cardDataTransferItems[i].y * 24, 7,
-                         1.0f, g_cardDataTransferItems[i].text);
-            }
+        if ((i != sel || blink <= BLINK_SHOWN) && text != 0) {
+            DrawText(text, g_cardDataTransferItems[i].x * 14, g_cardDataTransferItems[i].y * 24, 7,
+                     1.0f, g_cardDataTransferItems[i].text);
         }
     }
 }
@@ -1261,10 +1259,8 @@ inline void clTestMode::DrawCardDataCheckItems() {
     int sel = sub + 3;
     TestMenuLine *it;
     for (it = g_cardDataCheckItems, i = 0; it->text != 0; ++it, ++i) {
-        if (i != sel || blink <= BLINK_SHOWN) {
-            if (text != 0) {
-                DrawText(text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
-            }
+        if ((i != sel || blink <= BLINK_SHOWN) && text != 0) {
+            DrawText(text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
         }
     }
 }
