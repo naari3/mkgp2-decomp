@@ -1471,6 +1471,7 @@ void KartFx_SideWater_Update(DrawEffect *self)
     if (active) {
         self->work.sideWater.height = 1.0f;
     }
+    /* Also in the frame that has just set it to 1, so 0.7 at most. */
     Float_StepDown(&self->work.sideWater.height, 0.3f, 0.0f);
     if (self->work.sideWater.height) {
         self->slot.visible = 1;
@@ -2315,6 +2316,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 break;
             }
         } else {
+            /* The sound is let go of, not stopped. */
             if (self->variant == SHIELDFX_PLAIN && self->work.shield.seChannel >= 0) self->work.shield.seChannel = -1;
             self->FadeOut(0.05f);
             self->work.shield.opened = 0;

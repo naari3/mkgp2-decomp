@@ -739,7 +739,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
         for (int i = 0; i < 3; i++) {
             if (group->children[i] != 0) {
                 Vec dir;
-                float lineFactor;
+                float lineFactor; /* original bug: never set for a wheel's effect (variant 0) */
                 group->children[i]->slot.alpha = alpha;
                 switch (variant) {
                 case 0:
