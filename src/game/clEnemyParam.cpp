@@ -3751,14 +3751,14 @@ static const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
     int mode = g_gameMode;
     if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
         cup = 0;
-    } else if (mode == 0) {
+    } else if (mode == GAMEMODE_GP) {
         cup = (cup - 1) * 24 + g_ccClass * 8 + round;
     } else {
         cup += g_ccClass * 8;
         cup--;
     }
     const AIBaseSpeed *p = &kAIBaseSpeedTable_BattleTimeAttack.speeds[cup];
-    if (mode == 0) {
+    if (mode == GAMEMODE_GP) {
         p = &kAIBaseSpeedTable_Race[cup];
     }
     return p;
@@ -4222,11 +4222,14 @@ unsigned char AI_RollItemUseProbability(int rank) {
     return 0;
 }
 
-/* bonus[row][col] of the first row that matches the kart. */
-float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
+/* The speed bonus of a computer kart by the rank of the player's kart it
+ * keeps to and its own rank, from the first row that matches the kart. (The
+ * callers name it the distance bonus, but nothing here measures a
+ * distance.) */
+float AI_CalcDistanceSpeedBonus(int kart, int playerRank, int rank) {
     for (int i = 0; i < g_distanceSpeedBonusCount; i++) {
         if (KartCond_Matches(g_aiDistanceBonusTable[i].cond, kart)) {
-            return g_aiDistanceBonusTable[i].bonus[row][col];
+            return g_aiDistanceBonusTable[i].bonus[playerRank][rank];
         }
     }
     return 0.0f;

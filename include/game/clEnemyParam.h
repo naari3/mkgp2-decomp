@@ -54,7 +54,7 @@ extern "C" {
 
 class clEnemyThink;
 
-float AI_CalcDistanceSpeedBonus(int, int, int);
+float AI_CalcDistanceSpeedBonus(int kart, int playerRank, int rank);
 float AI_CalcLapSpeedBonus(int kart, int laps, int waypoint, int rank);
 int PathVariant_Select(int rank);
 unsigned char AI_CheckItemSuppression(int kart, int laps, int waypoint);

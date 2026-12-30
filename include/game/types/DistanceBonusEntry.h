@@ -5,7 +5,7 @@
 
 struct DistanceBonusEntry {
     KartCond cond;
-    float bonus[6][6];
+    float bonus[6][6]; /* [the player kart's rank][this kart's rank] */
 };
 
 #endif /* GAME_TYPES_DISTANCEBONUSENTRY_H */
