@@ -1916,7 +1916,7 @@ inline void clCSPartsExplain::Update() {
     SetCourseScene3D(cam);
 
     for (int i = 0; i < 2; i++) {
-        objs[i]->robj->itemBus->SnapshotAndFullReset();
+        objs[i]->robj->itemBus->BeginFrame();
         jobjs[i] = scene->ResolveJointByName(g_dkDemoJointNames[i]);
         HSD_JObj *jobj = jobjs[i];
         if (jobj != 0) {
@@ -2731,7 +2731,7 @@ inline void clCSPartsSales::Update() {
     SetCourseScene3D(cam);
     UpdateJoints();
     for (unsigned int n = 0; n < 6; n++) {
-        drivers[n]->itemBus->SnapshotAndFullReset();
+        drivers[n]->itemBus->BeginFrame();
     }
     for (i = 0;; i++) {
         if (kDemoItemEvents[i].time < 0.0f) {
@@ -3336,7 +3336,7 @@ void clCSPartsSales2::Update() {
     }
     for (i = 0; i < 11; i++) {
         if (drivers[i] != 0) {
-            drivers[i]->itemBus->SnapshotAndFullReset();
+            drivers[i]->itemBus->BeginFrame();
         }
     }
     for (i = 0; i < 11; i++) {

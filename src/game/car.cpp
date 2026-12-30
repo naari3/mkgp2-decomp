@@ -1201,7 +1201,7 @@ inline void clCarObject::HoldForDamage() {
 void clCarObject::MainUpdate(unsigned int buttons) {
 
     ItemEffectBus *bus = driver->GetItemBus();
-    bus->SnapshotAndFullReset();
+    bus->BeginFrame();
     ProcessWarp();
     if (coinCount < driver->coins) {
         visual->PulseDashFx();

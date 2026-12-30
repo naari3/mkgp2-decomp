@@ -88,7 +88,7 @@ int clCGameDemoPC::Update() {
         PSVECCrossProduct(&heading, &fwd, &turn);
         angle = 4.0f * asinf(turn.x + turn.y + turn.z);
     }
-    driver->itemBus->SnapshotAndFullReset();
+    driver->itemBus->BeginFrame();
     DemoScene_DriveKart(driver, visual, angle, dist);
     if (time == 150.0f) {
         driver->SetAnimJump();

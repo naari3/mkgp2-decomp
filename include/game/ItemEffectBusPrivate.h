@@ -60,7 +60,7 @@ struct ItemEffectBus {
     void OrMask(unsigned long long mask);
     void TickStruckFrames();
     void SnapshotAndClearSpawnFlags();
-    void SnapshotAndFullReset();
+    void BeginFrame();
     /* 1 when any of `flags`' effects is on, else 0. */
     unsigned char HasFlag(ItemEffectMask flags) const {
         unsigned char result;

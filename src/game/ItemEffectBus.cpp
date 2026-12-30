@@ -5,9 +5,10 @@
 #include "game/types/KartDriver.h"
 #include "game/types/KartTireFX.h"
 
-/* Start of the kart's frame (clCarObject::MainUpdate): keep the old flags in
- * snapshot and clear the listed ones. */
-void ItemEffectBus::SnapshotAndFullReset() {
+/* Start of the kart's frame (clCarObject::MainUpdate, clEnemyThink, the
+ * demos): keeps the old flags in snapshot and clears the ones that last a
+ * frame. */
+void ItemEffectBus::BeginFrame() {
     snapshot = mask;
     Commit(mask & ~(ITEMFX_ITEM_TOUCHED | ITEMFX_REFRESH | ITEMFX_PIE | ITEMFX_ENRAKU | ITEMFX_KLAXON_HIT | ITEMFX_CHANGE_SMOKE_1 | ITEMFX_CHANGE_SMOKE_2
                           | ITEMFX_HIGH_BEAM_HIT | ITEMFX_RANK_LOST | ITEMFX_BONK | ITEMFX_ONARA

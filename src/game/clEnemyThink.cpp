@@ -232,7 +232,7 @@ void clEnemyThink::Update() {
         run->StartJump();
     }
     ItemEffectBus *bus = driver->GetItemBus();
-    bus->SnapshotAndFullReset();
+    bus->BeginFrame();
     Collide(run->GetCollidedKart());
     Matrix44 mat;
     mat.Identity();
