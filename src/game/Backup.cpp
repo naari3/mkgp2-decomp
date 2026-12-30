@@ -87,10 +87,10 @@ void GameBoot_Init(void) {
     Backup_ClearBookkeeping();
     g_backupShadowCopy = g_backupData;
     memcpy(g_backupReadDesc.id, "MARIO KART", 8);
-    g_backupReadDesc.size = 0x6a20;
+    g_backupReadDesc.size = sizeof(BackupData);
     g_backupReadDesc.flags = 0x11;
     if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 ||
-        g_backupData.version != 15 || g_backupData.w08 != 0) {
+        g_backupData.version != BACKUP_VERSION || g_backupData.w08 != 0) {
         Backup_ClearAll();
         Backup_PublishShadowCopy_Inline();
         CreditMgr_ResetState(1);
@@ -166,7 +166,7 @@ static int in_window(OSCalendarTime *time) {
     }
     if (g_backupData.schedule.day[day].hour != 0) {
         start = g_backupData.schedule.day[day].hour * 60 + g_backupData.schedule.day[day].minute;
-        now += 0x5A0;
+        now += 24 * 60;
         if (start - 10 <= now && now <= start + 10) {
             return 1;
         }
@@ -468,7 +468,7 @@ int Backup_LoadFromMemoryOrInit(void)
     AmCoin_GetStats(&coins);
     g_backupData.coinsSeen = coins.totalCoins;
     g_backupData.creditsSeen = coins.serviceCredits;
-    g_backupData.version = 0x0F;
+    g_backupData.version = BACKUP_VERSION;
     g_backupData.w08 = 0;
     g_backupData.listenSocket = -1;
     g_backupData.time = OSGetTime();

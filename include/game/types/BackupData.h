@@ -75,6 +75,10 @@ struct BackupFreeCard {
     /* 0x052 */ unsigned char rewrite; /* the same for a card rewrite (credit slot 4); no test menu line sets it */
 };
 
+/* BackupData::version of this build's layout; boot clears a backup with
+ * another one. */
+#define BACKUP_VERSION 15
+
 /* The backup record g_backupData (working copy; g_backupShadowCopy is the
  * published copy, 0x6A20 bytes). 0x20..0x64 are the test mode settings:
  * the names follow the GAME OPTIONS page (clTestMode.cpp,
