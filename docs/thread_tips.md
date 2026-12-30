@@ -16196,6 +16196,10 @@ comment paragraphs again that a script edit left with uneven lines.
 Comments in src/game do not give addresses: config/GNLJ82/splits.txt and
 symbols.txt have them, and they do not go stale.
 
+`python3 -I tools/helpers/bare_ids.py [FILES]` lists plain numbers where the same
+argument or member gets a named constant elsewhere in src/game. Zeros are mostly
+plain resets; look at the others first (`| grep -v ': 0$'`).
+
 ## Naming locals (12-30)
 
 `tools/helpers/rename_local.py` reads lines `FILE LINE OLD NEW` and renames a
