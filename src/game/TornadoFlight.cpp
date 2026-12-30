@@ -328,8 +328,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOn();
-            work->timers[0] = 300;
-            work->timers[1] = 0;
+            Timers_Start(work->timers, 300);
             work->timers[2] = 0;
             self->sprite.alpha = 0.0f;
             self->scale = 0.1f;
@@ -381,8 +380,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
             return;
         }
         if (self->CheckWallCollision() != 0) {
-            self->HitOffAndStop();
-            self->React(ITEM_REACT_WALL);
+            self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
         if (self->AdvanceFallingDrop(0.0f, &landed, &groundY) != 0) {
@@ -399,8 +397,7 @@ void Item_Tornado_LockOnHoming(ItemObject *self, ItemWorkCommon *work) {
                 }
             }
         } else {
-            self->HitOffAndStop();
-            self->React(ITEM_REACT_FELL);
+            self->StopAndReact(ITEM_REACT_FELL);
             return;
         }
         self->TimeOut(work->timers[0]);

@@ -271,8 +271,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
                 self->subStep = BANANA_SHOT_FLY;
             } else {
                 self->StartSpriteAnim(4);
-                w->timers[0] = 0;
-                w->timers[1] = 0;
+                Timers_Start(w->timers, 0);
                 self->subStep = BANANA_FALL;
             }
             break;
@@ -308,9 +307,7 @@ void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w) {
             self->SayHit(w->driver, self->subStep == BANANA_ON_GROUND ? 1 : 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
-            if (result == ITEMCOLL_BLOCKED) {
-                self->SayBlocked(w->driver);
-            }
+            self->SayIfBlocked(w, result);
             /* fallthrough */
         case ITEMCOLL_DEFLECTED:
             if (result == ITEMCOLL_DEFLECTED) {

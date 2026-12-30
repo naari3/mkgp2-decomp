@@ -435,6 +435,10 @@ void WarpDashMgr::GetDashYaw(int zone, float *yaw) {
     }
 }
 
+/* Copies the warp zones and the dash zones of the cup's round (short or
+ * long, forward or reverse; id picks the ghost tables) into the two lists.
+ * The two copies stay written out: one shared inline for them builds
+ * 160 bytes shorter. */
 WarpDashMgr::WarpDashMgr(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id) :
     enabled(0) {
     const WarpZoneSource *table = warpTable[cup][id != 0];

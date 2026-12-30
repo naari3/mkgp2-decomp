@@ -330,6 +330,9 @@ float PlayCam_Radians(float degrees);
 void Mtx44S_RotY180(Matrix44 *m);
 float PlayCam_FadeAngle(float t);
 
+/* A player's race camera. For the local player it looks up the course
+ * camera (g_pcCourseCams) that fits the mode, cup, cc class and round and
+ * starts with its intro fade; without one there is no intro. */
 clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMovement *src_, unsigned char active_,
                            unsigned char isPlayer, unsigned char firstPersonView_, float yaw)
     : active(active_), character(character_), kartType(kartType_), typeRow(kartType_ > 1), startSlot(startSlot_),

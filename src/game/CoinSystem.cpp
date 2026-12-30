@@ -262,6 +262,11 @@ inline void Coin::Rise() {
     }
 }
 
+/* One frame of the course coins. Each race kart with fewer than 99 coins
+ * picks up the idle coins within 24 units (240 with the magnet, which makes
+ * them home in); then every coin takes its state's step: the respawn wait,
+ * rising, the idle bob, collecting (counts the coin, plays its sound, rises
+ * over the kart with sparkles), homing and dropping. */
 void CoinSystem_UpdateAll() {
     Coin *c;
     /* a is shared by the pickup loop (the range) and the switch cases (a

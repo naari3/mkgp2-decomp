@@ -1355,6 +1355,9 @@ clJobRunner *OpenFullServiceMenu(void)
     return new clTestMode(-1);
 }
 
+/* Stops the sound and resets the links for the test menu. pageId_ -1 opens
+ * the menu itself; any other page opens that page directly (the extra
+ * service pages). */
 clTestMode::clTestMode(int pageId_)
 {
     g_testModeActive = 1;
