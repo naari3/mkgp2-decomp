@@ -408,6 +408,27 @@ void EffectVfx_KartChildAttached_RenderHook(void *arg)
     self->RenderIfUnmasked();
 }
 
+/* Spawns an effect of the kart. */
+static inline void SpawnAtKart(DrawEffectCallback update, KartFxState *fx) {
+    DrawEffect *effect = DrawEffect_SpawnDirect(update);
+    if (effect) effect->work.driver = fx->kart;
+}
+
+/* The same, kept in the controller while it plays. */
+static inline void StartAtKart(DrawEffect *&slot, DrawEffectCallback update, KartFxState *fx) {
+    slot = DrawEffect_SpawnDirect(update);
+    if (slot) slot->work.driver = fx->kart;
+}
+
+/* The same, for an effect that reads the controller's state. */
+static inline void StartFollowing(DrawEffect *&slot, DrawEffectCallback update, KartFxState *fx, DrawEffect *master) {
+    slot = DrawEffect_SpawnDirect(update);
+    if (slot) {
+        slot->work.driver = fx->kart;
+        slot->work.children[0] = master;
+    }
+}
+
 /* Spawns the effect of one side (variant) for the kart. */
 static inline void SpawnSide(DrawEffectCallback callback, KartFxState *fx, unsigned char side) {
     DrawEffect *effect = DrawEffect_SpawnDirect(callback);
@@ -775,8 +796,7 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
             }
         }
         if (g_cupId != CUP_DN && active) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterRing_Update);
-            if (effect) effect->work.driver = fx->kart;
+            SpawnAtKart(KartFx_WaterRing_Update, fx);
         }
         break;
     }
@@ -1020,16 +1040,11 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
         }
     }
     if (active && fx->terrain[0] == TERRAIN_WATER_SPLASH && fx->terrain[1] == TERRAIN_WATER_SPLASH && !fx->sideWater) {
-        fx->sideWater = DrawEffect_SpawnDirect(KartFx_SideWaterPair_Update);
-        if (fx->sideWater) {
-            fx->sideWater->work.driver = fx->kart;
-            fx->sideWater->work.children[0] = this;
-        }
+        StartFollowing(fx->sideWater, KartFx_SideWaterPair_Update, fx, this);
     }
     if (active && bus->HasFlag(ITEMFX_AMA_GUMO) &&
         2.0f <= fx->speed && !fx->hitCooldown) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterRingWake_Update);
-        if (effect) effect->work.driver = fx->kart;
+        SpawnAtKart(KartFx_WaterRingWake_Update, fx);
         fx->hitCooldown = 5;
     }
     if (fx->hitCooldown) --fx->hitCooldown;
@@ -1067,16 +1082,11 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
     }
     if (fx->mudCooldown) --fx->mudCooldown;
     if (active && fx->terrain[0] == TERRAIN_GRASS && fx->terrain[1] == TERRAIN_GRASS && !fx->grassAhead) {
-        fx->grassAhead = DrawEffect_SpawnDirect(KartFx_GrassAhead_Update);
-        if (fx->grassAhead) {
-            fx->grassAhead->work.driver = fx->kart;
-            fx->grassAhead->work.children[0] = this;
-        }
+        StartFollowing(fx->grassAhead, KartFx_GrassAhead_Update, fx, this);
     }
     if (active && fx->terrain[0] == TERRAIN_GRASS && fx->terrain[1] == TERRAIN_GRASS &&
         2.0f < fx->speed && !fx->starCooldown) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_GrassBehind_Update);
-        if (effect) effect->work.driver = fx->kart;
+        SpawnAtKart(KartFx_GrassBehind_Update, fx);
         fx->starCooldown = 15;
     }
     if (fx->starCooldown) --fx->starCooldown;
@@ -1088,11 +1098,7 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
     }
     if (fx->driftCooldown) --fx->driftCooldown;
     if (active && 0.1f <= fx->tireStrength && !fx->driftGlow) {
-        fx->driftGlow = DrawEffect_SpawnDirect(KartFx_DriftGlow_Update);
-        if (fx->driftGlow) {
-            fx->driftGlow->work.driver = fx->kart;
-            fx->driftGlow->work.children[0] = this;
-        }
+        StartFollowing(fx->driftGlow, KartFx_DriftGlow_Update, fx, this);
     }
     if (0.5f <= fx->tireStrength) {
         Float_StepUp(&fx->exhaustGrowth, 0.05f, 1.0f);
@@ -2601,14 +2607,12 @@ static inline void SpawnFlame(KartFxState *fx) {
 void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     if (active) {
         if (Math_FAbs(bus->slipYawRate) && !fx->spin) {
-            fx->spin = DrawEffect_SpawnDirect(KartFx_Spin_Update);
-            if (fx->spin) fx->spin->work.driver = fx->kart;
+            StartAtKart(fx->spin, KartFx_Spin_Update, fx);
         }
     }
     if (active && (bus->HasFlag(ITEMFX_DENGEKI_STICK) ||
                     bus->HasFlag(ITEMFX_THUNDER_SHOCK)) && !fx->elec) {
-        fx->elec = DrawEffect_SpawnDirect(KartFx_ElecAura_Update);
-        if (fx->elec) fx->elec->work.driver = fx->kart;
+        StartAtKart(fx->elec, KartFx_ElecAura_Update, fx);
     }
     if (active && bus->HasFlag(ITEMFX_FIRE) && fx->flashDelay == 0) {
         SpawnFlame(fx);
@@ -2616,8 +2620,7 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (fx->flashDelay) --fx->flashDelay;
     if (bus->HasFlag(ITEMFX_FIRE)) fx->landDelay = 30;
     else if (fx->landDelay && active && fx->kart->effectsEnabled) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_SmokePieceSpawner_Update);
-        if (effect) effect->work.driver = fx->kart;
+        SpawnAtKart(KartFx_SmokePieceSpawner_Update, fx);
     }
     if (fx->landDelay) --fx->landDelay;
     if (active) {
@@ -2636,20 +2639,16 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
         fx->boostPrevious[1] = flames[1];
     }
     if (active && bus->HasFlag(ITEMFX_DIZZY) && !fx->dizzyStars) {
-        fx->dizzyStars = DrawEffect_SpawnDirect(KartFx_Star_Update);
-        if (fx->dizzyStars) fx->dizzyStars->work.driver = fx->kart;
+        StartAtKart(fx->dizzyStars, KartFx_Star_Update, fx);
     }
     if (active && bus->HasFlag(ITEMFX_KLAXON_HIT)) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_KlaxonWave_Update);
-        if (effect) effect->work.driver = fx->kart;
+        SpawnAtKart(KartFx_KlaxonWave_Update, fx);
     }
     if (bus->HasFlag(ITEMFX_KLAXON_HIT) && fx->kart->effectsEnabled) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_KlaxonNoteSpawner_Update);
-        if (effect) effect->work.driver = fx->kart;
+        SpawnAtKart(KartFx_KlaxonNoteSpawner_Update, fx);
     }
     if (bus->HasFlag(ITEMFX_PIE) && fx->kart->effectsEnabled) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_CreamSpawner_Update);
-        if (effect) effect->work.driver = fx->kart;
+        SpawnAtKart(KartFx_CreamSpawner_Update, fx);
     }
     if ((bus->HasFlag(ITEMFX_ENRAKU) || bus->HasFlag(ITEMFX_ONARA) ||
          bus->HasFlag(ITEMFX_BIKUURI_BALL)) && fx->kart->effectsEnabled && !fx->tint) {
@@ -2660,21 +2659,18 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
         }
     }
     if (active && fx->drawSpecial && fx->auxDelay == 0) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Curse_Update);
-        if (effect) effect->work.driver = fx->kart;
+        SpawnAtKart(KartFx_Curse_Update, fx);
         fx->auxDelay = 15;
     }
     if (fx->auxDelay) --fx->auxDelay;
     if (active && (bus->HasFlag(ITEMFX_DEKATIBI_TIYA) || bus->HasFlag(ITEMFX_KAKUKAKU_TIYA)) && !fx->kakukaku) {
-        fx->kakukaku = DrawEffect_SpawnDirect(Effect_KakukakuSpawner_Update);
-        if (fx->kakukaku) fx->kakukaku->work.driver = fx->kart;
+        StartAtKart(fx->kakukaku, Effect_KakukakuSpawner_Update, fx);
     }
     if (active) {
         signed char edge = 0;
         if (bus->HasFlag(ITEMFX_DEKATIBI_TIYA) || bus->HasFlag(ITEMFX_KAKUKAKU_TIYA)) edge = 1;
         if (fx->wheelPrevious == 0 && edge) {
-            DrawEffect *effect = DrawEffect_SpawnDirect(Effect_CurseSmokeSpawner_Update);
-            if (effect) effect->work.driver = fx->kart;
+            SpawnAtKart(Effect_CurseSmokeSpawner_Update, fx);
         }
         fx->wheelPrevious = edge;
     }
@@ -2687,20 +2683,16 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
     }
     if (fx->wheelDelay) --fx->wheelDelay;
     if (bus->HasFlag(ITEMFX_MEMAI_KIN) && !fx->guruSwirl) {
-        fx->guruSwirl = DrawEffect_SpawnDirect(Effect_GuruSwirl_Update);
-        if (fx->guruSwirl) fx->guruSwirl->work.driver = fx->kart;
+        StartAtKart(fx->guruSwirl, Effect_GuruSwirl_Update, fx);
     }
     if (bus->HasFlag(ITEMFX_YUKI_GUMO) && !fx->freeze) {
-        fx->freeze = DrawEffect_SpawnDirect(Effect_FreezeKart_Update);
-        if (fx->freeze) fx->freeze->work.driver = fx->kart;
+        StartAtKart(fx->freeze, Effect_FreezeKart_Update, fx);
     }
     if (active && bus->HasFlag(ITEMFX_ITEM_FUUIN) && !fx->itemSeal) {
-        fx->itemSeal = DrawEffect_SpawnDirect(Effect_ItemSeal_Update);
-        if (fx->itemSeal) fx->itemSeal->work.driver = fx->kart;
+        StartAtKart(fx->itemSeal, Effect_ItemSeal_Update, fx);
     }
     if (bus->HasFlag(ITEMFX_ONCHI_HIT) && !fx->onchiSound) {
-        fx->onchiSound = DrawEffect_SpawnDirect(Effect_OnchiSound_Update);
-        if (fx->onchiSound) fx->onchiSound->work.driver = fx->kart;
+        StartAtKart(fx->onchiSound, Effect_OnchiSound_Update, fx);
     }
     if ((bus->HasFlag(ITEMFX_ENRAKU) || bus->HasFlag(ITEMFX_ONARA) ||
          bus->HasFlag(ITEMFX_KINOKO_NO_KONA)) && fx->kart->effectsEnabled == 0) {
