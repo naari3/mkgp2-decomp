@@ -86,9 +86,17 @@ public:
     int SpeakerTest_Page(int phase, int startCursor);
     int CardRW_TestTopMenu_Page(int phase, int startCursor);
     int CardRW_CleaningTest_Page(int phase, int startCursor);
+    void NextCleaningStep();
+    void DrawCleaningTest();
     int CardRW_ReadWriteTest_Page(int phase, int startCursor);
+    void NextReadWriteStep();
+    void DrawReadWriteTest();
     int CardRW_DispenseTest_Page(int phase, int startCursor);
+    void NextDispenseStep();
+    void DrawDispenseTest();
     int CardRW_PrintTest_Page(int phase, int startCursor);
+    void NextPrintStep();
+    void DrawPrintTest();
     int CardDataCheck_UI(int phase, int startCursor);
     void StepCheckJob();
     void DrawCheckStep();
@@ -102,6 +110,7 @@ public:
     void StepReprintJob();
     void DrawReprint();
     int CardRW_HardwareInit_Page(int phase, int startCursor);
+    void DrawHardwareInit();
     int CardRW_Renew_Page(int phase, int startCursor);
     void StepRenewJob();
     void DrawRenew();
@@ -114,6 +123,7 @@ public:
     int Bookkeeping_VersusPage(int phase, int startCursor);
     int Bookkeeping_TimeAttackPage(int phase, int startCursor);
     int Bookkeeping_StaffGhostPage(int phase, int startCursor);
+    void DrawStaffGhostCounts();
     int Bookkeeping_CharacterPage(int phase, int startCursor);
     int BackupMemoryInitialize_Page(int phase, int startCursor);
     int SystemInfo_UI(int phase, int startCursor);
