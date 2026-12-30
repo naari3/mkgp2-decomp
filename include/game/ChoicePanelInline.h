@@ -22,6 +22,7 @@
  */
 
 #include "game/GameIds.h"
+#include "game/SpriteAnimIds.h"
 #include "game/DegToRad.h"
 #include "game/UISeHelpers.h"
 
@@ -50,17 +51,13 @@
 #include "game/types/ChoicePanel.h"
 #include "game/types/BackupData.h"
 
-extern "C" {
-extern const PopupAnim g_titlePopupAnims[];
 #include "game/types/teSingleton.h"
-class clMenuInput;
-}
 #include "game/BootDispatcher.h"
 #include "game/CreditMgr.h"
 #include "game/PopupInline.h"
-extern "C" {
 
-#include "game/types/clMenuInput.h"
+extern "C" {
+extern const PopupAnim g_titlePopupAnims[];
 }
 #endif
 
@@ -105,10 +102,10 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
       ax(213.0f), ay(250.0f), bx(426.0f), by(250.0f),
       idxA(index), idxB(index), credits(-1), creditOn(0), showFrame(0), showPrompts(0),
       nextIdx(0), fadeAlpha(0), fadeFrame(0), creditMgr(-1), changed(1), labels(4),
-      frame(new Sprite(0x12)),
-      cursor(new Sprite(0x9d)),
-      prompt0(new Sprite(0x4a)),
-      prompt1(new Sprite(0x74)) {
+      frame(new Sprite(SPR_ANI_BLUE_PLATE02_START)),
+      cursor(new Sprite(SPR_ANI_SP_CURSOL_START)),
+      prompt0(new Sprite(SPR_ANI_HANDLE_ROT)),
+      prompt1(new Sprite(SPR_ANI_PEDAL_A)) {
     if (idxA == 4 || idxA == 5 || idxA == 7 || idxA == 8) {
         creditOn = 1;
         nextIdx = idxA;
@@ -227,7 +224,7 @@ inline void ChoicePanel::TickHide() {
         fadeFrame = 0;
         state = STATE_FADING_OUT;
         showPrompts = 0;
-        frame->SetupAnim(0x11);
+        frame->SetupAnim(SPR_ANI_BLUE_PLATE02_END);
     }
 }
 
@@ -351,7 +348,7 @@ inline void ChoicePanel::Update(int step, bool confirm) {
             fadeFrame++;
         }
         if (CountIdle() == 2 && cursor->IsRunning() != 1) {
-            cursor->SetupAnim(0x9c);
+            cursor->SetupAnim(SPR_ANI_SP_CURSOL_LOOP);
             cursor->SetLoop(1);
             state = STATE_CHOOSING;
             if (teSingleton<clMenuInput>::GetInstance()) {
