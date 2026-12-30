@@ -150,6 +150,22 @@ void clTimDisp::SetTimeLeft(float v) {
     timeLeft = v;
 }
 
+/* From 6 seconds down the countdown mark takes over (lastSeconds); above
+ * that, three digits from 100 up (showDigits), two below. */
+inline void clTimDisp::PickDigitMode(float v) {
+    if (v > 6.0f) {
+        lastSeconds = 0;
+        if (v >= 100.0f) {
+            showDigits = 1;
+        } else {
+            showDigits = 0;
+        }
+    } else {
+        showDigits = 0;
+        lastSeconds = 1;
+    }
+}
+
 /* The race time-left counter (on the other side of the screen in time
  * attack): three digits from 100 up, two below, and for the last 6 seconds
  * the big countdown mark instead, with the icon switched to its "last" look. */
@@ -212,17 +228,7 @@ void clTimDisp::Update() {
     HudPart_CountHideDelay(hideTimer, state, STATE_SLIDE_OUT, slide, 220.0f);
     float off, x;
     float v = timeLeft;
-    if (v > 6.0f) {
-        lastSeconds = 0;
-        if (v >= 100.0f) {
-            showDigits = 1;
-        } else {
-            showDigits = 0;
-        }
-    } else {
-        showDigits = 0;
-        lastSeconds = 1;
-    }
+    PickDigitMode(v);
     side = 0;
     if (g_gameMode == GAMEMODE_TA) {
         side = 1;

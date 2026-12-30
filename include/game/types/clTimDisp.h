@@ -37,6 +37,7 @@ struct clTimDisp : clCDispInterface {
     ~clTimDisp();
     void SetTimeLeft(float v);
     virtual void Update();
+    void PickDigitMode(float v);
     virtual void Draw();
     virtual void Start(int delay);
 };
