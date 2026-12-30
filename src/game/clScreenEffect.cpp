@@ -216,7 +216,7 @@ int clScreenEffect::Start(float duration, int mode) {
     }
     case SCREENFX_IRIS: {
         TransitionIris *p = iris.get();
-        p->closing = 0;
+        p->opening = 0;
         p->remaining = 1.0f;
         p->step = 1.0f / (60.0f * duration);
         break;
@@ -435,7 +435,7 @@ void clScreenEffect::RenderPass(int pass) {
     }
     case SCREENFX_IRIS: {
         TransitionIris *payload = iris.get();
-        if (payload->remaining <= 0.0f && payload->closing == 1) {
+        if (payload->remaining <= 0.0f && payload->opening == 1) {
             break;
         }
         ScreenDrawState();
@@ -548,14 +548,14 @@ inline unsigned char TransitionIris::Tick() {
         return 0;
     } else {
         remaining -= step;
-        if (closing == 1) {
+        if (opening == 1) {
             radius = 480.0f * (1.0f - remaining);
             alpha = (unsigned int)(255.0f * remaining);
         } else {
             radius = 480.0f * remaining;
             alpha = (unsigned int)(255.0f * (1.0f - remaining));
             if (remaining <= 0.0f) {
-                closing = 1;
+                opening = 1;
                 remaining = 1.0f;
             }
         }
