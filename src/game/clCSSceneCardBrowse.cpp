@@ -182,7 +182,7 @@ static unsigned int Item_CardOverlaySprite(int n) {
     if (n < 0) {
         r = -1;
     } else {
-        r = n + RES_CARD_ITEM_OVERLAY_0;
+        r = n + RES_CARD_ITEM_USAGE_0;
     }
     return r;
 }
@@ -266,7 +266,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         int extra = Item_GetOverlayIcon(itemId);
         PreloadResource(Item_GetIconSprite(itemId));
         if (extra >= 0) {
-            PreloadResource(extra + RES_CARD_ITEM_OVERLAY_0);
+            PreloadResource(extra + RES_CARD_ITEM_USAGE_0);
         }
     }
     PreloadResource(RES_CARD_MARIO_KART_LOGO);

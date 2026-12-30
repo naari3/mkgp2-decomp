@@ -2164,7 +2164,7 @@ g_podiumTrophyJoint
 g_podiumFlowerJoint
 g_podiumPropRefs
 g_podiumSetModelFiles
-g_roundMirrorLabels
+g_roundLabels
 g_roundTilePos
 g_salesCameraKeys
 g_salesKarts

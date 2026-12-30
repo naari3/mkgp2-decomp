@@ -615,7 +615,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     } else {
         tierSprite = -1;
     }
-    int overlaySprite = overlay >= 0 ? overlay + RES_ITEM_OVERLAY_0 : -1;
+    int overlaySprite = overlay >= 0 ? overlay + RES_ITEM_USAGE_0 : -1;
     ItemClassColor *col = ItemClass_GetColor(tier);
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER);
     Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, RES_AWARD_WINDOW_LEFT);

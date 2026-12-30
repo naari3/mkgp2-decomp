@@ -753,7 +753,7 @@ void LastItemsPrompt::InitSprites() {
         groups[group]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[i]);
         int item = player->ResolveUnlockedIdByIndex(itemIndices[i]);
         int field = Item_GetOverlayIcon(item);
-        groups[group]->SetAnimParamCached(RES_ITEM_OVERLAY_0, field < 0 ? -1 : field + RES_ITEM_OVERLAY_0);
+        groups[group]->SetAnimParamCached(RES_ITEM_USAGE_0, field < 0 ? -1 : field + RES_ITEM_USAGE_0);
         field = Item_GetTier(item);
         groups[group]->SetAnimParamCached(RES_ITEMINFO_PANEL_GREEN, field < 0 ? -1 : field + RES_ITEMINFO_PANEL_RED);
         PlaceText(groups[group], RES_BLANK, texts[i][0], pos);

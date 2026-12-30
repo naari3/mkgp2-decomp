@@ -52,7 +52,7 @@ struct clFlowRound : clFlowProcess {
     unsigned char mode;     /* ROUNDS_URA: the URA rounds (g_roundIndex 4-7) */
     float cupBannerAlpha;
     float courseAlpha;
-    float mirrorLabelAlpha;
+    float roundLabelAlpha;
     Sprite *arrowLeft;
     Sprite *arrowRight;
     unsigned char showArrowLeft;

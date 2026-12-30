@@ -301,7 +301,7 @@ public:
             int overlay = Item_GetOverlayIcon(item);
             if (tier < 0) tierSprite = -1;
             else tierSprite = tier + RES_CARD_ITEM_CLASS_0;
-            int overlaySprite = overlay < 0 ? -1 : overlay + RES_CARD_ITEM_OVERLAY_0;
+            int overlaySprite = overlay < 0 ? -1 : overlay + RES_CARD_ITEM_USAGE_0;
             ItemClassColor *params = ItemClass_GetColor(tier);
             Draw2D_SpriteScaledRGBA(layer, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, RES_CEREMONY_BAND, 0);
             Draw2D_SpriteRGBA(layer, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, RES_CEREMONY_WREATH);

@@ -491,7 +491,7 @@ static inline void DrawItemSelectBar(ResCtrl &rc) {
 }
 
 clFlowCCItem::clFlowCCItem() :
-    cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0), first(0),
+    cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_USAGE_0), first(0),
     indicator(0) {
     PlayerData *pd = &g_playerData;
     for (int i = 0; i < 7; i++) {
@@ -701,7 +701,7 @@ void clFlowCCItem::Select(int delta) {
         int param = Item_GetOverlayIcon(item);
         int anim = -1;
         if (param >= 0) {
-            anim = param + RES_ITEM_OVERLAY_0;
+            anim = param + RES_ITEM_USAGE_0;
         }
         grp[1]->SetAnimParamCached(paramId, anim);
         resId = res;
@@ -730,7 +730,7 @@ void clFlowCCItem::Unused14() {}
 
 clFlowCCCharaItem::clFlowCCCharaItem(int which) :
     which(which), unlockedCount(0), cursorGroup(0), cursorSlot(0), first(1),
-    resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_OVERLAY_0) {
+    resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(RES_ITEM_USAGE_0) {
     PlayerData *pd = &g_playerData;
     for (int i = 0; i < 11; i++) {
         grp[i] = 0;
@@ -968,7 +968,7 @@ void clFlowCCCharaItem::Select(int delta) {
         int anim = Item_GetOverlayIcon(item);
         int newParam = -1;
         if (anim >= 0) {
-            newParam = anim + RES_ITEM_OVERLAY_0;
+            newParam = anim + RES_ITEM_USAGE_0;
         }
         grp[1]->SetAnimParamCached(paramId, newParam);
         resId = res;

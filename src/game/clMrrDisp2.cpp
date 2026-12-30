@@ -496,7 +496,7 @@ void clMrrDisp2_Load(void) {
     PreloadResource(RES_CP_MARK_DOWN);
     PreloadResource(RES_CP_ROUND_FRAME);
     PreloadResource(RES_NAM_EXPLOSION);
-    PreloadResource(RES_NAM_TARGET_ALERT);
+    PreloadResource(RES_NAM_TARGET_FRAME_RED);
     PreloadResource(RES_NAM_TARGET_FRAME_WHITE);
     if (g_gameMode != GAMEMODE_TA) {
         for (int i = 0; i < 5; ++i) {
@@ -703,7 +703,7 @@ static void ReleaseRivalResources() {
     ReleaseResource(RES_CP_MARK_DOWN);
     ReleaseResource(RES_CP_ROUND_FRAME);
     ReleaseResource(RES_NAM_EXPLOSION);
-    ReleaseResource(RES_NAM_TARGET_ALERT);
+    ReleaseResource(RES_NAM_TARGET_FRAME_RED);
     ReleaseResource(RES_NAM_TARGET_FRAME_WHITE);
     if (g_gameMode != GAMEMODE_TA) {
         int *p;

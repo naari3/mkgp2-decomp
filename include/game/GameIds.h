@@ -183,15 +183,20 @@ enum CommonResource {
 
 /* The game has no names for sprite ids, only the atlas files they sit in
  * (tpl2_*.tpl, sprite_*.tpl): every RES_* name in this file (RES_BLANK
- * above too) is ours, after the picture or where it is shown. */
+ * above too) is ours, after the picture or where it is shown. Those the code
+ * uses were checked against the pictures on the disc (2026-12-30,
+ * tools/res_rects.py --crop): checked by picture, unless a comment says
+ * otherwise. */
 
 /* Sprites named after their picture (tools/res_rects.py --crop shows it),
  * one group per part of the game. */
 enum SceneSprite {
     /* Card browser (sprite_card_1.tpl, sprite_sel_5_2 / 7 / 8.tpl,
      * item_setsu_1.tpl) */
-    RES_CARD_ITEM_OVERLAY_0 = 0x4F3,     /* the streak behind an item picture; overlay n is + n */
-    RES_CARD_ITEM_CLASS_0 = 0x503,       /* item_setsu_1.tpl, the item class plate; class n is + n */
+    RES_CARD_ITEM_USAGE_0 = 0x4F3,     /* item_setsu_1.tpl: how the item works (thrown ahead, homing,
+                                          * dropped, a shield, ...); picture n (Item_GetOverlayIcon) is + n */
+    RES_CARD_ITEM_CLASS_0 = 0x503,       /* item_setsu_1.tpl, class n is + n: meant for the item class
+                                          * plate, but these rectangles are empty in the file (not checked by picture) */
     RES_CARD_PAGE = 0x63F,               /* the folder page */
     RES_CARD_PAGE_TABS = 0x640,
     RES_CARD_STAR_BLUE_0 = 0x644,
@@ -322,7 +327,8 @@ enum SceneSprite {
     RES_ITEMSEL_CHOOSE_NEW = 0x192B,     /* "新しくアイテムをえらぶ" */
     RES_TAINFO_DIGIT_0 = 0x1A9A,         /* digit n is + n */
     RES_TAINFO_COURSE_YI_1 = 0x1AB4,     /* "ヨッシーパーク1" */
-    RES_ITEM_OVERLAY_0 = 0x1E1D,         /* the streak behind an item picture; overlay n is + n */
+    RES_ITEM_USAGE_0 = 0x1E1D,         /* tpl2_sp_ITEMimg.tpl: the same pictures of how the item works
+                                        * as RES_CARD_ITEM_USAGE_0; picture n is + n */
     RES_COURSE_MAP_MR_1 = 0x1E5B,
     /* Title lines and waiting for the others (tpl2_JP_sp_titleFONT_*.tpl,
      * tpl2_JP_sp_VSwait*.tpl, tpl2_JP_sp_namCAMshot.tpl) */
@@ -471,9 +477,11 @@ enum YesNoKind {
     YESNO_KIND_COUNT = 14
 };
 
-/* The "!" warning sign (tpl2_Nam_target.tpl; clMrrCaution.h, clMrrDisp2.cpp). */
+/* The red frame clMrrCaution blinks round a kart (tpl2_Nam_target.tpl;
+ * clMrrCaution.h, clMrrDisp2.cpp); RES_NAM_TARGET_FRAME_WHITE is its white
+ * shape. */
 enum NamTargetSprite {
-    RES_NAM_TARGET_ALERT = 0x1CD4
+    RES_NAM_TARGET_FRAME_RED = 0x1CD4
 };
 
 /* The "TIME UP" logo (tpl2_TIME_UP.tpl; clTimeupDisp.cpp). */
@@ -551,7 +559,8 @@ enum GameSprite {
     /* tpl2_cp_001.tpl: race HUD. */
     RES_CP_LAP = 0xB3B,
     RES_CP_LAP_1 = 0xB3C,     /* the current lap's digits 1..9 follow LAP: RES_CP_LAP + lap */
-    RES_CP_LAP_TOTAL_0 = 0xB44, /* the lap count's digits: RES_CP_LAP_TOTAL_0 + laps */
+    RES_CP_LAP_TOTAL_0 = 0xB44, /* the lap count "/n" is RES_CP_LAP_TOTAL_0 + n; 0xB44 itself is the
+                                 * current lap's "9" */
     RES_CP_COINS = 0xB73,
     RES_CP_ITEM_FRAME = 0xB4E,     /* the frame of the held item (ItemSelectChildSprite) */
     RES_CP_ITEM_SHINE_1 = 0xB4F,   /* the two light bars over it */
@@ -827,10 +836,10 @@ enum FlowSprite {
     RES_ROUND_BANNER_PC = 0x1974,
     RES_ROUND_BANNER_KP = 0x1975,
     RES_ROUND_BANNER_RB = 0x1976,
-    RES_ROUND_MIRROR_1 = 0x1977, /* "ラウンド1" on the mirrored rounds' label */
-    RES_ROUND_MIRROR_2 = 0x1978,
-    RES_ROUND_MIRROR_3 = 0x1979,
-    RES_ROUND_MIRROR_4 = 0x197A,
+    RES_ROUND_LABEL_1 = 0x1977, /* "ラウンド1": the selected round's label */
+    RES_ROUND_LABEL_2 = 0x1978,
+    RES_ROUND_LABEL_3 = 0x1979,
+    RES_ROUND_LABEL_4 = 0x197A,
     RES_COURSE_THUMB_WC_1 = 0x1988,
     RES_COURSE_THUMB_WC_2 = 0x1989,
     RES_COURSE_NAMESEL_WC_1 = 0x198A,

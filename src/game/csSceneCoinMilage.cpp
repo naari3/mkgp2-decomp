@@ -907,12 +907,12 @@ void ItemWnd::ShowItem() {
         int a = Item_GetTier(itemId);
         int b = Item_GetOverlayIcon(itemId);
         short ra = a >= 0 ? a + RES_ITEMINFO_PANEL_RED : -1;
-        short rb = b >= 0 ? b + RES_ITEM_OVERLAY_0 : -1;
+        short rb = b >= 0 ? b + RES_ITEM_USAGE_0 : -1;
         ItemClass_GetColor(a);
         SAFE_DELETE(spr[1]);
         spr[1] = new Sprite(SPR_TAB_ITEMINFO_CARD);
         spr[1]->SetPos(386.0f, 256.0f);
-        spr[1]->SetAnimParam(RES_ITEM_OVERLAY_0, rb);
+        spr[1]->SetAnimParam(RES_ITEM_USAGE_0, rb);
         spr[1]->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, ra);
         spr[1]->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, (short)Item_GetIconSprite(itemId));
         spr[1]->layer = 5;

@@ -102,7 +102,7 @@ clFlowTaPlease::clFlowTaPlease() :
     C8SetDigit(sprite, Time_GetClockDigit(5, time), digit4);
     C8SetDigit(sprite, Time_GetClockDigit(7, time), digit5);
     sprite->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_TRIPLE_KINOKO);
-    sprite->SetAnimParam(RES_ITEM_OVERLAY_0, RES_ITEM_OVERLAY_0 + 3);
+    sprite->SetAnimParam(RES_ITEM_USAGE_0, RES_ITEM_USAGE_0 + 3);
     sprite->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, RES_ITEMINFO_PANEL_BLUE);
     sprite->Preload();
     prompt->SetFrontPos(256.0f, 454.0f);
