@@ -45,12 +45,12 @@
 #include "game/Lerp.h"
 #include "game/speed_curves.h"
 
-extern "C++" {
-}
-struct RankingPlacement {
-    float x, y, z, start, field10, field14, rx, ry;
-    float RankingPlacementY() const;
-    float RankingPlacementZ() const;
+struct PlatePlacement {
+    float x, y, z;              /* where the kart model ends */
+    float start, startY, startZ; /* where it starts; only start (x) is read */
+    float rx, ry;
+    float GetY() const;
+    float GetZ() const;
 };
 struct Sprite;
 
@@ -65,12 +65,12 @@ class clPlayerPlate : public nsMenuUtil::clMenuNode {
 public:
     clPlayerPlate(int frames, float fromX, float toX, float panelY,
                   int position, int screen, int character, unsigned char originalKart,
-                  int unused, const char *name, int number, const char *detail, int label,
+                  int unused, const char *name, int wins, const char *title, int frame,
                   clCamera *scene_, LObjList *lights_);
     virtual void Update();
     virtual void Draw();
     void UpdateTransform();
-    const RankingPlacement *placement;
+    const PlatePlacement *placement;
     std::auto_ptr<Sprite> back, front, mark;
     std::auto_ptr<KartDriver> driver;
     float from, to, speed, time, value;
@@ -84,14 +84,12 @@ public:
     float labelPos[4][2];
     unsigned char noPhoto;     /* no camera photo: resource is the namCAM_CPU face */
     short labelA, labelB;
-    unsigned char emblemLabel; /* labelA is a win-streak emblem, not the character label */
+    unsigned char emblemLabel; /* labelA is a wig (FaceEffect_GetWigRes), not the character's headwear */
 };
 }
 
-/* Ranking curve samples, character names, panel placements and animation
- * IDs. */
-/* Character names for the ranking board, katakana and full-width roman, by
- * character; RankingCharacterName shows the katakana row when
+/* Character names for the plates, katakana and full-width roman, by
+ * character; PlateCharacterName shows the katakana row when
  * isEnglishVersion() returns 0. */
 static const char *characterNamesKana[CHARA_COUNT] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ",
@@ -105,14 +103,14 @@ static const char *characterNamesRoman[CHARA_COUNT] = {
     "ＰＡＣ", "Ｍｓ．Ｐ", "ＲＥＤ", "ＷＡＬＵ",
     "ＭＡＭＥ"
 };
-static const char rankingEmptyName[12] = "";
-static const RankingPlacement rankingPlacements[4] = {
+static const char plateEmptyName[12] = "";
+static const PlatePlacement platePlacements[4] = {
     { -8.2f, 1.5f, 3.0f, -34.2f, 1.5f, 3.0f, 20.0f, -20.0f },
     { 14.5f, 1.5f, 3.0f, 48.5f, 1.5f, 3.0f, 20.0f, -40.0f },
     { -8.2f, -10.0f, 3.0f, -34.2f, -10.0f, 3.0f, 10.0f, -20.0f },
     { 14.5f, -10.0f, 3.0f, 48.5f, -10.0f, 3.0f, 10.0f, -40.0f },
 };
-static const short rankingScreenParams[4][3] = {
+static const short plateFrames[4][3] = {
     { RES_VS_INFO_PANEL, RES_VS_INFO_BAR_1, RES_CP_FACE_FRAME_RED },
     { RES_VS_INFO_PANEL + 1, RES_VS_INFO_BAR_1 + 1, RES_CP_FACE_FRAME_YELLOW },
     { RES_VS_INFO_PANEL + 2, RES_VS_INFO_BAR_1 + 2, RES_CP_FACE_FRAME_GREEN },
@@ -121,17 +119,17 @@ static const short rankingScreenParams[4][3] = {
 
 /* `const` on the result is needed: it decides the registers of the
  * clPlayerPlate constructor. */
-static inline const short RankingScreenAnim(int screen, int index) {
-    return rankingScreenParams[screen][index];
+static inline const short PlateFrameRes(int screen, int index) {
+    return plateFrames[screen][index];
 }
-static const short rankingHeadwear[24] = {
+static const short plateHeadwear[24] = {
     RES_CP_MARIO_CAP, RES_CP_CAP_LUIGI, RES_CP_CAP_WARIO, RES_CP_CAP_PEACH, RES_CP_CAP_BOWSER,
     RES_CP_CAP_TOAD, RES_CP_CAP_DK, RES_CP_CAP_YOSHI, RES_CP_CAP_PACMAN, RES_CP_CAP_MSPACMAN,
     RES_CP_CAP_BLINKY, RES_CP_CAP_WALUIGI, RES_CP_CAP_MAMETCH, 0, RES_CP_WIG_COLOURFUL, RES_CP_WIG_COWBOY,
     RES_CP_WIG_CLEOPATRA, RES_CP_WIG_PIRATE, RES_CP_WIG_CAT, RES_CP_WIG_PROFESSOR, RES_CP_WIG_SAMURAI,
     RES_CP_WIG_DINOSAUR, RES_CP_WIG_BEAR, RES_CP_WIG_HATTER
 };
-static const short rankingResources[15] = {
+static const short plateFaces[15] = {
     RES_CP_FACE_MARIO, RES_CP_FACE_LUIGI, RES_CP_FACE_WARIO, RES_CP_FACE_PEACH, RES_CP_FACE_BOWSER,
     RES_CP_FACE_TOAD, RES_CP_FACE_DK, RES_CP_FACE_YOSHI, RES_CP_FACE_PACMAN, RES_CP_FACE_MSPACMAN,
     RES_CP_FACE_BLINKY, RES_CP_FACE_WALUIGI, RES_CP_FACE_MAMETCH, RES_CP_FACE_ROBO_BLACK,
@@ -140,7 +138,7 @@ static const short rankingResources[15] = {
 
 /* The mirror badge's x by course number (CourseIndex), like the 17 entries
  * Course_GetRecordCursorX reads. */
-static const float rankingMirrorX[16] = {
+static const float reverseIconX[16] = {
     450.0f, 440.0f, /* cup 1 */
     445.0f, 440.0f, /* cup 2 */
     450.0f, 445.0f, /* cup 3 */
@@ -151,14 +149,14 @@ static const float rankingMirrorX[16] = {
     450.0f, 470.0f, /* cup 8 */
 };
 
-static inline const char *RankingCharacterName(int character) {
+static inline const char *PlateCharacterName(int character) {
     if (isEnglishVersion() == 0) {
         return characterNamesKana[character];
     }
     return characterNamesRoman[character];
 }
 
-static inline int RankingNameOffset(void) {
+static inline int PlateNameOffset(void) {
     if (isEnglishVersion() == 0) {
         return 12;
     }
@@ -166,8 +164,8 @@ static inline int RankingNameOffset(void) {
 }
 
 inline void FadeTrack::SetTrack(float from, float to, float speed) { SetAll(from, to, speed, 0.0f, from); }
-inline float RankingPlacement::RankingPlacementY() const { return y; }
-inline float RankingPlacement::RankingPlacementZ() const { return z; }
+inline float PlatePlacement::GetY() const { return y; }
+inline float PlatePlacement::GetZ() const { return z; }
 
 /* Moves the plate's kart model along x from `from` to `to` and builds its
  * matrix: scale 0.45, the placement's x and y rotations, then the position. */
@@ -179,7 +177,7 @@ inline void nsFlowBtPlease::clPlayerPlate::UpdateTransform() {
         time = 1.0f;
     }
     PSMTXScale(scale, 0.45f, 0.45f, 0.45f);
-    PSMTXTrans(translate, value, placement->RankingPlacementY(), placement->RankingPlacementZ());
+    PSMTXTrans(translate, value, placement->GetY(), placement->GetZ());
     PSMTXIdentity(matrix);
     PSMTXConcat(scale, matrix, matrix);
     PSMTXRotRad(rotate, 'x', MTXDegToRad(placement->rx));
@@ -263,11 +261,15 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
     UpdateTransform();
 }
 
+/* A plate sliding in from fromX: the name, the wins, the title; the photo
+ * frame of the cabinet (frame -1: no photo, the character's face; 0: the photo
+ * with the character's headwear; n: the photo with wig n - 1, FaceEffect_GetWigRes). unused is
+ * the cabinet's mode byte. */
 nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX, float panelY,
         int position, int screen, int character, unsigned char originalKart, int unused,
-        const char *name, int number, const char *detail, int label, clCamera *scene_, LObjList *lights_)
+        const char *name, int wins, const char *title, int frame, clCamera *scene_, LObjList *lights_)
     : nsMenuUtil::clMenuNode(0, frames),
-      placement(&rankingPlacements[position]),
+      placement(&platePlacements[position]),
       back(new Sprite(SPR_TAB_VSINFO_PLATE)), front(new Sprite(SPR_TAB_VSINFO_NAMES)),
       mark(new Sprite(SPR_ANI_VSWAIT_ADD)),
       driver(new KartDriver(6, character, matrix, 0, 0, originalKart == 1 ? KART_ORIGINAL : KART_NORMAL)),
@@ -289,7 +291,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 6, RES_BLANK);
-    text2.SetTextureW(detail);
+    text2.SetTextureW(title);
     text2.advance = -2.0f;
     front->Sample(RES_SYSFONT_DIGIT_0 + 8, &pos);
     labelPos[1][0] = pos.x;
@@ -297,9 +299,9 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     text2.SetPos(pos.x, pos.y);
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 8, RES_BLANK);
     text1.SetAlign(0);
-    text1.SetTexture("%03d", number);
+    text1.SetTexture("%03d", wins);
     front->Sample(RES_SYSFONT_DIGIT_0 + 10, &pos);
-    labelPos[2][0] = pos.x + RankingNameOffset();
+    labelPos[2][0] = pos.x + PlateNameOffset();
     labelPos[2][1] = pos.y;
     text1.SetPos(pos.x, pos.y);
     front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 10, RES_BLANK);
@@ -307,31 +309,31 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     front->Sample(RES_CP_FACE_FRAME_RED, &pos);
     labelPos[3][0] = pos.x;
     labelPos[3][1] = pos.y;
-    back->SetAnimParam(RES_VS_INFO_PANEL, RankingScreenAnim(screen, 0));
-    front->SetAnimParam(RES_VS_INFO_BAR_1, RankingScreenAnim(screen, 1));
+    back->SetAnimParam(RES_VS_INFO_PANEL, PlateFrameRes(screen, 0));
+    front->SetAnimParam(RES_VS_INFO_BAR_1, PlateFrameRes(screen, 1));
     if (screen == GetDisplayBufferIndex()) {
         front->SetAnimParam(RES_VS_INFO_YOU_1, (short)(screen + RES_VS_INFO_YOU_1));
     } else {
         front->SetAnimParam(RES_VS_INFO_YOU_1, RES_BLANK);
     }
     labelA = -1;
-    if (label == -1) {
+    if (frame == -1) {
         front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
-    } else if (label == 0) {
+    } else if (frame == 0) {
         front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
-        labelA = rankingHeadwear[character];
+        labelA = plateHeadwear[character];
     } else {
         front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
-        labelA = FaceEffect_GetWigRes(label - 1);
+        labelA = FaceEffect_GetWigRes(frame - 1);
         emblemLabel = 1;
     }
-    if (label >= 0) {
+    if (frame >= 0) {
         resource = screen + RES_NAMCAM_PHOTO_0;
         front->SetAnimParam(RES_CP_FACE_FRAME_RED, RES_BLANK);
         labelB = FaceEffect_GetSlotFrameRes(screen);
     } else {
         noPhoto = 1;
-        resource = rankingResources[character];
+        resource = plateFaces[character];
         Sprite *sprite = front.get();
         short anim = FaceEffect_GetSlotFrameRes(screen);
         sprite->SetAnimParam(RES_CP_FACE_FRAME_RED, anim);
@@ -351,7 +353,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     UpdateTransform();
 }
 
-/* The versus "please wait" screen: course backdrop and title, mirror mark for
+/* The versus "please wait" screen: course backdrop and title, reverse icon for
  * reverse rounds, and a name plate with the driver for every linked cabinet
  * in this machine's group. */
 clFlowBtPlease::clFlowBtPlease() {
@@ -378,10 +380,10 @@ clFlowBtPlease::clFlowBtPlease() {
     list.push_back(new nsMenuUtil::clMenuNode(sprite, 0));
     nsMenuUtil::clMenuNode *entry;
     if (g_reverseRoundFlag == 1) {
-        Sprite *mirror =
-            new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, rankingMirrorX[CourseIndex(g_cupId, g_longRoundFlag)], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        mirror->layer = 6;
-        entry = new nsMenuUtil::clMenuNode(mirror, 20);
+        Sprite *reverseIcon =
+            new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, reverseIconX[CourseIndex(g_cupId, g_longRoundFlag)], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        reverseIcon->layer = 6;
+        entry = new nsMenuUtil::clMenuNode(reverseIcon, 20);
         entry->tracks[0].SetTrack(0.0f, 1.0f, 0.1f);
         list.push_back(entry);
     }
@@ -407,7 +409,7 @@ clFlowBtPlease::clFlowBtPlease() {
         PcbLinkSlot *slot = PcbSlot_GetByIndex(i);
         if ((int)slot->hdr.bytes.head.role == g_localPcbRole) {
             int character = slot->info.display.character;
-            const char *name = RankingCharacterName(character);
+            const char *name = PlateCharacterName(character);
             if (slot->hdr.bytes.status.cardUse) {
                 name = (const char *)slot->info.name;
             }
@@ -431,7 +433,7 @@ clFlowBtPlease::clFlowBtPlease() {
 }
 
 clFlowBtPlease::~clFlowBtPlease() {
-    for (RankingFlowIter it = list.begin(); it != list.end(); ++it) {
+    for (PlateMenuIter it = list.begin(); it != list.end(); ++it) {
         delete *it;
     }
     delete world;
@@ -451,7 +453,7 @@ int clFlowBtPlease::Update() {
             }
         }
     }
-    RankingFlowIter it = list.begin();
+    PlateMenuIter it = list.begin();
     for (; it != list.end(); ++it) {
         (*it)->Tick();
     }
@@ -497,7 +499,7 @@ int clFlowBtPlease::WaitSync() {
 }
 
 void clFlowBtPlease::Draw() {
-    for (RankingFlowIter it = list.begin(); it != list.end(); ++it) {
+    for (PlateMenuIter it = list.begin(); it != list.end(); ++it) {
         (*it)->Render();
     }
 }
