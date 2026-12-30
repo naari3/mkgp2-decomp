@@ -101,8 +101,9 @@ public:
 extern "C" {
 unsigned char g_ezTopFirstCreate = 1;
 unsigned char g_ezTopUseMenuSystem = 1;
-/* Unlock slots (g_itemUnlockGrid), not item ids. */
-int g_ezTopDefaultItems[3] = {114, 115, 115};
+/* Item ids: they go to g_roundItemChoices and RaceSlot_SetItemSlotByte as
+ * they are, and the menu's widgets show them with SetItem (item ids). */
+int g_ezTopDefaultItems[3] = {ITEM_YUKI_GUMO, ITEM_AMA_GUMO, ITEM_AMA_GUMO};
 }
 
 clJobRunner *clEzTop_Create() {
