@@ -66,3 +66,53 @@ names ignored), the marked form 0 lines.
   other runs of per-element calls out without a mark
   (`SpriteGroup_CreateOrInit` in `clFlowCCDate::clFlowCCDate`,
   `SpaceItemTexts`).
+
+### The "unrolled" marks: material for the decision (lane 1, 2026-12-30 late)
+
+Counted as above (instruction lists of the function in the unit's object
+and in the target, relocation names and addresses left out; the marked form
+is 0). Every loop below was written in place of the marked lines and nothing
+else changed.
+
+| mark | function(s) | calls in a row | what they do | loop forms tried, lines off |
+|---|---|---|---|---|
+| `clCGameKP.cpp` 710 | `BossKoopa::BossKoopa` (in `__ct__9BossKoopaFii`) | 4 × `StartAnim` (2 calls each) | start the four Bowser animations | `for` 71, pointer 71, the inline body in the loop 71, counting down 70, two loops 77 |
+| `clFlowClass.cpp` 105 | `__dt__11clFlowClassFv` | 3 × `delete` | free the class sprites, last first | down 99, up 100, `while (i--)` 101 (of 103) |
+| `FlowCardCheck.cpp` 217 | `SetItemTexts`, inline in both item pages' constructors and `clFlowCCCharaItem::Select` | 4 × `SetText` | blank texts 4 to 7 | `for` 59 / 94 / 168, pointer 58 / 92 / 168 |
+| `FlowCardCheck.cpp` 241 | `PlaceItemTexts`, inline in both constructors | 8 × `SetPos` | place the eight texts | `for` 317 / 102, through `PositionOffsetText` 321 / 282 |
+| `miyazakishare.cpp` 1090 | `DList_GetWorldQuads` | 1 × `PSMTXMultVec` + 3 × `ToWorld` | four corners of a quad to world space | corners 1 to 3 in a loop 516, all four through the matrix 545, all four through `ToWorld` 317 (of 530) |
+| `PreloadItemResources.cpp` 15, 186 | `PreloadEffectResources`, `PreloadItemResources` | runs of 2 to 6 `FileLoader_Open` | open the model archives a set or item uses | the three bazooka models (ids 0x5C to 0x5E) as a loop 268 |
+
+Why no loop can give the target: MWCC does not unroll a loop that has a call
+in it (docs/thread_tips.md). Every loop above stays a loop with its counter
+and its branch back, so the straight lines of the target can only come from
+straight lines in the source (or a macro that expands to them).
+
+Where the same file writes runs out without a mark, and why they look
+written by hand:
+
+- `clCGameKP.cpp`, the same class: the constructor clears `anims` with a
+  loop (`bdnz` in the target) and the destructor deletes them with a loop,
+  then the four `new clNormal3D` lines each name their own file. So the
+  author wrote loops in this class where the target has loops; the four
+  `StartAnim` lines sit next to the four `new` lines that cannot be a loop.
+- `FlowCardCheck.cpp`: `SpaceItemTexts` sets five spacings in the order 0, 2,
+  1, 3, 4 with different values; the constructors call
+  `SpriteGroup_CreateOrInit` per group with a different table each time
+  (`kDateGrp0`, `kDateGrp1`, `kDateGrp2a`/`2b` under a condition, ...).
+  The same constructors also have real loops (`text[i] = new TextManager`,
+  the fonts), so this author used both.
+- `clFlowClass.cpp`: the constructor makes `sprites[0]`, `[1]`, `[2]` one by
+  one with their own positions and versus cases.
+- `miyazakishare.cpp`: `DList_GetWorldFaces` just above writes its corners
+  one by one in reversed order (2, 1, 0), and the marked quad itself is not
+  uniform (the first corner uses the matrix already fetched, the other three
+  fetch it again).
+- `PreloadItemResources.cpp`: every line names its model by its own id, as
+  in the cases that are not runs; the runs are only the ids that happen to be
+  neighbours in the table.
+
+The difference between marked and unmarked: in the marked places all the
+lines are the same except for the index, so a loop could have been written;
+in the unmarked ones something else differs (a constant, a file name, the
+order).
