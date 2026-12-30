@@ -1587,6 +1587,15 @@ void Effect_ToonSmoke_SpawnAll(DrawEffect *parent) {
     parent->Free();
 }
 
+/* A clear black sheet over the whole screen, for a fade. */
+static inline void FillScreenBlack(ResCtrl &sheet) {
+    sheet.Clear();
+    sheet.mode = RESCTRL_TEV_COLOR;
+    sheet.Show(320.0f, 240.0f);
+    sheet.SetSize(640.0f, 480.0f);
+    sheet.SetColor(0);
+}
+
 /* Sprite resource ids of the fire movie, one per frame
  * (tpl2_c26_fire_mov_00.tpl .. _67.tpl, 320x240 each). */
 const int g_fireMovieFrames[68] = {
@@ -1623,11 +1632,7 @@ void Effect_FireMovie_Update(DrawEffect *self)
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
         ResCtrl overlay;
-        overlay.Clear();
-        overlay.mode = RESCTRL_TEV_COLOR;
-        overlay.Show(320.0f, 240.0f);
-        overlay.SetSize(640.0f, 480.0f);
-        overlay.SetColor(0);
+        FillScreenBlack(overlay);
         self->work.handle[1] = overlay.CreateHandle(0);
         SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
 
@@ -1673,11 +1678,7 @@ static void FadeToBlack(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         ResCtrl r;
-        r.Clear();
-        r.mode = RESCTRL_TEV_COLOR;
-        r.Show(320.0f, 240.0f);
-        r.SetSize(640.0f, 480.0f);
-        r.SetColor(0);
+        FillScreenBlack(r);
         self->work.handle[0] = r.CreateHandle(0);
         self->work.fade.level = 0.0f;
         self->work.timers[0] = 22;

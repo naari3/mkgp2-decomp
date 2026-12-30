@@ -1103,9 +1103,7 @@ void ItemSelectState::FillRemainingSlots() {
 
 /* Makes desc a clear black sheet over the whole screen. */
 static inline void FillScreenBlack(ResCtrl &desc) {
-    desc.mode = RESCTRL_TEV_COLOR;
-    desc.SetSize(640.0f, 480.0f);
-    desc.Show(320.0f, 240.0f);
+    desc.FillScreen();
     for (int k = 0; k < 4; k++) desc.colors[k] = 0;
 }
 
