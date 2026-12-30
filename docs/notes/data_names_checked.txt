@@ -1058,7 +1058,7 @@ g_nonFirstFinishFlag
 g_rankSlotCount
 g_clGameInstance
 g_lakituDropStarted
-g_attractKind13Seen
+g_attractBngLogoShown
 g_gameOverReturned
 g_allCupsComplete
 g_vsFirstFrameDone

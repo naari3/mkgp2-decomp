@@ -70,6 +70,8 @@ extern unsigned char g_cardHasUra;
 extern enum CcClass g_ccClass;
 extern enum CharacterId g_characterId;
 extern int g_namCamFrameChoice;
+/* The start countdown: 4 before it begins, then 3, 2, 1 as each light shows
+ * (LakituStart), 0 from GO on. */
 extern int g_countdownPhase;
 extern int g_courseVariantIdx;
 extern int g_cupId;
@@ -104,6 +106,9 @@ enum PcbRole {
 extern int g_localPcbRole; /* enum PcbRole */
 extern int g_longRoundFlag;
 extern unsigned char g_namCamPhotoTaken; /* set when the name camera has taken this player's photo */
+/* 1 when the player's last race was not won (second or lower, or time up),
+ * 0 after a win and at the start of a play; the computer karts of the next
+ * race take their second set of course values then (clEnemyParam4Player). */
 extern unsigned char g_nonFirstFinishFlag;
 extern int g_pcbSlotMode;
 extern signed char g_isPcbHost; /* 1 on the cabinet that hosts the PCB link */
@@ -131,7 +136,8 @@ extern float g_pcbSendInfoValue;
 extern unsigned char g_pcbSendHeadFlag2;
 extern unsigned char g_pcbSendStatusFlag2;
 extern unsigned char g_pcbSendStateFlag0;
-extern unsigned char g_attractKind13Seen;
+/* Set once the attract loop has shown the BNG logo; later loops skip it. */
+extern unsigned char g_attractBngLogoShown;
 extern int g_battleLoadDone;
 extern unsigned char g_cardUse;
 extern int g_courseObjectLap;

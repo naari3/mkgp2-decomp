@@ -4084,10 +4084,10 @@ void clCSSceneAttract::Update() {
         do {
             index++;
             if (g_attractStatusEntries[index].kind == ATTRACT_BNG_LOGO) {
-                if (g_attractKind13Seen == 1) {
+                if (g_attractBngLogoShown == 1) {
                     index++;
                 }
-                g_attractKind13Seen = 1;
+                g_attractBngLogoShown = 1;
             }
             if (g_attractStatusEntries[index].kind >= ATTRACT_KINDS) {
                 index = 1;

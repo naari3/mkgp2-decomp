@@ -4411,7 +4411,7 @@ static inline int ApplyCourse(int cup, int longRound, int variant, int reverse);
  * docs/notes/rtti_classes.md (clGame). */
 template <> clGame *teSingleton<clGame>::ms_instance; /* 806D12DC, strong: this unit owns it */
 unsigned char g_lakituDropStarted; /* 806D12E0 */
-unsigned char g_attractKind13Seen; /* 806D12E1 */
+unsigned char g_attractBngLogoShown; /* 806D12E1 */
 unsigned char g_gameOverReturned; /* 806D12E2 */
 unsigned char g_allCupsComplete[3]; /* 806D12E4 */
 
@@ -4476,7 +4476,7 @@ clGame::clGame() {
     TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
     bool creditReady = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME) <= 0;
-    g_attractKind13Seen = 0;
+    g_attractBngLogoShown = 0;
     g_creditReadyAtTitle = creditReady;
     g_gameOverReturned = 0;
     for (int i = 0; i < 3; i++) {

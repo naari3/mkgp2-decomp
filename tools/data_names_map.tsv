@@ -7663,7 +7663,7 @@ lbl_806D12AF	g_cardHasUra
 lbl_806D12C0	g_raceCounter
 lbl_806D12C4	PCBComm_BuildBroadcastSlot_bss_806D12C4
 lbl_806D12D8	g_rankSlotCount
-lbl_806D12E1	g_attractKind13Seen
+lbl_806D12E1	g_attractBngLogoShown
 lbl_806D12E2	g_gameOverReturned
 lbl_806D12E8	g_vsFirstFrameDone
 lbl_806D12EC	g_vsKartSlot
