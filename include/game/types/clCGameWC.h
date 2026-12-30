@@ -30,5 +30,6 @@ struct clCGameWC : clCGame {
     int resultFrame;       /* frames since finishing; the result is shown at 0 */
     unsigned char x48, pad49[3]; /* x48: only cleared in the constructor */
     clCGameWC();
+    void CheckBanana(float (*m)[4], Vec &cur, Vec &delta);
 };
 #endif /* GAME_TYPES_CLCGAMEWC_H */

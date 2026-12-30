@@ -22,7 +22,7 @@ struct clStageSelect : clJobRunner {
     clStageSelect() : counter(0) {}
 };
 
-extern "C" clJobRunner *GameMode_StageSelect_Ctor(void)
+clJobRunner *GameMode_StageSelect_Ctor(void)
 {
     return new clStageSelect;
 }

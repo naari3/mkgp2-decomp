@@ -615,10 +615,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
         cur = 0;
         prev = 0;
         for (j = 1; j < 9; j++) {
-            if (PlayerData_HasReachedRound(pd, mode, j, 3) == 1) {
+            if (pd->HasReachedRound(mode, j, 3) == 1) {
                 cur++;
             }
-            if (PlayerData_HasReachedRound(&g_playerDataAtRaceStart, mode, j, 3) == 1) {
+            if (g_playerDataAtRaceStart.HasReachedRound(mode, j, 3) == 1) {
                 prev++;
             }
         }
@@ -631,10 +631,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
         cur = 0;
         prev = 0;
         for (j = 1; j < 9; j++) {
-            if (PlayerData_HasReachedRound(pd, mode, j, 7) == 1) {
+            if (pd->HasReachedRound(mode, j, 7) == 1) {
                 cur++;
             }
-            if (PlayerData_HasReachedRound(&g_playerDataAtRaceStart, mode, j, 7) == 1) {
+            if (g_playerDataAtRaceStart.HasReachedRound(mode, j, 7) == 1) {
                 prev++;
             }
         }
@@ -666,10 +666,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
             for (j = 0; j < 8; j++) {
                 cur = 0;
                 prev = 0;
-                if (PlayerData_HasReachedRound(pd, i, courses[j], 3) == 1) {
+                if (pd->HasReachedRound(i, courses[j], 3) == 1) {
                     cur = 1;
                 }
-                if (PlayerData_HasReachedRound(&g_playerDataAtRaceStart, i, courses[j], 3) == 1) {
+                if (g_playerDataAtRaceStart.HasReachedRound(i, courses[j], 3) == 1) {
                     prev = 1;
                 }
                 if (cur != prev && cur >= 1) {
@@ -686,10 +686,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
             for (j = 0; j < 8; j++) {
                 cur = 0;
                 prev = 0;
-                if (PlayerData_HasReachedRound(pd, i, courses[j], 7) == 1) {
+                if (pd->HasReachedRound(i, courses[j], 7) == 1) {
                     cur = 1;
                 }
-                if (PlayerData_HasReachedRound(&g_playerDataAtRaceStart, i, courses[j], 7) == 1) {
+                if (g_playerDataAtRaceStart.HasReachedRound(i, courses[j], 7) == 1) {
                     prev = 1;
                 }
                 if (cur != prev && cur >= 1) {

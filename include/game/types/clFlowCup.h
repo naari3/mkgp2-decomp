@@ -89,6 +89,7 @@ public:
     virtual ~clFlowCup();
     virtual int Update();
     virtual void Draw();
+    void TurnPage(int mode, int cursor);
     int SetTileState(int index, int state);
     unsigned char TickSlot(int index);
     void RefreshUnlocks(int round);

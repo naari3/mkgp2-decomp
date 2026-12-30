@@ -32,11 +32,11 @@ struct Cave16A : MapPart16A {
     virtual ~Cave16A();
 };
 extern "C" {
-extern int g_longRoundFlag;
-DObj16A *HSD_JObjGetDObj(HSD_JObj *);
-TObj16A *HSD_MObjGetTObj(void *);
-struct KartDriver *RaceSlot_GetDriverPtr(int);
-struct clCamera *GetCourseScene3D(void);
 #include <dolphin/mtx.h>
 }
+extern int g_longRoundFlag;
+extern "C" DObj16A *HSD_JObjGetDObj(HSD_JObj *);
+extern "C" TObj16A *HSD_MObjGetTObj(void *);
+struct KartDriver *RaceSlot_GetDriverPtr(int);
+struct clCamera *GetCourseScene3D(void);
 #endif

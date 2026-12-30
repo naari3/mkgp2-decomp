@@ -13,7 +13,6 @@
 #include "game/types/ISESlot.h"
 #include "game/MathInline.h"
 #include "MSL_C/arith.h"
-extern "C" {
 
 /* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
 unsigned char g_playDemoActive;
@@ -27,10 +26,8 @@ static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int t
 /* One sixtieth of a second: the time a frame adds to a lap. */
 #define FRAME_TIME (1.0f / 60.0f)
 
-}
-
 /* Defined below. */
-extern "C" unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos);
+unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos);
 float Point_Distance(float ax, float ay, float az, float bx, float by, float bz);
 
 /* The path manager embeds the path cursor at offset 0 (PathManager.h has the

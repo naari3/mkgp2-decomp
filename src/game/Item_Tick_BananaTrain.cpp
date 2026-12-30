@@ -172,6 +172,11 @@ static inline void DropBanana(ItemObject *&banana) {
     banana->sprite.animated = 0;
 }
 
+static inline void EndTrain(ItemObject *self, GabyouTripleWork *sub) {
+    sub->driver->itemBus->OrMask(ITEMFX_BANANA_TRAIN_DONE);
+    self->state = ITEM_STATE_DONE;
+}
+
 /* Released: the cars trail behind the kart on the ground, the first kept
  * within 25 of a point 3 behind it and each other within 25 of the car
  * ahead, for up to 600 frames or until the kart loses ITEMFX_BANANA_TRAIN;
@@ -228,8 +233,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
                     DropBanana(sub->items[j]);
                 }
             }
-            sub->driver->itemBus->OrMask(ITEMFX_BANANA_TRAIN_DONE);
-            self->state = ITEM_STATE_DONE;
+            EndTrain(self, sub);
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(sub->driver);
@@ -242,9 +246,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         }
 
         sub->items[i]->BackOnTrackAfter(sub->items[i]->common.timers[0]);
-        if (sub->items[i]->common.timers[0] != 0) {
-            sub->items[i]->common.timers[0]--;
-        }
+        Timer_Tick(&sub->items[i]->common.timers[0]);
 
         if (sub->items[i]->hitState == ITEMHIT_HIT) {
             for (int j = 0; j < TRIPLE_ITEMS; j++) {
@@ -264,8 +266,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
                     DropBanana(sub->items[j]);
                 }
             }
-            sub->driver->itemBus->OrMask(ITEMFX_BANANA_TRAIN_DONE);
-            self->state = ITEM_STATE_DONE;
+            EndTrain(self, sub);
             return;
         }
 

@@ -331,6 +331,52 @@ enum WaraiClingSubStep {
 /* What the bag laughs at this frame. */
 enum WaraiLaugh { LAUGH_NONE, LAUGH_RANK_LOST, LAUGH_BONK };
 
+static inline void EndCling(ItemObject *self, StickyItemWork *w) {
+    self->sprite.animated = 0;
+    DrawEffect_FreeAndClear(&w->fx);
+    self->SetState(ITEM_STATE_DONE);
+}
+
+static inline void StopLaughing(ItemObject *self) {
+    if (self->sprite.state == SPRITE_ANIM_WRAP) {
+        self->sprite.SetAnim(WARAIANIM_CLING);
+    }
+}
+
+/* The louder the bag laughs, the wider and faster it swings. */
+static inline void Swing(ItemObject *self, StickyItemWork *w) {
+    switch (self->sprite.anim) {
+    case WARAIANIM_CLING:
+        if (DEG_TO_RAD(45.0f) < w->amplitude) {
+            Angle_TurnBackBy(w->amplitude, 1.0f);
+        }
+        break;
+    case WARAIANIM_LAUGH:
+        if (DEG_TO_RAD(45.0f) < w->amplitude) {
+            Angle_TurnBackBy(w->amplitude, 1.0f);
+        }
+        StopLaughing(self);
+        break;
+    case WARAIANIM_LAUGH_LOUD:
+        if (w->amplitude < DEG_TO_RAD(75.0f)) {
+            Angle_TurnBy(w->amplitude, 2.0f);
+        }
+        StopLaughing(self);
+        break;
+    }
+    switch (self->sprite.anim) {
+    case WARAIANIM_IDLE:
+        Angle_TurnBy(w->angle, 2.0f);
+        break;
+    case WARAIANIM_LAUGH:
+        Angle_TurnBy(w->angle, 2.0f);
+        break;
+    case WARAIANIM_LAUGH_LOUD:
+        Angle_TurnBy(w->angle, 4.5f);
+        break;
+    }
+}
+
 /* On the kart it hit: slides round to (0, 12, 15) in kart space, then sways
  * there laughing (SE_WARAI_BUKURO_LAUGH or _2, faster swings while the kart
  * loses a place or bonks) for 480 frames (660 for the long one), and fades
@@ -427,46 +473,11 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         }
         if (w->timers[0] == 0) {
             if (self->FadeStep(0.05f)) {
-                self->sprite.animated = 0;
-                DrawEffect_FreeAndClear(&w->fx);
-                self->SetState(ITEM_STATE_DONE);
+                EndCling(self, w);
                 return;
             }
         }
-        switch (self->sprite.anim) {
-        case WARAIANIM_CLING:
-            if (DEG_TO_RAD(45.0f) < w->amplitude) {
-                Angle_TurnBackBy(w->amplitude, 1.0f);
-            }
-            break;
-        case WARAIANIM_LAUGH:
-            if (DEG_TO_RAD(45.0f) < w->amplitude) {
-                Angle_TurnBackBy(w->amplitude, 1.0f);
-            }
-            if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnim(WARAIANIM_CLING);
-            }
-            break;
-        case WARAIANIM_LAUGH_LOUD:
-            if (w->amplitude < DEG_TO_RAD(75.0f)) {
-                Angle_TurnBy(w->amplitude, 2.0f);
-            }
-            if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnim(WARAIANIM_CLING);
-            }
-            break;
-        }
-        switch (self->sprite.anim) {
-        case WARAIANIM_IDLE:
-            Angle_TurnBy(w->angle, 2.0f);
-            break;
-        case WARAIANIM_LAUGH:
-            Angle_TurnBy(w->angle, 2.0f);
-            break;
-        case WARAIANIM_LAUGH_LOUD:
-            Angle_TurnBy(w->angle, 4.5f);
-            break;
-        }
+        Swing(self, w);
         Vec2_RotateY(&rot, &w->offset, w->amplitude * sinf(w->angle));
         rot.y += 4.0f * Math_FAbs(cosf(w->angle)) + -4.0f;
         Mtx44_TransformVec3(&self->position, m, rot);
@@ -493,9 +504,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         }
         if (w->timers[0] == 0) {
             if (self->FadeStep(0.05f)) {
-                self->sprite.animated = 0;
-                DrawEffect_FreeAndClear(&w->fx);
-                self->SetState(ITEM_STATE_DONE);
+                EndCling(self, w);
                 return;
             }
         }

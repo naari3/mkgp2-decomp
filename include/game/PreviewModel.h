@@ -8,10 +8,7 @@ void PreviewModel_FreeLists();
 void PreviewModel_Queue(clCSModelInterface *m, int layer);
 void PreviewModel_RenderAll();
 void PreviewModel_RenderLayer(int layer);
-extern "C" {
 
 int PreviewModel_InitLists();
-
-}
 
 #endif /* GAME_PREVIEWMODEL_H */

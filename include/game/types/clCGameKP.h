@@ -9,6 +9,10 @@ struct BossKoopa; struct ChallengeGoalCamera; struct HSD_LObj; struct HSD_JObj; 
 struct clCGameKP : clCGame {
     virtual ~clCGameKP();
     virtual int Update();
+    void Hop();
+    void ShowResult();
+    void LandKart(float tireStrength);
+    void StartLaneChange(int target);
     virtual void Draw();
     void DrawRace();
     void InitFields();

@@ -510,11 +510,8 @@ static inline void ClearFade(float &weight) {
     }
 }
 
-/* The normal camera step: the spin and shake, the speed-effect saturation
- * eased towards its target, then the chase camera (the course camera blend
- * during the intro, the first-person view, ground bumps, the spin's tilt)
- * and the world camera. */
-void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
+/* The camera swings out to one side and back. */
+inline void clPlayCamera::StepSpin() {
     if (spin.on != 0) {
         spin.angle += spin.step;
         if (spin.step > 0.0f) {
@@ -528,10 +525,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
         }
     }
 
-    if (shake.IsActive() != 0) {
-        shake.Step();
-    }
+}
 
+/* A twentieth of the way to targetSaturation in each frame. */
+inline void clPlayCamera::EaseSaturation() {
     float d = 0.05f * (float)PlayCam_fabsd(targetSaturation - saturation);
     if (targetSaturation > saturation) {
         saturation += d;
@@ -545,6 +542,19 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
         }
     }
 
+}
+
+/* The normal camera step: the spin and shake, the speed-effect saturation
+ * eased towards its target, then the chase camera (the course camera blend
+ * during the intro, the first-person view, ground bumps, the spin's tilt)
+ * and the world camera. */
+void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
+    StepSpin();
+    if (shake.IsActive() != 0) {
+        shake.Step();
+    }
+
+    EaseSaturation();
     if (lineCam != 0) {
         if (introFade > 0.0f) {
             Float_StepDown(&introFade, 1.0f / 360.0f, 0.0f);

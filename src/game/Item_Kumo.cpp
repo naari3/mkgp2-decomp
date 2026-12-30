@@ -62,6 +62,7 @@ struct VecCurve5 {
     float x[5];
     float y[5];
     float z[5];
+    void GetKey(int i, Vec *out);
 };
 
 /* .rodata 0x80331698..0x80331BD8, after the shared speed table. */
@@ -325,6 +326,25 @@ static inline void ScaleCloud(ItemObject *self, const char *body, float scaleA, 
     self->sprite.SetJointScaleByName("item_me_chn6_joint", scaleC, scaleC, 1.0f);
 }
 
+inline void VecCurve5::GetKey(int i, Vec *out) {
+    out->x = x[i];
+    out->y = y[i];
+    out->z = z[i];
+}
+
+/* The weather's looping sound: its last pass, and a cut at once. */
+static inline void EndLoop(CloudItemWork *sub, int id) {
+    SoundMgr_EndSE(id, sub->seCh);
+    sub->seLoop = 0;
+}
+
+static inline void StopLoop(CloudItemWork *sub, int id) {
+    if (sub->seLoop != 0) {
+        SoundMgr_StopSE_OrSpecial(id, 0);
+    }
+    sub->seLoop = 0;
+}
+
 /* Over the kart it hit for up to 1800 frames: the thunder cloud shocks it
  * (ITEMFX_THUNDER_SHOCK, SE_THUNDER_SHOCK), the snow and rain clouds start
  * their weather effect, with their looping sounds; it leaves when the kart's
@@ -386,12 +406,10 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
                 sub->fx->work.cloud.raining = 0;
             }
             if (self->kind == ITEM_RAI_UN) {
-                SoundMgr_EndSE(SE_RAIUN_LOOP, sub->seCh);
-                sub->seLoop = 0;
+                EndLoop(sub, SE_RAIUN_LOOP);
             }
             if (self->kind == ITEM_AMA_GUMO) {
-                SoundMgr_EndSE(SE_AMAGUMO_LOOP, sub->seCh);
-                sub->seLoop = 0;
+                EndLoop(sub, SE_AMAGUMO_LOOP);
             }
             self->step++;
         }
@@ -412,16 +430,10 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             Item_Kumo_Burst(self, sub);
             DrawEffect_FreeAndClear(&sub->fx);
             if (self->kind == ITEM_RAI_UN) {
-                if (sub->seLoop != 0) {
-                    SoundMgr_StopSE_OrSpecial(SE_RAIUN_LOOP, 0);
-                }
-                sub->seLoop = 0;
+                StopLoop(sub, SE_RAIUN_LOOP);
             }
             if (self->kind == ITEM_AMA_GUMO) {
-                if (sub->seLoop != 0) {
-                    SoundMgr_StopSE_OrSpecial(SE_AMAGUMO_LOOP, 0);
-                }
-                sub->seLoop = 0;
+                StopLoop(sub, SE_AMAGUMO_LOOP);
             }
             self->Finish();
             return;
@@ -476,13 +488,9 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         float x = self->sprite.frame;
         curveA.Eval(x, &scaleA);
         if (x <= curveB.t[0]) {
-            scaleB.x = curveB.x[0];
-            scaleB.y = curveB.y[0];
-            scaleB.z = curveB.z[0];
+            curveB.GetKey(0, &scaleB);
         } else if (curveB.t[4] <= x) {
-            scaleB.x = curveB.x[4];
-            scaleB.y = curveB.y[4];
-            scaleB.z = curveB.z[4];
+            curveB.GetKey(4, &scaleB);
         } else {
             for (int i = 0; i < 4; i++) {
                 if (curveB.t[i] <= x && x <= curveB.t[i + 1]) {
@@ -495,9 +503,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         }
         scaleC = (1.4f - 1.0f) * (x / 30.0f) + 1.0f;
     } else {
-        scaleB.x = curveB.x[4];
-        scaleB.y = curveB.y[4];
-        scaleB.z = curveB.z[4];
+        curveB.GetKey(4, &scaleB);
         scaleA = curveA.v[3];
         scaleC = 1.4f;
     }

@@ -842,6 +842,49 @@ void Item_OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDrive
     c->victim = victim;
 }
 
+static inline void TurnUpTo30(float &yaw) {
+    yaw = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + yaw);
+}
+
+static inline void TurnBackUpTo30(float &yaw) {
+    yaw = Angle_Wrap(yaw - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
+}
+
+/* After a bounce off an edge: some degrees nearer to the diagonal, so that
+ * the text does not run along the edge. */
+static inline void Veer(float &yaw) {
+    float a = yaw;
+    if (a < -DEG_TO_RAD(90.0f)) {
+        if (a < -DEG_TO_RAD(135.0f)) {
+            TurnUpTo30(yaw);
+        } else {
+            TurnBackUpTo30(yaw);
+        }
+    } else if (a < 0.0f) {
+        if (a < -DEG_TO_RAD(45.0f)) {
+            TurnUpTo30(yaw);
+        } else {
+            TurnBackUpTo30(yaw);
+        }
+    } else if (a < DEG_TO_RAD(90.0f)) {
+        if (a < DEG_TO_RAD(45.0f)) {
+            TurnUpTo30(yaw);
+        } else {
+            TurnBackUpTo30(yaw);
+        }
+    } else if (a < DEG_TO_RAD(135.0f)) {
+        TurnUpTo30(yaw);
+    } else {
+        TurnBackUpTo30(yaw);
+    }
+}
+
+static inline void FreeName(int name) {
+    if (name != -1) {
+        ReleaseResource(name);
+    }
+}
+
 /* What ITEM_OJAMA_FRAME puts on the screen of the kart it hits
  * (Item_OjamaFrame spawns it; ITEMMODEL_IT_W_01_OJAMA). Three carrots wander
  * around the screen, bouncing off its edges, while the horn SE loops; once
@@ -914,36 +957,7 @@ void Item_OjamaScreen_Update(ItemObject *self) {
                 hit = 1;
             }
             if (hit) {
-                float a = c->yaw[i];
-                if (a < -DEG_TO_RAD(90.0f)) {
-                    if (a < -DEG_TO_RAD(135.0f)) {
-                        c->yaw[i] =
-                            Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
-                    } else {
-                        c->yaw[i] =
-                            Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
-                    }
-                } else if (a < 0.0f) {
-                    if (a < -DEG_TO_RAD(45.0f)) {
-                        c->yaw[i] =
-                            Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
-                    } else {
-                        c->yaw[i] =
-                            Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
-                    }
-                } else if (a < DEG_TO_RAD(90.0f)) {
-                    if (a < DEG_TO_RAD(45.0f)) {
-                        c->yaw[i] =
-                            Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
-                    } else {
-                        c->yaw[i] =
-                            Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
-                    }
-                } else if (a < DEG_TO_RAD(135.0f)) {
-                    c->yaw[i] = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloatMax(30.0f)) + c->yaw[i]);
-                } else {
-                    c->yaw[i] = Angle_Wrap(c->yaw[i] - DEG_TO_RAD(Rand_RangeFloatMax(30.0f)));
-                }
+                Veer(c->yaw[i]);
             }
         } else {
             if (c->pos[i].x < -640.0f) {
@@ -970,12 +984,8 @@ void Item_OjamaScreen_Update(ItemObject *self) {
 
     if (c->gone[0] && c->gone[1] && c->gone[2]) {
         SoundMgr_EndSE(SE_OJAMA_SCREEN, c->se);
-        if (c->names[0] != -1) {
-            ReleaseResource(c->names[0]);
-        }
-        if (c->names[1] != -1) {
-            ReleaseResource(c->names[1]);
-        }
+        FreeName(c->names[0]);
+        FreeName(c->names[1]);
         self->FreeToPool();
         return;
     }

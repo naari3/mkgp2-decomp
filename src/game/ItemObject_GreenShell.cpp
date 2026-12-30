@@ -146,6 +146,34 @@ static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->EaseScale(1.75f);
 }
 
+/* Each kind of shell has a trail of its own colour. */
+static inline void ColourTrail(ItemObject *self, GreenShellWork *w) {
+    if (w->eff != 0) {
+        switch (self->kind) {
+        case ITEM_MIDORI_KOURA:
+            w->eff->variant = GLOWTRAIL_BLUR;
+            break;
+        case ITEM_BLACK_KOURA:
+            w->eff->variant = GLOWTRAIL_AURA;
+            break;
+        case ITEM_GOLD_KOURA:
+            w->eff->variant = GLOWTRAIL_BLUR;
+            break;
+        }
+        switch (self->kind) {
+        case ITEM_MIDORI_KOURA:
+            Vec3_Set(&w->eff->slot.color, 0.0f, 1.0f, 0.0f);
+            break;
+        case ITEM_BLACK_KOURA:
+            Vec3_Set(&w->eff->slot.color, 0.2f, 0.0f, 1.0f);
+            break;
+        case ITEM_GOLD_KOURA:
+            Vec3_Set(&w->eff->slot.color, 1.0f, 1.0f, 0.0f);
+            break;
+        }
+    }
+}
+
 /* The thrown shells (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA)
  * held and flying. ITEM_STEP_HELD keeps the shell in the kart's hand until
  * it is thrown; ITEM_STEP_THROWN rolls it along the ground with a spin,
@@ -211,30 +239,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             w->phase = 0.0f;
             Timers_Start(w->timers, 300);
             w->eff = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
-            if (w->eff != 0) {
-                switch (self->kind) {
-                case ITEM_MIDORI_KOURA:
-                    w->eff->variant = GLOWTRAIL_BLUR;
-                    break;
-                case ITEM_BLACK_KOURA:
-                    w->eff->variant = GLOWTRAIL_AURA;
-                    break;
-                case ITEM_GOLD_KOURA:
-                    w->eff->variant = GLOWTRAIL_BLUR;
-                    break;
-                }
-                switch (self->kind) {
-                case ITEM_MIDORI_KOURA:
-                    Vec3_Set(&w->eff->slot.color, 0.0f, 1.0f, 0.0f);
-                    break;
-                case ITEM_BLACK_KOURA:
-                    Vec3_Set(&w->eff->slot.color, 0.2f, 0.0f, 1.0f);
-                    break;
-                case ITEM_GOLD_KOURA:
-                    Vec3_Set(&w->eff->slot.color, 1.0f, 1.0f, 0.0f);
-                    break;
-                }
-            }
+            ColourTrail(self, w);
             w->seCh = -1;
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -283,9 +288,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             return;
         }
         if (self->CheckWallCollision(&n)) {
-            if (w->bounces != 0) {
-                w->bounces--;
-            }
+            Item_UseBounce(w->bounces);
             if (w->bounces != 0) {
                 Item_BounceOffWall(0.8f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
             } else {

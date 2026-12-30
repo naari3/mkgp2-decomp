@@ -48,7 +48,6 @@ extern const FlowEntry g_sceneDefs[21] = {
     { 0, 0, 0 }
 };
 
-extern "C" {
 unsigned char g_yesNoHideButtonText;
 int g_demoFlowUnreadFlag; /* only ever cleared, here */
 
@@ -56,7 +55,6 @@ void DemoFlow_ResetTwoFlags(void)
 {
     g_yesNoHideButtonText = 0;
     g_demoFlowUnreadFlag = 0;
-}
 }
 
 /* 0x800AC894: boot, build the scene dispatcher (test mode when the boot

@@ -114,6 +114,19 @@ inline void ItemWorkCommon::StopBarrelRollSE() {
     SoundMgr_EndSE(SE_TARU_ROLL, rollSeCh);
 }
 
+/* On a slope to the side of more than 15 degrees the barrel turns downhill. */
+static inline void TurnDownSlope(ItemObject *self) {
+    if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
+        if (0.0f < self->rotation.z) {
+            Vec2_RotateY(&self->velocity, &self->velocity,
+                         0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
+        } else {
+            Vec2_RotateY(&self->velocity, &self->velocity,
+                         0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
+        }
+    }
+}
+
 /* The barrel while held on the kart (ITEM_STEP_HELD) and while rolling and
  * homing after launch (ITEM_STEP_THROWN). Structural twin of
  * Item_Egg_HeldAndHoming. sub = self->work (ItemWorkCommon): timers[0]
@@ -210,9 +223,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->CheckWallCollision(&wallResult) != 0) {
-            if (sub->bounces != 0) {
-                sub->bounces--;
-            }
+            Item_UseBounce(sub->bounces);
             if (sub->bounces != 0) {
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, HITFX_LARGE);
             } else {
@@ -236,15 +247,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->reboundHit = 1;
                 self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                                 self->position.y - groundY);
-                if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
-                    if (0.0f < self->rotation.z) {
-                        Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
-                    } else {
-                        Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
-                    }
-                }
+                TurnDownSlope(self);
                 SoundMgr_LoopSE(SE_TARU_ROLL, self->position, sub->rollSeCh);
             } else {
                 sub->StopBarrelRollSE();

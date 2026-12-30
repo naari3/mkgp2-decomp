@@ -183,8 +183,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             state->groundY = item->position.y - state->groundY;
             state->timers[0] = 300;
             state->lift = 0.0f;
-            item->subStep++;
-            item->mode = 0;
+            item->NextSubStep();
         case ITEM_STEP_RUN:
         default:
             break;
@@ -253,6 +252,16 @@ static void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsi
     state->count = count;
 }
 
+static inline void SpawnRing(ItemObject *item, ItemWorkCommon *state)
+{
+    DrawEffect *fx = DrawEffect_SpawnDirect(Effect_BombRing_Update);
+    if (fx != 0) {
+        Vec3_Copy(&fx->pos, &item->position);
+        fx->scale = item->scale;
+        fx->work.driver = state->target;
+    }
+}
+
 /* On the kart it hit: wobbles over the driver's head for 20 frames and
  * drops on it; at the bottom the hit is applied (voice, SE_TARAI_HIT, the
  * ring effect on a hit). The tarai drops once, the gold tarai three times,
@@ -309,14 +318,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
                 RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind));
                 item->DispatchHit(0, &item->position, state->target);
                 SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
-                {
-                    DrawEffect *fx = DrawEffect_SpawnDirect(Effect_BombRing_Update);
-                    if (fx != 0) {
-                        Vec3_Copy(&fx->pos, &item->position);
-                        fx->scale = item->scale;
-                        fx->work.driver = state->target;
-                    }
-                }
+                SpawnRing(item, state);
                 break;
             case ITEMCOLL_BLOCKED:
                 RaceVoice_OnItemBlocked(state->driver, state->target);

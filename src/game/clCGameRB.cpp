@@ -96,6 +96,9 @@ struct RIRival {
     ~RIRival();
     void Update();
     void Tactics();
+    void ItemDone();
+    void PickAccel(float dist);
+    void PickItem(float dist);
 };
 
 /* This unit's .rodata, 0x803580F8..0x8035C23E. */
@@ -835,8 +838,63 @@ static float RR_RandF() {
     return g_randTable64[OSTicksToMilliseconds(OSGetTick()) % 64];
 }
 
+/* The farther ahead the player is, the harder the rival accelerates, and the
+ * other way round. `dist`: how far ahead the player is. */
+inline void RIRival::PickAccel(float dist) {
+    if (dist > 800.0f) {
+        accelScale = info->accelBehind;
+    } else if (dist > 500.0f) {
+        accelScale =
+            (dist - 500.0f) / 300.0f * (info->accelBehind - info->accelLevel) + info->accelLevel;
+    } else if (dist > -500.0f) {
+        accelScale = info->accelLevel;
+    } else if (dist > -800.0f) {
+        accelScale =
+            (800.0f + dist) / 300.0f * (info->accelLevel - info->accelAhead) + info->accelAhead;
+    } else {
+        accelScale = info->accelAhead;
+    }
+
+}
+
+/* A banana for a player behind, something to throw at one ahead. */
+inline void RIRival::PickItem(float dist) {
+    int r;
+        if (dist < -50.0f) {
+            item = ITEM_BANANA;
+        } else if (dist > 50.0f) {
+            if (dist < 500.0f) {
+                r = (int)OSTicksToMilliseconds(OSGetTick()) %
+                    (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
+                if (r < info->nearWeight[0]) {
+                    item = ITEM_BLACK_KOURA;
+                } else if (r - info->nearWeight[0] < info->nearWeight[1]) {
+                    item = ITEM_BANANA_HOU_2;
+                } else {
+                    item = ITEM_MIDORI_KOURA;
+                }
+            } else {
+                r = (int)OSTicksToMilliseconds(OSGetTick()) %
+                    (info->farWeight[0] + info->farWeight[1] + info->farWeight[2]);
+                if (r < info->farWeight[0]) {
+                    item = ITEM_BLACK_KOURA;
+                } else if (r - info->farWeight[0] < info->farWeight[1]) {
+                    item = ITEM_BANANA_HOU_2;
+                } else {
+                    item = ITEM_MIDORI_KOURA;
+                }
+            }
+        }
+}
+
+/* The next item comes after a while. */
+inline void RIRival::ItemDone() {
+    item = 0;
+    itemCooldown = info->itemCooldown + (int)(60.0f * RR_RandF());
+}
+
 /* The rival's plan for this frame: scales its accelerator by how far the
- * player is ahead or behind (info->accelNear / Mid / Far), changes lane to
+ * player is ahead or behind (info->accelBehind / Level / Ahead), changes lane to
  * get in front of or round the player, and picks, aims and fires an item
  * (a banana when the player is behind, else a shell or the banana cannon by
  * info->nearWeight / farWeight). */
@@ -852,7 +910,6 @@ void RIRival::Tactics() {
     float (*mtx)[4];
     RRPathFollower *f;
     int lane;
-    int r;
 
     if (info == 0 || !IsRaceStarted() || holdFrames > 0) {
         return;
@@ -882,20 +939,7 @@ void RIRival::Tactics() {
     PSVECNormalize(&dir, &n);
     float dot = PSVECDotProduct(&dir, &side);
 
-    if (dist > 800.0f) {
-        accelScale = info->accelNear;
-    } else if (dist > 500.0f) {
-        accelScale =
-            (dist - 500.0f) / 300.0f * (info->accelNear - info->accelMid) + info->accelMid;
-    } else if (dist > -500.0f) {
-        accelScale = info->accelMid;
-    } else if (dist > -800.0f) {
-        accelScale =
-            (800.0f + dist) / 300.0f * (info->accelMid - info->accelFar) + info->accelFar;
-    } else {
-        accelScale = info->accelFar;
-    }
-
+    PickAccel(dist);
     f = follower;
     lane = f->lane;
     if (dist > 300.0f || dist < -300.0f) {
@@ -934,31 +978,7 @@ void RIRival::Tactics() {
         return;
     }
     if (item == 0) {
-        if (dist < -50.0f) {
-            item = ITEM_BANANA;
-        } else if (dist > 50.0f) {
-            if (dist < 500.0f) {
-                r = (int)OSTicksToMilliseconds(OSGetTick()) %
-                    (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
-                if (r < info->nearWeight[0]) {
-                    item = ITEM_BLACK_KOURA;
-                } else if (r - info->nearWeight[0] < info->nearWeight[1]) {
-                    item = ITEM_BANANA_HOU_2;
-                } else {
-                    item = ITEM_MIDORI_KOURA;
-                }
-            } else {
-                r = (int)OSTicksToMilliseconds(OSGetTick()) %
-                    (info->farWeight[0] + info->farWeight[1] + info->farWeight[2]);
-                if (r < info->farWeight[0]) {
-                    item = ITEM_BLACK_KOURA;
-                } else if (r - info->farWeight[0] < info->farWeight[1]) {
-                    item = ITEM_BANANA_HOU_2;
-                } else {
-                    item = ITEM_MIDORI_KOURA;
-                }
-            }
-        }
+        PickItem(dist);
         if (item != 0) {
             GetRaceContextPtr()->GetIfAlive(raceSlot)->SetTarget(0);
             if (car->GetDriver()->EquipItem(item)) {
@@ -970,8 +990,7 @@ void RIRival::Tactics() {
     } else if (dist < 50.0f && dist > -50.0f) {
         car->GetDriver()->CancelHeldItem();
         car->GetDriver()->ResetHoldPose();
-        item = 0;
-        itemCooldown = info->itemCooldown + (int)(60.0f * RR_RandF());
+        ItemDone();
     } else if (aimFrames > 0) {
         aimFrames--;
         fwd.x = mtx[0][2];
@@ -986,8 +1005,7 @@ void RIRival::Tactics() {
             }
         }
     } else if (car->GetDriver()->UseItem(0, 0)) {
-        item = 0;
-        itemCooldown = info->itemCooldown + (int)(60.0f * RR_RandF());
+        ItemDone();
     }
 }
 

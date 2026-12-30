@@ -233,6 +233,8 @@ struct ItemObject {
     void BeginFallFade(unsigned int *timer);
     void FallUnlessTimeout(float gravity);
     void NextStep();
+    void SetSubStep(int subStep);
+    void NextSubStep();
     void SetStep(int step);
     void StartActive();
     void StartActiveWithPriority(int priority);

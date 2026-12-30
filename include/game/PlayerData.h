@@ -11,7 +11,6 @@ struct PlayerData;
 extern "C" {
 
 int GetCoinMilage(struct PlayerData *p);
-int PlayerData_ResolveUnlockedIdByIndex(struct PlayerData *self, int idx);
 
 /* The card record schemas: the version header and the 0x49 fields of the
  * whole record (card2.cpp packs and unpacks the card with them). */
@@ -125,6 +124,8 @@ struct PlayerData {
     int CountUnlocked();
     int CheckRemap(const UnlockRemap *r, int id);
     int Resolve(int idx);
+    /* the ItemId unlock slot idx stands for (0 out of range) */
+    int ResolveUnlockedIdByIndex(int idx);
     unsigned char RankReached(int cc, int cup);
     unsigned char AllCupsComplete(int cc);
     unsigned char RankReachedSigned(int cc, int cup);
@@ -137,6 +138,8 @@ struct PlayerData {
     /* round of the current cup and class is cleared: the round screens
      * offer the cleared rounds and the first one after them. */
     unsigned char RoundIsUnlocked(int round);
+    /* round of cup in class cc is cleared */
+    unsigned char HasReachedRound(int cc, int cup, int round);
     unsigned char HasItem(int id, unsigned char aliases = 0);
     void SetLastKart(int kart);      /* lastKart, 0 outside 0..3 */
     void AddCoinMilage(int coins);   /* capped at 99999 */

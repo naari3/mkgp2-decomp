@@ -86,6 +86,45 @@ void Item_Tick_Explosion(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
+/* The smoke goes on without the item: it blows away, is drawn to the kart
+ * that holds it off, or follows the item that pushed it. */
+static inline void PassOnSmoke(ItemObject *self, ItemWorkCommon *w) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+    case ITEM_REACT_ITEM_HIT:
+    case ITEM_REACT_TIMEOUT:
+        Vec3_Copy(&w->fx->vel, &self->velocity);
+        w->fx->work.driver = w->target;
+        w->fx->finished = ITEMSMOKE_END_FREE;
+        w->fx = 0;
+        break;
+    case ITEM_REACT_TETHER:
+        w->fx->work.driver = w->target;
+        w->fx->finished = ITEMSMOKE_END_TO_KART;
+        w->fx = 0;
+        self->sprite.alpha = 0.0f;
+        break;
+    case ITEM_REACT_PUSHED:
+        w->fx->work.item = self->hitBy;
+        w->fx->finished = ITEMSMOKE_END_WITH_ITEM;
+        w->fx = 0;
+        self->sprite.alpha = 0.0f;
+        break;
+    }
+}
+
+/* Ten above the ground. */
+static inline void Hover(ItemObject *self) {
+    float gy;
+    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
+        if (self->position.y - gy < 10.0f) {
+            self->velocity.y += 0.05f;
+        } else {
+            self->velocity.y -= 0.05f;
+        }
+    }
+}
+
 /* ITEM_ENRAKU_HIT, ITEM_KINOKO_NO_KONA_HIT and ITEM_ONARA_HIT, which
  * ITEM_ENRAKU, ITEM_KINOKO_NO_KONA and ITEM_ONARA turn into
  * (g_itemAliasTable): the smoke cloud; it spawns the item smoke effect
@@ -96,7 +135,6 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     Vec t;
     Vec d;
-    float gy;
     int hit;
 
     switch (self->state) {
@@ -137,13 +175,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             }
         }
         Vec3_Scale(0.8f, &self->velocity, &self->velocity);
-        if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-            if (self->position.y - gy < 10.0f) {
-                self->velocity.y += 0.05f;
-            } else {
-                self->velocity.y -= 0.05f;
-            }
-        }
+        Hover(self);
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
@@ -188,28 +220,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->step) {
         case ITEM_STEP_SETUP:
-            switch (self->mode) {
-            case ITEM_REACT_HIT_KART:
-            case ITEM_REACT_ITEM_HIT:
-            case ITEM_REACT_TIMEOUT:
-                Vec3_Copy(&w->fx->vel, &self->velocity);
-                w->fx->work.driver = w->target;
-                w->fx->finished = ITEMSMOKE_END_FREE;
-                w->fx = 0;
-                break;
-            case ITEM_REACT_TETHER:
-                w->fx->work.driver = w->target;
-                w->fx->finished = ITEMSMOKE_END_TO_KART;
-                w->fx = 0;
-                self->sprite.alpha = 0.0f;
-                break;
-            case ITEM_REACT_PUSHED:
-                w->fx->work.item = self->hitBy;
-                w->fx->finished = ITEMSMOKE_END_WITH_ITEM;
-                w->fx = 0;
-                self->sprite.alpha = 0.0f;
-                break;
-            }
+            PassOnSmoke(self, w);
             self->step++;
         case ITEM_STEP_RUN:
             if (self->FadeStep(0.1f)) {

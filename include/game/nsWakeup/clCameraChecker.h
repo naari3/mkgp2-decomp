@@ -123,7 +123,7 @@ inline void nsWakeup::clCameraChecker::Draw() {
     }
     if (Ready() == 1) CardDrawFrame();
 }
-extern "C" inline clInterface *CameraChecker_Alloc() {
+inline clInterface *CameraChecker_Alloc() {
     return new clCameraChecker;
 }
 #endif

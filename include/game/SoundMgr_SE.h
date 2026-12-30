@@ -7,14 +7,10 @@
 
 #include "game/types/Vec.h"
 
-extern "C" {
-
 int SoundMgr_FindFreeSEChannel(unsigned int id);
 void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch = 0);
 void SoundMgr_SetPos_WithChannel(unsigned int id, Vec pos, int channel); /* moves a playing sound */
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel);
-
-}
 
 /* Stops an effect's looping sound and forgets its channel. */
 template <class Channel>

@@ -687,10 +687,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             *out = 0.5f * *out + 0.5f;
         }
         self->Stretch(m, sm, s);
-        w->phase += 1.0f;
-        if (101.0f <= w->phase) {
-            w->phase = 101.0f;
-        }
+        Float_GrowTo(&w->phase, 1.0f, 101.0f);
     }
     self->sprite.TickAnim();
     Float_StepUp(&w->fade, 0.1f, 1.0f);

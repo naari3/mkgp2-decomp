@@ -117,6 +117,66 @@ enum NebanebaSubStep {
     NEBANEBA_POOL = 4    /* at rest */
 };
 
+/* Where the oil touches the ground. */
+static inline float RestingHeight(ItemObject *self, float groundY) {
+    return 1.2f * self->scale + groundY;
+}
+
+static inline void KeepPoolBelow(ItemObject *self, ItemWorkCommon *sub) {
+    if (sub->effect != 0) {
+        Vec3_Copy(&sub->effect->pos, &self->position);
+    }
+}
+
+/* On landing the second object becomes the wide pool that karts run into. */
+static inline void SpreadPool(ItemWorkCommon *sub) {
+    if (sub->child != 0) {
+        sub->child->common.SetAliased(sub->aliased);
+        sub->child->kind = ITEM_NEBANEBA_OIL_HIT;
+        sub->child->sprite.modelIndex = ITEMMODEL_NONE_9B;
+        sub->child->common.active = 1;
+        sub->child->common.ownerSlot = sub->ownerSlot;
+        sub->child->common.driver = sub->driver;
+        ItemTracker_AcquireLock(sub->child);
+        ItemTracker_SetTrackPhase(sub->child, 1);
+        sub->child->scale = 25.0f;
+    }
+}
+
+/* What the pool hit this frame. */
+static inline void CheckPool(ItemObject *self, ItemWorkCommon *sub) {
+    int hit = sub->child->CheckCollision();
+    switch (hit) {
+    case ITEMCOLL_HIT:
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                                ItemAlias_HitRemapLookup(self->kind), 1);
+        /* fall through */
+    case ITEMCOLL_BLOCKED:
+        if (hit == ITEMCOLL_BLOCKED) {
+            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+        }
+        /* fall through */
+    case ITEMCOLL_DEFLECTED:
+        if (hit == ITEMCOLL_DEFLECTED) {
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+        }
+        /* fall through */
+    case ITEMCOLL_HELD:
+        if (hit == ITEMCOLL_HELD) {
+            RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
+        }
+        /* fall through */
+    case ITEMCOLL_NO_HIT:
+        if (hit == ITEMCOLL_HIT) {
+            sub->child->DispatchHit(0, &self->position, 0);
+        }
+        ItemTracker_SetTrackPhase(sub->child, 0);
+        sub->child->common.timers[0] = 5;
+        break;
+    }
+    sub->child->BackOnTrackAfter(sub->child->common.timers[0]);
+}
+
 /* In the hand until thrown or dropped, then flies at its target, bouncing off
  * walls (SE_OIL_HIT), and turns into the reaction its collision gives. */
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
@@ -214,36 +274,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         self->BackOnTrackAfter(sub->timers[2]);
         if (sub->child != 0) {
-            int hit2 = sub->child->CheckCollision();
-            switch (hit2) {
-            case ITEMCOLL_HIT:
-                RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                        ItemAlias_HitRemapLookup(self->kind), 1);
-                /* fall through */
-            case ITEMCOLL_BLOCKED:
-                if (hit2 == ITEMCOLL_BLOCKED) {
-                    RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-                }
-                /* fall through */
-            case ITEMCOLL_DEFLECTED:
-                if (hit2 == ITEMCOLL_DEFLECTED) {
-                    RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-                }
-                /* fall through */
-            case ITEMCOLL_HELD:
-                if (hit2 == ITEMCOLL_HELD) {
-                    RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
-                }
-                /* fall through */
-            case ITEMCOLL_NO_HIT:
-                if (hit2 == ITEMCOLL_HIT) {
-                    sub->child->DispatchHit(0, &self->position, 0);
-                }
-                ItemTracker_SetTrackPhase(sub->child, 0);
-                sub->child->common.timers[0] = 5;
-                break;
-            }
-            sub->child->BackOnTrackAfter(sub->child->common.timers[0]);
+            CheckPool(self, sub);
         }
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
@@ -270,26 +301,14 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         if (ItemObject_GetGroundTypeAt(sum, &groundY) != 0) {
             switch (self->subStep) {
             case NEBANEBA_FALL:
-                if (sum.y < 1.2f * self->scale + groundY) {
+                if (sum.y < RestingHeight(self, groundY)) {
                     SoundMgr_PlaySE_Positional(SE_OIL_HIT, self->position);
-                    self->position.y = 1.2f * self->scale + groundY;
+                    self->position.y = RestingHeight(self, groundY);
                     Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
                     self->velocity.y = 0.0f;
                     sub->effect = DrawEffect_SpawnDirect(Effect_OilPool_Update);
-                    if (sub->effect != 0) {
-                        Vec3_Copy(&sub->effect->pos, &self->position);
-                    }
-                    if (sub->child != 0) {
-                        sub->child->common.SetAliased(sub->aliased);
-                        sub->child->kind = ITEM_NEBANEBA_OIL_HIT;
-                        sub->child->sprite.modelIndex = ITEMMODEL_NONE_9B;
-                        sub->child->common.active = 1;
-                        sub->child->common.ownerSlot = sub->ownerSlot;
-                        sub->child->common.driver = sub->driver;
-                        ItemTracker_AcquireLock(sub->child);
-                        ItemTracker_SetTrackPhase(sub->child, 1);
-                        sub->child->scale = 25.0f;
-                    }
+                    KeepPoolBelow(self, sub);
+                    SpreadPool(sub);
                     self->subStep = NEBANEBA_SETTLE;
                 }
                 break;
@@ -298,10 +317,8 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     sub->timers[1] = 3;
                 }
-                self->position.y = 1.2f * self->scale + groundY;
-                if (sub->effect != 0) {
-                    Vec3_Copy(&sub->effect->pos, &self->position);
-                }
+                self->position.y = RestingHeight(self, groundY);
+                KeepPoolBelow(self, sub);
                 pitch = Angle_Wrap(
                     DEG_TO_RAD(90.0f) +
                     Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
@@ -315,13 +332,11 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     sub->timers[1] = 3;
                 }
-                self->position.y = 1.2f * self->scale + groundY;
+                self->position.y = RestingHeight(self, groundY);
                 self->rotation.x = Angle_Wrap(
                     DEG_TO_RAD(90.0f) +
                     Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
-                if (sub->effect != 0) {
-                    Vec3_Copy(&sub->effect->pos, &self->position);
-                }
+                KeepPoolBelow(self, sub);
                 excess = Vec3_Magnitude(&self->velocity) - 0.3f;
                 if (0.0f < excess) {
                     Vec3_SetLength(&self->velocity, &self->velocity, excess);

@@ -429,6 +429,47 @@ inline void CoursePulse::Update() {
     }
 }
 
+/* One of the two arrows between the pages. */
+static inline void TickPageHint(Sprite *&hint, float x, float &scroll) {
+    if (hint) {
+        hint->AdvanceAnim(0.0165f);
+        hint->x = x + scroll;
+    }
+}
+
+/* The background of a page: loops once its opening has played. */
+static inline void TickPageBack(Sprite *&back, int loopAnim, float x, float &scroll, unsigned char &exiting) {
+    if (back) {
+        if (!back->AdvanceAnim(0.0165f) && !exiting) {
+            back->SetupAnim(loopAnim, 1, 0);
+            back->SetLoop(1);
+        }
+        back->SetPos(x + scroll, 213.0f);
+    }
+}
+
+inline void clFlowCourse::FadeFrames(float alpha) {
+    leftFrame->alpha = alpha;
+    rightFrame->alpha = alpha;
+}
+
+inline void clFlowCourse::BeginScroll(State scroll) {
+    state = scroll;
+    timer = 0;
+    prevArrowShown = 0;
+    nextArrowShown = 0;
+}
+
+/* The frames follow the page; after 20 frames the choice goes on. */
+inline void clFlowCourse::ScrollFrames() {
+    ScrollSprite(leftFrame, 310.0f, scrollX);
+    ScrollSprite(rightFrame, 960.0f, scrollX);
+    if (timer >= 20) {
+        state = STATE_SELECT;
+        UpdateArrows(courseArrows);
+    }
+}
+
 #include "game/clFlowCourseBanner.h"
 /* One frame of the course select (16 courses on two pages of 8, only the
  * first page while firstHalfOnly): STATE_INTRO brings the rows in;
@@ -479,8 +520,7 @@ int clFlowCourse::Update() {
         if (timer >= 54) {
             float a = (float)(timer - 50) / 10.0f;
             map->alpha = a;
-            leftFrame->alpha = a;
-            rightFrame->alpha = a;
+            FadeFrames(a);
             SetWhiteAlpha(&preview, a);
         }
         if (timer == 60) {
@@ -527,16 +567,10 @@ int clFlowCourse::Update() {
             UpdatePreview(selection);
             UpdateArrows(courseArrows);
             if (previous == 7 && selection == 8) {
-                state = STATE_SCROLL_NEXT;
-                timer = 0;
-                prevArrowShown = 0;
-                nextArrowShown = 0;
+                BeginScroll(STATE_SCROLL_NEXT);
             }
             if (previous == 8 && selection == 7) {
-                state = STATE_SCROLL_PREV;
-                timer = 0;
-                prevArrowShown = 0;
-                nextArrowShown = 0;
+                BeginScroll(STATE_SCROLL_PREV);
             }
             if (cupName) {
                 delete cupName;
@@ -626,8 +660,7 @@ int clFlowCourse::Update() {
         }
         if (timer <= 10) {
             float a = 1.0f - (float)(timer - 5) / 5.0f;
-            leftFrame->alpha = a;
-            rightFrame->alpha = a;
+            FadeFrames(a);
         }
         if (timer < 20) {
             break;
@@ -663,8 +696,7 @@ int clFlowCourse::Update() {
     case STATE_DECIDED:
         if (timer <= 5 && leftFrame->alpha > 0.0f) {
             float a = 1.0f - (float)timer / 5.0f;
-            leftFrame->alpha = a;
-            rightFrame->alpha = a;
+            FadeFrames(a);
         }
         if (timer > 42) {
             SetRowState(selection, ROW_LEAVE);
@@ -688,73 +720,33 @@ int clFlowCourse::Update() {
         break;
     case STATE_SCROLL_NEXT:
         scrollX = -(32.0f * (float)timer);
-        {
-            Sprite *sprite;
-            RowLayout *row;
-            for (int i = 0; i < 18; ++i) {
-                sprite = slots[i].sprite;
-                row = &g_courseRowLayouts[i];
-                if (sprite) {
-                    sprite->x = scrollX + row->x;
-                }
+        for (int i = 0; i < 18; ++i) {
+            if (slots[i].sprite) {
+                slots[i].sprite->x = scrollX + g_courseRowLayouts[i].x;
             }
         }
-        ScrollSprite(leftFrame, 310.0f, scrollX);
-        ScrollSprite(rightFrame, 960.0f, scrollX);
-        if (timer >= 20) {
-            state = STATE_SELECT;
-            UpdateArrows(courseArrows);
-        }
+        ScrollFrames();
         break;
     case STATE_SCROLL_PREV:
         scrollX = 32.0f * (float)timer + (-640.0f);
-        {
-            Sprite *sprite;
-            RowLayout *row;
-            for (int i = 0; i < 18; ++i) {
-                sprite = slots[i].sprite;
-                row = &g_courseRowLayouts[i];
-                if (sprite) {
-                    sprite->x = scrollX + row->x;
-                }
+        for (int i = 0; i < 18; ++i) {
+            if (slots[i].sprite) {
+                slots[i].sprite->x = scrollX + g_courseRowLayouts[i].x;
             }
         }
-        ScrollSprite(leftFrame, 310.0f, scrollX);
-        ScrollSprite(rightFrame, 960.0f, scrollX);
-        if (timer >= 20) {
-            state = STATE_SELECT;
-            UpdateArrows(courseArrows);
-        }
+        ScrollFrames();
         break;
     }
-    if (left) {
-        if (!left->AdvanceAnim(0.0165f) && !exiting) {
-            left->SetupAnim(SPR_TAB_COURSESEL_EBG, 1, 0);
-            left->SetLoop(1);
-        }
-        left->SetPos(320.0f + scrollX, 213.0f);
-    }
-    if (right) {
-        if (!right->AdvanceAnim(0.0165f) && !exiting) {
-            right->SetupAnim(SPR_TAB_COURSESEL_HBG, 1, 0);
-            right->SetLoop(1);
-        }
-        right->SetPos(960.0f + scrollX, 213.0f);
-    }
+    TickPageBack(left, SPR_TAB_COURSESEL_EBG, 320.0f, scrollX, exiting);
+    TickPageBack(right, SPR_TAB_COURSESEL_HBG, 960.0f, scrollX, exiting);
     if (cupName && !cupName->AdvanceAnim(0.0165f) && !exiting) {
         cupName->SetupAnim(SPR_TAB_ROUNDINFO_BASE, 0, 0);
         cupName->SetAnimParam(RES_ROUND_BANNER_MR, RES_ROUND_BANNER_YI);
         cupName->Preload();
         cupName->SetLoop(1);
     }
-    if (pageHintA) {
-        pageHintA->AdvanceAnim(0.0165f);
-        pageHintA->x = 585.0f + scrollX;
-    }
-    if (pageHintB) {
-        pageHintB->AdvanceAnim(0.0165f);
-        pageHintB->x = 704.0f + scrollX;
-    }
+    TickPageHint(pageHintA, 585.0f, scrollX);
+    TickPageHint(pageHintB, 704.0f, scrollX);
     AdvanceSprite(leftFrame);
     AdvanceSprite(rightFrame);
     AdvanceSprite(map);

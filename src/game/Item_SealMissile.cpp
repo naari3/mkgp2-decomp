@@ -500,6 +500,13 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     self->EaseScale(2.0f * w->target->GetItemSizeFactor());
 }
 
+/* A point of the clamp hit the ground: the nose swings up again. */
+static inline void SwingUp(SealMissileWork *w) {
+    if (w->pitchVel < 0.0f) {
+        w->pitchVel = -1.0f * w->pitchVel;
+    }
+}
+
 /* The cans on the kart they hit: drawn onto the clamp point, then held there,
  * sparking from the coloured joints and playing SE_SEAL_MISSILE_CLAMP while
  * they last, then dropped and faded out. Sized by the kart's item size. */
@@ -577,9 +584,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             SealMissile_LimitTurn(self, m);
             if (ItemObject_GetGroundTypeAt(pts[1], &gy)) {
                 if (pts[1].y < gy) {
-                    if (w->pitchVel < 0.0f) {
-                        w->pitchVel = -1.0f * w->pitchVel;
-                    }
+                    SwingUp(w);
                     Vec3_Copy(&tmpv, &pts[1]);
                     tmpv.y = gy;
                     float groundPitch = Vec3_PitchTo(&self->position, &tmpv);
@@ -595,9 +600,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             SealMissile_SwayPitch(self, w);
             if (ItemObject_GetGroundTypeAt(pts[0], &gy2)) {
                 if (pts[0].y < gy2) {
-                    if (w->pitchVel < 0.0f) {
-                        w->pitchVel = -1.0f * w->pitchVel;
-                    }
+                    SwingUp(w);
                     if (w->rollVel < 0.0f) {
                         w->rollVel *= -1.0f;
                     } else {
@@ -607,9 +610,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             }
             if (ItemObject_GetGroundTypeAt(pts[2], &gy2)) {
                 if (pts[2].y < gy2) {
-                    if (w->pitchVel < 0.0f) {
-                        w->pitchVel = -1.0f * w->pitchVel;
-                    }
+                    SwingUp(w);
                     if (0.0f < w->rollVel) {
                         w->rollVel *= -1.0f;
                     } else {

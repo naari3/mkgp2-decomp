@@ -51,7 +51,6 @@ struct NamCamByte {
 };
 struct NamCamImage {
     unsigned char ready;
-    char pad01[3];
     std::auto_ptr<NamCamByte> display;
     std::auto_ptr<NamCamByte> scratch;
     GXTexObj texture;
@@ -73,7 +72,6 @@ struct NamCamSession {
     std::auto_ptr<NamCamImage> image;
     std::auto_ptr<NamCamBuffers> buffers;
     unsigned char ready;
-    char pad09[3];
     char *pixels;
     NamCamSession();
     ~NamCamSession() { NamCam_End(); delete[] pixels; }
@@ -91,7 +89,6 @@ public:
     int color;
     int timer;
     unsigned char camera;
-    char pad1D[3];
     clNamcamMenuInterface(int player);
     virtual ~clNamcamMenuInterface();
 };

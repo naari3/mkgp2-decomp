@@ -374,6 +374,12 @@ clFlowRound::~clFlowRound() {
     SpriteSystem_ReleaseResources();
 }
 
+static inline void SetSpriteAlpha(Sprite *sprite, float alpha) {
+    if (sprite != 0) {
+        sprite->alpha = alpha;
+    }
+}
+
 /* One frame of the round select: PHASE_OPEN slides the cup and mode panels in
  * over 12 frames and fades in the rest, and at frame 30 starts the timer and
  * the lamp; PHASE_SELECT moves the choice with the wheel over the unlocked
@@ -408,15 +414,11 @@ int clFlowRound::Update() {
         }
         if (phaseTimer >= 20 && phaseTimer <= 25) {
             t = ((float)phaseTimer - 20.0f) / 5.0f;
-            if (roundLine != 0) {
-                roundLine->alpha = t;
-            }
+            SetSpriteAlpha(roundLine, t);
         }
         if (phaseTimer >= 25) {
             t = (float)(phaseTimer - 25) / 5.0f;
-            if (challengeMsg != 0) {
-                challengeMsg->alpha = t;
-            }
+            SetSpriteAlpha(challengeMsg, t);
             courseAlpha = t;
             mirrorLabelAlpha = t;
         }
@@ -485,12 +487,8 @@ int clFlowRound::Update() {
     case PHASE_DECIDED:
         if (phaseTimer <= 5) {
             t = 1.0f - (float)phaseTimer / 5.0f;
-            if (challengeMsg != 0) {
-                challengeMsg->alpha = t;
-            }
-            if (roundLine != 0) {
-                roundLine->alpha = t;
-            }
+            SetSpriteAlpha(challengeMsg, t);
+            SetSpriteAlpha(roundLine, t);
             SetPanelAlpha(cupPanel, t);
         }
         if (phaseTimer >= 40) {

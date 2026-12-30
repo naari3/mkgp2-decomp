@@ -232,7 +232,7 @@ clFlowRoulette::clFlowRoulette() :
     }
     PlayerData *pd = &g_playerData;
     for (i = 0; i < 5; ++i) {
-        unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
+        unlocked[i] = pd->ResolveUnlockedIdByIndex(ItemUnlock_Get(character, i + 1));
     }
     child->SetFrontPos(346.0f, 454.0f);
     child->SetFrontHandlePos(400.0f, 450.0f);

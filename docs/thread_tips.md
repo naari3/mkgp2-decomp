@@ -14756,7 +14756,8 @@ Still open with this, best plain form so far:
   used directly, the two cell indices from inline functions), none closer.
 - Changing a parameter type changes the mangled name. main.dol stays OK, but
   the function disappears from the matched count until symbols.txt has the new
-  name: `tools/helpers/missing_names.sh` lists such functions after a build.
+  name: `tools/helpers/missing_names.sh` lists such functions after a build,
+  and land.sh stops (NAMES MISSING) while it lists any (12-30).
   A `void *` parameter of a method was in nearly every case (about 25 on
   12-28) the type the body cast it to, with an identical object.
 - A struct with member functions is copied differently by the two ways of
@@ -16164,3 +16165,13 @@ runs written out more than once. What decided whether a helper fits:
 - A helper as a member, with `this` by value and the other operands by
   reference (`KartDriver *&driver`, `const float &scale`), often matches where
   all-by-value and all-by-reference both differ.
+
+### Signs of a written-out inline (12-30)
+
+A local that is reused for unrelated things, a `T *const` local or a struct
+declared inside one function often stands for an inline function that was
+written out by hand. Write the inline as a member first and drop the oddity:
+the pump shot's `it` and the Bowser fight's local `ShellUpdate` both went away
+like that. When several helpers match one by one but not together, the inlining
+budget of the caller is spent: keep the outer ones and leave the innermost
+written out (`KartDriver::ItemStateMachine`).

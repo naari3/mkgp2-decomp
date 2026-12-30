@@ -173,9 +173,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             return;
         }
         if (self->CheckWallCollision(&n)) {
-            if (w->bounces != 0) {
-                w->bounces--;
-            }
+            Item_UseBounce(w->bounces);
             if (w->bounces != 0) {
                 Item_BounceOffWall(0.5f, 0.0f, self, n, SE_ITEM_HIT, HITFX_LARGE);
             } else {

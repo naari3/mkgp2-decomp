@@ -85,6 +85,14 @@ clResult::~clResult() {
     }
 }
 
+/* Destroys the scene, if there is one, and clears the pointer. */
+static inline void ReleaseScene(clSceneInterface *&s) {
+    if (s) {
+        s->Destroy();
+        s = 0;
+    }
+}
+
 /* Runs the result scene; when it is done, frees the race's sprites and
  * resources and returns 4 if the cup's challenge game follows (g_cupId is
  * moved to it), else 3. -2 while running. */
@@ -92,10 +100,7 @@ int clResult::Update() {
     SprSlot_ClearAll();
     if (scene->done) {
         if (scene) {
-            if (scene) {
-                scene->Destroy();
-                scene = 0;
-            }
+            ReleaseScene(scene);
         }
         SpriteHandle_ResetAll();
         ResEntry_ReleaseAll();

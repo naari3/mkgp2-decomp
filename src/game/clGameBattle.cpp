@@ -109,7 +109,6 @@ static long long s_vsIdleSince[CAR_SLOTS];
 static Vec s_vsCamEye;
 static Vec s_vsCamInterest;
 
-extern "C" {
 /* This file's link state, .sdata 0x806CF140..0x806CF150. */
 int g_vsMyPcb = -1;
 int g_vsMasterPcb = -1;
@@ -119,7 +118,6 @@ unsigned char g_vsFirstFinishPending = 1;
 int g_btUnreadPcb = -1;
 extern int g_vsPeerLap;
 extern unsigned char g_btUnreadFlag;
-}
 
 /* The linked versus race (the game calls it a battle in its own strings).
  * Sets GAMEMODE_VS, resets the race slots for four karts and starts the voice
@@ -142,7 +140,6 @@ clGameBattle::clGameBattle()
     g_btUnreadFlag = 0;
 }
 
-extern "C" {
 extern unsigned char g_vsRandSeed[CAR_SLOTS];
 extern int g_vsKartSlot, g_vsSyncPhase;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
@@ -388,7 +385,6 @@ void VSMode_Init(void* self_)
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = g_vsPathManager;
 }
-}
 #undef delete
 #undef new
 
@@ -459,10 +455,7 @@ clGameBattle::~clGameBattle() {
  * apply them. Returns the next scene id (SCENE_RESULT after the result sync,
  * SCENE_GAME_MAIN on the debug exit button) or FLOWJUMP_STAY.
  */
-extern "C" {
 extern int g_vsNoInputFrames;
-
-}
 
 /* both sides seed their random streams from the byte the host sent */
 static void VsSeedRandom(void)
@@ -984,7 +977,6 @@ int clGameBattle::Update()
 #undef VfxSlotMgr_Update
 
 /* The unit's small zero data, 0x806D12E8..0x806D1320, in address order. */
-extern "C" {
 unsigned char g_vsFirstFrameDone;
 int g_vsKartSlot;
 unsigned char g_vsRandSeed[CAR_SLOTS];
@@ -1000,7 +992,6 @@ int g_vsSeedDelay;
 unsigned char g_vsReadySent;
 unsigned char g_vsWaitingForReady;
 unsigned char g_vsIdleAutoSteer[CAR_SLOTS];
-}
 
 /* The versus race's counterpart of clGameSingle::Draw. Only draws once the
  * scene is running, and draws the other karts before the local one. */

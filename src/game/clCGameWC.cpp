@@ -142,6 +142,19 @@ clCGameWC::clCGameWC() {
     SetResourceLoadingFlag(1);
 }
 
+/* `m`, `cur`: where the kart is, `delta`: how far it moved in this frame. */
+inline void clCGameWC::CheckBanana(float (*m)[4], Vec &cur, Vec &delta) {
+    ItemObject info;
+    banana->CheckCollision(m, &delta);
+    if (banana->hit) {
+        memset(&info, 0, sizeof(info));
+        info.position = cur;
+        info.kind = ITEM_BANANA;
+        car->HandleObstacleHit(
+            &info);
+    }
+}
+
 /* One frame. Inside the start quad the game steers the kart round to face yaw
  * 170..190 at full throttle; the camera is turned 180 degrees about the kart;
  * a banana of the field hits it as an ITEM_BANANA would; the goal line or the
@@ -150,7 +163,6 @@ clCGameWC::clCGameWC() {
 /* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameWC::Update() {
-    ItemObject info;
     Vec pos;
     Vec eye;
     Vec at;
@@ -220,14 +232,7 @@ int clCGameWC::Update() {
     Mtx_GetTranslation(&cur, m);
     PSVECSubtract(&cur, &prevPos, &delta);
     prevPos = cur;
-    banana->CheckCollision(m, &delta);
-    if (banana->hit) {
-        memset(&info, 0, sizeof(info));
-        info.position = cur;
-        info.kind = ITEM_BANANA;
-        car->HandleObstacleHit(
-            &info);
-    }
+    CheckBanana(m, cur, delta);
     if (finished == 0) {
         car->GetDriver()->GetRootPosition(&p);
         if (dirLine->IsPassed(&p)) {

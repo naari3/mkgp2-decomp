@@ -34,6 +34,8 @@ struct clCGameMR : clCGame {
     GoalLineSet *checkpoints;
     int coins;
     clCGameMR();
+    void PlayAmbience();
+    void ShowResult();
     void AddBallToCamera(class clShadow *cam);
 };
 #endif /* GAME_TYPES_CLCGAMEMR_H */

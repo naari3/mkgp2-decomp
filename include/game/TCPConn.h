@@ -5,7 +5,6 @@
 int TCPConn_LogError(int result, unsigned int socket, const char *context);
 void *TCPConn_AllocTxBuffer(int *out_size);
 int TCPConn_GetChannelDest(int channel, int index);
-extern "C" {
 
 void FreeMediaBuffers();
 void TCPConn_InitBuffers();
@@ -14,8 +13,6 @@ void Timer_Decrement();
 
 unsigned int GlobalTimer_IsRunning();
 int TCPConn_FreeTxBuffer(void *buffer);
-
-}
 
 /* A TCP connection of the cabinet link (PcbConn.cpp). 0x60 bytes:
  * PCBComm_Init allocates one per peer and direction. */

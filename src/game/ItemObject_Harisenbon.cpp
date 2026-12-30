@@ -267,8 +267,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             sub->height = self->position.y - sub->height;
             Timers_Start(sub->timers, 300);
             sub->phase = HARISENBON_PHASE_THROWN;
-            self->subStep++;
-            self->mode = ITEM_STEP_SETUP;
+            self->NextSubStep();
         case HARISENBON_HOMING:
             switch (self->sprite.anim) {
             case HARISENANIM_WIND_UP:
@@ -290,8 +289,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 RaceVoice_OnItemMove(&self->position);
             }
             if (sub->timers[0] == 0) {
-                self->subStep = HARISENBON_FALL;
-                self->mode = ITEM_STEP_SETUP;
+                self->SetSubStep(HARISENBON_FALL);
             }
             break;
         case HARISENBON_FALL:
@@ -382,8 +380,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         if (sub->phase != HARISENBON_PHASE_PLANTED && self->CheckWallCollision(&normal) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
-                self->subStep = HARISENBON_FALL;
-                self->mode = ITEM_STEP_SETUP;
+                self->SetSubStep(HARISENBON_FALL);
                 return;
             }
         }
@@ -399,8 +396,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                     self->velocity.z *= 0.8f;
                     if (Vec3_Magnitude(&self->velocity) < 1.0f) {
                         self->Stop();
-                        self->subStep = HARISENBON_PLANTED;
-                        self->mode = ITEM_STEP_SETUP;
+                        self->SetSubStep(HARISENBON_PLANTED);
                         return;
                     }
                 }

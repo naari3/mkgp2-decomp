@@ -419,20 +419,9 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         self->work.piece.pull = 1.0f;
         ++self->state;
         break;
-    case DRAWEFFECT_STATE_RUN: {
-        self->work.piece.grow += 0.3f;
-        float limit = 1.0f;
-        if (limit <= self->work.piece.grow) {
-            self->work.piece.grow = limit;
-        }
-    }
-        {
-            self->work.piece.alpha += 0.3f;
-            float limit = 1.0f;
-            if (limit <= self->work.piece.alpha) {
-                self->work.piece.alpha = limit;
-            }
-        }
+    case DRAWEFFECT_STATE_RUN:
+        Float_GrowTo(&self->work.piece.grow, 0.3f, 1.0f);
+        Float_GrowTo(&self->work.piece.alpha, 0.3f, 1.0f);
         if (1.0f <= self->work.piece.grow && 1.0f <= self->work.piece.alpha) {
             ++self->state;
         }

@@ -209,8 +209,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             w->yaw = Vec3_ToYaw(&w->dir);
             w->timers[0] = 900;
             self->AddHitEntry();
-            self->subStep = DOSSUN_STOMP_FALL;
-            self->mode = ITEM_STEP_SETUP;
+            self->SetSubStep(DOSSUN_STOMP_FALL);
         case DOSSUN_STOMP_FALL:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
@@ -240,8 +239,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                 self->velocity.y = 0.0f;
                 w->landed = 1;
                 if (w->hitKart == 0) {
-                    self->subStep = DOSSUN_STOMP_WAIT;
-                    self->mode = ITEM_STEP_SETUP;
+                    self->SetSubStep(DOSSUN_STOMP_WAIT);
                 } else {
                     self->HitOffAndReact(ITEM_REACT_HIT_KART);
                     return;
@@ -259,8 +257,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             if (w->timers[1] == 0) {
                 if (!self->RemoveHitEntry(w->timers[0])) {
-                    self->subStep = DOSSUN_STOMP_LIFT;
-                    self->mode = ITEM_STEP_SETUP;
+                    self->SetSubStep(DOSSUN_STOMP_LIFT);
                 } else {
                     self->HitOff();
                     self->Dispose();
@@ -278,8 +275,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             self->velocity.y += 0.1f;
             if (60.0f + w->groundY < self->position.y) {
-                self->subStep = DOSSUN_STOMP_FALL;
-                self->mode = ITEM_STEP_SETUP;
+                self->SetSubStep(DOSSUN_STOMP_FALL);
             }
             break;
         }

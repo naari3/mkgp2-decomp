@@ -250,6 +250,8 @@ struct BlackShell {
     void Aim(const float *target);
     void Arm(const float *target);
     void Draw();
+    void Appear();
+    void Land();
     void EndFlight();
     void Drop();
     unsigned char IsHeld();
@@ -1136,6 +1138,65 @@ inline void clCGameKP::MoveKart(Mtx step, const Vec &at) {
     PSMTXConcat(step, kartMtx, kartMtx);
 }
 
+/* A new shell drops in from above the player's kart. */
+inline void BlackShell::Appear() {
+    float spawnMtx[3][4];
+    if (state == SHELL_NONE) {
+        state = SHELL_DROPPING;
+        t = 0.0f;
+        alpha = 1.0f;
+        PSMTXRotRad(mtx, 'Y', MTXDegToRad(-90.0f));
+        PSMTXScale(spawnMtx, 0.8f, 0.8f, 0.8f);
+        PSMTXConcat(mtx, spawnMtx, mtx);
+        mtx[0][3] = s_shellStart.x;
+        mtx[1][3] = 50.0f + s_shellStart.y;
+        mtx[2][3] = s_shellStart.z;
+    }
+}
+
+inline void BlackShell::Land() {
+    if (state == SHELL_DROPPING) {
+        state = SHELL_LANDED;
+        t = 0.0f;
+        alpha = 0.0f;
+    }
+}
+
+/* The kart leaves the ground for the jump or the change of lane. */
+inline void clCGameKP::Hop() {
+    visual->SuppressTireEffect();
+    audio->PlaySE(SE_JUMP);
+    playerKart->AnimJump();
+}
+
+inline void clCGameKP::LandKart(float tireStrength) {
+    visual->ResumeTireEffect(tireStrength);
+    audio->PlaySE(SE_LAND);
+}
+
+inline void clCGameKP::StartLaneChange(int target) {
+    laneTarget = target;
+    laneT = 0.0f;
+}
+
+/* The race stops, and the result comes up. */
+inline void clCGameKP::ShowResult() {
+            if (defeated) {
+                StopKoopa(koopa);
+                hud->ShowChallengeResult(1, CalcResultText(1, 0), debris->CountActive());
+                SetCourseScene3D(defeatDemo->scene);
+                g_raceEnded = 1;
+                g_lakituStartAnimDone = 0;
+            } else {
+                StopKoopa(koopa);
+                playerKart->StartPose();
+                hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
+                scene->SetMode(CAMERA_ORBIT);
+                RaceSound_OnFinish(0);
+                g_lakituStartAnimDone = 0;
+            }
+}
+
 /* One frame of the Bowser challenge. Before the start the fog sound plays.
  * The kart stays in front of Bowser in one of five lanes: left and right on
  * the menu input hop it to the next lane, and an input pattern the command
@@ -1159,7 +1220,6 @@ int clCGameKP::Update() {
     Vec shellPos;
     Vec coinPos;
     float stepMtx[3][4];
-    float spawnMtx[3][4];
     float steer;
     float accel;
     float brake;
@@ -1207,34 +1267,17 @@ int clCGameKP::Update() {
             cmd->TickAndDetectAndClear();
             blackShell->Update();
 
-            struct ShellUpdate {
-                BlackShell *active;
-                int particleKind;
-            } shell;
-            shell.active = blackShell;
-            switch (shell.active->state) {
+            switch (blackShell->state) {
             case BlackShell::SHELL_NONE:
                 if (shellWait > 0) {
                     shellWait--;
-                } else if (shell.active->state == BlackShell::SHELL_NONE) {
-                    shell.active->state = BlackShell::SHELL_DROPPING;
-                    shell.active->t = 0.0f;
-                    shell.active->alpha = 1.0f;
-                    PSMTXRotRad(shell.active->mtx, 'Y', MTXDegToRad(-90.0f));
-                    PSMTXScale(spawnMtx, 0.8f, 0.8f, 0.8f);
-                    PSMTXConcat(shell.active->mtx, spawnMtx, shell.active->mtx);
-                    shell.active->mtx[0][3] = s_shellStart.x;
-                    shell.active->mtx[1][3] = 50.0f + s_shellStart.y;
-                    shell.active->mtx[2][3] = s_shellStart.z;
+                } else {
+                    blackShell->Appear();
                 }
                 break;
             case BlackShell::SHELL_DROPPING:
-                if (shell.active->mtx[1][3] < 12.0f + kartMtx[1][3]) {
-                    if (shell.active->state == BlackShell::SHELL_DROPPING) {
-                        shell.active->state = BlackShell::SHELL_LANDED;
-                        shell.active->t = 0.0f;
-                        shell.active->alpha = 0.0f;
-                    }
+                if (blackShell->mtx[1][3] < 12.0f + kartMtx[1][3]) {
+                    blackShell->Land();
                 }
                 break;
             case BlackShell::SHELL_LANDED:
@@ -1247,7 +1290,7 @@ int clCGameKP::Update() {
                 break;
             case BlackShell::SHELL_HELD:
                 if (!busy) {
-                    if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) &&
+                    if (blackShell->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) &&
                         playerKart->AnimThrowShell()) {
                         StopRumble();
                         SetRumbleMode(0, RUMBLE_FLICKER, 30);
@@ -1258,7 +1301,7 @@ int clCGameKP::Update() {
                 }
                 break;
             case BlackShell::SHELL_ROLLING:
-                Mtx_GetTranslation(&shellPos, shell.active->mtx);
+                Mtx_GetTranslation(&shellPos, blackShell->mtx);
                 hit = debris->TriggerNear(&shellPos, 5.0f);
                 if (hit >= 0) {
                     blackShell->EndFlight();
@@ -1272,10 +1315,10 @@ int clCGameKP::Update() {
                     playerKart->AnimShellHit();
                     if (debris->CountActive() < 4) {
                         DebugPrintf("Hit No = %d\n", hit);
-                        shell.particleKind = CoinHitIsNear(hit);
-                        particles->Spawn(shell.particleKind, shellPos, 30.0f);
-                        particles->Spawn(shell.particleKind, shellPos, 0.0f);
-                        particles->Spawn(shell.particleKind, shellPos, -30.0f);
+                        int particleKind = CoinHitIsNear(hit);
+                        particles->Spawn(particleKind, shellPos, 30.0f);
+                        particles->Spawn(particleKind, shellPos, 0.0f);
+                        particles->Spawn(particleKind, shellPos, -30.0f);
                     }
                 }
                 break;
@@ -1283,9 +1326,7 @@ int clCGameKP::Update() {
 
             if (!busy && cmd->GetDetectedFlag()) {
                 jumpT = 0.0f;
-                visual->SuppressTireEffect();
-                audio->PlaySE(SE_JUMP);
-                playerKart->AnimJump();
+                Hop();
                 busy = 1;
             }
             if (!busy) {
@@ -1294,20 +1335,16 @@ int clCGameKP::Update() {
                     dir = SINGLETON_INSTANCE(laneInput)->dir;
                     if (dir == 1) {
                         if (lane < 4) {
-                            laneTarget = lane + 1;
-                            laneT = 0.0f;
+                            StartLaneChange(lane + 1);
                         }
                     } else if (dir == -1) {
                         if (lane > 0) {
-                            laneTarget = lane - 1;
-                            laneT = 0.0f;
+                            StartLaneChange(lane - 1);
                         }
                     }
                     if (lane != laneTarget) {
                         blackShell->UpdateAim(s_laneTargets + laneTarget * 3);
-                        visual->SuppressTireEffect();
-                        audio->PlaySE(SE_JUMP);
-                        playerKart->AnimJump();
+                        Hop();
                     }
                 }
             }
@@ -1319,8 +1356,7 @@ int clCGameKP::Update() {
                 pos.y += 10.0f * LUT_Sin12Bit(6.0f * jumpT);
             }
             if (jumpT == 30.0f) {
-                visual->ResumeTireEffect(0.5f);
-                audio->PlaySE(SE_LAND);
+                LandKart(0.5f);
             } else if (jumpT > 35.0f) {
                 jumpT = -1.0f;
             }
@@ -1334,8 +1370,7 @@ int clCGameKP::Update() {
                 yaw = s_laneYaw[laneTarget];
             }
             if (laneT == 15.0f) {
-                visual->ResumeTireEffect(0.2f);
-                audio->PlaySE(SE_LAND);
+                LandKart(0.2f);
             } else if (laneT > 20.0f) {
                 lane = laneTarget;
             }
@@ -1436,20 +1471,7 @@ int clCGameKP::Update() {
                 }
                 SetChallengeCoins(coins);
             }
-            if (defeated) {
-                StopKoopa(koopa);
-                hud->ShowChallengeResult(1, CalcResultText(1, 0), debris->CountActive());
-                SetCourseScene3D(defeatDemo->scene);
-                g_raceEnded = 1;
-                g_lakituStartAnimDone = 0;
-            } else {
-                StopKoopa(koopa);
-                playerKart->StartPose();
-                hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
-                scene->SetMode(CAMERA_ORBIT);
-                RaceSound_OnFinish(0);
-                g_lakituStartAnimDone = 0;
-            }
+            ShowResult();
             SaveResult(coins, defeated);
         } else if (defeated) {
             defeatDemo->Update();

@@ -396,6 +396,119 @@ static inline void ShowGuideText(int &msgId) {
     g_flowGuideSprite->SetLoop(1);
 }
 
+/* The strip at the top opens, then loops. */
+static inline void TickBanner() {
+    if (g_flowBannerState != FLOWBANNER_NONE) {
+        AdvanceSprite(g_flowBgSprite);
+        if (g_flowBannerSprite) {
+            if (g_flowBannerState == FLOWBANNER_OPENING) {
+                if (!g_flowBannerSprite->AdvanceAnim(0.0165f)) {
+                    g_flowBannerSprite->SetupAnim(SPR_ANI_HBG_002, 1, 0);
+                    g_flowBannerSprite->SetLoop(1);
+                    ++g_flowBannerState;
+                }
+            } else if (g_flowBannerState == FLOWBANNER_SHOWN)
+                g_flowBannerSprite->AdvanceAnim(0.0165f);
+        }
+    }
+}
+
+/* The help text below: its text comes when it has opened. */
+static inline void TickGuide() {
+    if (g_flowGuideSprite) {
+        unsigned char active = g_flowGuideSprite->AdvanceAnim(0.0165f);
+        if (g_flowGuideState == GUIDE_OPENING && !active) {
+            ShowGuideText(g_flowGuideMsgId);
+            ++g_flowGuideState;
+        }
+        if (g_flowGuideState == GUIDE_CLOSING && !active) {
+            delete g_flowGuideSprite;
+            g_flowGuideSprite = 0;
+            g_flowGuideState = GUIDE_OPENING;
+        }
+    }
+}
+
+/* What was chosen last (driver, cup, round), kept on screen by the next panel. */
+static inline void TickCaption() {
+    if (g_flowCaptionSprite) {
+        unsigned char active = g_flowCaptionSprite->AdvanceAnim(0.0165f);
+        if (g_flowCaptionState == CAPTION_OPENING && !active) {
+            if (g_flowCaptionKind == FLOW_CHARA) {
+                g_flowCaptionSprite->SetupAnim(SPR_TAB_CHARASEL_BASE, 1, 0);
+                g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, g_flowCaptionParam);
+            }
+            if (g_flowCaptionKind == FLOW_CUP) {
+                if (g_flowCaptionAlt)
+                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
+                else
+                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
+            }
+            g_flowCaptionSprite->SetLoop(1);
+            ++g_flowCaptionState;
+        }
+        if (g_flowCaptionState == CAPTION_DECIDED) {
+            ++g_flowCaptionTimer;
+            if (g_flowCaptionKind == FLOW_CHARA && !active) {
+                g_flowCaptionSprite->SetupAnim(SPR_TAB_BLUE_PLATE_03, 1, 0);
+                g_flowCaptionSprite->SetPos(320.0f, 265.0f);
+                g_flowCaptionSprite->SetLoop(1);
+            }
+            if (g_flowCaptionKind == FLOW_CUP) {
+                int frame = g_flowCaptionTimer;
+                float scale;
+                float y;
+                y = 1.8f * (float)frame;
+                scale = 0.01f * (float)frame;
+                g_flowCaptionSprite->y = 210.0f + y;
+                g_flowCaptionSprite->scaleY = 1.0f + scale;
+                if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
+            }
+            if (g_flowCaptionKind == FLOW_ROUND) {
+                g_flowCaptionSprite->scaleY = 0.11f * (float)g_flowCaptionTimer;
+                if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
+            }
+        }
+        if (g_flowCaptionState == CAPTION_CLOSING && !active) {
+            delete g_flowCaptionSprite;
+            g_flowCaptionSprite = 0;
+            g_flowCaptionTimer = 0;
+            g_flowCaptionState = CAPTION_OPENING;
+        }
+    }
+}
+
+static inline void TickHint() {
+    if (g_flowHintFade > 0) {
+        g_flowHintAlpha += 0.125;
+        if (g_flowHintAlpha >= 1.0f) {
+            g_flowHintAlpha = 1.0f;
+            g_flowHintFade = 0;
+        }
+    }
+    if (g_flowHintFade < 0) {
+        g_flowHintAlpha -= 0.08333333333333333;
+        if (g_flowHintAlpha <= 0.0f) {
+            g_flowHintAlpha = 0.0f;
+            g_flowHintFade = 0;
+        }
+    }
+    if (g_flowHintAlpha > 0.0f) {
+        AdvanceSprite(g_flowHintSpriteA);
+        AdvanceSprite(g_flowHintSpriteB);
+    }
+}
+
+static inline void TickScreenFade() {
+    if (g_screenFadeIn) {
+        if (g_screenFadeLevel < 5) ++g_screenFadeLevel;
+    }
+    if (g_screenFadeOut) {
+        if (g_screenFadeLevel > 0) --g_screenFadeLevel;
+        if (g_screenFadeLevel == 0) g_screenFadeOut = 0;
+    }
+}
+
 /* One frame of the menu flow: coin input, the card session and the button
  * lamp, then the current step (child). When the step returns the id of the
  * next one (FLOW_*), deletes it, frees the sprites and loaded files, and
@@ -481,76 +594,9 @@ int clFlow::Update() {
         default: break;
         }
     }
-    if (g_flowBannerState != FLOWBANNER_NONE) {
-        AdvanceSprite(g_flowBgSprite);
-        if (g_flowBannerSprite) {
-            if (g_flowBannerState == FLOWBANNER_OPENING) {
-                if (!g_flowBannerSprite->AdvanceAnim(0.0165f)) {
-                    g_flowBannerSprite->SetupAnim(SPR_ANI_HBG_002, 1, 0);
-                    g_flowBannerSprite->SetLoop(1);
-                    ++g_flowBannerState;
-                }
-            } else if (g_flowBannerState == FLOWBANNER_SHOWN)
-                g_flowBannerSprite->AdvanceAnim(0.0165f);
-        }
-    }
-    if (g_flowGuideSprite) {
-        unsigned char active = g_flowGuideSprite->AdvanceAnim(0.0165f);
-        if (g_flowGuideState == GUIDE_OPENING && !active) {
-            ShowGuideText(g_flowGuideMsgId);
-            ++g_flowGuideState;
-        }
-        if (g_flowGuideState == GUIDE_CLOSING && !active) {
-            delete g_flowGuideSprite;
-            g_flowGuideSprite = 0;
-            g_flowGuideState = GUIDE_OPENING;
-        }
-    }
-    if (g_flowCaptionSprite) {
-        unsigned char active = g_flowCaptionSprite->AdvanceAnim(0.0165f);
-        if (g_flowCaptionState == CAPTION_OPENING && !active) {
-            if (g_flowCaptionKind == FLOW_CHARA) {
-                g_flowCaptionSprite->SetupAnim(SPR_TAB_CHARASEL_BASE, 1, 0);
-                g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, g_flowCaptionParam);
-            }
-            if (g_flowCaptionKind == FLOW_CUP) {
-                if (g_flowCaptionAlt)
-                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
-                else
-                    g_flowCaptionSprite->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
-            }
-            g_flowCaptionSprite->SetLoop(1);
-            ++g_flowCaptionState;
-        }
-        if (g_flowCaptionState == CAPTION_DECIDED) {
-            ++g_flowCaptionTimer;
-            if (g_flowCaptionKind == FLOW_CHARA && !active) {
-                g_flowCaptionSprite->SetupAnim(SPR_TAB_BLUE_PLATE_03, 1, 0);
-                g_flowCaptionSprite->SetPos(320.0f, 265.0f);
-                g_flowCaptionSprite->SetLoop(1);
-            }
-            if (g_flowCaptionKind == FLOW_CUP) {
-                int frame = g_flowCaptionTimer;
-                float scale;
-                float y;
-                y = 1.8f * (float)frame;
-                scale = 0.01f * (float)frame;
-                g_flowCaptionSprite->y = 210.0f + y;
-                g_flowCaptionSprite->scaleY = 1.0f + scale;
-                if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
-            }
-            if (g_flowCaptionKind == FLOW_ROUND) {
-                g_flowCaptionSprite->scaleY = 0.11f * (float)g_flowCaptionTimer;
-                if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
-            }
-        }
-        if (g_flowCaptionState == CAPTION_CLOSING && !active) {
-            delete g_flowCaptionSprite;
-            g_flowCaptionSprite = 0;
-            g_flowCaptionTimer = 0;
-            g_flowCaptionState = CAPTION_OPENING;
-        }
-    }
+    TickBanner();
+    TickGuide();
+    TickCaption();
     FlowTimer_UpdateDigits();
     if (g_flowCoinSprite) {
         int coins = CreditMgr_GetCoinCount(0, g_flowCoinPlayer);
@@ -563,31 +609,8 @@ int clFlow::Update() {
             ShowCoinCounts(coinTens, coinUnits, costTens, costUnits);
         }
     }
-    if (g_flowHintFade > 0) {
-        g_flowHintAlpha += 0.125;
-        if (g_flowHintAlpha >= 1.0f) {
-            g_flowHintAlpha = 1.0f;
-            g_flowHintFade = 0;
-        }
-    }
-    if (g_flowHintFade < 0) {
-        g_flowHintAlpha -= 0.08333333333333333;
-        if (g_flowHintAlpha <= 0.0f) {
-            g_flowHintAlpha = 0.0f;
-            g_flowHintFade = 0;
-        }
-    }
-    if (g_flowHintAlpha > 0.0f) {
-        AdvanceSprite(g_flowHintSpriteA);
-        AdvanceSprite(g_flowHintSpriteB);
-    }
-    if (g_screenFadeIn) {
-        if (g_screenFadeLevel < 5) ++g_screenFadeLevel;
-    }
-    if (g_screenFadeOut) {
-        if (g_screenFadeLevel > 0) --g_screenFadeLevel;
-        if (g_screenFadeLevel == 0) g_screenFadeOut = 0;
-    }
+    TickHint();
+    TickScreenFade();
     return -2;
 }
 
