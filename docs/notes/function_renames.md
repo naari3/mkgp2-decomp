@@ -5575,3 +5575,4 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   blend out at). `KartDriver` members as in `KPPlayerKart`: `dt` -> `animSpeed`, `blendStep` -> `inBlendStep`,
   `stateBlend` -> `inBlend`, `speed` -> `outBlendStep`, `returnBlend` -> `outBlend`; `SetTimeStep` -> `SetAnimSpeed`,
   `GetSpeed`/`SetSpeed` -> `GetOutBlendStep`/`SetOutBlendStep`.
+- 2026-12-30 lane 2: `SpriteAnim_SampleTree` (0x8019F5BC) and `SpriteAnim_DrawFrames` (0x8019FA30) are C++ too since 626f2270f (SpriteAnimTraversal.h); symbols.txt has their mangled names now.
