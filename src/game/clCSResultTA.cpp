@@ -1,6 +1,7 @@
 /* clCSResultTA, the time attack result board (0x80149D90..0x8014ADB4):
- * the race time in clock digits and the rank it took in the time attack
- * records (TaRecord_GetLastInsertedRank), with that record's entry. */
+ * the race time in clock digits over the cup banner. The rank the time took
+ * in the time attack records (TaRecord_GetLastInsertedRank), the staff ghost
+ * notice and the name entry of that record are in steps never reached. */
 #include "game/SpriteAnimIds.h"
 #include "game/InputButtons.h"
 #include "libc/wchar.h"
@@ -58,10 +59,10 @@ inline unsigned char clCSResultTA_Pressed(int mask) {
     return GetInputManager()->GetPlayer(0)->IsPressed(mask);
 }
 
-/* The time trial result's rank panel: its title slides in from the left after
- * 10 frames, then the nine digits one after another, 2 frames apart; the
- * banner is drawn over them. */
-inline void clCSResultTA::DrawRank(float alpha) {
+/* The time board: "TIME" slides in from the left after 10 frames, then the
+ * nine clock digits one after another, 2 frames apart; the cup banner is
+ * drawn over them. */
+inline void clCSResultTA::DrawTimeBoard(float alpha) {
     float t;
     LUT_SinDeg(3.0f * blinkT);
     if (slideT > 10.0f) {
@@ -95,7 +96,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     timer = 0.0f;
     slideT = 0.0f;
     blinkT = 0.0f;
-    state = STATE_RANK;
+    state = STATE_TIME;
     time = g_totalRaceTime;
     unused30 = -1.0f;
     rank = TaRecord_GetLastInsertedRank();
@@ -143,7 +144,7 @@ clCSPartsAppearGhost::~clCSPartsAppearGhost() {
     ReleaseResource(RES_GHOST_APPEAR_PICTURE);
 }
 
-/* Shows the rank board until 450 frames pass or, after 145, the accel or
+/* Shows the time board until 450 frames pass or, after 145, the accel or
  * the item button is pressed; then waits up to 600 frames more (or for those
  * buttons) and is done. The states between (see State) are never entered. */
 void clCSResultTA::run() {
@@ -151,8 +152,8 @@ void clCSResultTA::run() {
     float t;
     float x;
     switch (state) {
-    case STATE_RANK:
-        DrawRank(1.0f);
+    case STATE_TIME:
+        DrawTimeBoard(1.0f);
         if (timer == 145.0f) {
             StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
             box->FadeIn();
@@ -165,9 +166,9 @@ void clCSResultTA::run() {
             state = STATE_WAIT;
         }
         break;
-    case STATE_RANK_FADE_OUT:
+    case STATE_TIME_FADE_OUT:
         a = 1.0f - timer / 30.0f;
-        DrawRank(a);
+        DrawTimeBoard(a);
         DrawScreenFill(layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
         if ((timer += 1.0f) >= 30.0f) {
             timer = 0.0f;
