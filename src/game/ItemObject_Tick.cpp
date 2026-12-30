@@ -1156,20 +1156,20 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        work->angle = 2.0f;
+        work->speed = 2.0f;
         SoundMgr_PlaySE_Positional(SE_COIN, self->position);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    work->angle -= 0.2f;
-    if (work->angle < 0.0f) {
+    work->speed -= 0.2f;
+    if (work->speed < 0.0f) {
         if (self->FadeStep(0.1f)) {
             self->Finish();
             return;
         }
     }
-    work->offset.y += work->angle;
+    work->offset.y += work->speed;
     Angle_TurnBy(self->rotation.y, 20.0f);
     if (work->driver != 0) {
         float root[4][4];
@@ -1428,7 +1428,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        work->angle = 0.0f;
+        work->t = 0.0f;
         self->sprite.SetAnim(USOALARMANIM_START);
         self->sprite.SetSpeed(2.0f);
         work->applyTransform = 0;
@@ -1452,11 +1452,11 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *work) {
         break;
     }
 
-    work->angle = 0.05f;
-    KeepAtMost(work->angle, 1.0f);
+    work->t = 0.05f;
+    KeepAtMost(work->t, 1.0f);
     Vec restOffset = { 0.0f, 15.0f, 10.0f };
-    Vec3_Lerp(&work->offset, restOffset, work->offset, work->angle);
-    float t = work->angle;
+    Vec3_Lerp(&work->offset, restOffset, work->offset, work->t);
+    float t = work->t;
     self->rotation.x = BlendTo(0.0f, self->rotation.x, t);
     if (work->driver != 0) {
         float root[4][4];

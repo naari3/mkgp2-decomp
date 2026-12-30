@@ -198,13 +198,13 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
             switch (self->mode) {
             case ITEM_STEP_SETUP:
                 self->StartSpriteAnim(HANDANIM_RETURN);
-                work->angle = 0.0f;
+                work->t = 0.0f;
                 self->mode++;
             case ITEM_STEP_RUN:
-                Vec3_Lerp(&self->position, pa, self->position, work->angle);
-                work->angle += 0.05f;
-                if (1.0f < work->angle) {
-                    work->angle = 1.0f;
+                Vec3_Lerp(&self->position, pa, self->position, work->t);
+                work->t += 0.05f;
+                if (1.0f < work->t) {
+                    work->t = 1.0f;
                     work->takerState = work->target->CancelItem();
                     self->DispatchHit(0, &self->position, work->target);
                     SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position);
@@ -229,14 +229,14 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
         case HANDOVER_BRING_BACK:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                work->angle = 0.0f;
+                work->t = 0.0f;
                 self->mode++;
             case ITEM_STEP_RUN:
-                Vec3_Lerp(&self->position, pb, self->position, work->angle);
-                work->angle += 0.05f;
-                if (1.0f < work->angle) {
+                Vec3_Lerp(&self->position, pb, self->position, work->t);
+                work->t += 0.05f;
+                if (1.0f < work->t) {
                     work->driver->GrantItemIfBounded(work->takerState, 0);
-                    work->angle = 1.0f;
+                    work->t = 1.0f;
                     self->NextSubStep();
                 }
                 break;

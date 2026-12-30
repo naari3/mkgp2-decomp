@@ -47,6 +47,8 @@ struct ItemWorkCommon {
         float size;     /* Pooka: grows to 5; the scale is size times growRatio or scaleRatio */
         float vy;       /* flying off after a hit: vertical speed */
         float frame;    /* the sprite animation's frame when it was set */
+        float wallYaw;     /* pie: the way the wall it hit faces */
+        float splatSpeed;  /* pie: how fast it hit the ground */
     };
     /* 0x018 */ union {
         float tetherScale;

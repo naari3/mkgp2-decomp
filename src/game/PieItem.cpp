@@ -265,9 +265,9 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             self->Stop();
             if (self->subStep == PIE_FLY || self->subStep == PIE_FALL) {
                 self->HitOff();
-                work->groundY = Vec3_ToYaw(&wall);
+                work->wallYaw = Vec3_ToYaw(&wall);
                 SoundMgr_PlaySE_Positional(SE_PIE_HIT, self->position);
-                angle = work->groundY;
+                angle = work->wallYaw;
                 SplashCream(self, work, PIESPLASH_BACK, angle);
                 PieItem_React(self, ITEM_REACT_WALL);
                 return;
@@ -287,8 +287,8 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
                 PointAlongPath(self);
                 if (hitGround) {
                     SoundMgr_PlaySE_Positional(SE_PIE_HIT, self->position);
-                    work->groundY = Vec3_Magnitude(&self->velocity);
-                    SlideAhead(self, 0.5f * work->groundY);
+                    work->splatSpeed = Vec3_Magnitude(&self->velocity);
+                    SlideAhead(self, 0.5f * work->splatSpeed);
                     ++self->subStep;
                     return;
                 }
@@ -303,7 +303,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, groundPitch, DEG_TO_RAD(10.0f));
                 if (self->rotation.x == groundPitch) {
                     SplashCream(self, work, PIESPLASH_FORWARD, 0.0f);
-                    SlideAhead(self, 0.6f * work->groundY);
+                    SlideAhead(self, 0.6f * work->splatSpeed);
                     ++self->subStep;
                     return;
                 }
