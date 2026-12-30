@@ -70,7 +70,6 @@ static const char *g_bootNoticeLines[10] = {
 };
 #include "game/types/NamCamCapture.h"
 #include "game/speed_curves.h"
-extern "C" {
 /* The file's zero data, in address order (.bss 0x804FE060, .sbss
  * 0x806D0F88). */
 GXTexObj g_backupBufferTexObj;
@@ -90,9 +89,7 @@ unsigned char g_cameraOff;
 BootTimer *g_bootTimer;
 /* 0 when the boot skips the device check ("no device check"). */
 unsigned char g_bootDeviceCheck;
-}
 unsigned char g_memoryManagerReady;
-extern "C" {
 /* Called at the start and at the end of every frame. */
 enum { FRAME_HOOK_BEGIN, FRAME_HOOK_END, FRAME_HOOK_COUNT };
 clCallback *g_frameHooks[FRAME_HOOK_COUNT] = { 0, 0 };
@@ -103,8 +100,6 @@ unsigned char g_backupBufferCopyEnabled = 1;
  * (current.vi.clear_clr at 0x48), without the sysdolphin video header. */
 extern BootVI HSD_VIData;
 BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
-
-}
 
 #include "game/DebugCardNames.h"
 /* Nothing in the game reads this. */

@@ -54,6 +54,8 @@ struct DemoRace {
     DemoRace(int demo, int record); /* demo: index into demoEntries */
     ~DemoRace();
     unsigned char Tick();
+    void CountTimeDown();
+    void CheckLap();
     void Draw();
 };
 

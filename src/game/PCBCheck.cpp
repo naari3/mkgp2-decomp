@@ -278,7 +278,7 @@ static void PCBComm_UpdateSync(void)
  * 15 ms, it accepts connections, polls the links, runs the sync, fills the
  * sync snapshot and (with send) sends to every cabinet; every frame it
  * takes the others' input. Nothing after a link error. */
-extern "C" int PCBComm_Process(unsigned char receive, unsigned char send)
+int PCBComm_Process(unsigned char receive, unsigned char send)
 {
     if (g_pcbCommEnabled == 0) return 0;
     if (g_pcbLinkError == 1) return 0;
@@ -619,7 +619,7 @@ PcbLinkSlot *PcbSlot_GetByIndex(int index)
 }
 
 /* The host reads and writes entry 0, the clients the entry at g_ringReadIdx. */
-extern "C" CommKartSlot *RingBuffer_GetKartSlot(int kartIdx) {
+CommKartSlot *RingBuffer_GetKartSlot(int kartIdx) {
     if (kartIdx < 0 || kartIdx >= LINK_PCBS) {
         return 0;
     }
@@ -741,7 +741,7 @@ void PCBComm_SetEntryPressed(void) {
 }
 
 /* Shows the boot check for up to 60 seconds. */
-extern "C" int BootPCBCheck_Init(void) {
+int BootPCBCheck_Init(void) {
     if (g_bootPcbCheckDisplay != 0) {
         return 0;
     }

@@ -58,6 +58,11 @@ struct KPPlayerKart {
     ~KPPlayerKart();
     void Draw();
     int Update(float target);
+    void Lean();
+    void BlendAnim(float leanFrame);
+    void DriveLeanBetween(float leanFrame);
+    void ShowHandPose();
+    void TickAttach();
     int AnimDropShell();
     unsigned char AnimThrowShell();
     unsigned char AnimHoldShell();

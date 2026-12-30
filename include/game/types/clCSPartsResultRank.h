@@ -14,4 +14,7 @@ struct clCSPartsResultRank : clCSParts {
     virtual ~clCSPartsResultRank();
 };
 
+/* Preloads the resources the badge can use. */
+void clCSPartsResultRank_Preload(void);
+
 #endif /* GAME_TYPES_CLCSPARTSRESULTRANK_H */

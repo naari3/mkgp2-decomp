@@ -47,6 +47,26 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub);
 static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub);
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, BobItemWork *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowFadingIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 8.0f, 0.0f, 0.5f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 1.0f, 0.0f, 0);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* The surprise box's tick: in the hand, then dropped on the course; its
  * reaction to a kart opens it, to a block or an item shatters it, a push
  * makes it circle back, its time-out fades it. */
@@ -64,22 +84,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->ShowFadingIn();
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                self->HoldOnHandJoint(sub->driver, 8.0f, 0.0f, 0.5f);
-                switch (sub->launch) {
-                case ITEM_LAUNCH_RELEASE:
-                    self->Throw(&sub->launch, 1.0f, 0.0f, 0);
-                    break;
-                case ITEM_LAUNCH_DISCARD:
-                    self->Discard(&sub->launch);
-                    break;
-                }
-                break;
-            }
+            TickHeld(self, sub);
             break;
         case ITEM_STEP_LET_GO:
             Item_BikuriHako_Fly(self, sub);

@@ -31,6 +31,7 @@ struct ItemSelectState {
     ItemSelectState();
     ~ItemSelectState();
     void Update();
+    void MoveArrows();
     void InitSprites();
     void FillRemainingSlots();
     RefillChoice *GetRefillChoice() const { return refill; }

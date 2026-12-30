@@ -90,6 +90,39 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetMatrixSourceEnabled(1);
+        sub->child = ItemObject_AllocItemSetEffect();
+        self->sprite.SetSpeed(0.0f);
+        self->BeginFadeIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, -0.8f, DEG_TO_RAD(135.0f), 1.2f);
+        if (sub->child != 0) {
+            self->sprite.SetAnim(self->sprite.anim, sub->child->sprite.frame);
+        }
+        self->HideInFirstPerson(sub->driver);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->LetGo(&sub->launch);
+            Item_FreeAndClear(&sub->child);
+            Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+            self->sprite.SetSpeed(1.0f);
+            self->NextStep();
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            sub->launch = 0;
+            Item_FreeAndClear(&sub->child);
+            self->Finish();
+            break;
+        }
+        break;
+    }
+}
+
 /* Held, then tossed (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD); falls and spins at its target, and turns into the
  * reaction its collision or the ground gives. */
@@ -101,35 +134,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            sub->child = ItemObject_AllocItemSetEffect();
-            self->sprite.SetSpeed(0.0f);
-            self->BeginFadeIn();
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, -0.8f, DEG_TO_RAD(135.0f), 1.2f);
-            if (sub->child != 0) {
-                self->sprite.SetAnim(self->sprite.anim, sub->child->sprite.frame);
-            }
-            self->HideInFirstPerson(sub->driver);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->LetGo(&sub->launch);
-                Item_FreeAndClear(&sub->child);
-                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                self->sprite.SetSpeed(1.0f);
-                self->NextStep();
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                sub->launch = 0;
-                Item_FreeAndClear(&sub->child);
-                self->Finish();
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

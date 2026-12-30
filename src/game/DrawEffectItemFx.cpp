@@ -452,6 +452,39 @@ static inline void FadeNearCamera(DrawEffect *self) {
     self->slot.alpha = self->work.orb.alpha * d;
 }
 
+/* The smoke stops and is drawn into the item. */
+static inline void StartAbsorb(DrawEffect *self) {
+    Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
+    self->work.orbAbsorb.t = 0.0f;
+    self->work.orbAbsorb.startScale = self->scale;
+    self->work.orbAbsorb.spin = Rand_Angle(-5.0f, 5.0f);
+    if (self->work.itemSmoke.period == 0) {
+        self->work.itemSmoke.fadeNear = 0;
+    }
+    self->step++;
+}
+
+static inline void ItemSmoke4Phase_Setup(DrawEffect *self) {
+    self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
+    self->slot.flags = SPRITE_ALWAYS_VISIBLE;
+    switch (self->variant) {
+    case ITEM_KINOKO_NO_KONA_HIT:
+        Vec3_Set(&self->slot.color, 0.7f, 0.3f, 1.0f);
+        break;
+    case ITEM_ENRAKU_HIT:
+        Vec3_Set(&self->slot.color, 1.0f, 0.3f, 0.5f);
+        break;
+    case ITEM_ONARA_HIT:
+        Vec3_Set(&self->slot.color, 1.0f, 0.8f, 0.0f);
+        break;
+    }
+    self->work.orb.alpha = 0.0f;
+    self->work.itemSmoke.fadeNear = 1;
+    self->work.itemSmoke.again = 0;
+    self->state++;
+    self->step = 0;
+}
+
 /* Item smoke puff (FXMODEL_SMOKE_NORMAL_W) with a colour per item type
  * (self->variant: ITEM_KINOKO_NO_KONA_HIT, ITEM_ENRAKU_HIT or
  * ITEM_ONARA_HIT). Phase 1 pulses outward, 2 scatters and fades,
@@ -461,24 +494,7 @@ static inline void FadeNearCamera(DrawEffect *self) {
 void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
-        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
-        switch (self->variant) {
-        case ITEM_KINOKO_NO_KONA_HIT:
-            Vec3_Set(&self->slot.color, 0.7f, 0.3f, 1.0f);
-            break;
-        case ITEM_ENRAKU_HIT:
-            Vec3_Set(&self->slot.color, 1.0f, 0.3f, 0.5f);
-            break;
-        case ITEM_ONARA_HIT:
-            Vec3_Set(&self->slot.color, 1.0f, 0.8f, 0.0f);
-            break;
-        }
-        self->work.orb.alpha = 0.0f;
-        self->work.itemSmoke.fadeNear = 1;
-        self->work.itemSmoke.again = 0;
-        self->state++;
-        self->step = 0;
+        ItemSmoke4Phase_Setup(self);
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
@@ -548,14 +564,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     case ITEMSMOKE_TO_KART:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
-            Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
-            self->work.orbAbsorb.t = 0.0f;
-            self->work.orbAbsorb.startScale = self->scale;
-            self->work.orbAbsorb.spin = Rand_Angle(-5.0f, 5.0f);
-            if (self->work.itemSmoke.period == 0) {
-                self->work.itemSmoke.fadeNear = 0;
-            }
-            self->step++;
+            StartAbsorb(self);
         case DRAWEFFECT_STATE_RUN:
             break;
         }
@@ -853,6 +862,51 @@ static inline void PlaceChild(DrawEffect *child, DrawEffect *self) {
     child->work.explosion.small = self->work.explosion.small;
 }
 
+/* When it is over, six pieces fly off in a ring. */
+static inline void ThrowPieces(DrawEffect *self) {
+    int i;
+    if (self->finished) {
+        DrawEffect_FinishAndClear(&self->work.children[0]);
+        float angle = 0.0f;
+        for (i = 0; i < 6; ++i) {
+            DrawEffect *piece = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+            if (piece) {
+                Vec offset;
+                Vec3_Set(&piece->vel, 0.0f, 0.0f, 1.0f);
+                Vec2_RotateY(
+                    &piece->vel, &piece->vel,
+                    Angle_Wrap(angle + DEG_TO_RAD(Rand_RangeFloat(-5.0f, 5.0f))));
+                Vec3_Scale(self->scale * Rand_RangeFloat(15.0f, 30.0f), &offset, &piece->vel);
+                Vec3_Add_DestFirst(&piece->pos, &self->pos, &offset);
+                Vec3_Scale(self->scale * Rand_RangeFloat(0.5f, 1.0f), &piece->vel, &piece->vel);
+                if (!self->work.explosion.small) {
+                    piece->work.smoke.size = SMOKE_HUGE;
+                } else {
+                    piece->work.smoke.size = SMOKE_NORMAL;
+                }
+                piece->work.smoke.shade = SMOKE_FULL;
+                Vec3_Set(&piece->work.offset, 0.1f, 0.1f, 0.1f);
+            }
+            Angle_TurnBy(angle, 60.0f);
+        }
+        self->Free();
+    }
+}
+
+static inline void ExplosionCompound_Setup(DrawEffect *self) {
+    int i;
+    for (i = 0; i < 2; ++i) {
+        DrawEffect *child = DrawEffect_SpawnDirect(Effect_ExplosionRedOrWhite_Update);
+        if (child) {
+            child->variant = (unsigned char)i;
+            PlaceChild(child, self);
+        }
+        if (i == 0) {
+            self->work.children[0] = child;
+        }
+    }
+}
+
 /* An explosion: spawns the two fireballs, the scorch, the shock ring and
  * the sparks; when the owner ends it, throws six pieces outwards. */
 void Effect_ExplosionCompound_Update(DrawEffect *self) {
@@ -860,16 +914,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        for (i = 0; i < 2; ++i) {
-            child = DrawEffect_SpawnDirect(Effect_ExplosionRedOrWhite_Update);
-            if (child) {
-                child->variant = (unsigned char)i;
-                PlaceChild(child, self);
-            }
-            if (i == 0) {
-                self->work.children[0] = child;
-            }
-        }
+        ExplosionCompound_Setup(self);
         child = DrawEffect_SpawnDirect(Effect_ExplosionRing_Update);
         if (child) {
             PlaceChild(child, self);
@@ -888,32 +933,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
         }
         ++self->state;
     case DRAWEFFECT_STATE_RUN:
-        if (self->finished) {
-            DrawEffect_FinishAndClear(&self->work.children[0]);
-            float angle = 0.0f;
-            for (i = 0; i < 6; ++i) {
-                DrawEffect *piece = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-                if (piece) {
-                    Vec offset;
-                    Vec3_Set(&piece->vel, 0.0f, 0.0f, 1.0f);
-                    Vec2_RotateY(
-                        &piece->vel, &piece->vel,
-                        Angle_Wrap(angle + DEG_TO_RAD(Rand_RangeFloat(-5.0f, 5.0f))));
-                    Vec3_Scale(self->scale * Rand_RangeFloat(15.0f, 30.0f), &offset, &piece->vel);
-                    Vec3_Add_DestFirst(&piece->pos, &self->pos, &offset);
-                    Vec3_Scale(self->scale * Rand_RangeFloat(0.5f, 1.0f), &piece->vel, &piece->vel);
-                    if (!self->work.explosion.small) {
-                        piece->work.smoke.size = SMOKE_HUGE;
-                    } else {
-                        piece->work.smoke.size = SMOKE_NORMAL;
-                    }
-                    piece->work.smoke.shade = SMOKE_FULL;
-                    Vec3_Set(&piece->work.offset, 0.1f, 0.1f, 0.1f);
-                }
-                Angle_TurnBy(angle, 60.0f);
-            }
-            self->Free();
-        }
+        ThrowPieces(self);
         break;
     }
 }

@@ -470,6 +470,63 @@ inline void clFlowCourse::ScrollFrames() {
     }
 }
 
+/* Two cabinets: waits for the other, then takes the course they agreed on. */
+inline void clFlowCourse::TickVsSync() {
+    SetSyncTarget(FLOW_COURSE_BT + 1);
+    if (IsSyncReached()) {
+        if (g_playerData.cardUse) {
+            nextFlow = FLOW_ITEM;
+        } else {
+            nextFlow = FLOW_ROULETTE;
+        }
+        banner->FadeOut();
+    }
+    if (nextFlow != -1) {
+        selected = PCB_CHOICE_TRACK(SyncSlot_GetRecv()->choice.value);
+        reverse = SyncSlot_GetRecv()->choice.bytes.reverse;
+        if (pulse) {
+            if (reverse == 0) {
+                pulse->FadeOut();
+            } else {
+                pulse->FadeIn();
+            }
+        }
+        UpdatePreview(selected);
+        timer = 0;
+        advance = 1;
+    }
+}
+
+/* The banner with the name of the course's cup. */
+inline void clFlowCourse::ShowCupName() {
+    if (cupName) {
+        delete cupName;
+        cupName = new Sprite(SPR_TAB_ROUNDINFO_BASE, 0, 0);
+        cupName->SetAnimParam(RES_ROUND_BANNER_MR, animIds[selection / 2]);
+        cupName->Preload();
+        cupName->SetPos(320.0f, 386.0f);
+        cupName->SetLoop(1);
+    }
+}
+
+/* The lever moves the selection, on the first page alone while the second is
+ * locked. */
+inline void clFlowCourse::MoveSelection() {
+    if (teSingleton<clMenuInput>::GetInstance()) {
+        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
+        selection += in->dir;
+        if (selection > 15) {
+            selection = 15;
+        }
+        if (selection < 0) {
+            selection = 0;
+        }
+        if (firstHalfOnly && selection > 7) {
+            selection = 7;
+        }
+    }
+}
+
 #include "game/clFlowCourseBanner.h"
 /* One frame of the course select (16 courses on two pages of 8, only the
  * first page while firstHalfOnly): STATE_INTRO brings the rows in;
@@ -548,19 +605,7 @@ int clFlowCourse::Update() {
         break;
     case STATE_SELECT: {
         int previous = selection;
-        if (teSingleton<clMenuInput>::GetInstance()) {
-            clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-            selection += in->dir;
-            if (selection > 15) {
-                selection = 15;
-            }
-            if (selection < 0) {
-                selection = 0;
-            }
-            if (firstHalfOnly && selection > 7) {
-                selection = 7;
-            }
-        }
+        MoveSelection();
         if (previous != selection) {
             SetRowState(previous, ROW_UNSELECTED);
             SetRowState(selection, ROW_SELECTED);
@@ -572,14 +617,7 @@ int clFlowCourse::Update() {
             if (previous == 8 && selection == 7) {
                 BeginScroll(STATE_SCROLL_PREV);
             }
-            if (cupName) {
-                delete cupName;
-                cupName = new Sprite(SPR_TAB_ROUNDINFO_BASE, 0, 0);
-                cupName->SetAnimParam(RES_ROUND_BANNER_MR, animIds[selection / 2]);
-                cupName->Preload();
-                cupName->SetPos(320.0f, 386.0f);
-                cupName->SetLoop(1);
-            }
+            ShowCupName();
             PlaySelectChangeSE();
             g_syncCupId = selection;
         }
@@ -622,29 +660,7 @@ int clFlowCourse::Update() {
         break;
     }
     case STATE_VS_SYNC:
-        SetSyncTarget(FLOW_COURSE_BT + 1);
-        if (IsSyncReached()) {
-            if (g_playerData.cardUse) {
-                nextFlow = FLOW_ITEM;
-            } else {
-                nextFlow = FLOW_ROULETTE;
-            }
-            banner->FadeOut();
-        }
-        if (nextFlow != -1) {
-            selected = PCB_CHOICE_TRACK(SyncSlot_GetRecv()->choice.value);
-            reverse = SyncSlot_GetRecv()->choice.bytes.reverse;
-            if (pulse) {
-                if (reverse == 0) {
-                    pulse->FadeOut();
-                } else {
-                    pulse->FadeIn();
-                }
-            }
-            UpdatePreview(selected);
-            timer = 0;
-            advance = 1;
-        }
+        TickVsSync();
         break;
     case STATE_VS_SHOW_PICK:
         if (timer < 5) {

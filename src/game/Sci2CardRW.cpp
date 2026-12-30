@@ -141,7 +141,7 @@ unsigned char g_namePrintWaitWrite;
 /* 16 bytes of .bss that nothing in the image reads or writes
  * (the next unit's .bss is only 8-aligned, so it is not padding). */
 #pragma force_active on
-unsigned char Sci2Card_bss_805AC5F0[0x10];
+unsigned char g_cardRwUnused[0x10];
 #pragma force_active reset
 
 /* A new command: pending, nothing sent yet, all retries left. */

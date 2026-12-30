@@ -90,6 +90,26 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
     Timers_Tick(sub->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowFadingIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(165.0f), 1.0f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 1.0f, DEG_TO_RAD(-2.0f), 0);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Finish();
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown (or discarded); then it falls homing for up to
  * 60 frames and reacts to karts, items, pushes, walls and landing. */
 void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
@@ -100,22 +120,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowFadingIn();
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(165.0f), 1.0f);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&sub->launch, 1.0f, DEG_TO_RAD(-2.0f), 0);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Finish();
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

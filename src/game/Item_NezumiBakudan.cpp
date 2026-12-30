@@ -48,6 +48,49 @@ static void SpawnSmallExplosion(ItemObject *self, OrbitItemWork *sub) {
     self->LeaveItem(ITEM_SMALL_EXPLOSION, *sub);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, OrbitItemWork *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetMatrixSourceEnabled(1);
+        self->sprite.SetAnim(NEZUMIANIM_HELD);
+        self->BeginFadeIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(120.0f), 1.0f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 1.0f, 0.0f, 0);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        }
+        break;
+    }
+}
+
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, OrbitItemWork *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        SpawnSmallExplosion(self, sub);
+        self->Finish();
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        SpawnSmallExplosion(self, sub);
+        self->Finish();
+        break;
+    case ITEM_REACT_PUSHED:
+        Item_NezumiBakudan_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        SpawnSmallExplosion(self, sub);
+        self->Finish();
+        break;
+    }
+}
+
 /* The mouse bomb's tick: in the hand, then dropped and circling on the
  * ground; a kart that runs into it sets off a small explosion there. */
 void Item_Tick_NezumiBakudan(ItemObject *self) {
@@ -64,24 +107,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->sprite.SetMatrixSourceEnabled(1);
-                self->sprite.SetAnim(NEZUMIANIM_HELD);
-                self->BeginFadeIn();
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(120.0f), 1.0f);
-                switch (sub->launch) {
-                case ITEM_LAUNCH_RELEASE:
-                    self->Throw(&sub->launch, 1.0f, 0.0f, 0);
-                    break;
-                case ITEM_LAUNCH_DISCARD:
-                    self->Discard(&sub->launch);
-                    break;
-                }
-                break;
-            }
+            TickHeld(self, sub);
             break;
         case ITEM_STEP_LET_GO:
             Item_NezumiBakudan_CircleOnGround(self, sub);
@@ -89,23 +115,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         }
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            SpawnSmallExplosion(self, sub);
-            self->Finish();
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            SpawnSmallExplosion(self, sub);
-            self->Finish();
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_NezumiBakudan_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            SpawnSmallExplosion(self, sub);
-            self->Finish();
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         DrawEffect_FinishAndClear(&sub->fx);

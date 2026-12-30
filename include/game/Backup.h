@@ -30,7 +30,7 @@ extern const char *g_buildDate;
 
 void Backup_Shutdown(void);
 void FrameUpdate(void);
-extern "C" void GameBoot_Init();
+void GameBoot_Init();
 
 /* Inserts a finished time into the current course's best-time list. */
 int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam,

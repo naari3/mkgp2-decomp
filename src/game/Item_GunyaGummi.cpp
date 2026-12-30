@@ -90,6 +90,33 @@ enum GunyaStep {
     GUNYA_BOUNCE = 2
 };
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, BounceItemWork *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_GunyaGummi_ReboundOffKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_GunyaGummi_SquashOnLanding(self, sub);
+        break;
+    case ITEM_REACT_PUSHED:
+        Item_GunyaGummi_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_FELL:
+        Item_GunyaGummi_SquashOnLanding(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_GunyaGummi_SquashOnLanding(self, sub);
+        break;
+    case ITEM_REACT_WALL:
+        Item_GunyaGummi_SquashOnLanding(self, sub);
+        break;
+    case ITEM_REACT_LANDED:
+        Item_GunyaGummi_SquashOnLanding(self, sub);
+        break;
+    }
+}
+
 /* The gummy's states: thrown, then bouncing; it rebounds off the kart it
  * hits, circles a kart that pushes it, and else tips over flat and fades. */
 void Item_Tick_GunyaGummi(ItemObject *self) {
@@ -114,29 +141,7 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
         }
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_GunyaGummi_ReboundOffKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_GunyaGummi_SquashOnLanding(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_GunyaGummi_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_GunyaGummi_SquashOnLanding(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_GunyaGummi_SquashOnLanding(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_GunyaGummi_SquashOnLanding(self, sub);
-            break;
-        case ITEM_REACT_LANDED:
-            Item_GunyaGummi_SquashOnLanding(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();

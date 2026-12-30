@@ -88,7 +88,13 @@ public:
     clFlowCup();
     virtual ~clFlowCup();
     virtual int Update();
+    void StartSelection();
+    void MoveCursor();
+    void CheckDecide();
+    void TickDecided();
+    void TickBanner();
     virtual void Draw();
+    void DrawChosenCup();
     void TurnPage(int mode, int cursor);
     int SetTileState(int index, int state);
     unsigned char TickSlot(int index);

@@ -15,6 +15,8 @@
 #include "game/types/BackupData.h"
 #include "game/Backup.h"
 extern "C" {
+#include <dolphin/os/OSTime.h>
+}
 #include "game/PlayerData.h"
 #include "game/types/str_fns.h"
 #include "game/types/mem_fns.h"
@@ -22,12 +24,10 @@ extern "C" {
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
 #include "game/types/TitleName.h"
-#include <dolphin/os/OSTime.h>
 #include "game/RaceParamsGp.h"
 #include "game/RaceParamsVs.h"
 #include "game/RaceParamsTa.h"
 #include "game/PlayerDataCard.h"
-}
 /* game/ranklog.cpp (the file name is in its own error strings),
  * 0x800A59F0..0x800A8D34: clRankLog, the per-race stat counters used to pick
  * the player's title after a race, the title check predicates and the
@@ -41,16 +41,15 @@ extern "C" {
 #include "game/RankLog.h"
 
 extern "C" {
+#include <stdint.h>
+}
 #ifdef __MWERKS__
 #else
-#include <stdint.h>
 #endif
 
 /* The name lookups share the read-only table of 187 bilingual titles. */
 
-}
 #include "game/clGame.h"
-extern "C" {
 
 unsigned char g_titleResultDetermined;
 int g_stagingTitleId;
@@ -108,8 +107,6 @@ PlayerData g_playerDataAtRaceStart;
 void DetermineTitle(unsigned char mode); /* defined below */
 extern const char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
-}
-extern "C" {
 
 typedef struct TitleEntry {
     int type;
@@ -535,15 +532,12 @@ extern int g_rankLogStandstillFrames;  /* current standstill frames */
 extern int g_longestLeadStandstill;    /* longest standstill in first place, frames */
 extern int g_rankLogPrevZone;  /* previous hazard zone */
 
-}
-
 /* clRankLog : teSingleton<clRankLog> (names from the game's RTTI,
  * tools/rtti_classes.py). The compiler emits both vtables, the base list,
  * the RTTI records and the class-name strings. */
 template <> teSingleton<clRankLog>::~teSingleton();
 #include "game/types/clRankLog.h"
 
-extern "C" {
 /* The hour of the clock as a title slot: 0 before 10:00, then one slot an
  * hour up to 12 from 21:00, and 13 at night (22:00 to 05:00). */
 int DateTitle_GetHourSlot(void)
@@ -1010,11 +1004,9 @@ void clRankLog::SetRaceResult(int slot, int result, int score)
 void clRankLog::OnAttract() {}
 
 void clRankLog::OnRaceStart() {}
-}
 
 /* Title-check tables; defined last so that they follow the
  * other .data objects of the unit. */
-extern "C" {
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_FirstPlayEver, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone, TitleCheck_FifteenLadyBumps,
@@ -1044,7 +1036,6 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_CoinsOneShort, TitleCheck_NamCamFrame, TitleCheck_RankingPosition, TitleCheck_SundayThirdRound,
     TitleCheck_FirstResult, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
-}
 
 /* teSingleton<clRankLog>::~teSingleton, generated right after ~clRankLog;
  * in a file of its own so that under -sym on its .text follows the main

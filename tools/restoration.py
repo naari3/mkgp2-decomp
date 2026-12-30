@@ -149,14 +149,37 @@ def class_numbers(mods, src, root):
             'class_names': len({r['class'] for r in rows}), 'rows': rows}
 
 
+NAMESPACE = re.compile(r'^[ \t]*namespace[ \t]+(\w+)[ \t\n]*\{', re.M)
+
+
+def _namespaces(t):
+    """(start, end, name) of the named namespace blocks of a file."""
+    out = []
+    for m in NAMESPACE.finditer(t):
+        depth, i = 1, m.end()
+        for x in re.finditer(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|[{}]', t[i:], re.S):
+            if x[0] == '{':
+                depth += 1
+            elif x[0] == '}':
+                depth -= 1
+                if depth == 0:
+                    out.append((m.start(), i + x.start(), m.group(1)))
+                    break
+    return out
+
+
 def type_numbers(src):
     where = collections.defaultdict(set)
     ndefs = 0
     for f, t in src.items():
         if f.startswith(('include/game/types/', 'src/game/autodata/')):
             continue
+        spaces = _namespaces(t) if 'namespace' in t else []
         for m in TYPEDEF.finditer(t):
-            where[m.group(2)].add(f); ndefs += 1
+            # a type of a namespace is another type than one of that name
+            # outside it (nsEffectSpeed::clAction, nsEffectSteering::clAction)
+            ns = '::'.join(n for s, e, n in spaces if s < m.start() < e)
+            where[(ns + '::' if ns else '') + m.group(2)].add(f); ndefs += 1
     shared = sum(1 for f in src if f.startswith('include/game/types/') and f.endswith('.h'))
     dup = {n: len(fs) for n, fs in where.items() if len(fs) > 1}
     unk = sum(len(UNK_MEMBER.findall(t)) for t in src.values())
@@ -295,8 +318,11 @@ def unnamed_in_source(P, syms, root):
     for f in files:
         if f.endswith(SRC_EXT + ('.s',)):
             try:
-                words.update(re.findall(r'[A-Za-z_@$][\w@$]*', open(os.path.join(root, f), encoding='utf-8',
-                                                                     errors='replace').read()))
+                code = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
+                if not f.endswith('.s'):
+                    # a name a comment mentions is not a use (12-30)
+                    code = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', code, flags=re.S)
+                words.update(re.findall(r'[A-Za-z_@$][\w@$]*', code))
             except OSError:
                 pass
     secs = P.DATA_SECS + ('.bss', '.sbss', '.sbss2')
@@ -304,7 +330,9 @@ def unnamed_in_source(P, syms, root):
                and not n.startswith(('gap_', 'pad_')) and P.UNNAMED.search(n)]
     # Switch jump tables and the .sbss2 copies of aggregate initialisers are
     # compiler-made even where a source still spells them (12-24).
-    made_anyway = lambda n, sec: n.startswith('jumptable_') or sec == '.sbss2'
+    # `@N` is the compiler's own name; the same word in a source is an asm
+    # label (OSCache.c, runtime.c), not a use (12-30).
+    made_anyway = lambda n, sec: n.startswith(('jumptable_', '@')) or sec == '.sbss2'
     left = [n for n, sec in unnamed if n in words and not made_anyway(n, sec)]
     # The rest are what the compiler made without a name in the original too
     # (counted apart since 2026-12-24): string literals, floating-point pool
@@ -615,8 +643,9 @@ def _has_reason(lines, i, before=3, block=False):
         own = lines[i] if i < len(lines) else ''
         if '//' in own or '/*' in own:
             return True     # a comment on the declaration's own line
-        while i > 0 and lines[i - 1].rstrip().endswith(';') and not lines[i - 1].startswith((' ', '\t')):
-            i -= 1
+        while i > 0 and (lines[i - 1].rstrip().endswith(';') and not lines[i - 1].startswith((' ', '\t'))
+                         or lines[i - 1].strip() == 'extern "C" {'):
+            i -= 1      # the run goes on through an extern "C" { line
     for j in range(max(0, i - before), min(len(lines), i + 1)):
         t = lines[j]
         if '//' in t or '/*' in t or t.lstrip().startswith('*'):

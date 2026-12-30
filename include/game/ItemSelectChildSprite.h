@@ -75,6 +75,8 @@ struct ItemSelectChildSprite {
     void SetItem(int item, unsigned char changed);
     void Draw();
     void Update(unsigned char active);
+    void TickGlow();
+    void TickFade();
     void SetWidgetPosition(float x, float y);
 };
 extern "C" {

@@ -302,6 +302,89 @@ inline void clEFacePolyEffect::ClearIfFaded() {
     }
 }
 
+inline void clEFacePolyEffect::UpdHanakuso() {
+    switch (state) {
+    case ITEMFACE_START:
+        anim = 8;
+        state = ITEMFACE_FADE_IN;
+        break;
+    case ITEMFACE_FADE_IN:
+        FadeInAndHold();
+        break;
+    case ITEMFACE_HOLD:
+        HoldPicture();
+        break;
+    case ITEMFACE_FADE_OUT:
+        alpha = 0.0f;
+        Clear();
+        break;
+    }
+}
+
+inline void clEFacePolyEffect::UpdKamen() {
+    switch (state) {
+    case KAMENFACE_START:
+        RiseStart(riseOffset);
+        riseOffset.x = 0.0f;
+        alpha = 1.0f;
+        state = KAMENFACE_RISE;
+        timer = 0;
+        break;
+    case KAMENFACE_RISE:
+        RiseStep(riseOffset);
+        if (++timer >= 40) {
+            state = KAMENFACE_HOLD;
+            timer = 0;
+            riseOffset.y = 0.0f;
+            riseOffset.z = 0.0f;
+        }
+        break;
+    case KAMENFACE_HOLD:
+        if (++timer >= 600) {
+            Clear();
+        }
+        break;
+    }
+}
+
+inline void clEFacePolyEffect::UpdPump() {
+    switch (state) {
+    case ITEMFACE_START:
+        anim = 1;
+        state = ITEMFACE_FADE_IN;
+        break;
+    case ITEMFACE_FADE_IN:
+        FadeInAndHold();
+        break;
+    case ITEMFACE_HOLD:
+        HoldPicture();
+        break;
+    case ITEMFACE_FADE_OUT:
+        FadeOutFast();
+        ClearIfFaded();
+        break;
+    }
+}
+
+inline void clEFacePolyEffect::UpdPie() {
+    switch (state) {
+    case ITEMFACE_START:
+        anim = 0;
+        state = ITEMFACE_FADE_IN;
+        break;
+    case ITEMFACE_FADE_IN:
+        FadeInAndHold();
+        break;
+    case ITEMFACE_HOLD:
+        HoldPicture();
+        break;
+    case ITEMFACE_FADE_OUT:
+        FadeOutSlow();
+        ClearIfFaded();
+        break;
+    }
+}
+
 /* One frame of the face animation. The pictures fade in, stay 600 frames and go. */
 void clEFacePolyEffect::Update() {
     switch (type) {
@@ -328,69 +411,17 @@ void clEFacePolyEffect::Update() {
         UpdWobble();
         break;
     case TYPE_PIE:
-        switch (state) {
-        case ITEMFACE_START:
-            anim = 0;
-            state = ITEMFACE_FADE_IN;
-            break;
-        case ITEMFACE_FADE_IN:
-            FadeInAndHold();
-            break;
-        case ITEMFACE_HOLD:
-            HoldPicture();
-            break;
-        case ITEMFACE_FADE_OUT:
-            FadeOutSlow();
-            ClearIfFaded();
-            break;
-        }
+        UpdPie();
         break;
     case TYPE_PUMP:
-        switch (state) {
-        case ITEMFACE_START:
-            anim = 1;
-            state = ITEMFACE_FADE_IN;
-            break;
-        case ITEMFACE_FADE_IN:
-            FadeInAndHold();
-            break;
-        case ITEMFACE_HOLD:
-            HoldPicture();
-            break;
-        case ITEMFACE_FADE_OUT:
-            FadeOutFast();
-            ClearIfFaded();
-            break;
-        }
+        UpdPump();
         break;
     case TYPE_RAKUGAKI_PEN:
     case TYPE_DODEKA_ENPITU:
         UpdSlide();
         break;
     case TYPE_KAMEN:
-        switch (state) {
-        case KAMENFACE_START:
-            RiseStart(riseOffset);
-            riseOffset.x = 0.0f;
-            alpha = 1.0f;
-            state = KAMENFACE_RISE;
-            timer = 0;
-            break;
-        case KAMENFACE_RISE:
-            RiseStep(riseOffset);
-            if (++timer >= 40) {
-                state = KAMENFACE_HOLD;
-                timer = 0;
-                riseOffset.y = 0.0f;
-                riseOffset.z = 0.0f;
-            }
-            break;
-        case KAMENFACE_HOLD:
-            if (++timer >= 600) {
-                Clear();
-            }
-            break;
-        }
+        UpdKamen();
         break;
     case TYPE_HIGE_MISSILE:
         if (state < HIGEFACE_START) {
@@ -431,22 +462,7 @@ void clEFacePolyEffect::Update() {
         }
         break;
     case TYPE_HANAKUSO_BAKUDAN:
-        switch (state) {
-        case ITEMFACE_START:
-            anim = 8;
-            state = ITEMFACE_FADE_IN;
-            break;
-        case ITEMFACE_FADE_IN:
-            FadeInAndHold();
-            break;
-        case ITEMFACE_HOLD:
-            HoldPicture();
-            break;
-        case ITEMFACE_FADE_OUT:
-            alpha = 0.0f;
-            Clear();
-            break;
-        }
+        UpdHanakuso();
         break;
     }
 }

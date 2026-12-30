@@ -400,7 +400,6 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
  * of the screen centre, half of them a little later and behind, falling until
  * they leave the screen. */
 void Effect_ParticleBurst_Update(DrawEffect *self) {
-    float edge;
     int i;
     float speed;
 
@@ -442,6 +441,7 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
         self->slot.drawArg = self;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
+        float edge;
         edge = 50.0f;
         for (i = 0; i < 36; i++) {
             if (self->work.particles[i].dead == 0) {

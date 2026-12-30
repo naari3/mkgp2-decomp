@@ -43,6 +43,35 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state);
 
+/* What the end of the flight looks like, by its cause (item->mode). */
+static inline void TickReact(ItemObject *item, ItemWorkCommon *state) {
+    switch (item->mode) {
+    case ITEM_REACT_HIT_KART:
+        TaruItem_ReboundHit(item, state);
+        break;
+    case ITEM_REACT_TETHER:
+        TaruItem_TetherToKart(item, state);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        TaruItem_HitByItem(item, state);
+        break;
+    case ITEM_REACT_WALL:
+        TaruItem_HitWall(item, state);
+        break;
+    case ITEM_REACT_FELL:
+        Item_Taru_OnGroundDrift(item, state);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_Taru_OnGroundDrift(item, state);
+        break;
+    case ITEM_REACT_BLOCKED:
+    case ITEM_REACT_UNUSED:
+    case ITEM_REACT_PUSHED:
+    case ITEM_REACT_LANDED:
+        break;
+    }
+}
+
 /* The barrel's tick: held and homing, then its reaction (rebound off a kart,
  * break on an item or a wall, drift on the ground). */
 void Item_Tick_Taru(ItemObject *item) {
@@ -60,31 +89,7 @@ void Item_Tick_Taru(ItemObject *item) {
         Item_Taru_HeldAndHoming(item, state);
         break;
     case ITEM_STATE_REACT:
-        switch (item->mode) {
-        case ITEM_REACT_HIT_KART:
-            TaruItem_ReboundHit(item, state);
-            break;
-        case ITEM_REACT_TETHER:
-            TaruItem_TetherToKart(item, state);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            TaruItem_HitByItem(item, state);
-            break;
-        case ITEM_REACT_WALL:
-            TaruItem_HitWall(item, state);
-            break;
-        case ITEM_REACT_FELL:
-            Item_Taru_OnGroundDrift(item, state);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_Taru_OnGroundDrift(item, state);
-            break;
-        case ITEM_REACT_BLOCKED:
-        case ITEM_REACT_UNUSED:
-        case ITEM_REACT_PUSHED:
-        case ITEM_REACT_LANDED:
-            break;
-        }
+        TickReact(item, state);
         break;
     case ITEM_STATE_DONE:
         item->Dispose();
@@ -112,19 +117,6 @@ static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
 
 inline void ItemWorkCommon::StopBarrelRollSE() {
     SoundMgr_EndSE(SE_TARU_ROLL, rollSeCh);
-}
-
-/* On a slope to the side of more than 15 degrees the barrel turns downhill. */
-static inline void TurnDownSlope(ItemObject *self) {
-    if (DEG_TO_RAD(15.0f) < Math_FAbs(self->rotation.z)) {
-        if (0.0f < self->rotation.z) {
-            Vec2_RotateY(&self->velocity, &self->velocity,
-                         0.1f * -(self->rotation.z - DEG_TO_RAD(15.0f)));
-        } else {
-            Vec2_RotateY(&self->velocity, &self->velocity,
-                         0.1f * -(DEG_TO_RAD(15.0f) + self->rotation.z));
-        }
-    }
 }
 
 /* The barrel while held on the kart (ITEM_STEP_HELD) and while rolling and
@@ -247,7 +239,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 sub->reboundHit = 1;
                 self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                                 self->position.y - groundY);
-                TurnDownSlope(self);
+                Item_TurnDownSlope(self, self->rotation.z);
                 SoundMgr_LoopSE(SE_TARU_ROLL, self->position, sub->rollSeCh);
             } else {
                 sub->StopBarrelRollSE();

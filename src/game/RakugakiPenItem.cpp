@@ -128,6 +128,26 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
     Timers_Tick(work->timers);
 }
 
+static inline void Freeze(ItemObject *item) {
+    item->sprite.SetAnim(PENANIM_HELD);
+    item->sprite.SetSpeed(0.0f);
+}
+
+/* The flight ends: the pen stands still at `at`, its own middle. */
+static inline void StopAt(ItemObject *item, const Vec &at) {
+    Vec3_Copy(&item->position, &at);
+    Freeze(item);
+}
+
+/* A blot of ink on the wall that was hit. */
+static inline void SpillInk(ItemObject *item, ItemWorkCommon *work) {
+    DrawEffect *effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
+    if (effect != 0) {
+        Vec3_Copy(&effect->pos, &item->position);
+        Vec3_Set(&effect->rot, 0.0f, DEG_TO_RAD(180.0f) + work->angle, 0.0f);
+    }
+}
+
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames, with dust
  * and SE_PIE_HIT when it is blocked or hit by an item. */
@@ -196,9 +216,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         case ITEMCOLL_BLOCKED:
             item->SayBlockedHitOff(work);
             item->PopUp(0.1f);
-            Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnim(PENANIM_HELD);
-            item->sprite.SetSpeed(0.0f);
+            StopAt(item, joint);
             SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
             item->React(ITEM_REACT_BLOCKED);
             return;
@@ -211,9 +229,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             break;
         case ITEMCOLL_HELD:
             item->ReportHitKeepTarget(&work->driver, &work->target);
-            Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnim(PENANIM_HELD);
-            item->sprite.SetSpeed(0.0f);
+            StopAt(item, joint);
             item->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -223,9 +239,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         item->BackOnTrackAfter(work->timers[1]);
         if (item->hitState == ITEMHIT_HIT) {
             item->HitOff();
-            Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnim(PENANIM_HELD);
-            item->sprite.SetSpeed(0.0f);
+            StopAt(item, joint);
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 item->KnockUp(0.2f);
                 Item_SpawnHitBurstParticles(item, work, PENBURST_UP, 0.0f);
@@ -245,15 +259,10 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
                        &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->position, &joint, &correction);
             item->Stop();
-            item->sprite.SetAnim(PENANIM_HELD);
-            item->sprite.SetSpeed(0.0f);
+            Freeze(item);
             work->angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, PENBURST_BACK, work->angle);
-            DrawEffect *effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
-            if (effect != 0) {
-                Vec3_Copy(&effect->pos, &item->position);
-                Vec3_Set(&effect->rot, 0.0f, DEG_TO_RAD(180.0f) + work->angle, 0.0f);
-            }
+            SpillInk(item, work);
             item->React(ITEM_REACT_WALL);
             return;
         }

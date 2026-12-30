@@ -105,8 +105,6 @@ extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
 extern float g_koopaFlameInnerAlpha;
-struct RaceSound;
-extern RaceSound *g_raceSound;
 
 extern float g_koopaFlameScaleMin;
 extern float g_koopaFlameScaleRange;
@@ -220,6 +218,10 @@ struct BossKoopa {
     ~BossKoopa();
     void Draw();
     void UpdateAnim();
+    void ChangeState();
+    void TickIdle();
+    void TickFlame();
+    void BlowFire();
 };
 
 /* The black shell the player's kart throws at Koopa: its homing target
@@ -941,16 +943,68 @@ inline void KoopaFireball::Update() {
     }
 }
 
-/* Bowser's animation and attacks. Idle, he waits a random time once the
- * race is on, then breathes fire: the normal attack (half the time), a
- * quicker one or a slower one. Hit on either side, he recoils for 69 frames
- * and answers with the revenge attack, whose animation runs back and
- * forward again. The fireball is live, with SE_KOOPA_FLAME, from frame 60
- * to 150 of an attack. KOOPA_STOPPED freezes him. */
-inline void BossKoopa::UpdateAnim() {
-    float r;
-    float t;
+inline void BossKoopa::BlowFire() {
+    if (state == BossKoopa::KOOPA_FLAME && frame >= 60.0f && frame <= 150.0f) {
+        fireball->SetActive(1);
+        SoundMgr_PlayIfStopped(SE_KOOPA_FLAME);
+    } else {
+        fireball->SetActive(0);
+        StopFlameSe();
+    }
+}
 
+/* The attack: the animation runs at the speed of its kind. */
+inline void BossKoopa::TickFlame() {
+    float t;
+    switch (attack) {
+    case KOOPA_ATTACK_NORMAL:
+        frame = timer;
+        if (timer > 198.0f) {
+            reqState = BossKoopa::KOOPA_IDLE;
+        }
+        break;
+    case KOOPA_ATTACK_QUICK:
+        frame = 1.2f * timer;
+        if (timer > 165.0f) {
+            reqState = BossKoopa::KOOPA_IDLE;
+        }
+        break;
+    case KOOPA_ATTACK_SLOW:
+        t = timer;
+        if (t < 60.0f) {
+            frame = t;
+        } else {
+            frame = 0.75f * (t - 60.0f) + 60.0f;
+        }
+        if (timer > 244.0f) {
+            reqState = BossKoopa::KOOPA_IDLE;
+        }
+        break;
+    case KOOPA_ATTACK_REVENGE:
+        t = timer;
+        if (t <= 150.0f) {
+            frame = t;
+        } else if (t <= 200.0f) {
+            frame = 150.0f - (t - 150.0f);
+        } else {
+            frame = t - 100.0f;
+        }
+        if (timer > 298.0f) {
+            reqState = BossKoopa::KOOPA_IDLE;
+        }
+        break;
+    }
+}
+
+/* Waits, then picks one of the attacks. */
+inline void BossKoopa::TickIdle() {
+    if (timer >= 60.0f) {
+        timer = 0.0f;
+    }
+}
+
+/* The requested state starts. */
+inline void BossKoopa::ChangeState() {
     if (state != reqState) {
         state = reqState;
         frame = 0.0f;
@@ -960,6 +1014,18 @@ inline void BossKoopa::UpdateAnim() {
             wait = (int)((waitMax - waitMin) * NextRand64(waitRndIdx) + waitMin);
         }
     }
+}
+
+/* Bowser's animation and attacks. Idle, he waits a random time once the
+ * race is on, then breathes fire: the normal attack (half the time), a
+ * quicker one or a slower one. Hit on either side, he recoils for 69 frames
+ * and answers with the revenge attack, whose animation runs back and
+ * forward again. The fireball is live, with SE_KOOPA_FLAME, from frame 60
+ * to 150 of an attack. KOOPA_STOPPED freezes him. */
+inline void BossKoopa::UpdateAnim() {
+    float r;
+
+    ChangeState();
     if (state == BossKoopa::KOOPA_STOPPED) {
         return;
     }
@@ -970,9 +1036,7 @@ inline void BossKoopa::UpdateAnim() {
     }
     switch (state) {
     case BossKoopa::KOOPA_IDLE:
-        if (timer >= 60.0f) {
-            timer = 0.0f;
-        }
+        TickIdle();
         frame = timer;
         if (IsRaceStarted()) {
             if (wait > 0) {
@@ -991,44 +1055,7 @@ inline void BossKoopa::UpdateAnim() {
         }
         break;
     case BossKoopa::KOOPA_FLAME:
-        switch (attack) {
-        case KOOPA_ATTACK_NORMAL:
-            frame = timer;
-            if (timer > 198.0f) {
-                reqState = BossKoopa::KOOPA_IDLE;
-            }
-            break;
-        case KOOPA_ATTACK_QUICK:
-            frame = 1.2f * timer;
-            if (timer > 165.0f) {
-                reqState = BossKoopa::KOOPA_IDLE;
-            }
-            break;
-        case KOOPA_ATTACK_SLOW:
-            t = timer;
-            if (t < 60.0f) {
-                frame = t;
-            } else {
-                frame = 0.75f * (t - 60.0f) + 60.0f;
-            }
-            if (timer > 244.0f) {
-                reqState = BossKoopa::KOOPA_IDLE;
-            }
-            break;
-        case KOOPA_ATTACK_REVENGE:
-            t = timer;
-            if (t <= 150.0f) {
-                frame = t;
-            } else if (t <= 200.0f) {
-                frame = 150.0f - (t - 150.0f);
-            } else {
-                frame = t - 100.0f;
-            }
-            if (timer > 298.0f) {
-                reqState = BossKoopa::KOOPA_IDLE;
-            }
-            break;
-        }
+        TickFlame();
         break;
     case BossKoopa::KOOPA_DAMAGE_L:
     case BossKoopa::KOOPA_DAMAGE_R:
@@ -1041,13 +1068,7 @@ inline void BossKoopa::UpdateAnim() {
     }
     anims[state]->SetAnimFrame(frame);
     anims[state]->Exec();
-    if (state == BossKoopa::KOOPA_FLAME && frame >= 60.0f && frame <= 150.0f) {
-        fireball->SetActive(1);
-        SoundMgr_PlayIfStopped(SE_KOOPA_FLAME);
-    } else {
-        fireball->SetActive(0);
-        StopFlameSe();
-    }
+    BlowFire();
     fireball->Update();
 }
 
@@ -1197,6 +1218,90 @@ inline void clCGameKP::ShowResult() {
             }
 }
 
+/* Ends the game when all blocks are down or the time is over. */
+inline void clCGameKP::CountTimeDown() {
+    if (IsRaceStarted() && demoMode == 0) {
+        if (debris->AllActive()) {
+            demoMode = 1;
+            defeated = true;
+            StopRumble();
+        } else if (g_raceTimeRemaining >= 0.0f) {
+            g_raceTimeRemaining -= 1.0f / 60.0f;
+            if (g_raceTimeRemaining < 0.0f) {
+                g_raceTimeRemaining = 0.0f;
+                demoMode = 1;
+                StopRumble();
+            }
+        }
+    }
+}
+
+/* The kart burns for 60 frames. */
+inline void clCGameKP::TickBurn() {
+    if (hitT >= 0.0f) {
+        if ((hitT += 1.0f) > 60.0f) {
+            driver->itemBus->ApplyItemEventClear(ITEM_FIRE_BALL_M);
+            visual->ClearItemVisual(ITEM_FIRE_BALL_M);
+            hitT = -1.0f;
+        }
+    }
+}
+
+/* The fireball reached the kart: the shell is lost and the kart burns. */
+inline void clCGameKP::HitByFlame() {
+    if (blackShell->IsHeld() && course->loseShellOnHit) {
+        StopRumble();
+        blackShell->Drop();
+        playerKart->AnimDropShell();
+    }
+}
+
+/* Over to the next lane in 15 frames. */
+inline void clCGameKP::TickLaneChange(Vec &pos) {
+    if (lane != laneTarget) {
+        laneT += 1.0f;
+        if (laneT < 15.0f) {
+            yaw = s_laneYaw[lane] + laneT * (s_laneYaw[laneTarget] - s_laneYaw[lane]) / 15.0f;
+            pos.y += 5.0f * LUT_Sin12Bit(12.0f * laneT);
+        } else {
+            yaw = s_laneYaw[laneTarget];
+        }
+        if (laneT == 15.0f) {
+            LandKart(0.2f);
+        } else if (laneT > 20.0f) {
+            lane = laneTarget;
+        }
+    }
+}
+
+/* The hop of a lane change: 30 frames up and down, then the landing. */
+inline void clCGameKP::TickHop(Vec &pos) {
+    if (jumpT >= 0.0f && demoMode == 0) {
+        jumpT += 1.0f;
+        if (jumpT < 30.0f) {
+            pos.y += 10.0f * LUT_Sin12Bit(6.0f * jumpT);
+        }
+        if (jumpT == 30.0f) {
+            LandKart(0.5f);
+        } else if (jumpT > 35.0f) {
+            jumpT = -1.0f;
+        }
+    }
+}
+
+/* The fog sounds until the race starts. */
+inline void clCGameKP::TickFogSound() {
+    if (!IsRaceStarted()) {
+        if (startSePlaying == 0) {
+            SoundMgr_Play(SE_KP_FOG);
+            startSePlaying = 1;
+        }
+    } else if (startSePlaying == 1) {
+        clSound::fadeOut(SE_KP_FOG, 1);
+        startSePlaying = 0;
+    }
+}
+
 /* One frame of the Bowser challenge. Before the start the fog sound plays.
  * The kart stays in front of Bowser in one of five lanes: left and right on
  * the menu input hop it to the next lane, and an input pattern the command
@@ -1235,15 +1340,7 @@ int clCGameKP::Update() {
     if (!active) {
         active = 1;
     }
-    if (!IsRaceStarted()) {
-        if (startSePlaying == 0) {
-            SoundMgr_Play(SE_KP_FOG);
-            startSePlaying = 1;
-        }
-    } else if (startSePlaying == 1) {
-        clSound::fadeOut(SE_KP_FOG, 1);
-        startSePlaying = 0;
-    }
+    TickFogSound();
     teSingleton<clMenuInput>::GetInstance()->ProcessInput();
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
@@ -1350,31 +1447,8 @@ int clCGameKP::Update() {
             }
         }
 
-        if (jumpT >= 0.0f && demoMode == 0) {
-            jumpT += 1.0f;
-            if (jumpT < 30.0f) {
-                pos.y += 10.0f * LUT_Sin12Bit(6.0f * jumpT);
-            }
-            if (jumpT == 30.0f) {
-                LandKart(0.5f);
-            } else if (jumpT > 35.0f) {
-                jumpT = -1.0f;
-            }
-        }
-        if (lane != laneTarget) {
-            laneT += 1.0f;
-            if (laneT < 15.0f) {
-                yaw = s_laneYaw[lane] + laneT * (s_laneYaw[laneTarget] - s_laneYaw[lane]) / 15.0f;
-                pos.y += 5.0f * LUT_Sin12Bit(12.0f * laneT);
-            } else {
-                yaw = s_laneYaw[laneTarget];
-            }
-            if (laneT == 15.0f) {
-                LandKart(0.2f);
-            } else if (laneT > 20.0f) {
-                lane = laneTarget;
-            }
-        }
+        TickHop(pos);
+        TickLaneChange(pos);
 
         PSMTXScale(kartMtx, 1.0f, 1.0f, 1.0f);
         PSMTXRotRad(stepMtx, 'Y', MTXDegToRad((180.0f + yaw)));
@@ -1383,11 +1457,7 @@ int clCGameKP::Update() {
         koopa->UpdateAnim();
         hitFlame = koopa->fireball->HitsPlayer(pos);
         if (hitFlame) {
-            if (blackShell->IsHeld() && course->loseShellOnHit) {
-                StopRumble();
-                blackShell->Drop();
-                playerKart->AnimDropShell();
-            }
+            HitByFlame();
             if (blackShell->IsFlying()) {
                 blackShell->EndFlight();
             }
@@ -1397,13 +1467,7 @@ int clCGameKP::Update() {
             playerKart->AnimFireballHit();
             hitT = 0.0f;
         }
-        if (hitT >= 0.0f) {
-            if ((hitT += 1.0f) > 60.0f) {
-                driver->itemBus->ApplyItemEventClear(ITEM_FIRE_BALL_M);
-                visual->ClearItemVisual(ITEM_FIRE_BALL_M);
-                hitT = -1.0f;
-            }
-        }
+        TickBurn();
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         visual->Tick(GetDisplayBufferIndex());
         audio->Update();
@@ -1440,20 +1504,7 @@ int clCGameKP::Update() {
     demoVfx->Update();
     AnimateScenery(lavaJointA, lavaJointB, lavaJointC, skydome, skydomeAngle, skycloud, skycloudAngle);
 
-    if (IsRaceStarted() && demoMode == 0) {
-        if (debris->AllActive()) {
-            demoMode = 1;
-            defeated = true;
-            StopRumble();
-        } else if (g_raceTimeRemaining >= 0.0f) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                demoMode = 1;
-                StopRumble();
-            }
-        }
-    }
+    CountTimeDown();
     hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
     teSingleton<clScreenEffect>::GetInstance()->Tick();

@@ -23,6 +23,7 @@ struct clCGameYI : clCGame {
     clCGameYI();
     virtual void Draw();
     virtual int Update();
+    void ShowResult();
     virtual ~clCGameYI();
 };
 #endif /* GAME_TYPES_CLCGAMEYI_H */

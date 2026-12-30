@@ -1,6 +1,6 @@
 #include "game/GameIds.h"
 /* The title checks of RankLog.cpp (TaTitle_CheckAllCoursesRecorded ..
- * DetermineNameId), included by it inside its extern "C" block. */
+ * DetermineNameId), included by it. */
 int DetermineNameId(int score, int chara)
 {
     unsigned char allB = 0;

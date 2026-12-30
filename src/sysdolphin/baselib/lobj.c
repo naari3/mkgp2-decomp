@@ -1,6 +1,7 @@
 #include "lobj.h"
 #include <math.h>
 
+/* <float.h> is not on this unit's include path; its declaration. */
 extern int __float_min[];
 #define LOBJ_FLT_MIN (*(float*) __float_min)
 

@@ -708,6 +708,21 @@ void Effect_ShellShard_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
+/* The ink of the two sides, purple and yellow by turns. */
+static inline void BindInk(DrawEffect *self, int even) {
+    if (even) {
+        if (!self->work.inkSplat.left) {
+            self->slot.BindResourceEx(FXMODEL_INK_PL);
+        } else {
+            self->slot.BindResourceEx(FXMODEL_INK_PR);
+        }
+    } else if (!self->work.inkSplat.left) {
+        self->slot.BindResourceEx(FXMODEL_INK_YL);
+    } else {
+        self->slot.BindResourceEx(FXMODEL_INK_YR);
+    }
+}
+
 /* One ink blot of the pump shot (Item_PumpShot.cpp, FXMODEL_INK_*): flung
  * out to the left or right as seen from the camera, then falling. */
 void Effect_InkSplat_Update(DrawEffect *self) {
@@ -729,17 +744,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
         Vec3_Copy(&self->work.offset, &self->pos);
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         int even = ((Rand_RangeIntMax(15) % 2) == 0) ? 1 : 0;
-        if (even) {
-            if (!self->work.inkSplat.left) {
-                self->slot.BindResourceEx(FXMODEL_INK_PL);
-            } else {
-                self->slot.BindResourceEx(FXMODEL_INK_PR);
-            }
-        } else if (!self->work.inkSplat.left) {
-            self->slot.BindResourceEx(FXMODEL_INK_YL);
-        } else {
-            self->slot.BindResourceEx(FXMODEL_INK_YR);
-        }
+        BindInk(self, even);
         self->work.scaled.base = 0.4f * Rand_RangeFloat(0.7f, 1.3f);
         self->work.scaled.grow = 1.0f;
         self->work.timers[0] = 30;

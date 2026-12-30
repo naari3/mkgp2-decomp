@@ -48,6 +48,25 @@ clCGameDemoWC::clCGameDemoWC() {
     DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
 
+/* The driver's poses at their frames of the demo. */
+inline void clCGameDemoWC::PlayEvent() {
+    if (0.0f <= g_demoWCEventFrames[event] && g_demoWCEventFrames[event] <= time) {
+        KartDriver *driver = this->driver;
+        switch (g_demoWCEventActions[event]) {
+        case DEMOWC_HANDS_DOWN:
+            driver->ResetHoldPose();
+            break;
+        case DEMOWC_SURPRISE_B:
+            driver->SurpriseB();
+            break;
+        case DEMOWC_SURPRISE_A:
+            driver->SurpriseA();
+            break;
+        }
+        event++;
+    }
+}
+
 /* One frame: the map, camera and blossoms at frame `time`, the kart on the
  * joint with the hand pose due at this frame. Returns SCENE_CHALLENGE after
  * 270 frames or when INPUT_CANCEL skips the demo, FLOWJUMP_STAY otherwise. */
@@ -72,21 +91,7 @@ int clCGameDemoWC::Update() {
     Mtx_GetTranslation(&current, matrix);
     PSVECSubtract(&current, &previous, &delta);
     float distance = -1.0f * PSVECMag(&delta);
-    if (0.0f <= g_demoWCEventFrames[event] && g_demoWCEventFrames[event] <= time) {
-        KartDriver *driver = this->driver;
-        switch (g_demoWCEventActions[event]) {
-        case DEMOWC_HANDS_DOWN:
-            driver->ResetHoldPose();
-            break;
-        case DEMOWC_SURPRISE_B:
-            driver->SurpriseB();
-            break;
-        case DEMOWC_SURPRISE_A:
-            driver->SurpriseA();
-            break;
-        }
-        event++;
-    }
+    PlayEvent();
     driver->ItemStateMachine_Timed(0, 0.0f, 4.0f * 3.1415f / 180.0f * distance);
     visual->Tick(GetDisplayBufferIndex());
     scene->GetEyePosition(&eye);

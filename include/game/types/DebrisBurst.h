@@ -13,7 +13,7 @@ typedef struct DebrisBurst DebrisBurst;
 struct DebrisBurst {
     /* 0x000 */ unsigned char active;
     /* 0x001 */ unsigned char pad_001[0x3];
-    /* 0x004 */ DebrisParticle particles[DEBRIS_PIECES];
+    /* 0x004 */ BoxParticle particles[DEBRIS_PIECES];
     DebrisBurst()
     {
         active = 0;

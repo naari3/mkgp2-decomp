@@ -4491,7 +4491,7 @@ clGame::~clGame()
  * The TU sits in `game` lib (CW 1.3.2).
  */
 
-extern "C" void ProcessSystemTick(const char *msg) {
+void ProcessSystemTick(const char *msg) {
     Frame_Begin();
     SpriteHandlePool_GC();
     Frame_PostDraw_BackupBuffer();
@@ -4504,7 +4504,7 @@ extern "C" void ProcessSystemTick(const char *msg) {
 extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
 extern int g_raceResultLatest;
-extern int SetCourseParams_data_806CF10C;
+extern int g_courseParamsState;
 extern unsigned char g_raceStarted;
 
 static void ResetRankSlot(RankSlot *slot, float zero, int finished)
@@ -4610,7 +4610,7 @@ static inline int ApplyCourse(int cup, int longRound, int variant, int reverse)
     if (g_cupId >= 0 && g_longRoundFlag >= 0) {
         g_raceStarted = 0;
     }
-    SetCourseParams_data_806CF10C = 0;
+    g_courseParamsState = 0;
     if (!g_courseRanksInitialized) {
         RankEntry *p = g_raceResultRankEntries[0];
         RankSlot *rank = g_rankSlots;
@@ -5789,7 +5789,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 };
 
 int g_cupId = CUP_MR;
-int SetCourseParams_data_806CF10C = -1; /* only written (0 by SetCourseParams and the cold init) */
+int g_courseParamsState = -1; /* -1 until the first SetCourseParams, which sets 0 (the cold init too); nothing reads it */
 int g_itemChoiceMode = ITEMCHOICE_THREE;
 int g_currentSceneState = FLOW_TITLE;
 int g_kartVariant = -1;
@@ -6253,7 +6253,7 @@ const char *GetCourseAutoDrivePath(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].autoDrivePath;
 }
 
-extern "C" unsigned char IsRaceStarted(void)
+unsigned char IsRaceStarted(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6290,7 +6290,7 @@ clCarObject *GetPlayerCarObject(void)
     return g_playerCarObj;
 }
 
-extern "C" void SetPlayerCarObject(clCarObject *p)
+void SetPlayerCarObject(clCarObject *p)
 {
     g_playerCarObj = p;
 }

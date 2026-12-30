@@ -146,6 +146,26 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     Timers_Tick(sub->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowFadingIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 3.0f, 0.0f, 1.2f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 1.0f, 0.0f, 0);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls (SE_ITEM_HIT), and turns into the reaction its collision gives. */
 void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
@@ -157,22 +177,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowFadingIn();
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(sub->driver, 3.0f, 0.0f, 1.2f);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&sub->launch, 1.0f, 0.0f, 0);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

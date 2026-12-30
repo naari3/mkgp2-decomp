@@ -43,6 +43,27 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
 void Item_Dossun_Drop(ItemObject *self, DossunWork *w);
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, DossunWork *w) {
+    switch (self->mode) {
+    case ITEM_REACT_ITEM_HIT:
+        Item_Dossun_Drop(self, w);
+        break;
+    case ITEM_REACT_FELL:
+        Item_Dossun_Drop(self, w);
+        break;
+    case ITEM_REACT_HIT_KART:
+        Item_Dossun_Drop(self, w);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_Dossun_Drop(self, w);
+        break;
+    case ITEM_REACT_TETHER:
+        Dossun_TetherToKart(self, w);
+        break;
+    }
+}
+
 /* Per-frame tick of the Dossun (Thwomp). While ITEM_STATE_ACTIVE it is held
  * or flying; ITEM_STATE_REACT runs its reaction, or reels it back to the
  * kart's teresa joint (KARTJOINT_TERESA) before it is retired. */
@@ -60,23 +81,7 @@ void Item_Tick_Dossun(ItemObject *self) {
         Item_Dossun_HeldOrFly(self, w);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_ITEM_HIT:
-            Item_Dossun_Drop(self, w);
-            break;
-        case ITEM_REACT_FELL:
-            Item_Dossun_Drop(self, w);
-            break;
-        case ITEM_REACT_HIT_KART:
-            Item_Dossun_Drop(self, w);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_Dossun_Drop(self, w);
-            break;
-        case ITEM_REACT_TETHER:
-            Dossun_TetherToKart(self, w);
-            break;
-        }
+        TickReact(self, w);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();
@@ -114,6 +119,47 @@ enum DossunStompSubStep {
     DOSSUN_STOMP_LIFT = 3  /* back up 60, then falls again */
 };
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, DossunWork *w) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        w->buildMtx = 0;
+        self->BeginFadeIn();
+        self->sprite.SetAnim(DOSSUNANIM_HELD);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(w->driver, -1.0f, DEG_TO_RAD(165.0f), 1.0f);
+        switch (w->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->sprite.animated = 1;
+            w->launch = 0;
+            w->buildMtx = 1;
+            Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+            self->NextStep(); /* DOSSUN_RISE */
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&w->launch);
+            break;
+        }
+        break;
+    }
+}
+
+/* Rises to 60 above the ground, then falls again. */
+static inline void LiftOff(ItemObject *self, DossunWork *w) {
+    switch (self->mode) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetAnim(DOSSUNANIM_LIFT);
+        self->mode = ITEM_STEP_RUN;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    self->velocity.y += 0.1f;
+    if (60.0f + w->groundY < self->position.y) {
+        self->SetSubStep(DOSSUN_STOMP_FALL);
+    }
+}
+
 /* The Dossun's active state (DossunStep). An item that hits it while it
  * rises sends it into the drop reaction, as does rising off the ground. */
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
@@ -125,28 +171,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            w->buildMtx = 0;
-            self->BeginFadeIn();
-            self->sprite.SetAnim(DOSSUNANIM_HELD);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(w->driver, -1.0f, DEG_TO_RAD(165.0f), 1.0f);
-            switch (w->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                w->buildMtx = 1;
-                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                self->NextStep(); /* DOSSUN_RISE */
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&w->launch);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, w);
         break;
     case DOSSUN_RISE:
         switch (self->subStep) {
@@ -266,17 +291,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             break;
         case DOSSUN_STOMP_LIFT:
-            switch (self->mode) {
-            case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(DOSSUNANIM_LIFT);
-                self->mode = ITEM_STEP_RUN;
-            case ITEM_STEP_RUN:
-                break;
-            }
-            self->velocity.y += 0.1f;
-            if (60.0f + w->groundY < self->position.y) {
-                self->SetSubStep(DOSSUN_STOMP_FALL);
-            }
+            LiftOff(self, w);
             break;
         }
         self->EaseScale(5.0f);
@@ -344,6 +359,17 @@ enum DossunDropStep {
     DOSSUN_DROP_FADE = 2
 };
 
+static inline void StartFade(ItemObject *self, DossunWork *w) {
+    if (self->mode == ITEM_REACT_ITEM_HIT) {
+        if (DEG_TO_RAD(90.0f) < Math_FAbs(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
+                                                                   self->rotation.y))) {
+            w->spinDir = -1.0f;
+        } else {
+            w->spinDir = 1.0f;
+        }
+    }
+}
+
 /* The Dossun's reaction (the ItemReaction in mode): step 0 finds the ground
  * (60 below for ITEM_REACT_FELL), step 1 waits until the item has fallen to
  * it (or, after a kart hit or the time-out, risen 60 above it), step 2 fades
@@ -378,14 +404,7 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
     case DOSSUN_DROP_FADE:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            if (self->mode == ITEM_REACT_ITEM_HIT) {
-                if (DEG_TO_RAD(90.0f) < Math_FAbs(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
-                                                                           self->rotation.y))) {
-                    w->spinDir = -1.0f;
-                } else {
-                    w->spinDir = 1.0f;
-                }
-            }
+            StartFade(self, w);
             switch (self->mode) {
             case ITEM_REACT_ITEM_HIT:
                 w->timers[0] = 10;

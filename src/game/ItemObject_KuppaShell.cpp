@@ -89,6 +89,29 @@ inline void KuppaShellWork::StopRollSE() {
     SoundMgr_EndSE(SE_KUPPA_SHELL_ROLL, seCh);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, KuppaShellWork *w) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowFadingIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(w->driver, 1.5f, DEG_TO_RAD(10.0f), 1.4f);
+        switch (w->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&w->launch, 5.0f, DEG_TO_RAD(-10.0f), &w->launchPos);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&w->launch);
+            break;
+        default:
+            w->driver->GetJointTranslation(KARTJOINT_HAND, &w->launchPos);
+            break;
+        }
+        break;
+    }
+}
+
 /* The Kuppa (Bowser) shell held and flying. ITEM_STEP_HELD keeps it in the
  * kart's hand until it is thrown; ITEM_STEP_THROWN rolls it forward,
  * bouncing off walls a few times and hopping along the ground, until a kart
@@ -103,25 +126,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowFadingIn();
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(w->driver, 1.5f, DEG_TO_RAD(10.0f), 1.4f);
-            switch (w->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&w->launch, 5.0f, DEG_TO_RAD(-10.0f), &w->launchPos);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&w->launch);
-                break;
-            default:
-                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->launchPos);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, w);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

@@ -133,7 +133,6 @@ static inline void Vanish(ItemObject *self) {
  * pop, a fall or a time-out make it fall and fade. */
 void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
-    DrawEffect *e;
     int cb;
 
     switch (self->state) {

@@ -66,6 +66,8 @@ struct ItemGridState {
     ItemGridState();
     ~ItemGridState();
     void Update();
+    void TickOpen();
+    void FadeCards(float &alpha);
     void InitSprites();
     void InitializeItem(PlayerData *player, int *ids, int i);
     void PresentationParams();
@@ -459,6 +461,37 @@ static inline void PlaceText(SpriteAnimHandle *&group, int id, TextManager *&tex
     text->SetPos(pos.x, pos.y);
 }
 
+/* The item's name and description fade in over 5 frames. */
+inline void RefillChoice::FadeInfo() {
+    if (phase >= 45) phase = 45;
+    float fade = (phase - 40.0f) / 5.0f;
+    groups[CHOICE_INFO]->sprite->alpha = fade;
+    int alpha = 255.0f * fade;
+    unsigned int color = 0xffffff00 | (alpha & 0xff);
+    for (int k = 0; k < 4; k++) text[k]->color = color;
+    text[0]->color = 0xe0202000 | (alpha & 0xff);
+}
+
+/* The info panel goes above or below the grid, away from the cursor, and
+ * starts clear again. */
+inline void RefillChoice::MoveInfo() {
+    if (row > 2) groups[CHOICE_INFO]->Reload(SPR_TAB_ITEMSEL_INFOBASE_T);
+    else groups[CHOICE_INFO]->Reload(SPR_TAB_ITEMSEL_INFOBASE_B);
+    phase = 0;
+    groups[CHOICE_INFO]->sprite->alpha = 0.0f;
+    for (int k = 0; k < 4; k++) text[k]->color = 0xffffff00;
+}
+
+/* On to the next item: a new number in the cursor, one tile to the right. */
+inline void RefillChoice::NextItem(int &horizontal) {
+    horizontal = 1;
+    groups[CHOICE_ICON]->Reload(SPR_ANI_ITEMICON_SEL_LOOP);
+    groups[CHOICE_ICON]->sprite->SetLoop(1);
+    groups[CHOICE_ICON]->SetAnimParamCached(RES_ITEMSEL_SLOT_1, count + RES_ITEMSEL_SLOT_1);
+    resource = RES_ITEM_TILE_MIDORI_KOURA;
+    selected = 0;
+}
+
 /* Moves the cursor (15 frames after a pick it goes on to the next item) and,
  * 40 frames after the last move, fades in the item's name and description. */
 void RefillChoice::Update() {
@@ -468,12 +501,7 @@ void RefillChoice::Update() {
     int vertical = 0;
     if (selected) {
         if (++timer == 15) {
-            horizontal = 1;
-            groups[CHOICE_ICON]->Reload(SPR_ANI_ITEMICON_SEL_LOOP);
-            groups[CHOICE_ICON]->sprite->SetLoop(1);
-            groups[CHOICE_ICON]->SetAnimParamCached(RES_ITEMSEL_SLOT_1, count + RES_ITEMSEL_SLOT_1);
-            resource = RES_ITEM_TILE_MIDORI_KOURA;
-            selected = 0;
+            NextItem(horizontal);
         }
         phase = 0;
     } else {
@@ -505,21 +533,11 @@ void RefillChoice::Update() {
                 groups[CHOICE_INFO]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
                 groups[CHOICE_INFO]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
             }
-            if (phase >= 45) phase = 45;
-            float fade = (phase - 40.0f) / 5.0f;
-            groups[CHOICE_INFO]->sprite->alpha = fade;
-            int alpha = 255.0f * fade;
-            unsigned int color = 0xffffff00 | (alpha & 0xff);
-            for (int k = 0; k < 4; k++) text[k]->color = color;
-            text[0]->color = 0xe0202000 | (alpha & 0xff);
+            FadeInfo();
         }
     }
     if (groups[CHOICE_INFO] && (horizontal != 0 || vertical != 0)) {
-        if (row > 2) groups[CHOICE_INFO]->Reload(SPR_TAB_ITEMSEL_INFOBASE_T);
-        else groups[CHOICE_INFO]->Reload(SPR_TAB_ITEMSEL_INFOBASE_B);
-        phase = 0;
-        groups[CHOICE_INFO]->sprite->alpha = 0.0f;
-        for (int k = 0; k < 4; k++) text[k]->color = 0xffffff00;
+        MoveInfo();
     }
     const float *xs;
     const float *ys = choiceY;
@@ -610,6 +628,34 @@ ItemGridState::ItemGridState() {
     }
 }
 
+/* The question slides in: its two answers fade in, then the cursor shows. */
+inline void ItemGridState::TickOpen() {
+    if (timer == 6) {
+        groups[GRID_PLATE]->Flush();
+        SpriteHandle_SetActiveFlag(handle, 1);
+    }
+    if (timer < 6) {
+        float alpha = (float)((timer - 2) / 3);
+        if (alpha < 0.0f) alpha = 0.0f;
+        groups[GRID_NEW]->sprite->alpha = alpha;
+        groups[GRID_LAST]->sprite->alpha = alpha;
+    }
+    if (timer >= 15) {
+        groups[GRID_CURSOR]->sprite->alpha = 1.0f;
+        phase = ItemGridState::PHASE_CHOOSE;
+    }
+}
+
+/* The cards of the last items show only while the last items are chosen. */
+inline void ItemGridState::FadeCards(float &alpha) {
+    if (selected == 0) {
+        Float_StepDown(&alpha, 0.1f, 0.0f);
+    } else {
+        alpha += 0.1f;
+        if (alpha > 1.0f) alpha = 1.0f;
+    }
+}
+
 /* One frame: the phases, then the animation of all sprites. With `automatic`
  * (time over) the last items are taken without a choice. */
 void ItemGridState::Update() {
@@ -617,20 +663,7 @@ void ItemGridState::Update() {
     switch (phase) {
     case ItemGridState::PHASE_IDLE: break;
     case ItemGridState::PHASE_OPEN:
-        if (timer == 6) {
-            groups[GRID_PLATE]->Flush();
-            SpriteHandle_SetActiveFlag(handle, 1);
-        }
-        if (timer < 6) {
-            float alpha = (float)((timer - 2) / 3);
-            if (alpha < 0.0f) alpha = 0.0f;
-            groups[GRID_NEW]->sprite->alpha = alpha;
-            groups[GRID_LAST]->sprite->alpha = alpha;
-        }
-        if (timer >= 15) {
-            groups[GRID_CURSOR]->sprite->alpha = 1.0f;
-            phase = ItemGridState::PHASE_CHOOSE;
-        }
+        TickOpen();
         break;
     case ItemGridState::PHASE_CHOOSE: {
         float alpha = groups[GRID_CARD]->sprite->alpha;
@@ -656,12 +689,7 @@ void ItemGridState::Update() {
             if (selected == 0) groups[GRID_CURSOR]->sprite->rot = 0.0f;
             else groups[GRID_CURSOR]->sprite->rot = MTXDegToRad(sGridCursorFlipDeg);
         }
-        if (selected == 0) {
-            Float_StepDown(&alpha, 0.1f, 0.0f);
-        } else {
-            alpha += 0.1f;
-            if (alpha > 1.0f) alpha = 1.0f;
-        }
+        FadeCards(alpha);
         if (!automatic) {
             for (int i = GRID_CARD; i < GRID_CARD + 3; i++) {
                 groups[i]->sprite->alpha = alpha;
@@ -895,6 +923,14 @@ static inline int NewTile(int slotIndex) {
     return tile;
 }
 
+/* The arrows beside the grid follow the chosen row. */
+inline void ItemSelectState::MoveArrows() {
+    if (groups[SELECT_ARROW_L]) {
+        groups[SELECT_ARROW_L]->sprite->y = 30.0f * refill->row + 245.0f;
+        groups[SELECT_ARROW_R]->sprite->y = 30.0f * refill->row + 245.0f;
+    }
+}
+
 /* One frame: the phases, the chooser, then every sprite. */
 void ItemSelectState::Update() {
     int row;
@@ -905,7 +941,7 @@ void ItemSelectState::Update() {
     switch (phase) {
     case ItemSelectState::PHASE_IDLE: break;
     case ItemSelectState::PHASE_WAIT: break;
-    case ItemSelectState::PHASE_SLIDE_IN: {
+    case ItemSelectState::PHASE_SLIDE_IN:
         if (phaseFrames >= 8 && phaseFrames <= 15) {
             float fade = (phaseFrames - 8) / 7.0f;
             if (fade < 0.0f) fade = 0.0f;
@@ -932,7 +968,6 @@ void ItemSelectState::Update() {
             phase = ItemSelectState::PHASE_WAIT;
         }
         break;
-    }
     case ItemSelectState::PHASE_DIM_IN:
         fadeAlpha = 128.0f * (phaseFrames / 5.0f);
         if (phaseFrames >= 5) phase = ItemSelectState::PHASE_WAIT;
@@ -980,10 +1015,7 @@ void ItemSelectState::Update() {
     }
     ++phaseFrames;
     refill->Update();
-    if (groups[SELECT_ARROW_L]) {
-        groups[SELECT_ARROW_L]->sprite->y = 30.0f * refill->row + 245.0f;
-        groups[SELECT_ARROW_R]->sprite->y = 30.0f * refill->row + 245.0f;
-    }
+    MoveArrows();
     SpriteHandle_SetPos(sprites[SPRITE_BAR], 320.0f, choiceY[refill->row]);
     for (int i = 0; i < SELECT_GROUPS; ++i) {
         if (groups[i]) groups[i]->sprite->AdvanceAnim(0.0165f);
@@ -1150,6 +1182,34 @@ static inline void OpenSelection(ItemSelectState *selection, float &timeLeft) {
     SetRumbleOutput(1, 1);
 }
 
+/* The clock runs; at the end it is taken off the screen. */
+inline void clFlowItem::TickTimer() {
+    if (timeLeft > 0.0f) {
+        timeLeft -= 1.0f / 60.0f;
+        if (timeLeft < 0.0f) {
+            timeLeft = -1.0f;
+        }
+        TimerDisp_GetOrCreate()->SetTime(timeLeft);
+    }
+}
+
+/* The screen fades to black in 40 frames, then the next scene is set. */
+inline void clFlowItem::TickDone() {
+    StopRumble();
+    timeLeft = -1.0f;
+    TimerDisp_GetOrCreate()->SetTime(-1.0f);
+    SetSpriteAlpha(hudSpr[3], 255.0f * ((float)frameCounter / 40.0f));
+    if (frameCounter >= 40) {
+        if (g_gameMode == GAMEMODE_VS) {
+            nextSceneId = FLOW_BT_PLEASE;
+        } else {
+            nextSceneId = FLOW_GP_PLEASE;
+        }
+        SpriteHandle_SetActiveFlag(hudSpr[1], 0);
+        SpriteHandle_SetActiveFlag(hudSpr[0], 0);
+    }
+}
+
 /* Rumble bookkeeping, the 5-state award flow state machine, sprite anim
  * advance, and the display/message window updates. Returns the next scene id
  * (-1 = stay). */
@@ -1234,19 +1294,7 @@ int clFlowItem::Update() {
         }
         break;
     case ITEMFLOW_DONE:
-        StopRumble();
-        timeLeft = -1.0f;
-        TimerDisp_GetOrCreate()->SetTime(-1.0f);
-        SetSpriteAlpha(hudSpr[3], 255.0f * ((float)frameCounter / 40.0f));
-        if (frameCounter >= 40) {
-            if (g_gameMode == GAMEMODE_VS) {
-                nextSceneId = FLOW_BT_PLEASE;
-            } else {
-                nextSceneId = FLOW_GP_PLEASE;
-            }
-            SpriteHandle_SetActiveFlag(hudSpr[1], 0);
-            SpriteHandle_SetActiveFlag(hudSpr[0], 0);
-        }
+        TickDone();
         break;
     }
     frameCounter++;
@@ -1262,13 +1310,7 @@ int clFlowItem::Update() {
     if (itemGrid) {
         itemGrid->Update();
     }
-    if (timeLeft > 0.0f) {
-        timeLeft -= 1.0f / 60.0f;
-        if (timeLeft < 0.0f) {
-            timeLeft = -1.0f;
-        }
-        TimerDisp_GetOrCreate()->SetTime(timeLeft);
-    }
+    TickTimer();
     ItemDisplay_GetOrCreate()->Update();
     return nextSceneId;
 }

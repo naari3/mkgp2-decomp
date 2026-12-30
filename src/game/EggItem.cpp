@@ -45,6 +45,32 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub);
 void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *sub);
 void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        EggItem_ReboundHit(self, sub);
+        break;
+    case ITEM_REACT_TETHER:
+        EggItem_TetherToKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_ShellPile_Spawn(self, sub);
+        self->Finish();
+        break;
+    case ITEM_REACT_WALL:
+        Item_ShellPile_Spawn(self, sub);
+        self->Finish();
+        break;
+    case ITEM_REACT_FELL:
+        Item_Egg_OnGroundDrift(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_Egg_OnGroundDrift(self, sub);
+        break;
+    }
+}
+
 /* The egg's states, by the reaction its roll ends in. */
 void Item_Tick_Egg(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
@@ -60,28 +86,7 @@ void Item_Tick_Egg(ItemObject *self) {
         Item_Egg_HeldAndHoming(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            EggItem_ReboundHit(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            EggItem_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_ShellPile_Spawn(self, sub);
-            self->Finish();
-            break;
-        case ITEM_REACT_WALL:
-            Item_ShellPile_Spawn(self, sub);
-            self->Finish();
-            break;
-        case ITEM_REACT_FELL:
-            Item_Egg_OnGroundDrift(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_Egg_OnGroundDrift(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();
@@ -183,9 +188,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->CheckWallCollision(&wallResult) != 0) {
-            if (sub->wallHitsLeft != 0) {
-                sub->wallHitsLeft--;
-            }
+            Item_UseBounce(sub->wallHitsLeft);
             if (sub->wallHitsLeft != 0) {
                 Item_BounceOffWall(0.5f, 0.0f, self, wallResult, SE_ITEM_HIT, HITFX_LARGE);
             } else {
@@ -206,13 +209,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->velocity.y *= -0.1f;
                 float pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                            self->position.y - groundY);
-                if (DEG_TO_RAD(15.0f) < Math_FAbs(pitch)) {
-                    if (0.0f < pitch) {
-                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - DEG_TO_RAD(15.0f)));
-                    } else {
-                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + pitch));
-                    }
-                }
+                Item_TurnDownSlope(self, pitch);
                 SoundMgr_LoopSE(SE_EGG_ROLL, self->position, sub->rollSeCh);
             } else {
                 sub->StopRollSE();

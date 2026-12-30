@@ -26,6 +26,7 @@ struct clCGameDemoWC : clCGameDemo {
     clWCBlossom *blossom; /* the falling blossoms */
     clCGameDemoWC();
     virtual int Update();
+    void PlayEvent();
     virtual void Draw();
     virtual ~clCGameDemoWC();
 };

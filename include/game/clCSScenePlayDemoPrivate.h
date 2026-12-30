@@ -34,28 +34,16 @@
 /* Declarations for clCSScenePlayDemo.cpp (the attract-mode demo race scene
  * and its DemoRace): the race globals and functions the unit uses. */
 
-extern "C" {
-extern class clCarObject *g_carObjects[4];
-}
-
-class clItemBoxManager;
-
-extern "C" {
-extern int g_battleRouletteCounter, g_raceResultCode;
 extern const float g_attractFadeFrames;
 extern const Vec demoZero1;
 extern Vec g_playDemoEye, g_playDemoInterest;
 
-}
 struct DemoEntry { int character, cup, round, variant, reverse; const char *file; };
 void EnemyItemDegu_ResetItemCycle();
-extern "C" {
 extern unsigned long *HSD_RandSeedPtr;
-extern unsigned char g_roundItemChoices[3], g_isCommHost;
-extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_kartStartSlot, g_sceneTransitionTimer;
-void srand(unsigned int seed);
-void *OSAllocFromHeap(int heap, unsigned long size);
-void OSFreeToHeap(int, void *);
+extern int __OSCurrHeap, g_vsPeerLap;
+extern "C" void srand(unsigned int seed);
+extern "C" void *OSAllocFromHeap(int heap, unsigned long size);
+extern "C" void OSFreeToHeap(int, void *);
 
-}
 #endif /* GAME_CLCSSCENEPLAYDEMOPRIVATE_H */

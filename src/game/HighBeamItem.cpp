@@ -50,6 +50,23 @@ enum HighBeamSubStep {
     HIGHBEAM_FADE = 3
 };
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self) {
+    self->HoldOnHandJoint(self->common.driver, 2.0f, DEG_TO_RAD(135.0f), 1.2f);
+    switch (self->common.launch) {
+    case ITEM_LAUNCH_RELEASE:
+        self->sprite.animated = 1;
+        self->common.launch = 0;
+        self->sprite.alpha = 1.0f;
+        self->NextStep();
+        break;
+    case ITEM_LAUNCH_DISCARD:
+        self->common.launch = 0;
+        self->Finish();
+        break;
+    }
+}
+
 /* The high beam (ITEM_HIGH_BEAM, it_b_01_high_beam.dat). Held on the hand
  * joint until it is used (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD). Once used it rides in front of the kart, lerped
@@ -74,19 +91,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             self->sprite.alpha = 0.0f;
             self->step++;
         case ITEM_STEP_HELD:
-            self->HoldOnHandJoint(self->common.driver, 2.0f, DEG_TO_RAD(135.0f), 1.2f);
-            switch (self->common.launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                self->common.launch = 0;
-                self->sprite.alpha = 1.0f;
-                self->NextStep();
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->common.launch = 0;
-                self->Finish();
-                break;
-            }
+            TickHeld(self);
             break;
         case ITEM_STEP_THROWN:
             switch (self->subStep) {

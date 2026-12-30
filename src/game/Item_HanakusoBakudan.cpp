@@ -33,6 +33,33 @@ static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_TETHER:
+        Hanakuso_TetherToKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_PUSHED:
+        Hanakuso_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_WALL:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_LANDED:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_FELL:
+        Item_HanakusoBakudan_StickAndFade(self, sub);
+        break;
+    }
+}
+
 /* The nose bomb's tick: held and thrown, then its reaction (circle back
  * when pushed, else stick and fade); moves and places the sprite. */
 void Item_Tick_HanakusoBakudan(ItemObject *self) {
@@ -46,29 +73,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
         Item_HanakusoBakudan_HeldAndThrown(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Hanakuso_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Hanakuso_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_LANDED:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_HanakusoBakudan_StickAndFade(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();
@@ -77,6 +82,30 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     Timers_Tick(sub->timers);
+}
+
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.animated = 0;
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            sub->launch = 0;
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
+            self->Launch(10.0f, 0.0f, sub->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+            break;
+        }
+        break;
+    }
 }
 
 /* Hidden in the hand until thrown (from hand joint (KARTJOINT_HAND), speed
@@ -90,26 +119,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->sprite.animated = 0;
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                sub->launch = 0;
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
-                self->Launch(10.0f, 0.0f, sub->anchor);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            default:
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

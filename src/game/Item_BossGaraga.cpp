@@ -60,6 +60,36 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_BossGaraga_CaptureKart(self, sub);
+        break;
+    case ITEM_REACT_BLOCKED:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_TETHER:
+        Item_BossGaraga_TetherToKart(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_PUSHED:
+        Item_BossGaraga_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_WALL:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_FELL:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_BossGaraga_StickAndFade(self, sub);
+        break;
+    }
+}
+
 /* The boss's states, by the reaction its flight ends in. */
 void Item_Tick_BossGaraga(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
@@ -72,32 +102,7 @@ void Item_Tick_BossGaraga(ItemObject *self) {
         Item_BossGaraga_HeldThrown(self, sub);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_BossGaraga_CaptureKart(self, sub);
-            break;
-        case ITEM_REACT_BLOCKED:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_BossGaraga_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_BossGaraga_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();
@@ -271,11 +276,27 @@ enum GaragaCaptureSubStep {
     GARAGA_LET_GO = 3 /* winds the beam down and fades */
 };
 
+static inline void PlaceMouth(ItemObject *self, ItemWorkCommon *sub) {
+    Mtx44 m;
+    if (sub->fx) {
+        Matrix4_Identity(m);
+        Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
+        Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);
+        Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
+        Matrix4_RotateZXY(m, self->rotation);
+        Mtx44_Translate(m, m, self->position);
+        if (self->sprite.animated != 0) {
+            sub->fx->BossGaraga_FollowItem(m, sub->animSpeed);
+        } else {
+            sub->fx->BossGaraga_FollowItem(m, 0.0f);
+        }
+    }
+}
+
 /* On the kart it hit: rises above it, beams it up and holds it while it
  * spins under ITEMFX_BOSS_GARAGA; lets go and fades when that ends or an
  * item strikes the kart (ITEMFX_ITEM_STRUCK). */
 void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
-    Mtx44 m;
     Vec riseTarget;
     Vec hoverTarget;
     Vec kartPos;
@@ -356,19 +377,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         self->HideInFirstPerson(sub->target);
-        if (sub->fx) {
-            Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
-            Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);
-            Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
-            Matrix4_RotateZXY(m, self->rotation);
-            Mtx44_Translate(m, m, self->position);
-            if (self->sprite.animated != 0) {
-                sub->fx->BossGaraga_FollowItem(m, sub->animSpeed);
-            } else {
-                sub->fx->BossGaraga_FollowItem(m, 0.0f);
-            }
-        }
+        PlaceMouth(self, sub);
         break;
     case ITEM_CLING_KNOCKED_OFF:
         self->sprite.animated = 1;

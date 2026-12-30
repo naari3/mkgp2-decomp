@@ -1150,17 +1150,46 @@ void RIRival::Update() {
     }
 }
 
+inline void clCGameRB::ShowResult() {
+    if (won) {
+        SetChallengeCoins(MiniGame_GetCoinTable()->divisor);
+        hud->ShowChallengeResult(1, CalcResultText(1, 0), 15);
+        RaceSound_OnFinish(1);
+    } else {
+        SetChallengeCoins(0);
+        hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
+        RaceSound_OnFinish(0);
+    }
+}
+
+/* The first of the two over the goal ends the race. */
+inline void clCGameRB::CheckGoal() {
+    int rival;
+    int mine;
+    if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
+        mine = car->GetDriver()->lap;
+        rival = this->rival->car->GetDriver()->lap;
+        if (mine <= 0) {
+            finished = 1;
+            won = true;
+            car->GetDriver()->ResetOnGoal();
+        } else if (rival <= 0) {
+            finished = 1;
+            car->GetDriver()->ResetOnTimeout();
+        } else {
+            Challenge_CountDown(finished, car);
+        }
+    }
+}
+
 /* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameRB::Update() {
-    int mine;
-    int rival;
 
     if (active == 0) {
         active = 1;
     }
     GetRaceContextPtr()->PerFrameUpdate();
-    bool flag;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         DriveKart(input, car, scene);
@@ -1176,35 +1205,14 @@ int clCGameRB::Update() {
     scene->GetInterest(&g_rivalRunCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_rivalRunCamEye, g_rivalRunCamInterest);
-    if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        mine = car->GetDriver()->lap;
-        rival = this->rival->car->GetDriver()->lap;
-        if (mine <= 0) {
-            finished = 1;
-            won = true;
-            car->GetDriver()->ResetOnGoal();
-        } else if (rival <= 0) {
-            finished = 1;
-            car->GetDriver()->ResetOnTimeout();
-        } else {
-            Challenge_CountDown(finished, car);
-        }
-    }
+    CheckGoal();
     SprSlot_ClearAll();
     hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultFrames == 0) {
-            if (won) {
-                SetChallengeCoins(MiniGame_GetCoinTable()->divisor);
-                hud->ShowChallengeResult(1, CalcResultText(1, 0), 15);
-                RaceSound_OnFinish(1);
-            } else {
-                SetChallengeCoins(0);
-                hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                RaceSound_OnFinish(0);
-            }
+            ShowResult();
             EndRace(won ? 15 : 0, won);
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();

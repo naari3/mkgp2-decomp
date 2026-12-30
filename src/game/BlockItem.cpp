@@ -105,6 +105,31 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     item->Finish();
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *item, ItemWorkCommon *context) {
+    switch (item->subStep) {
+    case ITEM_STEP_SETUP:
+        context->launched = 0;
+        item->BeginFadeIn();
+        ++item->subStep;
+    case ITEM_STEP_RUN:
+        item->HoldOnHandJoint(context->driver, 0.0f, DEG_TO_RAD(-15.0f), 1.0f);
+        switch (context->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            item->sprite.animated = 1;
+            context->launch = 0;
+            context->launched = 1;
+            Item_InitLaunchFromKart(1.0f, 0.0f, item, 0);
+            item->NextStep();
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            item->Discard(&context->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown or discarded; then it homes and reacts to karts,
  * items, walls and falls, until the item-hit registry drops it. */
 void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
@@ -117,27 +142,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         item->NextStep();
         /* Initialization continues through the holding state. */
     case ITEM_STEP_HELD:
-        switch (item->subStep) {
-        case ITEM_STEP_SETUP:
-            context->launched = 0;
-            item->BeginFadeIn();
-            ++item->subStep;
-        case ITEM_STEP_RUN:
-            item->HoldOnHandJoint(context->driver, 0.0f, DEG_TO_RAD(-15.0f), 1.0f);
-            switch (context->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                item->sprite.animated = 1;
-                context->launch = 0;
-                context->launched = 1;
-                Item_InitLaunchFromKart(1.0f, 0.0f, item, 0);
-                item->NextStep();
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                item->Discard(&context->launch);
-                break;
-            }
-            break;
-        }
+        TickHeld(item, context);
         break;
     case ITEM_STEP_THROWN:
         switch (item->subStep) {

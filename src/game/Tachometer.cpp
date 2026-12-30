@@ -23,7 +23,7 @@ float g_tachometer_displaySpeed;
 float g_tachometer_slideX;
 /* The sprites in g_tachSprites. */
 enum TachSprite { TACHSPR_UNIT, TACHSPR_PANEL, TACHSPR_ONES, TACHSPR_TENS, TACHSPR_HUNDREDS, TACHSPR_COUNT };
-unsigned int g_tachSprites[TACHSPR_COUNT + 1];
+int g_tachSprites[TACHSPR_COUNT + 1];
 
 struct TachGlyphPos { int id; float x; float y; };
 /* Rows of g_tachGlyphRes. The others belong to a meter that nothing draws:
@@ -151,18 +151,18 @@ int Tachometer_Init()
     {
         ResCtrl rc;
         rc.resId = g_tachGlyphRes[TACHGLYPH_PANEL][g_tachUnit];
-        g_tachSprites[TACHSPR_PANEL] = (unsigned int)rc.CreateHandle(4);
+        g_tachSprites[TACHSPR_PANEL] = rc.CreateHandle(4);
     }
     {
         ResCtrl rc;
         rc.resId = unit[g_tachUnit];
-        g_tachSprites[TACHSPR_UNIT] = (unsigned int)rc.CreateHandle(4);
+        g_tachSprites[TACHSPR_UNIT] = rc.CreateHandle(4);
     }
     {
         ResCtrl rc;
         rc.resId = digit[g_tachUnit];
         for (int i = TACHSPR_ONES; i < TACHSPR_COUNT; i++) {
-            g_tachSprites[i] = (unsigned int)rc.CreateHandle(4);
+            g_tachSprites[i] = rc.CreateHandle(4);
         }
     }
     for (int i = 0; i < TACHSPR_COUNT; i++) {

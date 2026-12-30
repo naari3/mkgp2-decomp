@@ -137,6 +137,10 @@ public:
     void UpdWobble();
     void UpdSlide();
     void Update();
+    void UpdPie();
+    void UpdPump();
+    void UpdKamen();
+    void UpdHanakuso();
     void Start(int item);
     void FadeInAndHold();
     void HoldPicture();

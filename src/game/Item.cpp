@@ -379,6 +379,39 @@ unsigned char KartDriver::InFirstPersonView()
     return 0;
 }
 
+/* Out of the kart, to the side the camera sees. */
+inline void ItemObject::MoveToKartFront(KartDriver *target, Vec &out) {
+    float dist;
+    float scale;
+    Vec fromKart;
+    Vec kartCenter;
+    if (target != 0) {
+        target->GetRootPosition(&kartCenter);
+        kartCenter.y += 5.0f;
+        Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
+        dist = Vec3_HorizontalMagnitude(&fromKart);
+        scale = 10.0f * target->GetBoostFxSizeFactor();
+        Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
+        Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
+        KartDriver_GetJoint13_WorldPos(&kartCenter, target);
+        Vec3_Subtract_DestFirst(&fromKart, &g_drawEffectCamera.eye, &kartCenter);
+        dist = Vec3_Magnitude(&fromKart);
+        Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
+        Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
+    }
+}
+
+/* The joint the collision sphere is around, or else the position. */
+inline void ItemObject::GetCenter(Vec &itemPos) {
+    if (g_itemDescriptorTable[sprite.modelIndex].hasJoint) {
+        if (!JointByName_GetWorldPosition(&itemPos, &sprite, g_itemDescriptorTable[sprite.modelIndex].joint)) {
+            Vec3_Copy(&itemPos, &position);
+        }
+    } else {
+        Vec3_Copy(&itemPos, &position);
+    }
+}
+
 /* Deliver an item hit to the kart it touched (explicit kart, or the one in
  * the item's hit-registry slot), show the hit message, work out the impact
  * point and spawn the hit effect there. */
@@ -389,12 +422,9 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     Vec kartPos;
     Vec itemPos;
     Vec toKart;
-    Vec kartCenter;
-    Vec fromKart;
     int hit;
     float radius;
     float dist;
-    float scale;
 
     if (this == 0) {
         return;
@@ -433,13 +463,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     }
     if (pos == 0) {
         target->GetRootPosition(&kartPos);
-        if (g_itemDescriptorTable[sprite.modelIndex].hasJoint) {
-            if (!JointByName_GetWorldPosition(&itemPos, &sprite, g_itemDescriptorTable[sprite.modelIndex].joint)) {
-                Vec3_Copy(&itemPos, &position);
-            }
-        } else {
-            Vec3_Copy(&itemPos, &position);
-        }
+        GetCenter(itemPos);
         radius = this->scale * g_itemDescriptorTable[sprite.modelIndex].radius;
         if (radius < 0.0f) {
             radius = 1.0f;
@@ -457,20 +481,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     } else {
         Vec3_Copy(&out, pos);
     }
-    if (target != 0) {
-        target->GetRootPosition(&kartCenter);
-        kartCenter.y += 5.0f;
-        Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
-        dist = Vec3_HorizontalMagnitude(&fromKart);
-        scale = 10.0f * target->GetBoostFxSizeFactor();
-        Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
-        Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
-        KartDriver_GetJoint13_WorldPos(&kartCenter, target);
-        Vec3_Subtract_DestFirst(&fromKart, &g_drawEffectCamera.eye, &kartCenter);
-        dist = Vec3_Magnitude(&fromKart);
-        Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
-        Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
-    }
+    MoveToKartFront(target, out);
     if (target->InFirstPersonView()) {
         return;
     }

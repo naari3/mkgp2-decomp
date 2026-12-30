@@ -380,6 +380,48 @@ static inline void SetSpriteAlpha(Sprite *sprite, float alpha) {
     }
 }
 
+/* The round title opens, stays and closes. */
+inline void clFlowRound::TickTitle() {
+    if (title != 0 && title->AdvanceAnim(0.0165f) == 0) {
+        if (titleState == FLOWBANNER_OPENING) {
+            titleState++;
+            SetTitle(titleIndex);
+        }
+        if (titleState == FLOWBANNER_CLOSING) {
+            delete title;
+            title = 0;
+            titleState++;
+        }
+    }
+}
+
+/* The flag of the reversed rounds, on the first two of them. */
+inline void clFlowRound::UpdateModeFlag() {
+    if (modeFlag != 0) {
+        if (mode == ROUNDS_URA && this->round <= 1) {
+            if (modeFlag->visible == 0) {
+                modeFlag->ShowFlag();
+            }
+        } else {
+            modeFlag->Hide();
+        }
+    }
+}
+
+/* The lever moves the selection. */
+inline void clFlowRound::MoveSelection() {
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
+        clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
+        this->round += input->dir;
+        if (this->round > unlocked - 1) {
+            this->round = unlocked - 1;
+        }
+        if (this->round < 0) {
+            this->round = 0;
+        }
+    }
+}
+
 /* One frame of the round select: PHASE_OPEN slides the cup and mode panels in
  * over 12 frames and fades in the rest, and at frame 30 starts the timer and
  * the lamp; PHASE_SELECT moves the choice with the wheel over the unlocked
@@ -440,31 +482,14 @@ int clFlowRound::Update() {
         break;
     case PHASE_SELECT:
         prev = this->round;
-        if (teSingleton<clMenuInput>::GetInstance() != 0) {
-            clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-            this->round += input->dir;
-            if (this->round > unlocked - 1) {
-                this->round = unlocked - 1;
-            }
-            if (this->round < 0) {
-                this->round = 0;
-            }
-        }
+        MoveSelection();
         if (prev != this->round) {
             SetTileState(prev, TILE_UNSELECTED);
             SetTileState(this->round, TILE_SELECTED);
             PlaceArrows();
             SetTitle(this->round);
             PlaySelectChangeSE();
-            if (modeFlag != 0) {
-                if (mode == ROUNDS_URA && this->round <= 1) {
-                    if (modeFlag->visible == 0) {
-                        modeFlag->ShowFlag();
-                    }
-                } else {
-                    modeFlag->Hide();
-                }
-            }
+            UpdateModeFlag();
         }
         next = CheckDecide();
         if (next != -1) {
@@ -543,17 +568,7 @@ int clFlowRound::Update() {
     for (int j = 0; j < 4; j++) {
         UpdateTile(j);
     }
-    if (title != 0 && title->AdvanceAnim(0.0165f) == 0) {
-        if (titleState == FLOWBANNER_OPENING) {
-            titleState++;
-            SetTitle(titleIndex);
-        }
-        if (titleState == FLOWBANNER_CLOSING) {
-            delete title;
-            title = 0;
-            titleState++;
-        }
-    }
+    TickTitle();
     return -1;
 }
 

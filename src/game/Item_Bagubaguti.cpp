@@ -45,6 +45,28 @@ enum BaguAnim {
 static void Item_Bagubaguti_Fade(ItemObject *self);
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetMatrixSourceEnabled(1);
+        self->sprite.SetAnim(BAGUANIM_HELD);
+        self->BeginFadeIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(120.0f), 1.0f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 1.0f, 0.0f, 0);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* The bag's tick: in the hand, then dropped and wandering; at its reaction
  * it fades out. */
 void Item_Tick_Bagubaguti(ItemObject *self) {
@@ -59,24 +81,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->sprite.SetMatrixSourceEnabled(1);
-                self->sprite.SetAnim(BAGUANIM_HELD);
-                self->BeginFadeIn();
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(120.0f), 1.0f);
-                switch (sub->launch) {
-                case ITEM_LAUNCH_RELEASE:
-                    self->Throw(&sub->launch, 1.0f, 0.0f, 0);
-                    break;
-                case ITEM_LAUNCH_DISCARD:
-                    self->Discard(&sub->launch);
-                    break;
-                }
-                break;
-            }
+            TickHeld(self, sub);
             break;
         case ITEM_STEP_LET_GO:
             Item_Bagubaguti_Dropped(self, sub);
@@ -101,6 +106,30 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     Timers_Tick(sub->timers);
 }
 
+/* Walks in curves around the spot where it fell, at most 100 away. */
+static inline void Wander(ItemObject *self, ItemWorkCommon *sub) {
+    float sn;
+    Vec dir;
+    float d;
+    Angle_TurnBy(sub->angle, 3.0f);
+    Angle_TurnBy(sub->phase, 3.0f);
+    self->rotation.y = sub->angle;
+    sn = sinf(self->rotation.y);
+    self->velocity.x = 0.5f * (3.0f * sn);
+    sn = cosf(self->rotation.y);
+    self->velocity.z = 0.5f * (3.0f * sn);
+    d = Vec3_HorizontalDistance(&self->position, &sub->anchor);
+    if (100.0f < d) {
+        dir.x = self->position.x - sub->anchor.x;
+        dir.z = self->position.z - sub->anchor.z;
+        dir.x = 100.0f * (dir.x / d);
+        dir.z = 100.0f * (dir.z / d);
+        self->position.x = sub->anchor.x + dir.x;
+        self->position.z = sub->anchor.z + dir.z;
+        Angle_TurnBy(sub->angle, 90.0f);
+    }
+}
+
 /* On the ground: after 10 frames it walks in a turning circle, turned back
  * when it strays 100 from where it stopped, and reacts to karts and walls.
  * It goes once the item-hit registry marks it. */
@@ -108,9 +137,6 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallN;
     Vec wallPos;
     int landed;
-    float d;
-    Vec dir;
-    float sn;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -132,23 +158,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     case ITEM_DROPPED_SETTLED:
-        Angle_TurnBy(sub->angle, 3.0f);
-        Angle_TurnBy(sub->phase, 3.0f);
-        self->rotation.y = sub->angle;
-        sn = sinf(self->rotation.y);
-        self->velocity.x = 0.5f * (3.0f * sn);
-        sn = cosf(self->rotation.y);
-        self->velocity.z = 0.5f * (3.0f * sn);
-        d = Vec3_HorizontalDistance(&self->position, &sub->anchor);
-        if (100.0f < d) {
-            dir.x = self->position.x - sub->anchor.x;
-            dir.z = self->position.z - sub->anchor.z;
-            dir.x = 100.0f * (dir.x / d);
-            dir.z = 100.0f * (dir.z / d);
-            self->position.x = sub->anchor.x + dir.x;
-            self->position.z = sub->anchor.z + dir.z;
-            Angle_TurnBy(sub->angle, 90.0f);
-        }
+        Wander(self, sub);
         break;
     }
     self->velocity.y += -0.1f;

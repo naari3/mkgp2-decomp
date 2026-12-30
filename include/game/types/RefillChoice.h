@@ -29,6 +29,9 @@ struct RefillChoice {
         for (int i = 0; i < 4; i++) if (text[i]) {delete text[i]; text[i] = 0;}
     }
     void Update();
+    void FadeInfo();
+    void MoveInfo();
+    void NextItem(int &horizontal);
     void MoveCursor(int step);
     void Draw();
     int GetColumn() const { return column; }

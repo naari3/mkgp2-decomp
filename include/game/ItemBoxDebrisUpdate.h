@@ -4,7 +4,7 @@
 #include "game/DegToRad.h"
 #include "game/types/DebrisBurst.h"
 
-static inline unsigned char DebrisParticle_Tick(DebrisParticle *p)
+static inline unsigned char DebrisParticle_Tick(BoxParticle *p)
 {
     p->age -= (1.0f / 60.0f);
     if (p->age < 0.0f) {

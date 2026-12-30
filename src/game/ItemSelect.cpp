@@ -248,21 +248,24 @@ inline unsigned char ItemSelect::UseItem(clCarObject *car, int slot, float value
     return 1;
 }
 
-/* The kart's item roulette each frame. A queued item is given once the
- * kart is free; the item lamps blink while the cooldown runs. While the
- * roulette spins (timer), the item button stops it on the slot shown (in
- * VS only the host decides; the others take its result); when the timer
- * reaches 0 the kart takes that slot's item with the stop sound and its
- * voice, and the HUD shows it with its uses. With no roulette running, the
- * item button uses the item (not in the air) and counts a use; the last
- * use empties the slot. */
-void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int buttons, unsigned char active,
-                               float value) {
-    KartDriver *kart = car->GetDriver();
-    if (queuedItem >= 0 && !IsBusy(car->GetDriver())) {
-        GiveItem(car, queuedItem);
-        queuedItem = -1;
+/* The button stops the roulette; on the other cabinet the host does. */
+inline void ItemSelect::StopSpin(unsigned int buttons) {
+    if (g_gameMode != GAMEMODE_VS || g_isCommHost != 0) {
+        if (timer > 1 && spinning && Input_IsItemButtonPressed(buttons)) {
+            lastSlot = (timer / 3) % ItemSelect_SlotCount();
+            result = lastSlot;
+            timer = 1;
+            spinning = 0;
+        }
+    } else if (result >= 0) {
+        lastSlot = result;
+        timer = 1;
+        spinning = 0;
     }
+}
+
+/* Blinks while the item cannot be used yet. */
+inline void ItemSelect::TickBlink() {
     if (cooldown > 0) {
         cooldown--;
         if (!(cooldown & 1)) {
@@ -280,22 +283,29 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             }
         }
     }
+}
+
+/* The kart's item roulette each frame. A queued item is given once the
+ * kart is free; the item lamps blink while the cooldown runs. While the
+ * roulette spins (timer), the item button stops it on the slot shown (in
+ * VS only the host decides; the others take its result); when the timer
+ * reaches 0 the kart takes that slot's item with the stop sound and its
+ * voice, and the HUD shows it with its uses. With no roulette running, the
+ * item button uses the item (not in the air) and counts a use; the last
+ * use empties the slot. */
+void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int buttons, unsigned char active,
+                               float value) {
+    KartDriver *kart = car->GetDriver();
+    if (queuedItem >= 0 && !IsBusy(car->GetDriver())) {
+        GiveItem(car, queuedItem);
+        queuedItem = -1;
+    }
+    TickBlink();
     if (hud) {
         hud->Update(active);
     }
     if (timer > 0) {
-        if (g_gameMode != GAMEMODE_VS || g_isCommHost != 0) {
-            if (timer > 1 && spinning && Input_IsItemButtonPressed(buttons)) {
-                lastSlot = (timer / 3) % ItemSelect_SlotCount();
-                result = lastSlot;
-                timer = 1;
-                spinning = 0;
-            }
-        } else if (result >= 0) {
-            lastSlot = result;
-            timer = 1;
-            spinning = 0;
-        }
+        StopSpin(buttons);
         if (--timer == 0) {
             slot = lastSlot;
             if (usesLeft == ITEMSELECT_USES_PENDING) {

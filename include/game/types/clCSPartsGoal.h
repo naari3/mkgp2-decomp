@@ -18,4 +18,7 @@ struct clCSPartsGoal : clCTaskInterface {
     clCSPartsGoal(int layer, int id);
 };
 
+/* Preloads the goal banner (LogoAnim.cpp). */
+void clCSPartsGoal_Load(void);
+
 #endif /* GAME_TYPES_CLCSPARTSGOAL_H */

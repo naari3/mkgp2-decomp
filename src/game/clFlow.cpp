@@ -96,7 +96,10 @@ class clFlow : public clJobRunner {
 public:
     clFlow();
     virtual int Update();
+    void OpenChild(int next);
     virtual void Draw();
+    void DrawScreenFade();
+    void DrawHint();
     virtual ~clFlow();
     unsigned char finished;
     clFlowProcess *child;
@@ -509,21 +512,8 @@ static inline void TickScreenFade() {
     }
 }
 
-/* One frame of the menu flow: coin input, the card session and the button
- * lamp, then the current step (child). When the step returns the id of the
- * next one (FLOW_*), deletes it, frees the sprites and loaded files, and
- * makes the next step; FLOW_FINISHED ends the flow. Then the shared parts the
- * steps leave running: the background banner, the guide and caption sprites,
- * the countdown digits, the coin and credit counts and the hint's fade.
- * Returns 4 once finished, else -2. */
-int clFlow::Update() {
-    if (finished) return 4;
-    if (teSingleton<clMenuInput>::GetInstance()) teSingleton<clMenuInput>::GetInstance()->ProcessInput();
-    SprSlot_ClearAll();
-    CardSession_Step();
-    clButtonLamp::GetInstance()->Update();
-    int next = -1;
-    if (child) next = child->Update();
+/* The screen that was asked for replaces the current one. */
+inline void clFlow::OpenChild(int next) {
     if (next != -1) {
         GXDrawDone();
         delete child;
@@ -594,6 +584,24 @@ int clFlow::Update() {
         default: break;
         }
     }
+}
+
+/* One frame of the menu flow: coin input, the card session and the button
+ * lamp, then the current step (child). When the step returns the id of the
+ * next one (FLOW_*), deletes it, frees the sprites and loaded files, and
+ * makes the next step; FLOW_FINISHED ends the flow. Then the shared parts the
+ * steps leave running: the background banner, the guide and caption sprites,
+ * the countdown digits, the coin and credit counts and the hint's fade.
+ * Returns 4 once finished, else -2. */
+int clFlow::Update() {
+    if (finished) return 4;
+    if (teSingleton<clMenuInput>::GetInstance()) teSingleton<clMenuInput>::GetInstance()->ProcessInput();
+    SprSlot_ClearAll();
+    CardSession_Step();
+    clButtonLamp::GetInstance()->Update();
+    int next = -1;
+    if (child) next = child->Update();
+    OpenChild(next);
     TickBanner();
     TickGuide();
     TickCaption();
@@ -622,32 +630,7 @@ static inline void DrawHintSprite(Sprite *&sprite) {
     }
 }
 
-/* ==== clFlow::Draw (0x801B8BD8) ==== */
-void clFlow::Draw() {
-    DrawSprite(g_flowBgSprite);
-    DrawSprite(g_flowBannerSprite);
-    DrawSprite(g_flowGuideSprite);
-    DrawSprite(g_flowCaptionSprite);
-    if (child) child->Draw();
-    if (g_screenFadeIn || g_screenFadeOut) {
-        SprSlot_Create(2, 6, 0, 0, 0);
-        SprSlot_SetScale(640.0f, 480.0f);
-        SprSlot_SetPos(320.0f, 240.0f);
-        /* Original slip: SprSlot_SetColor takes 0-1 and multiplies by 255;
-         * the byte keeps the low 8 bits, so the colour is 1 (black) and the
-         * alpha 1, 26, ... 126 as the level rises (original_bugs.md). */
-        SprSlot_SetColor(255.0f, 255.0f, 255.0f, (float)(255 - g_screenFadeLevel * 25));
-        SprSlot_Commit();
-        SprSlot_Create(RES_VS_WAIT_BAR, 6, 0, 0, 0);
-        SprSlot_SetPos(320.0f, 374.0f + g_screenFadeY);
-        SprSlot_Commit();
-        SprSlot_Create(RES_VS_WAIT_TEXT, 6, 0, 0, 0);
-        SprSlot_SetPos(320.0f, 366.0f + g_screenFadeY);
-        SprSlot_Commit();
-    }
-    if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle]) g_flowTimerRingSprites[g_flowTimerRingStyle]->Draw();
-    if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) g_flowTimerDigitSprites[g_flowTimerDigitStyle]->Draw();
-    DrawSprite(g_flowCoinSprite);
+inline void clFlow::DrawHint() {
     if (g_flowHintAlpha > 0.0f) {
         DrawHintSprite(g_flowHintSpriteA);
         DrawHintSprite(g_flowHintSpriteB);
@@ -666,6 +649,40 @@ void clFlow::Draw() {
         SprSlot_SetColor(1.0f, 1.0f, 1.0f, g_flowHintAlpha);
         SprSlot_Commit();
     }
+}
+
+/* The black sheet over the screen between two screens. */
+inline void clFlow::DrawScreenFade() {
+    if (g_screenFadeIn || g_screenFadeOut) {
+        SprSlot_Create(2, 6, 0, 0, 0);
+        SprSlot_SetScale(640.0f, 480.0f);
+        SprSlot_SetPos(320.0f, 240.0f);
+        /* Original slip: SprSlot_SetColor takes 0-1 and multiplies by 255;
+         * the byte keeps the low 8 bits, so the colour is 1 (black) and the
+         * alpha 1, 26, ... 126 as the level rises (original_bugs.md). */
+        SprSlot_SetColor(255.0f, 255.0f, 255.0f, (float)(255 - g_screenFadeLevel * 25));
+        SprSlot_Commit();
+        SprSlot_Create(RES_VS_WAIT_BAR, 6, 0, 0, 0);
+        SprSlot_SetPos(320.0f, 374.0f + g_screenFadeY);
+        SprSlot_Commit();
+        SprSlot_Create(RES_VS_WAIT_TEXT, 6, 0, 0, 0);
+        SprSlot_SetPos(320.0f, 366.0f + g_screenFadeY);
+        SprSlot_Commit();
+    }
+}
+
+/* ==== clFlow::Draw (0x801B8BD8) ==== */
+void clFlow::Draw() {
+    DrawSprite(g_flowBgSprite);
+    DrawSprite(g_flowBannerSprite);
+    DrawSprite(g_flowGuideSprite);
+    DrawSprite(g_flowCaptionSprite);
+    if (child) child->Draw();
+    DrawScreenFade();
+    if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle]) g_flowTimerRingSprites[g_flowTimerRingStyle]->Draw();
+    if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) g_flowTimerDigitSprites[g_flowTimerDigitStyle]->Draw();
+    DrawSprite(g_flowCoinSprite);
+    DrawHint();
     SpriteHandle_DrawAllLayersThunk1();
 }
 

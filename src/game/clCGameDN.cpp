@@ -351,6 +351,20 @@ clCGameDN::~clCGameDN() {
     teSingleton<clDrawManager>::DeleteInstance();
 }
 
+/* The jump begins: the kart moves in slow motion. */
+inline void JumpGauge::Begin(clCarObject *car) {
+    if (start == 1) {
+        start = 0;
+        if (!running && !landed) {
+            running = 1;
+            car->GetDriver()->SetAnimStep(step);
+            car->GetDriver()->SetAnimSpeed(step);
+            car->GetDriver()->SetOutBlendStep(step * car->GetDriver()->GetOutBlendStep());
+            lift = -(98.67f * (1.0f - step));
+        }
+    }
+}
+
 /* The slow motion of a small hop: the kart's physics runs once every div
  * frames and its matrix, tyre spin and sway are interpolated in between
  * (step = 1 / div); it ends when the kart lands. */
@@ -359,16 +373,7 @@ void JumpGauge::Update(clCarObject *car) {
         Vec3c pos;
         float (*m)[4] = car->GetDriver()->GetKartRootMtx();
         pos.Set(m[0][3], m[1][3], m[2][3]);
-        if (start == 1) {
-            start = 0;
-            if (!running && !landed) {
-                running = 1;
-                car->GetDriver()->SetAnimStep(step);
-                car->GetDriver()->SetAnimSpeed(step);
-                car->GetDriver()->SetOutBlendStep(step * car->GetDriver()->GetOutBlendStep());
-                lift = -(98.67f * (1.0f - step));
-            }
-        }
+        Begin(car);
         if (running == 1 && landed == 1) {
             start = 0;
             running = 0;
@@ -586,6 +591,43 @@ inline void TimerDisplay::Exit() {
     exiting = 1;
 }
 
+/* The clock runs, slower during the jump. */
+inline void clCGameDN::CountTimeDown() {
+    if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < STATE_FLIGHT && g_raceTimeRemaining >= 0.0f) {
+        if (gauge->running == 0) {
+            g_raceTimeRemaining -= 1.0f / 60.0f;
+        } else {
+            g_raceTimeRemaining -= (1.0f / 60.0f) * gauge->step;
+        }
+        if (g_raceTimeRemaining < 0.0f) {
+            g_raceTimeRemaining = 0.0f;
+            g_raceEnded = 1;
+        }
+    }
+}
+
+inline void clCGameDN::ShowResult() {
+
+    if (coinCount > 15) {
+        coinCount = 15;
+    }
+    grid->pending = coinCount - grid->next;
+    SetChallengeCoins(coinCount);
+    int ok = MiniGame_GetTargetDistance();
+    ok = distance >= (float)ok;
+    if (reached) {
+        hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
+        car->GetDriver()->ResetOnGoal();
+    } else {
+        hud->ShowChallengeResult(0, CalcResultText(0, ok), (int)distance);
+        car->GetDriver()->ResetOnTimeout();
+    }
+    SaveResult(coinCount, reached);
+    timer->Exit();
+    scene->SetMode(CAMERA_ORBIT);
+    g_lakituStartAnimDone = 0;
+}
+
 /* The mode's frame. The time limit runs only until the flight and runs slow
  * during a hop. After the end: the result and coins are shown and saved, and
  * the mode returns the next scene once the result overlay is done (-2 until then). */
@@ -610,17 +652,7 @@ int clCGameDN::Update() {
     scene->GetInterest(&interest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, interest);
-    if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < STATE_FLIGHT && g_raceTimeRemaining >= 0.0f) {
-        if (gauge->running == 0) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-        } else {
-            g_raceTimeRemaining -= (1.0f / 60.0f) * gauge->step;
-        }
-        if (g_raceTimeRemaining < 0.0f) {
-            g_raceTimeRemaining = 0.0f;
-            g_raceEnded = 1;
-        }
-    }
+    CountTimeDown();
     grid->Update();
     Challenge_UpdateHud(hud, car);
     timer->UpdateDigits();
@@ -631,25 +663,7 @@ int clCGameDN::Update() {
             endDelay--;
         } else {
             if (resultFrames == 0) {
-
-                if (coinCount > 15) {
-                    coinCount = 15;
-                }
-                grid->pending = coinCount - grid->next;
-                SetChallengeCoins(coinCount);
-                int ok = MiniGame_GetTargetDistance();
-                ok = distance >= (float)ok;
-                if (reached) {
-                    hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
-                    car->GetDriver()->ResetOnGoal();
-                } else {
-                    hud->ShowChallengeResult(0, CalcResultText(0, ok), (int)distance);
-                    car->GetDriver()->ResetOnTimeout();
-                }
-                SaveResult(coinCount, reached);
-                timer->Exit();
-                scene->SetMode(CAMERA_ORBIT);
-                g_lakituStartAnimDone = 0;
+ShowResult();
             } else if (hud->ResultOverlayDone()) {
                 return TransitionToResult();
             }
@@ -894,6 +908,24 @@ inline void clCGameDN::StartFlight() {
     state = STATE_FLIGHT;
 }
 
+/* Six or more above the ground the leap has begun: the clock slows down and
+ * the jump camera takes over. */
+inline void clCGameDN::CheckLeap() {
+    float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
+    Vec pos;
+
+    Mtx_GetTranslation(&pos, mtx);
+    float ground = 0.0f;
+    Terrain_GetGroundHeight(&pos, &ground);
+    if (pos.y - ground >= 6.0f) {
+        last = pos;
+        gauge->Start();
+        jumpCam->state = JDCAM_HOP;
+        state = STATE_HOP;
+        launchTimer = 1.0f / 60.0f;
+    }
+}
+
 /* DRIVE: a kart 6 above the ground inside the start zone hops (slow motion);
  * crossing the first goal line from the start zone starts the flight.
  * FLIGHT: the distance counts until it lands; LANDED -> STOPPING at the
@@ -904,19 +936,7 @@ void clCGameDN::UpdateGameplay() {
     case STATE_DRIVE:
         if (car->IsAirborne() == 1) {
             if (IsLeaving() != 1) {
-                float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
-                Vec pos;
-
-                Mtx_GetTranslation(&pos, mtx);
-                float ground = 0.0f;
-                Terrain_GetGroundHeight(&pos, &ground);
-                if (pos.y - ground >= 6.0f) {
-                    last = pos;
-                    gauge->Start();
-                    jumpCam->state = JDCAM_HOP;
-                    state = STATE_HOP;
-                    launchTimer = 1.0f / 60.0f;
-                }
+                CheckLeap();
             }
         } else {
             if (pastGoal == 0) {

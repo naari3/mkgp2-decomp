@@ -87,8 +87,6 @@ struct IconSet;
 struct clWater;
 struct clCGameDKCoin;
 
-struct RaceSound;
-extern RaceSound *g_raceSound;
 
 #pragma section R ".extab_user"
 
@@ -295,6 +293,24 @@ inline void clCGameDK::ShowResult() {
                 }
 }
 
+/* A coin for every few of the shells hit. */
+inline void clCGameDK::EndGame() {
+    int coins = 0;
+    CoinTable *divisor = MiniGame_GetCoinTable();
+    if (divisor != 0) {
+        coins = NokoNoko_CountDefeated();
+        if (coins > count) {
+            coins = count;
+        }
+        coins /= divisor->divisor;
+        SetChallengeCoins(coins);
+    }
+    ShowResult();
+    SaveResult(coins, won);
+    scene->SetMode(CAMERA_ORBIT);
+    g_lakituStartAnimDone = 0;
+}
+
 /* Per-frame update of the Noko Noko challenge. Same frame shape as
  * clCGameYI::Update; adds the DK-coin shots fired at hit shells
  * (CGameCoin.hpp inline), the defeated counter icons and the nearest-shell
@@ -408,20 +424,7 @@ int clCGameDK::Update() {
             endDelay--;
         } else {
             if (resultFrames == 0) {
-                int coins = 0;
-                CoinTable *divisor = MiniGame_GetCoinTable();
-                if (divisor != 0) {
-                    coins = NokoNoko_CountDefeated();
-                    if (coins > count) {
-                        coins = count;
-                    }
-                    coins /= divisor->divisor;
-                    SetChallengeCoins(coins);
-                }
-                ShowResult();
-                SaveResult(coins, won);
-                scene->SetMode(CAMERA_ORBIT);
-                g_lakituStartAnimDone = 0;
+                EndGame();
             } else if (hud->ResultOverlayDone()) {
                 return TransitionToResult();
             }

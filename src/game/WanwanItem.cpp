@@ -141,6 +141,34 @@ enum WanwanRunSubStep {
     WANWAN_RUN_LAST_HOP = 3  /* its next landing ends the run */
 };
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowOnHand(WANWANANIM_HELD);
+        self->subStep++;
+        /* fall through */
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(work->driver, (-2.0f), DEG_TO_RAD(30.0f), 0.2f);
+        switch (work->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->sprite.animated = 1;
+            work->launch = 0;
+            self->DetachAndLaunch(5.0f, 0.0f, &work->anchor);
+            self->NextStep();
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            work->launch = 0;
+            self->Finish();
+            break;
+        default:
+            work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
+            break;
+        }
+        break;
+    }
+}
+
 /* The chomp (wanwan) while held and once let go. Step 1 holds it at the
  * kart's hand until the item is launched (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD). Step 2 runs on the ground. It homes on work->homing
@@ -169,30 +197,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         self->NextStep();
         /* fall through */
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowOnHand(WANWANANIM_HELD);
-            self->subStep++;
-            /* fall through */
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(work->driver, (-2.0f), DEG_TO_RAD(30.0f), 0.2f);
-            switch (work->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                work->launch = 0;
-                self->DetachAndLaunch(5.0f, 0.0f, &work->anchor);
-                self->NextStep();
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                work->launch = 0;
-                self->Finish();
-                break;
-            default:
-                work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, work);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

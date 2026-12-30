@@ -643,6 +643,36 @@ inline void KartDriver::EnterRace(int id, int characterId, float (*matrix)[4], i
     driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
 }
 
+/* The aiming aids, for the player at this cabinet only. */
+inline void KartDriver::CreateItemDisplays() {
+    if (localPlayer == 1) {
+        fAllDisp = new clFAllDisp();
+        mslDisp = new clMslDisp();
+        if (fAllDisp) {
+            fAllDisp->SetPos(390.0f, 350.0f);
+        }
+        if (mslDisp) {
+            mslDisp->SetPos(310.0f, 180.0f);
+        }
+    } else {
+        fAllDisp = 0;
+        mslDisp = 0;
+    }
+}
+
+/* The joints of the cannon the ammunition is shown on. */
+inline void KartDriver::FindCannonJoints() {
+    if (accessory) {
+        showAccessory = 0;
+        equipTimer = 0;
+        bazookaItemJoint = accessory->ResolveJointByName(sBazookaItemJoint);
+        bazookaBananaJoint = accessory->ResolveJointByName(sBazookaBananaJoint);
+        bazookaPoisonBananaJoint = accessory->ResolveJointByName(sBazookaPoisonBananaJoint);
+        bazookaDashMushroomJoint = accessory->ResolveJointByName(sBazookaDashMushroomJoint);
+        bazookaKillerJoint = accessory->ResolveJointByName(sBazookaKillerJoint);
+    }
+}
+
 /* Loads everything a racing kart needs: kart (with its middle and far
  * models unless an original kart), driver, bones, all 49 animations, the
  * joints, item effects, shadow, the bazooka, tyre effects, the rear-target
@@ -744,28 +774,8 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
     } else
         shadow = 0;
     accessory = new clNormal3D(sBazookaModelFile, 0);
-    if (accessory) {
-        showAccessory = 0;
-        equipTimer = 0;
-        bazookaItemJoint = accessory->ResolveJointByName(sBazookaItemJoint);
-        bazookaBananaJoint = accessory->ResolveJointByName(sBazookaBananaJoint);
-        bazookaPoisonBananaJoint = accessory->ResolveJointByName(sBazookaPoisonBananaJoint);
-        bazookaDashMushroomJoint = accessory->ResolveJointByName(sBazookaDashMushroomJoint);
-        bazookaKillerJoint = accessory->ResolveJointByName(sBazookaKillerJoint);
-    }
-    if (localPlayer == 1) {
-        fAllDisp = new clFAllDisp();
-        mslDisp = new clMslDisp();
-        if (fAllDisp) {
-            fAllDisp->SetPos(390.0f, 350.0f);
-        }
-        if (mslDisp) {
-            mslDisp->SetPos(310.0f, 180.0f);
-        }
-    } else {
-        fAllDisp = 0;
-        mslDisp = 0;
-    }
+    FindCannonJoints();
+    CreateItemDisplays();
     tireFX =
         new KartTireFX(characterId, kartType, wheel[0], wheel[1], wheel[2], wheel[3]);
     if (tireFX)
@@ -1243,6 +1253,25 @@ static inline void DrawLod(clNormal3D *&lod, float (*source)[4]) {
     lod->RenderJObjTree(7);
 }
 
+/* The driver with what is in the hands, and the aiming aids. */
+inline void KartDriver::RenderDriver(int mode) {
+    if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_DRIVER) {
+        driver->RenderJObjTree(7);
+        if (accessory != 0 && showAccessory != 0) {
+            accessory->RenderJObjTree(7);
+        }
+        if (ponytailJoint != 0 && ponytail != 0) {
+            ponytail->RenderJObjTree(7);
+        }
+        if (fAllDisp != 0) {
+            fAllDisp->Update();
+        }
+        if (mslDisp != 0) {
+            mslDisp->Draw();
+        }
+    }
+}
+
 /* Draws the parts of the kart `mode` names (KART_RENDER_*): nothing beyond
  * 1600 units or outside the view, the middle and far models from 200 and
  * 280 units on once the race runs, then the driver with the held accessory,
@@ -1294,21 +1323,7 @@ int KartDriver::Render(int mode, int context) {
             }
         }
     }
-    if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_DRIVER) {
-        driver->RenderJObjTree(7);
-        if (accessory != 0 && showAccessory != 0) {
-            accessory->RenderJObjTree(7);
-        }
-        if (ponytailJoint != 0 && ponytail != 0) {
-            ponytail->RenderJObjTree(7);
-        }
-        if (fAllDisp != 0) {
-            fAllDisp->Update();
-        }
-        if (mslDisp != 0) {
-            mslDisp->Draw();
-        }
-    }
+    RenderDriver(mode);
     return 1;
 }
 
@@ -1816,6 +1831,60 @@ inline void ItemUseStats::Equip(int item) {
     itemId = item;
 }
 
+/* The aiming aid of the items that are thrown ahead or dropped. */
+inline void KartDriver::ShowAimLine() {
+    if (fAllDisp != 0) {
+        if (GetItemCategory(currentItemId) == ITEMCAT_PIE) {
+            fAllDisp->visible = 1;
+        }
+        if (GetItemCategory(currentItemId) == ITEMCAT_DROP) {
+            fAllDisp->visible = 1;
+        }
+        if (currentItemId == ITEM_KILLER_2) {
+            fAllDisp->visible = 1;
+        }
+    }
+}
+
+/* The cannon shows its ammunition. */
+inline void KartDriver::LoadCannon() {
+    if (GetItemCategory(currentItemId) == ITEMCAT_CANNON) {
+        if (currentItemId == ITEM_BANANA_HOU_2) {
+            ShowCannonAmmo(CANNONAMMO_BANANA);
+        } else if (currentItemId == ITEM_DOKU_BANANA_HOU_2) {
+            ShowCannonAmmo(CANNONAMMO_POISON_BANANA);
+        } else if (currentItemId == ITEM_KINOKO_HOU_2) {
+            ShowCannonAmmo(CANNONAMMO_DASH_MUSHROOM);
+        } else if (currentItemId == ITEM_KILLER_2) {
+            ShowCannonAmmo(CANNONAMMO_KILLER);
+        }
+        showAccessory = 1;
+    }
+}
+
+/* How the driver holds the item. */
+inline void KartDriver::SelectHoldPose() {
+    if (chara == CHARA_WARIO && currentItemId == ITEM_ONARA) {
+        holdPose = HOLDPOSE_FART;
+        handPose = HANDPOSE_GOO;
+    } else if (chara == CHARA_WARIO && currentItemId == ITEM_HANAKUSO_BAKUDAN) {
+        holdPose = HOLDPOSE_PICK;
+        handPose = HANDPOSE_FIN;
+    } else if (chara == CHARA_DK && currentItemId == ITEM_JUMBO_BANANA) {
+        holdPose = HOLDPOSE_FART;
+        handPose = HANDPOSE_PA;
+    } else if (chara == CHARA_YOSHI && currentItemId == ITEM_BERO) {
+        holdPose = HOLDPOSE_FART;
+        handPose = HANDPOSE_GOO;
+    } else if (GetItemDataEntry_Bounded(currentItemId)->gripped == 0) {
+        holdPose = HOLDPOSE_PA;
+        handPose = HANDPOSE_PA;
+    } else {
+        holdPose = HOLDPOSE_GOO;
+        handPose = HANDPOSE_GOO;
+    }
+}
+
 /* Takes `item` into the hands (only while driving normally, not after the
  * goal, not the item already held): finds a free item slot (ISESlot) and
  * sets it up, picks the target picker's kind, the hold pose and the hand
@@ -1868,49 +1937,10 @@ unsigned char KartDriver::EquipItem(int item) {
     chargeIconPending = 0;
     seSlots[slot]->Init(this, this->slot, contextSlot, item);
     SetAnimState(KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
-    if (chara == CHARA_WARIO && currentItemId == ITEM_ONARA) {
-        holdPose = HOLDPOSE_FART;
-        handPose = HANDPOSE_GOO;
-    } else if (chara == CHARA_WARIO && currentItemId == ITEM_HANAKUSO_BAKUDAN) {
-        holdPose = HOLDPOSE_PICK;
-        handPose = HANDPOSE_FIN;
-    } else if (chara == CHARA_DK && currentItemId == ITEM_JUMBO_BANANA) {
-        holdPose = HOLDPOSE_FART;
-        handPose = HANDPOSE_PA;
-    } else if (chara == CHARA_YOSHI && currentItemId == ITEM_BERO) {
-        holdPose = HOLDPOSE_FART;
-        handPose = HANDPOSE_GOO;
-    } else if (GetItemDataEntry_Bounded(currentItemId)->gripped == 0) {
-        holdPose = HOLDPOSE_PA;
-        handPose = HANDPOSE_PA;
-    } else {
-        holdPose = HOLDPOSE_GOO;
-        handPose = HANDPOSE_GOO;
-    }
-    if (GetItemCategory(currentItemId) == ITEMCAT_CANNON) {
-        if (currentItemId == ITEM_BANANA_HOU_2) {
-            ShowCannonAmmo(CANNONAMMO_BANANA);
-        } else if (currentItemId == ITEM_DOKU_BANANA_HOU_2) {
-            ShowCannonAmmo(CANNONAMMO_POISON_BANANA);
-        } else if (currentItemId == ITEM_KINOKO_HOU_2) {
-            ShowCannonAmmo(CANNONAMMO_DASH_MUSHROOM);
-        } else if (currentItemId == ITEM_KILLER_2) {
-            ShowCannonAmmo(CANNONAMMO_KILLER);
-        }
-        showAccessory = 1;
-    }
+    SelectHoldPose();
+    LoadCannon();
     spinFrame = -1;
-    if (fAllDisp != 0) {
-        if (GetItemCategory(currentItemId) == ITEMCAT_PIE) {
-            fAllDisp->visible = 1;
-        }
-        if (GetItemCategory(currentItemId) == ITEMCAT_DROP) {
-            fAllDisp->visible = 1;
-        }
-        if (currentItemId == ITEM_KILLER_2) {
-            fAllDisp->visible = 1;
-        }
-    }
+    ShowAimLine();
     if (mslDisp != 0) {
         if ((GetItemCategory(currentItemId) == ITEMCAT_THROW || GetItemCategory(currentItemId) == ITEMCAT_CANNON) &&
             currentItemId != ITEM_KILLER_2 && (signed char)effect == -1) {
@@ -1973,6 +2003,21 @@ inline void KartDriver::CloseItemSlot() {
     }
 }
 
+/* What the item is aimed at. */
+inline void KartDriver::SelectTarget(unsigned char throwBack, ItemClassRow *itemClass) {
+    if (throwBack == 1) {
+        itemKind = ITEMTARGET_NONE;
+    } else if (currentItemId == ITEM_BANANA_HOU_2) {
+        itemKind = ITEMTARGET_RANGED;
+    } else if (currentItemId == ITEM_DOKU_BANANA_HOU_2) {
+        itemKind = ITEMTARGET_RANGED;
+    } else if (currentItemId == ITEM_KINOKO_HOU_2) {
+        itemKind = ITEMTARGET_RANGED;
+    } else {
+        itemKind = itemClass->targetPick;
+    }
+}
+
 /* Uses the held item (unless force, not in a jump and only with something
  * in the hands): counts the use by category (ItemUseStats), plays the use
  * animation the item or its category calls for (throwBack: the backward
@@ -2004,17 +2049,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     if (throwBack == 1 && itemClass->canThrowBackward == 0) {
         throwBack = 0;
     }
-    if (throwBack == 1) {
-        itemKind = ITEMTARGET_NONE;
-    } else if (currentItemId == ITEM_BANANA_HOU_2) {
-        itemKind = ITEMTARGET_RANGED;
-    } else if (currentItemId == ITEM_DOKU_BANANA_HOU_2) {
-        itemKind = ITEMTARGET_RANGED;
-    } else if (currentItemId == ITEM_KINOKO_HOU_2) {
-        itemKind = ITEMTARGET_RANGED;
-    } else {
-        itemKind = itemClass->targetPick;
-    }
+    SelectTarget(throwBack, itemClass);
     if (currentItemId == ITEM_BIYOYON_PUNCH) {
         PlayItemAnim(KARTANIM_BIYOYONPUNCH, itemClass, 95.0f);
     } else if (currentItemId == ITEM_NINNIKU) {
@@ -2499,6 +2534,19 @@ void KartDriver::SetAnimState(int state, ItemClassRow *item, unsigned char loop,
     }
 }
 
+/* The cannon swings up by 200 degrees and back. */
+inline void KartDriver::SpinCannon() {
+    if (spinFrame > 1 && spinFrame < 11) {
+        if ((spinAngle += 20.0f) >= 200.0f) {
+            spinAngle = 200.0f;
+        }
+    } else if (spinFrame > 26 && spinFrame < 40) {
+        if ((spinAngle -= 100.0f / 7.0f) <= 0.0f) {
+            spinAngle = 0.0f;
+        }
+    }
+}
+
 /* Each frame while an accessory is shown (the cannon, the Killer): places it
  * at the hand, turning it for the Killer's swing, and runs the cannon's
  * timer: at 30 frames left the shot (the *_HIT item) leaves the muzzle,
@@ -2525,15 +2573,7 @@ int KartDriver::UpdateEquipped() {
         m[0][3] = m[1][3] = m[2][3] = 0.0f;
         PSMTXRotRad(rot, 'Y', MTXDegToRad(-spinAngle));
         PSMTXConcat(rot, m, m);
-        if (spinFrame > 1 && spinFrame < 11) {
-            if ((spinAngle += 20.0f) >= 200.0f) {
-                spinAngle = 200.0f;
-            }
-        } else if (spinFrame > 26 && spinFrame < 40) {
-            if ((spinAngle -= 100.0f / 7.0f) <= 0.0f) {
-                spinAngle = 0.0f;
-            }
-        }
+        SpinCannon();
         spinFrame++;
     } else {
         PSMTXCopy(matrixSource, m);

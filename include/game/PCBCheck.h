@@ -9,7 +9,7 @@ struct PcbLinkSlot;
 struct PcbSyncTable;
 
 int BootPCBCheck_Display(void);
-extern "C" int BootPCBCheck_Init(void);
+int BootPCBCheck_Init(void);
 void CommBroadcast_ClearTable(void);
 int DrawLinkErrorOverlay(void);
 int CountPeersInBattleWithRole(int role);
@@ -21,7 +21,7 @@ unsigned char PCBComm_ConfirmHostBattle(void);
 int PCBComm_Init(void);
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 int PCBComm_PromoteToClientConfirmed(void);
-extern "C" int PCBComm_Process(unsigned char receive, unsigned char send);
+int PCBComm_Process(unsigned char receive, unsigned char send);
 void PCBComm_SetEntryPressed(void);
 int PCBComm_Shutdown(void);
 void SyncSlot_Reset(void);
@@ -48,10 +48,12 @@ int PcbSync_CountJoinedPcbs(void);
 int PcbSync_CountConfirmedAtEntryOrFigure(void);
 int PcbSync_CountConfirmedAtEntryOrBattle(void);
 struct CommRingEntry *RingBuffer_GetEntryHead(void);
-extern "C" struct CommKartSlot *RingBuffer_GetKartSlot(int kartIdx);
+struct CommKartSlot *RingBuffer_GetKartSlot(int kartIdx);
 struct CommCpuSlot *RingBuffer_GetRankSlot(int kartIdx);
 
 extern unsigned char g_pcbSyncReady;
+/* the title step of the flow is running (clFlowTitle); PCBCheck.cpp defines it */
+extern unsigned char g_flowTitleActive;
 
 int BootPCBCheck_Exit(void);
 void DebugOverlay_DumpPcbState(void);

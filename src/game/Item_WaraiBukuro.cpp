@@ -77,6 +77,36 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w);
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
 
+/* What the end of the flight looks like, by its cause (self->mode). */
+static inline void TickReact(ItemObject *self, StickyItemWork *w) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_WaraiBukuro_ClingToKart(self, w);
+        break;
+    case ITEM_REACT_BLOCKED:
+        Item_WaraiBukuro_SettleOnGround(self, w);
+        break;
+    case ITEM_REACT_TETHER:
+        Item_WaraiBukuro_TetherToKart(self, w);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_WaraiBukuro_SettleOnGround(self, w);
+        break;
+    case ITEM_REACT_PUSHED:
+        Item_WaraiBukuro_OrbitBack(self, w);
+        break;
+    case ITEM_REACT_WALL:
+        Item_WaraiBukuro_SettleOnGround(self, w);
+        break;
+    case ITEM_REACT_FELL:
+        Item_WaraiBukuro_SettleOnGround(self, w);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_WaraiBukuro_SettleOnGround(self, w);
+        break;
+    }
+}
+
 /* The laughing bag's tick: held and thrown, then its reaction (clings to a
  * kart it hits, circles back when pushed, else settles on the ground);
  * moves it, scales its chain joint from the key table while animation 1
@@ -96,32 +126,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         Item_WaraiBukuro_HeldThrown(self, w);
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_WaraiBukuro_ClingToKart(self, w);
-            break;
-        case ITEM_REACT_BLOCKED:
-            Item_WaraiBukuro_SettleOnGround(self, w);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_WaraiBukuro_TetherToKart(self, w);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_WaraiBukuro_SettleOnGround(self, w);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_WaraiBukuro_OrbitBack(self, w);
-            break;
-        case ITEM_REACT_WALL:
-            Item_WaraiBukuro_SettleOnGround(self, w);
-            break;
-        case ITEM_REACT_FELL:
-            Item_WaraiBukuro_SettleOnGround(self, w);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_WaraiBukuro_SettleOnGround(self, w);
-            break;
-        }
+        TickReact(self, w);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();
@@ -161,6 +166,29 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, StickyItemWork *w) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowOnHand(WARAIANIM_IDLE);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(w->driver, 0.0f, DEG_TO_RAD(165.0f), 0.56f);
+        switch (w->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&w->launch, 5.0f, 0.0f, &w->offset);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&w->launch);
+            break;
+        default:
+            w->driver->GetJointTranslation(KARTJOINT_HAND, &w->offset);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown or discarded; then it homes along the ground
  * (speed 17 at 50cc, else 22) for up to 300 frames and reacts to a kart,
  * a block, an item, a push, a wall or a fall. */
@@ -171,25 +199,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowOnHand(WARAIANIM_IDLE);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(w->driver, 0.0f, DEG_TO_RAD(165.0f), 0.56f);
-            switch (w->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&w->launch, 5.0f, 0.0f, &w->offset);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&w->launch);
-                break;
-            default:
-                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->offset);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, w);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
@@ -377,6 +387,31 @@ static inline void Swing(ItemObject *self, StickyItemWork *w) {
     }
 }
 
+/* Slides around the kart to its place in front of the driver. */
+static inline void SlideHome(ItemObject *self, StickyItemWork *w, Vec &home) {
+    float mag;
+    float startMag;
+    float t;
+    t = w->t;
+    w->offset.y = Blend(w->offset.y, home.y, t);
+    startMag = Vec3_HorizontalMagnitude(&w->offset);
+    t = w->t;
+    mag = startMag * (1.0f - t) + t * Vec3_HorizontalMagnitude(&home);
+    if (startMag) {
+        Vec3_ScaleXZ(&w->offset, &w->offset, (1.0f / startMag) * mag);
+    } else {
+        Vec3_Set(&w->offset, 0.0f, w->offset.y, mag);
+    }
+    float y0 = Vec3_ToYaw(&w->offset);
+    t = w->t;
+    Vec2_RotateY(&w->offset, &w->offset, -y0 + LerpF(y0, Vec3_ToYaw(&home), t));
+    w->t += w->rate;
+    if (1.0f < w->t) {
+        Vec3_Copy(&w->offset, &home);
+        self->subStep++;
+    }
+}
+
 /* On the kart it hit: slides round to (0, 12, 15) in kart space, then sways
  * there laughing (SE_WARAI_BUKURO_LAUGH or _2, faster swings while the kart
  * loses a place or bonks) for 480 frames (660 for the long one), and fades
@@ -391,9 +426,6 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Vec fw;
     unsigned long long flags;
     float y0;
-    float t;
-    float startMag;
-    float mag;
 
     w->target->GetRootMatrix44(m, &root);
     int boost = 0;
@@ -437,24 +469,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             }
             self->subStep++;
         case WARAI_SLIDE_HOME:
-            t = w->t;
-            w->offset.y = Blend(w->offset.y, home.y, t);
-            startMag = Vec3_HorizontalMagnitude(&w->offset);
-            t = w->t;
-            mag = startMag * (1.0f - t) + t * Vec3_HorizontalMagnitude(&home);
-            if (startMag) {
-                Vec3_ScaleXZ(&w->offset, &w->offset, (1.0f / startMag) * mag);
-            } else {
-                Vec3_Set(&w->offset, 0.0f, w->offset.y, mag);
-            }
-            y0 = Vec3_ToYaw(&w->offset);
-            t = w->t;
-            Vec2_RotateY(&w->offset, &w->offset, -y0 + LerpF(y0, Vec3_ToYaw(&home), t));
-            w->t += w->rate;
-            if (1.0f < w->t) {
-                Vec3_Copy(&w->offset, &home);
-                self->subStep++;
-            }
+            SlideHome(self, w, home);
             break;
         case WARAI_SWAY:
             switch (laugh) {

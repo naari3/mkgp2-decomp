@@ -3,7 +3,7 @@
 
 unsigned char RandSeedDebug_SetEnable(unsigned char enable);
 
-extern "C" int Rand15();
+int Rand15();
 void Rand_SetSeedDebug(unsigned int seed);
 
 void ReplayRandCursor_Reset();

@@ -75,6 +75,22 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub);
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 
+static inline void Spawn(ItemObject *self) {
+    switch (self->kind) {
+    case ITEM_RAI_UN:
+        self->sprite.Init(ITEMMODEL_IT_C_09_THUNDER_MISSILE);
+        break;
+    case ITEM_YUKI_GUMO:
+        self->sprite.Init(ITEMMODEL_IT_C_10_SNOW_MISSILE);
+        break;
+    case ITEM_AMA_GUMO:
+        self->sprite.Init(ITEMMODEL_IT_E_03_RAIN_MISSILE);
+        break;
+    }
+    self->sprite.flags = SPRITE_OWN_ANIM;
+    self->StartActiveWithPriority(ITEMPRI_MEDIUM);
+}
+
 /* The cloud missile: held and thrown, then by its reaction it follows the
  * kart it hit, bursts on a block, item or wall, is caught (tether),
  * circles the kart that pushed it, or falls and fades. */
@@ -84,19 +100,7 @@ void Item_Tick_Kumo(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        switch (self->kind) {
-        case ITEM_RAI_UN:
-            self->sprite.Init(ITEMMODEL_IT_C_09_THUNDER_MISSILE);
-            break;
-        case ITEM_YUKI_GUMO:
-            self->sprite.Init(ITEMMODEL_IT_C_10_SNOW_MISSILE);
-            break;
-        case ITEM_AMA_GUMO:
-            self->sprite.Init(ITEMMODEL_IT_E_03_RAIN_MISSILE);
-            break;
-        }
-        self->sprite.flags = SPRITE_OWN_ANIM;
-        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
+        Spawn(self);
     case ITEM_STATE_ACTIVE:
         Item_Kumo_HeldThrown(self, sub);
         break;
@@ -172,6 +176,29 @@ void Item_Tick_Kumo(ItemObject *self) {
     Timers_Tick(sub->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, CloudItemWork *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowOnHand(KUMOANIM_HELD);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(-15.0f), 1.7f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 5.0f, 0.0f, &sub->offset);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->offset);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames and turns
  * into the reaction its collision gives. */
@@ -182,25 +209,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowOnHand(KUMOANIM_HELD);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(-15.0f), 1.7f);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&sub->launch, 5.0f, 0.0f, &sub->offset);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            default:
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->offset);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
@@ -345,6 +354,51 @@ static inline void StopLoop(CloudItemWork *sub, int id) {
     sub->seLoop = 0;
 }
 
+/* The time is up: rain, snow or thunder stops. */
+static inline void StopWeather(ItemObject *self, CloudItemWork *sub) {
+    if (sub->timers[0] == 0) {
+        if ((self->kind == ITEM_AMA_GUMO || self->kind == ITEM_YUKI_GUMO) && sub->fx != 0) {
+            sub->fx->work.cloud.raining = 0;
+        }
+        if (self->kind == ITEM_RAI_UN) {
+            EndLoop(sub, SE_RAIUN_LOOP);
+        }
+        if (self->kind == ITEM_AMA_GUMO) {
+            EndLoop(sub, SE_AMAGUMO_LOOP);
+        }
+        self->step++;
+    }
+}
+
+/* Grows to full size over its kart, then the weather starts. */
+static inline void Grow(ItemObject *self, CloudItemWork *sub) {
+    sub->grow += 0.05f;
+    if (1.0f < sub->grow) {
+        sub->grow = 1.0f;
+        switch (self->kind) {
+        case ITEM_RAI_UN:
+            sub->fx = DrawEffect_SpawnDirect(Effect_ThunderUp_Init);
+            sub->seLoop = 1;
+            break;
+        case ITEM_YUKI_GUMO:
+            sub->fx = DrawEffect_SpawnDirect(Effect_RainOrSnow_Init);
+            if (sub->fx != 0) {
+                sub->fx->work.cloud.raining = 1;
+                sub->fx->variant = WEATHERFX_SNOW;
+            }
+            break;
+        case ITEM_AMA_GUMO:
+            sub->fx = DrawEffect_SpawnDirect(Effect_RainOrSnow_Init);
+            if (sub->fx != 0) {
+                sub->fx->work.cloud.raining = 1;
+            }
+            sub->seLoop = 1;
+            break;
+        }
+        self->step++;
+    }
+}
+
 /* Over the kart it hit for up to 1800 frames: the thunder cloud shocks it
  * (ITEMFX_THUNDER_SHOCK, SE_THUNDER_SHOCK), the snow and rain clouds start
  * their weather effect, with their looping sounds; it leaves when the kart's
@@ -364,31 +418,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         sub->seCh = -1;
         self->step++;
     case KUMO_GROW:
-        sub->grow += 0.05f;
-        if (1.0f < sub->grow) {
-            sub->grow = 1.0f;
-            switch (self->kind) {
-            case ITEM_RAI_UN:
-                sub->fx = DrawEffect_SpawnDirect(Effect_ThunderUp_Init);
-                sub->seLoop = 1;
-                break;
-            case ITEM_YUKI_GUMO:
-                sub->fx = DrawEffect_SpawnDirect(Effect_RainOrSnow_Init);
-                if (sub->fx != 0) {
-                    sub->fx->work.cloud.raining = 1;
-                    sub->fx->variant = WEATHERFX_SNOW;
-                }
-                break;
-            case ITEM_AMA_GUMO:
-                sub->fx = DrawEffect_SpawnDirect(Effect_RainOrSnow_Init);
-                if (sub->fx != 0) {
-                    sub->fx->work.cloud.raining = 1;
-                }
-                sub->seLoop = 1;
-                break;
-            }
-            self->step++;
-        }
+        Grow(self, sub);
         break;
     case KUMO_RAIN:
         if (self->kind == ITEM_RAI_UN && sub->timers[1] == 0) {
@@ -401,18 +431,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             SoundMgr_PlaySE_Positional(SE_THUNDER_SHOCK, self->position);
             sub->timers[1] = 60;
         }
-        if (sub->timers[0] == 0) {
-            if ((self->kind == ITEM_AMA_GUMO || self->kind == ITEM_YUKI_GUMO) && sub->fx != 0) {
-                sub->fx->work.cloud.raining = 0;
-            }
-            if (self->kind == ITEM_RAI_UN) {
-                EndLoop(sub, SE_RAIUN_LOOP);
-            }
-            if (self->kind == ITEM_AMA_GUMO) {
-                EndLoop(sub, SE_AMAGUMO_LOOP);
-            }
-            self->step++;
-        }
+        StopWeather(self, sub);
         break;
     case KUMO_FADE:
         if (self->FadeStep(0.05f)) {

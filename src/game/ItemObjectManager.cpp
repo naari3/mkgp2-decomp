@@ -48,6 +48,38 @@ ItemObjectManager g_itemObjectManager;
 
 int g_itemPoolCursor;
 
+/* The centre and radius of the item for the collision test. */
+inline void ItemObjectManager::PlaceCenter(ItemObject *a) {
+    if (a->inUse) {
+        const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.modelIndex];
+        if (desc->hasJoint) {
+            if (JointByName_GetWorldPosition(&a->center, &a->sprite, desc->joint) == 0) {
+                Vec3_Copy(&a->center, &a->position);
+            }
+        } else {
+            Vec3_Copy(&a->center, &a->position);
+        }
+        a->radius = a->scale * g_itemDescriptorTable[a->sprite.modelIndex].radius;
+        if (a->radius < 0.0f) {
+            a->radius = 1.0f;
+        }
+    }
+}
+
+inline void ItemObjectManager::TickItem(ItemObject *a) {
+    if (a->inUse) {
+        if (a->tick) {
+            a->tick(a);
+        }
+        if (!(a->sprite.flags & SPRITE_OWN_ANIM)) {
+            a->sprite.TickAnim();
+        }
+        if (a->postTick) {
+            a->postTick(a);
+        }
+    }
+}
+
 /* Per-frame update of the 256 item objects: run each live item's tick
  * callbacks and sprite anim, refresh its world position (optionally from a
  * named joint) and collision radius, then test every live pair once for
@@ -57,35 +89,12 @@ void ItemObjectManager::TickActiveItems() {
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         a = &slots[i];
-        if (a->inUse) {
-            if (a->tick) {
-                a->tick(a);
-            }
-            if (!(a->sprite.flags & SPRITE_OWN_ANIM)) {
-                a->sprite.TickAnim();
-            }
-            if (a->postTick) {
-                a->postTick(a);
-            }
-        }
+        TickItem(a);
     }
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         a = &slots[i];
-        if (a->inUse) {
-            const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.modelIndex];
-            if (desc->hasJoint) {
-                if (JointByName_GetWorldPosition(&a->center, &a->sprite, desc->joint) == 0) {
-                    Vec3_Copy(&a->center, &a->position);
-                }
-            } else {
-                Vec3_Copy(&a->center, &a->position);
-            }
-            a->radius = a->scale * g_itemDescriptorTable[a->sprite.modelIndex].radius;
-            if (a->radius < 0.0f) {
-                a->radius = 1.0f;
-            }
-        }
+        PlaceCenter(a);
     }
 
     for (int i = 0; i < 255; i++) {
