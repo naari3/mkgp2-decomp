@@ -48,3 +48,20 @@ DriveBehavior, clEnemyRunInterface (jump members).
 Not traced member by member: the HSD_* shapes (SDK), ChoicePanel (the fable
 thread's), and the per-scene classes used by 2-3 files (clFlow*, clCGame*,
 clMn*), which their own close reads covered.
+
+## Screen classes used by 2-3 files (12-30 from 10:50Z)
+
+Ranked by members named flag/timer/state/value/count/unused.
+
+- clCSPartsGetTitle (resultscene_shared.h): `rank`/`character` ->
+  `titleParam`/`titleName` (clRankLog::GetTitleResult's outputs, stored in
+  PlayerData under those names); `flag` -> `cardInReader`; mode, timer2,
+  resource are never read.
+- clEFacePolyEffect: faceScale is never read; `sub` is the step or a frame
+  count.
+- Checked with no change: ResultFlakes, ResultFade, clDNBress, clFlowCup,
+  clCSPartsPedal/Handle/PageChange, clRecDisp, clNameDisp, clTimDisp,
+  clFAllDisp, clRnkDisp, HitPostureMgr, clTitleDisp2, clFlowRound,
+  clFlowClass, clFaceEffect, clCSPartsContPlayerBT, clCrsDisp, clRubStar,
+  clRsContinueTask, clMnSystem01Battle, clLapDisp, clFlowFigureBT,
+  clDNStartDino, KartParamSet (table data).

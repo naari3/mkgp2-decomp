@@ -75,11 +75,11 @@ public:
     int timer;
     int state;
     int type;
-    int sub;
+    int sub;         /* the step within the state (each effect's *FaceStep), or a frame count */
     int unused14;    /* unused14, unused1C: cleared, never read */
     float speed;
     float unused1C;
-    float faceScale; /* set by clEnemyFace next to clEFacePoly::scale */
+    float faceScale; /* set by clEnemyFace next to clEFacePoly::scale; nothing reads it */
     Vec3c pos;
     Vec3c rot;
     float scale;
