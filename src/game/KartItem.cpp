@@ -969,11 +969,11 @@ inline void KartDriver::AimAtRival(signed char itemType) {
 /* The shadow goes with the kart, or far away while the kart is not seen. */
 inline void KartDriver::FollowShadow() {
     if (shadow) {
+        Mtx matrix;
         if (!itemBus->HasFlag(ITEMFX_INVISIBLE) &&
             (!localPlayer || !g_firstPersonView)) {
             shadow->BindMatrixSource(matrixSource);
         } else {
-            Mtx matrix;
             PSMTXCopy(matrixSource, matrix);
             matrix[1][3] += 100000.0f;
             shadow->SetAnimBinding(matrix);

@@ -270,6 +270,7 @@ struct BurstParticle {
 
 /* Defined below. */
 void Effect_ParticleBurst_Draw(void *arg);
+enum { BURST_PIECES = 36 };
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
 /* How the surprise box's popup moves and grows. */
@@ -357,16 +358,17 @@ void Item_BikuriPopup_Update(ItemObject *self) {
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
         self->velocity.y = g_bikuriPopupVelocityY;
         self->scale = 0.0f;
-        (work->timers[0]) = g_bikuriPopupDuration;
+        work->timers[0] = g_bikuriPopupDuration;
         self->state = ITEM_STATE_ACTIVE;
+        /* fall through */
     case ITEM_STATE_ACTIVE:
-        if ((work->timers[0]) != 0) {
+        if (work->timers[0] != 0) {
             self->velocity.y += g_bikuriPopupBoostAccel;
         } else {
             self->velocity.y += g_bikuriPopupAccel;
         }
         self->position.y += self->velocity.y;
-        if ((work->timers[0]) != 0) {
+        if (work->timers[0] != 0) {
             self->scale += g_bikuriPopupBoostGrowth;
         } else {
             self->scale += g_bikuriPopupGrowth;
@@ -397,17 +399,17 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.flags = SPRITE_ALWAYS_VISIBLE;
-        self->work.particles = new BurstParticle[36];
-        for (i = 0; i < 36; i++) {
-            BurstLayer late = i >= 36 / 2 ? BURST_FAR : BURST_NEAR;
+        self->work.particles = new BurstParticle[BURST_PIECES];
+        for (i = 0; i < BURST_PIECES; i++) {
+            BurstLayer layer = i >= BURST_PIECES / 2 ? BURST_FAR : BURST_NEAR;
             self->work.particles[i].x = 320.0f;
             self->work.particles[i].y = 240.0f;
-            if (!late) {
+            if (layer == BURST_NEAR) {
                 self->work.particles[i].z = 0.1f;
             } else {
                 self->work.particles[i].z = -0.1f;
             }
-            if (late) {
+            if (layer != BURST_NEAR) {
                 speed = Rand_RangeFloat(8.0f, 12.0f);
             } else {
                 speed = Rand_RangeFloat(8.0f, 15.0f);
@@ -420,7 +422,7 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
             if (0.0f < self->work.particles[i].vx) {
                 self->work.particles[i].vrot *= -1.0f;
             }
-            if (!late) {
+            if (layer == BURST_NEAR) {
                 self->work.particles[i].delay = 0;
             } else {
                 self->work.particles[i].delay = i % 10;
@@ -430,9 +432,10 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
         self->slot.draw = Effect_ParticleBurst_DrawCb;
         self->slot.drawArg = self;
         self->state++;
+        /* fall through */
     case DRAWEFFECT_STATE_RUN:
         float edge = 50.0f;
-        for (i = 0; i < 36; i++) {
+        for (i = 0; i < BURST_PIECES; i++) {
             if (self->work.particles[i].dead == 0) {
                 if (self->work.particles[i].delay != 0) {
                     self->work.particles[i].delay--;
@@ -445,13 +448,13 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
                     if (self->work.particles[i].x < -edge) {
                         self->work.particles[i].dead = 1;
                     }
-                    if (690.0f < self->work.particles[i].x) {
+                    if (640.0f + edge < self->work.particles[i].x) {
                         self->work.particles[i].dead = 1;
                     }
                     if (self->work.particles[i].y < -edge) {
                         self->work.particles[i].dead = 1;
                     }
-                    if (530.0f < self->work.particles[i].y) {
+                    if (480.0f + edge < self->work.particles[i].y) {
                         self->work.particles[i].dead = 1;
                     }
                 }
@@ -487,7 +490,7 @@ void Effect_ParticleBurst_Draw(void *arg) {
     GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
     float lo = 0.02f;
     lo = -lo;
-    for (int i = 0; i < 36; i++) {
+    for (int i = 0; i < BURST_PIECES; i++) {
         BurstParticle *p = &self->work.particles[i];
         if (p->dead == 0 && p->delay == 0) {
             float m[4][4];
@@ -1080,7 +1083,6 @@ void Item_OjamaScreen_Render(void *arg) {
  * ITEMFX_USA_MIMI. While visible they follow the kart's KARTJOINT_HEAD,
  * scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
 void Item_UsaMimiEars_Update(ItemObject *self) {
-
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_02_RABBIT_JUMP);
@@ -1369,7 +1371,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         if (work->target != 0) {
             work->target->GetRootPosition(&work->anchor);
         }
-        (work->timers[0]) = 10;
+        work->timers[0] = 10;
         self->state++;
     case ITEM_STATE_ACTIVE:
         break;
@@ -1379,7 +1381,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         self->FreeToPool();
         return;
     }
-    self->rotation.x = Angle_Wrap((DEG_TO_RAD(-10.0f)) + self->rotation.x);
+    self->rotation.x = Angle_Wrap(DEG_TO_RAD(-10.0f) + self->rotation.x);
     self->velocity.y += -0.1f;
     if (work->target != 0) {
         Vec kartPos;
@@ -1460,7 +1462,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         work->vel.y = 0.02f * self->position.x;
         work->vel.z = 0.0f;
         Vec3_Scale(-1.0f, &work->anchor, &self->position);
-        (work->timers[0]) = 55;
+        work->timers[0] = 55;
         self->state++;
     }
     case ITEM_STATE_ACTIVE:
