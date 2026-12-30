@@ -61,8 +61,10 @@ each a quad on the ground. Manager 1 has the time-attack ghost's own sets
   without an item starts the roulette (`clCarObject::Respond`, item_roulette.md).
 - The box bursts into debris, then pops out again over one second (rising 3
   and growing), then bobs 1.8 up and down around 3 above its place every
-  100 frames. The wait meant to sit between the burst and the pop-out is
-  cut to one frame (`clItemBox::Idle`; docs/notes/original_bugs.md).
+  100 frames. Between the burst and the pop-out the box stays away only
+  while a kart is within 15 of its spot (`clItemBoxManager::Update` clears
+  the timer); the 3-second wait meant to follow is cut to one frame
+  (`clItemBox::Idle`; docs/notes/original_bugs.md).
 
 ## Zones
 

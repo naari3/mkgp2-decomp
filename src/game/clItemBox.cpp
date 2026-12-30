@@ -307,8 +307,9 @@ int clItemBox::Debris() {
 }
 
 /* Step 3, the box gone: the timer goes up by 1/180 a frame, but as written
- * it is set to 1 the first frame, so the box pops out again on the next
- * frame (step 0, timer and scale from 0); original_bugs.md. */
+ * it is set to 1 whenever it is below 1, so the box pops out again (step 0,
+ * timer and scale from 0) the frame after the manager last cleared the
+ * timer, which it does while a kart is near; original_bugs.md. */
 int clItemBox::Idle() {
     timer += 1.0f / 180.0f;
     if (timer < 1.0f) {
