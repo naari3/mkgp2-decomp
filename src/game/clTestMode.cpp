@@ -1382,7 +1382,7 @@ clTestMode::clTestMode(int pageId_)
         ready = 1;
     }
     if (pageId_ == -1) {
-        pageCursor = 10;
+        pageCursor = TOPLINE_EXIT;
         next = 0;
         openedByExtra = 0;
         PreloadResource(RES_NAMCAM_GUIDE_MARIO);
@@ -1409,6 +1409,7 @@ clTestMode::~clTestMode()
     if (openedByExtra == 0) {
         ReleaseResource(RES_NAMCAM_GUIDE_MARIO);
     }
+    /* Deletes only a null context (docs/notes/original_bugs.md). */
     if (g_displayContext == 0) {
         delete g_displayContext;
         g_displayContext = 0;
@@ -1455,13 +1456,13 @@ int clTestMode::GameTestTopMenu_Page(int phase, int startCursor)
                 pageCursor = TOPLINE_GAME_OPTIONS;
             }
             if (region == REGION_ENG && pageCursor == TOPLINE_CARD_TEST) {
-                pageCursor = 7;
+                pageCursor = TOPLINE_CARD_TEST + 3; /* past the three card lines */
             }
             if (rwAvailable == 0 && pageCursor == TOPLINE_CARD_TEST) {
-                pageCursor = 5;
+                pageCursor = TOPLINE_CARD_TEST + 1;
             }
             if (rwOn == 0 && pageCursor == TOPLINE_CARD_TEST) {
-                pageCursor = 5;
+                pageCursor = TOPLINE_CARD_TEST + 1;
             }
         }
         if (player->IsPressed(INPUT_TEST)) {
