@@ -65,7 +65,7 @@ public:
     unsigned char physicsOn, rocketStart;             /* 0xd4 */
     int startFrames;                            /* 0xd8 */
     unsigned char boosting;                  /* 0xdc */
-    int catchUpFrames;                         /* 0xe0: VS catch-up (KartMovement_UpdateBoostVisualBlend): 120 while behind the leading human, then counts down */
+    int catchUpFrames;                         /* 0xe0: VS catch-up (KartMovement_UpdateCatchUp): 120 while behind the leading human, then counts down */
     float rumbleSign, shownSteering;                     /* 0xe4 */
     int unkEC, prevRank;                       /* 0xec (unkEC: 0 in the constructor; nothing reads it) */
     unsigned char inWarpZone;                  /* 0xf4 */

@@ -35,7 +35,7 @@ struct KartMovement {
     /* +0x000 */ int kartSlot;
     /* +0x004 */ const KartParamSet *config;
     /* +0x008 */ SpeedCurve speedCurve;
-    /* +0x02C */ float wallDamping;  /* velocity factor on a front wall hit; 1 while the VS catch-up (car_BoostVisualBlend.inc) is on */
+    /* +0x02C */ float wallDamping;  /* velocity factor on a front wall hit; 1 while the VS catch-up (car_CatchUp.inc) is on */
     /* +0x030 */ unsigned char reverseSteer; /* SetReverse writes it with reverse */
     /* +0x034 */ float unused34;   /* never used */
     /* +0x038 */ float gripLimit;    /* config->gripLimit: the force limit before the kart slides */

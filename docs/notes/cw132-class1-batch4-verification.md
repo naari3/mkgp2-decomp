@@ -19,7 +19,7 @@ Same allocator behavior (target numbers simultaneously-live scratch webs DESCEND
 | fn | best % | residue |
 |---|---|---|
 | ItemEffect_Explosion 0x80051648 | 88.99% | vx/const f3-f4 swap + cascade |
-| KartMovement_UpdateBoostVisualBlend 0x80052DBC | 98.88% | t5 temp f0 vs f4, 6 transients |
+| KartMovement_UpdateCatchUp 0x80052DBC | 98.88% | t5 temp f0 vs f4, 6 transients |
 | KartItem_TickStatusEffectsByFlag 0x80050CF0 | >99% | 23 instrs, 3 web clusters |
 | KartItem_PerFrameStep 0x8004C320 | 97.87% | 91 rows, 3 fp regions + 2 sched |
 

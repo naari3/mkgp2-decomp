@@ -112,4 +112,4 @@ Unlock paths (for any future allocator-research batch): (a) find the GO
 coloring-order lever for CSE'd const webs / store-order webs - all source-form
 axes are now closed, so this likely needs a binary-level allocator study or
 acceptance as unported; (b) both fns self-correct together if found - bundle
-with ItemEffect_Explosion (88.99%) / KartMovement_UpdateBoostVisualBlend (98.88%).
+with ItemEffect_Explosion (88.99%) / KartMovement_UpdateCatchUp (98.88%).

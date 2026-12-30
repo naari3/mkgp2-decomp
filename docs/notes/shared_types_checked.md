@@ -24,7 +24,7 @@ DriveBehavior, clEnemyRunInterface (jump members).
 - clInputInterface, ResCtrl, clShadow, RoundResult, LakituStart, ItemSelect,
   Coin: names and comments agree with their users; no change.
 - clCarObject: `boostBlend` -> `catchUpFrames` (the VS catch-up's counter,
-  KartMovement_UpdateBoostVisualBlend, which is a catch-up, not a visual).
+  KartMovement_UpdateCatchUp, which is a catch-up, not a visual).
 - RaceContextSlot: `modeTimer` -> `phaseTimer`; driverIndex and targetDist
   are never read.
 - KartVisual: `renderFrames` -> `tornadoFadeFrames`; matrixRow, localMatrix

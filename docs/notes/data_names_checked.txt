@@ -944,8 +944,8 @@ g_playDemoActive
 g_courseData
 g_namCam
 g_namCamInitialized
-g_boostBlendLevel
-g_boostBlendScale
+g_catchUpLevel
+g_catchUpScale
 g_carObjectCount
 g_carObjectList
 g_playerCarObject
@@ -1695,7 +1695,7 @@ sMonsterKartWingJoint
 sMametchiKartBarJoint
 sPeachPonytailJoint
 sPeachPonytailModel
-sBoostVisualBlend
+sCatchUpSteps
 sSweepHalfExtentA
 sSweepCentreA
 sSweepHalfExtentB

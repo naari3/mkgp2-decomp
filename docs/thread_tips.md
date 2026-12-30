@@ -11877,7 +11877,7 @@ function gets no extab entry; if it is C++, it gets one, whatever
 `#pragma exceptions` says around either definition. That is why
 car.cpp keeps CarObject_FrameUpdate (after
 CarObject_MainUpdate) and the tail StlList_InitEmpty /
-KartMovement_UpdateBoostVisualBlend (after StlList_InsertBefore) as C: an
+KartMovement_UpdateCatchUp (after StlList_InsertBefore) as C: an
 extra extabindex entry renames every later `@etb`/`@eti` and breaks the
 DOL. Check with the extabindex relocation list of the raw object (compile
 command without the postprocess steps).
@@ -12498,12 +12498,12 @@ car.cpp's text order needs no table any more (113 entries gone). What did it:
   (src/game/car_clCollPlayer.inc), and so are Quat_Dtor (now `Quatc::~Quatc`) (CmuQuat's
   destructor, include/game/types/CmuQuat.h), the teSingleton destructor
   (include/game/types/teSingletonCarList.h) and
-  KartMovement_UpdateBoostVisualBlend (src/game/car_BoostVisualBlend.inc).
+  KartMovement_UpdateCatchUp (src/game/car_CatchUp.inc).
 - The section order then follows: car.cpp, car_clCollPlayer.inc, <vector>
   (std::vector<bool>; the `this -= 12` thunks, generated at the end of the
   unit, land in the .text that is current then), CmuQuat.h, <list> (created
   early by a dropped __list_deleter destructor), teSingletonCarList.h,
-  AIOwn.h, car_BoostVisualBlend.inc.
+  AIOwn.h, car_CatchUp.inc.
 - In the target RunCollisionSweep, Bitset_Dtor, TickLanes, TickStatus and
   Quat_Dtor (now `Quatc::~Quatc`) are generated right after MainUpdate in that order: last-in
   first-out of the inline functions MainUpdate referenced. So in the original
