@@ -1,9 +1,9 @@
 /* clMRAirShip (0x801869F8..0x80187754): the two airships (red and green)
- * over the Mario cup's course (MRA_airship_A/B/C.dat for the day, sunset (_tw) and night variants),
- * each flying a closed Bezier path through its own points with its lights
- * and propellers animated. Deferred generation emits these definitions in
- * reverse order. Class tables, RTTI records and name strings
- * are compiler-generated. */
+ * over the Mario cup's course (MRA_airship_A/B/C.dat for the day, sunset
+ * (_tw) and night variants), each flying a closed path through its own
+ * points with its lights and propellers animated. Deferred generation emits
+ * these definitions in reverse order. Class tables, RTTI records and name
+ * strings are compiler-generated. */
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMRAirShip_inlines.h"
