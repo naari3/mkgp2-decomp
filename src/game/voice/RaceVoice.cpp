@@ -388,10 +388,10 @@ static float g_voiceMidRaceLines[64] = {
 };
 /* Two mid-race calls per checkpoint table row: the leader's laps done that
  * fires the call, and whether it uses a line. */
-typedef struct MidRaceTrigger {
+struct MidRaceTrigger {
     signed char lapsDone;
     unsigned char useLine;
-} MidRaceTrigger;
+};
 static MidRaceTrigger g_voiceMidRaceTriggers[5][2] = {
     {{0, 1}, {1, 1}}, {{0, 1}, {1, 1}}, {{1, 0}, {2, 1}}, {{2, 0}, {4, 1}}, {{1, 1}, {4, 1}},
 };
@@ -399,7 +399,7 @@ static MidRaceTrigger g_voiceMidRaceTriggers[5][2] = {
 /* The three "behind you" phrases TickReactionCalls rotates through (ASSUMED
  * a file-scope constant: the target places it ahead of every float constant
  * of the file). */
-typedef struct VoiceList3 { short v[3]; } VoiceList3;
+struct VoiceList3 { short v[3]; };
 VoiceClip g_voiceClipTable[642] = {
     { 0, { 0, 0, 0 }, 1.42f, "live_A01.dsp" },
     { 0, { 0, 0, 0 }, 1.46f, "live_A02.dsp" },
@@ -1047,10 +1047,10 @@ VoiceClip g_voiceClipTable[642] = {
 
 /* A long cup's lap lines, four floats each; `last` ends the table
  * (VoiceSystem_Init points g_voiceCupLongRoundTable at one of them). */
-typedef struct RaceVoiceCourseLine {
+struct RaceVoiceCourseLine {
     unsigned char last;
     float line[4];
-} RaceVoiceCourseLine;
+};
 RaceVoiceCourseLine g_voiceLinesCup2Long[1] = {
     { 1, -4334.237f, -2244.156f, -4552.057f, -2280.315f }
 };
@@ -1074,12 +1074,12 @@ RaceVoiceCourseLine g_voiceLinesCup6Long[2] = {
 /* v lies between 0 and den (either sign): the segment parameter v/den is in [0, 1]. */
 #define WITHIN_SPAN(v, den) (((den) > 0.0f && 0.0f <= (v) && (v) <= (den)) || ((den) < 0.0f && (den) <= (v) && (v) <= 0.0f))
 
-typedef struct Seg {
+struct Seg {
     float x1;
     float z1;
     float x2;
     float z2;
-} Seg;
+};
 
 /* RaceEntry::state: what the kart's item last did (Item.cpp's wall test, and
  * the RaceVoice_OnItem* calls the items make for each ITEMCOLL result). */
@@ -1107,7 +1107,7 @@ enum VoiceItemClass {
  * steps down to 0. */
 enum { OVERTAKE_CALL_FRAMES = 180 };
 
-typedef struct RaceEntry {
+struct RaceEntry {
     unsigned char present; /* 0x00 */
     unsigned char silent; /* 0x01 */
     unsigned char unused02[0x2]; /* cleared with the entry, never read */
@@ -1137,7 +1137,7 @@ typedef struct RaceEntry {
     long long lastTime; /* 0x58 */
     KartDriver *rival; /* 0x60 */
     unsigned char announced; /* 0x64 */
-} RaceEntry;
+};
 
 extern RaceEntry g_raceEntryArray[8];
 
@@ -1205,12 +1205,12 @@ extern signed char g_coinStreakCount;
 /* The kart a dimension bomb is stuck to (JigenBakudanItem) and the frames
  * left on the bomb's timer, -1 for none; RaceVoice_SetSpeaker keeps the
  * bomb that goes off first. RaceVoice_TickCountdownCall announces it. */
-typedef struct VoiceSpeaker {
+struct VoiceSpeaker {
     int bombTimer;
     KartDriver *kart;
     unsigned char shielded; /* the hit was blocked, deflected or held: no follow-up line */
     unsigned char pad09[7];
-} VoiceSpeaker;
+};
 VoiceQueueEntry g_voiceQueue[64];
 VoiceSpeaker g_voiceSpeaker;
 RaceEntry g_raceEntryArray[8];

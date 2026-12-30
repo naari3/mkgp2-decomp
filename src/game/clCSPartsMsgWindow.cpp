@@ -13,7 +13,7 @@
 #include "game/SpriteHandle.h"
 #include "libc/stdio.h"
 
-typedef struct { char c[256]; } TextBuf;
+struct TextBuf { char c[256]; };
 
 struct clCSPartsMsgWindow;
 

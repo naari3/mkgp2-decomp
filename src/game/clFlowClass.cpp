@@ -6,6 +6,7 @@
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
+#include "game/SpriteAnimIds.h"
 #include "game/sprite/OptionalSprite.h"
 #include "game/Rumble.h"
 #include "game/types/clFlowClass.h"
@@ -41,7 +42,7 @@ clFlowClass::clFlowClass() {
     PreloadResource(RES_TITLE_CLASS_GP);
     PreloadResource(RES_TITLE_CLASS_TA);
     PreloadResource(RES_CCSEL_TA_HINT);
-    sprites[0] = new Sprite(0xE);
+    sprites[0] = new Sprite(SPR_ANI_50CC_START);
     if (g_gameMode == GAMEMODE_VS) {
         sprites[0]->SetPos(148.0f, 230.0f);
     } else {
@@ -67,7 +68,7 @@ clFlowClass::clFlowClass() {
     startY = 0.0f;
     fading = 0;
     if (g_gameMode != GAMEMODE_VS) {
-        extra = new Sprite(0x47);
+        extra = new Sprite(SPR_ANI_GREEN_PLATE01_START);
         count = 4;
     } else {
         extra = 0;
@@ -206,7 +207,7 @@ int clFlowClass::Update() {
     switch (state) {
     case STATE_INTRO: {
         if (!sprites[1] && elapsed > 3.0f) {
-            sprites[1] = new Sprite(4);
+            sprites[1] = new Sprite(SPR_ANI_100CC_START);
             if (g_gameMode == GAMEMODE_VS) {
                 sprites[1]->SetPos(320.0f, 230.0f);
             } else {
@@ -214,7 +215,7 @@ int clFlowClass::Update() {
             }
         }
         if (!sprites[2] && elapsed > 5.0f) {
-            sprites[2] = new Sprite(9);
+            sprites[2] = new Sprite(SPR_ANI_150CC_START);
             if (g_gameMode == GAMEMODE_VS) {
                 sprites[2]->SetPos(491.0f, 230.0f);
             } else {
@@ -223,7 +224,7 @@ int clFlowClass::Update() {
         }
         if (g_gameMode != GAMEMODE_VS && !indicatorStarted && elapsed > 10.0f) {
             indicatorStarted = 1;
-            indicator = new Sprite(0x14, 1, 314.0f, 360.0f);
+            indicator = new Sprite(SPR_ANI_CANSEL_BUTTON, 1, 314.0f, 360.0f);
         }
         for (int i = 0; i < 3; ++i) {
             AnimIds anims = { { 333, 2, 332 } };
@@ -242,8 +243,8 @@ int clFlowClass::Update() {
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
             FlowTimer_Set(timeLeft);
-            left = new Sprite(0x9C, 1, 233.0f, 240.0f);
-            right = new Sprite(0x9C, 1, 405.0f, 240.0f);
+            left = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 233.0f, 240.0f);
+            right = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 405.0f, 240.0f);
             SetRumbleOutput(0, 1);
             if (g_gameMode != GAMEMODE_VS) {
                 SetRumbleOutput(1, 1);

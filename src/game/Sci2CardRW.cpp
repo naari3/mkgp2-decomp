@@ -49,11 +49,11 @@ unsigned char CardSave_Tick_CaptureAndStart(void);
 unsigned char CardSave_Tick_PollDispenseResult(void);
 
 /* The card face layout: one format string and its printer line per row. */
-typedef struct ScoreCardFaceFormat {
+struct ScoreCardFaceFormat {
     const char *format;
     unsigned char line;
     unsigned char reserved[3];
-} ScoreCardFaceFormat;
+};
 static const ScoreCardFaceFormat sScoreCardFaceFormats[10] = {
     { "  \x11%-11s\x14", 0 },
     { "             %s %s", 0 },

@@ -37,13 +37,13 @@ enum DKBirdState {
     DKBIRD_LANDED = 2
 };
 
-typedef struct DKBirdMarker {
+struct DKBirdMarker {
     int state; /* DKBirdState */
     float t;
     float frame;
     Vec pos;
     float rotY;
-} DKBirdMarker;
+};
 
 static const char *sModelName = "DKA_bbird.dat";
 static const MarkerPath sPaths[3] = {
