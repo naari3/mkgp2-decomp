@@ -92,6 +92,18 @@ inline void LakituStart::HideCountdown() {
     }
 }
 
+/* The release frame is reached: the race starts; a linked host tells the other
+ * cabinet, otherwise the start sound plays. */
+inline void LakituStart::ReleaseKarts() {
+    released = 1.0f;
+    SetRaceStartFlag(1);
+    if (SyncSlot_GetHostSend()) {
+        SyncSlot_GetHostSend()->choice.bytes.phase = LINKPHASE_RACE;
+    } else {
+        RaceSound_StartRace();
+    }
+}
+
 /* Lakitu's countdown, 1 while it runs: after the hold frames he flies in
  * front of the camera facing it; past the release frame the race starts
  * (or the host sends phase 3); frames 120 / 180 / 240 / 300 light the 3, 2,
@@ -133,13 +145,7 @@ unsigned char LakituStart::UpdateCountdown() {
     }
     frame = model->GetAnimFrame();
     if (released == 0.0f && frame >= g_lakituStartReleaseFrame) {
-        released = 1.0f;
-        SetRaceStartFlag(1);
-        if (SyncSlot_GetHostSend()) {
-            SyncSlot_GetHostSend()->choice.bytes.phase = LINKPHASE_RACE;
-        } else {
-            RaceSound_StartRace();
-        }
+        ReleaseKarts();
     }
     if (frame < 120.0f) {
         if (phase < LAKITU_PHASE_DROP) {

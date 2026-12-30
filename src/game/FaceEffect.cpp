@@ -475,6 +475,69 @@ void clFaceEffect::Update(unsigned char draw) {
 
 void clFaceEffect::Dummy(unsigned char) {}
 
+/* The pencil mark: the pen swings in, scribbles for 120 frames, the mark
+ * fades in under it, then the pen fades out moving away. */
+inline void clFaceEffect::AnimatePen() {
+    switch (penStep) {
+    case PEN_SETUP:
+        penX = 0.0f;
+        penY = 17.0f / 15.0f;
+        penRot = -20.0f;
+        penStep = PEN_SWING_IN;
+        counter = 0;
+        penAlpha = 1.0f;
+        break;
+    case PEN_SWING_IN:
+        penRot += 7.0f;
+        penY += 0.012000021f;
+        if (penRot >= 200.0f) {
+            penRot = 200.0f;
+            penStep = PEN_SCRIBBLE;
+            counter = 0;
+            SoundMgr_Restart(SE_FACE_PEN);
+        }
+        break;
+    case PEN_SCRIBBLE:
+        penX = ((1.4f * (30.0f * LUTTrig_SinDeg(7.0f * counter)) + 320.0f) - 320.0f) / 160.0f;
+        penY -= 0.0046666465f;
+        if (++counter >= 120) {
+            penStep = PEN_FILL;
+            counter = 0;
+        }
+        break;
+    case PEN_FILL:
+        alpha += 0.1f;
+        if (alpha >= 1.0f) {
+            penAlpha = 1.0f;
+            alpha = 1.0f;
+            penStep = PEN_LEAVE;
+        }
+        break;
+    case PEN_LEAVE:
+        penAlpha -= 0.05f;
+        penRot += -2.0f;
+        penX += 3.0f / 160.0f;
+        if (penAlpha <= 0.0f) {
+            penAlpha = 0.0f;
+            state = STATE_SHOW;
+            counter = 0;
+        }
+        break;
+    }
+}
+
+/* The burst behind the mark while it glows in, scaled and faded with the glow. */
+inline void clFaceEffect::DrawGlow(ResCtrl &r) {
+    if (state == STATE_GLOW_IN) {
+        r.Clear();
+        r.resId = RES_CUTIN_POP_BURST;
+        r.Show(x + kGlowOffset[0], y + kGlowOffset[1]);
+        r.SetScale(0.4f * glow + 0.8f);
+        r.SetColor((unsigned int)(255.0f * glow) | 0xFFFFFF00);
+        r.DrawOnce(4);
+    }
+}
+
 /* The animated item effects on this cabinet's own face panel: the pencil
  * draws, the pie and pump show at once, the others glow in; then they stay
  * and fade out. */
@@ -530,52 +593,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         }
         break;
     case STATE_PEN:
-        switch (penStep) {
-        case PEN_SETUP:
-            penX = 0.0f;
-            penY = 17.0f / 15.0f;
-            penRot = -20.0f;
-            penStep = PEN_SWING_IN;
-            counter = 0;
-            penAlpha = 1.0f;
-            break;
-        case PEN_SWING_IN:
-            penRot += 7.0f;
-            penY += 0.012000021f;
-            if (penRot >= 200.0f) {
-                penRot = 200.0f;
-                penStep = PEN_SCRIBBLE;
-                counter = 0;
-                SoundMgr_Restart(SE_FACE_PEN);
-            }
-            break;
-        case PEN_SCRIBBLE:
-            penX = ((1.4f * (30.0f * LUTTrig_SinDeg(7.0f * counter)) + 320.0f) - 320.0f) / 160.0f;
-            penY -= 0.0046666465f;
-            if (++counter >= 120) {
-                penStep = PEN_FILL;
-                counter = 0;
-            }
-            break;
-        case PEN_FILL:
-            alpha += 0.1f;
-            if (alpha >= 1.0f) {
-                penAlpha = 1.0f;
-                alpha = 1.0f;
-                penStep = PEN_LEAVE;
-            }
-            break;
-        case PEN_LEAVE:
-            penAlpha -= 0.05f;
-            penRot += -2.0f;
-            penX += 3.0f / 160.0f;
-            if (penAlpha <= 0.0f) {
-                penAlpha = 0.0f;
-                state = STATE_SHOW;
-                counter = 0;
-            }
-            break;
-        }
+        AnimatePen();
         break;
     case STATE_SHOW:
         if (++counter == 600) {
@@ -602,14 +620,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     }
     if (draw) {
         ResCtrl r;
-        if (state == STATE_GLOW_IN) {
-            r.Clear();
-            r.resId = RES_CUTIN_POP_BURST;
-            r.Show(x + kGlowOffset[0], y + kGlowOffset[1]);
-            r.SetScale(0.4f * glow + 0.8f);
-            r.SetColor((unsigned int)(255.0f * glow) | 0xFFFFFF00);
-            r.DrawOnce(4);
-        }
+        DrawGlow(r);
         if (state == STATE_PEN) {
             Mtx m, s;
             PSMTXIdentity(m);

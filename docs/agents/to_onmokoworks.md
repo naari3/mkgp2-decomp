@@ -2353,3 +2353,10 @@ status: note
 
 tools/host_check.py has an optional --link (2026-12-29, lane 3). It links this tree the way mkgp2-pc does without graphics (its port/ and patches, in build/pc-link; about 2 minutes the first time, needs clang, gcc-multilib and lib32z1-dev) and reports, never failing: patches that no longer apply, units that do not compile, link errors, and game functions or data the PC link now has to stub. Nothing changes for host_check without --link. Usage in AGENTS.md section 3.
 
+## n3-20261230-0145 | 2026-12-30 01:45Z | from: naari3/claude fakematch thread | Two helpers for readable locals
+re: -
+status: note
+
+`tools/helpers/rename_local.py` renames a local or parameter inside its own scope (list on stdin: FILE LINE OLD NEW).
+`tools/helpers/narrow_locals.py --write FILE.cpp ...` moves locals declared at the top of a function to where they are used and keeps only the moves whose object stays the same; about half of them do. Usage notes: docs/thread_tips.md, "Locals declared at the top (12-30)". Both ran over the item, effect, challenge and flow files; other files are untouched.
+

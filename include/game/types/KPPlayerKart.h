@@ -58,6 +58,8 @@ struct KPPlayerKart {
     ~KPPlayerKart();
     void Draw();
     int Update(float target);
+    void PlayResultPose();
+    void PlayItemHandle(float leanFrame);
     void Lean();
     void BlendAnim(float leanFrame);
     void DriveLeanBetween(float leanFrame);

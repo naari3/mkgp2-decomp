@@ -32,13 +32,13 @@ inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
 inline ItemSelectChildEffect::ItemSelectChildEffect()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter) {
     fade->Set(1.0f, 1.0f, 1);
-    ResCtrl rc;
-    rc.Clear();
-    rc.resId = RES_CP_ITEM_SHINE_1;
-    handles[0] = rc.CreateHandle(3);
+    ResCtrl sheet;
+    sheet.Clear();
+    sheet.resId = RES_CP_ITEM_SHINE_1;
+    handles[0] = sheet.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[0], 0);
-    rc.resId = RES_CP_ITEM_SHINE_2;
-    handles[1] = rc.CreateHandle(3);
+    sheet.resId = RES_CP_ITEM_SHINE_2;
+    handles[1] = sheet.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 
@@ -51,13 +51,13 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     fade->Set(0.0f, 0.0f, 1);
     alpha->Set(0, 0, 1);
     pulse->Set(0, 255, 5);
-    ResCtrl rc;
-    rc.Clear();
-    rc.resId = RES_ITEM_LOCK_X;
-    handles[0] = rc.CreateHandle(3);
+    ResCtrl sheet;
+    sheet.Clear();
+    sheet.resId = RES_ITEM_LOCK_X;
+    handles[0] = sheet.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[0], 0);
-    rc.mode = RESCTRL_TEV_TINT;
-    handles[1] = rc.CreateHandle(3);
+    sheet.mode = RESCTRL_TEV_TINT;
+    handles[1] = sheet.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 
@@ -83,10 +83,10 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     fade = new clFloatCounter;
     item = new ItemAliasSprite(1, 3);
     effect = new ItemSelectChildEffect;
-    ResCtrl rc;
-    rc.Clear();
-    rc.resId = RES_CP_ITEM_FRAME;
-    handle = rc.CreateHandle(3);
+    ResCtrl sheet;
+    sheet.Clear();
+    sheet.resId = RES_CP_ITEM_FRAME;
+    handle = sheet.CreateHandle(3);
     SpriteHandle_Hide(handle);
     overlay = new ItemSelectChildOverlay;
     place = g_gameMode;
@@ -142,6 +142,13 @@ inline void ItemSelectChildSprite::TickGlow() {
     }
 }
 
+/* One frame of a slide or a pop: the counter's value goes to `out`. */
+static inline unsigned char StepTo(std::auto_ptr<clFloatCounter> &slide, float &out) {
+    out = slide->Value();
+    slide->Step();
+    return slide->Done();
+}
+
 /* The held-item frame: slides in during the countdown, pops at "GO", slides
  * out at the end of the race. A new item blinks three times (25-frame
  * phases, darker for the first 5 frames of each); the roulette dims the
@@ -155,9 +162,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
         }
         break;
     case STATE_SLIDE_IN:
-        y = slide->Value();
-        slide->Step();
-        if (slide->Done()) {
+        if (StepTo(slide, y)) {
             state = STATE_READY;
             y = 0.0f;
         }
@@ -169,18 +174,14 @@ void ItemSelectChildSprite::Update(unsigned char active) {
         }
         break;
     case STATE_POP_GROW:
-        scale = slide->Value();
-        slide->Step();
-        if (slide->Done()) {
+        if (StepTo(slide, scale)) {
             state = STATE_POP_SHRINK;
             slide->Set(1.2f, 1.0f, 4);
             scale = 1.2f;
         }
         break;
     case STATE_POP_SHRINK:
-        scale = slide->Value();
-        slide->Step();
-        if (slide->Done()) {
+        if (StepTo(slide, scale)) {
             state = STATE_SHOWN;
             scale = 1.0f;
         }
@@ -192,9 +193,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
         }
         break;
     case STATE_SLIDE_OUT:
-        y = slide->Value();
-        slide->Step();
-        if (slide->Done()) {
+        if (StepTo(slide, y)) {
             state = STATE_HIDDEN;
             y = 220.0f;
         }
@@ -361,7 +360,7 @@ inline void ItemSelectChildSprite::GetPosition(int part, float x, float y, float
  * child's position (the place's origin plus its offsets), all at the same
  * scale, and shows them when active. */
 void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
-    ResCtrl rc;
+    ResCtrl sheet;
     float scale;
     float x;
     float y = baseY - this->y;

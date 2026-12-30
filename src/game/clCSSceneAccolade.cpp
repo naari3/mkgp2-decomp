@@ -649,7 +649,6 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     int item = this->item;
     ItemClassColor *col = ItemClass_GetColor(Item_GetTier(item));
     TextManager tm;
-    unsigned short *name;
 
     TextRenderer *ctx = TextRenderer::GetInstance();
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER);
@@ -683,7 +682,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     }
     Draw2D_SpriteScaledAlpha(0, 320.0f, 334.0f, 1.25f, 1.0f, alpha, RES_AWARD_LINE);
     RankSlot *slot = RankSlot_GetByIndex(0);
-    name = slot->name;
+    unsigned short *name = slot->name;
     if (name[0] != 0) {
         tm.Init();
         if (!isEnglishVersion()) {

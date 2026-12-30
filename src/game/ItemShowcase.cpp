@@ -97,8 +97,8 @@ ItemShowcase::ItemShowcase(int t) {
         pair = new PairHolder(7, 320.0f, 150.0f, 0.028f);
         pair->SetAlpha(alpha);
     } else {
-        stCSItemData *xf = Item_GetDisplayXform(itemId);
-        Item_ShowModel(model, itemId, xf, 320.0f, 150.0f, 0.028f);
+        stCSItemData *xform = Item_GetDisplayXform(itemId);
+        Item_ShowModel(model, itemId, xform, 320.0f, 150.0f, 0.028f);
         if (itemId == ITEM_TRIPLE_TERESA) {
             model->SetColor(1.3f, 1.3f, 1.3f, alpha);
         } else {

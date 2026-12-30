@@ -37,7 +37,6 @@ clItemboxCheck *clItemboxCheck_Get(void) {
  * units (on X and Z) of one already kept, up to 20, with y set to 0. */
 clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
     Vec points[20];
-    Vec delta;
     int j, n;
     count = 0;
     pts = 0;
@@ -48,6 +47,7 @@ clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
     n = 0;
     while (!cur->IsEnd()) {
         for (j = 0; j < n; ++j) {
+            Vec delta;
             float dx = points[j].x - cur->x;
             float dz = points[j].z - cur->z;
             delta.y = 0.0f;
@@ -90,11 +90,11 @@ clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
 /* The position is read inside the loop: through a pointer to const the
  * compiler moves the two reads and the two constants in front of it. */
 int clItemboxCheck::FindWithinRadiusXZ(const Vec *pos) {
-    Vec d;
     if (count == 0) {
         return -1;
     }
     for (int i = 0; i < count; i++) {
+        Vec d;
         d.x = pos->x - pts[i].x;
         d.y = 0.0f;
         d.z = pos->z - pts[i].z;

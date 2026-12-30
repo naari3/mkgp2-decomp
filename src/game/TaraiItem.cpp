@@ -44,130 +44,130 @@
  * pushed, it circles the pusher. */
 
 /* Defined below. */
-static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state);
-void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state);
-void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state);
+static void TaraiItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+void Item_Tarai_DropOnKart(ItemObject *self, ItemWorkCommon *work);
+void Item_Tarai_Active(ItemObject *self, ItemWorkCommon *work);
 
 /* The tub's end: it falls and tips over (unless it timed out, then it
  * stays put), following the ground's height, its scale easing to 3,
  * and after 10 frames fades out. */
-static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
+static void TaraiItem_FallAndFade(ItemObject *self, ItemWorkCommon *work)
 {
-    switch (item->step) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
         {
-            ItemObject_GetGroundTypeAt(item->position, &state->groundY);
+            ItemObject_GetGroundTypeAt(self->position, &work->groundY);
         }
-        if (item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
-        else state->timers[0] = 0;
-        if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
-        item->step++;
+        if (self->mode != ITEM_REACT_TIMEOUT) work->timers[0] = 10;
+        else work->timers[0] = 0;
+        if (self->mode == ITEM_REACT_TIMEOUT) self->velocity.y = 0.0f;
+        self->step++;
     case ITEM_STEP_RUN:
     default:
         break;
     }
-    if (state->timers[0] == 0) {
-        if (item->FadeStep(0.05f)) {
-            item->Finish();
+    if (work->timers[0] == 0) {
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
-    item->FallUnlessTimeout(-0.1f);
+    self->FallUnlessTimeout(-0.1f);
     float height;
-    if (ItemObject_GetGroundTypeAt(item->position, &height)) {
-        item->RideGround(height, state->groundY);
+    if (ItemObject_GetGroundTypeAt(self->position, &height)) {
+        self->RideGround(height, work->groundY);
     }
-    if (item->mode != ITEM_REACT_TIMEOUT) Angle_TurnBy(item->rotation.x, 3.0f);
-    item->EaseScale(3.0f);
+    if (self->mode != ITEM_REACT_TIMEOUT) Angle_TurnBy(self->rotation.x, 3.0f);
+    self->EaseScale(3.0f);
 }
 
 /* The tub's (and gold tub's) frame: TickActive while it is active; on a
  * kart it drops onto it, pushed it orbits back, anything else makes it
  * fall and fade. */
-void Item_Tick_Tarai(ItemObject *item)
+void Item_Tick_Tarai(ItemObject *self)
 {
-    ItemWorkCommon *state = &item->common;
-    switch (item->state) {
+    ItemWorkCommon *work = &self->common;
+    switch (self->state) {
     case ITEM_STATE_SPAWN:
-        if (item->kind == ITEM_TARAI) item->sprite.Init(ITEMMODEL_IT_B_03_TARAI);
-        else item->sprite.Init(ITEMMODEL_IT_B_05_GOLD_TARAI);
-        item->StartActiveWithPriority(ITEMPRI_MEDIUM);
+        if (self->kind == ITEM_TARAI) self->sprite.Init(ITEMMODEL_IT_B_03_TARAI);
+        else self->sprite.Init(ITEMMODEL_IT_B_05_GOLD_TARAI);
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
-        Item_Tarai_Active(item, state);
+        Item_Tarai_Active(self, work);
         break;
     case ITEM_STATE_REACT:
-        switch (item->mode) {
+        switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item_Tarai_DropOnKart(item, state);
+            Item_Tarai_DropOnKart(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            TaraiItem_FallAndFade(item, state);
+            TaraiItem_FallAndFade(self, work);
             break;
         case ITEM_REACT_PUSHED:
-            TaraiItem_OrbitBack(item, state);
+            TaraiItem_OrbitBack(self, work);
             break;
         case ITEM_REACT_WALL:
-            TaraiItem_FallAndFade(item, state);
+            TaraiItem_FallAndFade(self, work);
             break;
         case ITEM_REACT_FELL:
-            TaraiItem_FallAndFade(item, state);
+            TaraiItem_FallAndFade(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
-            TaraiItem_FallAndFade(item, state);
+            TaraiItem_FallAndFade(self, work);
             break;
         }
         break;
     case ITEM_STATE_DONE:
-        item->Dispose();
+        self->Dispose();
         return;
     }
-    item->Move();
-    item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    Timers_Tick(state->timers);
+    self->Move();
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    Timers_Tick(work->timers);
 }
 
 /* Held at the hand until used (with variant set it skips the hand and
  * starts running); thrown, it homes in on karts for 300 frames
  * (17 at 50cc, else 22) and reacts to a kart hit, an item, a push, a wall,
  * falling off the course or the time-out. */
-void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
+void Item_Tarai_Active(ItemObject *self, ItemWorkCommon *work)
 {
     Vec bind;
     Vec wall;
-    switch (item->step) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (item->variant != ITEMORIGIN_HAND) {
+        if (self->variant != ITEMORIGIN_HAND) {
             float speed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
-            Item_BendVelocityByGroundProbe(&item->velocity, item->position, item->rotation.y,
+            Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y,
                 speed, 0.0f);
-            KartDriver_TransformWorldToLocalY0(&item->position, item->position, state->driver);
-            item->scale = 3.0f;
-            item->sprite.alpha = 1.0f;
-            item->sprite.animated = 1;
-            item->SetStep(ITEM_STEP_THROWN);
+            KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
+            self->scale = 3.0f;
+            self->sprite.alpha = 1.0f;
+            self->sprite.animated = 1;
+            self->SetStep(ITEM_STEP_THROWN);
             break;
         }
-        item->NextStep();
+        self->NextStep();
     case ITEM_STEP_HELD:
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            item->ShowFadingIn();
-            item->subStep++;
+            self->ShowFadingIn();
+            self->subStep++;
         case ITEM_STEP_RUN: {
-            item->HideInFirstPerson(state->driver);
+            self->HideInFirstPerson(work->driver);
             Vec bind = { 0.0f, 0.0f, -0.8f };
-            bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
+            bind.x = 1.8f + work->driver->GetVfxBindHeightOffset();
             Vec rotation = { DEG_TO_RAD(110.0f), 0.0f, 0.0f };
-            item->HoldInHandEuler(bind, rotation, ITEMHOLD_FADE_IN, 3.0f);
-            switch (state->launch) {
+            self->HoldInHandEuler(bind, rotation, ITEMHOLD_FADE_IN, 3.0f);
+            switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
-                item->Throw(&state->launch, 5.0f, 0.0f, &state->anchor);
+                self->Throw(&work->launch, 5.0f, 0.0f, &work->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                item->Discard(&state->launch);
+                self->Discard(&work->launch);
                 break;
             default:
-                state->driver->GetJointTranslation(KARTJOINT_HAND, &state->anchor);
+                work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
                 break;
             }
             break;
@@ -175,59 +175,59 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
         }
         break;
     case ITEM_STEP_THROWN: {
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            item->hitState = ITEMHIT_ACTIVE;
-            item->sprite.castShadow = 1;
-            ItemObject_GetGroundTypeAt(item->position, &state->groundY);
-            state->groundY = item->position.y - state->groundY;
-            state->timers[0] = 300;
-            state->lift = 0.0f;
-            item->NextSubStep();
+            self->hitState = ITEMHIT_ACTIVE;
+            self->sprite.castShadow = 1;
+            ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+            work->groundY = self->position.y - work->groundY;
+            work->timers[0] = 300;
+            work->lift = 0.0f;
+            self->NextSubStep();
         case ITEM_STEP_RUN:
         default:
             break;
         }
-        item->HomingScanAndSteer(0, 0);
-        item->RunOn();
-        Angle_TurnBy(item->rotation.y, 20.0f);
-        Angle_TurnBy(state->lift, 30.0f);
-        item->rotation.x = DEG_TO_RAD(15.0f) * sinf(state->lift);
-        item->EaseScale(3.0f);
-        state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
-            Vec3_ToYaw(&item->velocity), DEG_TO_RAD(45.0f), 30.0f);
-        if (state->target != 0) {
-            item->hitState = ITEMHIT_OFF;
-            item->React(ITEM_REACT_HIT_KART);
+        self->HomingScanAndSteer(0, 0);
+        self->RunOn();
+        Angle_TurnBy(self->rotation.y, 20.0f);
+        Angle_TurnBy(work->lift, 30.0f);
+        self->rotation.x = DEG_TO_RAD(15.0f) * sinf(work->lift);
+        self->EaseScale(3.0f);
+        work->target = FindNearestDriverWithinConeAndRadius(self->position, work->driver, 0,
+            Vec3_ToYaw(&self->velocity), DEG_TO_RAD(45.0f), 30.0f);
+        if (work->target != 0) {
+            self->hitState = ITEMHIT_OFF;
+            self->React(ITEM_REACT_HIT_KART);
             break;
         }
-        if (item->hitState == ITEMHIT_HIT) {
-            item->hitState = ITEMHIT_OFF;
-            if (item->hitSource == ITEMHIT_SRC_ITEM) {
-                SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, item->position);
-                item->KnockUp(0.1f);
-                item->React(ITEM_REACT_ITEM_HIT);
+        if (self->hitState == ITEMHIT_HIT) {
+            self->hitState = ITEMHIT_OFF;
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
+                SoundMgr_PlaySE_Positional(SE_TARAI_KNOCKED, self->position);
+                self->KnockUp(0.1f);
+                self->React(ITEM_REACT_ITEM_HIT);
             } else {
-                item->React(ITEM_REACT_PUSHED);
+                self->React(ITEM_REACT_PUSHED);
             }
             break;
         }
         Vec wall;
-        if (item->CheckWallCollision(&wall)) {
-            item->hitState = ITEMHIT_OFF;
-            Item_BounceOffWall(0.2f, 2.0f, item, wall, SE_TARAI_KNOCKED, HITFX_MEDIUM);
-            Angle_TurnBy(item->rotation.x, 10.0f);
-            item->React(ITEM_REACT_WALL);
+        if (self->CheckWallCollision(&wall)) {
+            self->hitState = ITEMHIT_OFF;
+            Item_BounceOffWall(0.2f, 2.0f, self, wall, SE_TARAI_KNOCKED, HITFX_MEDIUM);
+            Angle_TurnBy(self->rotation.x, 10.0f);
+            self->React(ITEM_REACT_WALL);
             break;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->groundY)) {
-            item->hitState = ITEMHIT_OFF;
-            item->React(ITEM_REACT_FELL);
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY)) {
+            self->hitState = ITEMHIT_OFF;
+            self->React(ITEM_REACT_FELL);
             break;
         }
-        if (state->timers[0] == 0) {
-            item->hitState = ITEMHIT_OFF;
-            item->React(ITEM_REACT_TIMEOUT);
+        if (work->timers[0] == 0) {
+            self->hitState = ITEMHIT_OFF;
+            self->React(ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -246,35 +246,35 @@ enum TaraiDropSubStep {
 };
 
 /* Enter the retreat phase with the requested number of remaining drops. */
-static void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
+static void TaraiItem_BeginRetreat(ItemObject *self, ItemWorkCommon *work, unsigned char count)
 {
-    item->SetStep(TARAI_RETREAT);
-    state->count = count;
+    self->SetStep(TARAI_RETREAT);
+    work->count = count;
 }
 
-static inline void SpawnRing(ItemObject *item, ItemWorkCommon *state)
+static inline void SpawnRing(ItemObject *self, ItemWorkCommon *work)
 {
     DrawEffect *fx = DrawEffect_SpawnDirect(Effect_BombRing_Update);
     if (fx != 0) {
-        Vec3_Copy(&fx->pos, &item->position);
-        fx->scale = item->scale;
-        fx->work.driver = state->target;
+        Vec3_Copy(&fx->pos, &self->position);
+        fx->scale = self->scale;
+        fx->work.driver = work->target;
     }
 }
 
 /* Held back by a barrier: pulled in, then gone. */
-static inline void TickTether(ItemObject *item, ItemWorkCommon *state) {
-    switch (item->subStep) {
+static inline void TickTether(ItemObject *self, ItemWorkCommon *work) {
+    switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        item->StopNoShadow();
-        state->t = 0.0f;
-        state->lift = item->scale;
-        item->subStep++;
+        self->StopNoShadow();
+        work->t = 0.0f;
+        work->lift = self->scale;
+        self->subStep++;
     case ITEM_STEP_RUN:
     default:
         break;
     }
-    item->PullBackThenFinish(&state->t, state->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullBackThenFinish(&work->t, work->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* On the kart it hit: wobbles over the driver's head for 20 frames and
@@ -282,115 +282,115 @@ static inline void TickTether(ItemObject *item, ItemWorkCommon *state) {
  * ring effect on a hit). The tarai drops once, the gold tarai three times,
  * unless one misses (ITEMCOLL_NO_HIT); then it falls off the kart and
  * fades. ITEMCOLL_HELD shrinks it into the kart instead. */
-void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
+void Item_Tarai_DropOnKart(ItemObject *self, ItemWorkCommon *work)
 {
     Vec root, joint;
-    state->target->GetRootPosition(&root);
-    item->HideInFirstPerson(state->target);
-    switch (item->step) {
+    work->target->GetRootPosition(&root);
+    self->HideInFirstPerson(work->target);
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        item->Stop();
-        if (item->kind == ITEM_TARAI) state->count = 1;
-        else state->count = 3;
-        item->NextStep();
+        self->Stop();
+        if (self->kind == ITEM_TARAI) work->count = 1;
+        else work->count = 3;
+        self->NextStep();
     case ITEM_STEP_RUN:
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            state->timers[0] = 20;
-            state->t = 0.0f;
-            state->lift = 11.0f;
-            state->gravity = 0.0f;
-            state->wobble = 0.0f;
-            item->subStep++;
+            work->timers[0] = 20;
+            work->t = 0.0f;
+            work->lift = 11.0f;
+            work->gravity = 0.0f;
+            work->wobble = 0.0f;
+            self->subStep++;
         case TARAI_WOBBLE:
-            Angle_TurnBy(item->rotation.y, 20.0f);
-            Angle_TurnBy(state->wobble, 30.0f);
-            item->rotation.x = DEG_TO_RAD(15.0f) * sinf(state->wobble);
-            if (state->timers[0] == 0) item->subStep++;
+            Angle_TurnBy(self->rotation.y, 20.0f);
+            Angle_TurnBy(work->wobble, 30.0f);
+            self->rotation.x = DEG_TO_RAD(15.0f) * sinf(work->wobble);
+            if (work->timers[0] == 0) self->subStep++;
             break;
         case TARAI_DROP:
-            item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, 0.0f, DEG_TO_RAD(5.0f));
-            state->gravity += -0.1f;
+            self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, DEG_TO_RAD(5.0f));
+            work->gravity += -0.1f;
             break;
         }
-        state->lift += state->gravity;
-        if (state->lift <= 0.0f) state->lift = 0.0f;
+        work->lift += work->gravity;
+        if (work->lift <= 0.0f) work->lift = 0.0f;
         {
             /* How far above the head joint it rides, by character. */
             float heights[11] = {
                 2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
             };
-            state->target->GetJointTranslation(KARTJOINT_HEAD, &joint);
-            joint.y += state->lift + heights[state->target->GetCharaIndex()];
+            work->target->GetJointTranslation(KARTJOINT_HEAD, &joint);
+            joint.y += work->lift + heights[work->target->GetCharaIndex()];
         }
-        Float_StepUp(&state->t, 0.2f, 1.0f);
-        Vec3_Lerp(&item->position, joint, item->position, state->t);
-        if (state->lift <= 0.0f) {
-            int effect = state->target->GetItemCollision();
-            item->ApplyEffectToTarget(state->target, effect);
+        Float_StepUp(&work->t, 0.2f, 1.0f);
+        Vec3_Lerp(&self->position, joint, self->position, work->t);
+        if (work->lift <= 0.0f) {
+            int effect = work->target->GetItemCollision();
+            self->ApplyEffectToTarget(work->target, effect);
             switch (effect) {
             case ITEMCOLL_HIT:
-                RaceVoice_OnItemHitKart(state->driver, state->target, ItemAlias_HitRemapLookup(item->kind));
-                item->DispatchHit(0, &item->position, state->target);
-                SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
-                SpawnRing(item, state);
+                RaceVoice_OnItemHitKart(work->driver, work->target, ItemAlias_HitRemapLookup(self->kind));
+                self->DispatchHit(0, &self->position, work->target);
+                SoundMgr_PlaySE_Positional(SE_TARAI_HIT, self->position);
+                SpawnRing(self, work);
                 break;
             case ITEMCOLL_BLOCKED:
-                RaceVoice_OnItemBlocked(state->driver, state->target);
+                RaceVoice_OnItemBlocked(work->driver, work->target);
             case ITEMCOLL_DEFLECTED:
-                if (effect == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(state->driver, state->target);
-                SoundMgr_PlaySE_Positional(SE_TARAI_HIT, item->position);
+                if (effect == ITEMCOLL_DEFLECTED) RaceVoice_OnItemDeflected(work->driver, work->target);
+                SoundMgr_PlaySE_Positional(SE_TARAI_HIT, self->position);
                 break;
             case ITEMCOLL_HELD:
-                RaceVoice_OnItemHeld(state->driver, state->target);
-                item->SetStep(TARAI_TETHER);
+                RaceVoice_OnItemHeld(work->driver, work->target);
+                self->SetStep(TARAI_TETHER);
                 return;
             case ITEMCOLL_NO_HIT:
-                TaraiItem_BeginRetreat(item, state, 1);
-                state->vy = state->gravity;
-                Vec3_Subtract_DestFirst(&state->anchor, &item->position, &root);
+                TaraiItem_BeginRetreat(self, work, 1);
+                work->vy = work->gravity;
+                Vec3_Subtract_DestFirst(&work->anchor, &self->position, &root);
                 return;
             }
-            if (state->count != 0) state->count--;
-            if (state->count != 0) item->subStep = 0;
+            if (work->count != 0) work->count--;
+            if (work->count != 0) self->subStep = 0;
             else {
-                TaraiItem_BeginRetreat(item, state, 0);
-                Vec3_Subtract_DestFirst(&state->anchor, &item->position, &root);
+                TaraiItem_BeginRetreat(self, work, 0);
+                Vec3_Subtract_DestFirst(&work->anchor, &self->position, &root);
                 return;
             }
         }
-        item->EaseScale(3.0f * state->target->GetItemSizeFactor());
+        self->EaseScale(3.0f * work->target->GetItemSizeFactor());
         break;
     case TARAI_RETREAT:
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            if (state->count == 0) state->vy = 2.0f;
-            Angle_TurnBy(item->rotation.x, 10.0f);
-            state->timers[0] = 10;
-            item->subStep++;
+            if (work->count == 0) work->vy = 2.0f;
+            Angle_TurnBy(self->rotation.x, 10.0f);
+            work->timers[0] = 10;
+            self->subStep++;
         case ITEM_STEP_RUN:
         default:
             break;
         }
-        if (state->timers[0] == 0) {
-            if (item->FadeStep(0.05f)) {
-                item->Finish();
+        if (work->timers[0] == 0) {
+            if (self->FadeStep(0.05f)) {
+                self->Finish();
                 return;
             }
         }
-        state->vy += -0.1f;
-        state->anchor.y += state->vy;
-        Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
-        Angle_TurnBy(item->rotation.x, 3.0f);
-        item->EaseScale(3.0f * state->target->GetItemSizeFactor());
+        work->vy += -0.1f;
+        work->anchor.y += work->vy;
+        Vec3_Add_DestFirst(&self->position, &root, &work->anchor);
+        Angle_TurnBy(self->rotation.x, 3.0f);
+        self->EaseScale(3.0f * work->target->GetItemSizeFactor());
         break;
     case TARAI_TETHER:
-        TickTether(item, state);
+        TickTether(self, work);
         break;
     }
 }
 
-static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
+static void TaraiItem_OrbitBack(ItemObject *self, ItemWorkCommon *work)
 {
-    item->OrbitHitter(&state->anchor, &state->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitHitter(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

@@ -326,8 +326,6 @@ unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
 
 /* Nearest live NokoNoko (state < 4) to a point. */
 unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
-    float bestDist;
-    Vec diff;
 
     if (pos == 0 || out == 0) {
         return 0;
@@ -335,6 +333,8 @@ unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     NokoNoko *best = 0;
     for (NokoNoko *n = g_nokonokoHead; n != 0; n = n->next) {
         if (n->state < NOKO_KNOCKED) {
+            Vec diff;
+            float bestDist;
             PSVECSubtract(pos, &n->pos, &diff);
             if (best == 0) {
                 best = n;
@@ -469,7 +469,6 @@ inline void NokoNoko::TurnBackFrom(Vec &d, Vec &fwd) {
 void NokoNoko::Update() {
     Vec d;
     Vec fwd;
-    Vec normal;
     float h;
     int i;
 
@@ -557,6 +556,7 @@ void NokoNoko::Update() {
     to[3].z = pos.z - 8.5f;
     unsigned char hitWall = 0;
     for (i = 0; i < 4; i++) {
+        Vec normal;
         if (Terrain_RaycastWall(&from[i], &to[i], &fwd, &normal)) {
             PSVECSubtract(&fwd, &to[i], &d);
             d.y = 0.0f;

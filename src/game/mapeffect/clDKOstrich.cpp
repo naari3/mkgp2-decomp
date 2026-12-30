@@ -155,8 +155,8 @@ void clDKOstrich::Update() {
 /* Draws each ostrich still on the course and in view at its frame,
  * place and heading. */
 void clDKOstrich::Draw() {
-    Vec view;
     for (int i = 0; i < 2; ++i) {
+        Vec view;
         if (birds[i].state != Ostrich::STATE_GONE && Cull_SphereVisibleEx(&birds[i].pos, &view, 30.0f)) {
             HSD_JObjReqAnimAll(birds[i].joint, birds[i].frame);
             HSD_JObjAnimAll(birds[i].joint);

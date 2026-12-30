@@ -26,6 +26,7 @@
 #include "game/types/clCSScenePlayDemo.h"
 #include "game/RaceSoundInline.h"
 #include "game/types/RaceParams.h"
+#include "game/KeepWithin.h"
 
 static const DemoEntry demoEntries[4] = {
     {12, 7, 0, 0, 0, "playlog7_short.bin"},
@@ -105,6 +106,19 @@ static RaceParams kRaceParamsDemo[8][3][2] = {
     },
 };
 
+/* The three items of the roulette, or a fixed set. */
+static inline void AddItems() {
+    if (g_itemChoiceMode == 1) {
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2]);
+    } else {
+        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA);
+        g_itemSelects[0]->AddSlotItem(ITEM_TERESA);
+        g_itemSelects[0]->AddSlotItem(ITEM_BANANA);
+    }
+}
+
 DemoRace::DemoRace(int demo, int record) {
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
@@ -148,7 +162,7 @@ DemoRace::DemoRace(int demo, int record) {
                     int count = DVDReadPrio(&file, buffer, size, 0, 2);
                     DVDLoad_RecordOpStart(end);
                     DebugPrintf("PLAYDEMO    readsize:%d\n", count);
-                    if (count > 43200) count = 43200;
+                    KeepAtMost(count, 43200);
                     count -= (unsigned int)count % 16;
                     if (count > 0) memcpy(inputs, buffer, count);
                     OSFreeToHeap(__OSCurrHeap, buffer);
@@ -234,15 +248,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_itemSelects[0] = select;
     g_carObjects[0]->itemSelect = select;
     g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
-    if (g_itemChoiceMode == 1) {
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1]);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2]);
-    } else {
-        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA);
-        g_itemSelects[0]->AddSlotItem(ITEM_TERESA);
-        g_itemSelects[0]->AddSlotItem(ITEM_BANANA);
-    }
+    AddItems();
     g_raceEnded = 0;
     g_finalRacePosition = 6;
     Race_ResetProgress();
@@ -344,15 +350,15 @@ unsigned char DemoRace::Tick() {
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
     ai->Update();
     if (IsRaceStarted() == 1) {
-        Waypoint *a = paths->LookupCheckpointOffset(0, 0);
-        Waypoint *b = paths->LookupCheckpointOffset(0, 1);
-        Vec v = {0.0f, 0.0f, 0.0f};
-        v.x = a->x;
-        v.z = a->z;
-        Vec w = {0.0f, 0.0f, 0.0f};
-        w.x = b->x;
-        w.z = b->z;
-        if (g_carObjects[0]->GetDriver()->IsBehind(&v, &w) == 1)
+        Waypoint *start = paths->LookupCheckpointOffset(0, 0);
+        Waypoint *end = paths->LookupCheckpointOffset(0, 1);
+        Vec from = {0.0f, 0.0f, 0.0f};
+        from.x = start->x;
+        from.z = start->z;
+        Vec to = {0.0f, 0.0f, 0.0f};
+        to.x = end->x;
+        to.z = end->z;
+        if (g_carObjects[0]->GetDriver()->IsBehind(&from, &to) == 1)
             reverseFlag->SetReversing(1);
         else reverseFlag->SetReversing(0);
     }

@@ -88,6 +88,7 @@
 #include "game/SceneDrawInline.h"
 #include "game/InputMgr.h"
 #include "game/MtxTranslationInline.h"
+#include "game/KeepWithin.h"
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
@@ -128,9 +129,9 @@ inline TimerDisplay::~TimerDisplay() {
     }
 }
 
-inline JDCamera::JDCamera(clCamera *s) {
+inline JDCamera::JDCamera(clCamera *scene) {
     state = 0;
-    cobj = s;
+    cobj = scene;
     pos.x = pos.y = pos.z = t = 0.0f;
     vel.x = vel.y = vel.z = 0.0f;
 }
@@ -389,7 +390,7 @@ void JumpGauge::Update(clCarObject *car) {
         }
         if (++count >= div) {
             count = 0;
-            float h = car->GetVisual()->GetSpinAngle();
+            float before = car->GetVisual()->GetSpinAngle();
             memcpy(&mtx, car->GetTransformMatrix(), sizeof(mtx));
             car->physicsOn = 1;
             car->FrameUpdate(0);
@@ -412,7 +413,7 @@ void JumpGauge::Update(clCarObject *car) {
             delta.m[3][0] = step * (x - pos.x);
             delta.m[3][1] = step * (y - pos.y);
             delta.m[3][2] = step * (z - pos.z);
-            spin = step * (car->GetVisual()->GetSpinAngle() - h);
+            spin = step * (car->GetVisual()->GetSpinAngle() - before);
             car->GetDriver()->AddSway(lift);
             if (car->GetDriver()->ponytail != 0) {
                 car->GetDriver()->ponytail->SetAnimSpeed(step);
@@ -520,9 +521,9 @@ inline void JDCamera::UpdateJumpCamera() {
         cobj->GetInterest(&eye);
         cobj->GetEyePosition(&at);
         PSVECSubtract(&eye, &at, &d);
-        float r = 1.4f * sqrtf(Square(d.x) + Square(d.z));
-        pos.x = r * LUTTrig_SinRad(DEG_TO_RAD(90.0f)) + eye.x;
-        pos.z = r * LUTTrig_CosRad(DEG_TO_RAD(90.0f)) + eye.z;
+        float distance = 1.4f * sqrtf(Square(d.x) + Square(d.z));
+        pos.x = distance * LUTTrig_SinRad(DEG_TO_RAD(90.0f)) + eye.x;
+        pos.z = distance * LUTTrig_CosRad(DEG_TO_RAD(90.0f)) + eye.z;
         pos.y = eye.y;
         cobj->SetEyePosition(&pos);
         break;
@@ -536,10 +537,10 @@ inline void JDCamera::UpdateJumpCamera() {
     case JDCAM_LANDED:
         if (t < 90.0f) {
             save = this->pos;
-            float s = Wave();
-            this->pos.x += vel.x * s;
-            this->pos.y += vel.y * s;
-            this->pos.z += vel.z * s;
+            float wave = Wave();
+            this->pos.x += vel.x * wave;
+            this->pos.y += vel.y * wave;
+            this->pos.z += vel.z * wave;
             t += 3.0f;
             if (Terrain_RaycastWall(&save, &this->pos, &hit, &normal) == 1) {
                 this->pos = save;
@@ -555,7 +556,6 @@ inline void JDCamera::UpdateJumpCamera() {
  * panel off to the left once exiting. */
 inline void TimerDisplay::UpdateDigits() {
     if (exiting == 1) {
-
         if (slide >= 1.0f) {
             return;
         }
@@ -607,10 +607,7 @@ inline void clCGameDN::CountTimeDown() {
 }
 
 inline void clCGameDN::ShowResult() {
-
-    if (coinCount > 15) {
-        coinCount = 15;
-    }
+    KeepAtMost(coinCount, 15);
     grid->pending = coinCount - grid->next;
     SetChallengeCoins(coinCount);
     int ok = MiniGame_GetTargetDistance();
@@ -679,14 +676,14 @@ struct TransitionEffect;
 class clItemBoxManager;
 class clDrawManager;
 
-inline void LandingGrid::DrawDigit(GridCell *g) {
-    GridCell *h = g;
-    markers[0]->SetScreenPos(h->x, g->y);
-    markers[0]->SetRotationY(MTXDegToRad(h->rot));
-    markers[0]->SetAlpha(h->alpha);
+inline void LandingGrid::DrawDigit(GridCell *cells) {
+    GridCell *part = cells;
+    markers[0]->SetScreenPos(part->x, cells->y);
+    markers[0]->SetRotationY(MTXDegToRad(part->rot));
+    markers[0]->SetAlpha(part->alpha);
     markers[0]->Draw();
     for (int i = 0; i < 5; i++) {
-        GridSlot *t = &h->slots[i];
+        GridSlot *t = &part->slots[i];
         if (t->age >= 0) {
             markers[1]->SetScreenPos(t->x, t->y);
             markers[1]->SetAlpha(1.0f - (float)t->age / 10.0f);
@@ -743,12 +740,12 @@ static float WrapAngle(float a) {
 /* Whether the kart is on the far side of the goal line (along its normal). */
 inline unsigned char GoalLine::IsInFront(float (*mtx)[4]) {
     Vec pos = {0.0f, 0.0f, 0.0f};
-    Vec d;
+    Vec offset;
 
     pos.x = mtx[0][3];
     pos.z = mtx[2][3];
-    PSVECSubtract(&pos, pts, &d);
-    return PSVECDotProduct(&d, &normal) > 0.0f ? 1 : 0;
+    PSVECSubtract(&pos, pts, &offset);
+    return PSVECDotProduct(&offset, &normal) > 0.0f ? 1 : 0;
 }
 
 /* Whether the kart is past the line. */
@@ -780,20 +777,33 @@ static unsigned char InStartZone(float (*mtx)[4]) {
     return g_jumpDistanceStartZone.InRect(p);
 }
 
+/* Steers back to the course's heading, within 5 degrees. */
+static inline void SteerStraight(float heading, float &steer) {
+    if (g_reverseRoundFlag == 0) {
+        if (heading <= 175.0f) {
+            steer = -0.5f;
+        } else if (heading >= 185.0f) {
+            steer = 0.5f;
+        }
+    } else if (heading <= 355.0f && heading >= 180.0f) {
+        steer = -0.5f;
+    } else if (heading >= 5.0f) {
+        steer = 0.5f;
+    }
+}
+
 /* The kart's input: the player drives until the hop; in the air nothing; after
  * landing it is steered straight on (toward 180 degrees, or 0 on the reverse
  * course) speeding up; past the last line it rolls to a stop. An item press
  * gives a boost. Note: every goalSteer branch gives 0. */
 void clCGameDN::HandlePhysics() {
-    int buttons;
     float steer;
     float brake;
-    float accel;
-    float goalSteer;
     float (*mtx)[4];
 
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && state < STATE_HOP) {
+        float accel;
         steer = pad->GetSteering();
         brake = pad->GetBrake();
         if (g_autoAccelerate == 0) {
@@ -805,7 +815,7 @@ void clCGameDN::HandlePhysics() {
             accel = 1.0f;
         }
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
-        buttons = 0;
+    int     buttons = 0;
         if (IsRaceStarted() == 1) {
             buttons = pad->GetPressed(INPUT_ANY);
             if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && car->GetDriver()->UseItem(0, 0)) {
@@ -826,17 +836,7 @@ void clCGameDN::HandlePhysics() {
         }
         steer = 0.0f;
         float heading = WrapAngle(car->movement->yaw);
-        if (g_reverseRoundFlag == 0) {
-            if (heading <= 175.0f) {
-                steer = -0.5f;
-            } else if (heading >= 185.0f) {
-                steer = 0.5f;
-            }
-        } else if (heading <= 355.0f && heading >= 180.0f) {
-            steer = -0.5f;
-        } else if (heading >= 5.0f) {
-            steer = 0.5f;
-        }
+        SteerStraight(heading, steer);
         car->ApplyInput(steer, speed, 0.0f, 1);
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
@@ -844,7 +844,7 @@ void clCGameDN::HandlePhysics() {
             speed += 0.02f;
         }
     } else if (state == STATE_STOPPING) {
-        goalSteer = 0.0f;
+        float goalSteer = 0.0f;
         if (HasPassed(lines[2], car->GetDriver()) == 1) {
             if (g_reverseRoundFlag == 0) {
                 goalSteer = 0.0f;
@@ -882,12 +882,12 @@ void clCGameDN::HandlePhysics() {
 /* Whether the airborne kart has left the start zone or is going backward:
  * then it is not a jump. */
 inline unsigned char clCGameDN::IsLeaving() {
-    KartDriver *ro = car->GetDriver();
+    KartDriver *driver = car->GetDriver();
     GoalLine *goal = lines[0];
 
-    return InStartZone(ro->GetKartRootMtx()) == 0
+    return InStartZone(driver->GetKartRootMtx()) == 0
                ? 1
-               : (PSVECDotProduct(ro->GetVelocityPtr(), &goal->normal) < 0.0f ? 1 : 0);
+               : (PSVECDotProduct(driver->GetVelocityPtr(), &goal->normal) < 0.0f ? 1 : 0);
 }
 
 /* Starts the gauge, with the wind's sound. */
@@ -978,7 +978,7 @@ void clCGameDN::UpdateGameplay() {
         }
         break;
     case STATE_STOPPING:
-        if (0.0f == car->GetDriver()->GetVelocityMagnitude()) {
+        if (car->GetDriver()->GetVelocityMagnitude() == 0.0f) {
             jumpCam->state = JDCAM_FOLLOW;
             g_raceEnded = 1;
             reached = true;
@@ -994,8 +994,8 @@ void clCGameDN::UpdateGameplay() {
     }
 }
 
-static float DistXZ(const Vec *a, const Vec *b) {
-    return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
+static float DistXZ(const Vec *from, const Vec *to) {
+    return sqrtf((from->x - to->x) * (from->x - to->x) + (from->z - to->z) * (from->z - to->z));
 }
 
 /* Expanded in both places of UpdateGameplay that call it; the
@@ -1040,7 +1040,7 @@ void clCGameDN::PredictLanding() {
     Vec land;
     Vec root;
     Vec dir;
-    Vec tgt;
+    Vec target;
     Vec hitPos;
     Vec hitN;
     float (*m)[4];
@@ -1072,24 +1072,24 @@ void clCGameDN::PredictLanding() {
     PSVECSubtract(&land, &root, &dir);
     dir.y = 0.0f;
     PSVECNormalize(&dir, &dir);
-    tgt.x = off * dir.z + land.x;
-    tgt.z = off * dir.x + land.z;
-    tgt.y = 5.0f + land.y;
+    target.x = off * dir.z + land.x;
+    target.z = off * dir.x + land.z;
+    target.y = 5.0f + land.y;
     if (grounded == 1) {
-        tgt.z = off * -dir.x + land.z;
+        target.z = off * -dir.x + land.z;
     }
-    if (Terrain_RaycastWall(&root, &tgt, &hitPos, &hitN) == 1 ||
-        Terrain_RaycastWall(&land, &tgt, &hitPos, &hitN) == 1) {
-        tgt.x = off * -dir.z + land.x;
+    if (Terrain_RaycastWall(&root, &target, &hitPos, &hitN) == 1 ||
+        Terrain_RaycastWall(&land, &target, &hitPos, &hitN) == 1) {
+        target.x = off * -dir.z + land.x;
     }
     if (!grounded) {
-        camX = 0.1f * (land.x - tgt.x);
+        camX = 0.1f * (land.x - target.x);
         camY = 0.5f;
-        camZ = 0.1f * (land.z - tgt.z);
+        camZ = 0.1f * (land.z - target.z);
     } else {
-        camX = 0.1f * (land.x - tgt.x);
+        camX = 0.1f * (land.x - target.x);
         camY = 0.5f;
-        camZ = 0.1f * (land.z - tgt.z);
+        camZ = 0.1f * (land.z - target.z);
     }
-    jumpCam->Place(tgt, camX, camY, camZ);
+    jumpCam->Place(target, camX, camY, camZ);
 }

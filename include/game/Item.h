@@ -6,12 +6,12 @@ struct ItemObject;
 
 struct KartDriver;
 struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, struct KartDriver *exclude, int byDistance, float yaw, float cone, float radius);
-void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *item, int mode);
+void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int mode);
 struct ItemObject *ItemObject_AllocItemSetEffect(void);
-int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, struct ItemObject *item, float *height);
-int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, struct ItemObject *item, float *progress);
+int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, struct ItemObject *self, float *height);
+int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, struct ItemObject *self, float *progress);
 void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, float pitch);
-void Item_BounceOffWall(float horizontalScale, float verticalVelocity, struct ItemObject *item, Vec normal, unsigned int sound, signed char effect);
+void Item_BounceOffWall(float horizontalScale, float verticalVelocity, struct ItemObject *self, Vec normal, unsigned int sound, signed char effect);
 void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, Vec pos, Vec vel);
 void Item_ComputeBiasedTargetPos(Vec *out, Vec target, struct KartDriver *driver);
 void ItemHitRegistry_PruneStale(void);

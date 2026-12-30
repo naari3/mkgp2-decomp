@@ -66,7 +66,6 @@
 #include "game/SafeDelete.h"
 #include "game/RaceBeginInline.h"
 
-
 extern const Vec2 g_reverseStartQuad[4] = {
     {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f}
 };
@@ -86,18 +85,18 @@ struct RCQuadEdges {
     }
 };
 
-/* Whether p is inside g_reverseStartQuad seen from above. */
-static unsigned char RC_InsideStartQuad(Vec *p, const RCQuadEdges &edges) {
-    float dx = p->x - g_reverseStartQuad[1].x;
-    float dz = -(p->z - g_reverseStartQuad[1].y);
+/* Whether pos is inside g_reverseStartQuad seen from above. */
+static unsigned char RC_InsideStartQuad(Vec *pos, const RCQuadEdges &edges) {
+    float dx = pos->x - g_reverseStartQuad[1].x;
+    float dz = -(pos->z - g_reverseStartQuad[1].y);
     if (dz * edges.e[0].x + dx * edges.e[0].y > 0.0f) {
         return 0;
     }
     if (dz * edges.e[1].x + dx * edges.e[1].y > 0.0f) {
         return 0;
     }
-    dx = p->x - g_reverseStartQuad[3].x;
-    dz = -(p->z - g_reverseStartQuad[3].y);
+    dx = pos->x - g_reverseStartQuad[3].x;
+    dz = -(pos->z - g_reverseStartQuad[3].y);
     if (dz * edges.e[2].x + dx * edges.e[2].y > 0.0f) {
         return 0;
     }
@@ -142,9 +141,9 @@ clCGameWC::clCGameWC() {
 
 /* `m`, `cur`: where the kart is, `delta`: how far it moved in this frame. */
 inline void clCGameWC::CheckBanana(float (*m)[4], Vec &cur, Vec &delta) {
-    ItemObject info;
     banana->CheckCollision(m, &delta);
     if (banana->hit) {
+        ItemObject info;
         memset(&info, 0, sizeof(info));
         info.position = cur;
         info.kind = ITEM_BANANA;
@@ -169,11 +168,6 @@ int clCGameWC::Update() {
     Vec off;
     Vec delta;
     Vec cur;
-    Vec p;
-    float accel;
-    float brake;
-    float steer;
-    float a;
 
     if (started == 0) {
         started = 1;
@@ -181,15 +175,16 @@ int clCGameWC::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
+        float pedal;
         if (g_autoAccelerate == 0) {
-            a = input->GetAccelerator();
+            pedal = input->GetAccelerator();
         } else {
-            a = 0.8f;
+            pedal = 0.8f;
         }
-        accel = a;
-        brake = input->GetBrake();
-        steer = input->GetSteering();
-        if (HandleBrakeInput(Challenge_HoldsBrake(a, brake)) == 1) {
+        float accel = pedal;
+        float brake = input->GetBrake();
+    float     steer = input->GetSteering();
+        if (HandleBrakeInput(Challenge_HoldsBrake(pedal, brake)) == 1) {
             accel = 1.0f;
         }
         car->GetDriver()->GetRootPosition(&pos);
@@ -232,7 +227,8 @@ int clCGameWC::Update() {
     prevPos = cur;
     CheckBanana(m, cur, delta);
     if (finished == 0) {
-        car->GetDriver()->GetRootPosition(&p);
+               Vec p;
+ car->GetDriver()->GetRootPosition(&p);
         if (dirLine->IsPassed(&p)) {
             cleared = true;
             finished = 1;

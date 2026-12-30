@@ -125,8 +125,6 @@ clKPBubble::~clKPBubble() {
  * drops shrink by 0.1 a frame. Last, the bubble animation steps to its
  * next frame of 15. */
 void clKPBubble::Update() {
-    int spawned;
-    Vec d;
 
     if (count == 0) {
         return;
@@ -139,6 +137,7 @@ void clKPBubble::Update() {
                 it->t = 0.0f;
             }
         } else {
+            Vec d;
             if (it->t == 0.0f && splash) {
                 splash->Spawn(it->points[1].x, it->points[1].y, it->points[1].z, 5.0f);
             }
@@ -161,7 +160,7 @@ void clKPBubble::Update() {
             it->cooldown--;
         }
 
-        spawned = 0;
+        int spawned = 0;
         for (int i = 0; i < 10; i++) {
             if (it->drops[i].scale > 0.0f) {
                 Float_StepDown(&it->drops[i].scale, 0.1f, 0.0f);

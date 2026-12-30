@@ -122,7 +122,6 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
 inline void BiribiriObstacles::Update() {
     Vec nearest = { 0.0f, 0.0f, 0.0f };
     Vec camera = { 0.0f, 0.0f, 0.0f };
-    Vec d;
     float best = -1.0f;
     float dist;
 
@@ -146,13 +145,14 @@ inline void BiribiriObstacles::Update() {
         obstacles[i].center.y = 0.5f * (obstacles[i].a.y + obstacles[i].b.y) + 5.8f;
         obstacles[i].center.z = 0.5f * (obstacles[i].a.z + obstacles[i].b.z);
         if (obstacles[i].hit == 0) {
+            Vec away;
             if (best < 0.0f) {
                 nearest = obstacles[i].center;
-                PSVECSubtract(&nearest, &camera, &d);
-                best = PSVECSquareMag(&d);
+                PSVECSubtract(&nearest, &camera, &away);
+                best = PSVECSquareMag(&away);
             } else {
-                PSVECSubtract(&obstacles[i].center, &camera, &d);
-                dist = PSVECSquareMag(&d);
+                PSVECSubtract(&obstacles[i].center, &camera, &away);
+                dist = PSVECSquareMag(&away);
                 if (dist < best) {
                     best = dist;
                     nearest = obstacles[i].center;
@@ -185,19 +185,19 @@ inline BiribiriObstacles::BiribiriObstacles() {
     }
     model[6]->SetAnimLoop();
     for (unsigned int j = 0; j < BIRIBIRI_OBSTACLES; j++) {
-        Vec d;
+        Vec span;
         obstacles[j].a = g_biribiriObstacles[j].a;
         obstacles[j].b = g_biribiriObstacles[j].b;
         obstacles[j].center.x = 0.5f * (obstacles[j].a.x + obstacles[j].b.x);
         obstacles[j].center.y = 0.5f * (obstacles[j].a.y + obstacles[j].b.y) + 5.8f;
         obstacles[j].center.z = 0.5f * (obstacles[j].a.z + obstacles[j].b.z);
-        d.x = obstacles[j].b.x - obstacles[j].a.x;
-        d.y = obstacles[j].b.y - obstacles[j].a.y;
-        d.z = obstacles[j].b.z - obstacles[j].a.z;
-        PSVECNormalize(&d, &d);
-        obstacles[j].direction.x = -d.z;
-        obstacles[j].direction.y = d.y;
-        obstacles[j].direction.z = d.x;
+        span.x = obstacles[j].b.x - obstacles[j].a.x;
+        span.y = obstacles[j].b.y - obstacles[j].a.y;
+        span.z = obstacles[j].b.z - obstacles[j].a.z;
+        PSVECNormalize(&span, &span);
+        obstacles[j].direction.x = -span.z;
+        obstacles[j].direction.y = span.y;
+        obstacles[j].direction.z = span.x;
         obstacles[j].phase = 0.0f;
         obstacles[j].hit = 0;
     }
@@ -275,12 +275,12 @@ clCGamePC::~clCGamePC() {
 /* 1 when pos passes under the bar of a gate not touched yet, within 10 of
  * its line; marks that gate touched and plays its sound. */
 inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
-    Vec d;
 
     for (unsigned int i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         if (obstacles[i].hit == 0) {
-            PSVECSubtract(pos, &obstacles[i].a, &d);
-            float dot = PSVECDotProduct(&d, &obstacles[i].direction);
+            Vec offset;
+            PSVECSubtract(pos, &obstacles[i].a, &offset);
+            float dot = PSVECDotProduct(&offset, &obstacles[i].direction);
             if (dot < 10.0f && dot > (-10.0f) && pos->y < obstacles[i].center.y) {
                 obstacles[i].hit = 1;
                 SoundMgr_PlaySE(SE_ELECTRIC_GATE_HIT);

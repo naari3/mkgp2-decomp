@@ -21,6 +21,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemHitFlash.h"
 #include "game/Lerp.h"
+#include "game/types/GrowFadeCurve.h"
 
 /* The first index of the tables below: the flash's colour. */
 enum HitFlashBank { HITFLASH_GREEN, HITFLASH_RED, HITFLASH_BIO, HITFLASH_BANKS };
@@ -28,14 +29,8 @@ enum HitFlashBank { HITFLASH_GREEN, HITFLASH_RED, HITFLASH_BIO, HITFLASH_BANKS }
 /* The second: what the parts are. */
 enum HitFlashRole { HITFLASH_BURST, HITFLASH_RING, HITFLASH_SPARK, HITFLASH_ROLES };
 
-/* The three keys of a flash part: when each is reached (after keyOffset),
- * and the scale and alpha there. */
-struct HitFlashKeys {
-    float time[3];
-    float scale[3];
-    float alpha[3];
-};
-static const HitFlashKeys hitFlashKeys[5] = {
+/* The keys of the flash parts; the times count from keyOffset. */
+static const GrowFadeCurve hitFlashKeys[5] = {
     {1.0f, 5.0f, 7.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 5.0f, 8.0f, 0.5f, 1.2f, 1.2f, 1.0f, 1.0f, 0.0f},
     {1.0f, 6.0f, 10.0f, 0.3f, 0.96f, 1.5f, 1.0f, 1.0f, 0.0f},
@@ -95,8 +90,8 @@ void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
 /* One part of a hit flash: runs its scale and alpha keys (delayed by its
  * slot) for 30 frames, kept at its offset from the kart it hit. */
 void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
-    Vec parent, delta;
-    float t0, t1, s0, s1, s2, a0, a1, a2, blend;
+    Vec parent;
+    float t0, t1, s0, s1, s2, a0, a1, a2;
     if (self->work.driver) {
         self->work.driver->GetRootPosition(&parent);
     }
@@ -123,25 +118,25 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    int k = hitFlashKeyIdx[self->work.flashPart.bank][self->work.flashPart.role][self->work.flashPart.slot];
-    t0 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[0];
-    t1 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[1];
-    float t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[2];
-    s0 = hitFlashKeys[k].scale[0];
-    s1 = hitFlashKeys[k].scale[1];
-    s2 = hitFlashKeys[k].scale[2];
-    a0 = hitFlashKeys[k].alpha[0];
-    a1 = hitFlashKeys[k].alpha[1];
-    a2 = hitFlashKeys[k].alpha[2];
+    int key = hitFlashKeyIdx[self->work.flashPart.bank][self->work.flashPart.role][self->work.flashPart.slot];
+    t0 = self->work.hitFlash.keyOffset + hitFlashKeys[key].time[0];
+    t1 = self->work.hitFlash.keyOffset + hitFlashKeys[key].time[1];
+    float t2 = self->work.hitFlash.keyOffset + hitFlashKeys[key].time[2];
+    s0 = hitFlashKeys[key].scale[0];
+    s1 = hitFlashKeys[key].scale[1];
+    s2 = hitFlashKeys[key].scale[2];
+    a0 = hitFlashKeys[key].alpha[0];
+    a1 = hitFlashKeys[key].alpha[1];
+    a2 = hitFlashKeys[key].alpha[2];
     if (phase < t0) {
         self->scale = 0.0f;
         self->slot.alpha = 0.0f;
     } else if (phase < t1) {
-        blend = (1.0f / (t1 - t0)) * (phase - t0);
+        float blend = (1.0f / (t1 - t0)) * (phase - t0);
         self->scale = Lerp(s0, s1, blend);
         self->slot.alpha = Lerp(a0, a1, blend);
     } else if (phase < t2) {
-        blend = (1.0f / (t2 - t1)) * (phase - t1);
+        float blend = (1.0f / (t2 - t1)) * (phase - t1);
         self->scale = Lerp(s1, s2, blend);
         self->slot.alpha = Lerp(a1, a2, blend);
     } else {
@@ -172,6 +167,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->UpdateSlotRotScale();
     if ((unsigned char)self->slot.resource == FXMODEL_GRAY_HIT) {
+        Vec delta;
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);
         Vec3_SetLength(&delta, &delta, 0.1f);
         Vec3_Add_DestFirst(&delta, &self->pos, &delta);

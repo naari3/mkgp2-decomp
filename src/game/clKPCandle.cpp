@@ -46,12 +46,12 @@ void clKPCandle::Update() {
 
 /* Draws a flame 8 above each candle joint that is in view. */
 void clKPCandle::Draw() {
-    Vec pos;
 
     if (model == 0) {
         return;
     }
     for (HSD_JObj *jobj = chain; jobj != 0; jobj = jobj->next) {
+        Vec pos;
         HSD_JObjGetTranslation(jobj, &pos);
         pos.y += 8.0f;
         if (Cull_SphereVisible(&pos, 10.0f)) {

@@ -383,13 +383,12 @@ static void SpriteAnim_Scale(float *matrix, float sx, float sy) {
 int Sprite::Draw() {
     float matrix[6];
     float transform[6];
-    float x;
     if (data == 0) {
         return 0;
     }
     matrix[0] = 1.0f; matrix[1] = 0.0f; matrix[2] = 0.0f;
     matrix[3] = 0.0f; matrix[4] = 1.0f; matrix[5] = 0.0f;
-    x = this->x;
+    float x = this->x;
     transform[0] = 1.0f; transform[1] = 0.0f; transform[2] = x;
     transform[3] = 0.0f; transform[4] = 1.0f; transform[5] = y;
     SpriteAnim_Concat(matrix, matrix, transform);

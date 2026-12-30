@@ -243,10 +243,10 @@ clWater::~clWater() {
  * player's kart is within sBounds on x and z; Draw then skips the water.
  * The loops over the items do nothing. */
 void clWater::Update() {
-    KartDriver *kart;
     float(*m)[4];
 
     if (type == CUP_DN) {
+        KartDriver *kart;
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
             m = kart->GetKartRootMtx();
             inside = 1;

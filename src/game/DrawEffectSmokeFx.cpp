@@ -8,7 +8,7 @@
 #include "game/DrawEffectFreeInline.h"
 #include "game/MathLib.h"
 #include "game/SoundIds.h"
-#include "game/types/DustCurve.h"
+#include "game/types/GrowFadeCurve.h"
 #include "game/types/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 
@@ -35,14 +35,14 @@ static float ChildLineScale(float inverseLength, float offset, float childScale,
 }
 
 /* One curve per child. */
-DustCurve g_dustBurstCurves[4] = {
+GrowFadeCurve g_dustBurstCurves[4] = {
     { { 0.0f, 2.0f, 5.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 0.0f } },
     { { 2.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 2.0f }, { 0.0f, 1.0f, 0.0f } },
     { { 5.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 0.0f } },
     { { 2.0f, 7.0f, 11.0f }, { 0.0f, 1.0f, 2.0f }, { 0.0f, 0.6f, 0.0f } }
 };
 
-/* One segment of a curve: row points at its start time in the DustCurve, so
+/* One segment of a curve: row points at its start time in the GrowFadeCurve, so
  * the sizes are at row[3] and row[4], the alphas at row[6] and row[7]. */
 static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
     if (row[0] <= phase && phase < row[1]) {
@@ -58,11 +58,11 @@ static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
  * alpha follow the curve's two segments, outside it is hidden; child 3
  * also sits 1 unit from the parent towards globalPosition. */
 inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
-                               const DustCurve *curve, const Vec *globalPosition) {
+                               const GrowFadeCurve *curve, const Vec *globalPosition) {
     if (group->children[i]) {
-        if (curve->times[0] <= group->clock.time && group->clock.time < curve->times[2]) {
+        if (curve->time[0] <= group->clock.time && group->clock.time < curve->time[2]) {
             for (int stage = 0; stage < 2; ++stage) {
-                ApplyDustStage(&group->children[i], &curve->times[stage], group->clock.time);
+                ApplyDustStage(&group->children[i], &curve->time[stage], group->clock.time);
             }
         } else {
             group->children[i]->scale = 0.0f;
@@ -86,7 +86,6 @@ void Effect_HeartChild_Update(DrawEffect *self);
  * and a sphere (FXMODEL_SURPRISEBALL_*) growing and fading on their own
  * timings. */
 void Effect_SurpriseBall_Update(DrawEffect *self) {
-    Vec delta;
     int i;
     DrawEffectWork *group = &self->work;
     switch (self->state) {
@@ -128,6 +127,7 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
         return;
     }
     for (i = 0; i < 4; ++i) {
+        Vec delta;
         self->UpdateChild(group, &delta, i, &g_dustBurstCurves[i], &g_drawEffectCamera.eye);
     }
 }
@@ -289,9 +289,6 @@ void Effect_HeartChild_Update(DrawEffect *self) {
 void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, float scale, float opacity) {
     Vec translation;
     Vec childPos;
-    float orientation;
-    float tilt;
-    DrawEffect *child;
 
     Mtx44_GetTranslation_RowMajor(&translation, source);
     float scales[3] = { 0.8f, 0.6f, 0.4f };
@@ -305,6 +302,8 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
     Angle_TurnBy(ring->turn.yaw, 5.0f);
     for (int i = 0; i < 6; ++i) {
         if (ring->children[i]) {
+            float orientation;
+            float tilt;
             switch (ring->heartRing.used) {
             case 0:
                 orientation = Angle_Wrap(
@@ -317,7 +316,7 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
                 tilt *= DEG_TO_RAD(10.0f) * sinf(2.0f * orientation);
                 break;
             }
-            child = ring->children[i];
+            DrawEffect *child = ring->children[i];
             Vec3_Set(&childPos, 0.0f, 0.0f, 4.0f);
             Vec3_Scale(this->scale, &childPos, &childPos);
             Vec2_RotateX(&childPos, &childPos, tilt);
@@ -340,7 +339,6 @@ void DrawEffect::HeartCompound_PlaceChildren(float (*source)[4], float angle, fl
 
 /* Spawned by HeartCompoundItem.cpp. */
 void Effect_Heart_Update(DrawEffect *self) {
-    float m[4][4];
     Vec pos;
 
     switch (self->state) {
@@ -362,6 +360,7 @@ void Effect_Heart_Update(DrawEffect *self) {
     }
 
     if (self->work.driver != 0) {
+        float m[4][4];
         self->work.driver->GetRootMatrix44(m);
         Vec3_Set(&self->pos, 0.0f, 8.0f, 8.0f);
         Vec2_RotateY(&self->pos, &self->pos, self->work.turn.yaw);
@@ -375,30 +374,30 @@ void Effect_Heart_Update(DrawEffect *self) {
 /* Frees finished sub-puffs, spawns a new one every ten frames, and ticks
  * the timers. */
 void Effect_SmokeCloud_Update(DrawEffect *self) {
-    DrawEffectWork *set = &self->work;
+    DrawEffectWork *group = &self->work;
     DrawEffect *puff;
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        set->timers[0] = 0;
+        group->timers[0] = 0;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
     for (i = 0; i < 8; i++) {
-        puff = set->children[i];
+        puff = group->children[i];
         if (puff != 0 && puff->finished) {
             puff->Free();
-            set->children[i] = 0;
+            group->children[i] = 0;
         }
     }
-    if (set->timers[0] == 0) {
+    if (group->timers[0] == 0) {
         for (i = 0; i < 8; i++) {
-            if (set->children[i] == 0) {
-                set->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-                puff = set->children[i];
+            if (group->children[i] == 0) {
+                group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+                puff = group->children[i];
                 if (puff != 0) {
                     puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
                     Vec3_Copy(&puff->pos, &self->pos);
@@ -420,26 +419,24 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
                     puff->work.puffState.active = 1;
                     puff->work.puff.fade = 1.0f;
                 }
-                set->timers[0] = 10;
+                group->timers[0] = 10;
                 break;
             }
         }
     }
     if (self->finished) {
         for (i = 0; i < 8; i++) {
-            DrawEffect_FreeAndClear(&set->children[i]);
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
         self->Free();
     } else {
-        Timers_Tick(set->timers);
+        Timers_Tick(group->timers);
     }
 }
 
 /* Moves the enraku smoke cloud (ItemObject_Enraku.cpp) to pos facing dir
  * and shows its live puffs at alpha. */
 void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
-    Vec anchor;
-    Vec offset;
     DrawEffect *puff;
 
     if (this == 0) {
@@ -447,9 +444,11 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     }
     Vec3_Copy(&this->pos, &pos);
     Vec3_Copy(&vel, &dir);
-    DrawEffectWork *set = &work;
+    DrawEffectWork *group = &work;
     for (int i = 0; i < 8; i++) {
-        puff = set->children[i];
+        Vec anchor;
+        Vec offset;
+        puff = group->children[i];
         if (puff == 0 || !puff->work.puffState.active) {
             continue;
         }
@@ -551,7 +550,6 @@ enum { OILPOOL_SHRINK = 2, OILPOOL_FADE = 3 };
  * overshoot, re-aligns to the ground slope whenever it moves, and shrinks or
  * fades on finish. */
 void Effect_OilPool_Update(DrawEffect *self) {
-    float m[4][4];
     int dirty = 0;
 
     switch (self->state) {
@@ -619,6 +617,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
     }
 
     if (dirty) {
+        float m[4][4];
         Matrix4_FromScale(m, self->scale);
         self->LayOnGround(m);
     }
@@ -708,41 +707,37 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
  * handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle
  * a flicker phase. */
 void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
-    Vec diff;
-    Vec dir;
-    float childScaleA;
-    float childScaleB;
-    float riseHeight;
-    float lineFactor;
-
     if (this != 0) {
-        DrawEffectWork *d = &work;
+        Vec diff;
+        DrawEffectWork *group = &work;
         Vec3_Subtract_DestFirst(&diff, &this->pos, &pos);
         float len = Vec3_Magnitude(&diff);
         if (0.1f < len) {
             Vec3_Scale(0.1f * (1.0f / len), &diff, &diff);
             Vec3_Add_DestFirst(&this->pos, &pos, &diff);
         }
-        childScaleA = 0.5f * scale;
+        float childScaleA = 0.5f * scale;
         this->scale = scale;
-        childScaleB = 0.6f * scale;
-        riseHeight = 3.0f * scale;
+        float childScaleB = 0.6f * scale;
+        float riseHeight = 3.0f * scale;
         slot.alpha = alpha;
         for (int i = 0; i < 3; i++) {
-            if (d->children[i] != 0) {
-                d->children[i]->slot.alpha = alpha;
+            if (group->children[i] != 0) {
+                                Vec dir;
+float lineFactor;
+                group->children[i]->slot.alpha = alpha;
                 switch (variant) {
                 case 0:
-                    d->children[i]->scale = scale;
+                    group->children[i]->scale = scale;
                     break;
                 case ITEM_ONBORO_HANDLE:
-                    d->children[i]->scale = childScaleA;
+                    group->children[i]->scale = childScaleA;
                     break;
                 case ITEM_DEKATIBI_TIYA:
-                    d->children[i]->scale = childScaleB;
+                    group->children[i]->scale = childScaleB;
                     break;
                 case ITEM_KAKUKAKU_TIYA:
-                    d->children[i]->scale = childScaleB;
+                    group->children[i]->scale = childScaleB;
                     break;
                 }
                 switch (variant) {
@@ -759,26 +754,26 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                 float offs[3] = { -1.0f, -1.0f, -1.0f };
                 Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
                 len = 1.0f / Vec3_Magnitude(&dir);
-                Vec3_Scale(ChildLineScale(len, offs[i], d->children[i]->scale, lineFactor), &dir, &dir);
-                Vec3_Add_DestFirst(&d->children[i]->pos, &this->pos, &dir);
+                Vec3_Scale(ChildLineScale(len, offs[i], group->children[i]->scale, lineFactor), &dir, &dir);
+                Vec3_Add_DestFirst(&group->children[i]->pos, &this->pos, &dir);
                 if (i != 0) {
-                    float phase = d->children[i]->work.ramp.t;
+                    float phase = group->children[i]->work.ramp.t;
                     phase += 1.0f / 120.0f;
                     if (1.0f < phase) {
                         phase = 0.0f;
-                        d->children[i]->rot.z = Rand_Angle(-180.0f, 180.0f);
+                        group->children[i]->rot.z = Rand_Angle(-180.0f, 180.0f);
                     }
-                    d->children[i]->work.ramp.t = phase;
-                    d->children[i]->pos.y += riseHeight * phase + -1.0f;
-                    d->children[i]->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + d->children[i]->rot.z);
+                    group->children[i]->work.ramp.t = phase;
+                    group->children[i]->pos.y += riseHeight * phase + -1.0f;
+                    group->children[i]->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + group->children[i]->rot.z);
                     float wave = sinf(DEG_TO_RAD(360.0f * phase + 270.0f));
-                    d->children[i]->slot.alpha *= (1.0f + wave) / 2.0f;
+                    group->children[i]->slot.alpha *= (1.0f + wave) / 2.0f;
                 }
                 if (i != 0) {
-                    d->children[i]->slot.alpha = 0.0f;
+                    group->children[i]->slot.alpha = 0.0f;
                 }
-                DrawEffect_PlaceChild(d->children[i]);
-                d->children[i]->slot.visible = 1;
+                DrawEffect_PlaceChild(group->children[i]);
+                group->children[i]->slot.visible = 1;
             }
         }
     }

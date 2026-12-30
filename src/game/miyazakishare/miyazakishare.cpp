@@ -97,14 +97,13 @@ static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
             break;
         }
         if (g_dlistVtxAttrs[i].desc->attr == 9) {
-            DListVtxDesc *desc;
             unsigned int index;
             if (g_dlistVtxAttrs[i].desc->type == 3) {
                 index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
             } else {
                 index = p[g_dlistVtxAttrs[i].offset];
             }
-            desc = g_dlistVtxAttrs[i].desc;
+            DListVtxDesc *desc = g_dlistVtxAttrs[i].desc;
             float *src = desc->array;
             src += index * (desc->stride / 4);
             out->x = GXDATA_F32(src);
@@ -871,7 +870,6 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
 /* Return the first quad, accepting quads and four vertices of a strip. */
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1,
                                  Vec *corner2, Vec *corner3) {
-    Vec v[4];
     unsigned int collected;
     unsigned char *display, *p;
     unsigned int primitive;
@@ -890,6 +888,7 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, V
         return 0;
     }
     while (p < end) {
+        Vec v[4];
         unsigned int size = DListCmdSize(p);
         if (size) {
             p += size;
@@ -943,20 +942,17 @@ static inline void ToWorld(HSD_JObj *jobj, Vec *point, Vec *out) {
 
 /* Extract world-space faces, reversing winding and alternating strip parity. */
 int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces, int capacity) {
-    Vec v[4];
     int primitive;
     int n;
-    int collected;
     int needed;
     int parity;
-    unsigned char *display;
     if (!jobj || !pobj) {
         return 0;
     }
     if (!faces || capacity <= 0) {
         return 0;
     }
-    display = pobj->display;
+    unsigned char *display = pobj->display;
     unsigned char *p = display;
     unsigned char *end = display + pobj->n_display * 32;
     int count = 0;
@@ -991,9 +987,10 @@ int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces
             p += g_dlistVtxSize * n;
             continue;
         }
-        collected = 0;
+        int collected = 0;
         parity = 0;
         for (int i = 0; i < n; ++i) {
+            Vec v[4];
             DListGetPosition(p, &v[collected++]);
             if (collected >= needed) {
                 SpecialFaceSource *face = &faces[count];
@@ -1047,7 +1044,6 @@ int DList_GetWorldFaces(HSD_JObj *jobj, HSD_PObj *pobj, SpecialFaceSource *faces
  * a time as quads, into out in world space by jobj's matrix, up to capacity.
  * Returns how many it read. */
 int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int capacity) {
-    Vec pos[4];
     DListQuadInfo *quad;
     int primitive;
     int used;
@@ -1082,6 +1078,7 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
             continue;
         }
         for (int j = 0; j < n; ++j) {
+            Vec pos[4];
             DListGetPosition(p, &pos[used++]);
             if (used >= 4) {
                 if (primitive == GX_TRIANGLESTRIP) {
@@ -1132,7 +1129,6 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
 /* The same for exactly six quads (a triangle strip gives one quad per two
  * triangles). Returns 1 once it has six, 0 when the object has fewer. */
 unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuad *out) {
-    Vec pos[4];
     int n;
 
     if (!jobj || !pobj) {
@@ -1150,6 +1146,7 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuad 
         return 0;
     }
     while (p < end) {
+        Vec pos[4];
         unsigned int size = DListCmdSize(p);
         if (size) {
             p += size;
@@ -1261,7 +1258,6 @@ unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
     HSD_PObj *pobj;
     unsigned int n;
-    unsigned char *p;
     if (!d || !lo || !hi) {
         return 0;
     }
@@ -1271,7 +1267,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
         return 0;
     }
     for (; pobj; pobj = pobj->next) {
-        p = pobj->display;
+        unsigned char *p = pobj->display;
         unsigned char *end = p + pobj->n_display * 32;
         DList_SetupVtxLayout(pobj->verts);
         if (!g_dlistVtxSize) {
@@ -1308,15 +1304,13 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
     Vec lo = { 0.0f, 0.0f, 0.0f };
     Vec hi = { 0.0f, 0.0f, 0.0f };
     Vec center = { 0.0f, 0.0f, 0.0f };
-    HSD_PObj *pobj;
-    unsigned char *p;
     float r;
-    pobj = d ? d->pobj : 0;
+    HSD_PObj *pobj = d ? d->pobj : 0;
     if (!pobj) {
         return 0;
     }
     for (; pobj; pobj = pobj->next) {
-        p = pobj->display;
+        unsigned char *p = pobj->display;
         unsigned char *end = p + pobj->n_display * 32;
         DList_SetupVtxLayout(pobj->verts);
         if (!g_dlistVtxSize) {
@@ -1599,8 +1593,8 @@ void DObjsTranslate(HSD_DObj *dobj, float x, float y) {
 }
 
 void TObjTranslate(HSD_TObj *tobj, float x, float y) {
-    float m[3][4];
     if (tobj != 0) {
+        float m[3][4];
         PSMTXTrans(m, x, y, 0.0f);
         PSMTXConcat(m, tobj->mtx, tobj->mtx);
     }

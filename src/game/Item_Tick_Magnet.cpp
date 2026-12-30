@@ -20,37 +20,37 @@
 /* The magnet stays in the hand, turned to the camera, with its ring effect
  * (Effect_MagnetRing_Update); used, it goes with the ring. */
 void Item_Tick_Magnet(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *work = &self->common;
     float m[4][4];
-    Vec *cam;
+    Vec *camera;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_07_MAGNET);
         self->ShowFadingIn();
-        w->fx = DrawEffect_SpawnDirect(Effect_MagnetRing_Update);
+        work->fx = DrawEffect_SpawnDirect(Effect_MagnetRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         Item_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, ITEMHOLD_FADE_IN);
-        cam = &g_drawEffectCamera.eye;
-        self->rotation.x = Vec3_PitchTo(cam, &self->position);
-        self->rotation.y = Vec3_HorizontalYawTo(cam, &self->position);
+        camera = &g_drawEffectCamera.eye;
+        self->rotation.x = Vec3_PitchTo(camera, &self->position);
+        self->rotation.y = Vec3_HorizontalYawTo(camera, &self->position);
         Matrix4_FromScale(m, self->scale);
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         self->sprite.SetMatrix(m);
-        self->HideInFirstPerson(w->driver);
-        if (w->fx) {
+        self->HideInFirstPerson(work->driver);
+        if (work->fx) {
             if (self->sprite.animated) {
-                w->fx->MagnetRing_FollowItem(self->sprite.matrix, self->sprite.alpha);
+                work->fx->MagnetRing_FollowItem(self->sprite.matrix, self->sprite.alpha);
             } else {
-                w->fx->MagnetRing_FollowItem(self->sprite.matrix, 0.0f);
+                work->fx->MagnetRing_FollowItem(self->sprite.matrix, 0.0f);
             }
         }
-        if (w->launch) {
-            if (w->fx) {
-                w->fx->finished = 1;
+        if (work->launch) {
+            if (work->fx) {
+                work->fx->finished = 1;
             }
             self->FreeToPool();
         }

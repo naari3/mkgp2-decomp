@@ -41,15 +41,15 @@
 #include "game/RandAngleInline.h"
 
 /* Defined below. */
-extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w);
+extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *work);
 
-static void GreenShell_Break(ItemObject *self, GreenShellWork *w);
-static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w);
-static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w);
-static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w);
-static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w);
+static void GreenShell_Break(ItemObject *self, GreenShellWork *work);
+static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *work);
+static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *work);
+static void GreenShell_Rebound(ItemObject *self, GreenShellWork *work);
+static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *work);
 
-static inline void Spawn(ItemObject *self, GreenShellWork *w) {
+static inline void Spawn(ItemObject *self, GreenShellWork *work) {
     switch (self->kind) {
     case ITEM_MIDORI_KOURA:
         self->sprite.Init(ITEMMODEL_IT_A_00_GREEN_SHELL);
@@ -64,7 +64,7 @@ static inline void Spawn(ItemObject *self, GreenShellWork *w) {
     self->hitPriority = ITEMPRI_MEDIUM;
     self->hitState = ITEMHIT_OFF;
     if (self->kind == ITEM_GOLD_KOURA) {
-        w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
+        work->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
     }
     self->SetState(ITEM_STATE_ACTIVE);
 }
@@ -76,133 +76,133 @@ static inline void Spawn(ItemObject *self, GreenShellWork *w) {
  * ITEM_GOLD_KOURA also drives a spark spray, and the shell's trail effect
  * follows it. */
 void Item_Tick_Shell(ItemObject *self) {
-    GreenShellWork *w = (GreenShellWork *)(self->work);
+    GreenShellWork *work = (GreenShellWork *)(self->work);
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        Spawn(self, w);
+        Spawn(self, work);
     case ITEM_STATE_ACTIVE:
-        Item_GreenShell_Held(self, w);
+        Item_GreenShell_Held(self, work);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            GreenShell_Rebound(self, w);
+            GreenShell_Rebound(self, work);
             break;
         case ITEM_REACT_TETHER:
-            GreenShell_TetherToKart(self, w);
+            GreenShell_TetherToKart(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            GreenShell_Break(self, w);
+            GreenShell_Break(self, work);
             break;
         case ITEM_REACT_PUSHED:
-            GreenShell_OrbitBack(self, w);
+            GreenShell_OrbitBack(self, work);
             break;
         case ITEM_REACT_WALL:
-            GreenShell_Break(self, w);
+            GreenShell_Break(self, work);
             break;
         case ITEM_REACT_FELL:
-            GreenShell_FadeOnGround(self, w);
+            GreenShell_FadeOnGround(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
-            GreenShell_FadeOnGround(self, w);
+            GreenShell_FadeOnGround(self, work);
             break;
         }
         break;
     case ITEM_STATE_DONE:
-        if (w->eff != 0) {
-            w->eff->finished = 1;
+        if (work->eff != 0) {
+            work->eff->finished = 1;
         }
-        if (w->spark != 0) {
-            w->spark->finished = 1;
+        if (work->spark != 0) {
+            work->spark->finished = 1;
         }
-        w->eff = 0;
-        w->spark = 0;
+        work->eff = 0;
+        work->spark = 0;
         self->Dispose();
         return;
     }
     self->Move();
-    if (w->eff != 0) {
-        Vec3_Copy(&w->eff->pos, &self->position);
-        w->eff->scale = 0.7f * self->scale;
-        w->eff->slot.alpha = self->sprite.alpha;
-        w->eff->slot.SetVisible(self->sprite.animated);
+    if (work->eff != 0) {
+        Vec3_Copy(&work->eff->pos, &self->position);
+        work->eff->scale = 0.7f * self->scale;
+        work->eff->slot.alpha = self->sprite.alpha;
+        work->eff->slot.SetVisible(self->sprite.animated);
     }
-    if (w->spark != 0) {
+    if (work->spark != 0) {
         if (self->sprite.animated) {
-            w->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, self->sprite.alpha);
+            work->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, self->sprite.alpha);
         } else {
-            w->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, 0.0f);
+            work->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, 0.0f);
         }
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Timers_Tick(w->timers);
+    Timers_Tick(work->timers);
 }
 
 inline void GreenShellWork::StopRollSE() {
     SoundMgr_EndSE(SE_GREEN_SHELL_ROLL, seCh);
 }
 
-static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
-    Angle_Turn(self->rotation.y, w->spin);
-    Angle_TurnBy(w->phase, 30.0f);
-    self->rotation.x = DEG_TO_RAD(45.0f) * sinf(w->phase);
+static void GreenShell_Spin(ItemObject *self, GreenShellWork *work) {
+    Angle_Turn(self->rotation.y, work->spin);
+    Angle_TurnBy(work->phase, 30.0f);
+    self->rotation.x = DEG_TO_RAD(45.0f) * sinf(work->phase);
     self->EaseScale(1.75f);
 }
 
 /* Each kind of shell has a trail of its own colour. */
-static inline void ColourTrail(ItemObject *self, GreenShellWork *w) {
-    if (w->eff != 0) {
+static inline void ColourTrail(ItemObject *self, GreenShellWork *work) {
+    if (work->eff != 0) {
         switch (self->kind) {
         case ITEM_MIDORI_KOURA:
-            w->eff->variant = GLOWTRAIL_BLUR;
+            work->eff->variant = GLOWTRAIL_BLUR;
             break;
         case ITEM_BLACK_KOURA:
-            w->eff->variant = GLOWTRAIL_AURA;
+            work->eff->variant = GLOWTRAIL_AURA;
             break;
         case ITEM_GOLD_KOURA:
-            w->eff->variant = GLOWTRAIL_BLUR;
+            work->eff->variant = GLOWTRAIL_BLUR;
             break;
         }
         switch (self->kind) {
         case ITEM_MIDORI_KOURA:
-            Vec3_Set(&w->eff->slot.color, 0.0f, 1.0f, 0.0f);
+            Vec3_Set(&work->eff->slot.color, 0.0f, 1.0f, 0.0f);
             break;
         case ITEM_BLACK_KOURA:
-            Vec3_Set(&w->eff->slot.color, 0.2f, 0.0f, 1.0f);
+            Vec3_Set(&work->eff->slot.color, 0.2f, 0.0f, 1.0f);
             break;
         case ITEM_GOLD_KOURA:
-            Vec3_Set(&w->eff->slot.color, 1.0f, 1.0f, 0.0f);
+            Vec3_Set(&work->eff->slot.color, 1.0f, 1.0f, 0.0f);
             break;
         }
     }
 }
 
 /* In the hand, until it is thrown or taken away. */
-static inline void TickHeld(ItemObject *self, GreenShellWork *w) {
+static inline void TickHeld(ItemObject *self, GreenShellWork *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
-        w->setEffect = ItemObject_AllocItemSetEffect();
+        work->setEffect = ItemObject_AllocItemSetEffect();
         self->BeginFadeIn();
         self->subStep++;
     case ITEM_STEP_RUN:
-        self->HoldOnItemSetHand(w->setEffect, ITEMHOLD_FADE_IN, 0.8f, DEG_TO_RAD(30.0f), 1.0f);
-        self->HideInFirstPerson(w->driver);
-        switch (w->launch) {
+        self->HoldOnItemSetHand(work->setEffect, ITEMHOLD_FADE_IN, 0.8f, DEG_TO_RAD(30.0f), 1.0f);
+        self->HideInFirstPerson(work->driver);
+        switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->LetGo(&w->launch);
-            Item_FreeAndClear(&w->setEffect);
-            w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
-            self->Launch(5.0f, 0.0f, w->launchPos);
+            self->LetGo(&work->launch);
+            Item_FreeAndClear(&work->setEffect);
+            work->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
+            self->Launch(5.0f, 0.0f, work->launchPos);
             break;
         case ITEM_LAUNCH_DISCARD:
-            w->launch = 0;
-            Item_FreeAndClear(&w->setEffect);
+            work->launch = 0;
+            Item_FreeAndClear(&work->setEffect);
             self->Finish();
             break;
         default:
-            w->driver->GetJointTranslation(KARTJOINT_HAND, &w->launchPos);
+            work->driver->GetJointTranslation(KARTJOINT_HAND, &work->launchPos);
             break;
         }
         break;
@@ -214,15 +214,15 @@ static inline void TickHeld(ItemObject *self, GreenShellWork *w) {
  * it is thrown; ITEM_STEP_THROWN rolls it along the ground with a spin,
  * bouncing off walls a few times, until a kart hit, a wall stop, a fall or
  * a timeout. */
-void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
-    Vec n;
+void Item_GreenShell_Held(ItemObject *self, GreenShellWork *work) {
+    Vec normal;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->variant != ITEMORIGIN_HAND) {
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y,
                                            g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
-            KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
+            KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 1;
@@ -231,157 +231,157 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         }
         self->NextStep();
     case ITEM_STEP_HELD:
-        TickHeld(self, w);
+        TickHeld(self, work);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
-            w->groundY = self->position.y - w->groundY;
+            ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+            work->groundY = self->position.y - work->groundY;
             if (self->kind != ITEM_BLACK_KOURA) {
-                w->bounces = 8;
+                work->bounces = 8;
             } else {
-                w->bounces = 1;
+                work->bounces = 1;
             }
-            w->spin = DEG_TO_RAD(5.0f);
-            w->phase = 0.0f;
-            Timers_Start(w->timers, 300);
-            w->eff = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
-            ColourTrail(self, w);
-            w->seCh = -1;
+            work->spin = DEG_TO_RAD(5.0f);
+            work->phase = 0.0f;
+            Timers_Start(work->timers, 300);
+            work->eff = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
+            ColourTrail(self, work);
+            work->seCh = -1;
             self->subStep++;
         case ITEM_STEP_RUN:
             break;
         }
         self->RunOn();
-        Float_StepUp(&w->spin, DEG_TO_RAD(2.0f), DEG_TO_RAD(60.0f));
-        GreenShell_Spin(self, w);
+        Float_StepUp(&work->spin, DEG_TO_RAD(2.0f), DEG_TO_RAD(60.0f));
+        GreenShell_Spin(self, work);
         int hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            self->SayHit(w->driver);
+            self->SayHit(work->driver);
         case ITEMCOLL_BLOCKED:
-            self->SayIfBlocked(w, hit);
-            self->EndHit(&w->target, &w->bounces, hit);
-            w->StopRollSE();
+            self->SayIfBlocked(work, hit);
+            self->EndHit(&work->target, &work->bounces, hit);
+            work->StopRollSE();
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            self->SayDeflected(w->driver);
+            self->SayDeflected(work->driver);
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
-            w->timers[1] = 5;
+            work->timers[1] = 5;
             break;
         case ITEMCOLL_HELD:
-            self->ReportHitKeepTarget(&w->driver, &w->target);
-            w->StopRollSE();
+            self->ReportHitKeepTarget(&work->driver, &work->target);
+            work->StopRollSE();
             self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(w->timers[1]);
+        self->BackOnTrackAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 self->KnockUp(0.1f);
-                w->StopRollSE();
+                work->StopRollSE();
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            w->StopRollSE();
+            work->StopRollSE();
             self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n)) {
-            Item_UseBounce(w->bounces);
-            if (w->bounces != 0) {
-                Item_BounceOffWall(0.8f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
+        if (self->CheckWallCollision(&normal)) {
+            Item_UseBounce(work->bounces);
+            if (work->bounces != 0) {
+                Item_BounceOffWall(0.8f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             } else {
                 self->HitOff();
-                Item_BounceOffWall(0.8f, 0.0f, self, n, 0, HITFX_NONE);
-                w->StopRollSE();
+                Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, HITFX_NONE);
+                work->StopRollSE();
                 self->React(ITEM_REACT_WALL);
                 return;
             }
         }
-        if (!self->AdvanceProjectileGravity(&w->groundY, 7.0f, 1.0f, -0.2f)) {
-            self->StopRolling(w, ITEM_REACT_FELL);
+        if (!self->AdvanceProjectileGravity(&work->groundY, 7.0f, 1.0f, -0.2f)) {
+            self->StopRolling(work, ITEM_REACT_FELL);
             return;
         }
-        if (w->timers[0] == 0) {
-            self->StopRolling(w, ITEM_REACT_TIMEOUT);
+        if (work->timers[0] == 0) {
+            self->StopRolling(work, ITEM_REACT_TIMEOUT);
             return;
         }
-        SoundMgr_LoopSE(SE_GREEN_SHELL_ROLL, self->position, w->seCh);
+        SoundMgr_LoopSE(SE_GREEN_SHELL_ROLL, self->position, work->seCh);
         break;
     }
 }
 
 /* Spins on the ground (falling unless it timed out) and fades out once its
  * fade delay is up. */
-static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
-    float gy;
+static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *work) {
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->groundY);
-        self->BeginFallFade(&w->timers[0]);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+        self->BeginFallFade(&work->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (w->timers[0] == 0) {
+    if (work->timers[0] == 0) {
         if (self->FadeStep(0.05f)) {
             self->Finish();
             return;
         }
     }
     self->FallUnlessTimeout(-0.2f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->RideGround(gy, w->groundY);
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
+        self->RideGround(groundY, work->groundY);
     }
-    GreenShell_Spin(self, w);
+    GreenShell_Spin(self, work);
 }
 
 /* Ends the shell: the green and gold ones burst into 15 shards, the black
  * one sets off a bomb explosion (owned by its thrower; copyTimer passes its
  * alias kind on). */
-static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer) {
-    ItemObject *o;
-    Vec v;
-    Vec s;
+static void GreenShell_Shatter(ItemObject *self, GreenShellWork *work, int copyTimer) {
+    ItemObject *blast;
+    Vec scatter;
+    Vec carried;
 
     switch (self->kind) {
     case ITEM_MIDORI_KOURA:
     case ITEM_GOLD_KOURA:
         for (int i = 0; i < 15; i++) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_ShellShard_Update);
-            if (e != 0) {
-                e->variant = self->kind;
-                Vec3_Copy(&e->pos, &self->position);
-                Vec3_Set(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
-                Vec2_RotateX(&v, &v, Rand_Angle(-90.0f, -30.0f));
-                Vec2_RotateY(&v, &v, Rand_Angle(-180.0f, 180.0f));
-                Vec3_Scale(0.2f, &s, &self->velocity);
-                Vec3_Lerp(&e->vel, v, s, 0.5f);
-                e->scale = 0.4f * self->scale;
-                e->work.driver = w->target;
+            DrawEffect *shard = DrawEffect_SpawnDirect(Effect_ShellShard_Update);
+            if (shard != 0) {
+                shard->variant = self->kind;
+                Vec3_Copy(&shard->pos, &self->position);
+                Vec3_Set(&scatter, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
+                Vec2_RotateX(&scatter, &scatter, Rand_Angle(-90.0f, -30.0f));
+                Vec2_RotateY(&scatter, &scatter, Rand_Angle(-180.0f, 180.0f));
+                Vec3_Scale(0.2f, &carried, &self->velocity);
+                Vec3_Lerp(&shard->vel, scatter, carried, 0.5f);
+                shard->scale = 0.4f * self->scale;
+                shard->work.driver = work->target;
             }
         }
         break;
     case ITEM_BLACK_KOURA:
-        o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
-        if (o != 0) {
-            o->common.SetAliased(w->aliased);
+        blast = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
+        if (blast != 0) {
+            blast->common.SetAliased(work->aliased);
             if (copyTimer) {
-                o->common.aliasKind = w->aliasKind;
+                blast->common.aliasKind = work->aliasKind;
             }
-            Vec3_Copy(&o->position, &self->position);
-            o->common.SetUserFrom(*w);
+            Vec3_Copy(&blast->position, &self->position);
+            blast->common.SetUserFrom(*work);
         }
         break;
     }
@@ -390,40 +390,40 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTime
 
 /* Bounces off the kart it struck; when the rebound ends the hit lands
  * (if the shell had bounced) and the shell shatters. */
-static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
+static void GreenShell_Rebound(ItemObject *self, GreenShellWork *work) {
     Vec root;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->PrepareHitRebound(&w->rebound, &w->launchPos, &w->timers[0]);
+        self->PrepareHitRebound(&work->rebound, &work->launchPos, &work->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (w->timers[0] == 0) {
-        if (w->bounces != 0) {
-            self->DispatchHit(0, &self->position, w->target);
+    if (work->timers[0] == 0) {
+        if (work->bounces != 0) {
+            self->DispatchHit(0, &self->position, work->target);
         }
-        GreenShell_Shatter(self, w, 1);
+        GreenShell_Shatter(self, work, 1);
         return;
     }
-    Vec3_AddNormalizedXZ(self, &w->rebound, w->launchPos);
-    w->target->GetRootPosition(&root);
-    Vec3_Add_DestFirst(&self->position, &root, &w->rebound);
-    GreenShell_Spin(self, w);
+    Vec3_AddNormalizedXZ(self, &work->rebound, work->launchPos);
+    work->target->GetRootPosition(&root);
+    Vec3_Add_DestFirst(&self->position, &root, &work->rebound);
+    GreenShell_Spin(self, work);
 }
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
-static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
-    self->ReturnToOwner(&w->groundY, &w->spin, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *work) {
+    self->ReturnToOwner(&work->groundY, &work->spin, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w) {
-    self->OrbitHitter(&w->launchPos, &w->timers[0], 1.75f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *work) {
+    self->OrbitHitter(&work->launchPos, &work->timers[0], 1.75f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
-static void GreenShell_Break(ItemObject *self, GreenShellWork *w) {
-    GreenShell_Shatter(self, w, 0);
+static void GreenShell_Break(ItemObject *self, GreenShellWork *work) {
+    GreenShell_Shatter(self, work, 0);
 }

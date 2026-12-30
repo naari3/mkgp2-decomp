@@ -193,6 +193,39 @@ FlowDispatcher::~FlowDispatcher()
     }
 }
 
+/* Overlay 1: the job, draw and render times averaged over 60 frames, the sync
+ * wait and the whole frame. */
+inline void FlowDispatcher::DrawFrameTimes() {
+    /* Declared in this order: declared as they are first set, the code
+     * changes. */
+    float other;
+    float draw;
+    float update;
+    float frame;
+    frame = MetricsTable_Get(METRIC_SYSTEM);
+    update = MetricsTable_Get(METRIC_NOWJOB);
+    draw = MetricsTable_Get(METRIC_DRAW);
+    other = MetricsTable_Get(METRIC_BACKUPBUFFER);
+    ++frames;
+    this->total[0] += update;
+    this->total[1] += draw;
+    this->total[2] += frame - (update + draw);
+    OverlayText(1, 0, 2, "JOB    ave  %f", average[0]);
+    OverlayText(1, 0, 3, "DRAW   ave  %f", average[1]);
+    OverlayText(1, 0, 4, "RENDER ave  %f", average[2]);
+    OverlayText(1, 0, 5, "SYNC        %f", other);
+    OverlayText(1, 0, 6, "ALL         %f", frame);
+    if (frames >= 60) {
+        for (int i = 0; i < 3; i++) {
+            average[i] = this->total[i] / frames;
+        }
+        frames = 0;
+        for (int i = 0; i < 3; i++) {
+            this->total[i] = 0.0f;
+        }
+    }
+}
+
 /* The debug overlay chosen with overlay (0: none): 1 job, draw and
  * render times (averaged over 60 frames), 2 to 6 and 8 profiler bars (the
  * main systems, karts, effects, items, the map, the programmers' own
@@ -200,35 +233,10 @@ FlowDispatcher::~FlowDispatcher()
  * 11 the PCB link, 12 the local kart's physics, 13 the build stamp and the
  * card's plays left. */
 void FlowDispatcher::DrawDebugOverlay() {
-    float frame;
-    float update;
-    float draw;
-    float other;
     long total, used, count;
     switch (overlay) {
     case OVERLAY_TIMES:
-        frame = MetricsTable_Get(METRIC_SYSTEM);
-        update = MetricsTable_Get(METRIC_NOWJOB);
-        draw = MetricsTable_Get(METRIC_DRAW);
-        other = MetricsTable_Get(METRIC_BACKUPBUFFER);
-        ++frames;
-        this->total[0] += update;
-        this->total[1] += draw;
-        this->total[2] += frame - (update + draw);
-        OverlayText(1, 0, 2, "JOB    ave  %f", average[0]);
-        OverlayText(1, 0, 3, "DRAW   ave  %f", average[1]);
-        OverlayText(1, 0, 4, "RENDER ave  %f", average[2]);
-        OverlayText(1, 0, 5, "SYNC        %f", other);
-        OverlayText(1, 0, 6, "ALL         %f", frame);
-        if (frames >= 60) {
-            for (int i = 0; i < 3; i++) {
-                average[i] = this->total[i] / frames;
-            }
-            frames = 0;
-            for (int i = 0; i < 3; i++) {
-                this->total[i] = 0.0f;
-            }
-        }
+        DrawFrameTimes();
         break;
     case OVERLAY_SYSTEMS:
         Profiler_DrawBar(2, 0, METRIC_GRCHK);

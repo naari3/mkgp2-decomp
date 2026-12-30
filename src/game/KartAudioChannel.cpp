@@ -458,6 +458,59 @@ inline void KartAudioChannel::FollowSource(unsigned int se) {
     }
 }
 
+/* A broken tire keeps sounding, at the kart, while the engine runs. */
+inline void KartAudioChannel::KeepBrokenTireSE() {
+    if (tireSE == TIRESE_BROKEN) {
+        if (engineLevel > 0.01f) {
+            if (!SoundMgr_IsActive(ChannelSe(SE_TIRE_BROKEN))) {
+                PlayTireSE(TIRESE_BROKEN);
+            }
+            FollowSource(SE_TIRE_BROKEN);
+        } else {
+            StopTireSE(0);
+        }
+    }
+}
+
+/* While the grip or drift loop plays, its pitch follows its level. */
+inline void KartAudioChannel::PitchSlideLoop() {
+    if (loopPlaying == 1) {
+        switch (mode) {
+        case KARTAUDIO_GRIP:
+            SoundMgr_SetPitch(ChannelSe(SE_KART_GRIP), 16380.0f * loopLevel);
+            break;
+        case KARTAUDIO_DRIFT:
+            SoundMgr_SetPitch(ChannelSe(SE_KART_DRIFT), 16380.0f * loopLevel);
+            break;
+        }
+    }
+}
+
+/* The grip or drift loop faded out: it stops. */
+inline void KartAudioChannel::StopSlideLoop() {
+    if (loopPlaying == 1) {
+        switch (mode) {
+        case KARTAUDIO_GRIP:
+            SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
+            break;
+        case KARTAUDIO_DRIFT:
+            SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
+            break;
+        }
+        loopPlaying = 0;
+    }
+}
+
+/* A sound effect asked to stop later stops when its timer runs out. */
+inline void KartAudioChannel::StepPendingStop() {
+    if (pendingStopSE >= 0) {
+        if (--stopTimer <= 0) {
+            SoundMgr_Stop(pendingStopSE | SE_CHANNEL(channel));
+            pendingStopSE = -1;
+        }
+    }
+}
+
 /* Per-frame update of a kart audio channel (laid out by the constructor).
  * Fades the engine loop volume (0x10/0x14) and the second channel (0x1C/0x20)
  * toward their targets in steps of 0.1, starts/stops the loop SEs, pushes
@@ -465,28 +518,13 @@ inline void KartAudioChannel::FollowSource(unsigned int se) {
  * while the engine runs. SE ids are SE_CHANNEL(channel) | base. */
 void KartAudioChannel::Update()
 {
-    if (pendingStopSE >= 0) {
-        if (--stopTimer <= 0) {
-            SoundMgr_Stop(pendingStopSE | SE_CHANNEL(channel));
-            pendingStopSE = -1;
-        }
-    }
+    StepPendingStop();
 
     StepTowards(loopLevel, loopTarget, 0.1f);
     if (loopLevel <= 0.0f) {
         loopTarget = 0.0f;
         loopLevel = 0.0f;
-        if (loopPlaying == 1) {
-            switch (mode) {
-            case KARTAUDIO_GRIP:
-                SoundMgr_Stop(ChannelSe(SE_KART_GRIP));
-                break;
-            case KARTAUDIO_DRIFT:
-                SoundMgr_Stop(ChannelSe(SE_KART_DRIFT));
-                break;
-            }
-            loopPlaying = 0;
-        }
+        StopSlideLoop();
     } else if (loopPlaying == 0) {
         loopPlaying = 1;
         if (enabled == 1) {
@@ -500,16 +538,7 @@ void KartAudioChannel::Update()
             }
         }
     }
-    if (loopPlaying == 1) {
-        switch (mode) {
-        case KARTAUDIO_GRIP:
-            SoundMgr_SetPitch(ChannelSe(SE_KART_GRIP), 16380.0f * loopLevel);
-            break;
-        case KARTAUDIO_DRIFT:
-            SoundMgr_SetPitch(ChannelSe(SE_KART_DRIFT), 16380.0f * loopLevel);
-            break;
-        }
-    }
+    PitchSlideLoop();
 
     StepTowards(engineLevel, engineTarget, 0.1f);
     if (engineLevel <= 0.0f) {
@@ -524,16 +553,7 @@ void KartAudioChannel::Update()
         SoundMgr_SetPitch(ChannelSe(SE_KART_ENGINE), pitch);
     }
 
-    if (tireSE == TIRESE_BROKEN) {
-        if (engineLevel > 0.01f) {
-            if (!SoundMgr_IsActive(ChannelSe(SE_TIRE_BROKEN))) {
-                PlayTireSE(TIRESE_BROKEN);
-            }
-            FollowSource(SE_TIRE_BROKEN);
-        } else {
-            StopTireSE(0);
-        }
-    }
+    KeepBrokenTireSE();
 }
 
 void KartAudioChannel::StopEngineSE(unsigned char flag)

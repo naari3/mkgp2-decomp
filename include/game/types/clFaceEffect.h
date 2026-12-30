@@ -73,6 +73,8 @@ public:
     void Force(int m);
     void SetMode(int m);
     void UpdateSpecial(unsigned char draw, float px, float py);
+    void DrawGlow(ResCtrl &r);
+    void AnimatePen();
     void Dummy(unsigned char draw);
     void Update(unsigned char draw);
     void SetPos(float px, float py) { x = px; y = py; }

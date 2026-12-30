@@ -286,8 +286,7 @@ inline int PlayerData::Resolve(int idx) {
 static inline int CompletionStage(void) {
     int stage = 0;
     int count = 0;
-    int i;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         int rank = g_playerData.cupRank[g_ccClass][i];
         if (rank >= 4) {
             count++;
@@ -297,7 +296,7 @@ static inline int CompletionStage(void) {
         stage = 1;
     }
     count = 0;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         int rank = g_playerData.cupRank[g_ccClass][i];
         if (rank >= 9) {
             count++;
@@ -311,7 +310,6 @@ static inline int CompletionStage(void) {
 /* The cup's round 3, its last front round, is cleared (cupRank 4), as
  * p->HasReachedRound(cc, cup, 3). */
 inline unsigned char PlayerData::RankReached(int cc, int cup) {
-    int rank;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
@@ -319,7 +317,7 @@ inline unsigned char PlayerData::RankReached(int cc, int cup) {
         return 0;
     }
     ToCupRankColumn(cup);
-    rank = cupRank[(unsigned int)cc][cup];
+    int rank = cupRank[(unsigned int)cc][cup];
     if (rank >= 4) {
         return 1;
     }
@@ -329,8 +327,7 @@ inline unsigned char PlayerData::RankReached(int cc, int cup) {
  * then set g_allCupsComplete[cc]. */
 inline unsigned char PlayerData::AllCupsComplete(int cc) {
     unsigned char all = 1;
-    int cup;
-    for (cup = CUP_MR; cup <= CUP_DN; cup++) {
+    for (int cup = CUP_MR; cup <= CUP_DN; cup++) {
         if (cup != CUP_RB && RankReached(cc, cup) == 0) {
             all = 0;
             break;
@@ -360,8 +357,7 @@ inline unsigned char PlayerData::RankReachedSigned(int cc, int cup) {
 /* Whether every cup but Rainbow Road passes RankReachedSigned in class cc. */
 inline unsigned char PlayerData::AllCupsCompleteSigned(int cc) {
     unsigned char all = 1;
-    int cup;
-    for (cup = CUP_MR; cup <= CUP_DN; cup++) {
+    for (int cup = CUP_MR; cup <= CUP_DN; cup++) {
         if (cup != CUP_RB && RankReachedSigned(cc, cup) == 0) {
             all = 0;
             break;
@@ -412,15 +408,13 @@ static inline int RollRareItem(void) {
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */
 void PlayerData::Reset(unsigned char updateCardUse) {
-    int i;
-    int j;
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         name[i] = 0;
     }
-    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
+    for (int i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
         unlockFlags[i] = 0;
     }
-    for (j = 0; j < PLAYERDATA_EXTRA_COUNT; j++) {
+    for (int j = 0; j < PLAYERDATA_EXTRA_COUNT; j++) {
         extraFlags[j] = 0;
     }
     selected[0] = -1;
@@ -441,7 +435,7 @@ void PlayerData::Reset(unsigned char updateCardUse) {
     cardState = CARDVER_CURRENT;
     streak = 0;
     unsigned char *flag = unlockFlags;
-    for (i = 0; i < 14; i++) {
+    for (int i = 0; i < 14; i++) {
         *flag++ = 1;
     }
     lastGetItem = PLAYERDATA_NO_LAST_ITEM;
@@ -457,7 +451,7 @@ void PlayerData::Reset(unsigned char updateCardUse) {
             cupRank[cc][cup] = 0;
         }
     }
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         g_allCupsComplete[i] = 0;
     }
     playCount = 0;
@@ -488,19 +482,14 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
     }
     if (writeLocTest != 1) {
         int modes[3] = { count, clears100, clears150 };
-        int cc;
-        int pass;
-        int cup;
-        int round;
-        int i;
-        for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
+        for (int cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
             count = modes[cc];
             if (count > 0) {
                 g_ccClass = (CcClass)cc;
-                for (pass = 0; pass < count; pass++) {
-                    for (cup = CUP_MR; cup < CUP_DN + 1; cup++) {
+                for (int pass = 0; pass < count; pass++) {
+                    for (int cup = CUP_MR; cup < CUP_DN + 1; cup++) {
                         g_cupId = cup;
-                        for (round = 0; round < 4; round++) {
+                        for (int round = 0; round < 4; round++) {
                             int r = round;
                             if (pass == 1) {
                                 r = round + 4;
@@ -517,10 +506,10 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
             }
         }
         if (allItems == 1) {
-            for (i = 14; i <= 59; i++) {
+            for (int i = 14; i <= 59; i++) {
                 unlockFlags[i] = 1;
             }
-            for (i = 3; i <= 48; i++) {
+            for (int i = 3; i <= 48; i++) {
                 extraFlags[i] = 1;
             }
         }
@@ -534,19 +523,16 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
             extraFlags[2] = RollRareItem() != 0;
         }
         {
-            int maximum;
-            int coin;
-            maximum = -1;
-            for (coin = 0; coin < mileage; coin++) {
+            int maximum = -1;
+            for (int coin = 0; coin < mileage; coin++) {
                 int index = CoinMilestone_FindIndex(coin);
                 if (index < 0) {
                     DebugPrintf("MilageMax!! - game/card2.cpp %d\n", 537);
                     return;
                 }
                 if (maximum < index) {
-                    CoinMilestone *entry;
                     maximum = index;
-                    entry = CoinMilestone_Get(index);
+                    CoinMilestone *entry = CoinMilestone_Get(index);
                     if (entry != 0 && entry->type == MILESTONE_ITEM) {
                         CardReward_PickForCharacter(character);
                         int item = CardReward_GetPicked();
@@ -565,8 +551,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
 unsigned char PlayerData::HasItem(int id, unsigned char aliases) {
     signed char idAlias = 0;
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
-    int i;
-    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
+    for (int i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
         if (unlockFlags[i] == 1) {
             int item = ResolveUnlockedIdByIndex(i);
             unsigned char found = 0;
@@ -606,8 +591,7 @@ unsigned char PlayerData::HasItem(int id, unsigned char aliases) {
 
 /* Marks each class whose cups are all complete (never clears a mark). */
 void PlayerData::RefreshAllCupsComplete() {
-    int cc;
-    for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
+    for (int cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
         if (AllCupsCompleteSigned(cc) == 1) {
             g_allCupsComplete[cc] = 1;
         }
@@ -792,18 +776,14 @@ void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKo
  * the first kItemUnlockRemap upgrade whose extra flag the card has; 0 for
  * a slot out of range. */
 int PlayerData::ResolveUnlockedIdByIndex(int idx) {
-    int id;
-    int i;
-    int r;
-    const UnlockRemap *remap;
 
     if (idx < 0 || (unsigned int)idx >= PLAYERDATA_ITEM_COUNT) {
         return 0;
     }
-    id = kItemBaseIdTable[idx];
-    remap = kItemUnlockRemap;
-    for (i = 0; i < 3; i++, remap++) {
-        r = CheckRemap(remap, id);
+    int id = kItemBaseIdTable[idx];
+    const UnlockRemap *remap = kItemUnlockRemap;
+    for (int i = 0; i < 3; i++, remap++) {
+        int r = CheckRemap(remap, id);
         if (r >= 0) {
             id = r;
             break;
@@ -817,12 +797,10 @@ int PlayerData::ResolveUnlockedIdByIndex(int idx) {
  * the last missing item, allItems is set. */
 void PlayerData::GrantItem(int id, unsigned char select) {
     int before = CountUnlocked();
-    int flagIdx;
-    int i;
-    for (i = 0; i < 120; i++) {
+    for (int i = 0; i < 120; i++) {
         const UnlockGrant *grant = &kItemUnlockGrants[i];
         if (id == grant->id) {
-            flagIdx = grant->flagIdx;
+            int flagIdx = grant->flagIdx;
             if (flagIdx >= 0) {
                 unlockFlags[flagIdx] = 1;
             }
@@ -833,14 +811,13 @@ void PlayerData::GrantItem(int id, unsigned char select) {
         }
     }
     if (select == 1) {
-        int after;
-        for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
+        for (int i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
             if (id == Resolve(i)) {
                 lastGetItem = i;
                 break;
             }
         }
-        after = CountUnlocked();
+        int after = CountUnlocked();
         if (before != after && after == GetItemTotal()) {
             allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
@@ -859,8 +836,7 @@ unsigned char PlayerData::HasExtraItem() {
  * ExcludePairs) counted once when it has both. */
 int PlayerData::CountItems() {
     int n = 0;
-    int i;
-    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
+    for (int i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
         if (unlockFlags[i] == 1) {
             n++;
         }
@@ -1059,11 +1035,10 @@ static const char *const sCupRankTags[3][8] = {
 /* The URA (reverse) cups of class cc open once round 3 of all eight cups is
  * cleared (cupRank 4 or more). */
 bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
-    int i;
     if (cc < 0 || cc > 2) {
         return 0;
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (p->cupRank[cc][i] < 4) {
             return 0;
         }
@@ -1122,7 +1097,6 @@ unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
  * 4..7): the rank must be above the round, the ura ones counting one more
  * for the cleared cup between them (CUPRANK_CLEARED). */
 unsigned char PlayerData::HasReachedRound(int cc, int cup, int round) {
-    int need;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
@@ -1130,7 +1104,7 @@ unsigned char PlayerData::HasReachedRound(int cc, int cup, int round) {
         return 0;
     }
     ToCupRankColumn(cup);
-    need = (unsigned char)(round + 1);
+    int need = (unsigned char)(round + 1);
     if (round >= 4) {
         need++;
     }
@@ -1152,7 +1126,6 @@ unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
  * PlayerData::HasReachedRound for round 3 or 7 written out. */
 unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     int round = 7;
-    int need;
     if (ura == 0) {
         round = 3;
     }
@@ -1160,7 +1133,7 @@ unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
         return 0;
     }
     ToCupRankColumn(cup);
-    need = (unsigned char)(round + 1);
+    int need = (unsigned char)(round + 1);
     if (round >= 4) {
         need++;
     }
@@ -1198,11 +1171,9 @@ int PlayerData_GetStreak(PlayerData *p) {
  * labels name the fields. Its own name, the statements between the prints and
  * the values of "used", "in_flag" and the two item counts are guesses. */
 void PlayerData_DebugPrint(PlayerData *self) {
-    int i;
-    int j;
 
     DebugPrintf("name           : ");
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         DebugPrintf("%c", self->name[i]);
     }
     DebugPrintf("\n");
@@ -1233,11 +1204,11 @@ void PlayerData_DebugPrint(PlayerData *self) {
     DebugPrintf("itempack       : %d, %d, %d\n", self->selected[0], self->selected[1], self->selected[2]);
     DebugPrintf("所持アイテム数 : %d\n", self->CountItems());
     DebugPrintf("保存アイテム数 : %d\n", self->GetItemTotal());
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         DebugPrintf("results(stage%02d) : %d, %d, %d\n", i, self->cupRank[0][i], self->cupRank[1][i], self->cupRank[2][i]);
     }
-    for (i = 0; i < 8; i++) {
-        for (j = 0; j < 4; j++) {
+    for (int i = 0; i < 8; i++) {
+        for (int j = 0; j < 4; j++) {
             DebugPrintf("ghost[%d][%02d] - win : %d - %d\n", i, j, self->completed[1][i][j], self->visited[1][i][j]);
         }
     }
@@ -1250,11 +1221,6 @@ void PlayerData_DebugPrint(PlayerData *self) {
 int card_pack(PlayerData *self, unsigned char *out, int mode) {
     Bitpack pack;
     unsigned char buf[CARD_TRACK_BYTES];
-    unsigned short title;
-    unsigned char title2;
-    int sum;
-    unsigned char *p;
-    int chara;
 
     DebugPrintf("******** card pack **********\n");
     if (out == 0) {
@@ -1275,15 +1241,15 @@ int card_pack(PlayerData *self, unsigned char *out, int mode) {
     bitpack_write_field(&pack, self->live == 1 ? 1 : 0, "LIVE-TAG", 0);
     bitpack_write_field(&pack, self->playsLeft, "REMAIN", 0);
     bitpack_write_field(&pack, self->update == 1 ? 1 : 0, "UPDATE", 0);
-    chara = (unsigned char)self->lastCharacter;
+    int chara = (unsigned char)self->lastCharacter;
     chara = (signed char)chara;
     if (chara >= CHARA_COUNT) {
         chara = 0;
     }
     bitpack_write_field(&pack, chara, "LAST_CHARA_TAG", 0);
     bitpack_write_field(&pack, self->lastKart & 1, "LAST_KART_TAG", 0);
-    title = 0;
-    title2 = 0;
+    unsigned short title = 0;
+    unsigned char title2 = 0;
     calc_title_params(teSingleton<clRankLog>::GetInstance(), &title, &title2, self->title, self->titleParam,
                       self->titleName);
     bitpack_write_field(&pack, title & 0x3FF, "TITLE", 0);
@@ -1348,8 +1314,8 @@ int card_pack(PlayerData *self, unsigned char *out, int mode) {
     }
     self->writeLocTest = 0;
     bitpack_write_field(&pack, 0, "CHECKSUM", 0);
-    sum = 0;
-    p = buf;
+    int sum = 0;
+    unsigned char *p = buf;
     for (int i = 0; i < CARD_TRACK_BYTES; i++) {
         sum += *p++;
     }
@@ -1362,22 +1328,18 @@ int card_pack(PlayerData *self, unsigned char *out, int mode) {
  * With publish set, a good card also marks the card in use. Returns 1 when
  * the card was read. */
 unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *raw, unsigned char publish) {
-    unsigned char result;
-    int version;
-    Bitpack *pack;
     unsigned char copy[CARD_TRACK_BYTES];
-    LegacyCardData legacy;
     DebugPrintf("******** card unpack **********\n");
     if (!raw) {
         DebugPrintf("memory null\n");
         return 0;
     }
-    result = 0;
+    unsigned char result = 0;
     memcpy(copy, raw, CARD_TRACK_BYTES);
-    version = PlayerData_ReadCardVersion(self, copy);
+    int version = PlayerData_ReadCardVersion(self, copy);
     if (version < 0) return 0;
     self->cardState = version;
-    pack = 0;
+    Bitpack *pack = 0;
     memcpy(copy, raw, CARD_TRACK_BYTES);
     if (self->cardState >= 0) {
         if (self->cardState == CARDVER_CURRENT) {
@@ -1386,6 +1348,7 @@ unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *raw, unsigne
                 result = card_unpack(self, pack, publish);
             }
         } else if (self->cardState == CARDVER_LEGACY_1 || self->cardState == CARDVER_LEGACY_0) {
+            LegacyCardData legacy;
             legacy.InitDefaults(1);
             result = legacy.Unpack(raw, 0);
             if (result == 0) {
@@ -1428,20 +1391,14 @@ unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *raw, unsigne
  * self is not read. */
 int PlayerData_ReadCardVersion(PlayerData *self, unsigned char *raw) {
     Bitpack pack;
-    unsigned int checksum;
-    unsigned int value;
-    int version;
     unsigned int sum;
-    int j;
-    int i;
-    unsigned char *p;
     bitpack_init(&pack, g_cardVersionBitFields, 3, raw, 0);
-    p = raw;
-    checksum = 0;
+    unsigned char *p = raw;
+    unsigned int checksum = 0;
     sum = 0;
     bitpack_read_field_by_name(&pack, "CHECKSUM", &checksum, 0);
     bitpack_write_field(&pack, 0, "CHECKSUM", 0);
-    for (i = 0; i < CARD_TRACK_BYTES; i++) {
+    for (int i = 0; i < CARD_TRACK_BYTES; i++) {
         sum += *p++;
     }
     bitpack_write_field(&pack, checksum, "CHECKSUM", 0);
@@ -1451,7 +1408,8 @@ int PlayerData_ReadCardVersion(PlayerData *self, unsigned char *raw) {
         return -1;
     }
     DebugPrintf("app code ");
-    for (j = 0; j < 3; j++) {
+    for (int j = 0; j < 3; j++) {
+        unsigned int value;
         bitpack_read_field_by_name(&pack, "APP-CODE", &value, j);
         DebugPrintf("%c", value);
         if ((unsigned int)"MKA"[j] != value) {
@@ -1459,7 +1417,7 @@ int PlayerData_ReadCardVersion(PlayerData *self, unsigned char *raw) {
         }
     }
     DebugPrintf("\n");
-    version = -1;
+    int version = -1;
     bitpack_read_field_by_name(&pack, "VERSION", (unsigned int *)&version, 0);
     DebugPrintf("version %d\n", version);
     return version;

@@ -28,32 +28,32 @@ float g_mameDrinkHandHeight; /* .sbss: never set, so 0 */
 
 /* The drink in the hand with its refresh effect above it, until used. */
 void Item_Tick_MameDrink(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
-    float m[4][4];
-    Vec pos;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(g_mameDrinkModelIndex);
         self->ShowTransparent();
-        w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
+        work->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         break;
     }
-    self->HoldOnHandJoint(w->driver, g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale);
-    if (w->fx) {
+    self->HoldOnHandJoint(work->driver, g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale);
+    if (work->fx) {
+        float m[4][4];
+        Vec pos;
         Vec3_Set(&pos, 0.0f, g_mameDrinkFxHeight, 0.0f);
         self->GetMatrix44(m);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
-            w->fx->RefreshStandby_FollowItem(pos, self->scale * g_mameDrinkFxScale, self->sprite.alpha);
+            work->fx->RefreshStandby_FollowItem(pos, self->scale * g_mameDrinkFxScale, self->sprite.alpha);
         } else {
-            w->fx->RefreshStandby_FollowItem(pos, self->scale * g_mameDrinkFxScale, 0.0f);
+            work->fx->RefreshStandby_FollowItem(pos, self->scale * g_mameDrinkFxScale, 0.0f);
         }
     }
-    if (w->launch) {
-        DrawEffect_FinishAndClear(&w->fx);
+    if (work->launch) {
+        DrawEffect_FinishAndClear(&work->fx);
         self->FreeToPool();
     }
 }

@@ -76,17 +76,17 @@ int clCGameDemoDK::Update() {
     DemoScene_PlaceOnJoint(joint, matrix, 1.45f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
-    Vec d;
-    PSVECSubtract(&cur, &prev, &d);
-    float dist = PSVECMag(&d);
+    Vec heading;
+    PSVECSubtract(&cur, &prev, &heading);
+    float dist = PSVECMag(&heading);
     if (dist != 0.0f && time > 0.0f) {
         Vec fwd;
         Mtx_GetAxisZ(&fwd, matrix);
-        PSVECNormalize(&d, &d);
+        PSVECNormalize(&heading, &heading);
         PSVECNormalize(&fwd, &fwd);
-        Vec c;
-        PSVECCrossProduct(&d, &fwd, &c);
-        angle = 4.0f * asinf(c.x + c.y + c.z);
+        Vec turn;
+        PSVECCrossProduct(&heading, &fwd, &turn);
+        angle = 4.0f * asinf(turn.x + turn.y + turn.z);
     }
     DemoScene_DriveKart(driver, visual, angle, dist);
     Vec t;
@@ -96,10 +96,10 @@ int clCGameDemoDK::Update() {
         if (time == sShellHitFrames[i]) {
             char name[0x100];
             sprintf(name, "challenge_demo_hit_%d_joint", i + 1);
-            HSD_JObj *hj = shells->ResolveJointByName(name);
-            if (hj != 0) {
-                HSD_JObjSetupMatrix(hj);
-                Mtx_GetTranslation(&t, hj->mtx);
+            HSD_JObj *joint = shells->ResolveJointByName(name);
+            if (joint != 0) {
+                HSD_JObjSetupMatrix(joint);
+                Mtx_GetTranslation(&t, joint->mtx);
                 t.y += 5.0f;
                 DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, t);
             }

@@ -39,6 +39,9 @@ struct PathManager {
 
     Waypoint *LookupCheckpointOffset(int kartIndex, int offsetDelta);
     int UpdateAll();
+    void FollowLapSegment(PathEntry *e);
+    void MoveToNode(PathEntry *e, int node);
+    void FinishKart(PathEntry *e);
 };
 
 struct KartDriver;

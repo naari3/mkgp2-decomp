@@ -149,7 +149,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
         self->subStep++;
         /* fall through */
     case ITEM_STEP_RUN:
-        self->HoldOnHandJoint(work->driver, (-2.0f), DEG_TO_RAD(30.0f), 0.2f);
+        self->HoldOnHandJoint(work->driver, -2.0f, DEG_TO_RAD(30.0f), 0.2f);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
             self->sprite.animated = 1;
@@ -189,8 +189,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
     Vec side;
     Vec wallNormal;
     int landed;
-    int i;
-    float ang;
+    float angle;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -246,14 +245,14 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             work->angle = self->rotation.y;
         } else if (self->subStep == WANWAN_RUN_STEER) {
             if (work->timers[1] == 0) {
-                for (i = 0; i < 2; i++) {
+                for (int i = 0; i < 2; i++) {
                     if (i != 0) {
-                        ang = Angle_Wrap((DEG_TO_RAD(-45.0f)) + work->angle);
+                        angle = Angle_Wrap((DEG_TO_RAD(-45.0f)) + work->angle);
                     } else {
-                        ang = Angle_Wrap(DEG_TO_RAD(45.0f) + work->angle);
+                        angle = Angle_Wrap(DEG_TO_RAD(45.0f) + work->angle);
                     }
                     Vec3_Set(&probes[i], 0.0f, 0.0f, 100.0f);
-                    Vec2_RotateY(&probes[i], &probes[i], ang);
+                    Vec2_RotateY(&probes[i], &probes[i], angle);
                     Vec3_Add_DestFirst(&probes[i], &probes[i], &self->position);
                     if (ItemObject_RaycastWall(self->position, probes[i], &hitPos, &hitNormal) != 0) {
                         probes[i].x = hitPos.x;
@@ -265,14 +264,14 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
                 Vec3_Set(&ahead, 0.0f, 0.0f, 100.0f);
                 TurnAndMove(ahead, work->angle, self->position);
                 if (ItemObject_RaycastWall(self->position, ahead, &hit2, &hit2) != 0) {
-                    for (i = 0; i < 2; i++) {
+                    for (int i = 0; i < 2; i++) {
                         if (i != 0) {
-                            ang = Angle_Wrap((DEG_TO_RAD(-90.0f)) + work->angle);
+                            angle = Angle_Wrap((DEG_TO_RAD(-90.0f)) + work->angle);
                         } else {
-                            ang = Angle_Wrap(DEG_TO_RAD(90.0f) + work->angle);
+                            angle = Angle_Wrap(DEG_TO_RAD(90.0f) + work->angle);
                         }
                         Vec3_Set(&side, 0.0f, 0.0f, 100.0f);
-                        TurnAndMove(side, ang, self->position);
+                        TurnAndMove(side, angle, self->position);
                         if (ItemObject_RaycastWall(self->position, side, &hit2, &hit2) != 0) {
                             if (i == 0) {
                                 Vec2_RotateY(&self->velocity, &self->velocity, (DEG_TO_RAD(-10.0f)));

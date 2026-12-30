@@ -15,6 +15,7 @@
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
+#include "game/KeepWithin.h"
 
 inline void DrawEffect::ReleaseSprayChildren(DrawEffectWork *group) {
     for (int index = 0; index < 8; ++index) {
@@ -85,9 +86,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                     group->children[i]->slot.SetRotationZ(Rand_Angle(-180.0f, 180.0f));
                 }
                 float scale = 0.9f * ((16.0f - (ordinal - 8.0f)) / 16.0f) + 0.1f;
-                if (1.0f < scale) {
-                    scale = 1.0f;
-                }
+                KeepAtMost(scale, 1.0f);
                 switch (self->variant) {
                 case GLOWTRAIL_BLUR:
                     break;
@@ -417,8 +416,6 @@ static inline void SmokePiece_Setup(DrawEffect *self) {
 /* One smoke puff (work.smoke), tinted by work.offset, growing or fading in
  * and drifting with the kart it belongs to. */
 void Effect_SmokePiece_Update(DrawEffect *self) {
-    Vec translation;
-    Vec delta;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         SmokePiece_Setup(self);
@@ -446,6 +443,8 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     self->vel.y += 0.01f;
     self->Move();
     if (self->work.driver) {
+        Vec translation;
+        Vec delta;
         self->work.driver->GetRootPosition(&translation);
         Vec3_Subtract_DestFirst(&delta, &translation, &self->work.offset);
         Vec3_Scale(self->work.piece.pull, &delta, &delta);
@@ -539,8 +538,6 @@ static inline void HitSplash_Setup(DrawEffect *self) {
 /* One splash piece of a hit (HitSplashVariant; three times the size with
  * work.hitSplash.big), spinning, thrown out along vel and moving with the kart it belongs to. */
 void Effect_HitSplash_Update(DrawEffect *self) {
-    Vec translation;
-    Vec delta;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         HitSplash_Setup(self);
@@ -568,6 +565,8 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     }
     self->Move();
     if (self->work.driver) {
+        Vec translation;
+        Vec delta;
         self->MoveWithKart(translation, delta);
     }
     if (self->work.item) {

@@ -58,7 +58,6 @@ clLavaLake::~clLavaLake() {}
 
 clLavaSplash::clLavaSplash() {
     int i;
-    char name[0x20];
 
     DebugPrintf(" CreateMapEffect : clLavaSplash\n");
     fluidIn = new clNormal3D("magma_fluid_in.dat", 0);
@@ -69,6 +68,7 @@ clLavaSplash::clLavaSplash() {
     }
     if (fluidOut) {
         for (i = 0; i < 8; i++) {
+            char name[0x20];
             sprintf(name, "magma_fluid3_mf%d_joint", i + 1);
             joints[i] = fluidOut->ResolveJointByName(name);
         }

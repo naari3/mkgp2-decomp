@@ -52,6 +52,7 @@
 #include <dolphin/gx/GXManage.h>
 #include "game/clJobRunner.h"
 #include "game/types/clFlowProcess.h"
+#include "game/KeepWithin.h"
 /* .bss: the countdown's sprites and their digits' anim params. */
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
@@ -142,12 +143,7 @@ CupCourseEntry *CupCourse_GetRoundEntry(int round) {
 }
 
 CourseSelectEntry *GetCourseSelectEntry(int idx) {
-    if (idx < 0) {
-        idx = 0;
-    }
-    if (idx > 15) {
-        idx = 15;
-    }
+    KeepWithin(idx, 0, 15);
     return &g_courseSelectEntries[idx];
 }
 
@@ -459,10 +455,8 @@ static inline void TickCaption() {
             }
             if (g_flowCaptionKind == FLOW_CUP) {
                 int frame = g_flowCaptionTimer;
-                float scale;
-                float y;
-                y = 1.8f * (float)frame;
-                scale = 0.01f * (float)frame;
+                float y = 1.8f * (float)frame;
+                float scale = 0.01f * (float)frame;
                 g_flowCaptionSprite->y = 210.0f + y;
                 g_flowCaptionSprite->scaleY = 1.0f + scale;
                 if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
@@ -933,7 +927,6 @@ int InitBGM(void) {
  * down it beeps once as each whole second is crossed, six beeps in all,
  * re-armed whenever the time is above 7 or hidden. */
 int FlowTimer_Set(float value) {
-    unsigned char crossed;
     if (100.0f <= value) return 0;
     if (value < 0.0f || 7.0f < value) g_flowTimerBeepsLeft = 6;
     if (value < 0.0f) {
@@ -944,7 +937,7 @@ int FlowTimer_Set(float value) {
         g_flowTimerValue = -1.0f;
         return 1;
     }
-    crossed = 0;
+    unsigned char crossed = 0;
     switch (g_flowTimerBeepsLeft) {
     case 6:
         if (6.0f >= value && value >= 5.9f) crossed = 1;
@@ -983,12 +976,10 @@ extern "C" double modf(double, double *);
  * style changes when the time drops below 6). The fraction of the second
  * drives both animations. */
 int FlowTimer_UpdateDigits(void) {
-    double integral;
-    double phase;
-    int digit;
     if (g_flowTimerValue < 0.0f) return 0;
     if (g_flowTimerShown != g_flowTimerValue) {
-        digit = (int)g_flowTimerValue;
+        double integral;
+        int digit = (int)g_flowTimerValue;
         if ((float)digit >= 10.0f) {
             g_flowTimerDigitStyle = TIMER_TWO_DIGITS;
             *g_flowTimerDigitParams[1] = RES_JOU_DIGIT_0 + digit / 10;
@@ -1000,7 +991,7 @@ int FlowTimer_UpdateDigits(void) {
             g_flowTimerDigitStyle = TIMER_RED_DIGIT;
             *g_flowTimerDigitParams[4] = RES_JOU_RED_DIGIT_0 + digit % 10;
         }
-        phase = modf(g_flowTimerValue, &integral);
+        double phase = modf(g_flowTimerValue, &integral);
         if ((signed char)integral != g_flowTimerSecond) {
             if ((signed char)integral >= 6) {
                 /* Original slip: the second is -1 before the first one

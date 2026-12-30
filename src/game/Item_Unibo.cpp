@@ -26,7 +26,7 @@
  * and fades out after 600 frames, or once the kart's ITEMFX_UNIBO flag is
  * gone (checked from frame 60); the first ball carries the looping SE. */
 void Item_Tick_Unibo(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -36,14 +36,14 @@ void Item_Tick_Unibo(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    self->HideInFirstPerson(w->driver);
-    if (w->launch) {
-        if (w->launch == ITEM_LAUNCH_RELEASE) {
+    self->HideInFirstPerson(work->driver);
+    if (work->launch) {
+        if (work->launch == ITEM_LAUNCH_RELEASE) {
             for (int i = 0; i < 3; i++) {
-                ItemObject *o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT);
-                if (o) {
-                    o->variant = i;
-                    o->common.SetUserFrom(*w);
+                ItemObject *hit = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT);
+                if (hit) {
+                    hit->variant = i;
+                    hit->common.SetUserFrom(*work);
                 }
             }
         }
@@ -58,7 +58,7 @@ void Item_Tick_Unibo(ItemObject *self) {
  * the other karts it touches (then rests 5 frames), for up to 600 frames or
  * until the kart loses ITEMFX_UNIBO, then fades out. */
 void Item_Tick_UniboAttached(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *work = &self->common;
     float m[4][4];
 
     switch (self->state) {
@@ -66,59 +66,59 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_U_05_UNI);
         self->sprite.castShadow = 1;
         self->BeginTracking();
-        w->t = 0.0f;
+        work->t = 0.0f;
         {
             /* The starting yaw of each of the three spiny balls. */
             float tbl[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
 
-            w->phase = tbl[self->variant];
+            work->phase = tbl[self->variant];
         }
-        Timers_Start(w->timers, 600);
-        w->timers[2] = 0;
-        w->timers[3] = 60;
-        w->seCh = -1;
+        Timers_Start(work->timers, 600);
+        work->timers[2] = 0;
+        work->timers[3] = 60;
+        work->seCh = -1;
         self->state++;
     case ITEM_STATE_ACTIVE:
         break;
     }
-    self->HideInFirstPerson(w->driver);
+    self->HideInFirstPerson(work->driver);
     if (self->variant == 0) {
-        if (w->seCh < 0) {
-            w->seCh = SoundMgr_FindFreeSEChannel(SE_UNIBO_LOOP);
-            if (w->seCh >= 0) {
-                SoundMgr_PlaySE_Positional(SE_UNIBO_LOOP, self->position, w->seCh);
+        if (work->seCh < 0) {
+            work->seCh = SoundMgr_FindFreeSEChannel(SE_UNIBO_LOOP);
+            if (work->seCh >= 0) {
+                SoundMgr_PlaySE_Positional(SE_UNIBO_LOOP, self->position, work->seCh);
             }
         } else {
-            SoundMgr_SetPos_WithChannel(SE_UNIBO_LOOP, self->position, w->seCh);
+            SoundMgr_SetPos_WithChannel(SE_UNIBO_LOOP, self->position, work->seCh);
         }
     }
-    if (self->CheckCollision() == ITEMCOLL_HIT && w->driver != ItemTracker_GetTargetKart(self)) {
+    if (self->CheckCollision() == ITEMCOLL_HIT && work->driver != ItemTracker_GetTargetKart(self)) {
         self->DispatchHit(0, 0, 0);
         ItemTracker_SetTrackPhase(self, 0);
-        w->timers[1] = 5;
+        work->timers[1] = 5;
     }
-    self->BackOnTrackAfter(w->timers[1]);
-    if (w->timers[3] == 0) {
-        if (!w->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
-            w->timers[0] = 0;
+    self->BackOnTrackAfter(work->timers[1]);
+    if (work->timers[3] == 0) {
+        if (!work->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
+            work->timers[0] = 0;
         }
     }
-    if (w->timers[0] == 0) {
+    if (work->timers[0] == 0) {
         if (self->FadeStep(0.1f)) {
-            SoundMgr_EndSE(SE_UNIBO_LOOP, w->seCh);
+            SoundMgr_EndSE(SE_UNIBO_LOOP, work->seCh);
             ItemTracker_ReleaseLock(self);
             self->FreeToPool();
             return;
         }
     }
-    Float_StepUp(&w->t, 0.05f, 1.0f);
-    Angle_TurnBy(w->phase, -5.0f);
-    Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->t);
-    Vec2_RotateY(&self->position, &self->position, w->phase);
-    w->driver->GetRootMatrix44(m);
+    Float_StepUp(&work->t, 0.05f, 1.0f);
+    Angle_TurnBy(work->phase, -5.0f);
+    Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * work->t);
+    Vec2_RotateY(&self->position, &self->position, work->phase);
+    work->driver->GetRootMatrix44(m);
     Mtx44_TransformVec3(&self->position, m, self->position);
     Angle_TurnBy(self->rotation.y, -10.0f);
-    self->scale = 0.8f * w->t;
+    self->scale = 0.8f * work->t;
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Timers_Tick(w->timers);
+    Timers_Tick(work->timers);
 }

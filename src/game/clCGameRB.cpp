@@ -613,10 +613,10 @@ RRPathFollower::RRPathFollower(const Vec *pos) {
 /* Puts the rival's kart (a CPU kart, Mario) on start slot startSlot,
  * unhittable, with kart parameter set kKartParams_CcVariant5_150cc, and takes
  * its timings from course (the challenge's RIRivalInfo). */
-RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
+RIRival::RIRival(PathManager *paths, int startSlot, const RIRivalInfo *course) {
     info = course;
     car = 0;
-    path = p;
+    path = paths;
     GetStartPosition(startSlot, &pos.x, &pos.y, &pos.z);
     if (g_ccClass == CCCLASS_150) {
         car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, 5, 0, 0);
@@ -757,11 +757,11 @@ static int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
     int best = 0;
     float bestDist = 0.0f;
     for (int i = 0; i < count; i++) {
-        Vec d;
-        d.x = pts[i].x - pos->x;
-        d.y = pts[i].y - pos->y;
-        d.z = pts[i].z - pos->z;
-        float dist = PSVECSquareMag(&d);
+        Vec offset;
+        offset.x = pts[i].x - pos->x;
+        offset.y = pts[i].y - pos->y;
+        offset.z = pts[i].z - pos->z;
+        float dist = PSVECSquareMag(&offset);
         if (i == 0 || dist < bestDist) {
             best = i;
             bestDist = dist;
@@ -794,18 +794,18 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
     Vec dir;
 
     float dist = 0.0f;
-    int a = RR_FindNearest(pts, count, from);
-    int b = RR_FindNearest(pts, count, to);
-    if (a != b) {
-        if (a > b) {
-            for (int i = b; i < a; i++) {
+    int first = RR_FindNearest(pts, count, from);
+    int last = RR_FindNearest(pts, count, to);
+    if (first != last) {
+        if (first > last) {
+            for (int i = last; i < first; i++) {
                 rel.x = pts[i + 1].x - pts[i].x;
                 rel.y = pts[i + 1].y - pts[i].y;
                 rel.z = pts[i + 1].z - pts[i].z;
                 dist += PSVECMag(&rel);
             }
         } else {
-            for (int i = a; i < b; i++) {
+            for (int i = first; i < last; i++) {
                 rel.x = pts[i + 1].x - pts[i].x;
                 rel.y = pts[i + 1].y - pts[i].y;
                 rel.z = pts[i + 1].z - pts[i].z;
@@ -813,13 +813,13 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
             }
         }
     }
-    rel = pts[a];
+    rel = pts[first];
     PSVECSubtract(from, &rel, &rel);
-    RR_Direction(pts, count - 1, a, &dir);
+    RR_Direction(pts, count - 1, first, &dir);
     dist += PSVECDotProduct(&rel, &dir);
-    rel = pts[b];
+    rel = pts[last];
     PSVECSubtract(to, &rel, &rel);
-    RR_Direction(pts, count - 1, b, &dir);
+    RR_Direction(pts, count - 1, last, &dir);
     dist -= PSVECDotProduct(&rel, &dir);
     return dist;
 }
@@ -827,10 +827,10 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
 /* The pointer is const itself, which makes it a copy of its own: a caller that
  * has already read f->lane reads it again here (as the target does in
  * RIRival::Tactics). */
-static void RR_SetLane(RRPathFollower *const f, int lane) {
-    if (lane >= 0 && lane < 3 && f->lane != lane) {
-        f->lane = lane;
-        f->needsSearch = 1;
+static void RR_SetLane(RRPathFollower *const path, int lane) {
+    if (lane >= 0 && lane < 3 && path->lane != lane) {
+        path->lane = lane;
+        path->needsSearch = 1;
     }
 }
 
@@ -854,31 +854,29 @@ inline void RIRival::PickAccel(float dist) {
     } else {
         accelScale = info->accelAhead;
     }
-
 }
 
 /* A banana for a player behind, something to throw at one ahead. */
 inline void RIRival::PickItem(float dist) {
-    int r;
         if (dist < -50.0f) {
             item = ITEM_BANANA;
         } else if (dist > 50.0f) {
             if (dist < 500.0f) {
-                r = (int)OSTicksToMilliseconds(OSGetTick()) %
+                int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
                     (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
-                if (r < info->nearWeight[0]) {
+                if (roll < info->nearWeight[0]) {
                     item = ITEM_BLACK_KOURA;
-                } else if (r - info->nearWeight[0] < info->nearWeight[1]) {
+                } else if (roll - info->nearWeight[0] < info->nearWeight[1]) {
                     item = ITEM_BANANA_HOU_2;
                 } else {
                     item = ITEM_MIDORI_KOURA;
                 }
             } else {
-                r = (int)OSTicksToMilliseconds(OSGetTick()) %
+                int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
                     (info->farWeight[0] + info->farWeight[1] + info->farWeight[2]);
-                if (r < info->farWeight[0]) {
+                if (roll < info->farWeight[0]) {
                     item = ITEM_BLACK_KOURA;
-                } else if (r - info->farWeight[0] < info->farWeight[1]) {
+                } else if (roll - info->farWeight[0] < info->farWeight[1]) {
                     item = ITEM_BANANA_HOU_2;
                 } else {
                     item = ITEM_MIDORI_KOURA;
@@ -900,16 +898,11 @@ inline void RIRival::ItemDone() {
  * info->nearWeight / farWeight). */
 void RIRival::Tactics() {
     Vec other;
-    Vec me;
+    Vec own;
     Vec side;
     Vec dir;
     Vec n;
-    Vec fwd;
-    Vec hit;
-    Vec nrm;
     float (*mtx)[4];
-    RRPathFollower *f;
-    int lane;
 
     if (info == 0 || !IsRaceStarted() || holdFrames > 0) {
         return;
@@ -932,27 +925,27 @@ void RIRival::Tactics() {
     }
     mtx = car->GetDriver()->GetKartRootMtx();
     float (*o)[4] = player->GetKartRootMtx();
-    Mtx_GetTranslation(&me, mtx);
+    Mtx_GetTranslation(&own, mtx);
     Mtx_GetTranslation(&other, o);
-    float dist = follower->CalcDistance(&other, &me);
-    PSVECSubtract(&other, &me, &dir);
+    float dist = follower->CalcDistance(&other, &own);
+    PSVECSubtract(&other, &own, &dir);
     PSVECNormalize(&dir, &n);
     float dot = PSVECDotProduct(&dir, &side);
 
     PickAccel(dist);
-    f = follower;
-    lane = f->lane;
+    RRPathFollower *path = follower;
+    int lane = path->lane;
     if (dist > 300.0f || dist < -300.0f) {
         if (laneCooldown == 0) {
-            RR_SetLane(f, 1);
+            RR_SetLane(path, 1);
             laneCooldown = 120;
         }
     } else if (dist > 0.0f) {
         if (dot > 0.0f && dot < 50.0f) {
-            if (f->lane == 2) {
-                lane = f->lane - 1;
+            if (path->lane == 2) {
+                lane = path->lane - 1;
             } else {
-                lane = f->lane + 1;
+                lane = path->lane + 1;
             }
         }
         if (dot < 0.0f && dot > -50.0f) {
@@ -992,6 +985,7 @@ void RIRival::Tactics() {
         car->GetDriver()->ResetHoldPose();
         ItemDone();
     } else if (aimFrames > 0) {
+        Vec fwd;
         aimFrames--;
         fwd.x = mtx[0][2];
         fwd.y = 0.0f;
@@ -1000,7 +994,9 @@ void RIRival::Tactics() {
         if (PSVECDotProduct(&n, &fwd) > 0.98f) {
             aimFrames = 0;
         } else if (item != ITEM_BANANA && dist > 50.0f) {
-            if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
+            Vec hit;
+            Vec normal;
+            if (!Terrain_RaycastWall(&other, &own, &hit, &normal)) {
                 aim = other;
             }
         }
@@ -1066,15 +1062,12 @@ inline void RRPathFollower::NextRoute() {
  * (to the next route after a warp zone). */
 void RIRival::Update() {
     float steer;
-    float accel;
     float (*mtx)[4];
-    float side;
-    float t;
     Vec toAim;
     Vec fwd;
     Vec right;
 
-    accel = steer = 0.0f;
+    float accel = steer = 0.0f;
 
     mtx = car->GetDriver()->GetKartRootMtx();
     float speed = car->GetCurrentSpeed();
@@ -1095,7 +1088,7 @@ void RIRival::Update() {
         if (holdFrames > 0) {
             holdFrames--;
         }
-        side = PSVECDotProduct(&toAim, &right);
+        float side = PSVECDotProduct(&toAim, &right);
         if (PSVECDotProduct(&toAim, &fwd) <= 0.0f) {
             if (side > 0.0f) {
                 side = 1.0f;
@@ -1104,7 +1097,7 @@ void RIRival::Update() {
             }
         }
         steer = Saturate<float>(-side * g_rivalAiSteerGain, -1.0f, 1.0f);
-        t = (speed - g_rivalAiSpeedBase) / g_rivalAiSpeedRange;
+        float t = (speed - g_rivalAiSpeedBase) / g_rivalAiSpeedRange;
         if (steer > g_rivalAiSteerDeadzone) {
             accel = Saturate<float>(1.0f - t * (steer - g_rivalAiSteerDeadzone), 0.0f, 1.0f);
         } else if (steer < -g_rivalAiSteerDeadzone) {
@@ -1164,11 +1157,9 @@ inline void clCGameRB::ShowResult() {
 
 /* The first of the two over the goal ends the race. */
 inline void clCGameRB::CheckGoal() {
-    int rival;
-    int mine;
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        mine = car->GetDriver()->lap;
-        rival = this->rival->car->GetDriver()->lap;
+        int mine = car->GetDriver()->lap;
+        int rival = this->rival->car->GetDriver()->lap;
         if (mine <= 0) {
             finished = 1;
             won = true;
@@ -1185,7 +1176,6 @@ inline void clCGameRB::CheckGoal() {
 /* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameRB::Update() {
-
     if (active == 0) {
         active = 1;
     }

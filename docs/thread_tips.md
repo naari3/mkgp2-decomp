@@ -16166,7 +16166,37 @@ runs written out more than once. What decided whether a helper fits:
   reference (`KartDriver *&driver`, `const float &scale`), often matches where
   all-by-value and all-by-reference both differ.
 
-### Splitting a long update function (12-30)
+### Locals declared at the top (12-30)
+
+`python3 -I tools/helpers/narrow_locals.py --write FILE.cpp ...` moves a local
+that is declared without a value to its first assignment, into the only block
+that uses it, or into the `for` that counts with it, and keeps each move whose
+object stays the same. On the item, effect, challenge and flow files 230 of
+about 480 moved; for the rest the place of the declaration changes registers or
+stack slots, so it stays. The script refuses to take a value that is carried
+from one round of a loop to the next into the loop body (`bestAngle` in
+Item.cpp): the compiler gives the same code for that, but the C would be wrong
+elsewhere.
+
+## Limits written out by hand (12-30)
+
+`if (1.0f < x) { x = 1.0f; }` and its relatives are in `game/KeepWithin.h` as
+KeepAtLeast, KeepAtMost and KeepWithin. `python3 -I tools/helpers/limits.py
+--write FILE.cpp ...` puts them in and keeps each one whose object stays the
+same: 80 of about 120 in the item, effect, challenge and flow files. The
+others stay written out.
+
+## Naming locals (12-30)
+
+`tools/helpers/rename_local.py` reads lines `FILE LINE OLD NEW` and renames a
+local or parameter inside its own scope only, leaving members, strings and
+comments alone. It refuses a name that is already used there. Local names never
+change the code, so a run needs only one build to check for typing errors.
+
+In the item files the item is `self` and its work area `work` everywhere (it was
+`self`/`item` and `w`/`sub`/`context`/`state`, by file).
+
+## Splitting a long update function (12-30)
 
 `python3 -I tools/helpers/extract_blocks.py find FILE FUNCTION 7` tries every
 block and case body of a function as an inline helper (as a member when the

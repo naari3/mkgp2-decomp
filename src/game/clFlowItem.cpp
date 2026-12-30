@@ -29,6 +29,7 @@
 #include "game/MenuInputReset.h"
 #include "game/SafeDelete.h"
 #include "game/FloatStep.h"
+#include "game/KeepWithin.h"
 #include <dolphin/gx/GXEnum.h>
 /* clFlowItem: the item-award flow scene (a clFlowProcess) and the item-select
    screen it owns: item grid choice cursor, three-item selection and the result
@@ -151,7 +152,7 @@ inline ItemGridState::~ItemGridState() {
 
 static int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
-    if (character < 0) character = 0;
+    KeepAtLeast(character, 0);
     if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return items[row][column];
@@ -259,9 +260,9 @@ inline void ItemGridState::PresentationParams() {
 }
 
 inline void ItemGridState::SetTextAlpha(int alpha) {
-    unsigned char a = alpha;
-    unsigned int color = 0xffffff00 | a;
-    unsigned int title = 0xe0202000 | a;
+    unsigned char bits = alpha;
+    unsigned int color = 0xffffff00 | bits;
+    unsigned int title = 0xe0202000 | bits;
     for (int i = 0; i < 3; i++) {
         texts[i][0]->color = title;
         for (int j = 1; j < 4; j++) {
@@ -280,9 +281,9 @@ inline void ItemGridState::InitializeItem(PlayerData *player, int *ids, int i) {
         id = ItemUnlock_Get(character, ItemUnlock_FindColumn(player->selected[i]));
         if (player->unlockFlags[id] == 0) {
             int j;
-            const int *p = g_itemGridFallbackIds;
-            for (j = 0; j < 3; ++p, ++j) {
-                int candidate = *p;
+            const int *fallback = g_itemGridFallbackIds;
+            for (j = 0; j < 3; ++fallback, ++j) {
+                int candidate = *fallback;
                 found = 0;
                 for (int k = 0; k < 3; ++k) {
                     if (candidate == ids[k]) {
@@ -372,11 +373,11 @@ inline void ItemGridState::DrawGrid() {
             }
         }
     }
-    TextRenderer *ctx = TextRenderer::GetInstance();
+    TextRenderer *text = TextRenderer::GetInstance();
     for (j = 0; j < 3; j++) {
         for (int k = 0; k < 4; k++) {
             if (texts[j][k]) {
-                ctx->Draw(texts[j][k], 6);
+                text->Draw(texts[j][k], 6);
             }
         }
     }
@@ -414,7 +415,7 @@ inline void ItemSelectState::Ready() {
  * the two texts of every item the player has unlocked. */
 static int ChoiceCharacter() {
     int character = g_characterId;
-    if (character < 0) character = 0;
+    KeepAtLeast(character, 0);
     if (character >= CHARA_COUNT) character = 0;
     return character;
 }
@@ -584,8 +585,6 @@ void RefillChoice::MoveCursor(int step) {
 
 /* Makes the plate and the card texts, both hidden, and looks up the last items. */
 ItemGridState::ItemGridState() {
-    int row;
-    int col;
     selected = 0;
     phase = PHASE_IDLE;
     done = 0;
@@ -609,8 +608,8 @@ ItemGridState::ItemGridState() {
     SpriteHandle_SetActiveFlag(handle, 0);
     SpriteHandle_RecomputeCull(handle);
 
-    for (row = 0; row < 3; ++row) {
-        for (col = 0; col < 4; ++col) {
+    for (int row = 0; row < 3; ++row) {
+        for (int col = 0; col < 4; ++col) {
             texts[row][col] = new TextManager;
             texts[row][col]->SetTexture("");
             texts[row][col]->advance = -1.0f;
@@ -636,7 +635,7 @@ inline void ItemGridState::TickOpen() {
     }
     if (timer < 6) {
         float alpha = (float)((timer - 2) / 3);
-        if (alpha < 0.0f) alpha = 0.0f;
+        KeepAtLeast(alpha, 0.0f);
         groups[GRID_NEW]->sprite->alpha = alpha;
         groups[GRID_LAST]->sprite->alpha = alpha;
     }
@@ -677,8 +676,7 @@ void ItemGridState::Update() {
         if (direction) {
             int previous = selected;
             selected += direction;
-            if (selected < 0) selected = 0;
-            if (selected > 1) selected = 1;
+            KeepWithin(selected, 0, 1);
             if (previous != selected) UiSE_SelectChange();
             int other = (~selected) & 1;
             groups[GRID_NEW + selected]->Reload(SPR_TAB_ITEMSEL_PACKSEL_SEL);
@@ -707,8 +705,8 @@ void ItemGridState::Update() {
     }
     case ItemGridState::PHASE_CLOSE:
         if (timer >= 7 && timer <= 15 && selected == 1) {
-            float k = 0.125f;
-            int alpha = (int)(255.0f * (1.0f - (timer - 7) * k));
+            float perFrame = 0.125f;
+            int alpha = (int)(255.0f * (1.0f - (timer - 7) * perFrame));
             unsigned char current = texts[0][0]->color;
             if ((unsigned char)alpha > current) alpha = current;
             SetTextAlpha(alpha);
@@ -747,9 +745,9 @@ void ItemGridState::InitSprites() {
     groups[GRID_CARD]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[0]);
     groups[GRID_CARD + 1]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[1]);
     groups[GRID_CARD + 2]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[2]);
-    SpriteAnimSample pos;
     PlayerData *player = &g_playerData;
     for (int i = 0; i < 3; i++) {
+        SpriteAnimSample pos;
         int group = i + 3;
         groups[group]->sprite->alpha = 0.0f;
         groups[group]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[i]);
@@ -779,7 +777,6 @@ void ItemGridState::InitSprites() {
 /* Makes the panel, the table of 6 x 11 item tiles (unknown until owned), the
  * character's head and the dimming sprite, all hidden. */
 ItemSelectState::ItemSelectState() {
-
     refill = 0;
     prompt = 0;
     fadeAlpha = 0;
@@ -798,20 +795,20 @@ ItemSelectState::ItemSelectState() {
     PreloadResource(RES_HEAD_MARIO);
     PreloadResource(RES_ITEMSEL_OWN_ITEMS);
     PreloadResource(RES_ITEMSEL_BAR);
-    ResCtrl res;
-    res.resId = RES_ITEMSEL_PANEL;
-    res.centered = 1;
-    res.x = 322.0f;
-    res.y = 290.0f;
-    res.z = 1.0f;
-    sprites[SPRITE_PANEL] = res.CreateHandle(5);
-    res.Clear();
-    res.resId = CharacterOrder(g_characterId) + RES_HEAD_MARIO;
-    res.centered = 1;
-    res.x = 532.0f;
-    res.y = 186.0f;
-    res.z = 1.0f;
-    sprites[SPRITE_HEAD] = res.CreateHandle(6);
+    ResCtrl plate;
+    plate.resId = RES_ITEMSEL_PANEL;
+    plate.centered = 1;
+    plate.x = 322.0f;
+    plate.y = 290.0f;
+    plate.z = 1.0f;
+    sprites[SPRITE_PANEL] = plate.CreateHandle(5);
+    plate.Clear();
+    plate.resId = CharacterOrder(g_characterId) + RES_HEAD_MARIO;
+    plate.centered = 1;
+    plate.x = 532.0f;
+    plate.y = 186.0f;
+    plate.z = 1.0f;
+    sprites[SPRITE_HEAD] = plate.CreateHandle(6);
     for (int i = 0; i < SPRITE_COUNT; i++) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
@@ -827,12 +824,9 @@ ItemSelectState::ItemSelectState() {
     prompt->SetPos(123.0f, 194.0f);
     prompt->ApplyAlign();
     prompt->color = 0xffffff00;
-    PlayerData *player;
-    int row;
-    int col;
-    player = &g_playerData;
-    for (row = 0; row < 6; row++) {
-        for (col = 0; col < 11; col++) {
+    PlayerData *player = &g_playerData;
+    for (int row = 0; row < 6; row++) {
+        for (int col = 0; col < 11; col++) {
             int idx = row * 11 + col;
             unsigned int resource = RES_ITEM_TILE_UNKNOWN;
             int index = GridItem(g_itemGridIds, col, row);
@@ -840,25 +834,25 @@ ItemSelectState::ItemSelectState() {
             itemSprites[idx] = MakeCell(resource, &choiceY[row]);
         }
     }
-    res.Clear();
-    res.blendMode = GX_BM_BLEND;
-    res.blendSrc = GX_BL_ONE;
-    res.blendDst = GX_BL_ONE;
-    res.resId = RES_ITEMSEL_BAR;
-    res.centered = 1;
-    res.x = 320.0f;
-    res.y = 230.0f;
-    res.z = 1.0f;
-    res.scaleX = 1.1f;
-    res.scaleY = 1.0f;
-    sprites[SPRITE_BAR] = res.CreateHandle(6);
-    res.Clear();
-    res.resId = RES_ITEMSEL_OWN_ITEMS;
-    res.centered = 1;
-    res.x = 532.0f;
-    res.y = 207.0f;
-    res.z = 1.0f;
-    sprites[SPRITE_OWN_ITEMS] = res.CreateHandle(6);
+    plate.Clear();
+    plate.blendMode = GX_BM_BLEND;
+    plate.blendSrc = GX_BL_ONE;
+    plate.blendDst = GX_BL_ONE;
+    plate.resId = RES_ITEMSEL_BAR;
+    plate.centered = 1;
+    plate.x = 320.0f;
+    plate.y = 230.0f;
+    plate.z = 1.0f;
+    plate.scaleX = 1.1f;
+    plate.scaleY = 1.0f;
+    sprites[SPRITE_BAR] = plate.CreateHandle(6);
+    plate.Clear();
+    plate.resId = RES_ITEMSEL_OWN_ITEMS;
+    plate.centered = 1;
+    plate.x = 532.0f;
+    plate.y = 207.0f;
+    plate.z = 1.0f;
+    sprites[SPRITE_OWN_ITEMS] = plate.CreateHandle(6);
     {
         ResCtrl last;
         last.mode = RESCTRL_TEV_COLOR;
@@ -881,8 +875,8 @@ ItemSelectState::ItemSelectState() {
 
 /* The slots are read through the pointer, so the first item is loaded again
  * for the first ResolveUnlockedIdByIndex call, as in the target. */
-static void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s) {
-    for (int i = 0; i < 3; i++) p->selected[i] = s[i].item;
+static void StoreSelection(PlayerData *player, const ItemSelectState::Slot *slot) {
+    for (int i = 0; i < 3; i++) player->selected[i] = slot[i].item;
 }
 
 ItemSelectState::~ItemSelectState() {
@@ -944,7 +938,7 @@ void ItemSelectState::Update() {
     case ItemSelectState::PHASE_SLIDE_IN:
         if (phaseFrames >= 8 && phaseFrames <= 15) {
             float fade = (phaseFrames - 8) / 7.0f;
-            if (fade < 0.0f) fade = 0.0f;
+            KeepAtLeast(fade, 0.0f);
             ApplyFade(fade);
         }
         if (phaseFrames < 25) {
@@ -952,8 +946,8 @@ void ItemSelectState::Update() {
                 float y = choiceY[row];
                 for (i = 0; i < 11; ++i) {
                     int offset = 8 - (phaseFrames - (row + i));
-                    if (offset > 8) offset = 8;
-                    if (offset < 0) offset = 0;
+                    KeepAtMost(offset, 8);
+                    KeepAtLeast(offset, 0);
                     SpriteHandle_SetPos(itemSprites[row * 11 + i],
                         SlideX(offset, choiceX[i]), y);
                 }
@@ -1103,9 +1097,7 @@ void ItemSelectState::FillRemainingSlots() {
 
 /* Makes desc a clear black sheet over the whole screen. */
 static inline void FillScreenBlack(ResCtrl &desc) {
-    desc.mode = RESCTRL_TEV_COLOR;
-    desc.SetSize(640.0f, 480.0f);
-    desc.Show(320.0f, 240.0f);
+    desc.FillScreen();
     for (int k = 0; k < 4; k++) desc.colors[k] = 0;
 }
 
@@ -1214,11 +1206,10 @@ inline void clFlowItem::TickDone() {
  * advance, and the display/message window updates. Returns the next scene id
  * (-1 = stay). */
 int clFlowItem::Update() {
-    PlayerData *pd = &g_playerData;
+    PlayerData *player = &g_playerData;
     int alpha;
-    int flag;
+    int decided;
     unsigned char ok;
-    int i;
     int id;
 
     if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
@@ -1243,9 +1234,9 @@ int clFlowItem::Update() {
             SetSpriteAlpha(hudSpr[0], alpha);
         }
         if (itemSelection->shownFlag == 1) {
-            for (i = 0; i < 3; i++) {
-                id = pd->ResolveUnlockedIdByIndex(pd->selected[0]);
-                ok = pd->HasItem(id);
+            for (int i = 0; i < 3; i++) {
+                id = player->ResolveUnlockedIdByIndex(player->selected[0]);
+                ok = player->HasItem(id);
                 if (ok == 0) {
                     break;
                 }
@@ -1263,13 +1254,13 @@ int clFlowItem::Update() {
         }
         break;
     case ITEMFLOW_GRID:
-        flag = itemGrid->selected;
+        decided = itemGrid->selected;
         if (timeLeft <= 0.0f) {
-            flag = 1;
+            decided = 1;
             itemGrid->automatic = 1;
         }
         if (itemGrid->done == 1) {
-            if (flag == 0) {
+            if (decided == 0) {
                 subState = ITEMFLOW_SELECT;
                 OpenSelection(itemSelection, timeLeft);
             } else {
@@ -1298,12 +1289,12 @@ int clFlowItem::Update() {
         break;
     }
     frameCounter++;
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         if (bgSpr[i]) {
             bgSpr[i]->sprite->AdvanceAnim(0.0165f);
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         SpriteHandle_RecomputeCull(hudSpr[i]);
     }
     itemSelection->Update();

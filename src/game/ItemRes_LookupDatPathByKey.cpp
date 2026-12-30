@@ -520,18 +520,18 @@ const ItemResKey g_itemResKeys[0xF5] = {
 void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx,
                  unsigned int code, int lo) {
     unsigned int hi = (code >> 6) & 0xF;
-    unsigned char c = code & 0x3F;
-    unsigned char l = lo & 0xF;
+    unsigned char index = code & 0x3F;
+    unsigned char low = lo & 0xF;
 
     if (hi == 0xF) {
         *title = 0x42;
-        *sub = l;
-        *idx = c;
+        *sub = low;
+        *idx = index;
         return;
     }
-    *title = l + ((unsigned char)hi << 4);
+    *title = low + ((unsigned char)hi << 4);
     *sub = 0;
-    *idx = c;
+    *idx = index;
 }
 
 /* Packs a title back into what TitleDecode splits. */

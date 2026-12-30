@@ -535,9 +535,8 @@ const void *MiniGame_GetCourseData() {
     }
     if (IsCardPlayAvailable() == 0) {
         return g_miniGameCourseData[course][cc][half];
-    } else {
-        return g_miniGameCardCourseData[course][cc][half];
     }
+    return g_miniGameCardCourseData[course][cc][half];
 }
 
 union CoinTable *MiniGame_GetCoinTable() {

@@ -56,6 +56,7 @@
 #include "game/types/operator_new.h"
 #include "game/JObjInline.h"
 #include "game/SoundOnceInline.h"
+#include "game/KeepWithin.h"
 
 inline void KartDriver::StopItemSound() {
     seSlots[currentISESlot]->StopEffect(0, 1);
@@ -360,18 +361,10 @@ void ItemUseStats::Decrement(int category)
         dropped--;
         break;
     }
-    if (selfUse < 0) {
-        selfUse = 0;
-    }
-    if (hammer < 0) {
-        hammer = 0;
-    }
-    if (thrown < 0) {
-        thrown = 0;
-    }
-    if (dropped < 0) {
-        dropped = 0;
-    }
+    KeepAtLeast(selfUse, 0);
+    KeepAtLeast(hammer, 0);
+    KeepAtLeast(thrown, 0);
+    KeepAtLeast(dropped, 0);
 }
 
 ItemClassRow *GetItemDataEntry_Bounded(int id)
@@ -1088,7 +1081,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 ScopedTimer copyTimer(METRIC_KART_MOTION);
                 BlendRoots(driver->GetRootJObj());
             }
-        } else if (turnBlend < (-0.9f)) {
+        } else if (turnBlend < -0.9f) {
             turnBank = KARTANIM_TAMB_R;
             StepLoop();
             ScopedTimer timer(METRIC_KART_MOTION);
@@ -1217,7 +1210,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             PSVECNormalize(&camera, &camera);
             float dot = PSVECDotProduct(&camera, &forward);
             if (dot > 0.25f) dot = 0.25f;
-            if (dot < (-0.25f)) dot = -0.25f;
+            KeepAtLeast(dot, -0.25f);
             clMslDisp *overlay = mslDisp;
             overlay->x = (int)(560.0f * dot) + 310;
             overlay->y = (int)(120.0f * (float)__fabs(dot)) + 180;
@@ -1243,7 +1236,7 @@ void KartDriver::RenderTimed(int mode, int context) {
 }
 
 inline unsigned char KartDriver::IsHidden() {
-    return !itemBus->HasFlag(ITEMFX_INVISIBLE) ? 0 : 1;
+    return itemBus->HasFlag(ITEMFX_INVISIBLE);
 }
 
 /* Draws one of the coarser models in the kart's place. */
@@ -1428,22 +1421,22 @@ static void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
     HSD_JObjSetScale(jobj, &scale);
 }
 
-/* Scales the four wheel joints to s (0 before the models are loaded). */
-int KartDriver::SetUniformScale_4Wheels(float s) {
+/* Scales the four wheel joints to scale (0 before the models are loaded). */
+int KartDriver::SetUniformScale_4Wheels(float scale) {
     if (model == 0 || driver == 0) {
         return 0;
     }
     if (wheel[0] != 0) {
-        HSD_JObjSetScaleUniform(wheel[0], s);
+        HSD_JObjSetScaleUniform(wheel[0], scale);
     }
     if (wheel[1] != 0) {
-        HSD_JObjSetScaleUniform(wheel[1], s);
+        HSD_JObjSetScaleUniform(wheel[1], scale);
     }
     if (wheel[2] != 0) {
-        HSD_JObjSetScaleUniform(wheel[2], s);
+        HSD_JObjSetScaleUniform(wheel[2], scale);
     }
     if (wheel[3] != 0) {
-        HSD_JObjSetScaleUniform(wheel[3], s);
+        HSD_JObjSetScaleUniform(wheel[3], scale);
     }
     return 1;
 }
@@ -2300,7 +2293,6 @@ int KartDriver::ReleaseHeldItem(int releaseMode) {
  * steps the held item effect and keeps
  * its trailing sound effect following the kart until the item is cleared. */
 int KartDriver::TickHonooNoMoto() {
-
     if (currentISESlot == -1) {
         return 0;
     }
@@ -2332,7 +2324,6 @@ int KartDriver::TickHonooNoMoto() {
 /* The conga drum (ITEM_CONGA): steps the beat of the held item effect and
  * clears the item once the stun has run its course. */
 int KartDriver::TickConga() {
-
     if (currentISESlot == -1) {
         return 0;
     }
@@ -2682,7 +2673,7 @@ unsigned char KartDriver::IsBehind(Vec *from, Vec *to) {
     dir.z = to->z - from->z;
     PSVECNormalize(&fwd, &fwd);
     PSVECNormalize(&dir, &dir);
-    if (PSVECDotProduct(&fwd, &dir) < (-0.4f)) {
+    if (PSVECDotProduct(&fwd, &dir) < -0.4f) {
         return 1;
     }
     return 0;

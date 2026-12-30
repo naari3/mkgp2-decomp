@@ -44,8 +44,8 @@ clKPSekizou::~clKPSekizou() {
 void clKPSekizou::Update() {}
 
 void clKPSekizou::Draw() {
-    Vec pos;
     if (model) {
+        Vec pos;
         model->GetJObjPositionVec(&pos);
         if (Cull_SphereVisible(&pos, 450.0f)) {
             model->RenderJObjTree(7);

@@ -80,6 +80,10 @@ struct KartAudioChannel {
     void SetEngineVolume(float volume);
     void PlaySE(unsigned int mask);
     void Update();
+    void StepPendingStop();
+    void StopSlideLoop();
+    void PitchSlideLoop();
+    void KeepBrokenTireSE();
     void StopEngineSE(unsigned char flag);
     void FollowSource(unsigned int se);
     /* Sound effect `id` on this kart's channel. */

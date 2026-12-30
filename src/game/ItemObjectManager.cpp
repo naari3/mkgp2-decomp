@@ -49,33 +49,33 @@ ItemObjectManager g_itemObjectManager;
 int g_itemPoolCursor;
 
 /* The centre and radius of the item for the collision test. */
-inline void ItemObjectManager::PlaceCenter(ItemObject *a) {
-    if (a->inUse) {
-        const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.modelIndex];
+inline void ItemObjectManager::PlaceCenter(ItemObject *self) {
+    if (self->inUse) {
+        const ItemModelRow *desc = &g_itemDescriptorTable[self->sprite.modelIndex];
         if (desc->hasJoint) {
-            if (JointByName_GetWorldPosition(&a->center, &a->sprite, desc->joint) == 0) {
-                Vec3_Copy(&a->center, &a->position);
+            if (JointByName_GetWorldPosition(&self->center, &self->sprite, desc->joint) == 0) {
+                Vec3_Copy(&self->center, &self->position);
             }
         } else {
-            Vec3_Copy(&a->center, &a->position);
+            Vec3_Copy(&self->center, &self->position);
         }
-        a->radius = a->scale * g_itemDescriptorTable[a->sprite.modelIndex].radius;
-        if (a->radius < 0.0f) {
-            a->radius = 1.0f;
+        self->radius = self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius;
+        if (self->radius < 0.0f) {
+            self->radius = 1.0f;
         }
     }
 }
 
-inline void ItemObjectManager::TickItem(ItemObject *a) {
-    if (a->inUse) {
-        if (a->tick) {
-            a->tick(a);
+inline void ItemObjectManager::TickItem(ItemObject *self) {
+    if (self->inUse) {
+        if (self->tick) {
+            self->tick(self);
         }
-        if (!(a->sprite.flags & SPRITE_OWN_ANIM)) {
-            a->sprite.TickAnim();
+        if (!(self->sprite.flags & SPRITE_OWN_ANIM)) {
+            self->sprite.TickAnim();
         }
-        if (a->postTick) {
-            a->postTick(a);
+        if (self->postTick) {
+            self->postTick(self);
         }
     }
 }
@@ -85,49 +85,48 @@ inline void ItemObjectManager::TickItem(ItemObject *a) {
  * named joint) and collision radius, then test every live pair once for
  * item/item or item/kart hits. */
 void ItemObjectManager::TickActiveItems() {
-    ItemObject *a;
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
-        a = &slots[i];
-        TickItem(a);
+        ItemObject *item = &slots[i];
+        TickItem(item);
     }
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
-        a = &slots[i];
-        PlaceCenter(a);
+        ItemObject *item = &slots[i];
+        PlaceCenter(item);
     }
 
     for (int i = 0; i < 255; i++) {
-        a = &slots[i];
-        if (!a->inUse || !a->hitPriority || !a->hitState) {
+        ItemObject *item = &slots[i];
+        if (!item->inUse || !item->hitPriority || !item->hitState) {
             continue;
         }
         for (int j = i + 1; j < ITEM_OBJECT_SLOTS; j++) {
-            ItemObject *b = &slots[j];
-            if (!b->inUse || !b->hitPriority || !b->hitState) {
+            ItemObject *other = &slots[j];
+            if (!other->inUse || !other->hitPriority || !other->hitState) {
                 continue;
             }
-            if (a->parent == b || b->parent == a) {
+            if (item->parent == other || other->parent == item) {
                 continue;
             }
-            if (a->parent != 0 && a->parent == b->parent) {
+            if (item->parent != 0 && item->parent == other->parent) {
                 continue;
             }
-            if (a->hitPriority == ITEMPRI_KART && b->hitPriority == ITEMPRI_KART) {
+            if (item->hitPriority == ITEMPRI_KART && other->hitPriority == ITEMPRI_KART) {
                 continue;
             }
-            if (a->kind == ITEM_KANNSYAKU_DAMA && b->kind == ITEM_KANNSYAKU_DAMA) {
+            if (item->kind == ITEM_KANNSYAKU_DAMA && other->kind == ITEM_KANNSYAKU_DAMA) {
                 continue;
             }
-            if (a->kind == ITEM_GABYOU && b->kind == ITEM_GABYOU) {
+            if (item->kind == ITEM_GABYOU && other->kind == ITEM_GABYOU) {
                 continue;
             }
-            if (a->hitPriority == ITEMPRI_KART) {
-                a->CheckKartCollision(b);
-            } else if (b->hitPriority == ITEMPRI_KART) {
-                b->CheckKartCollision(a);
+            if (item->hitPriority == ITEMPRI_KART) {
+                item->CheckKartCollision(other);
+            } else if (other->hitPriority == ITEMPRI_KART) {
+                other->CheckKartCollision(item);
             } else {
-                a->CheckPairCollision(b);
+                item->CheckPairCollision(other);
             }
         }
     }
@@ -176,7 +175,6 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
 void ItemObjectManager::RenderImpl() {
     float scale;
     float alpha;
-    float y;
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         ItemObject *slot = &slots[i];
@@ -200,7 +198,7 @@ void ItemObjectManager::RenderImpl() {
             }
         }
         if (shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
-            y = slot->center.y;
+            float y = slot->center.y;
             if (ItemGround_RenderType(slot->center, &slot->center.y)) {
                 scale = 0.5f * slot->radius * ((200.0f - (y - slot->center.y)) / 200.0f);
                 if (0.0f < scale) {
@@ -340,29 +338,28 @@ unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNorm
 
 /* Sphere test between two item objects; on overlap the lower-priority one (or
  * both on a tie) is pushed out along the centre line and flagged as hit. */
-void ItemObject::CheckPairCollision(ItemObject *b) {
+void ItemObject::CheckPairCollision(ItemObject *other) {
     ItemObject *obj[2];
-    Vec d;
     Vec pos[2];
-    float rad[2];
-    int hit[2];
+    float radius[2];
     int i;
 
-    if (this == 0 || b == 0) {
+    if (this == 0 || other == 0) {
         return;
     }
     obj[0] = this;
-    obj[1] = b;
-    if (hitPriority == ITEMPRI_FRAGILE && b->hitPriority == ITEMPRI_FRAGILE) {
+    obj[1] = other;
+    if (hitPriority == ITEMPRI_FRAGILE && other->hitPriority == ITEMPRI_FRAGILE) {
         return;
     }
 
     for (i = 0; i < 2; i++) {
         Vec3_Copy(&pos[i], &obj[i]->center);
-        rad[i] = obj[i]->radius;
+        radius[i] = obj[i]->radius;
     }
 
-    if (Vec3_Distance(&pos[0], &pos[1]) - rad[0] - rad[1] < 0.0f) {
+    if (Vec3_Distance(&pos[0], &pos[1]) - radius[0] - radius[1] < 0.0f) {
+        int hit[2];
         if (obj[0]->hitPriority < obj[1]->hitPriority) {
             hit[0] = 1;
             hit[1] = 0;
@@ -376,11 +373,12 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
 
         for (i = 0; i < 2; i++) {
             if (hit[i] != 0) {
+                Vec push;
                 obj[i]->hitState = ITEMHIT_HIT;
                 obj[i]->hitSource = ITEMHIT_SRC_ITEM;
-                Vec3_Subtract_DestFirst(&d, &pos[i], &pos[1 - i]);
-                Vec3_SetLength(&d, &d, rad[1 - i]);
-                Vec3_Add_DestFirst(&obj[i]->hitImpulse, &d, &obj[1 - i]->velocity);
+                Vec3_Subtract_DestFirst(&push, &pos[i], &pos[1 - i]);
+                Vec3_SetLength(&push, &push, radius[1 - i]);
+                Vec3_Add_DestFirst(&obj[i]->hitImpulse, &push, &obj[1 - i]->velocity);
             }
         }
     }
@@ -390,7 +388,7 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
  * is a vertical cone of height 60*scale whose radius blends from 10*scale*k
  * at the base to 40*scale*k at the top. On contact, items of ITEMPRI_FRAGILE
  * to _MEDIUM are knocked upward and remember the kart; _HEAVY stops the kart. */
-void ItemObject::CheckKartCollision(ItemObject *item) {
+void ItemObject::CheckKartCollision(ItemObject *self) {
     Vec kartPos;
     Vec itemPos;
     float kartY;
@@ -399,23 +397,21 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     float topR;
     float itemR;
     float y;
-    float scale;
-    float radiusScale;
 
-    if (this == 0 || item == 0) {
+    if (this == 0 || self == 0) {
         return;
     }
 
     Vec3_Copy(&kartPos, &position);
-    scale = this->scale;
-    radiusScale = kartCollision.radiusScale;
+    float scale = this->scale;
+    float radiusScale = kartCollision.radiusScale;
     height = 60.0f * scale;
     baseR = (10.0f * scale) * radiusScale;
     topR = (40.0f * scale) * radiusScale;
-    Vec3_Copy(&itemPos, &item->center);
+    Vec3_Copy(&itemPos, &self->center);
 
     kartY = kartPos.y;
-    itemR = item->radius;
+    itemR = self->radius;
     float itemY = itemPos.y;
     float top = kartY + height;
     if (top < itemY - itemR) {
@@ -437,12 +433,12 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
         return;
     }
 
-    if (item->hitPriority == ITEMPRI_FRAGILE || item->hitPriority == ITEMPRI_LIGHT || item->hitPriority == ITEMPRI_MEDIUM) {
-        item->hitState = ITEMHIT_HIT;
-        item->hitSource = ITEMHIT_SRC_KART;
-        Vec3_Set(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
-        item->hitBy = this;
-    } else if (item->hitPriority == ITEMPRI_HEAVY) {
+    if (self->hitPriority == ITEMPRI_FRAGILE || self->hitPriority == ITEMPRI_LIGHT || self->hitPriority == ITEMPRI_MEDIUM) {
+        self->hitState = ITEMHIT_HIT;
+        self->hitSource = ITEMHIT_SRC_KART;
+        Vec3_Set(&self->hitImpulse, 0.0f, 1.0f, 0.0f);
+        self->hitBy = this;
+    } else if (self->hitPriority == ITEMPRI_HEAVY) {
         hitState = ITEMHIT_HIT;
         hitSource = ITEMHIT_SRC_ITEM;
         Vec3_Set(&hitImpulse, 0.0f, 0.0f, 0.0f);

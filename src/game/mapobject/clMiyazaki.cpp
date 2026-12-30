@@ -608,12 +608,11 @@ inline void Menu::AddFxIdItem(char *title,unsigned int id) {
  * is a function of its own here (ASSUMED name), inlined into the callback. */
 static void OpenFxPlayer(unsigned int bank) {
     unsigned int id;
-    Menu *menu;
     char title[48];
     g_miyazakiFxBank = bank;
     g_miyazakiFxCount = 0;
     sprintf(title,"FX player : %s",g_miyazakiSoundBankNames[bank]);
-    menu = DbgMenu_Push(title);
+    Menu *menu = DbgMenu_Push(title);
     menu->SetCallback(MiyazakiConsole_FxPlayerMenu);
     if (menu != 0) {
         for (id = fxBankIdRanges[g_miyazakiFxBank].first; id <= fxBankIdRanges[g_miyazakiFxBank].last; id++) {
@@ -778,8 +777,8 @@ int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int id, int, unsigned int v
 static void CreateNumberMenu() {
     Menu *m = DbgMenu_Push("Stream player");
     m->SetCallback(MiyazakiConsole_OnNumberMenu);
-    char text[16];
     for (int i = 0; i < 21; i++) {
+        char text[16];
         sprintf(text,"ID:%02d",i);
         m->AddItem(text);
     }
@@ -935,7 +934,6 @@ unsigned char MiyazakiConsole_AddPathNode() {
 static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char left) {
     clPathNode *sel;
     clPathNode *node;
-    int i;
     if (left) {
         if (g_miyazakiPathHead) {
                 DebugPrintf("//=================================================\n");
@@ -943,7 +941,7 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
                 node = g_miyazakiPathHead;
                 while (node) {
                     DebugPrintf("  {\n");
-                    for (i = 0; i < 4; i++) {
+                    for (int i = 0; i < 4; i++) {
                         DebugPrintf("    { %ff, %ff, %ff },\n", node->points[i].x, node->points[i].y, node->points[i].z);
                     }
                     DebugPrintf("    AREA_FLAG_EXACT, 0.0f, 0.0f\n");

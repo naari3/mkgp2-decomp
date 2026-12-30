@@ -137,6 +137,18 @@ inline void clCSPartsChallenge::NextState() {
     stateTimer = 0.0f;
 }
 
+/* After half a second of black: the card's effect group, the burst sound
+ * and the cup's background. */
+inline void clCSPartsChallenge::StartCardBurst() {
+    done = 0;
+    NextState();
+    SpriteGroup_CreateOrInit(&anims[1], &sResultFxGroup1Id, 0, 320.0f, 240.0f);
+    SoundMgr_Play(SE_CHALLENGE_RESULT_BURST);
+    int idx = cup - 1;
+    anims[1]->SetAnimParamCached(RES_BG_MR_5A, g_resultCupModelRes[idx][0]);
+    anims[1]->SetAnimParamCached(RES_BG_MR_5B, g_resultCupModelRes[idx][1]);
+}
+
 /* The steps: the banner and letter fade in (15 frames) and wait for the pedal
  * (up to 300), the screen goes black (15), stays black (30) while the
  * challenge card is set up (SE_CHALLENGE_RESULT_BURST), clears (15), the card
@@ -189,13 +201,7 @@ void clCSPartsChallenge::Update() {
         break;
     case CHALLENGE_BLACK:
         if ((stateTimer += 1.0f) > 30.0f) {
-            done = 0;
-            NextState();
-            SpriteGroup_CreateOrInit(&anims[1], &sResultFxGroup1Id, 0, 320.0f, 240.0f);
-            SoundMgr_Play(SE_CHALLENGE_RESULT_BURST);
-            int idx = cup - 1;
-            anims[1]->SetAnimParamCached(RES_BG_MR_5A, g_resultCupModelRes[idx][0]);
-            anims[1]->SetAnimParamCached(RES_BG_MR_5B, g_resultCupModelRes[idx][1]);
+            StartCardBurst();
         }
         break;
     case CHALLENGE_FROM_BLACK:

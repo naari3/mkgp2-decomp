@@ -161,11 +161,9 @@ clKPTrap::~clKPTrap() {
  * face mesh and it grows in 20 frames: up to 1.5 times its height over the
  * first 15 on a sine, then back to its full height. */
 void clKPTrap::Update() {
-    int i;
-    GrowEntry *e;
 
-    for (i = 0; i < count; i++) {
-        e = &entries[i];
+    for (int i = 0; i < count; i++) {
+        GrowEntry *e = &entries[i];
         if (e->state == GROW_WAIT && e->trigger) {
             for (int k = 0; k < 8; k++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(k);
@@ -215,11 +213,9 @@ void clKPTrap::Update() {
 /* Draws each growing trap with its children stretched to its height, and
  * its sub-effect. */
 void clKPTrap::Draw() {
-    int i;
-    GrowEntry *e;
 
-    for (i = 0; i < count; i++) {
-        e = &entries[i];
+    for (int i = 0; i < count; i++) {
+        GrowEntry *e = &entries[i];
 
         if (e->state >= GROW_GROWING) {
             for (HSD_JObj *jobj = HSD_JObjGetChild(e->jobj); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {

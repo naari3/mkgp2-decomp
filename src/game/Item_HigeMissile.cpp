@@ -49,22 +49,20 @@
  * Item_AdvanceProjectileSimple gives up, it sinks and fades (Item_TickFall). */
 
 /* Defined below. */
-static void Item_Explode(ItemObject *self, ItemWorkCommon *sub);
-static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub);
-static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
-void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
-void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
-static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub);
-static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *sub);
-static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub);
+static void Item_Explode(ItemObject *self, ItemWorkCommon *work);
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *work);
+static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *work);
+void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *work);
+static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *work);
+static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *work);
+static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *work);
 
 /* The moustache missile: launched and homing; it rebounds off the kart it
  * hits, bursts on an item or a wall, circles a kart that pushes it, or
  * falls when its time is up. */
 void Item_Tick_HigeMissile(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
-    Mtx44 m;
-    Mtx m34;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -74,135 +72,137 @@ void Item_Tick_HigeMissile(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
-            Item_HigeMissile_Launch(self, sub);
+            Item_HigeMissile_Launch(self, work);
             break;
         case ITEM_STEP_RUN:
-            Item_HigeMissile_Homing(self, sub);
+            Item_HigeMissile_Homing(self, work);
             break;
         }
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item_HigeMissile_Rebound(self, sub);
+            Item_HigeMissile_Rebound(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item_HigeMissile_HitByItem(self, sub);
+            Item_HigeMissile_HitByItem(self, work);
             break;
         case ITEM_REACT_PUSHED:
-            Item_HigeMissile_OrbitBack(self, sub);
+            Item_HigeMissile_OrbitBack(self, work);
             break;
         case ITEM_REACT_WALL:
-            Item_HigeMissile_HitWall(self, sub);
+            Item_HigeMissile_HitWall(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_TickFall(self, sub);
+            Item_TickFall(self, work);
             break;
         }
         break;
     case ITEM_STATE_DONE:
-        DrawEffect_FreeIfAny(&sub->fx);
+        DrawEffect_FreeIfAny(&work->fx);
         self->Dispose();
         return;
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    if (sub->fx != 0) {
+    if (work->fx != 0) {
+        Mtx44 m;
+        Mtx m34;
         Matrix4_Identity(m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m, m);
         Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         Mtx_TransposeFromMtx44(m34, m);
-        sub->fx->KillerFire_FollowItem(m34);
+        work->fx->KillerFire_FollowItem(m34);
     }
-    Timers_Tick(sub->timers);
+    Timers_Tick(work->timers);
 }
 
-static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub) {
-    Item_Explode(self, sub);
+static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *work) {
+    Item_Explode(self, work);
 }
 
-static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *sub) {
-    Item_Explode(self, sub);
+static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *work) {
+    Item_Explode(self, work);
 }
 
 /* After a kart hit: bounces off that kart, hits it and bursts. */
-static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
+static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *work) {
     Vec t;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&work->vel, &work->anchor, &work->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-    sub->target->GetRootPosition(&t);
-    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    if (sub->timers[0] == 0) {
-        self->HitIfDirect(sub);
-        Item_Explode(self, sub);
+    Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+    work->target->GetRootPosition(&t);
+    Vec3_Add_DestFirst(&self->position, &t, &work->vel);
+    if (work->timers[0] == 0) {
+        self->HitIfDirect(work);
+        Item_Explode(self, work);
     }
 }
 
 /* Waits for the driver: fired (ITEM_LAUNCH_RELEASE, with a puff of smoke) it
  * starts homing, taken away (ITEM_LAUNCH_DISCARD) it is gone. */
-void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
+void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
-        sub->child = ItemObject_AllocItemSetEffect();
+        work->child = ItemObject_AllocItemSetEffect();
         self->BeginFadeIn();
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
     }
-    self->HoldOnItemSetHand(sub->child, ITEMHOLD_FADE_IN, 1.0f, DEG_TO_RAD(150.0f), 1.5f);
-    self->HideInFirstPerson(sub->driver);
-    switch (sub->launch) {
+    self->HoldOnItemSetHand(work->child, ITEMHOLD_FADE_IN, 1.0f, DEG_TO_RAD(150.0f), 1.5f);
+    self->HideInFirstPerson(work->driver);
+    switch (work->launch) {
     case ITEM_LAUNCH_RELEASE:
         self->sprite.animated = 1;
-        sub->launch = 0;
-        Item_FreeAndClear(&sub->child);
+        work->launch = 0;
+        Item_FreeAndClear(&work->child);
         for (int i = 0; i < 6; i++) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-            if (e) {
-                Vec3_Copy(&e->pos, &self->position);
-                Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
-                e->Scatter(-180.0f, 180.0f);
-                e->work.smoke.size = SMOKE_SMALL;
-                e->work.driver = sub->driver;
-                Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
+            DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+            if (smoke) {
+                Vec3_Copy(&smoke->pos, &self->position);
+                Vec3_Set(&smoke->vel, 0.0f, 0.0f, 1.0f);
+                smoke->Scatter(-180.0f, 180.0f);
+                smoke->work.smoke.size = SMOKE_SMALL;
+                smoke->work.driver = work->driver;
+                Vec3_Set(&smoke->work.offset, 1.0f, 1.0f, 1.0f);
             }
         }
-        self->DetachAndLaunch(5.0f, 0.0f, &sub->anchor);
+        self->DetachAndLaunch(5.0f, 0.0f, &work->anchor);
         self->NextStep();
         break;
     case ITEM_LAUNCH_DISCARD:
-        sub->launch = 0;
-        Item_FreeAndClear(&sub->child);
+        work->launch = 0;
+        Item_FreeAndClear(&work->child);
         self->sprite.alpha = 0.0f;
         self->SetState(ITEM_STATE_DONE);
         break;
     default:
-        sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+        work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
         break;
     }
 }
 
 /* Flies at its target for 300 frames with its flame (Effect_KillerFire_Init)
  * and turns into the reaction its collision gives. */
-void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
+void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->HitOnWithShadow();
-        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
-        sub->groundY = self->position.y - sub->groundY;
-        Timers_Start(sub->timers, 300);
-        sub->fx = DrawEffect_SpawnDirect(Effect_KillerFire_Init);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+        work->groundY = self->position.y - work->groundY;
+        Timers_Start(work->timers, 300);
+        work->fx = DrawEffect_SpawnDirect(Effect_KillerFire_Init);
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
@@ -213,22 +213,22 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        self->SayHit(sub->driver);
+        self->SayHit(work->driver);
     case ITEMCOLL_BLOCKED:
-        self->EndKartHit(sub, collision);
+        self->EndKartHit(work, collision);
         return;
     case ITEMCOLL_DEFLECTED:
-        self->SayDeflected(sub->driver);
-        sub->homing = 0;
+        self->SayDeflected(work->driver);
+        work->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
-        self->FlyFreeFor(&sub->timers[1], 5);
+        self->FlyFreeFor(&work->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(sub->timers[1]);
+    self->BackOnTrackAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOff();
         self->ReactToHitStopping();
@@ -238,28 +238,28 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->StopAndReact(ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOffAndReact(ITEM_REACT_TIMEOUT);
         return;
     }
-    if (sub->timers[0] != 0) {
+    if (work->timers[0] != 0) {
         return;
     }
     self->HitOffAndReact(ITEM_REACT_TIMEOUT);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    self->OrbitHitter(&sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: stops, follows the ground and fades. */
-static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
-    float gy;
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *work) {
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
         self->velocity.y = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:
@@ -269,15 +269,15 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         self->Finish();
         return;
     }
-    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->RideGround(gy, sub->groundY);
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
+        self->RideGround(groundY, work->groundY);
     }
     self->EaseScale(2.0f);
 }
 
 /* Bursts into smoke with SE_ITEM_BURST and is gone. */
-static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
-    Item_SmokeBurst(3, self, -60.0f, 0.0f, SMOKE_LARGE, SMOKE_WHITE, sub, 0.7f, 0.7f, 0.7f);
+static void Item_Explode(ItemObject *self, ItemWorkCommon *work) {
+    Item_SmokeBurst(3, self, -60.0f, 0.0f, SMOKE_LARGE, SMOKE_WHITE, work, 0.7f, 0.7f, 0.7f);
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
     self->Finish();
 }

@@ -213,15 +213,15 @@ struct GoalSegment {
     /* From the six coordinates: the two points are locals, filled in order
      * (a's constants are pooled ahead of b's), and go to Set() by value. */
     GoalSegment(float ax, float ay, float az, float bx, float by, float bz) {
-        Vec a;
-        Vec b;
-        a.x = ax;
-        a.y = ay;
-        a.z = az;
-        b.x = bx;
-        b.y = by;
-        b.z = bz;
-        Set(a, b);
+        Vec from;
+        Vec to;
+        from.x = ax;
+        from.y = ay;
+        from.z = az;
+        to.x = bx;
+        to.y = by;
+        to.z = bz;
+        Set(from, to);
     }
     void Set(Vec a, Vec b) {
         p0 = a;
@@ -319,17 +319,17 @@ clCGameMR::clCGameMR() {
     goalLine = new GoalSegment(-150.37912f, -195.0f, 752.06f, -184.21106f, -195.0f, 842.5418f);
     slots = new SuikaSlot[3];
     for (unsigned int i = 0; i < 3; i++) {
-        SuikaSlot *s = &slots[i];
-        s->objA = new clNormal3D(s_jointSets[i].model, 0);
-        s->objA->SetAnimLoop();
-        s->objB = new clNormal3D(s_jointSets[i].setModel, 0);
-        s->objB->SetAnimLoop();
-        s->count = s_jointSets[i].count;
-        s->bufA = new HSD_JObj *[s->count];
-        s->bufB = new HSD_JObj *[s->count];
-        for (int j = 0; j < s->count; j++) {
-            s->bufA[j] = s->objA->ResolveJointByName(s_jointSets[i].joints[j].model);
-            s->bufB[j] = s->objB->ResolveJointByName(s_jointSets[i].joints[j].set);
+        SuikaSlot *slot = &slots[i];
+        slot->objA = new clNormal3D(s_jointSets[i].model, 0);
+        slot->objA->SetAnimLoop();
+        slot->objB = new clNormal3D(s_jointSets[i].setModel, 0);
+        slot->objB->SetAnimLoop();
+        slot->count = s_jointSets[i].count;
+        slot->bufA = new HSD_JObj *[slot->count];
+        slot->bufB = new HSD_JObj *[slot->count];
+        for (int j = 0; j < slot->count; j++) {
+            slot->bufA[j] = slot->objA->ResolveJointByName(s_jointSets[i].joints[j].model);
+            slot->bufB[j] = slot->objB->ResolveJointByName(s_jointSets[i].joints[j].set);
         }
     }
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
@@ -465,8 +465,8 @@ int clCGameMR::Update() {
 
     if (finished == 0) {
         mtx = car->GetDriver()->GetKartRootMtx();
-        float kx = mtx[0][3];
-        float kz = mtx[2][3];
+        float kartX = mtx[0][3];
+        float kartZ = mtx[2][3];
         pos = suikaBall->pos;
         if (goalLine->Side(&pos) > 0.0f) {
             suikaBall->goal = 1;
@@ -474,22 +474,22 @@ int clCGameMR::Update() {
             finished = 1;
             state = -50;
             coins += 5;
-            coinBurst->Launch(&pos, kx, kz, 0.0f);
-            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
-            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
-            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(90.0f));
-            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-90.0f));
+            coinBurst->Launch(&pos, kartX, kartZ, 0.0f);
+            coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(30.0f));
+            coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-30.0f));
+            coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(90.0f));
+            coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-90.0f));
         }
         if (checkpoints->UpdateGates(&pos) == true) {
             if (checkpoints->next <= 3) {
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(30.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-30.0f));
                 coins += 2;
             } else {
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(90.0f));
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-90.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(30.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-30.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(90.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-90.0f));
                 coins += 4;
             }
         }
@@ -543,14 +543,14 @@ void clCGameMR::Draw() {
             SuikaSlot *slot = &slots[i];
             for (int j = 0; j < slot->count; j++) {
                 if (slot->bufB[j] != 0 && slot->bufA[j] != 0) {
-                    Vec v;
+                    Vec value;
                     Quat q;
-                    HSD_JObjGetTranslation(slot->bufB[j], &v);
-                    HSD_JObjSetTranslate(slot->bufA[j], &v);
+                    HSD_JObjGetTranslation(slot->bufB[j], &value);
+                    HSD_JObjSetTranslate(slot->bufA[j], &value);
                     HSD_JObjGetRotation(slot->bufB[j], &q);
                     HSD_JObjSetRotation(slot->bufA[j], &q);
-                    HSD_JObjGetScale(slot->bufB[j], &v);
-                    HSD_JObjSetScale(slot->bufA[j], &v);
+                    HSD_JObjGetScale(slot->bufB[j], &value);
+                    HSD_JObjSetScale(slot->bufA[j], &value);
                     slot->objA->RenderJObjEx(slot->bufA[j], 7);
                 }
             }

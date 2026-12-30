@@ -23,7 +23,6 @@
 /* The course's placed models. The classes live in this unit's unnamed
  * namespace: their RTTI names read "@unnamed@mapobject_cpp@::clModel". */
 namespace {
-
 class clModel {
 public:
     clModel *next;
@@ -112,7 +111,7 @@ public:
 
     clModelM(clNormal3D *obj, ModelDef *d);
     virtual void Update() {
-        Vec d;
+        Vec travel;
         t += path->speed;
         if (t >= 1.0f) {
             t -= 1.0f;
@@ -124,15 +123,15 @@ public:
         }
         prevPos = pos;
         Curve_QuadBezier(&ctrl[0], &ctrl[1], &ctrl[2], &pos, t);
-        PSVECSubtract(&pos, &prevPos, &d);
-        if (d.x != 0.0f || d.y != 0.0f || d.z != 0.0f) {
-            heading = atan2f(d.x, d.z);
+        PSVECSubtract(&pos, &prevPos, &travel);
+        if (travel.x != 0.0f || travel.y != 0.0f || travel.z != 0.0f) {
+            heading = atan2f(travel.x, travel.z);
         }
         UpdateFrame();
     }
 
     virtual void Draw() {
-        Vec p;
+        Vec place;
         Vec view;
         if (jobj == 0) {
             return;
@@ -144,8 +143,8 @@ public:
             HSD_JObjDispAll(jobj, 0, 7, 0);
             return;
         }
-        p = pos;
-        if (InView(p, view)) {
+        place = pos;
+        if (InView(place, view)) {
             AnimateNear(view);
             HSD_JObjSetTranslate(jobj, &pos);
             HSD_JObjSetRotationY(jobj, heading);
@@ -216,12 +215,12 @@ public:
             offset.x = 0.0f;
             offset.y = 0.0f;
             offset.z = 0.0f;
-            float h = def->height;
-            float half = 0.5f * h;
+            float height = def->height;
+            float half = 0.5f * height;
             if (def->flags & MODEL_CULL_UP) {
-                offset.x += m[0][1] * h;
-                offset.y += m[1][1] * h;
-                offset.z += m[2][1] * h;
+                offset.x += m[0][1] * height;
+                offset.y += m[1][1] * height;
+                offset.z += m[2][1] * height;
             }
             if (def->flags & MODEL_CULL_HALF_UP) {
                 offset.x += m[0][1] * half;
@@ -259,7 +258,6 @@ public:
         param = (const Vec *)d->param;
     }
 };
-
 } /* namespace */
 inline void clModelGroup::UpdateGroup() {
     for (clModel *o = models; o != 0; o = o->next) {
@@ -1488,6 +1486,41 @@ void clModelGroup::Append(clModelGroup *node) {
     }
 }
 
+/* The list for the short or the long round. */
+static inline void SelectList(const ModelEntry *&e, const ModelEntry *shortList, const ModelEntry *longList) {
+    if (g_longRoundFlag == 0) {
+        e = shortList;
+    } else {
+        e = longList;
+    }
+}
+
+/* The same with a list of its own for the long round run in reverse. */
+static inline void SelectList(const ModelEntry *&e, const ModelEntry *shortList, const ModelEntry *longList, const ModelEntry *longReverse) {
+    if (g_longRoundFlag == 0) {
+        e = shortList;
+    } else if (g_reverseRoundFlag == 0) {
+        e = longList;
+    } else {
+        e = longReverse;
+    }
+}
+
+/* The same with one for each length and direction. */
+static inline void SelectList(const ModelEntry *&e, const ModelEntry *shortList, const ModelEntry *shortReverse, const ModelEntry *longList, const ModelEntry *longReverse) {
+    if (g_longRoundFlag == 0) {
+        if (g_reverseRoundFlag == 0) {
+            e = shortList;
+        } else {
+            e = shortReverse;
+        }
+    } else if (g_reverseRoundFlag == 0) {
+        e = longList;
+    } else {
+        e = longReverse;
+    }
+}
+
 /* Picks the map object list for the cup, the course, the short or long
  * round and its direction (Pac-Man outside the Grand Prix has one list
  * for every course) and makes a clModelGroup for each file in it. The
@@ -1505,176 +1538,68 @@ clModelMgr::clModelMgr(clNormal3D *model) {
     case CUP_MR:
         switch (g_courseVariantIdx) {
         case 0:
-            if (g_longRoundFlag == 0) {
-                e = sCup1Course0Short;
-            } else {
-                e = sCup1Course0Long;
-            }
+            SelectList(e, sCup1Course0Short, sCup1Course0Long);
             break;
         case 1:
-            if (g_longRoundFlag == 0) {
-                e = sCup1Course1Short;
-            } else {
-                e = sCup1Course1Long;
-            }
+            SelectList(e, sCup1Course1Short, sCup1Course1Long);
             break;
         case 2:
-            if (g_longRoundFlag == 0) {
-                e = sCup1Course2Short;
-            } else {
-                e = sCup1Course2Long;
-            }
+            SelectList(e, sCup1Course2Short, sCup1Course2Long);
             break;
         }
         break;
     case CUP_DK:
-        if (g_longRoundFlag == 0) {
-            e = sCup2Short;
-        } else {
-            e = sCup2Long;
-        }
+        SelectList(e, sCup2Short, sCup2Long);
         break;
     case CUP_WC:
         switch (g_courseVariantIdx) {
         case 0:
-            if (g_longRoundFlag == 0) {
-                e = sCup3Course0Short;
-            } else {
-                e = sCup3Course0Long;
-            }
+            SelectList(e, sCup3Course0Short, sCup3Course0Long);
             break;
         case 1:
-            if (g_longRoundFlag == 0) {
-                e = sCup3Course1Short;
-            } else {
-                e = sCup3Course1Long;
-            }
+            SelectList(e, sCup3Course1Short, sCup3Course1Long);
             break;
         case 2:
-            if (g_longRoundFlag == 0) {
-                e = sCup3Course2Short;
-            } else {
-                e = sCup3Course2Long;
-            }
+            SelectList(e, sCup3Course2Short, sCup3Course2Long);
             break;
         }
         break;
     case CUP_PC:
         if (g_gameMode != GAMEMODE_GP) {
-            if (g_longRoundFlag == 0) {
-                e = sCup4ModeShort;
-            } else if (g_reverseRoundFlag == 0) {
-                e = sCup4ModeLong;
-            } else {
-                e = sCup4ModeLongReverse;
-            }
+            SelectList(e, sCup4ModeShort, sCup4ModeLong, sCup4ModeLongReverse);
         } else {
             switch (g_courseVariantIdx) {
             case 0:
-                if (g_longRoundFlag == 0) {
-                    e = sCup4Course0Short;
-                } else if (g_reverseRoundFlag == 0) {
-                    e = sCup4Course0Long;
-                } else {
-                    e = sCup4Course0LongReverse;
-                }
+                SelectList(e, sCup4Course0Short, sCup4Course0Long, sCup4Course0LongReverse);
                 break;
             case 1:
-                if (g_longRoundFlag == 0) {
-                    e = sCup4Course1Short;
-                } else if (g_reverseRoundFlag == 0) {
-                    e = sCup4Course1Long;
-                } else {
-                    e = sCup4Course1LongReverse;
-                }
+                SelectList(e, sCup4Course1Short, sCup4Course1Long, sCup4Course1LongReverse);
                 break;
             case 2:
-                if (g_longRoundFlag == 0) {
-                    e = sCup4Course2Short;
-                } else if (g_reverseRoundFlag == 0) {
-                    e = sCup4Course2Long;
-                } else {
-                    e = sCup4Course2LongReverse;
-                }
+                SelectList(e, sCup4Course2Short, sCup4Course2Long, sCup4Course2LongReverse);
                 break;
             case 3:
-                if (g_longRoundFlag == 0) {
-                    e = sCup4Course3Short;
-                } else if (g_reverseRoundFlag == 0) {
-                    e = sCup4Course3Long;
-                } else {
-                    e = sCup4Course3LongReverse;
-                }
+                SelectList(e, sCup4Course3Short, sCup4Course3Long, sCup4Course3LongReverse);
                 break;
             }
         }
         break;
     case CUP_KP:
-        if (g_longRoundFlag == 0) {
-            if (g_reverseRoundFlag == 0) {
-                e = sCup5Short;
-            } else {
-                e = sCup5ShortReverse;
-            }
-        } else if (g_reverseRoundFlag == 0) {
-            e = sCup5Long;
-        } else {
-            e = sCup5LongReverse;
-        }
+        SelectList(e, sCup5Short, sCup5ShortReverse, sCup5Long, sCup5LongReverse);
         break;
     case CUP_RB:
         switch (g_courseVariantIdx) {
         case 0:
-            if (g_longRoundFlag == 0) {
-                if (g_reverseRoundFlag == 0) {
-                    e = sCup6Course0Short;
-                } else {
-                    e = sCup6Course0ShortReverse;
-                }
-            } else if (g_reverseRoundFlag == 0) {
-                e = sCup6Course0Long;
-            } else {
-                e = sCup6Course0LongReverse;
-            }
+            SelectList(e, sCup6Course0Short, sCup6Course0ShortReverse, sCup6Course0Long, sCup6Course0LongReverse);
             break;
         case 1:
-            if (g_longRoundFlag == 0) {
-                if (g_reverseRoundFlag == 0) {
-                    e = sCup6Course1Short;
-                } else {
-                    e = sCup6Course1ShortReverse;
-                }
-            } else if (g_reverseRoundFlag == 0) {
-                e = sCup6Course1Long;
-            } else {
-                e = sCup6Course1LongReverse;
-            }
+            SelectList(e, sCup6Course1Short, sCup6Course1ShortReverse, sCup6Course1Long, sCup6Course1LongReverse);
             break;
         case 2:
-            if (g_longRoundFlag == 0) {
-                if (g_reverseRoundFlag == 0) {
-                    e = sCup6Course2Short;
-                } else {
-                    e = sCup6Course2ShortReverse;
-                }
-            } else if (g_reverseRoundFlag == 0) {
-                e = sCup6Course2Long;
-            } else {
-                e = sCup6Course2LongReverse;
-            }
+            SelectList(e, sCup6Course2Short, sCup6Course2ShortReverse, sCup6Course2Long, sCup6Course2LongReverse);
             break;
         case 3:
-            if (g_longRoundFlag == 0) {
-                if (g_reverseRoundFlag == 0) {
-                    e = sCup6Course3Short;
-                } else {
-                    e = sCup6Course3ShortReverse;
-                }
-            } else if (g_reverseRoundFlag == 0) {
-                e = sCup6Course3Long;
-            } else {
-                e = sCup6Course3LongReverse;
-            }
+            SelectList(e, sCup6Course3Short, sCup6Course3ShortReverse, sCup6Course3Long, sCup6Course3LongReverse);
             break;
         }
         scale = -20.0f;

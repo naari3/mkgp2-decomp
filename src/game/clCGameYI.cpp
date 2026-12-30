@@ -67,6 +67,7 @@
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeDrive.h"
 #include "game/SceneDrawInline.h"
+#include "game/KeepWithin.h"
 SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-541.5566f, 0.0f, -4344.612f, 1},
     {-534.7105f, 0.0f, -4582.087f, 1},
@@ -360,24 +361,24 @@ CoinIcons::CoinIcons(int n) {
     PreloadResource(RES_CH_COUNTER_PLATE);
     PreloadResource(RES_CH_COUNTER_SLASH);
     PreloadResource(RES_CHALLENGE_COIN);
-    ResCtrl rc;
-    CreateIcon(rc, 0, RES_CH_COUNTER_PLATE);
-    rc.Clear();
-    CreateIcon(rc, 1, RES_CHALLENGE_COIN);
-    rc.Clear();
-    CreateIcon(rc, 2, RES_CH_COUNTER_COIN_CAPTION);
-    rc.Clear();
-    CreateIcon(rc, 3, RES_CH_COUNTER_TIMES);
-    rc.Clear();
-    CreateIcon(rc, 4, RES_COIN_DIGIT_0);
-    rc.Clear();
-    CreateIcon(rc, 5, RES_COIN_DIGIT_0);
-    rc.Clear();
-    CreateScaledIcon(rc, 6, RES_CH_COUNTER_SLASH, 0.8f);
-    rc.Clear();
-    CreateScaledIcon(rc, 7, n / 10 + RES_COIN_DIGIT_0, 0.6f);
-    rc.Clear();
-    CreateScaledIcon(rc, 8, n % 10 + RES_COIN_DIGIT_0, 0.6f);
+    ResCtrl sheet;
+    CreateIcon(sheet, 0, RES_CH_COUNTER_PLATE);
+    sheet.Clear();
+    CreateIcon(sheet, 1, RES_CHALLENGE_COIN);
+    sheet.Clear();
+    CreateIcon(sheet, 2, RES_CH_COUNTER_COIN_CAPTION);
+    sheet.Clear();
+    CreateIcon(sheet, 3, RES_CH_COUNTER_TIMES);
+    sheet.Clear();
+    CreateIcon(sheet, 4, RES_COIN_DIGIT_0);
+    sheet.Clear();
+    CreateIcon(sheet, 5, RES_COIN_DIGIT_0);
+    sheet.Clear();
+    CreateScaledIcon(sheet, 6, RES_CH_COUNTER_SLASH, 0.8f);
+    sheet.Clear();
+    CreateScaledIcon(sheet, 7, n / 10 + RES_COIN_DIGIT_0, 0.6f);
+    sheet.Clear();
+    CreateScaledIcon(sheet, 8, n % 10 + RES_COIN_DIGIT_0, 0.6f);
     exiting = 0;
     slide = 0.0f;
 }
@@ -435,7 +436,7 @@ clCGameYI::~clCGameYI() {
 }
 
 inline void CoinIcons::SetIcons(int shown) {
-    if (shown > 99) shown = 99;
+    KeepAtMost(shown, 99);
     int tens = shown / 10;
     SpriteLayer_SetResource(icons[5], shown % 10 + RES_COIN_DIGIT_0);
     short tensResource = RES_BLANK;
@@ -476,14 +477,11 @@ inline void clCGameYI::ShowResult() {
  * sound). After the goal or time-out the result overlay shows, then the
  * scene goes to the result. */
 int clCGameYI::Update() {
-    int before;
-    int after;
-    InputPlayer *input;
     Vec eye, interest;
     if (active == 0) active = 1;
     GetRaceContextPtr()->PerFrameUpdate();
     if (g_raceEnded != 1) {
-        input = GetInputManager()->GetPlayer(0);
+        InputPlayer *input = GetInputManager()->GetPlayer(0);
         DriveKart(input, car, scene);
     } else {
         Challenge_CoastKart(car, 0.2f);
@@ -491,10 +489,10 @@ int clCGameYI::Update() {
         else goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     Challenge_UpdateSurroundings(lakitu, env);
-    before = car->GetDriver()->coins;
+    int before = car->GetDriver()->coins;
     CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
-        after = car->GetDriver()->coins;
+        int after = car->GetDriver()->coins;
         icons->SetIcons(Clamp<int>(after, 0, targetCoins));
         if (after != before && IsCardPlayAvailable() == 1) {
             if (divisor - 1 == after % divisor) g_coinChallengeBonusPending[0] = 1;

@@ -440,13 +440,13 @@ void RaceSound::Update() {
                 Vec p, q, delta;
                 int i;
                 int nearest = -1;
-                float dist;
                 KartDriver *k = RaceSlot_GetDriverPtr(player);
                 KartDriver_ReadPosition(k, &p);
                 for (i = 0; i < 8; ++i) {
                     if (i != player) {
                         k = RaceSlot_GetDriverPtr(i);
                         if (k) {
+                            float dist;
                             KartDriver_ReadPosition(k, &q);
                             PSVECSubtract(&q, &p, &delta);
                             float d = PSVECSquareMag(&delta);

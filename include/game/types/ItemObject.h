@@ -87,7 +87,7 @@ struct ItemObject {
             float radiusScale;  /* scales both ends of the kart collision cone */
         } kartCollision;
     };
-    void CheckKartCollision(ItemObject *item);
+    void CheckKartCollision(ItemObject *self);
     void CheckPairCollision(ItemObject *b);
     float HomingSteerAngle(const Vec *origin, float currentYaw, int scanEnabled);
     void LogHit(int ownerSlot);
@@ -176,6 +176,7 @@ struct ItemObject {
     void DetachAndLaunch(float distance, float bend, const Vec *origin);
     void LetGo(signed char *launch);
     void Throw(signed char *launch, float distance, float bend, const Vec *origin);
+    void ThrowOrDiscard(signed char *launch, float distance, float bend);
     void Launch(float distance, float bend, Vec &origin);
     /* game/ItemMotionInline.h */
     void Stop();

@@ -7,9 +7,9 @@ struct ItemObject;
 struct KartDriver;
 
 unsigned char ItemObject_GetWorkByte(ItemObject *item, int index);
-void ItemObject_SetLaunch(ItemObject *item, int value);
-void ItemObject_SetHomingTarget(ItemObject *item, KartDriver *target);
-void ItemObject_SetDirection(ItemObject *item, Vec direction);
+void ItemObject_SetLaunch(ItemObject *self, int value);
+void ItemObject_SetHomingTarget(ItemObject *self, KartDriver *target);
+void ItemObject_SetDirection(ItemObject *self, Vec direction);
 void ItemTracker_AcquireLock(ItemObject *self);
 KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
 void ItemTracker_ReleaseLock(ItemObject *self);

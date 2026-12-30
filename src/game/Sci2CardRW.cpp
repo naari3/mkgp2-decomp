@@ -177,9 +177,6 @@ static bool OneIn(int n) { return (rand() % n == 0) ? 1 : 0; }
 static void Sci2Card_SetFailCode(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
-    unsigned char status1;
-    unsigned char status2;
-    unsigned char status3;
     g_cardJobResult = CARDRW_PENDING;
     if (card->IsCardEmpty() == 1) {
         g_cardJobResult = CARDRW_CARD_EMPTY;
@@ -203,6 +200,9 @@ static void Sci2Card_SetFailCode(void)
         g_cardJobResult = CARDRW_ERR_SYSTEM;
     }
     if (g_cardJobResult == CARDRW_PENDING) {
+        unsigned char status1;
+        unsigned char status2;
+        unsigned char status3;
         card->GetResponseStatus(&status1, &status2, &status3);
         if (status3 == 50) {
             g_cardJobResult = CARDRW_ERR_EJECT_JAM;

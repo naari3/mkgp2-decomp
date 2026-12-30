@@ -158,6 +158,48 @@ inline void PathEntry::SetSegmentNode(int segment, int first, int second, int re
     }
 }
 
+/* The kart's last lap is done: its finishing rank (not in the demo), the goal
+ * or time-out ending, and a CPU kart's goal voice. */
+inline void PathManager::FinishKart(PathEntry *e) {
+    if (!g_playDemoActive) e->rank = e->kart->RecordFinishRank(1);
+    if (e->kart->rank == 0) e->kart->ResetOnGoal();
+    else e->kart->ResetOnTimeout();
+    if (e->item && !e->kart->localPlayer) {
+        e->item->OnGoal();
+        e->item->SetIsPlayer(0);
+        e->item->PlayGoalVoice(e->rank);
+    }
+    e->kart->SetGoalReached(1);
+}
+
+/* The kart's nearest node becomes its progress (past the line it counts on
+ * from the lap's end) and its best progress when it is just ahead. */
+inline void PathManager::MoveToNode(PathEntry *e, int node) {
+    if (node <= 5 && cursor.GetTotalCount()-1 <= e->progress)
+        e->progress = node + cursor.GetTotalCount();
+    else if (node < 50 || e->progress > 10 || e->crossedEnd != 0)
+        e->progress = node;
+    if (e->maxProgress < e->progress && e->progress < e->maxProgress+10)
+        e->maxProgress = e->progress;
+    e->node = node;
+}
+
+/* The kart took another route: on the courses with a split the nodes of that
+ * route are switched in. */
+inline void PathManager::FollowLapSegment(PathEntry *e) {
+    int variant = e->kart->lapSegment;
+    if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
+        e->SetSegmentNode(variant, 46, 101, 14, 71);
+    }
+    if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
+        e->SetSegmentNode(variant, 56, 183, 71, 321);
+    }
+    if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
+        e->SetSegmentNode(variant, 59, 163, 36, 130);
+    }
+    e->pathVariant = variant;
+}
+
 /* Once a frame, for every kart on the path: moves its entry to the node it
  * is nearest (searching a few nodes ahead and behind; near the forks of the
  * PC, RB, KP and YI courses it searches further or jumps to a branch),
@@ -192,17 +234,7 @@ int PathManager::UpdateAll()
         e = &entries[i];
         if (e->node < 0) continue;
         if (e->pathVariant != e->kart->lapSegment) {
-            int variant = e->kart->lapSegment;
-            if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
-                e->SetSegmentNode(variant, 46, 101, 14, 71);
-            }
-            if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
-                e->SetSegmentNode(variant, 56, 183, 71, 321);
-            }
-            if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
-                e->SetSegmentNode(variant, 59, 163, 36, 130);
-            }
-            e->pathVariant = variant;
+            FollowLapSegment(e);
         }
         if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
             if (g_reverseRoundFlag == 0) {
@@ -258,13 +290,7 @@ int PathManager::UpdateAll()
             }
         } else NORMAL();
         if (node >= 0) {
-            if (node <= 5 && cursor.GetTotalCount()-1 <= e->progress)
-                e->progress = node + cursor.GetTotalCount();
-            else if (node < 50 || e->progress > 10 || e->crossedEnd != 0)
-                e->progress = node;
-            if (e->maxProgress < e->progress && e->progress < e->maxProgress+10)
-                e->maxProgress = e->progress;
-            e->node = node;
+            MoveToNode(e, node);
         }
         e->changed = 0;
         count++;
@@ -300,15 +326,7 @@ int PathManager::UpdateAll()
                 e->lap++;
                 if (g_gameMode == GAMEMODE_VS && g_isCommHost) CommBroadcast_SetKartLap(e->kart->raceSlot,e->lap);
                 if (e->lap >= g_totalLaps) {
-                    if (!g_playDemoActive) e->rank = e->kart->RecordFinishRank(1);
-                    if (e->kart->rank == 0) e->kart->ResetOnGoal();
-                    else e->kart->ResetOnTimeout();
-                    if (e->item && !e->kart->localPlayer) {
-                        e->item->OnGoal();
-                        e->item->SetIsPlayer(0);
-                        e->item->PlayGoalVoice(e->rank);
-                    }
-                    e->kart->SetGoalReached(1);
+                    FinishKart(e);
                 } else if (e->kart->slot >= RACESLOT_KART_FIRST && e->kart->slot <= RACESLOT_KART_LAST && e->lap-1 == bonusLap) {
                     if (IsTimerModeEnabled() == 1) g_raceTimeRemaining += g_lapBonusTimeDelta;
                     bonusLap++;

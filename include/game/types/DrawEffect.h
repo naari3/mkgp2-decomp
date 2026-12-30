@@ -169,7 +169,7 @@ struct MagnetRingWork {
     /* 0x1C */ float mtx[4][4];    /* the item's matrix (4x4) */
 };
 
-struct DustCurve;
+struct GrowFadeCurve;
 struct DrawEffect {
     /* 0x000 */ signed char active;
     /* 0x001 */ unsigned char pad_001[0x3];
@@ -239,7 +239,7 @@ struct DrawEffect {
     void StandByKart(Vec &kart);
     void ReleaseSprayChildren(DrawEffectWork *group);
     void ResetShadow();
-    void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const DustCurve *curve, const Vec *globalPosition);
+    void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const GrowFadeCurve *curve, const Vec *globalPosition);
     void PlaceAtNozzle(ItemObject *self);
     void GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z);
     void GlowTrail_FollowItem(Vec position, float scale, float intensity);

@@ -126,7 +126,7 @@ void clItemViewer::Update() {
         return;
     }
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    float d = pad->GetAccelerator() - pad->GetBrake();
+    float pedal = pad->GetAccelerator() - pad->GetBrake();
     if (pad->IsPressed(INPUT_SERVICE)) {
         field++;
         if (field > FIELD_ITEM) {
@@ -142,49 +142,49 @@ void clItemViewer::Update() {
     if (printWait > 0) {
         printWait--;
     }
-    if (d != 0.0f) {
+    if (pedal != 0.0f) {
         switch (field) {
         case FIELD_POS_X:
-            pos[0] += 0.1f * d;
+            pos[0] += 0.1f * pedal;
             break;
         case FIELD_POS_Y:
-            pos[1] += 0.1f * d;
+            pos[1] += 0.1f * pedal;
             break;
         case FIELD_POS_Z:
-            pos[2] += 0.1f * d;
+            pos[2] += 0.1f * pedal;
             break;
         case FIELD_ROT_X:
-            rot[0] += 3.0f * d;
+            rot[0] += 3.0f * pedal;
             rot[0] = WrapAngle(rot[0]);
             break;
         case FIELD_ROT_Y:
-            rot[1] += 3.0f * d;
+            rot[1] += 3.0f * pedal;
             rot[1] = WrapAngle(rot[1]);
             break;
         case FIELD_ROT_Z:
-            rot[2] += 3.0f * d;
+            rot[2] += 3.0f * pedal;
             rot[2] = WrapAngle(rot[2]);
             break;
         case FIELD_SCALE:
-            scale += 0.01f * d;
+            scale += 0.01f * pedal;
             break;
         case FIELD_RED:
-            color[0] += 0.01f * d;
+            color[0] += 0.01f * pedal;
             color[0] = WrapUnit(color[0]);
             break;
         case FIELD_GREEN:
-            color[1] += 0.01f * d;
+            color[1] += 0.01f * pedal;
             color[1] = WrapUnit(color[1]);
             break;
         case FIELD_BLUE:
-            color[2] += 0.01f * d;
+            color[2] += 0.01f * pedal;
             color[2] = WrapUnit(color[2]);
             break;
         case FIELD_ITEM:
             if (printWait <= 0) {
                 printWait = 10;
                 PrintTrans();
-                item += d > 0.0f ? 1 : -1;
+                item += pedal > 0.0f ? 1 : -1;
                 if (item >= ITEM_NO_EQUIP + 2) {
                     item = 0;
                 }
@@ -197,20 +197,20 @@ void clItemViewer::Update() {
         }
     }
     if (model) {
-        float s = 0.02f * scale;
+        float size = 0.02f * scale;
         model->SetPos(0.02f * pos[0], 0.02f * pos[1], 0.02f * pos[2]);
         model->SetRotation(MTXDegToRad(rot[0]), MTXDegToRad(rot[1]), MTXDegToRad(rot[2]));
-        model->SetScale(s, s, s);
+        model->SetScale(size, size, size);
     }
 }
 
 /* Fills the screen with the background color, draws the model and, when
  * shown, the field list with a marker at the selected field. */
 void clItemViewer::Draw() {
-    ResCtrl rc;
-    rc.FillScreen();
-    rc.SetColor(Color_PackRGBA((int)(255.0f * color[0]), (int)(255.0f * color[1]), (int)(255.0f * color[2]), 0xFF));
-    rc.DrawOnce(0);
+    ResCtrl sheet;
+    sheet.FillScreen();
+    sheet.SetColor(Color_PackRGBA((int)(255.0f * color[0]), (int)(255.0f * color[1]), (int)(255.0f * color[2]), 0xFF));
+    sheet.DrawOnce(0);
     SpriteHandle_DrawSingleLayer(0);
     if (model) {
         model->Draw();
@@ -262,40 +262,39 @@ void clItemViewer::Draw() {
 /* Loads the model of the current item with its display transform from the
  * item table, or one of the two coin models after the items. */
 void clItemViewer::LoadModel() {
-    float s;
     SAFE_DELETE(model);
     if (item < ITEM_NO_EQUIP) {
-        stCSItemData *xf = Item_GetDisplayXform(item);
-        s = 0.02f * xf->scale;
+        stCSItemData *xform = Item_GetDisplayXform(item);
+        float size = 0.02f * xform->scale;
         model = new clCSModel(ItemRes_GetModelPathByKey(item), 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
-        model->SetPos(0.02f * xf->pos.x, 0.02f * xf->pos.y, 0.02f * xf->pos.z);
-        model->SetRotation(MTXDegToRad(xf->rot.x), MTXDegToRad(xf->rot.y), MTXDegToRad(xf->rot.z));
-        model->SetScale(s, s, s);
-        pos[0] = xf->pos.x;
-        pos[1] = xf->pos.y;
-        pos[2] = xf->pos.z;
-        rot[0] = xf->rot.x;
-        rot[1] = xf->rot.y;
-        rot[2] = xf->rot.z;
-        scale = xf->scale;
+        model->SetPos(0.02f * xform->pos.x, 0.02f * xform->pos.y, 0.02f * xform->pos.z);
+        model->SetRotation(MTXDegToRad(xform->rot.x), MTXDegToRad(xform->rot.y), MTXDegToRad(xform->rot.z));
+        model->SetScale(size, size, size);
+        pos[0] = xform->pos.x;
+        pos[1] = xform->pos.y;
+        pos[2] = xform->pos.z;
+        rot[0] = xform->rot.x;
+        rot[1] = xform->rot.y;
+        rot[2] = xform->rot.z;
+        scale = xform->scale;
     } else {
-        const ViewerEntry *e = &g_itemViewerEntries[item - ITEM_NO_EQUIP];
-        s = 0.02f * e->xf.scale;
-        model = new clCSModel(e->file, 0);
+        const ViewerEntry *entry = &g_itemViewerEntries[item - ITEM_NO_EQUIP];
+        float size = 0.02f * entry->xf.scale;
+        model = new clCSModel(entry->file, 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
-        model->SetPos(0.02f * e->xf.pos.x, 0.02f * e->xf.pos.y, 0.02f * e->xf.pos.z);
-        model->SetRotation(MTXDegToRad(e->xf.rot.x), MTXDegToRad(e->xf.rot.y), MTXDegToRad(e->xf.rot.z));
-        model->SetScale(s, s, s);
-        pos[0] = e->xf.pos.x;
-        pos[1] = e->xf.pos.y;
-        pos[2] = e->xf.pos.z;
-        rot[0] = e->xf.rot.x;
-        rot[1] = e->xf.rot.y;
-        rot[2] = e->xf.rot.z;
-        scale = e->xf.scale;
+        model->SetPos(0.02f * entry->xf.pos.x, 0.02f * entry->xf.pos.y, 0.02f * entry->xf.pos.z);
+        model->SetRotation(MTXDegToRad(entry->xf.rot.x), MTXDegToRad(entry->xf.rot.y), MTXDegToRad(entry->xf.rot.z));
+        model->SetScale(size, size, size);
+        pos[0] = entry->xf.pos.x;
+        pos[1] = entry->xf.pos.y;
+        pos[2] = entry->xf.pos.z;
+        rot[0] = entry->xf.rot.x;
+        rot[1] = entry->xf.rot.y;
+        rot[2] = entry->xf.rot.z;
+        scale = entry->xf.scale;
     }
 }
 

@@ -18,7 +18,7 @@ struct clDNStartDino : clMapEffectParts {
     clNormal3D *fire;
     HSD_JObj *fireL;
     HSD_JObj *fireR;
-    float f1C;
+    float unused1C;
     Vec firePos[2];
     Vec fireDir[2];
     int rnd;

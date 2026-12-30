@@ -140,7 +140,6 @@ Vec2 g_charaArrowPos[13] = {
 
 /* -inline deferred: the definitions below come in reverse address order. */
 clFlowChara::clFlowChara() {
-    int j;
 
     SpriteSystem_EnsureInit();
     SetSyncTarget(FLOW_CHARA);
@@ -204,7 +203,7 @@ clFlowChara::clFlowChara() {
         normals[k] = 0;
         alternateNormals[k] = 0;
         models[k] = 0;
-        j = CharacterAtSlot(k);
+        int j = CharacterAtSlot(k);
         if (mileage >= sKartSecondLevelMileage[j]) {
             variants[j] = 2;
         } else if (mileage >= sKartFirstLevelMileage[j]) {
@@ -648,8 +647,6 @@ void clFlowChara::Draw() {
 
 /* The confirm press: picks the next flow state. */
 int clFlowChara::HandleConfirm() {
-    PlayerData *pd;
-    unsigned char toNamcam;
 
     if (result != -1) {
         return result;
@@ -659,14 +656,14 @@ int clFlowChara::HandleConfirm() {
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     if (input->held == MENUCMD_DECIDE || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
-        pd = &g_playerData;
+        PlayerData *pd = &g_playerData;
         g_characterId = (CharacterId)CharacterAtSlot(selection);
         if (variants[cursor] >= 1) {
             SetKartVariant(2);
             result = FLOW_KART;
         } else {
             SetKartVariant(0);
-            toNamcam = 0;
+            unsigned char toNamcam = 0;
             if (g_gameMode != GAMEMODE_VS) {
                 if (pd->cardUse == 0) {
                     toNamcam = 1;

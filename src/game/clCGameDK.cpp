@@ -77,6 +77,7 @@
 #include "game/ChallengeFrame.h"
 #include "game/CGameCoin.hpp"
 #include "game/RaceBeginInline.h"
+#include "game/KeepWithin.h"
 struct LakituStart;
 struct clMap;
 struct clCamera;
@@ -86,7 +87,6 @@ struct HudManager;
 struct IconSet;
 struct clWater;
 struct clCGameDKCoin;
-
 
 #pragma section R ".extab_user"
 
@@ -159,9 +159,7 @@ inline KartDriver *clCGameDK::GetRender() {
 /* Shows `shown` (at most 99) in the counter's two digit icons, the tens
  * blank below 10. */
 inline void IconSet::SetCounter(int shown) {
-    if (shown > 99) {
-        shown = 99;
-    }
+    KeepAtMost(shown, 99);
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
     icons[ICON_TENS].Clear();
@@ -316,7 +314,6 @@ inline void clCGameDK::EndGame() {
  * (CGameCoin.hpp inline), the defeated counter icons and the nearest-shell
  * arrow. */
 int clCGameDK::Update() {
-    float accel;
     float(*mtx)[4];
     Vec pos;
     Vec hit;
@@ -328,6 +325,7 @@ int clCGameDK::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
+        float accel;
         if (g_autoAccelerate == 0) {
             accel = input->GetAccelerator();
         } else {
@@ -359,7 +357,6 @@ int clCGameDK::Update() {
     mtx = car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&pos, mtx);
     Vec3c vel;
-    Vec target;
     CheckHit(&pos, 12.0f, hit, dir, vel);
 
     ISESlot *slot = car->GetDriver()->GetCurrentISESlot();
@@ -384,6 +381,7 @@ int clCGameDK::Update() {
             GetRender()->usesLeft = 0;
             g_raceEnded = 1;
         } else {
+            Vec target;
             mtx = car->GetDriver()->GetKartRootMtx();
             Mtx_GetTranslation(&pos, mtx);
             if (NokoNoko_FindNearest(&pos, &target)) {

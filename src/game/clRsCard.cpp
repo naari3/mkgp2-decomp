@@ -44,6 +44,7 @@
 #include "game/clMnCardT01.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
+#include "game/KeepWithin.h"
 
 extern const int g_cardFadeFrames = g_mnFadeFrames;
 
@@ -229,9 +230,7 @@ static inline void DrawAligned(TextManager &text) {
  * caption and its E code (out-of-range errors show the first entry). */
 void clRsCardT1::DrawError() {
     int error = this->error - CARDRW_ERR_EJECT_JAM;
-    if (error < 0) {
-        error = 0;
-    }
+    KeepAtLeast(error, 0);
     if (error > CARDRW_ERR_SYSTEM - CARDRW_ERR_EJECT_JAM) {
         error = 0;
     }

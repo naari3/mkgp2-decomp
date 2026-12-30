@@ -43,10 +43,10 @@ enum BaguAnim {
  * 900-frame timer passed there is not used): the oldest dropped items go
  * while more than three are on the course. */
 static void Item_Bagubaguti_Fade(ItemObject *self);
-void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
+void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *work);
 
 /* In the hand, until it is thrown or taken away. */
-static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
@@ -54,15 +54,8 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
         self->BeginFadeIn();
         self->subStep++;
     case ITEM_STEP_RUN:
-        self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(120.0f), 1.0f);
-        switch (sub->launch) {
-        case ITEM_LAUNCH_RELEASE:
-            self->Throw(&sub->launch, 1.0f, 0.0f, 0);
-            break;
-        case ITEM_LAUNCH_DISCARD:
-            self->Discard(&sub->launch);
-            break;
-        }
+        self->HoldOnHandJoint(work->driver, 0.0f, DEG_TO_RAD(120.0f), 1.0f);
+        self->ThrowOrDiscard(&work->launch, 1.0f, 0.0f);
         break;
     }
 }
@@ -70,21 +63,21 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
 /* The bag's tick: in the hand, then dropped and wandering; at its reaction
  * it fades out. */
 void Item_Tick_Bagubaguti(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        sub->active = 1;
+        work->active = 1;
         self->sprite.Init(ITEMMODEL_IT_V_03_BAG);
         self->StartActiveWithPriority(ITEMPRI_NONE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            TickHeld(self, sub);
+            TickHeld(self, work);
             break;
         case ITEM_STEP_LET_GO:
-            Item_Bagubaguti_Dropped(self, sub);
+            Item_Bagubaguti_Dropped(self, work);
             break;
         }
         break;
@@ -103,37 +96,35 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Timers_Tick(sub->timers);
+    Timers_Tick(work->timers);
 }
 
 /* Walks in curves around the spot where it fell, at most 100 away. */
-static inline void Wander(ItemObject *self, ItemWorkCommon *sub) {
-    float sn;
-    Vec dir;
-    float d;
-    Angle_TurnBy(sub->angle, 3.0f);
-    Angle_TurnBy(sub->phase, 3.0f);
-    self->rotation.y = sub->angle;
-    sn = sinf(self->rotation.y);
+static inline void Wander(ItemObject *self, ItemWorkCommon *work) {
+    Angle_TurnBy(work->angle, 3.0f);
+    Angle_TurnBy(work->phase, 3.0f);
+    self->rotation.y = work->angle;
+    float sn = sinf(self->rotation.y);
     self->velocity.x = 0.5f * (3.0f * sn);
     sn = cosf(self->rotation.y);
     self->velocity.z = 0.5f * (3.0f * sn);
-    d = Vec3_HorizontalDistance(&self->position, &sub->anchor);
-    if (100.0f < d) {
-        dir.x = self->position.x - sub->anchor.x;
-        dir.z = self->position.z - sub->anchor.z;
-        dir.x = 100.0f * (dir.x / d);
-        dir.z = 100.0f * (dir.z / d);
-        self->position.x = sub->anchor.x + dir.x;
-        self->position.z = sub->anchor.z + dir.z;
-        Angle_TurnBy(sub->angle, 90.0f);
+    float distance = Vec3_HorizontalDistance(&self->position, &work->anchor);
+    if (100.0f < distance) {
+        Vec dir;
+        dir.x = self->position.x - work->anchor.x;
+        dir.z = self->position.z - work->anchor.z;
+        dir.x = 100.0f * (dir.x / distance);
+        dir.z = 100.0f * (dir.z / distance);
+        self->position.x = work->anchor.x + dir.x;
+        self->position.z = work->anchor.z + dir.z;
+        Angle_TurnBy(work->angle, 90.0f);
     }
 }
 
 /* On the ground: after 10 frames it walks in a turning circle, turned back
  * when it strays 100 from where it stopped, and reacts to karts and walls.
  * It goes once the item-hit registry marks it. */
-void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
+void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *work) {
     Vec wallN;
     Vec wallPos;
     int landed;
@@ -143,62 +134,62 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         self->BeginTracking();
         self->sprite.castShadow = 1;
         self->sprite.SetAnim(BAGUANIM_RUN);
-        Timers_Start(sub->timers, 900);
-        sub->timers[2] = 10;
-        sub->seCh = -1;
+        Timers_Start(work->timers, 900);
+        work->timers[2] = 10;
+        work->seCh = -1;
         self->subStep++;
         self->AddHitEntry();
     case ITEM_DROPPED_SLIDE:
-        if (sub->timers[2] == 0) {
-            sub->angle = 0.0f;
-            sub->phase = 0.0f;
-            sub->anchor.x = self->position.x;
-            sub->anchor.z = self->position.z;
+        if (work->timers[2] == 0) {
+            work->angle = 0.0f;
+            work->phase = 0.0f;
+            work->anchor.x = self->position.x;
+            work->anchor.z = self->position.z;
             self->subStep++;
         }
         break;
     case ITEM_DROPPED_SETTLED:
-        Wander(self, sub);
+        Wander(self, work);
         break;
     }
     self->velocity.y += -0.1f;
     self->EaseScale(2.4f);
-    SoundMgr_LoopSE(SE_BAGUBAGUTI, self->position, sub->seCh);
+    SoundMgr_LoopSE(SE_BAGUBAGUTI, self->position, work->seCh);
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        self->SayHit(sub->driver);
+        self->SayHit(work->driver);
     case ITEMCOLL_BLOCKED:
-        self->SayIfBlocked(sub, collision);
+        self->SayIfBlocked(work, collision);
         if (collision == ITEMCOLL_HIT) {
             ItemTracker_GetTargetKart(self)->CancelItem();
             self->DispatchHit(0, 0, 0);
         }
         ItemTracker_SetTrackPhase(self, 0);
-        sub->timers[1] = 5; /* overwritten at once, as in the target */
-        sub->timers[1] = 30;
+        work->timers[1] = 5; /* overwritten at once, as in the target */
+        work->timers[1] = 30;
         break;
     case ITEMCOLL_DEFLECTED:
-        self->SayDeflected(sub->driver);
-        Angle_TurnBy(sub->angle, 180.0f);
+        self->SayDeflected(work->driver);
+        Angle_TurnBy(work->angle, 180.0f);
         ItemTracker_SetTrackPhase(self, 0);
-        sub->timers[1] = 5;
+        work->timers[1] = 5;
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(sub->timers[1]);
+    self->BackOnTrackAfter(work->timers[1]);
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
-        Angle_TurnBy(sub->angle, 10.0f);
+        Angle_TurnBy(work->angle, 10.0f);
         self->position.x = wallPos.x;
         self->position.z = wallPos.z;
     }
     if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed) {
         self->velocity.y = 0.0f;
     }
-    if (self->RemoveHitEntry(sub->timers[0])) {
-        SoundMgr_EndSE(SE_BAGUBAGUTI, sub->seCh);
+    if (self->RemoveHitEntry(work->timers[0])) {
+        SoundMgr_EndSE(SE_BAGUBAGUTI, work->seCh);
         self->HitOff();
         self->Dispose();
     }

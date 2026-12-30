@@ -42,6 +42,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
 #include "game/Lerp.h"
+#include "game/KeepWithin.h"
 
 /* The animations of the scribbling pen's model. */
 enum RakugakiAnim {
@@ -71,79 +72,79 @@ enum PenBurst {
     PENBURST_ONE    /* one drop of ink */
 };
 
-void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw);
-static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work);
-static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work);
-static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work);
+void Item_SpawnHitBurstParticles(ItemObject *self, ItemWorkCommon *work, signed char kind, float yaw);
+static void RakugakiPenItem_SpinDownTick(ItemObject *self, ItemWorkCommon *work);
+static void RakugakiPenItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void RakugakiPenItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 
 /* The scribble pen: held and thrown, then by its reaction it scribbles on
  * the kart it hit, falls away, is absorbed, or spins down off a kart or a
  * wall. */
-void Item_Tick_RakugakiPen(ItemObject *item) {
-    ItemWorkCommon *work = &item->common;
+void Item_Tick_RakugakiPen(ItemObject *self) {
+    ItemWorkCommon *work = &self->common;
 
-    switch (item->state) {
+    switch (self->state) {
     case ITEM_STATE_SPAWN:
-        item->sprite.Init(ITEMMODEL_IT_J_00_RAKUGAKI_PEN);
-        item->StartActiveWithPriority(ITEMPRI_LIGHT);
+        self->sprite.Init(ITEMMODEL_IT_J_00_RAKUGAKI_PEN);
+        self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
-        Item_RakugakiPen_FlightAndLockOn(item, work);
+        Item_RakugakiPen_FlightAndLockOn(self, work);
         break;
     case ITEM_STATE_REACT:
-        switch (item->mode) {
+        switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item_RakugakiPen_BoundToVictim(item, work);
+            Item_RakugakiPen_BoundToVictim(self, work);
             break;
         case ITEM_REACT_BLOCKED:
-            Item_RakugakiPen_FallRecovery(item, work);
+            Item_RakugakiPen_FallRecovery(self, work);
             break;
         case ITEM_REACT_TETHER:
-            RakugakiPenItem_TetherToKart(item, work);
+            RakugakiPenItem_TetherToKart(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item_RakugakiPen_FallRecovery(item, work);
+            Item_RakugakiPen_FallRecovery(self, work);
             break;
         case ITEM_REACT_PUSHED:
-            RakugakiPenItem_OrbitBack(item, work);
+            RakugakiPenItem_OrbitBack(self, work);
             break;
         case ITEM_REACT_WALL:
-            RakugakiPenItem_SpinDownTick(item, work);
+            RakugakiPenItem_SpinDownTick(self, work);
             break;
         case ITEM_REACT_FELL:
-            Item_RakugakiPen_FallRecovery(item, work);
+            Item_RakugakiPen_FallRecovery(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_RakugakiPen_FallRecovery(item, work);
+            Item_RakugakiPen_FallRecovery(self, work);
             break;
         }
         break;
     case ITEM_STATE_DONE:
-        item->Dispose();
+        self->Dispose();
         return;
     }
 
-    item->Move();
+    self->Move();
     Vec pos, rot;
-    item->sprite.SetTransform(item->position, item->rotation, item->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     Timers_Tick(work->timers);
 }
 
-static inline void Freeze(ItemObject *item) {
-    item->sprite.SetAnim(PENANIM_HELD);
-    item->sprite.SetSpeed(0.0f);
+static inline void Freeze(ItemObject *self) {
+    self->sprite.SetAnim(PENANIM_HELD);
+    self->sprite.SetSpeed(0.0f);
 }
 
 /* The flight ends: the pen stands still at `at`, its own middle. */
-static inline void StopAt(ItemObject *item, const Vec &at) {
-    Vec3_Copy(&item->position, &at);
-    Freeze(item);
+static inline void StopAt(ItemObject *self, const Vec &at) {
+    Vec3_Copy(&self->position, &at);
+    Freeze(self);
 }
 
 /* A blot of ink on the wall that was hit. */
-static inline void SpillInk(ItemObject *item, ItemWorkCommon *work) {
+static inline void SpillInk(ItemObject *self, ItemWorkCommon *work) {
     DrawEffect *effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
     if (effect != 0) {
-        Vec3_Copy(&effect->pos, &item->position);
+        Vec3_Copy(&effect->pos, &self->position);
         Vec3_Set(&effect->rot, 0.0f, DEG_TO_RAD(180.0f) + work->angle, 0.0f);
     }
 }
@@ -151,31 +152,31 @@ static inline void SpillInk(ItemObject *item, ItemWorkCommon *work) {
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames, with dust
  * and SE_PIE_HIT when it is blocked or hit by an item. */
-void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
+void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
     Vec joint, wallNormal, wallPoint, correction, hitPos, approachPos, approachVelocity, burstPos;
-    switch (item->step) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        item->NextStep();
+        self->NextStep();
     case ITEM_STEP_HELD:
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            item->sprite.SetMatrixSourceEnabled(1);
-            item->sprite.SetAnim(PENANIM_HELD);
-            item->sprite.SetSpeed(2.0f);
-            item->BeginFadeIn();
-            item->scale = 0.6f;
-            item->subStep++;
+            self->sprite.SetMatrixSourceEnabled(1);
+            self->sprite.SetAnim(PENANIM_HELD);
+            self->sprite.SetSpeed(2.0f);
+            self->BeginFadeIn();
+            self->scale = 0.6f;
+            self->subStep++;
         case ITEM_STEP_RUN: {
             Vec renderPos = { 13.0f, 0.2f, 0.0f };
             Vec renderRot = { 0.0f, DEG_TO_RAD(90.0f), 0.0f };
-            item->HoldInHandEuler(renderPos, renderRot, ITEMHOLD_FADE_IN, 1.0f);
-            item->HideInFirstPerson(work->driver);
+            self->HoldInHandEuler(renderPos, renderRot, ITEMHOLD_FADE_IN, 1.0f);
+            self->HideInFirstPerson(work->driver);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
-                item->Throw(&work->launch, 5.0f, 0.0f, &work->anchor);
+                self->Throw(&work->launch, 5.0f, 0.0f, &work->anchor);
                 return;
             case ITEM_LAUNCH_DISCARD:
-                item->Discard(&work->launch);
+                self->Discard(&work->launch);
                 return;
             }
             work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
@@ -184,146 +185,147 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
         }
         break;
     case ITEM_STEP_THROWN:
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP: {
-            item->HitOnWithShadow();
-            ItemObject_GetGroundTypeAt(item->position, &work->groundY);
-            work->groundY = item->position.y - work->groundY;
-            item->sprite.SetAnim(PENANIM_WIND_UP);
-            item->sprite.SetSpeed(2.0f);
+            self->HitOnWithShadow();
+            ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+            work->groundY = self->position.y - work->groundY;
+            self->sprite.SetAnim(PENANIM_WIND_UP);
+            self->sprite.SetSpeed(2.0f);
             Timers_Start(work->timers, 300);
-            item->subStep++;
+            self->subStep++;
         }
         case ITEM_CHASE_WIND_UP:
-            if (item->sprite.state == SPRITE_ANIM_DONE) {
-                item->sprite.SetAnim(PENANIM_FLY);
-                item->sprite.SetSpeed(2.0f);
-                item->subStep++;
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
+                self->sprite.SetAnim(PENANIM_FLY);
+                self->sprite.SetSpeed(2.0f);
+                self->subStep++;
             }
             break;
         case ITEM_CHASE_RUN:
-            item->RunOn();
+            self->RunOn();
             break;
         }
-        JointByName_GetWorldPosition(&joint, &item->sprite, "item_center_joint");
-        item->HomingScanAndSteer(&item->rotation.y, 0);
-        item->rotation.x = Vec3_ToPitch(&item->velocity);
-        item->EaseScale(1.0f);
-        switch (item->CheckCollision()) {
+        JointByName_GetWorldPosition(&joint, &self->sprite, "item_center_joint");
+        self->HomingScanAndSteer(&self->rotation.y, 0);
+        self->rotation.x = Vec3_ToPitch(&self->velocity);
+        self->EaseScale(1.0f);
+        switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            item->HitKart(work);
+            self->HitKart(work);
             return;
         case ITEMCOLL_BLOCKED:
-            item->SayBlockedHitOff(work);
-            item->PopUp(0.1f);
-            StopAt(item, joint);
-            SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
-            item->React(ITEM_REACT_BLOCKED);
+            self->SayBlockedHitOff(work);
+            self->PopUp(0.1f);
+            StopAt(self, joint);
+            SoundMgr_PlaySE_Positional(SE_PIE_HIT, self->position);
+            self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            item->SayDeflected(work->driver);
+            self->SayDeflected(work->driver);
             work->counter = 0;
-            Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position,
-                                            item->velocity);
-            item->FlyFreeFor(&work->timers[1], 5);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
+            self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            item->ReportHitKeepTarget(&work->driver, &work->target);
-            StopAt(item, joint);
-            item->React(ITEM_REACT_TETHER);
+            self->ReportHitKeepTarget(&work->driver, &work->target);
+            StopAt(self, joint);
+            self->React(ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
-            ItemTracker_SetTrackPhase(item, 1);
+            ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        item->BackOnTrackAfter(work->timers[1]);
-        if (item->hitState == ITEMHIT_HIT) {
-            item->HitOff();
-            StopAt(item, joint);
-            if (item->hitSource == ITEMHIT_SRC_ITEM) {
-                item->KnockUp(0.2f);
-                Item_SpawnHitBurstParticles(item, work, PENBURST_UP, 0.0f);
-                SoundMgr_PlaySE_Positional(SE_PIE_HIT, item->position);
-                item->React(ITEM_REACT_ITEM_HIT);
+        self->BackOnTrackAfter(work->timers[1]);
+        if (self->hitState == ITEMHIT_HIT) {
+            self->HitOff();
+            StopAt(self, joint);
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
+                self->KnockUp(0.2f);
+                Item_SpawnHitBurstParticles(self, work, PENBURST_UP, 0.0f);
+                SoundMgr_PlaySE_Positional(SE_PIE_HIT, self->position);
+                self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Item_SpawnHitBurstParticles(item, work, PENBURST_STILL, 0.0f);
-            item->React(ITEM_REACT_PUSHED);
+            Item_SpawnHitBurstParticles(self, work, PENBURST_STILL, 0.0f);
+            self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (item->CheckWallCollision(&wallNormal, &wallPoint)) {
-            item->HitOff();
-            Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
-            Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) *
+        if (self->CheckWallCollision(&wallNormal, &wallPoint)) {
+            self->HitOff();
+            Vec3_Subtract_DestFirst(&correction, &wallPoint, &self->position);
+            Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&self->velocity)) *
                            (Vec3_HorizontalMagnitude(&correction) - 0.3f),
-                       &correction, &item->velocity);
-            Vec3_Add_DestFirst(&item->position, &joint, &correction);
-            item->Stop();
-            Freeze(item);
+                       &correction, &self->velocity);
+            Vec3_Add_DestFirst(&self->position, &joint, &correction);
+            self->Stop();
+            Freeze(self);
             work->angle = Vec3_ToYaw(&wallNormal);
-            Item_SpawnHitBurstParticles(item, work, PENBURST_BACK, work->angle);
-            SpillInk(item, work);
-            item->React(ITEM_REACT_WALL);
+            Item_SpawnHitBurstParticles(self, work, PENBURST_BACK, work->angle);
+            SpillInk(self, work);
+            self->React(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->groundY) && item->subStep == ITEM_CHASE_RUN) {
-            item->HitOffAndReact(ITEM_REACT_FELL);
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        item->TimeOutChase(work->timers[0]);
+        self->TimeOutChase(work->timers[0]);
         break;
     }
 }
 
 /* Blocked, hit by an item, off the course or out of time: falls (tumbling
  * by the reaction) and fades. */
-void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
-    Vec initialRoot, followingRoot;
-    float ground;
-    switch (item->step) {
+void Item_RakugakiPen_FallRecovery(ItemObject *self, ItemWorkCommon *work) {
+    Vec initialRoot;
+    switch (self->step) {
     case ITEM_STEP_SETUP: {
-        ItemObject_GetGroundTypeAt(item->position, &work->groundY);
-        item->BeginFallFade(&work->timers[0]);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+        self->BeginFallFade(&work->timers[0]);
         if (work->target != 0) {
-            item->HoldToKart(work, &initialRoot);
+            self->HoldToKart(work, &initialRoot);
         }
-        item->step++;
+        self->step++;
         break;
     }
     case ITEM_STEP_RUN:
         break;
     }
     if (work->timers[0] == 0) {
-        if (item->FadeStep(0.05f)) {
-            item->Finish();
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
     if (work->target == 0) {
-        item->FallUnlessTimeout(-0.1f);
-        if (ItemObject_GetGroundTypeAt(item->position, &ground)) {
-            item->RideGround(ground, work->groundY);
+        float ground;
+        self->FallUnlessTimeout(-0.1f);
+        if (ItemObject_GetGroundTypeAt(self->position, &ground)) {
+            self->RideGround(ground, work->groundY);
         }
     } else {
+        Vec followingRoot;
         work->vel.y += -0.1f;
-        item->MoveWithKart(work, &followingRoot);
+        self->MoveWithKart(work, &followingRoot);
     }
-    switch (item->mode) {
+    switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        Angle_TurnBackBy(item->rotation.x, 10.0f);
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        Angle_TurnBackBy(item->rotation.x, 10.0f);
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_FELL:
-        Angle_TurnBy(item->rotation.x, 10.0f);
+        Angle_TurnBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_TIMEOUT:
-        item->rotation.x = Vec3_ToPitch(&item->velocity);
+        self->rotation.x = Vec3_ToPitch(&self->velocity);
         break;
     }
-    item->EaseScale(1.0f);
-    item->HideInFirstPerson(work->target);
+    self->EaseScale(1.0f);
+    self->HideInFirstPerson(work->target);
 }
 
 static float RakugakiPenItem_Add(float a, float b) {
@@ -332,7 +334,7 @@ static float RakugakiPenItem_Add(float a, float b) {
 
 /* The sub steps of the pen on the kart it hit (0 is ITEM_STEP_SETUP). */
 enum RakugakiBoundSubStep {
-    RAKUGAKI_MOVE_ON = 1,  /* slides onto the kart's joint 15 */
+    RAKUGAKI_MOVE_ON = 1,  /* slides onto the kart's head */
     RAKUGAKI_BEGIN = 2,    /* animation 4 */
     RAKUGAKI_SCRIBBLE = 3, /* animation 5, with hit flashes */
     RAKUGAKI_FINISH = 4    /* animation 6, then fades after 20 frames */
@@ -341,31 +343,29 @@ enum RakugakiBoundSubStep {
 /* On the kart it hit: rides at the kart's KARTJOINT_HEAD playing its scribble
  * animations, with hit flashes, then fades; it is knocked off when the kart
  * is struck by another item. */
-void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
+void Item_RakugakiPen_BoundToVictim(ItemObject *self, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
-    switch (item->step) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        item->sprite.castShadow = 0;
-        item->NextStep();
+        self->sprite.castShadow = 0;
+        self->NextStep();
     case ITEM_STEP_RUN: {
         work->target->GetJointMatrix44(KARTJOINT_HEAD, joint);
         Vec endpoint = { 0.0f, 0.0f, 0.0f };
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP: {
-            item->Stop();
+            self->Stop();
             Mtx44_Inverse_GaussJordan(inverse, joint);
-            Mtx44_TransformVec3(&work->anchor, inverse, item->position);
+            Mtx44_TransformVec3(&work->anchor, inverse, self->position);
             Vec3_Copy(&work->vel, &work->anchor);
             work->t = 0.0f;
             work->step = 1.0f / (Math_FAbs(Vec3_ToYaw(&work->anchor)) / DEG_TO_RAD(10.0f));
-            if (0.03f < work->step) {
-                work->step = 0.03f;
-            }
-            item->sprite.SetAnim(PENANIM_MOVE_ON);
-            item->sprite.SetSpeed(60.0f / (1.0f / work->step));
+            KeepAtMost(work->step, 0.03f);
+            self->sprite.SetAnim(PENANIM_MOVE_ON);
+            self->sprite.SetSpeed(60.0f / (1.0f / work->step));
             work->timers[1] = 0;
             work->timers[2] = 10;
-            item->subStep++;
+            self->subStep++;
         }
         case RAKUGAKI_MOVE_ON: {
             float yaw = Vec3_ToYaw(&work->anchor);
@@ -376,87 +376,87 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             if (1.0f < work->t) {
                 Vec3_Copy(&work->anchor, &endpoint);
                 Vec2_RotateY(&work->anchor, &work->anchor, 0.0f);
-                item->StartSpriteAnim(PENANIM_BEGIN);
-                item->subStep++;
+                self->StartSpriteAnim(PENANIM_BEGIN);
+                self->subStep++;
             }
             break;
         }
         case RAKUGAKI_BEGIN:
-            item->StartAnimAfter(PENANIM_SCRIBBLE);
+            self->StartAnimAfter(PENANIM_SCRIBBLE);
             break;
         case RAKUGAKI_SCRIBBLE:
-            if (item->sprite.state == SPRITE_ANIM_DONE) {
-                item->StartSpriteAnim(PENANIM_FINISH);
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
+                self->StartSpriteAnim(PENANIM_FINISH);
                 work->timers[0] = 20;
-                item->subStep++;
+                self->subStep++;
             }
             break;
         case RAKUGAKI_FINISH:
             if (work->timers[0] == 0) {
-                if (item->FadeStep(0.05f)) {
-                    item->Finish();
+                if (self->FadeStep(0.05f)) {
+                    self->Finish();
                     return;
                 }
             }
             break;
         }
-        Mtx44_TransformVec3(&item->position, joint, work->anchor);
+        Mtx44_TransformVec3(&self->position, joint, work->anchor);
         work->target->GetJointMatrix44(KARTJOINT_HEAD, orientation);
-        item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
-        item->rotation.y =
+        self->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
+        self->rotation.y =
             Angle_Wrap(RakugakiPenItem_Add(0.0f, DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(orientation)));
-        item->EaseScale(0.8f * work->target->GetItemSizeFactor());
-        if (item->subStep == RAKUGAKI_SCRIBBLE && work->timers[1] == 0) {
-            Item_SpawnHitBurstParticles(item, work, PENBURST_ONE, 0.0f);
+        self->EaseScale(0.8f * work->target->GetItemSizeFactor());
+        if (self->subStep == RAKUGAKI_SCRIBBLE && work->timers[1] == 0) {
+            Item_SpawnHitBurstParticles(self, work, PENBURST_ONE, 0.0f);
             work->timers[1] = 10;
         }
         if (work->timers[2] == 0 && (work->target->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
             if (work->target != 0) {
                 work->target->GetRootPosition(&work->anchor);
             }
-            JointByName_GetMatrix4x4Transposed(spriteMtx, &item->sprite, "item_center_joint");
-            Mtx44_GetTranslation_ColMajor(&item->position, spriteMtx);
-            item->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
-            item->rotation.y = Mtx44_GetYawOfPosZ(spriteMtx);
-            item->rotation.z = 0.0f;
-            item->sprite.SetAnim(PENANIM_HELD);
-            item->sprite.SetSpeed(0.0f);
+            JointByName_GetMatrix4x4Transposed(spriteMtx, &self->sprite, "item_center_joint");
+            Mtx44_GetTranslation_ColMajor(&self->position, spriteMtx);
+            self->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
+            self->rotation.y = Mtx44_GetYawOfPosZ(spriteMtx);
+            self->rotation.z = 0.0f;
+            self->sprite.SetAnim(PENANIM_HELD);
+            self->sprite.SetSpeed(0.0f);
             Vec root;
             work->target->GetRootPosition(&root);
-            Vec3_Subtract_DestFirst(&work->anchor, &item->position, &root);
+            Vec3_Subtract_DestFirst(&work->anchor, &self->position, &root);
             Vec3_Set(&work->vel, 0.0f, 2.0f, 0.0f);
-            item->step = ITEM_CLING_KNOCKED_OFF;
-            item->subStep = ITEM_STEP_SETUP;
+            self->step = ITEM_CLING_KNOCKED_OFF;
+            self->subStep = ITEM_STEP_SETUP;
             return;
         }
         break;
     }
     case ITEM_CLING_KNOCKED_OFF: {
-        if (item->FadeStep(0.05f)) {
-            item->Finish();
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
         Vec fallingRoot;
         work->target->GetRootPosition(&fallingRoot);
-        Vec3_Add_DestFirst(&item->position, &fallingRoot, &work->anchor);
-        Angle_TurnBackBy(item->rotation.x, 10.0f);
+        Vec3_Add_DestFirst(&self->position, &fallingRoot, &work->anchor);
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     }
     }
-    item->HideInFirstPerson(work->target);
+    self->HideInFirstPerson(work->target);
 }
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
-static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
-    item->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+static void RakugakiPenItem_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
+    self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
-    item->OrbitHitter(&work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
+static void RakugakiPenItem_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+    self->OrbitHitter(&work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }
 
 /* The steps of the pen's spin-down (0 is ITEM_STEP_SETUP). */
@@ -467,56 +467,56 @@ enum RakugakiSpinStep {
 
 /* Pushed by a kart or against a wall: turns toward its bounce angle, tips
  * over and fades. */
-static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work) {
-    switch (item->step) {
+static void RakugakiPenItem_SpinDownTick(ItemObject *self, ItemWorkCommon *work) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
         work->timers[0] = 10;
         work->turnRate = 0.0f;
-        item->step++;
+        self->step++;
     case RAKUGAKI_TURN:
         if (work->timers[0] == 0) {
             work->timers[0] = 20;
-            item->step++;
+            self->step++;
         }
         break;
     case RAKUGAKI_TIP_OVER:
         work->turnRate -= DEG_TO_RAD(0.15f);
         if (work->timers[0] == 0) {
-            if (item->FadeStep(0.1f)) {
-                item->Finish();
+            if (self->FadeStep(0.1f)) {
+                self->Finish();
                 return;
             }
         }
         break;
     }
-    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, work->angle, DEG_TO_RAD(0.5f));
-    Angle_Turn(item->rotation.x, work->turnRate);
-    if (item->rotation.x < -DEG_TO_RAD(90.0f)) {
-        item->rotation.x = DEG_TO_RAD(-90.0f);
+    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->angle, DEG_TO_RAD(0.5f));
+    Angle_Turn(self->rotation.x, work->turnRate);
+    if (self->rotation.x < -DEG_TO_RAD(90.0f)) {
+        self->rotation.x = DEG_TO_RAD(-90.0f);
     }
-    item->EaseScale(1.0f);
+    self->EaseScale(1.0f);
 }
 
 /* Dust or a hit flash where the pen is; the effects belong to the kart the
  * pen holds, and the flash follows whatever hit the pen. */
-void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw) {
-    DrawEffect *effect;
+void Item_SpawnHitBurstParticles(ItemObject *self, ItemWorkCommon *work, signed char kind, float yaw) {
     int count = 1;
-    Vec velocity;
 
     if (kind != PENBURST_ONE) {
         count = 5;
     }
     int signedKind = kind;
     for (int i = 0; i < count; i++) {
+        DrawEffect *effect;
         if (signedKind != PENBURST_STILL) {
             effect = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         } else {
             effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         }
         if (effect != 0) {
+            Vec velocity;
             effect->variant = HITSPLASH_INK;
-            Vec3_Copy(&effect->pos, &item->position);
+            Vec3_Copy(&effect->pos, &self->position);
             Vec3_Set(&velocity, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             switch (signedKind) {
             case PENBURST_UP:
@@ -538,7 +538,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             Vec3_Copy(&effect->vel, &velocity);
             effect->work.driver = work->target;
             if (kind == PENBURST_STILL) {
-                effect->work.item = item->hitBy;
+                effect->work.item = self->hitBy;
             }
         }
     }

@@ -119,9 +119,8 @@ inline void StarSparkle::UpdateParticle() {
 /* Starts shooting star index at its joint, facing the camera and stretched at
  * random, and sets a delay of 30 to 60 frames before the next. */
 inline void clRBShootingStar::InitializeMatrix(clCamera *scene, int index) {
-    HSD_JObj *joint;
     matrices[index].age = 0.0f;
-    joint = matrices[index].joint;
+    HSD_JObj *joint = matrices[index].joint;
     HSD_JObjSetupMatrix(joint);
     PSMTXScale(matrices[index].matrix, 1.0f + NextRand48(variationIndex), 1.0f, 1.0f);
     PSMTXConcat(matrices[index].matrix, scene->GetInvViewMatrix(), matrices[index].matrix);
@@ -193,7 +192,6 @@ void clRBShootingStar::Update() {
 void clRBShootingStar::Draw() {
     int i;
     float(*view)[4];
-    Vec pos;
     if (count == 0) {
         return;
     }
@@ -201,6 +199,7 @@ void clRBShootingStar::Draw() {
     for (i = 0; i < count; i++) {
         ShootingStar *p = &matrices[i];
         if (!(p->age < 0.0f)) {
+            Vec pos;
             Mtx_GetTranslation(&pos, p->matrix);
             if (Cull_SphereVisible(&pos, 50.0f)) {
                 model->SetAnimFrame(p->age);
@@ -212,10 +211,10 @@ void clRBShootingStar::Draw() {
         }
     }
     GXChannel ch(billboard->GetRootJObj(), HSD_JObjGetDObj(billboard->GetRootJObj()), RENDER_XLU, 1);
-    Mtx m;
     for (i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
         StarSparkle *q = Particle(i);
         if (!(Particle(i)->age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
+            Mtx m;
             PSMTXScale(m, q->scale, q->scale, q->scale);
             PSMTXConcat(m, view, m);
             Mtx_SetTranslation(m, q->pos);

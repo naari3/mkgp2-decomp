@@ -327,8 +327,8 @@ clFlowRoulette::~clFlowRoulette() {
  * never the same item twice running. The entries are drawn evenly: the
  * weights only decide the item the reel stops on (the constructor). */
 void RandomState::Step() {
-    int item;
     if (--counter == 0 && active != 1) {
+        int item;
         do {
             item = table[Rand15() % count].id;
             switch (item) {
@@ -423,9 +423,8 @@ int clFlowRoulette::Update() {
 
 /* Local declaration order drives register allocation. */
 void clFlowRoulette::Draw() {
-    int k;
 
-    for (k = 0; k < 5; k++) {
+    for (int k = 0; k < 5; k++) {
         if (groups[k]) {
             groups[k]->sprite->Draw();
         }
@@ -531,7 +530,6 @@ int clFlowRoulette::Decide() {
  * recolours the slot's four labels, and pins each label to its layout anchor
  * (evaluated at the anim's end time, then the anim time is restored). */
 void clFlowRoulette::CommitSlotAnim(int slot, int item) {
-    Sprite *sprite;
     SpriteAnimSample pos;
 
     groups[slot]->Reload(SPR_ANI_ITEMINFO_CARD_OK);
@@ -550,7 +548,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item) {
     textures[slot][0]->color = 0xE0202000;
 
     float savedTime = groups[slot]->sprite->GetTime();
-    sprite = groups[slot]->sprite;
+    Sprite *sprite = groups[slot]->sprite;
     sprite->SetAnimTime(sprite->GetLength());
 
     groups[slot]->sprite->Sample(RES_BLANK, &pos);

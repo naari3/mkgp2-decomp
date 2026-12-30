@@ -6,7 +6,7 @@
 #include "game/types/ResCtrl.h"
 
 struct Sprite;
-struct SprFlag;
+struct ReverseMark;
 
 /* One round tile: its animation state (SetTileState), which tile art
  * it shows (0 cleared, 1 next to play, 2 locked), the step and frame of the
@@ -57,12 +57,12 @@ struct clFlowRound : clFlowProcess {
     Sprite *arrowRight;
     unsigned char showArrowLeft;
     unsigned char showArrowRight;
-    SprFlag *modeFlag;      /* mode 1 only */
+    ReverseMark *reverseMark; /* mode 1 only */
     clFlowRound();
     virtual ~clFlowRound();
     virtual int Update();
     void MoveSelection();
-    void UpdateModeFlag();
+    void UpdateReverseMark();
     void TickTitle();
     virtual void Draw();
     int SetTileState(int index, int state);

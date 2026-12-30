@@ -29,7 +29,6 @@ static inline int ItemDesc_Row(int id) {
  * that ItemAlias_DestToSource writes (0 for item id 0). */
 int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     unsigned int descriptorIndex;
-    signed char aliasScratch;
 
     if (outAliasByte != 0) {
         *outAliasByte = 0;
@@ -37,6 +36,7 @@ int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     if ((itemDestId < 0) || (itemDestId >= ITEM_LOOKUP_COUNT)) {
         descriptorIndex = ITEM_DESC_UNKNOWN;
     } else {
+        signed char aliasScratch;
         int aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         if ((outAliasByte != 0) && (itemDestId != 0)) {
             *outAliasByte = aliasScratch;
@@ -71,9 +71,8 @@ const char *Item_GetLocalizedName(int id) {
     }
     if (isEnglishVersion() == 0) {
         return g_itemNameTextJp[index];
-    } else {
-        return g_itemNameTextEn[index];
     }
+    return g_itemNameTextEn[index];
 }
 
 /* An item's short description (three lines; the item screens and
@@ -86,9 +85,8 @@ const char *Item_GetShortDescription(int id, int variant) {
     }
     if (isEnglishVersion() == 0) {
         return g_itemShortDescJp[index][variant];
-    } else {
-        return g_itemShortDescEn[index][variant];
     }
+    return g_itemShortDescEn[index][variant];
 }
 
 /* An item's description (three lines), in Japanese while
@@ -101,9 +99,8 @@ const char *Item_GetDescription(int id, int variant) {
     }
     if (isEnglishVersion() == 0) {
         return g_itemDescTextJp[index][variant];
-    } else {
-        return g_itemDescTextEn[index][variant];
     }
+    return g_itemDescTextEn[index][variant];
 }
 
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat
@@ -175,11 +172,11 @@ ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     active = 1;
     item = 0;
     resource = Item_GetIconSprite(0, (unsigned char *)&alias);
-    ResCtrl rc;
-    rc.Clear();
-    rc.resId = RES_ITEM_TILE_UNKNOWN;
+    ResCtrl sheet;
+    sheet.Clear();
+    sheet.resId = RES_ITEM_TILE_UNKNOWN;
     for (int i = 0; i < 2; ++i) {
-        handles[i] = rc.CreateHandle(layer);
+        handles[i] = sheet.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(handles[i], 0);
     }
 }

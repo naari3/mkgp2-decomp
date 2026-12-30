@@ -30,32 +30,32 @@ float g_eiyoDrinkFxScale = 2.0f;
 
 /* The drink in the hand with its refresh effect above it, until used. */
 void Item_Tick_EiyoDrink(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
-    Mtx44 m;
-    Vec pos;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(g_eiyoDrinkModelIndex);
         self->ShowTransparent();
-        w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
+        work->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         break;
     }
-    self->HoldOnHandJoint(w->driver, g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale);
-    if (w->fx) {
+    self->HoldOnHandJoint(work->driver, g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale);
+    if (work->fx) {
+        Mtx44 m;
+        Vec pos;
         Vec3_Set(&pos, 0.0f, g_eiyoDrinkFxHeight, 0.0f);
         self->GetMatrix44(m);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
-            w->fx->RefreshStandby_FollowItem(pos, self->scale * g_eiyoDrinkFxScale, self->sprite.alpha);
+            work->fx->RefreshStandby_FollowItem(pos, self->scale * g_eiyoDrinkFxScale, self->sprite.alpha);
         } else {
-            w->fx->RefreshStandby_FollowItem(pos, self->scale * g_eiyoDrinkFxScale, 0.0f);
+            work->fx->RefreshStandby_FollowItem(pos, self->scale * g_eiyoDrinkFxScale, 0.0f);
         }
     }
-    if (w->launch) {
-        DrawEffect_FinishAndClear(&w->fx);
+    if (work->launch) {
+        DrawEffect_FinishAndClear(&work->fx);
         self->FreeToPool();
     }
 }

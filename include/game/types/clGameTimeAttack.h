@@ -27,6 +27,10 @@ struct clGameTimeAttack : clGameWorld {
     clGameTimeAttack();
     virtual ~clGameTimeAttack();
     virtual int Update();
+    void UseBoostItem();
+    void StepItemLamps();
+    void StepTimeLimit();
+    void RecordCourseResult(int rank);
     virtual void Draw();
 };
 

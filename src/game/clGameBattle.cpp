@@ -469,6 +469,85 @@ static void VsSeedRandom(void)
     ReplayRandCursor_Reset();
 }
 
+/* The host's copy of each kart's next roulette slot, for the other cabinet. */
+inline void clGameBattle::PublishRouletteSlots() {
+    if (g_isCommHost) {
+        /* host: publish each kart's next roulette value */
+        for (int i = 0; i < CAR_SLOTS; i++) {
+            if (g_carObjects[i] != 0) {
+                RingBuffer_GetKartSlot(i)->rouletteSlot = g_itemSelects[i]->slot + 1;
+            }
+        }
+    }
+}
+
+/* A new lap: the lap banner or sound and the lap counters; past the last lap:
+ * the goal, the stored result and the finish camera; after the goal the frames
+ * since it are counted. */
+inline void clGameBattle::StepLapOrGoal() {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
+        if (g_currentLap >= g_totalLaps + 1) {
+            if (g_firstPersonView == 1) {
+                GetPlayerCarObject()->ToggleFirstPersonView();
+            }
+            g_hitMessageEnabled = 0;
+            g_carObjects[g_vsMyPcb]->OnGoal();
+            g_carObjects[g_vsMyPcb]->SetIsPlayer(0);
+            g_itemSelects[g_vsMyPcb]->Reset(0);
+            g_finalRacePosition = g_playerRenderObj->rank;
+            RaceResult_StoreLatest(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition, g_bestLapTime,
+                                   g_totalRaceTime);
+            g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition,
+                                                           g_bestLapTime, g_totalRaceTime);
+            SetRaceResultLatestPtr(g_raceResultCode);
+            hud->ShowFinish();
+            scene->SetMode(CAMERA_ORBIT);
+            if (g_finalRacePosition == 0) {
+                flag->SetKartDriver(g_playerRenderObj);
+                RaceSound_OnFinish(1);
+            } else {
+                RaceSound_OnFinish(0);
+            }
+            g_carObjects[g_vsMyPcb]->PlayGoalVoice(g_finalRacePosition);
+            g_raceEnded = 1;
+            g_lakituStartAnimDone = 0;
+            g_vsFramesSinceFinish++;
+            Race_NoteResult();
+        } else if (g_lapChangePending) {
+            if (g_finalLapBannerShown) {
+                lapBanner->TriggerBannerAnim();
+            } else {
+                RaceSound_OnLap();
+            }
+            Race_StartLapCounters();
+            g_lapChangePending = 0;
+        }
+    } else if (g_vsFramesSinceFinish != 0) {
+        g_vsFramesSinceFinish++;
+    }
+}
+
+/* The time limit: counted down by the host, read from the link by the other
+ * cabinet; at zero the time-up banner and the goal fanfare. */
+inline void clGameBattle::StepTimeLimit() {
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && g_raceTimeRemaining > 0.0f) {
+        if (g_isCommHost == 1) {
+            g_raceTimeRemaining -= 1.0f / 60.0f;
+        } else {
+            g_raceTimeRemaining = RingBuffer_GetEntryHead()->timeRemaining;
+        }
+        if (g_raceTimeRemaining <= 0.0f) {
+            if (g_playerRenderObj->goalReached == 0) {
+                hud->ShowTimeUp();
+            }
+            g_sceneTransitionTimer = 180;
+            g_raceTimeRemaining = 0.0f;
+            RaceSound_OnFinish(0);
+            VoiceSystem_StartGoalFanfare();
+        }
+    }
+}
+
 /* One frame of a linked (VS) race. Before the race it steps the sync
  * targets: on SYNC_RACE_ENTER it applies the course choice and builds the
  * race (VSMode_Init), on SYNC_RACE_WAIT it seeds the shared random numbers
@@ -882,22 +961,7 @@ int clGameBattle::Update()
     ItemObjectManager_Update();
     VfxSlotMgr_Update(s_vsCamEye, s_vsCamInterest);
 
-    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && g_raceTimeRemaining > 0.0f) {
-        if (g_isCommHost == 1) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-        } else {
-            g_raceTimeRemaining = RingBuffer_GetEntryHead()->timeRemaining;
-        }
-        if (g_raceTimeRemaining <= 0.0f) {
-            if (g_playerRenderObj->goalReached == 0) {
-                hud->ShowTimeUp();
-            }
-            g_sceneTransitionTimer = 180;
-            g_raceTimeRemaining = 0.0f;
-            RaceSound_OnFinish(0);
-            VoiceSystem_StartGoalFanfare();
-        }
-    }
+    StepTimeLimit();
     if (g_isCommHost == 1) {
         RingBuffer_GetEntryHead()->timeRemaining = g_raceTimeRemaining;
     }
@@ -915,59 +979,13 @@ int clGameBattle::Update()
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     Race_CheckFinalLap(hud);
 
-    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
-        if (g_currentLap >= g_totalLaps + 1) {
-            if (g_firstPersonView == 1) {
-                GetPlayerCarObject()->ToggleFirstPersonView();
-            }
-            g_hitMessageEnabled = 0;
-            g_carObjects[g_vsMyPcb]->OnGoal();
-            g_carObjects[g_vsMyPcb]->SetIsPlayer(0);
-            g_itemSelects[g_vsMyPcb]->Reset(0);
-            g_finalRacePosition = g_playerRenderObj->rank;
-            RaceResult_StoreLatest(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition, g_bestLapTime,
-                                   g_totalRaceTime);
-            g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition,
-                                                           g_bestLapTime, g_totalRaceTime);
-            SetRaceResultLatestPtr(g_raceResultCode);
-            hud->ShowFinish();
-            scene->SetMode(CAMERA_ORBIT);
-            if (g_finalRacePosition == 0) {
-                flag->SetKartDriver(g_playerRenderObj);
-                RaceSound_OnFinish(1);
-            } else {
-                RaceSound_OnFinish(0);
-            }
-            g_carObjects[g_vsMyPcb]->PlayGoalVoice(g_finalRacePosition);
-            g_raceEnded = 1;
-            g_lakituStartAnimDone = 0;
-            g_vsFramesSinceFinish++;
-            Race_NoteResult();
-        } else if (g_lapChangePending) {
-            if (g_finalLapBannerShown) {
-                lapBanner->TriggerBannerAnim();
-            } else {
-                RaceSound_OnLap();
-            }
-            Race_StartLapCounters();
-            g_lapChangePending = 0;
-        }
-    } else if (g_vsFramesSinceFinish != 0) {
-        g_vsFramesSinceFinish++;
-    }
+    StepLapOrGoal();
 
     hud->FrameUpdate();
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     CoinSystem_TimedUpdate();
     RaceSound_UpdateFrame();
-    if (g_isCommHost) {
-        /* host: publish each kart's next roulette value */
-        for (int i = 0; i < CAR_SLOTS; i++) {
-            if (g_carObjects[i] != 0) {
-                RingBuffer_GetKartSlot(i)->rouletteSlot = g_itemSelects[i]->slot + 1;
-            }
-        }
-    }
+    PublishRouletteSlots();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) {
         return SCENE_GAME_MAIN;
     }

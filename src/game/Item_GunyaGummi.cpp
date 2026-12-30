@@ -76,12 +76,12 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
 };
 
 /* Defined below. */
-static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub);
-void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub);
-void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub);
-void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w);
-void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub);
-void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w);
+static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *work);
+void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *work);
+void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *work);
+void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *work);
+void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work);
+void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *work);
 
 /* The gummy's active steps. */
 enum GunyaStep {
@@ -91,28 +91,28 @@ enum GunyaStep {
 };
 
 /* What the end of the flight looks like, by its cause (self->mode). */
-static inline void TickReact(ItemObject *self, BounceItemWork *sub) {
+static inline void TickReact(ItemObject *self, BounceItemWork *work) {
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:
-        Item_GunyaGummi_ReboundOffKart(self, sub);
+        Item_GunyaGummi_ReboundOffKart(self, work);
         break;
     case ITEM_REACT_ITEM_HIT:
-        Item_GunyaGummi_SquashOnLanding(self, sub);
+        Item_GunyaGummi_SquashOnLanding(self, work);
         break;
     case ITEM_REACT_PUSHED:
-        Item_GunyaGummi_OrbitBack(self, sub);
+        Item_GunyaGummi_OrbitBack(self, work);
         break;
     case ITEM_REACT_FELL:
-        Item_GunyaGummi_SquashOnLanding(self, sub);
+        Item_GunyaGummi_SquashOnLanding(self, work);
         break;
     case ITEM_REACT_TIMEOUT:
-        Item_GunyaGummi_SquashOnLanding(self, sub);
+        Item_GunyaGummi_SquashOnLanding(self, work);
         break;
     case ITEM_REACT_WALL:
-        Item_GunyaGummi_SquashOnLanding(self, sub);
+        Item_GunyaGummi_SquashOnLanding(self, work);
         break;
     case ITEM_REACT_LANDED:
-        Item_GunyaGummi_SquashOnLanding(self, sub);
+        Item_GunyaGummi_SquashOnLanding(self, work);
         break;
     }
 }
@@ -120,7 +120,7 @@ static inline void TickReact(ItemObject *self, BounceItemWork *sub) {
 /* The gummy's states: thrown, then bouncing; it rebounds off the kart it
  * hits, circles a kart that pushes it, and else tips over flat and fades. */
 void Item_Tick_GunyaGummi(ItemObject *self) {
-    BounceItemWork *sub = (BounceItemWork *)self->work;
+    BounceItemWork *work = (BounceItemWork *)self->work;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -130,18 +130,18 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case GUNYA_HELD:
-            Item_GunyaGummi_Held(self, sub);
+            Item_GunyaGummi_Held(self, work);
             break;
         case GUNYA_THROWN:
-            Item_GunyaGummi_Thrown(self, sub);
+            Item_GunyaGummi_Thrown(self, work);
             break;
         case GUNYA_BOUNCE:
-            Item_GunyaGummi_BounceInPlace(self, sub);
+            Item_GunyaGummi_BounceInPlace(self, work);
             break;
         }
         break;
     case ITEM_STATE_REACT:
-        TickReact(self, sub);
+        TickReact(self, work);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();
@@ -149,20 +149,20 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Timers_Tick(sub->timers);
+    Timers_Tick(work->timers);
 }
 
-static inline void FreeAnim(BounceItemWork *w) {
-    if (w->anim) {
-        AnimStatePool_Free(w->anim);
+static inline void FreeAnim(BounceItemWork *work) {
+    if (work->anim) {
+        AnimStatePool_Free(work->anim);
     }
-    w->anim = 0;
+    work->anim = 0;
 }
 
 /* Item held in the driver's hand: spawn its scaling anim state, follow the
  * hand joint while held, and either launch it (phase 1) or drop it (phase
  * 2). */
-void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
+void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *work) {
     Mtx44 scale;
     Mtx44 m;
 
@@ -170,55 +170,55 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     case ITEM_STEP_SETUP:
         self->sprite.SetAnim(GUMMIANIM_HELD);
         self->sprite.SetMatrixSourceEnabled(1);
-        w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
-        w->anim->SetSpeed(1.5f);
+        work->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
+        work->anim->SetSpeed(1.5f);
         self->BeginFadeIn();
         self->subStep++;
     case ITEM_STEP_RUN:
         Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(160.0f), 1.5f, self, ITEMHOLD_FADE_IN);
-        if (w->anim) {
+        if (work->anim) {
             float y;
-            AnimState *const anim = w->anim;
+            AnimState *const anim = work->anim;
             anim->Step();
             Matrix4_Identity(scale);
-            float z = anim->GetTotalScaleZ();
+            float depth = anim->GetTotalScaleZ();
             y = anim->GetTotalScaleY();
-            Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, z);
+            Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, depth);
             self->GetMatrix44(m);
             Matrix4_Multiply(m, scale, m);
             self->sprite.SetMatrix(m);
         }
-        self->HideInFirstPerson(w->driver);
-        switch (w->launch) {
+        self->HideInFirstPerson(work->driver);
+        switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
             self->sprite.animated = 1;
-            w->launch = 0;
-            FreeAnim(w);
-            self->DetachAndLaunch(5.0f, 0.0f, &w->anchor);
+            work->launch = 0;
+            FreeAnim(work);
+            self->DetachAndLaunch(5.0f, 0.0f, &work->anchor);
             self->NextStep();
             return;
         case ITEM_LAUNCH_DISCARD:
-            w->launch = 0;
-            FreeAnim(w);
+            work->launch = 0;
+            FreeAnim(work);
             self->Finish();
             return;
         }
         break;
     }
-    w->driver->GetJointTranslation(KARTJOINT_HAND, &w->anchor);
+    work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
 }
 
 /* Flies at its target, bouncing off walls (SE_ITEM_HIT), and turns into the
  * reaction its collision gives. */
-void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
+void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
     Vec wallResult;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->HitOnWithShadow();
-        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
-        sub->groundY = self->position.y - sub->groundY;
-        Timers_Start(sub->timers, 300);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+        work->groundY = self->position.y - work->groundY;
+        Timers_Start(work->timers, 300);
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
@@ -228,22 +228,22 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        self->SayHit(sub->driver);
+        self->SayHit(work->driver);
     case ITEMCOLL_BLOCKED:
-        self->EndKartHit(sub, collision);
+        self->EndKartHit(work, collision);
         return;
     case ITEMCOLL_DEFLECTED:
-        self->SayDeflected(sub->driver);
-        sub->homing = 0;
+        self->SayDeflected(work->driver);
+        work->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
-        self->FlyFreeFor(&sub->timers[1], 5);
+        self->FlyFreeFor(&work->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(sub->timers[1]);
+    self->BackOnTrackAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOff();
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -263,11 +263,11 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
         self->SetStep(GUNYA_BOUNCE);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOffAndReact(ITEM_REACT_FELL);
         return;
     }
-    if (sub->timers[0] != 0) {
+    if (work->timers[0] != 0) {
         return;
     }
     self->HitOffAndReact(ITEM_REACT_TIMEOUT);
@@ -275,8 +275,8 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
 
 /* Bounces, wobbling in size, until it touches the ground (ITEM_REACT_LANDED,
  * leaving at speed 1.5 upwards) or there is none (ITEM_REACT_FELL). */
-void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
-    Vec n;
+void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *work) {
+    Vec normal;
     float y;
 
     switch (self->subStep) {
@@ -284,17 +284,17 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         self->sprite.SetAnim(GUMMIANIM_BOUNCE);
         self->BeginTracking();
         self->sprite.castShadow = 1;
-        w->timers[1] = 0;
-        w->angle = 0.0f;
+        work->timers[1] = 0;
+        work->angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(2.0f);
     self->velocity.y += -0.1f;
-    self->scale /= 0.2f * sinf(w->angle) + 1.0f;
-    Angle_TurnBy(w->angle, 20.0f);
-    self->scale *= 0.1f * sinf(w->angle) + 1.0f;
+    self->scale /= 0.2f * sinf(work->angle) + 1.0f;
+    Angle_TurnBy(work->angle, 20.0f);
+    self->scale *= 0.1f * sinf(work->angle) + 1.0f;
 
     int hit = self->CheckCollision();
     switch (hit) {
@@ -302,22 +302,22 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         break;
     case ITEMCOLL_HIT:
     case ITEMCOLL_BLOCKED:
-        self->EndHit(&w->target, &w->directHit, hit);
+        self->EndHit(&work->target, &work->directHit, hit);
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        w->homing = 0;
+        work->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
-        self->FlyFreeFor(&w->timers[1], 5);
+        self->FlyFreeFor(&work->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(w->timers[1]);
-    if (self->CheckWallCollision(&n)) {
-        Item_BounceOffWall(0.05f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
+    self->BackOnTrackAfter(work->timers[1]);
+    if (self->CheckWallCollision(&normal)) {
+        Item_BounceOffWall(0.05f, 2.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
         self->FaceVelocity();
     }
     if (ItemObject_GetGroundTypeAt(self->position, &y)) {
@@ -335,29 +335,29 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
 
 /* After a kart hit: hits that kart (SE_ITEM_BURST, a puff of smoke), bounces
  * off it and fades. */
-void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
+void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *work) {
     Vec root;
     Vec kpos;
 
-    sub->target->GetRootPosition(&root);
+    work->target->GetRootPosition(&root);
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->PrepareHitRebound(&sub->offset, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&work->offset, &work->anchor, &work->timers[0]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
-        if (sub->timers[0] == 0) {
-            self->HitIfDirect(sub);
-            sub->target->GetRootPosition(&kpos);
+        if (work->timers[0] == 0) {
+            self->HitIfDirect(work);
+            work->target->GetRootPosition(&kpos);
             for (int i = 0; i < 3; i++) {
-                DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-                if (e) {
-                    e->ThrowFrom(&kpos, 0.6f, -60.0f, 0.0f);
-                    e->work.smoke.grows = 1;
-                    e->work.smoke.size = SMOKE_LARGE;
-                    e->work.driver = sub->target;
-                    e->work.smoke.kind = SMOKE_WHITE;
-                    Vec3_Set(&e->work.offset, 1.0f, 0.0f, 0.5f);
-                    e->work.smoke.shade = SMOKE_FULL;
+                DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+                if (smoke) {
+                    smoke->ThrowFrom(&kpos, 0.6f, -60.0f, 0.0f);
+                    smoke->work.smoke.grows = 1;
+                    smoke->work.smoke.size = SMOKE_LARGE;
+                    smoke->work.driver = work->target;
+                    smoke->work.smoke.kind = SMOKE_WHITE;
+                    Vec3_Set(&smoke->work.offset, 1.0f, 0.0f, 0.5f);
+                    smoke->work.smoke.shade = SMOKE_FULL;
                 }
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
@@ -371,10 +371,10 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
         }
         break;
     }
-    Vec3_AddNormalizedXZ(self, &sub->offset, sub->anchor);
-    Vec3_Add_DestFirst(&self->position, &root, &sub->offset);
+    Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
+    Vec3_Add_DestFirst(&self->position, &root, &work->offset);
     self->EaseScale(2.0f);
-    self->HideInFirstPerson(sub->target);
+    self->HideInFirstPerson(work->target);
 }
 
 /* The steps of the squash (0 is ITEM_STEP_SETUP). */
@@ -386,14 +386,14 @@ enum GunyaSquashStep {
 
 /* Tips over flat as it falls; on the ground it squashes and fades, with
  * no ground under it it fades as it falls. */
-void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
+void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *work) {
     float m[4][4];
     float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
-        sub->squash = 0.0f;
+        work->squash = 0.0f;
         self->step++;
     case GUNYA_TIP_OVER:
         self->velocity.y += -0.1f;
@@ -410,7 +410,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         }
         break;
     case GUNYA_SQUASH:
-        Float_StepUp(&sub->squash, 0.3f, 0.99f);
+        Float_StepUp(&work->squash, 0.3f, 0.99f);
         if (self->FadeStep(0.05f)) {
             self->Finish();
             return;
@@ -429,13 +429,13 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     Matrix4_Identity(m);
     Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-    Mtx44_Scale_PerAxis(m, m, 1.0f + sub->squash, 1.0f - sub->squash, 1.0f + sub->squash);
+    Mtx44_Scale_PerAxis(m, m, 1.0f + work->squash, 1.0f - work->squash, 1.0f + work->squash);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
     self->sprite.SetMatrix(m);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub) {
-    self->OrbitHitter(&sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *work) {
+    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

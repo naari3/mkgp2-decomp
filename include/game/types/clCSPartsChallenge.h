@@ -35,6 +35,7 @@ public:
     virtual ~clCSPartsChallenge();
     void NextState();
     virtual void Update();
+    void StartCardBurst();
     virtual void Draw();
     virtual void Render();
     bool HasPedal() const { return pedal ? true : false; }

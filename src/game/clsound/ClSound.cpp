@@ -877,10 +877,10 @@ void clSound::update(void) {
  * category, coloured by whether it waits, plays or ended. */
 static void DrawSoundEvents(void) {
     SoundEvent *event;
-    char text[64];
     int row = 0;
     event = g_soundQueue;
     for (int i = row; i < SOUND_QUEUE_LEN; i++, event++) {
+        char text[64];
         if (event->id == 0xffffffff) {
             break;
         }
@@ -1357,8 +1357,6 @@ unsigned char clSound::setPos(unsigned int id, const Vec *pos) {
 /* Places sound id at the one of count points nearest the listener. Returns 0
  * for no points. */
 unsigned char clSound::setPosNearest(unsigned int id, const Vec *points, int count) {
-    float bestD;
-    Vec diff;
 
     if (!ClSound_Initialized) {
         return 1;
@@ -1373,6 +1371,8 @@ unsigned char clSound::setPosNearest(unsigned int id, const Vec *points, int cou
     if (slot >= 0) {
         int best = -1;
         for (int i = 0; i < count; i++) {
+            Vec diff;
+            float bestD;
             PSVECSubtract(&points[i], &s_listenerPos.pos, &diff);
             float d = PSVECSquareMag(&diff);
             if (best < 0) {
@@ -1550,16 +1550,13 @@ inline void ClSoundVoice::ResetVoice() {
  * looping sound that ended once more, and sends each voice's dirty
  * settings. */
 void clSound::updateVoices(void) {
-    int interrupts;
-    int i;
-    unsigned int id;
-    interrupts = OSDisableInterrupts();
-    for (i = 0; i < 32; i++) {
+    int interrupts = OSDisableInterrupts();
+    for (int i = 0; i < 32; i++) {
         ClSoundVoice *voice = &g_soundVoices[i];
         if (voice->id == -1) {
             continue;
         }
-        id = voice->id & ~SE_CHANNEL_MASK;
+        unsigned int id = voice->id & ~SE_CHANNEL_MASK;
         if ((voice->flags & CLVOICE_STATE) == CLVOICE_FADING) {
             if (voice->handle == -1 || sndFXCheck(voice->handle) == -1) {
                 voice->ResetVoice();

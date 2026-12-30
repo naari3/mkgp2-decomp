@@ -61,6 +61,7 @@ struct FlowDispatcher {
     void TransitionTo(int index);
 
     void DrawDebugOverlay();
+    void DrawFrameTimes();
 
     void MainLoop();
 };

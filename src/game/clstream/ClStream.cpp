@@ -249,7 +249,6 @@ static ClStream *GetStream(unsigned int i) {
  * slot, the right's pair2 the left). Returns the left slot, or -1. When
  * only one slot is free, the -1 of the other indexes g_ClStreams[-1]. */
 int clStream::playStereo(const char *left, const char *right, unsigned char rate) {
-    DVDFileInfo *file;
     if (!g_ClStream_Initialized) return -1;
     Lock();
     unsigned int i = AllocStream();
@@ -261,7 +260,7 @@ int clStream::playStereo(const char *left, const char *right, unsigned char rate
         return -1;
     }
     ClStream *s = GetStream(i);
-    file = &s->file;
+    DVDFileInfo *file = &s->file;
     if (!DVDOpen(left, file)) {
         s->state = CLSTREAM_IDLE;
         g_ClStreams[j].state = CLSTREAM_IDLE;
@@ -428,15 +427,13 @@ unsigned char clStream::isActive(unsigned int i) {
  * file it goes back to the loop start, or, without a loop, fills the
  * buffer with silence and counts it. */
 void ClStream::FillChunk() {
-    unsigned int aligned;
-    unsigned int len;
     if (((mask >> (head * 2)) & 3) != 0) return;
     unsigned int rem = CLSTREAM_BUF_BYTES - fill;
     unsigned int n = rem;
     if (pos + rem > size) n = size - pos;
     if (n != 0) {
-        aligned = pos & ~3;
-        len = (pos + n - aligned + 0x1f) & ~0x1f;
+        unsigned int aligned = pos & ~3;
+        unsigned int len = (pos + n - aligned + 0x1f) & ~0x1f;
         int r = DVDReadPrio(&file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
         if (r < len) {
             if (r < 0) {
@@ -500,13 +497,13 @@ inline unsigned int ClStream::GetFrequency() {
 void clStream::updateAll(void) {
     DVDFileInfo *firstFile;
     ClStream *end;
-    unsigned int loopEnd;
     if (g_ClStream_Initialized) {
         if (g_ClStream_LockDepth++ == 0) g_ClStream_SavedInterruptLevel = OSDisableInterrupts();
         ClStream *s = g_ClStreams;
         firstFile = &g_ClStreams[0].file;
         end = &g_ClStreams[4];
         for (; s <= end; s++) {
+            unsigned int loopEnd;
             if (!s->state) continue;
             switch (s->state) {
             case CLSTREAM_OPEN:

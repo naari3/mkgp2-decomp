@@ -89,7 +89,7 @@ def leaks(B):
 D=re.compile(r'^(\s+)((?:const |static |unsigned |signed |struct )*\w+(?:<[^>]*>)?)\s+([\*&]*)(\w+)((?:\[[^\]]*\])*)\s*(=.*|\(.*\))?;\s*(/\*.*)?$')
 def run(p,fn,mn=5):
     s=open(p,encoding='latin-1').read()
-    m=re.search(r'^[A-Za-z][^\n;=]*\b%s\(([^;{]*?)\)[^;{]*\{\n'%re.escape(fn),s,re.M)
+    m=re.search(r'^(?:[A-Za-z][^\n;=]*)?\b%s\(([^;{]*?)\)[^;{]*\{\n'%re.escape(fn),s,re.M)
     A=m.end(); Z=s.index('\n}\n',A)+1; T=s.rfind('\n\n',0,m.start())+2
     L=s[A:Z].split('\n')[:-1]; pars=[x.strip() for x in m[1].split(',') if x.strip()]
     seen=set(); C=[]

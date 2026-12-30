@@ -54,38 +54,38 @@ enum OnchiAnim {
 };
 
 /* Defined below. */
-static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
-static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state);
-void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state);
-void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state);
-void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state);
+static void OnchiSpeaker_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void OnchiSpeaker_TetherToKart(ItemObject *self, ItemWorkCommon *work);
+void Item_OnchiSpeaker_HauntHitKart(ItemObject *self, ItemWorkCommon *work);
+void Item_OnchiSpeaker_StickAndFade(ItemObject *self, ItemWorkCommon *work);
+void Item_OnchiSpeaker_HeldThrown(ItemObject *self, ItemWorkCommon *work);
 
 /* What the end of the flight looks like, by its cause (item->mode). */
-static inline void TickReact(ItemObject *item, ItemWorkCommon *state) {
-    switch (item->mode) {
+static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
+    switch (self->mode) {
     case ITEM_REACT_HIT_KART:
-        Item_OnchiSpeaker_HauntHitKart(item, state);
+        Item_OnchiSpeaker_HauntHitKart(self, work);
         break;
     case ITEM_REACT_BLOCKED:
-        Item_OnchiSpeaker_StickAndFade(item, state);
+        Item_OnchiSpeaker_StickAndFade(self, work);
         break;
     case ITEM_REACT_TETHER:
-        OnchiSpeaker_TetherToKart(item, state);
+        OnchiSpeaker_TetherToKart(self, work);
         break;
     case ITEM_REACT_ITEM_HIT:
-        Item_OnchiSpeaker_StickAndFade(item, state);
+        Item_OnchiSpeaker_StickAndFade(self, work);
         break;
     case ITEM_REACT_PUSHED:
-        OnchiSpeaker_OrbitBack(item, state);
+        OnchiSpeaker_OrbitBack(self, work);
         break;
     case ITEM_REACT_WALL:
-        Item_OnchiSpeaker_StickAndFade(item, state);
+        Item_OnchiSpeaker_StickAndFade(self, work);
         break;
     case ITEM_REACT_FELL:
-        Item_OnchiSpeaker_StickAndFade(item, state);
+        Item_OnchiSpeaker_StickAndFade(self, work);
         break;
     case ITEM_REACT_TIMEOUT:
-        Item_OnchiSpeaker_StickAndFade(item, state);
+        Item_OnchiSpeaker_StickAndFade(self, work);
         break;
     }
 }
@@ -93,60 +93,60 @@ static inline void TickReact(ItemObject *item, ItemWorkCommon *state) {
 /* The speaker's states: held, then thrown and homing; on the kart it hits
  * it stays and blares (Item_OnchiSpeaker_HauntHitKart), pushed it circles the
  * pusher, and else it fades (Item_OnchiSpeaker_StickAndFade). */
-void Item_Tick_OnchiSpeaker(ItemObject *item) {
-    ItemWorkCommon *state = &item->common;
-    switch (item->state) {
+void Item_Tick_OnchiSpeaker(ItemObject *self) {
+    ItemWorkCommon *work = &self->common;
+    switch (self->state) {
     case ITEM_STATE_SPAWN:
-        item->sprite.Init(ITEMMODEL_IT_J_02_ONCHI_SPEAKER);
-        item->sprite.flags = SPRITE_OWN_ANIM;
-        item->StartActiveWithPriority(ITEMPRI_MEDIUM);
+        self->sprite.Init(ITEMMODEL_IT_J_02_ONCHI_SPEAKER);
+        self->sprite.flags = SPRITE_OWN_ANIM;
+        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
     case ITEM_STATE_ACTIVE:
-        Item_OnchiSpeaker_HeldThrown(item, state);
+        Item_OnchiSpeaker_HeldThrown(self, work);
         break;
     case ITEM_STATE_REACT:
-        TickReact(item, state);
+        TickReact(self, work);
         break;
     case ITEM_STATE_DONE:
-        item->Dispose();
+        self->Dispose();
         return;
     }
-    item->Move();
-    item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    item->sprite.TickAnim();
-    if (item->sprite.animated) {
-        state->effect->OnchiSoundWave_FollowItem(item->position, item->scale, item->sprite.alpha);
+    self->Move();
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
+    if (self->sprite.animated) {
+        work->effect->OnchiSoundWave_FollowItem(self->position, self->scale, self->sprite.alpha);
     } else {
-        state->effect->OnchiSoundWave_FollowItem(item->position, item->scale, 0.0f);
+        work->effect->OnchiSoundWave_FollowItem(self->position, self->scale, 0.0f);
     }
-    Timers_Tick(state->timers);
+    Timers_Tick(work->timers);
 }
 
 /* Held/launch/homing state for the Onchi Speaker item. */
-static void PlayImpactSound(ItemObject *item) {
-    SoundMgr_PlaySE_Positional(SE_ITEM_HIT, item->position);
+static void PlayImpactSound(ItemObject *self) {
+    SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
 }
 
-static void BounceSpeaker(ItemObject *item, Vec *wall) {
-    Item_BounceOffWall(0.2f, 2.0f, item, *wall, SE_ITEM_HIT, HITFX_MEDIUM);
+static void BounceSpeaker(ItemObject *self, Vec *wall) {
+    Item_BounceOffWall(0.2f, 2.0f, self, *wall, SE_ITEM_HIT, HITFX_MEDIUM);
 }
 
 /* In the hand, until it is thrown or taken away. */
-static inline void TickHeld(ItemObject *item, ItemWorkCommon *state) {
-    switch (item->subStep) {
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
+    switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        item->ShowOnHand(ONCHIANIM_IDLE);
-        item->subStep++;
+        self->ShowOnHand(ONCHIANIM_IDLE);
+        self->subStep++;
     case ITEM_STEP_RUN:
-        item->HoldOnHandJoint(state->driver, 3.0f, DEG_TO_RAD(165.0f), 1.2f);
-        switch (state->launch) {
+        self->HoldOnHandJoint(work->driver, 3.0f, DEG_TO_RAD(165.0f), 1.2f);
+        switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            item->Throw(&state->launch, 5.0f, 0.0f, &state->anchor);
+            self->Throw(&work->launch, 5.0f, 0.0f, &work->anchor);
             break;
         case ITEM_LAUNCH_DISCARD:
-            item->Discard(&state->launch);
+            self->Discard(&work->launch);
             break;
         default:
-            state->driver->GetJointTranslation(KARTJOINT_HAND, &state->anchor);
+            work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
             break;
         }
         break;
@@ -155,76 +155,76 @@ static inline void TickHeld(ItemObject *item, ItemWorkCommon *state) {
 
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls, and turns into the reaction its collision gives. */
-void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
+void Item_OnchiSpeaker_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
     Vec wall;
-    switch (item->step) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        item->NextStep();
+        self->NextStep();
     case ITEM_STEP_HELD:
-        TickHeld(item, state);
+        TickHeld(self, work);
         break;
     case ITEM_STEP_THROWN:
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            item->HitOnWithShadow();
-            item->StartSpriteAnim(ONCHIANIM_THROWN);
-            ItemObject_GetGroundTypeAt(item->position, &state->groundY);
-            state->groundY = item->position.y - state->groundY;
-            Timers_Start(state->timers, 300);
-            item->subStep++;
+            self->HitOnWithShadow();
+            self->StartSpriteAnim(ONCHIANIM_THROWN);
+            ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+            work->groundY = self->position.y - work->groundY;
+            Timers_Start(work->timers, 300);
+            self->subStep++;
             break;
         case ITEM_STEP_RUN:
             break;
         }
-        item->HomingScanAndSteer(&item->rotation.y, 0);
-        item->AccelForClass(17.0f, 22.0f);
-        item->EaseScale(3.0f);
-        switch (item->CheckCollision()) {
+        self->HomingScanAndSteer(&self->rotation.y, 0);
+        self->AccelForClass(17.0f, 22.0f);
+        self->EaseScale(3.0f);
+        switch (self->CheckCollision()) {
         case ITEMCOLL_HIT:
-            item->HitKart(state);
+            self->HitKart(work);
             return;
         case ITEMCOLL_BLOCKED:
-            item->SayBlockedHitOff(state);
-            item->PopUp(0.1f);
-            item->React(ITEM_REACT_BLOCKED);
+            self->SayBlockedHitOff(work);
+            self->PopUp(0.1f);
+            self->React(ITEM_REACT_BLOCKED);
             return;
         case ITEMCOLL_DEFLECTED:
-            item->SayDeflected(state->driver);
-            state->counter = 0;
-            Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position,
-                                            item->velocity);
-            item->FlyFreeFor(&state->timers[1], 5);
+            self->SayDeflected(work->driver);
+            work->counter = 0;
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
+            self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            item->TetherToKart(state);
+            self->TetherToKart(work);
             return;
         case ITEMCOLL_NO_HIT:
-            ItemTracker_SetTrackPhase(item, 1);
+            ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        item->BackOnTrackAfter(state->timers[1]);
-        if (item->hitState == ITEMHIT_HIT) {
-            item->HitOff();
-            if (item->hitSource == ITEMHIT_SRC_ITEM) {
-                PlayImpactSound(item);
-                item->KnockUp(0.2f);
-                item->React(ITEM_REACT_ITEM_HIT);
+        self->BackOnTrackAfter(work->timers[1]);
+        if (self->hitState == ITEMHIT_HIT) {
+            self->HitOff();
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
+                PlayImpactSound(self);
+                self->KnockUp(0.2f);
+                self->React(ITEM_REACT_ITEM_HIT);
             } else {
-                item->React(ITEM_REACT_PUSHED);
+                self->React(ITEM_REACT_PUSHED);
             }
             return;
         }
-        if (item->CheckWallCollision(&wall)) {
-            item->HitOff();
-            BounceSpeaker(item, &wall);
-            item->React(ITEM_REACT_WALL);
+        if (self->CheckWallCollision(&wall)) {
+            self->HitOff();
+            BounceSpeaker(self, &wall);
+            self->React(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->groundY)) {
-            item->HitOffAndReact(ITEM_REACT_FELL);
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY)) {
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        item->TimeOut(state->timers[0]);
+        self->TimeOut(work->timers[0]);
         break;
     }
 }
@@ -232,52 +232,52 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
 /* Blocked, hit by an item, against a wall, off the course or out of time:
  * fades after 10 frames (at once on a time-out), riding along with the kart
  * that blocked it, tumbling (forwards on a fall, backwards otherwise). */
-void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
+void Item_OnchiSpeaker_StickAndFade(ItemObject *self, ItemWorkCommon *work) {
     Vec initialRoot;
-    Vec root;
-    float height;
-    switch (item->step) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        item->StartSpriteAnim(ONCHIANIM_IDLE);
-        ItemObject_GetGroundTypeAt(item->position, &state->height);
-        item->BeginFallFade(&state->timers[0]);
-        if (state->target) {
-            item->HoldToKart(state, &initialRoot);
+        self->StartSpriteAnim(ONCHIANIM_IDLE);
+        ItemObject_GetGroundTypeAt(self->position, &work->height);
+        self->BeginFallFade(&work->timers[0]);
+        if (work->target) {
+            self->HoldToKart(work, &initialRoot);
         }
-        item->step++;
+        self->step++;
         break;
     case ITEM_STEP_RUN:
         break;
     }
-    if (state->timers[0] == 0) {
-        if (item->FadeStep(0.05f)) {
-            item->Finish();
+    if (work->timers[0] == 0) {
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             return;
         }
     }
-    item->EaseScale(3.0f);
-    switch (item->mode) {
+    self->EaseScale(3.0f);
+    switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        Angle_TurnBackBy(item->rotation.x, 10.0f);
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        Angle_TurnBackBy(item->rotation.x, 10.0f);
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_WALL:
-        Angle_TurnBackBy(item->rotation.x, 10.0f);
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     case ITEM_REACT_FELL:
-        Angle_TurnBy(item->rotation.x, 3.0f);
+        Angle_TurnBy(self->rotation.x, 3.0f);
         break;
     }
-    if (state->target == 0) {
-        item->FallUnlessTimeout(-0.1f);
-        if (ItemObject_GetGroundTypeAt(item->position, &height)) {
-            item->RideGround(height, state->height);
+    if (work->target == 0) {
+        float height;
+        self->FallUnlessTimeout(-0.1f);
+        if (ItemObject_GetGroundTypeAt(self->position, &height)) {
+            self->RideGround(height, work->height);
         }
     } else {
-        state->vel.y += -0.1f;
-        item->MoveWithKart(state, &root);
+        Vec root;
+        work->vel.y += -0.1f;
+        self->MoveWithKart(work, &root);
     }
 }
 
@@ -285,96 +285,96 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
  * degrees each way, with its sound waves (Effect_OnchiSoundWave_Update)
  * and a note every 10 frames, for up to 1800 frames or until
  * ITEMFX_ONCHI_HIT ends; an item striking the kart knocks it off. */
-void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
+void Item_OnchiSpeaker_HauntHitKart(ItemObject *self, ItemWorkCommon *work) {
     float m[4][4];
     Vec root;
     Vec kart;
 
-    switch (item->step) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        item->NextStep();
+        self->NextStep();
     case ITEM_STEP_RUN: {
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            item->StartSpriteAnim(ONCHIANIM_SING);
-            item->StopNoShadow();
-            state->t = 0.0f;
-            state->phase = 0.0f;
-            state->timers[0] = 1800;
-            state->timers[1] = 10;
-            state->timers[2] = 0;
-            state->effect = DrawEffect_SpawnDirect(Effect_OnchiSoundWave_Update);
-            if (state->effect) {
-                state->effect->work.driver = state->target;
-                state->effect->work.item = item;
+            self->StartSpriteAnim(ONCHIANIM_SING);
+            self->StopNoShadow();
+            work->t = 0.0f;
+            work->phase = 0.0f;
+            work->timers[0] = 1800;
+            work->timers[1] = 10;
+            work->timers[2] = 0;
+            work->effect = DrawEffect_SpawnDirect(Effect_OnchiSoundWave_Update);
+            if (work->effect) {
+                work->effect->work.driver = work->target;
+                work->effect->work.item = self;
             }
-            item->subStep++;
+            self->subStep++;
             break;
         case ITEM_STEP_RUN:
             break;
         }
-        item->HideInFirstPerson(state->target);
-        if (state->timers[0] == 0) {
-            if (item->FadeStep(0.05f)) {
-                item->sprite.animated = 0;
-                DrawEffect_FreeAndClear(&state->effect);
-                item->SetState(ITEM_STATE_DONE);
+        self->HideInFirstPerson(work->target);
+        if (work->timers[0] == 0) {
+            if (self->FadeStep(0.05f)) {
+                self->sprite.animated = 0;
+                DrawEffect_FreeAndClear(&work->effect);
+                self->SetState(ITEM_STATE_DONE);
                 break;
             }
-        } else if (state->timers[2] == 0) {
+        } else if (work->timers[2] == 0) {
             DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_KlaxonNote_Update);
             if (smoke) {
-                JointByName_GetWorldPosition(&smoke->pos, &item->sprite, "item_speaker2_joint");
-                smoke->work.driver = state->target;
+                JointByName_GetWorldPosition(&smoke->pos, &self->sprite, "item_speaker2_joint");
+                smoke->work.driver = work->target;
             }
-            state->timers[2] = 10;
+            work->timers[2] = 10;
         }
-        item->EaseScale(1.5f * state->target->GetItemSizeFactor());
-        Float_StepUp(&state->t, 0.05f, 1.0f);
-        Angle_TurnBy(state->phase, 2.0f);
-        state->target->GetRootMatrix44(m, &root);
+        self->EaseScale(1.5f * work->target->GetItemSizeFactor());
+        Float_StepUp(&work->t, 0.05f, 1.0f);
+        Angle_TurnBy(work->phase, 2.0f);
+        work->target->GetRootMatrix44(m, &root);
         Vec local = { 0.0f, 20.0f, 15.0f };
-        Vec2_RotateY(&local, &local, DEG_TO_RAD(60.0f) * sinf(state->phase));
+        Vec2_RotateY(&local, &local, DEG_TO_RAD(60.0f) * sinf(work->phase));
         Mtx44_TransformVec3(&local, m, local);
-        float yaw = Vec3_HorizontalYawTo(&item->position, &root);
-        Vec3_Lerp(&item->position, local, item->position, state->t);
-        item->rotation.x = Angle_Wrap(BlendTo(0.0f, item->rotation.x, state->t));
-        item->rotation.y =
-            Angle_Wrap(BlendTo(yaw, item->rotation.y, state->t));
-        if (state->timers[1] == 0) {
-            ItemEffectBus *input = state->target->itemBus;
+        float yaw = Vec3_HorizontalYawTo(&self->position, &root);
+        Vec3_Lerp(&self->position, local, self->position, work->t);
+        self->rotation.x = Angle_Wrap(BlendTo(0.0f, self->rotation.x, work->t));
+        self->rotation.y =
+            Angle_Wrap(BlendTo(yaw, self->rotation.y, work->t));
+        if (work->timers[1] == 0) {
+            ItemEffectBus *input = work->target->itemBus;
             if (!input->HasFlag(ITEMFX_ONCHI_HIT)) {
-                state->timers[0] = 0;
+                work->timers[0] = 0;
             }
             if (input->HasFlag(ITEMFX_ITEM_STRUCK)) {
-                DrawEffect_FreeAndClear(&state->effect);
-                item->SetStep(ITEM_CLING_KNOCKED_OFF);
+                DrawEffect_FreeAndClear(&work->effect);
+                self->SetStep(ITEM_CLING_KNOCKED_OFF);
             }
         }
         break;
     }
     case ITEM_CLING_KNOCKED_OFF: {
         Vec kart;
-        state->target->GetRootPosition(&kart);
-        switch (item->subStep) {
+        work->target->GetRootPosition(&kart);
+        switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            item->StartSpriteAnim(ONCHIANIM_IDLE);
-            Vec3_Subtract_DestFirst(&state->anchor, &item->position, &kart);
-            Vec3_Set(&state->vel, 0.0f, 2.0f, 0.0f);
-            item->subStep++;
+            self->StartSpriteAnim(ONCHIANIM_IDLE);
+            Vec3_Subtract_DestFirst(&work->anchor, &self->position, &kart);
+            Vec3_Set(&work->vel, 0.0f, 2.0f, 0.0f);
+            self->subStep++;
             break;
         case ITEM_STEP_RUN:
             break;
         }
-        if (item->FadeStep(0.05f)) {
-            item->Finish();
+        if (self->FadeStep(0.05f)) {
+            self->Finish();
             break;
         }
-        Angle_TurnBackBy(item->rotation.x, 10.0f);
-        item->EaseScale(1.5f * state->target->GetItemSizeFactor());
-        state->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
-        Vec3_Add_DestFirst(&item->position, &kart, &state->anchor);
+        Angle_TurnBackBy(self->rotation.x, 10.0f);
+        self->EaseScale(1.5f * work->target->GetItemSizeFactor());
+        work->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
+        Vec3_Add_DestFirst(&self->position, &kart, &work->anchor);
         break;
     }
     }
@@ -382,25 +382,25 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
-static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    item->ReturnToOwnerStopAnim(&state->height, &state->lift, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+static void OnchiSpeaker_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
+    self->ReturnToOwnerStopAnim(&work->height, &work->lift, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* DrawEffectItemFx.h declares these two, but it gives
  * DrawEffect::OnchiSoundWave_FollowItem the pointer form, against this
  * unit's by-value view further down. */
-static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
-    switch (item->step) {
+static void OnchiSpeaker_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        item->StopNoShadow();
-        item->StartSpriteAnim(ONCHIANIM_IDLE);
-        Vec3_Subtract_DestFirst(&state->anchor, &item->position, &item->hitBy->position);
-        state->timers[0] = 30;
-        item->step++;
+        self->StopNoShadow();
+        self->StartSpriteAnim(ONCHIANIM_IDLE);
+        Vec3_Subtract_DestFirst(&work->anchor, &self->position, &self->hitBy->position);
+        work->timers[0] = 30;
+        self->step++;
         break;
     case ITEM_STEP_RUN:
         break;
     }
-    item->EaseScale(3.0f);
-    item->OrbitThenFinish(&state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->EaseScale(3.0f);
+    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

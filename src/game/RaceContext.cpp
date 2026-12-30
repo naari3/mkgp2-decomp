@@ -229,6 +229,31 @@ inline void RaceContextSlot::TryLock(int index, RaceContextSlot *other, float ra
     }
 }
 
+/* The slot takes the position (and the rotation) of what it follows, a
+ * matrix or a point, and forgets its target. */
+inline void RaceContextSlot::FollowSource() {
+    if (srcMtx != 0) {
+        PSMTXCopy(srcMtx, srcCopy);
+        for (int i = 0; i < 3; i++) {
+            srcCopy[i][3] = 0.0f;
+        }
+        PSMTXTranspose(srcCopy, mtx);
+        pos.x = srcMtx[0][3];
+        pos.y = srcMtx[1][3];
+        pos.z = srcMtx[2][3];
+    }
+    if (srcPos != 0) {
+        PSMTXIdentity(mtx);
+        PSMTXIdentity(srcCopy);
+        pos.x = srcPos->x;
+        pos.y = srcPos->y;
+        pos.z = srcPos->z;
+    }
+    targetDist = 10000.0f;
+    target = -1;
+    lockCount = 0;
+}
+
 /* Per-frame pass over the slots. The first loop refreshes every live slot's
  * matrices and position from its source (a matrix or a position vector)
  * and clears its target. Once the race has started, the second loop pairs
@@ -245,26 +270,7 @@ void RaceContextArray::PerFrameUpdate() {
     for (int k = 0; k < RACE_CONTEXT_SLOTS - 1; k++) {
         slot = &slots[k];
         if (slot->IsAlive() == 1) {
-            if (slot->srcMtx != 0) {
-                PSMTXCopy(slot->srcMtx, slot->srcCopy);
-                for (int i = 0; i < 3; i++) {
-                    slot->srcCopy[i][3] = 0.0f;
-                }
-                PSMTXTranspose(slot->srcCopy, slot->mtx);
-                slot->pos.x = slot->srcMtx[0][3];
-                slot->pos.y = slot->srcMtx[1][3];
-                slot->pos.z = slot->srcMtx[2][3];
-            }
-            if (slot->srcPos != 0) {
-                PSMTXIdentity(slot->mtx);
-                PSMTXIdentity(slot->srcCopy);
-                slot->pos.x = slot->srcPos->x;
-                slot->pos.y = slot->srcPos->y;
-                slot->pos.z = slot->srcPos->z;
-            }
-            slot->targetDist = 10000.0f;
-            slot->target = -1;
-            slot->lockCount = 0;
+            slot->FollowSource();
         }
     }
 
