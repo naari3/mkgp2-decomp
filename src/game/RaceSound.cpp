@@ -11,9 +11,10 @@
  * Names from the callers: StartRace when Lakitu's countdown releases the
  * karts, OnLap / OnFinalLap at a lap change, OnFinish(first place) at the
  * goal, SetReverseWarning from Lakitu's reverse-driving flag (SE 0x47).
- * Commands 6 to 8 start and stop the looping SEs 0xA8 (the speaker item),
- * 0xCA (the power-up items) and 0xBF, which SoundMgr_PlaySE_Positional and
- * SoundMgr_StopSE_OrSpecial route here as a count. */
+ * Commands 6 to 8 start and stop the looping SEs SE_SPEAKER_LOOP (the
+ * speaker item), SE_POWERUP_LOOP (the power-up items) and SE_CONGA_LOOP,
+ * which SoundMgr_PlaySE_Positional and SoundMgr_StopSE_OrSpecial route here
+ * as a count. */
 #include "game/SoundIds.h"
 #include "game/Clamp.h"
 #include "game/RaceSound.h"
@@ -170,10 +171,10 @@ void RaceSound_SetReverseWarning(unsigned char on) {
     }
 }
 
-/* The next three start/stop the looping SEs 0xA8 (the tone-deaf speaker
- * item), 0xCA (the star and the other power-up items) and 0xBF (counted:
- * 0xBF plays while any request is open); Update fades them in and out and
- * ducks the BGM under them. */
+/* The next three start/stop the looping SEs SE_SPEAKER_LOOP (the tone-deaf
+ * speaker item), SE_POWERUP_LOOP (the star and the other power-up items) and
+ * SE_CONGA_LOOP (counted: it plays while any request is open); Update fades
+ * them in and out and ducks the BGM under them. */
 void RaceSound_SetSpeakerLoop(unsigned char on) {
     if (g_raceSound) {
         g_raceSound->Command(RSCMD_SPEAKER_LOOP, on != 0);
@@ -327,7 +328,7 @@ unsigned char SoundMgr_Calc3DParams(unsigned int id, const Vec *position, unsign
 /* Takes a race event (RSCMD_*): the start, stop, lap, final lap and finish
  * events set the BGM step that Update runs next (on: the finish with its own
  * sound); the reverse warning plays or stops at once; the loops are turned on
- * or off for Update (the 0xBF loop counts its requests). */
+ * or off for Update (the SE_CONGA_LOOP loop counts its requests). */
 void RaceSound::Command(unsigned int cmd, int on) {
     if (bgm == 0) {
         return;
@@ -418,7 +419,7 @@ void RaceSound::EndMode() {
 /* Once a frame. The first frame finds the local player's kart. After that,
  * unless muted for the goal: the engine sound of the nearest other kart
  * (0x40000050, pitched by its speed) and its skid sound (0x40000051, while it
- * slides off its heading), and the speaker, power-up and 0xBF loops fading in
+ * slides off its heading), and the speaker, power-up and SE_CONGA_LOOP loops fading in
  * or out over 50 frames, the BGM ducked while they play. Then one step of the
  * BGM mode (RSBGM_*). */
 void RaceSound::Update() {

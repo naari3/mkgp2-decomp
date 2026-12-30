@@ -1,7 +1,7 @@
 /* BananaField (0x80196AA0..0x80197130): the bananas laid on the course in
- * the reverse and WC challenges (it_a_01_banana.dat at each point of the
- * course's spawn table): drawing, the kart collision that knocks one away,
- * and the constructor. */
+ * the WC challenge, which is driven in reverse (clCGameWC; table 1 for its
+ * ura version): it_a_01_banana.dat at each point of the spawn table,
+ * drawing, the kart collision that knocks one away, and the constructor. */
 #include "game/DegToRad.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/GameIds.h"
@@ -17,8 +17,9 @@
 #include <dolphin/mtx.h>
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
 
-/* .rodata: per-character half extents of the kart box BananaField_TestHitBox
- * tests against, then the banana model. */
+/* .rodata: per-character reach of the kart box BananaField_TestHitBox tests
+ * against: x how far it reaches along the kart's +Z axis, y along -Z, z half
+ * its width (X). Then the banana model. */
 const Vec g_bananaKartHalfExtents[CHARA_COUNT] = {
     { 10.0f, 10.0f, 6.0f }, /* CHARA_MARIO */
     { 10.0f, 10.0f, 6.0f }, /* CHARA_LUIGI */
@@ -35,8 +36,8 @@ const Vec g_bananaKartHalfExtents[CHARA_COUNT] = {
     { 10.0f, 10.0f, 6.0f } /* CHARA_MAMETCH */
 };
 
-/* Where the bananas lie on the two courses that have them (.data); a row
- * with flags 2 ends a table (SpawnRow::IsEnd). */
+/* Where the bananas lie in the WC challenge (0) and its ura version (1)
+ * (.data); a row with flags 2 ends a table (SpawnRow::IsEnd). */
 SpawnRow g_bananaSpawnsCourse0[20] = {
     { -46.62106f, 0.0f, -2422.17f, 1 },
     { 39.06827f, 0.0f, -2382.391f, 1 },
@@ -104,8 +105,10 @@ SpawnRow g_bananaSpawnsCourse1[39] = {
 /* .sdata */
 SpawnRow *g_bananaSpawnTables[2] = { g_bananaSpawnsCourse0, g_bananaSpawnsCourse1 };
 
-/* Oriented-box test of a point against the kart matrix, using the
- * per-character half extents in g_bananaKartHalfExtents. */
+/* Whether pos, grown by radius, touches the kart's box: not more than radius
+ * below its floor (Y), within z of g_bananaKartHalfExtents sideways (X) and
+ * between -y and x along Z, each scaled by the matrix's axis length. The -Z
+ * side alone leaves radius out. */
 bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     const Vec *ext = &g_bananaKartHalfExtents[chara];
     Vec rel;
@@ -150,7 +153,8 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
 }
 
 /* Poses the banana model once (frame 153, turned half round, 2.5 times its
- * size) and places a banana at each point of spawn table course (0 or 1),
+ * size) and places a banana at each point of spawn table course (0 the WC
+ * challenge, 1 its ura version, from IsUraCourseFromSubMode),
  * dropped onto the ground where there is ground below it. */
 BananaField::BananaField(int course) {
 

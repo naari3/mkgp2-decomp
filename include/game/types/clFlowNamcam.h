@@ -20,15 +20,15 @@ public:
     /* 0x19 */ unsigned char captured;
     /* 0x1A */ unsigned char pad_0x1a[2];
     /* 0x1C */ int counter;
-    /* 0x20 */ int slot;
+    /* 0x20 */ int message;      /* which of messages[] is shown */
     /* 0x24 */ int ticks;
     /* 0x28 */ int syncWait;
     /* 0x2C */ int next;
     /* 0x30 */ Sprite *background;
     /* 0x34 */ Sprite *frameCursor;  /* the box over the chosen frame icon */
-    /* 0x38 */ Sprite *frameA;
-    /* 0x3C */ Sprite *frameB;
-    /* 0x40 */ Sprite *slots[2];
+    /* 0x38 */ Sprite *arrowLeft;  /* SPR_ANI_NAMCAMSHOT_LCURSOL and RCURSOL */
+    /* 0x3C */ Sprite *arrowRight;
+    /* 0x40 */ Sprite *messages[2]; /* two messages shown in turn */
     /* 0x48 */ Sprite *countdownL;   /* the photo countdown, from frame 360 */
     /* 0x4C */ Sprite *countdownR;
     /* 0x50 */ Sprite *icons[NAMCAM_FRAMES];

@@ -56,12 +56,13 @@ extern unsigned char g_confirmFlag;
 /* ------------------------------------------------------------------ */
 /* clFlowNamcam (0x801C5E00)                                          */
 /* ------------------------------------------------------------------ */
-/* Per-character (title, icon) animation ids, then the mileage frames. */
-struct MileageCharacterAnims {
-    short title;
+/* Per-character photo frame (frame 0) and cap icon; the wig frames 1 to 10
+ * are in NamcamWigs.h. */
+struct NamcamCharacterAnims {
+    short frame;
     short icon;
 };
-static MileageCharacterAnims mileageCharacter[CHARA_COUNT] = {
+static NamcamCharacterAnims sCharacterFrames[CHARA_COUNT] = {
     {RES_NAMCAM_FRAME_MARIO,RES_CP_MARIO_CAP}, /* CHARA_MARIO */
     {RES_NAMCAM_FRAME_LUIGI,RES_CP_CAP_LUIGI}, /* CHARA_LUIGI */
     {RES_NAMCAM_FRAME_WARIO,RES_CP_CAP_WARIO}, /* CHARA_WARIO */
@@ -116,10 +117,10 @@ clFlowNamcam::clFlowNamcam() {
     for (int i = 0; i < NAMCAM_FRAMES; i++) {
         if (i == 0) {
             icons[i] = new Sprite(SPR_TAB_NAMCAM_CHARA, 0);
-            icons[i]->SetAnimParam(RES_CP_MARIO_CAP, mileageCharacter[g_characterId].icon);
+            icons[i]->SetAnimParam(RES_CP_MARIO_CAP, sCharacterFrames[g_characterId].icon);
             icons[i]->Preload();
             labels[i] = new Sprite(SPR_TAB_NAMCAMSHOT_FRAME, 0);
-            labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, mileageCharacter[g_characterId].title);
+            labels[i]->SetAnimParam(RES_NAMCAM_FRAME_MARIO, sCharacterFrames[g_characterId].frame);
             labels[i]->Preload();
         } else {
             if (available[i]) {
@@ -143,13 +144,13 @@ clFlowNamcam::clFlowNamcam() {
     }
     background = new Sprite(SPR_TAB_NAMCAMSHOT_BG, 0, 320.0f, 240.0f);
     frameCursor = new Sprite(SPR_ANI_NAMCAMSHOT_EF_LOOP, 1, 65.0f, 308.0f);
-    frameA = new Sprite(SPR_ANI_NAMCAMSHOT_LCURSOL, 1, 320.0f, 240.0f);
-    frameB = new Sprite(SPR_ANI_NAMCAMSHOT_RCURSOL, 1, 320.0f, 240.0f);
-    slots[0] = new Sprite(SPR_ANI_NAMCAMSHOT_MSG_A, 0, 320.0f, 440.0f);
-    slots[1] = new Sprite(SPR_ANI_NAMCAMSHOT_MSG_B, 0, 320.0f, 440.0f);
+    arrowLeft = new Sprite(SPR_ANI_NAMCAMSHOT_LCURSOL, 1, 320.0f, 240.0f);
+    arrowRight = new Sprite(SPR_ANI_NAMCAMSHOT_RCURSOL, 1, 320.0f, 240.0f);
+    messages[0] = new Sprite(SPR_ANI_NAMCAMSHOT_MSG_A, 0, 320.0f, 440.0f);
+    messages[1] = new Sprite(SPR_ANI_NAMCAMSHOT_MSG_B, 0, 320.0f, 440.0f);
     complete = 0;
     captured = 0;
-    slot = 0;
+    message = 0;
     selection = 0;
     counter = 0;
     countdownL = 0;
@@ -190,10 +191,10 @@ clFlowNamcam::~clFlowNamcam() {
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
     delete prompt;
-    delete slots[0];
-    delete slots[1];
-    delete frameB;
-    delete frameA;
+    delete messages[0];
+    delete messages[1];
+    delete arrowRight;
+    delete arrowLeft;
     delete frameCursor;
     delete background;
     delete countdownL;
@@ -287,12 +288,12 @@ int clFlowNamcam::Update() {
         labels[i]->AdvanceAnim(0.0165f);
     }
     frameCursor->AdvanceAnim(0.0165f);
-    if (slots[slot] != 0 && slots[slot]->AdvanceAnim(0.0165f) == 0) {
-        slot = (slot + 1) % 2;
-        slots[slot]->SetAnimTime(0.0f);
+    if (messages[message] != 0 && messages[message]->AdvanceAnim(0.0165f) == 0) {
+        message = (message + 1) % 2;
+        messages[message]->SetAnimTime(0.0f);
     }
-    AdvanceSprite(frameA);
-    AdvanceSprite(frameB);
+    AdvanceSprite(arrowLeft);
+    AdvanceSprite(arrowRight);
     return Confirm();
 }
 
@@ -320,9 +321,9 @@ void clFlowNamcam::Draw() {
     SprSlot_SetPos(320.0f, 388.0f);
     SprSlot_Commit();
     if (ticks == 0 && complete == 0) {
-        DrawSprite(slots[slot]);
-        DrawSprite(frameA);
-        DrawSprite(frameB);
+        DrawSprite(messages[message]);
+        DrawSprite(arrowLeft);
+        DrawSprite(arrowRight);
         DrawSprite(countdownL);
         DrawSprite(countdownR);
     }

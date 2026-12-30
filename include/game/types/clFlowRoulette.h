@@ -9,7 +9,7 @@
 struct SpritePairOwner;
 struct SpriteAnimHandle;
 struct TextManager;
-struct RandomState;
+struct RouletteReel;
 
 /* The item roulette step of the game flow (clFlowRoulette.cpp). */
 class clFlowRoulette : public clFlowProcess {
@@ -37,7 +37,7 @@ public:
     int sprite[SPRITE_COUNT];    /* 0x94: sprite handles, destroyed in a loop over the array */
     TextManager *textures[3][4];      /* 0x98 */
     int unlocked[5];             /* 0xC8 */
-    RandomState *random[3];      /* 0xDC */
+    RouletteReel *reels[3];      /* 0xDC */
     std::auto_ptr<SpritePairOwner> child; /* 0xE8 the "press the button" prompt */
 
     clFlowRoulette();
