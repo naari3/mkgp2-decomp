@@ -52,6 +52,15 @@ enum { BLINK_SHOWN = 30, BLINK_PERIOD = 50 };
 /* clTestMode::sub while a card test runs: no menu line is selected. */
 enum { CARDTEST_NO_LINE = 100 };
 
+/* clTestMode::state on the card reader menu (CardRW_TestTopMenu_Page); from
+ * 1 up it is the step of g_cardRwTopSteps being run. */
+enum CardTopState {
+    CARDTOP_IDLE = -2,       /* the menu takes input */
+    CARDTOP_ASK_STATUS = -1, /* the status request is sent again until it goes */
+    CARDTOP_WAIT_STATUS = 0,
+    CARDTOP_EJECT = 5        /* g_cardRwTopSteps' card_eject_init */
+};
+
 /* The top menu (pageCursor). The lines above EXIT open the page
  * TESTPAGE_GAME_OPTIONS + line. */
 enum TopLine {
@@ -1375,7 +1384,7 @@ clTestMode::clTestMode(int pageId_)
     sub = 0;
     data = &g_backupData;
     region = g_backupData.options.region;
-    state = -2;
+    state = CARDTOP_IDLE;
     ready = 0;
     status = 1;
     if ((~AmJvs_GetBaseStatus() & 1) != 0) {
@@ -2512,12 +2521,12 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             if (!CardPrintJob_TickFontTransfer()) return 1;
             error = Sci2Card_GetJobResult();
             if (error != CARDRW_OK)
-                state = -2;
-            else if (state == -2) {
+                state = CARDTOP_IDLE;
+            else if (state == CARDTOP_IDLE) {
                 if (!Sci2Card_BeginStatus())
-                    state = -1;
+                    state = CARDTOP_ASK_STATUS;
                 else
-                    state = 0;
+                    state = CARDTOP_WAIT_STATUS;
             }
             if (error != CARDRW_ERR_LINK) {
                 g_printFontSent = 1;
@@ -2525,20 +2534,20 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             }
             return 1;
         }
-        if (state == -1) {
-            if (Sci2Card_BeginStatus() == 1) state = 0;
+        if (state == CARDTOP_ASK_STATUS) {
+            if (Sci2Card_BeginStatus() == 1) state = CARDTOP_WAIT_STATUS;
             return 1;
         }
-        if (state == 0) {
+        if (state == CARDTOP_WAIT_STATUS) {
             if (!Sci2Card_WaitStatus()) return 1;
             if (Sci2Card_GetJobResult() != CARDRW_OK) {
-                state = -2;
+                state = CARDTOP_IDLE;
                 return 1;
             }
             if (!Sci2Card_IsCardInReader())
-                state = -2;
+                state = CARDTOP_IDLE;
             else {
-                state = 5;
+                state = CARDTOP_EJECT;
                 tick = g_cardRwTopSteps[state].tick;
             }
             return 1;
@@ -2547,7 +2556,7 @@ int clTestMode::CardRW_TestTopMenu_Page(int phase, int startCursor)
             if (tick() == 1) {
                 ++state;
                 tick = g_cardRwTopSteps[state].tick;
-                if (tick == 0) state = -2;
+                if (tick == 0) state = CARDTOP_IDLE;
             }
             return 1;
         }
