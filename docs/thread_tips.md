@@ -16178,6 +16178,15 @@ from one round of a loop to the next into the loop body (`bestAngle` in
 Item.cpp): the compiler gives the same code for that, but the C would be wrong
 elsewhere.
 
+## Limits written out by hand (12-30)
+
+`if (1.0f < x) { x = 1.0f; }` and its relatives are in `game/KeepWithin.h` as
+KeepAtLeast, KeepAtMost and KeepWithin. `python3 -I tools/helpers/limits.py
+--write FILE.cpp ...` puts them in and keeps each one whose object stays the
+same: 80 of about 120 in the item, effect, challenge and flow files. A place
+that does not match usually keeps the value in a register over the test
+(`return` or a store between), so it stays written out.
+
 ## Naming locals (12-30)
 
 `tools/helpers/rename_local.py` reads lines `FILE LINE OLD NEW` and renames a
