@@ -92,12 +92,7 @@ void GXStateSaver::Restore() {
 
 /* Overlay projection and camera setup (OverlayView_Setup).
  * Owns the view rectangle, rotation and matrix .bss pool at
- * 0x80679698..0x806796F0, addressed from one section base.
- * The indexed rotation assignment retains the local snapshot; subsequent
- * coefficient reads produce the target single-precision rounding.
- * Named rounded coefficients preserve the single-precision snapshot and
- * keep origin, offset and coefficient lifetimes distinct.
- * Primary text is 520 bytes; owned EH, EH index and .bss are exact. */
+ * 0x80679698..0x806796F0. */
 struct RotData {
     float values[4];
     RotData &operator=(const RotData &r) {
@@ -164,8 +159,8 @@ void OverlayView_Setup(unsigned int mode) {
 /* The first function in .text, so the last definition. It reads the 2048 and
  * 1024 that OverlayView_Setup above put in the pool. The pool has 640 and
  * 480 in front of that pair, ahead of Setup's own first literal: a function
- * generated before both, most likely the screen-size twin of this one, which
- * the linker removed. (Also unexplained: the unsigned conversion constant
+ * generated before both, most likely the screen-size twin below, which the
+ * linker removes. (Also unexplained: the unsigned conversion constant
  * comes before the constructor's 0.5 in the pool, so the unit cannot own its
  * pool yet.) */
 void G2DSprite_GetWrapSize(float *w, float *h) {

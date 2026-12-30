@@ -27,13 +27,14 @@ the fable thread those from 0x80200000 on.
   RsContinue00, RsContinueTaskBT, RoundResult, clRubDisp, clRubStar, clStartNum,
   clTimDisp, clTitleDisp2, HudManager,
   clMnPopupText, clMnPopup, clMnYesNoWindow
+- 12-30 (fable thread): DisplayContext, clFlowFigure, clTPLLoad, clSpriteViewer,
+  clFlashViewer, CourseUiTables, UISeHelpers, clMnCardErr, DisplayBuffer,
+  clFloatCntSchedule, clAdjustmentDraw, clMnCardT0Interface, clButtonLamp,
+  clAdjustment
 
 ## To read, below 0x80200000 (lane 3)
 
 Computer karts and paths first: clEnemyHitPosture, PathFollower,
 PathFollowerAux, PathData, EnemyParamAux, CollisionFile, ModelBank.
 Then: clEzNamCam2, clMnBackTask, G2DLoad, clEzTop, clFlowBtPlease, clEzMenu,
-clMnCardT02, clMnCardT00, clMnCardT01, clMnCardT0, MnCardSys, DisplayContext,
-clFlowFigure, clTPLLoad, clSpriteViewer, clFlashViewer, CourseUiTables,
-UISeHelpers, clMnCardErr, DisplayBuffer, clFloatCntSchedule, clAdjustmentDraw,
-clMnCardT0Interface, clButtonLamp, clAdjustment
+clMnCardT02, clMnCardT00, clMnCardT01, clMnCardT0, MnCardSys

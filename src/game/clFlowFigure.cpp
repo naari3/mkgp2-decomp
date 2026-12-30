@@ -92,9 +92,9 @@ int clFlowFigure::Update() {
     return PollJoin();
 }
 
-/* Sprite 0, the entry plate (animation 0x10, or the still plate
- * with "entry open" and, when the hint is up, the skip hint),
- * the sprite at (180, 56), and the full-screen fade in the last 6 seconds. */
+/* The background, the entry plate (its opening animation, then the still
+ * plate with "entry open" and, once the skip button is up, its hint), the
+ * digit at (180, 56) and the full-screen fade in the last 6 seconds. */
 void clFlowFigure::Draw() {
     DrawSprite(background);
     if (openingAnim != 0) {
