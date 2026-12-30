@@ -491,6 +491,8 @@ int clGameSingle::Update() {
 
         accel = QuantizeInput(pad->GetAccelerator());
         brake = QuantizeInput(pad->GetBrake());
+        /* Below 150cc, both pedals left up for 4 s after the start give full
+         * throttle until one is pressed again. */
         if (g_ccClass != CCCLASS_150) {
             if (!IsRaceStarted()) {
                 g_prevFrameTimestampLo = (unsigned int)now;
