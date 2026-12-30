@@ -1,19 +1,15 @@
-/* clCSSceneGetRace: the "new race" banner (sprite animation 0x68;
+/* clCSSceneGetRace: the next round banner (SPR_ANI_NEXTROUNDINFO;
  * clResultType00 runs it after the coin mileage), shown after a Grand Prix
- * race whose result improved the rank, except after rounds 3 and 7. A black
- * screen fades in, the banner fades in and is held for 120 frames or until the
- * button, then it fades out and the black screen is taken away; in every other
- * case the scene is done at once. One TU with RTTI, so it owns the vtable
- * __vt__16clCSSceneGetRace, the base list clCSSceneGetRace_data_804EDF08, the
- * type_info objects and the class-name strings. Built with -inline deferred:
- * the functions stand in the reverse of their .text order. */
+ * race whose result improved the rank, except after round indexes
+ * ROUND_INDEX_LAST_NORMAL and ROUND_INDEX_LAST, or when an ending follows. A
+ * black screen fades in, the banner fades in and is held for 120 frames or
+ * until the button, then it fades out and the black screen is taken away; in
+ * every other case the scene is done at once. One TU with RTTI, so it owns the
+ * vtable __vt__16clCSSceneGetRace, the base list
+ * clCSSceneGetRace_data_804EDF08, the type_info objects and the class-name
+ * strings. Built with -inline deferred: the functions stand in the reverse of
+ * their .text order. */
 #include "game/Rumble.h"
-/*
- * fade-in/out banner scene (vtable __vt__16clCSSceneGetRace, base
- * clSceneInterface __vt__16clSceneInterface). Fades the screen in, shows a
- * sprite for up to two seconds (or until the button is pressed) and fades out.
- */
-
 #include "game/types/ResCtrl.h"
 #include "game/types/operator_new.h"
 #include "game/SafeDelete.h"
@@ -27,14 +23,9 @@
 #include "game/SpriteHandle.h"
 #include "game/types/clSceneInterface.h"
 #include "game/GameIds.h"
+#include "game/SpriteAnimIds.h"
 #include "game/sprite/OptionalSprite.h"
-extern "C++" {
-}
-
 void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y); /* SpriteAnimHandle.cpp; no header declares it yet */
-extern "C" {
-}
-
 static inline void DeleteSprite(Sprite *&s) {
     SAFE_DELETE(s);
 }
@@ -50,7 +41,7 @@ struct clCSSceneGetRace : clSceneInterface {
         STATE_FADE_OUT = 4
     };
     SpritePairOwner *obj;
-    int xc;
+    int unusedC; /* cleared by the constructor, never read */
     int timer;
     int state;
     Sprite *spr[1];
@@ -62,18 +53,18 @@ struct clCSSceneGetRace : clSceneInterface {
     void Draw();
 };
 
-static SpriteResourceId sBannerSprite = { 0x68 };
+static SpriteResourceId sBannerSprite = { SPR_ANI_NEXTROUNDINFO };
 
 clSceneInterface *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
 
 void clCSSceneGetRace::Destroy() { delete this; }
 
 /* After a GP race that improved the rank (not after the last rounds and not
- * when an ending follows), shows a banner (sprite 0x68) over a darkened
- * screen; otherwise the scene is done at once. */
+ * when an ending follows), shows the banner over a darkened screen; otherwise
+ * the scene is done at once. */
 clCSSceneGetRace::clCSSceneGetRace() {
     obj = 0;
-    xc = 0;
+    unusedC = 0;
     timer = 0;
     state = STATE_FADE_IN;
     spr[0] = 0;
