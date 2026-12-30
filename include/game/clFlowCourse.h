@@ -31,7 +31,7 @@ struct clFlowCourse : clFlowProcess {
         STATE_SCROLL_NEXT = 98, /* to the second page */
         STATE_SCROLL_PREV = 99
     };
-    /* CourseSlot::state (SetRowState, AdvanceRow). Each state plays the
+    /* CourseSlot::state (SetRowState, TickRow). Each state plays the
      * row animation of the same number; when an animation ends, APPEAR
      * moves on to IDLE and CHOSEN to SELECTED, while LEAVE and DISMISS
      * free the sprite. IDLE can be set on an empty row; APPEAR only on an
@@ -74,7 +74,7 @@ struct clFlowCourse : clFlowProcess {
     void TickVsSync();
     virtual void Draw();
     int SetRowState(int index, int state);  /* a course slot's sprite and state */
-    int AdvanceRow(int index);
+    int TickRow(int index);
     void SetCourse(int index);
 private:
     void TickDecision();  /* the selecting state's countdown, inlined into Update */

@@ -762,7 +762,7 @@ int clFlowCourse::Update() {
     AdvanceSprite(prevArrow);
     AdvanceSprite(nextArrow);
     for (int i = 0; i < 18; i++) {
-        AdvanceRow(i);
+        TickRow(i);
     }
     if (centerSelected == 1 && slots[selected].sprite) {
         slots[selected].sprite->SetPos(320.0f, 218.0f);
@@ -947,7 +947,7 @@ int clFlowCourse::SetRowState(int index, int state) {
  * to SELECTED, and LEAVE and DISMISS free the row. Returns 0 once the row
  * is empty. The two starts are written out: with StartRow the function is
  * small enough for the compiler to put it inside Update. */
-int clFlowCourse::AdvanceRow(int index) {
+int clFlowCourse::TickRow(int index) {
     CourseSlot *row = &slots[index];
     if (!row->sprite) {
         return 0;
