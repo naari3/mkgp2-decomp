@@ -161,7 +161,6 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
     Vec side;
     Vec wallNormal;
     int landed;
-    Vec *p;
     int i;
     float ang;
 
@@ -242,18 +241,18 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
             work->angle = self->rotation.y;
         } else if (self->subStep == WANWAN_RUN_STEER) {
             if (work->timers[1] == 0) {
-                for (i = 0, p = probes; i < 2; i++, p++) {
+                for (i = 0; i < 2; i++) {
                     if (i != 0) {
                         ang = Angle_Wrap((DEG_TO_RAD(-45.0f)) + work->angle);
                     } else {
                         ang = Angle_Wrap(DEG_TO_RAD(45.0f) + work->angle);
                     }
-                    Vec3_Set(p, 0.0f, 0.0f, 100.0f);
-                    Vec2_RotateY(p, p, ang);
-                    Vec3_Add_DestFirst(p, p, &self->position);
-                    if (ItemObject_RaycastWall(self->position, *p, &hitPos, &hitNormal) != 0) {
-                        p->x = hitPos.x;
-                        p->z = hitPos.z;
+                    Vec3_Set(&probes[i], 0.0f, 0.0f, 100.0f);
+                    Vec2_RotateY(&probes[i], &probes[i], ang);
+                    Vec3_Add_DestFirst(&probes[i], &probes[i], &self->position);
+                    if (ItemObject_RaycastWall(self->position, probes[i], &hitPos, &hitNormal) != 0) {
+                        probes[i].x = hitPos.x;
+                        probes[i].z = hitPos.z;
                     }
                 }
                 Vec3_Lerp(&mid, probes[0], probes[1], 0.5f);
