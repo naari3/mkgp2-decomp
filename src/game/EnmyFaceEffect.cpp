@@ -224,7 +224,7 @@ void clEFacePolyEffect::Start(int item) {
         break;
     }
     ItemEffectBus items = *owner->itemBus;
-    if (items.HasFlag(4) == 1) {
+    if (items.HasFlag(ITEMFX_SQUASH) == 1) {
         UpdSquash();
     }
     switch (item) {
@@ -624,7 +624,7 @@ void clEFacePolyEffect::UpdSquash() {
             rot.z -= 360.0f;
         }
         ItemEffectBus items = *owner->itemBus;
-        if (!items.HasFlag(4) && rot.z <= 8.0f) {
+        if (!items.HasFlag(ITEMFX_SQUASH) && rot.z <= 8.0f) {
             Clear();
         }
         return;
@@ -1201,13 +1201,13 @@ void clEFacePoly::DrawPoly() {
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     GXSetNumChans(1);
-    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetNumTevStages(1);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
     GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     GXSetCurrentMtx(GX_PNMTX0);
     HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj, view);
     GXLoadPosMtxImm(view, GX_PNMTX0);

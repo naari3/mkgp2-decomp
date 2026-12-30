@@ -1022,7 +1022,7 @@ inline void RefillChoice::Init() {
         groups[i]->sprite->layer = 6;
     }
     groups[CHOICE_INFO]->sprite->layer = 6;
-    if (g_playerData.HasItem(63) == 1) {
+    if (g_playerData.HasItem(ITEM_GOLD_KOURA) == 1) {
         groups[CHOICE_ICON]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_GOLD_KOURA);
         resource = RES_ITEM_TILE_GOLD_KOURA;
     }

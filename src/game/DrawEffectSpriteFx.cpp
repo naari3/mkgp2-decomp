@@ -155,12 +155,12 @@ static unsigned char SpriteFx_SetupGX() {
     GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
     GXSetAlphaCompare(GX_GREATER, 0, GX_AOP_OR, GX_GREATER, 0);
-    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     HSD_StateSetCullMode(GX_CULL_NONE);
-    GXSetZMode(1, GX_LEQUAL, 1);
+    GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     GXSetNumChans(1);
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
@@ -486,7 +486,7 @@ void Effect_ParticleBurst_Draw(void *arg) {
 
     HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, RENDER_XLU | RENDER_VERTEX);
-    GXSetZMode(1, GX_LEQUAL, 1);
+    GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
     float lo = 0.02f;
     lo = -lo;
     for (int i = 0; i < 36; i++) {
@@ -665,7 +665,7 @@ static void NameSprites_Select(int *ids, KartDriver *driver) {
         ids[1] = lines[slot];
     }
     if (ids[0] == -1 && ids[1] == -1) {
-        ids[0] = FaceEffect_GetNameRes(6, driver->chara, 0);
+        ids[0] = FaceEffect_GetNameRes(RACESLOT_CPU_KART, driver->chara, 0);
         ids[1] = -1;
     }
     if (ids[0] != -1) {

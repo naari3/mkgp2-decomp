@@ -204,7 +204,7 @@ DemoRace::DemoRace(int demo, int record) {
     if (g_cupId == CUP_RB && g_roundIndex == ROUND_INDEX_FIRST) clItemBoxManager_GetOrCreate(0);
     else clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
     ProcessSystemTick(0);
-    CoinSystem_Init(0, 2);
+    CoinSystem_Init(0, COIN_KIND_MARIO);
     ProcessSystemTick(0);
     slot = GetKartStartSlot(0);
     g_kartStartSlot = slot;

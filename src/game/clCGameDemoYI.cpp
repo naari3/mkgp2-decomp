@@ -65,9 +65,9 @@ clCGameDemoYI::clCGameDemoYI() {
             coins[i].y = 0.0f;
             coins[i].z = 0.0f;
         }
-        coins[i].flags = 1;
+        coins[i].flags = SPAWN_ON_GROUND;
     }
-    coins[50].flags = 2;
+    coins[50].flags = SPAWN_END;
     CoinSystem_Init(coins, COIN_KIND_ITEM);
     CoinRows_CollectAll();
 }

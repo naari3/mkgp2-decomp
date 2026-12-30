@@ -1267,16 +1267,16 @@ void KartFx_TireMark_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP: {
         switch (mark->tireMark.ground) {
         case TERRAIN_ROAD:
-            self->slot.flags = 0;
+            self->slot.flags = TIRECELL_ROAD;
             break;
         case TERRAIN_MUD:
-            self->slot.flags = 2;
+            self->slot.flags = TIRECELL_MUD;
             break;
         case TERRAIN_SAND:
-            self->slot.flags = 4;
+            self->slot.flags = TIRECELL_SAND;
             break;
         default:
-            self->slot.flags = 0;
+            self->slot.flags = TIRECELL_ROAD;
             break;
         }
         if (mark->tireMark.place == 5) {
@@ -1331,9 +1331,9 @@ void KartFx_TireMark_Update(DrawEffect *self)
                     mark->children[i]->ChainLink(mark->children[i - 1]);
                     if (mark->children[i] != 0 && mark->children[i - 1] != 0) {
                         if (mark->children[i]->work.tireMark.drawn == 0) {
-                            mark->children[i - 1]->slot.flags |= SPRITE_ALWAYS_VISIBLE;
+                            mark->children[i - 1]->slot.flags |= TIRECELL_END;
                         } else {
-                            mark->children[i - 1]->slot.flags &= ~SPRITE_ALWAYS_VISIBLE;
+                            mark->children[i - 1]->slot.flags &= ~TIRECELL_END;
                         }
                     }
                 }

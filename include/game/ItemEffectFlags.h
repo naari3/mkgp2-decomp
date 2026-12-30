@@ -5,12 +5,12 @@
  * passes -enum int, so a 64-bit enum is not possible; these constants fold
  * like the literals they replace. Each bit is named after what sets it:
  * ItemEffectBus::ApplyItemEventSet (hit by an item), ApplyItemConfirm (the
- * kart's own item) or the code named in the comment. Bit 0x4 is
- * never used. */
+ * kart's own item) or the code named in the comment. */
 typedef unsigned long long ItemEffectMask;
 
 static const ItemEffectMask ITEMFX_ITEM_TOUCHED    = 0x0000000000000001ULL;  /* set with ITEMFX_ITEM_STRUCK; nothing tests it */
 static const ItemEffectMask ITEMFX_TERESA          = 0x0000000000000002ULL;
+static const ItemEffectMask ITEMFX_SQUASH          = 0x0000000000000004ULL;  /* squashes the rivals' face icon (EnmyFaceEffect.cpp); nothing sets it */
 static const ItemEffectMask ITEMFX_DEKATIBI_TIYA   = 0x0000000000000008ULL;  /* big tyres */
 static const ItemEffectMask ITEMFX_KAKUKAKU_TIYA   = 0x0000000000000010ULL;  /* square tyres */
 static const ItemEffectMask ITEMFX_PUNCTURE        = 0x0000000000000020ULL;  /* tacks, harisenbon: one tyre goes flat */
