@@ -1,43 +1,42 @@
-/* SpritePairOwner: a back and a front sprite (with their sprite handles)
- * drawn as one, positioned together and faded in or out. */
+/* SpritePairOwner: two button icons and their captions, faded in or out
+ * together. */
 #include "game/SpritePairOwner.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/SafeDelete.h"
 #include "game/sprite/OptionalSprite.h"
 
-/* SpritePairOwner: alpha fade speed per tick. */
 
-/* Two looping sprites and two resource handles on layer; a negative id
+/* Two looping animations and two caption pictures on layer; a negative id
  * leaves that one out. */
-SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontHandle, int layer) {
+SpritePairOwner::SpritePairOwner(int front, int back, int frontCaption, int backCaption, int layer) {
     alpha = 1.0f;
     speed = 0.0f;
     sprites[0] = 0;
     sprites[1] = 0;
     handles[0] = -1;
     handles[1] = -1;
-    if (back >= 0) {
-        sprites[1] = new Sprite(back);
+    if (front >= 0) {
+        sprites[1] = new Sprite(front);
         sprites[1]->SetLoop(1);
         sprites[1]->layer = layer;
     }
-    if (front >= 0) {
-        sprites[0] = new Sprite(front);
+    if (back >= 0) {
+        sprites[0] = new Sprite(back);
         sprites[0]->SetLoop(1);
         sprites[0]->layer = layer;
     }
     ResCtrl rc;
-    if (backHandle >= 0) {
-        rc.resId = backHandle;
+    if (frontCaption >= 0) {
+        rc.resId = frontCaption;
         handles[1] = rc.CreateHandle(layer);
-        resources[1] = backHandle;
+        resources[1] = frontCaption;
     }
     rc.Clear();
-    if (frontHandle >= 0) {
-        rc.resId = frontHandle;
+    if (backCaption >= 0) {
+        rc.resId = backCaption;
         handles[0] = rc.CreateHandle(layer);
-        resources[0] = frontHandle;
+        resources[0] = backCaption;
     }
 }
 

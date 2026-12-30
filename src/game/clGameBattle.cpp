@@ -290,7 +290,7 @@ void VSMode_Init(void* self_)
     self->hud->RegisterOverlay(HUD_COIN);
     self->hud->RegisterOverlay(HUD_TITLE);
     self->hud->RegisterOverlay(HUD_NAME);
-    self->hud->RegisterOverlay(HUD_CARD_NO);
+    self->hud->RegisterOverlay(HUD_PLAYER_NO);
     ProcessSystemTick("OK sprite cdisp()");
 
     for (int i = 0; i < 4; ++i) {

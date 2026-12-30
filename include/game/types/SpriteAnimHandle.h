@@ -5,9 +5,9 @@
 #include "game/types/SpriteAnimData.h"
 
 /* A Sprite with a cached copy of its animation parameters (0xCC bytes):
- * keys are the values to show, params what the sprite has now; Flush pushes
- * the changed ones. Constructor SpriteAnimHandle::SpriteAnimHandle(int), deleting destructor
- * ~SpriteAnimHandle. */
+ * keys are the pictures
+ * the animation came with, params what each shows now. The animation data is
+ * shared, so Flush puts the changed ones back before it lets the sprite go. */
 struct SpriteAnimHandle {
     Sprite *sprite;
     short keys[50];
@@ -27,7 +27,7 @@ struct SpriteAnimHandle {
     void Flush();
     void SetKey(int key, int param);
     void SetAnimParamCached(int oldParam, int newParam);
-    void Reload(int arg);
+    void Reload(int resource);
     void SetCharaGroupFrame(const int &which, int index);
     void SetSpecialCharaCards(int res);
 };

@@ -1,4 +1,5 @@
 /* clCrsDisp, the course minimap HUD (layout in game/clCrsDisp.h). */
+#include "game/types/RaceContextSlot.h"
 #include "game/clCrsDisp.h"
 #include "game/DegToRad.h"
 #include "game/types/ResCtrl.h"
@@ -148,7 +149,7 @@ void clCrsDisp::SetPath(PathManager *pm) {
             continue;
         }
         int c = e->kart->chara;
-        if (c <= -1 || c >= 13) {
+        if (c <= -1 || c >= CHARA_COUNT) {
             continue;
         }
         if (IsDisplayPlayer(e->kart->slot)) {
@@ -215,10 +216,10 @@ static void SetMarkerVisible(int sprite, int showAll, bool sameSegment) {
 }
 
 /* Places a marker per kart: this screen's own (with the blinking halo in
- * sprites[1]), other players smaller, CPUs plain; a CPU that has finished is
- * hidden. Outside Yoshi Island only karts on the same map part are shown.
- * Note: SetPath packs kart indices into order[], but this tests order[i]
- * and then reads entry i itself. */
+ * sprites[1]), other players smaller, CPUs plain; the time-attack ghost is
+ * hidden once it has finished. Outside Yoshi Island only karts on the same map
+ * part are shown. Note: SetPath packs kart indices into order[], but this tests
+ * order[i] and then reads entry i itself. */
 void clCrsDisp::UpdateMarkers() {
     float px = 0.0f;
     float pz = 0.0f;
@@ -253,7 +254,7 @@ void clCrsDisp::UpdateMarkers() {
                 SpriteLayer_SetResource(sprites[slot], marker.playerId + RES_MARKER_PLAYER_1);
                 smallMarker[i] = 1;
             }
-        } else if (marker.playerId == 4 && e->kart->goalReached == 1) {
+        } else if (marker.playerId == RACESLOT_TA_GHOST && e->kart->goalReached == 1) {
             SpriteHandle_SetVisible(sprites[slot], 0);
             continue;
         } else {
@@ -275,8 +276,8 @@ void clCrsDisp::UpdateMarkers() {
     }
 }
 
-/* Slides the map in during the countdown, pops it at "GO", and slides it out
- * when hideTimer runs out. Courses with several map parts (Pac-Man long,
+/* Slides the map in at 3 of the start countdown, pops it at 2, and slides it
+ * out when hideTimer runs out. Courses with several map parts (Pac-Man long,
  * Rainbow Road) switch picture by the own kart's lapSegment. Once hidden it
  * releases the map picture again on every later frame. */
 void clCrsDisp::Update() {

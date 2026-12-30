@@ -5672,3 +5672,10 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
 2026-12-30 (fakematch thread): `ItemObject::BackOnTrackAfter` -> `TrackAgainAfter`, `FaceVelocityOffTrack` -> `FaceVelocityUntracked`
   (the item's tracker, not the road); `clCGameDK::count` -> `targetCount`; `sPumpTrio*` -> `sBananaTrio*` (clCSSceneAccolade.cpp).
 - 2026-12-30 lane 3: `KartDriver::lap` (0x240) -> `lapsLeft`: it counts down (SetRemainingLaps; 1 on the final lap), so `g_totalLaps - lapsLeft` is the laps done. Following from it: `PathFollower::Rule` 2/3/4 are `RULE_FIRST_LAP`/`RULE_FINAL_LAP`/`RULE_SECOND_LAP` (were FINAL/FIRST/SECOND_TO_LAST); `AILapRule::remainingLaps` and `ItemSuppressionEntry::remainingLaps` -> `lap` (the lap counted from 1); `AI_CalcLapSpeedBonus`/`AI_CheckItemSuppression` parameter `laps` -> `lapsDone`; `AIPairRecord::kartId` -> `pathId`; clEnemyThink/clEnemyRunInterface/clEnemyItemInterface `characterId` -> `unusedFlag` (the manager's flag, 0 from every caller).
+- 2026-12-30 (fable thread), files of 0x80200000 and up re-read: `Hold__13clCpopSuccessFv` -> `Leave`. Data:
+  `g_raceDigitPositions` -> `g_recSpritePositions`, `kYokomeDigitLimits/Units` -> `kTimeDigitLimits/Units`,
+  `kEnemyFaceUVs` -> `kTireSpriteUVs`. Members: `HudManager::phase` -> `nextCount`, `style` -> `resultKind`;
+  `HUD_CARD_NO` -> `HUD_PLAYER_NO` (the badge is the kart slot, not a card number); `clTimDisp::mark` ->
+  `lastSecondsDigit`; `clMslDisp::flag` -> `visible`; `clMrrFace` / `clFaceRank` `render` -> `kart`, `resource` -> `face`,
+  `texture` -> `frame`, `variant` -> `slot`, `flip` / `value` -> `isWig`; `clFRnkDisp::render` -> `kart`;
+  `clEName3D::big` -> `battle`, `tex` -> `text`, `list` -> `renderer`; `DigitPanel::variant` -> `isTotal`.

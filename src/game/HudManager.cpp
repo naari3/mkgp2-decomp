@@ -1,16 +1,15 @@
-/*
- * The race HUD manager: part factory, draw passes, per-frame update, the
- * result overlays, the display setters, the constructor and destructor, and
- * the scene list lookups.
+/* The race HUD manager: part factory, draw passes, per-frame update, the result
+ * overlays, the display setters, the constructor and destructor, and the scene
+ * list lookups.
  *
- * The manager owns a clCTaskManager (list) and HUD_PART_COUNT (23) part slots (parts).
- * The task list members this unit uses are generated here; the linker keeps
- * Find and Contains from this unit (the first one that calls them).
+ * The manager owns a clCTaskManager (list) and HUD_PART_COUNT (23) part slots
+ * (parts). The task list members this unit uses are generated here; the linker
+ * keeps Find and Contains from this unit (the first one that calls them).
  *
  * Built with -inline deferred: the functions stand in the reverse of their
  * .text order. The class names of the casts show it (clTimDisp, clLapDisp,
- * clRecDisp, clRnkDisp, clCoinDisp, ...: the setters from the last one back).
- */
+ * clRecDisp, clRnkDisp, clCoinDisp, ...: the setters from the last one
+ * back). */
 
 #include "game/SoundIds.h"
 #include "game/RaceSound.h"
@@ -69,14 +68,14 @@ extern "C" const unsigned int g_hudPartMask15 = 0x8000;
 extern "C" const unsigned int g_hudPartMask16 = 0x10000;
 
 HudManager::HudManager(PathManager *path_) : list(new clCTaskManager) {
-    phase = 3;
+    nextCount = 3;
     warnSecond = 5;
     path = path_;
     lap = 0;
     timeLeft = 999.0f;
     lapTime = 0.0f;
     bestLapTime = 0.0f;
-    style = -1;
+    resultKind = RESULTKIND_NONE;
     memset(parts, 0, sizeof(parts));
     if (g_cupId >= CUP_MR_CHALLENGE && g_cupId <= CUP_DN_CHALLENGE) {
         clStartGo_Load();
@@ -102,14 +101,18 @@ HudManager::~HudManager() {
     if (list->Count() > 0) {
         list->KillAll();
     }
-    for (int i = 22; i >= 0; i--) {
+    for (int i = HUD_PART_COUNT - 1; i >= 0; i--) {
         SAFE_DELETE(parts[i]);
     }
     SpriteHandle_ResetAll();
 }
 
 /*
- * HUD manager: time left (timer and warning second).
+ * Takes the seconds left, passes them to the timer, and sets warnSecond back
+ * when extra time has put them up again. Each test but the last is one lower
+ * than the number due at that time, and 6 seconds or more count only once 4
+ * was shown, so after a small extension a number can be left out
+ * (original_bugs.md).
  */
 void HudManager::SetTimeLeft(float v) {
     if (parts[HUD_TIMER]) {
@@ -176,8 +179,7 @@ void HudManager::SetRacePosition(int newPosition) {
 }
 
 /*
- * HUD manager: pass the coin count to the coin counter (slot 8)
- *.
+ * HUD manager: pass the coin count to the coin counter (HUD_COIN).
  */
 void HudManager::SetCoinCount(int value) {
     if (parts[HUD_COIN]) {
@@ -187,7 +189,7 @@ void HudManager::SetCoinCount(int value) {
 
 /* HudManager: the final-lap banner hook. Only the scene-list lookup is
  * left (the callers set g_finalLapBannerShown themselves). */
-void HudManager::ShowFinalLap() { list->Contains(0xF); }
+void HudManager::ShowFinalLap() { list->Contains(HUDTASK_FINAL_LAP); }
 
 /*
  * HUD manager: result overlay tasks.
@@ -205,33 +207,33 @@ void HudManager::ShowFinish() {
         }
         if (g_gameMode == GAMEMODE_TA) {
             clCTaskManager *tasks = list.get();
-            tasks->Add(new clCSResultTA(5, 0x10), 0);
-            style = 1;
+            tasks->Add(new clCSResultTA(5, HUDTASK_RESULT), 0);
+            resultKind = RESULTKIND_TA;
         } else {
             clCTaskManager *tasks = list.get();
-            tasks->Add(new clCSResultGP(5, 0x10), 0);
-            style = 0;
+            tasks->Add(new clCSResultGP(5, HUDTASK_RESULT), 0);
+            resultKind = RESULTKIND_GP;
         }
         HideAll();
     }
 }
 
-/* Once the result overlay is done, adds the challenge result and hides the
- * race HUD. */
-void HudManager::ShowChallengeResult(unsigned char active, int unused, int mode) {
+/* Adds the challenge result (score: what the challenge counts, such as coins
+ * or the distance) unless a result is up already, and hides the race HUD. */
+void HudManager::ShowChallengeResult(unsigned char success, int unused, int score) {
     if (ResultOverlayDone()) {
         clCTaskManager *tasks = list.get();
-        tasks->Add(new clCSResultChallenge(5, active, mode, 0x10), 0);
-        style = 2;
+        tasks->Add(new clCSResultChallenge(5, success, score, HUDTASK_RESULT), 0);
+        resultKind = RESULTKIND_CHALLENGE;
         HideAll();
     }
 }
 
-bool HudManager::ResultOverlayDone() const { return !list->Contains(0x10); }
+bool HudManager::ResultOverlayDone() const { return !list->Contains(HUDTASK_RESULT); }
 
 void HudManager::ShowTimeUp() {
-    if (!list->Contains(0x13)) {
-        list->Add(clTimeupDisp::Create(4, 0x13), 0);
+    if (!list->Contains(HUDTASK_TIME_UP)) {
+        list->Add(clTimeupDisp::Create(4, HUDTASK_TIME_UP), 0);
     }
 }
 
@@ -278,7 +280,7 @@ void HudManager::HideAll() {
     HidePart(HUD_ENEMY_FACE, 0);
     HidePart(HUD_TITLE, 0);
     HidePart(HUD_NAME, 0);
-    HidePart(HUD_CARD_NO, 0);
+    HidePart(HUD_PLAYER_NO, 0);
     if (gm == GAMEMODE_TA) {
         HidePart(HUD_COURSE, 0);
         HidePart(HUD_LAP, 0);
@@ -290,7 +292,7 @@ void HudManager::HideAll() {
         HidePart(HUD_LAP, 0);
         HidePart(HUD_FACE_RANK, 0);
         HidePart(HUD_TIMER, 0);
-        HidePart(HUD_CARD_NO, 0);
+        HidePart(HUD_PLAYER_NO, 0);
     } else {
         HidePart(HUD_RANK, 0);
         HidePart(HUD_COURSE, 0);
@@ -304,8 +306,8 @@ void HudManager::HideAll() {
 /* Per-frame update of the race HUD manager.
  *
  * Updates every HUD part, adds the next start-countdown popup (digit, or the
- * "GO" flash at 0) when the global countdown phase reaches the manager's
- * own phase, runs the final-seconds time warning (digit popup + SE 3) while
+ * "GO" flash at 0) when the global countdown reaches nextCount, runs the
+ * final-seconds time warning (digit popup and SE_TIME_WARNING) while
  * the timer part exists, then updates the manager's scene list.
  */
 void HudManager::FrameUpdate() {
@@ -315,21 +317,21 @@ void HudManager::FrameUpdate() {
         }
     }
 
-    if (phase == g_countdownPhase) {
-        int id = phase + 50;
+    if (nextCount == g_countdownPhase) {
+        int id = nextCount + HUDTASK_START_COUNT;
         if (g_countdownPhase == 0) {
             list->Add(clStartGo_Create(4, id), 0);
         } else {
-            list->Add(clStartNum_Create(phase, 4, id), 0);
+            list->Add(clStartNum_Create(nextCount, 4, id), 0);
         }
-        phase--;
+        nextCount--;
     }
 
     if (parts[HUD_TIMER] != 0) {
         float next = warnSecond + 1;
         if (timeLeft <= next && next > 1.0f) {
             if (!g_raceEnded) {
-                list->Add(clRaceCountNum_Create(warnSecond, 4, warnSecond + 60), 0);
+                list->Add(clRaceCountNum_Create(warnSecond, 4, warnSecond + HUDTASK_TIME_WARNING), 0);
                 warnSecond--;
             }
             SoundMgr_Restart(SE_TIME_WARNING);
@@ -358,7 +360,7 @@ enum {
                       | HUD_PART_BIT(HUD_RANK) | HUD_PART_BIT(HUD_RECORD) | HUD_PART_BIT(HUD_TIMER)
                       | HUD_PART_BIT(HUD_UNUSED_7) | HUD_PART_BIT(HUD_COIN) | HUD_PART_BIT(HUD_TITLE)
                       | HUD_PART_BIT(HUD_COURSE) | HUD_PART_BIT(HUD_FACE_RANK) | HUD_PART_BIT(HUD_RIVALS)
-                      | HUD_PART_BIT(HUD_NAME) | HUD_PART_BIT(HUD_CARD_NO),
+                      | HUD_PART_BIT(HUD_NAME) | HUD_PART_BIT(HUD_PLAYER_NO),
     HUD_PARTS_LAYER_4 = HUD_PART_BIT(HUD_UNUSED_13) | HUD_PART_BIT(HUD_UNUSED_14) | HUD_PART_BIT(HUD_UNUSED_15)
                       | HUD_PART_BIT(HUD_UNUSED_17) | HUD_PART_BIT(HUD_UNUSED_18) | HUD_PART_BIT(HUD_UNUSED_19)
 };
@@ -384,20 +386,20 @@ void HudManager::DrawMasked(unsigned int mask) {
     }
     SpriteHandle_DrawLayerMask(layers);
     if (mask & HUD_PART_BIT(HUD_UNUSED_16)) {
-        clCTaskInterface *t = list->Find(0x10);
+        clCTaskInterface *t = list->Find(HUDTASK_RESULT);
         if (t && t->CanDraw()) {
             t->Draw();
-            switch (style) {
-            case 0:
+            switch (resultKind) {
+            case RESULTKIND_GP:
                 SpriteHandle_DrawSingleLayer(5);
-                static_cast<clCSResultGP *>(t)->DrawModels(); /* task 0x10 is the result scene */
+                static_cast<clCSResultGP *>(t)->DrawModels(); /* the result task of this kind */
                 SpriteHandle_DrawSingleLayer(6);
                 break;
-            case 2:
+            case RESULTKIND_CHALLENGE:
                 SpriteHandle_DrawSingleLayer(5);
                 SpriteHandle_DrawSingleLayer(6);
                 break;
-            case 1:
+            case RESULTKIND_TA:
             default:
                 SpriteHandle_DrawSingleLayer(5);
                 SpriteHandle_DrawSingleLayer(6);
@@ -469,7 +471,7 @@ clCDispInterface *HudManager::CreatePart(int idx, unsigned char force) {
         return clMrrDisp2_Create(1);
     case HUD_NAME:
         return clNameDisp_Create(4);
-    case HUD_CARD_NO:
+    case HUD_PLAYER_NO:
         return clNoDisp_Create(4);
     }
     return 0;

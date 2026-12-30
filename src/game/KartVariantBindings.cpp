@@ -13,14 +13,15 @@ void KartDriver::RecordItemHit(int item, int modelIndex) {
         if (RaceSlot_GetDriverPtr(i) == this) {
             g_kartSlotLastHitModel[i] = modelIndex;
             if (item == ITEM_KAMEN) {
-                g_kartSlotMaskVariant[i] = modelIndex - 0x8A;
+                g_kartSlotMaskVariant[i] = modelIndex - ITEMMODEL_IT_W_00_MASK_01;
             }
             break;
         }
     }
 }
 
-/* The mask variant of the race slot this kart drives in. */
+/* Which of the three masks (0..2) last hit this kart, -1 before the first; 0
+ * for a kart in none of the race slots. */
 int KartDriver::GetMaskVariant() {
     for (int i = 0; i < 8; ++i) {
         if (RaceSlot_GetDriverPtr(i) == this) {

@@ -10,7 +10,7 @@ class clNoDisp;
 clNameDisp *clNameDisp_Create(int layer);
 clNoDisp *clNoDisp_Create(int layer);
 
-/* The player name and card number panels of the race HUD (clNameDisp.cpp). */
+/* The player name and player number panels of the race HUD (clNameDisp.cpp). */
 
 /* The player's name in the race HUD: the card name with a card in the
  * reader, else the character's name. */
@@ -20,7 +20,7 @@ public:
     enum State {
         STATE_WAIT = -1,       /* until the countdown reaches 3 */
         STATE_SLIDE_IN = 0,
-        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_READY = 1,       /* until the countdown reaches 2 */
         STATE_POP = 2,
         STATE_SHOWN = 3,
         STATE_SLIDE_OUT = 4,
@@ -28,7 +28,7 @@ public:
     };
     int layer;
     int state;
-    int index;
+    int index; /* g_nameDispTextPos row: 0 with a card in the reader, else 1; + 2 in a battle */
     std::auto_ptr<clFloatCounter> slide;
     std::auto_ptr<clFloatCounter> pop; /* the text scale */
     TextManager *text;
@@ -40,14 +40,14 @@ public:
     virtual void Start(int delay);
 };
 
-/* The card number panel. */
+/* The player number badge (the kart slot 1..4), shown in a battle only. */
 class clNoDisp : public clCDispInterface {
 public:
     /* state: the race HUD panel's steps, as in clCrsDisp */
     enum State {
         STATE_WAIT = -1,       /* until the countdown reaches 3 */
         STATE_SLIDE_IN = 0,
-        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_READY = 1,       /* until the countdown reaches 2 */
         STATE_POP = 2,
         STATE_SHOWN = 3,
         STATE_SLIDE_OUT = 4,
@@ -56,7 +56,7 @@ public:
     int layer;
     int sprite;
     int state;
-    int index;
+    int index; /* g_nameDispPlatePos row: 0 with a card in the reader, else 1 */
     std::auto_ptr<clFloatCounter> slide;
     std::auto_ptr<clFloatCounter> scale;
     clNoDisp(int layer_);

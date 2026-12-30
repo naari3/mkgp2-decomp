@@ -1,5 +1,5 @@
 /*
- * The card prompts of the challenge result (clCpopSuccess, clCpopFail,
+ * The words of the challenge result (clCpopSuccess, clCpopFail,
  * clCpopFail1), 0x802174F4..0x80218B5C. The text sprite row they draw is
  * TextRow.cpp, the unit in front. Built with -inline deferred and -sym on:
  * the functions are generated in the reverse of this order, and the two
@@ -22,12 +22,14 @@
 
 /* Deferred generation: out-of-line definitions follow reverse target order. */
 
-/* Where the prompt sprites sit: the unit's first .rodata object. */
-static const Vec2 sPromptPos[3] = { { 320.0f, 250.0f }, { 275.0f, 134.0f }, { 387.0f, 240.0f } };
+/* Where the word sits (only the first is used): the unit's first .rodata
+ * object. */
+static const Vec2 sWordPos[3] = { { 320.0f, 250.0f }, { 275.0f, 134.0f }, { 387.0f, 240.0f } };
 
-static int PromptRes() { return IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E; }
+static int WordRes() { return IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E; }
 
-/* Card logo bouncing in (vtable __vt__11clCpopFail1). */
+/* The word for a failed challenge, dropping in with a bounce (vtable
+ * __vt__11clCpopFail1). */
 struct clCpopFail1 : clCTaskInterface {
     int layer;
     std::auto_ptr<clFloatCntSchedule> yKeys;
@@ -144,11 +146,11 @@ void clCpopSuccess_Preload(void) {
     }
 }
 
-/* The prompt word plain at alpha a0 and tinted white at alpha a1. */
+/* The word plain at alpha a0 and tinted white at alpha a1. */
 static inline void DrawFlashingWord(ResCtrl &rc, float &sx, float &sy, int &a0, int &a1, int &layer) {
-    rc.resId = PromptRes();
+    rc.resId = WordRes();
     rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0].x, sPromptPos[0].y);
+    rc.Show(sWordPos[0].x, sWordPos[0].y);
     rc.SetColor(a0 | 0xFFFFFF00);
     rc.DrawOnce(layer);
     rc.mode = RESCTRL_TEV_TINT;
@@ -163,9 +165,9 @@ inline void clCpopSuccess::StepWord() {
     scale[1].Step();
 }
 
-/* The challenge "SUCCESS" (with a card "FINISH") word: grows in from 0.3 with
- * a bounce and a white flash, an additive copy swelling and fading behind
- * it, then holds about 80 frames before the squash that starts Hold. */
+/* The challenge "SUCCESS" (with cards in use "FINISH") word: grows in from 0.3
+ * with a bounce and a white flash, an additive copy swelling and fading behind
+ * it, then holds about 80 frames before the squash that starts Leave. */
 void clCpopSuccess::Intro() {
     float sx = scale[0].Value();
     float sy = scale[1].Value();
@@ -176,12 +178,12 @@ void clCpopSuccess::Intro() {
     float gs = scale[2].Value();
     unsigned char g = alpha[2].Value();
     rc.Clear();
-    rc.resId = PromptRes();
+    rc.resId = WordRes();
     rc.SetScaleXY(gs, gs);
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0].x, sPromptPos[0].y);
+    rc.Show(sWordPos[0].x, sWordPos[0].y);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
     alpha[2].Step();
@@ -221,14 +223,14 @@ void clCpopSuccess::Intro() {
             scale[2].Set(0.95f, 0.95f, 5);
             scale[3].Set(1.15f, 1.15f, 5);
             scale[4].Set(0.0f, 0.0f, 5);
-            state = CPOP_HOLD;
+            state = CPOP_LEAVE;
         }
     }
 }
 
 /* The word squashes, then vanishes as two additive copies stretch and slide
  * apart (106 pixels each way); finishState is set at the end. */
-void clCpopSuccess::Hold() {
+void clCpopSuccess::Leave() {
     float sx = scale[0].Value();
     float sy = scale[1].Value();
     int a0 = alpha[0].Value();
@@ -240,15 +242,15 @@ void clCpopSuccess::Hold() {
     float off = scale[4].Value();
     unsigned char g = alpha[2].Value();
     rc.Clear();
-    rc.resId = PromptRes();
+    rc.resId = WordRes();
     rc.SetScaleXY(gx, gy);
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.Show(sPromptPos[0].x + off, sPromptPos[0].y);
+    rc.Show(sWordPos[0].x + off, sWordPos[0].y);
     rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
-    rc.Show(sPromptPos[0].x - off, sPromptPos[0].y);
+    rc.Show(sWordPos[0].x - off, sWordPos[0].y);
     rc.DrawOnce(layer);
     StepWord();
     alpha[2].Step();
@@ -274,8 +276,8 @@ void clCpopSuccess::run() {
     case CPOP_INTRO:
         Intro();
         break;
-    case CPOP_HOLD:
-        Hold();
+    case CPOP_LEAVE:
+        Leave();
         break;
     }
 }

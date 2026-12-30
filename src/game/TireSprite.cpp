@@ -19,7 +19,8 @@ static const int sTireSpriteResources[2] = { RES_TIRE_MARK, RES_TIRE_MARK_ALPHA 
 GXTexObj *g_tireSpriteTextures[2] = { 0, 0 };
 TEXPalette *g_tireSpritePalettes[2] = { 0, 0 };
 GXTlutObj *g_tireSpriteTluts[2] = { 0, 0 };
-extern const Vec2 kEnemyFaceUVs[4] = {{0.0f, 0.01f}, {0.5f, 0.01f}, {0.5f, 0.24f}, {0.0f, 0.24f}};
+/* The first cell of the 2x4 atlas, a little inside its edges. */
+extern const Vec2 kTireSpriteUVs[4] = {{0.0f, 0.01f}, {0.5f, 0.01f}, {0.5f, 0.24f}, {0.0f, 0.24f}};
 
 /* Loads the two textures of the sprite (picture and alpha mask); stops at
  * the first one already loaded or missing. */
@@ -135,10 +136,10 @@ inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
         GXPosition3f32(vx[i], vy[i], vz[i]);
         GXColor1u32(color);
         /* Both texture stages get the same coordinates. */
-        GXTexCoord1f32(u + kEnemyFaceUVs[i].x);
-        GXTexCoord1f32(v + kEnemyFaceUVs[i].y);
-        GXTexCoord1f32(u + kEnemyFaceUVs[i].x);
-        GXTexCoord1f32(v + kEnemyFaceUVs[i].y);
+        GXTexCoord1f32(u + kTireSpriteUVs[i].x);
+        GXTexCoord1f32(v + kTireSpriteUVs[i].y);
+        GXTexCoord1f32(u + kTireSpriteUVs[i].x);
+        GXTexCoord1f32(v + kTireSpriteUVs[i].y);
     }
 }
 

@@ -17,13 +17,13 @@ struct clRnkDisp : clCDispInterface {
     enum State {
         STATE_WAIT = -1,       /* until the countdown reaches 3 */
         STATE_SLIDE_IN = 0,
-        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_READY = 1,       /* until the countdown reaches 2 */
         STATE_POP = 2,
         STATE_SHOWN = 3,
-        STATE_SPIN_OUT = 4,    /* Finish: grows to 1.5 while turning once */
+        STATE_SPIN_OUT = 4,    /* Start: grows to 1.5 while turning once */
         STATE_SHRINK = 5,
         STATE_FADE_OUT = 6,
-        STATE_DELAY = 7,       /* counts countdown down, then fades in */
+        STATE_DELAY = 7,       /* never entered: waits for delay to run out, then flashes */
         STATE_HIDDEN = 8
     };
     virtual ~clRnkDisp();
@@ -34,7 +34,7 @@ struct clRnkDisp : clCDispInterface {
     int sprites[2];
     int state, position;
     float offset;
-    int countdown;
+    int delay;  /* for STATE_DELAY; never set */
     std::auto_ptr<clFloatCounter> slide, scale, rotation;
     std::auto_ptr<clIntCounter> alpha;
     clRnkDisp(int);

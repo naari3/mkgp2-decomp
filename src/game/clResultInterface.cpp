@@ -15,26 +15,13 @@
 #include "game/clFlowItem.h"
 #include "game/MenuInputReset.h"
 
-struct FlowSceneHost {
-    virtual ~FlowSceneHost();
-    virtual void HostUpdate()=0;
-    virtual void HostDraw()=0;
-    std::auto_ptr<clMnTaskManager> list;
-    FlowSceneHost();
-};
-struct RaceHudScene : clSceneInterface, FlowSceneHost {
-    int position,state;
-    RaceHudScene();
-    virtual ~RaceHudScene();
-};
-
-static inline void CreateHudInput() {
+static inline void CreateMenuInput() {
     new clMenuInput;
 }
 
 clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     if (!teSingleton<clMenuInput>::GetInstance()) {
-        CreateHudInput();
+        CreateMenuInput();
     }
     MenuInput_Enable();
     clButtonLamp::GetInstance();
@@ -87,7 +74,7 @@ void clResultInterface::Update() {
     }
 }
 
-/* The backdrop, the current result scene, the item roulette, the timer,
+/* The backdrop, the current result scene, the title caption, the timer,
  * the queued scenes, then sprites and models layer by layer. */
 void clResultInterface::Draw() {
     if (!done) {

@@ -1,11 +1,12 @@
 /* In-race item banner, for the local player's kart only: KartVisual::Tick
  * passes itemBus->stuckItemKind through KartDriver::BroadcastParamToCarAndISE
  * to Show, and the banner appears for a time bomb (ITEM_JIGEN_BAKUDAN_SMALL /
- * _BIG), ITEM_HANDLE_KIN or ITEM_MEMAI_KIN. Not a result screen banner.
+ * _BIG), ITEM_HANDLE_KIN or ITEM_MEMAI_KIN.
  *
  * clRubDisp (vtable __vt__9clRubDisp) owns a clRubMark (vtable
- * __vt__9clRubMark, four sprites) and a clRubBack (vtable __vt__9clRubBack, one
- * sprite). */
+ * __vt__9clRubMark: the words "hit the rival" and the item's name, each with a
+ * highlight copy) and a clRubBack (vtable __vt__9clRubBack: the burst behind
+ * them). */
 
 #include "game/types/Vec2.h"
 #include "game/FlowCountdown.h"
@@ -67,7 +68,7 @@ struct clRubMark {
     unsigned char active;
     float x;
     float y;
-    int sprites[4];
+    int sprites[4]; /* "hit the rival", its highlight, the item's name, its highlight */
     int item;
     int kind;
     int frame;
@@ -242,7 +243,7 @@ void clRubMark::Update() {
 
 clRubBack::~clRubBack() { SpriteHandle_Destroy(sprite); }
 
-/* The flash behind the mark: pulses with it for loops cycles, then hides. */
+/* The burst behind the words: pulses with them for loops cycles, then hides. */
 void clRubBack::Update() {
     if (active) {
         float px = x;
@@ -298,8 +299,8 @@ clRubDisp::~clRubDisp() {
     }
 }
 
-/* Shows the rival-hit mark of item id behind its flash (restarting the
- * flash for 6 pulses if it was off), or hides both for -1. */
+/* Shows the words for item id over the burst (restarting the burst for 6
+ * pulses if it was off), or hides both for -1. */
 void clRubDisp::Show(int id) {
     clRubBack *f = flash.get();
     if (id == -1) {

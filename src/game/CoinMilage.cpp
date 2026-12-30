@@ -25,9 +25,10 @@
 #include "game/RoundResult.h"
 #include "game/KeepWithin.h"
 
-/* One course's coin time attack record. */
+/* One course's recorded time attack (TaRecord in clGameTimeAttack.cpp). Only
+ * time is read here, and only from fwd and rev. */
 struct CoinTimeEntry {
-    int course;
+        int character;
     const char *file;
     int frames;
     float time;
@@ -59,7 +60,7 @@ static const int kTaTimeBonus100cc[4] = {
 static const int kTaTimeBonus150cc[4] = {
     25, 20, 15, 10,
 };
-static const int kPerfectBonus[3] = {
+static const int kTaExtraBonus[3] = {
     10, 10, 10,
 };
 
@@ -259,7 +260,7 @@ int CalcEarnedCoins(void) {
         g_taTimeBonus = kTaTimeBonus150cc[k];
         if (!RoundResult_GetInstance()->firstClear) {
             if ((&g_playerData.completed[1][0][0])[CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)] == 1) {
-                g_taExtraBonus = RankSlot_GetByIndex(0)->localPlayer ? kPerfectBonus[cc] : 0;
+                g_taExtraBonus = RankSlot_GetByIndex(0)->localPlayer ? kTaExtraBonus[cc] : 0;
             }
         }
     }

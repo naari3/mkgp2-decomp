@@ -1,9 +1,9 @@
 /* clTimDisp, the race HUD's time-left display (vtable __vt__9clTimDisp;
- * HudManager feeds it the seconds left through SetValue).
+ * HudManager feeds it the seconds left through SetTimeLeft).
  *
  * clCDispInterface (vtable __vt__16clCDispInterface, dtor
- * __dt__16clCDispInterfaceFv) is the base. The display slides in once the
- * countdown reaches phase 2 and shows the seconds with two or three digits
+ * __dt__16clCDispInterfaceFv) is the base. The display slides in once the start
+ * countdown reaches 3 and shows the seconds with two or three digits
  * (RES_TIME_DIGIT_0 + digit); in the last six seconds a large LastSecondsDigit
  * (RES_LAST_DIGIT_0 + digit) pops each time the second changes. */
 
@@ -29,7 +29,9 @@ enum TimDispResource {
 };
 
 /* The display's origin per side (left; right in time attack) and the digit
- * positions behind it. */
+ * positions behind it: ones, tens, hundreds of a three-digit time, ones
+ * and tens of a two-digit time, an unused one, the last-seconds digit, two
+ * unused. */
 static const Vec2 sTimerOrigin[2] = {
     { 64.0f, 27.0f },
     { 573.0f, 29.0f }
@@ -111,7 +113,7 @@ struct LastSecondsDigit {
 
 clTimDisp::clTimDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter), digitScale(new clFloatCounter),
-      iconScale(new clFloatCounter), timeLeft(0.0f), mark(0) {
+      iconScale(new clFloatCounter), timeLeft(0.0f), lastSecondsDigit(0) {
     PreloadResource(RES_TIME_ICON);
     PreloadResource(RES_TIME_ICON_LAST);
     PreloadResource(RES_TIME_DIGIT_0);
@@ -125,14 +127,14 @@ clTimDisp::clTimDisp(int layer_)
         sprites[i] = rc.CreateHandle(layer);
         SpriteHandle_Hide(sprites[i]);
     }
-    mark = new LastSecondsDigit(layer);
+    lastSecondsDigit = new LastSecondsDigit(layer);
 }
 
 clTimDisp::~clTimDisp() {
     for (int i = 0; i < 4; i++) {
         SpriteHandle_Destroy(sprites[i]);
     }
-    delete mark;
+    delete lastSecondsDigit;
 }
 
 clTimDisp *clTimDisp_Create(int layer) { return new clTimDisp(layer); }
@@ -146,7 +148,7 @@ void clTimDisp::SetTimeLeft(float v) {
     timeLeft = v;
 }
 
-/* From 6 seconds down the countdown mark takes over (lastSeconds); above
+/* From 6 seconds down the large digit takes over (lastSeconds); above
  * that, three digits from 100 up (showDigits), two below. */
 inline void clTimDisp::PickDigitMode(float v) {
     if (v > 6.0f) {
@@ -162,9 +164,9 @@ inline void clTimDisp::PickDigitMode(float v) {
     }
 }
 
-/* The race time-left counter (on the other side of the screen in time
- * attack): three digits from 100 up, two below, and for the last 6 seconds
- * the big countdown mark instead, with the icon switched to its "last" look. */
+/* The race time-left counter (on the other side of the screen in time attack):
+ * three digits from 100 up, two below, and for the last 6 seconds the large
+ * LastSecondsDigit instead, with the icon switched to its "last" look. */
 void clTimDisp::Update() {
     int side;
     int j;
@@ -259,10 +261,10 @@ void clTimDisp::Update() {
     } else if (lastSeconds) {
         int d = Fraction_GetDigit((int)v, 0);
         if (d != lastDigit) {
-            mark->Start(d);
+            lastSecondsDigit->Start(d);
         }
         lastDigit = d;
-        mark->x = -off;
+        lastSecondsDigit->x = -off;
         SpriteHandle_SetVisible(sprites[3], 0);
         SpriteHandle_SetVisible(sprites[1], 0);
         SpriteHandle_SetVisible(sprites[2], 0);
@@ -278,9 +280,9 @@ void clTimDisp::Update() {
         SpriteHandle_SetVisible(sprites[2], 1);
     }
     if (!lastSeconds) {
-        mark->Hide();
+        lastSecondsDigit->Hide();
     }
-    mark->Update();
+    lastSecondsDigit->Update();
     for (int i = 0; i < 4; i++) {
         SpriteHandle_RecomputeCull(sprites[i]);
     }

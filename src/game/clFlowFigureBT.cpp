@@ -98,9 +98,9 @@ int clFlowFigureBT::Update() {
     return Step();
 }
 
-/* Sprite 0, the entry plate (animation 0x10, or the still plate
- * with "entry open" and, when the hint is up, the skip hint),
- * the sprite at (180, 56), and the full-screen fade once sync is under 6. */
+/* The background, the entry plate (its opening animation, then the still plate
+ * with "entry open" and the skip hint), the number of players, and the fade
+ * over the last six seconds. */
 void clFlowFigureBT::Draw() {
     DrawSprite(background);
     if (openingAnim != 0) {
@@ -132,7 +132,8 @@ inline void clFlowFigureBT::CheckCoins() {
 }
 
 /* As clFlowFigure::PollJoin, but joining goes to the battle entry with the
- * group's role, and the screen leaves the group when it ends unjoined. */
+ * group's role, or with cancel held (or half a second left) to a game of
+ * one's own; the screen leaves the group when it ends unjoined. */
 int clFlowFigureBT::Step() {
     if (state != -1) {
         return state;

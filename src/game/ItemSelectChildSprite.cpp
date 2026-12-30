@@ -152,8 +152,8 @@ static inline unsigned char StepTo(std::auto_ptr<clFloatCounter> &slide, float &
     return slide->Done();
 }
 
-/* The held-item frame: slides in during the countdown, pops at "GO", slides out
- * at the end of the race. A new item blinks three times (25-frame rounds,
+/* The held-item frame: slides in at 3 of the start countdown, pops at 2, slides
+ * out at the end of the race. A new item blinks three times (25-frame rounds,
  * darker for the first 5 frames of each); it is larger while the roulette runs;
  * the seal overlay shows while the item seal (ITEMFX_ITEM_FUUIN) is on. */
 void ItemSelectChildSprite::Update(unsigned char active) {

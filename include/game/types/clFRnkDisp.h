@@ -6,13 +6,14 @@
 
 class clFaceRank;
 
-/* Face-rank display: the player's face icon with its rank / reaction mark. */
+/* Face-rank display: the player's face icon with the crown for
+ * first place and the mark of the item that hit it. */
 struct clFRnkDisp : clCDispInterface {
     /* phase: the race HUD panel's steps, as in clCrsDisp */
     enum Phase {
         PHASE_WAIT = -1,       /* until the countdown reaches 3 */
         PHASE_SLIDE_IN = 0,
-        PHASE_READY = 1,       /* until the countdown reaches 1 */
+        PHASE_READY = 1,       /* until the countdown reaches 2 */
         PHASE_POP = 2,
         PHASE_SHOWN = 3,
         PHASE_SLIDE_OUT = 4,
@@ -36,7 +37,7 @@ struct clFRnkDisp : clCDispInterface {
     clFaceRank *faceRank;
     clFaceEffect *faceEffect;
     std::auto_ptr<clFloatCounter> slide, scale;
-    KartDriver *render;
+    KartDriver *kart;
     int state;
     int selected;       /* the reaction faceEffect shows (UpdateReaction) */
     float x, y, vx, vy;

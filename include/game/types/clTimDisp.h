@@ -15,9 +15,9 @@ struct clTimDisp : clCDispInterface {
     enum State {
         STATE_WAIT = -1,       /* until the countdown reaches 3 */
         STATE_SLIDE_IN = 0,
-        STATE_READY = 1,       /* until the countdown reaches 1 */
-        STATE_POP_GROW = 2,    /* scales to 1.2 */
-        STATE_POP_SHRINK = 3,  /* and back to 1.0 */
+        STATE_READY = 1,       /* until the countdown reaches 2 */
+        STATE_POP_GROW = 2,    /* the icon scales to 1.2, the digits to 1.08 */
+        STATE_POP_SHRINK = 3,  /* and back to 1.0 and 0.9 */
         STATE_SHOWN = 4,
         STATE_SLIDE_OUT = 5,   /* Start's delay ran out */
         STATE_HIDDEN = 6
@@ -31,8 +31,8 @@ struct clTimDisp : clCDispInterface {
     float timeLeft;  /* seconds, 0..999 */
     unsigned char showDigits;
     unsigned char lastSeconds; /* 6 seconds or less: only the big digit */
-    int lastDigit;
-    LastSecondsDigit *mark;
+    int lastDigit; /* the number lastSecondsDigit was started with; not set by the constructor */
+    LastSecondsDigit *lastSecondsDigit;
     clTimDisp(int layer_);
     ~clTimDisp();
     void SetTimeLeft(float v);

@@ -8,7 +8,8 @@ class clMrrDisp2;
 clMrrDisp2 *clMrrDisp2_Create(int layer);
 void clMrrDisp2_Load(void);
 
-/* clMrrDisp2: the rival faces above the course bar of the race HUD ("clMrrDisp2::calcCenter error."; game/clMrrDisp2.cpp). */
+/* clMrrDisp2: the rival faces above the course bar of the race HUD
+ * ("clMrrDisp2::calcCenter error."; game/clMrrDisp2.cpp). */
 struct KartDriver;
 struct PathManager;
 struct clMrrFace;
@@ -16,7 +17,7 @@ struct RivalPosition;
 class clMrrDisp2 : public clCDispInterface {
 public:
     /* state: WAIT for the countdown, slide the faces in, show them until
-     * Start or the timer in id slides them out, then release the resources. */
+     * Start or hideTimer slides them out, then release the resources. */
     enum State {
         STATE_WAIT = -1,
         STATE_SLIDE_IN = 0,

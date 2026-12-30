@@ -4,6 +4,7 @@
  * once, whether the card can be used, the VS bonus setting. -inline deferred:
  * the functions are written in reverse address order.
  */
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/SpriteAnimHandle.h"
 #include "game/SpritePairOwner.h"
@@ -42,7 +43,7 @@ unsigned char IsCardPlayAvailable(void) {
             return 0;
         }
         if (g_backupData.options.cabinet != 1 && (int)PcbSlot_GetSceneByIndex(0) > 0 &&
-            (int)PcbSlot_GetSceneByIndex(0) < 0x35 && PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw == 0) {
+            (int)PcbSlot_GetSceneByIndex(0) < SYNC_SERVICE_MENU && PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw == 0) {
             return 0;
         }
     }
@@ -57,11 +58,11 @@ void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int loop
     }
 }
 
-void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y) {
+void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int loop, float x, float y) {
     if (*out == 0) {
         *out = new SpriteAnimHandle(*resource);
         (*out)->sprite->SetPos(x, y);
-        (*out)->sprite->SetLoop(mode);
+        (*out)->sprite->SetLoop(loop);
     }
 }
 
@@ -80,8 +81,8 @@ SpriteAnimHandle::~SpriteAnimHandle() {
     SAFE_DELETE(sprite);
 }
 
-/* Passes the parameters that changed (up to 50, ending at -1) to the
- * sprite, then releases it. */
+/* Gives every parameter that was changed its original value back (up to 50,
+ * ending at -1), then releases the sprite. */
 void SpriteAnimHandle::Flush() {
     if (sprite) {
         for (int i = 0; i < 50; ++i) {

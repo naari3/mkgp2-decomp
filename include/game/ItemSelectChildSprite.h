@@ -46,7 +46,7 @@ struct ItemSelectChildSprite {
     enum State {
         STATE_WAIT = -1,       /* until the countdown reaches 3 */
         STATE_SLIDE_IN = 0,
-        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_READY = 1,       /* until the countdown reaches 2 */
         STATE_POP_GROW = 2,
         STATE_POP_SHRINK = 3,
         STATE_SHOWN = 4,

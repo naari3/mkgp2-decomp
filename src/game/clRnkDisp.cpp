@@ -1,9 +1,7 @@
-/*
- * clRnkDisp, the race HUD's place display at the top right: the place (0..7,
- * sprite RES_RANK_0 + place) slides in with the countdown, grows for a moment
- * when it changes, and spins out when Finish is called. Deferred: definitions
- * follow reverse target address order.
- */
+/* clRnkDisp, the race HUD's place display at the top right: the place (0..7,
+ * sprite RES_RANK_0 + place) slides in with the start countdown, grows for a
+ * moment when it changes, and spins out when Start is called. Deferred:
+ * definitions follow reverse target address order. */
 #include "game/clRnkDisp.h"
 #include "game/DegToRad.h"
 #include "game/FlowScene.h"
@@ -21,7 +19,7 @@ static const float sRankPos[2] = { 582.5f, 58.5f };
 enum RnkDispResource { RES_RANK_0 = 0xB23 };
 
 clRnkDisp::clRnkDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), position(0), offset(-220.0f), countdown(0), slide(new clFloatCounter),
+    : layer(layer_), state(STATE_WAIT), position(0), offset(-220.0f), delay(0), slide(new clFloatCounter),
       scale(new clFloatCounter), rotation(new clFloatCounter), alpha(new clIntCounter) {
     PreloadResource(RES_RANK_0);
     slide->Set(-220.0f, 0.0f, 7);
@@ -56,8 +54,9 @@ void clRnkDisp::SetPosition(int newPosition) {
     position = p;
 }
 
-/* The race position: slides in during the countdown and pops at "GO" and on
- * every change of place (with a flash on sprite 1). At the end it spins once
+/* The race position: slides in at 3 of the start countdown and pops at 2 and on
+ * every change of place. Only STATE_DELAY, which nothing enters, would flash
+ * sprite 1. At the end it spins once
  * while growing to 1.5, shrinks to 0.95 and is hidden. Bug: the last step
  * sets slide (0.95 to 0.1) where scale was meant, and then tests scale,
  * which is already done, so the final shrink never shows. */
@@ -85,7 +84,7 @@ void clRnkDisp::Update() {
         }
         break;
     case STATE_DELAY:
-        if (--countdown == 0) {
+        if (--delay == 0) {
             state = STATE_SHOWN;
             alpha->Set(0, 255, 2);
         }
@@ -170,7 +169,7 @@ void clRnkDisp::Draw() {
     }
 }
 
-void clRnkDisp::Start(int delay) {
+void clRnkDisp::Start(int) {
     if (state < STATE_SPIN_OUT) {
         hideTimer = 1;
     }

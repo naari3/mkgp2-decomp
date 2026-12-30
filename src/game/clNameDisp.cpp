@@ -1,4 +1,4 @@
-/* clNameDisp and clNoDisp: the race HUD's player-name and card-number panels,
+/* clNameDisp and clNoDisp: the race HUD's player-name and player-number panels,
  * both `clCDispInterface`. One TU; in address order clNameDisp
  * Start/Draw/Update/factory/destructor/constructor, then the same six for
  * clNoDisp.
@@ -91,7 +91,7 @@ clNoDisp::~clNoDisp() {
 
 clNoDisp *clNoDisp_Create(int layer) { return new clNoDisp(layer); }
 
-/* Slides the cabinet-number panel in when the countdown reaches 3, pops it
+/* Slides the player-number badge in when the countdown reaches 3, pops it
  * to 1.2x at 2, then slides it out once hideTimer runs out. */
 void clNoDisp::Update() {
     switch (state) {
@@ -186,7 +186,7 @@ clNameDisp::~clNameDisp() {
 
 clNameDisp *clNameDisp_Create(int layer) { return new clNameDisp(layer); }
 
-/* Slides in during the countdown, pops at "GO", slides out when hideTimer
+/* Slides in at 3 of the start countdown, pops at 2, slides out when hideTimer
  * runs out; the text is drawn from here. */
 void clNameDisp::Update() {
     switch (state) {
