@@ -33,8 +33,9 @@
 #include "game/KeepWithin.h"
 
 /* .rodata 0x802EE320..0x802EE50B. The chase camera per character and kart
- * type row: two offsets, the near distance and how much farther the far
- * distance is (all scaled by 0.8333333). */
+ * type row: the height looked at above the kart, the eye height, the near
+ * distance and how much farther the far distance is (all scaled by
+ * 0.8333333). */
 extern const float g_playCamCharaTable[13][2][4] = {
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
@@ -440,28 +441,28 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     }
 
     if (lineCam != 0) {
-        float y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0] + heightOffset;
-        float x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1];
-        float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
-        float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
+        float lookHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0] + heightOffset;
+        float eyeHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1];
+        float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
+        float dist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + nearDist;
         KartMovement *src = this->src;
         if (holdMode == CAMHOLD_FOLLOW) {
             Vec shaken = shake.GetOffset();
             view.m->SetTranslation( shaken.x + src->cameraOrientation.v[12], shaken.y + src->cameraOrientation.v[13], shaken.z + src->cameraOrientation.v[14]);
-            hi = FadedDistance(lo, hi);
+            dist = FadedDistance(nearDist, dist);
             float out[3][4];
             Mtx4x4_TransposeTo4x3(view.m, out);
-            lineCam->LinePath_Step(out[0], y, x, hi);
+            lineCam->LinePath_Step(out[0], lookHeight, eyeHeight, dist);
         } else {
             Vec shaken = shake.GetOffset();
             Vec pos;
             if (holdMode == CAMHOLD_KART) {
                 pos.x = src->cameraOrientation.v[12];
-                pos.y = y + src->cameraOrientation.v[13];
+                pos.y = lookHeight + src->cameraOrientation.v[13];
                 pos.z = src->cameraOrientation.v[14];
             } else if (holdMode == CAMHOLD_RISE) {
                 pos.x = src->cameraOrientation.v[12];
-                pos.y = y + src->cameraOrientation.v[13];
+                pos.y = lookHeight + src->cameraOrientation.v[13];
                 pos.z = src->cameraOrientation.v[14];
                 camPos.y = 20.0f + pos.y;
                 Vec at = ZeroVec();
@@ -469,11 +470,11 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
                 lineCam->SetEyePosition(&at);
             } else if (holdMode == CAMHOLD_FIXED) {
                 pos.x = fixedPosition.x;
-                pos.y = fixedPosition.y + y;
+                pos.y = fixedPosition.y + lookHeight;
                 pos.z = fixedPosition.z;
             } else {
                 pos.x = fixedPosition.x;
-                pos.y = y + src->cameraOrientation.v[13];
+                pos.y = lookHeight + src->cameraOrientation.v[13];
                 pos.z = fixedPosition.z;
             }
             pos.x += shaken.x;
@@ -578,11 +579,11 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             if (groundBump > 0.0f) {
                 groundBump *= 0.8f;
             }
-            float x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
-            float y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-            float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
-            float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
-            hi = FadedDistance(lo, hi);
+            float lookHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
+            float eyeHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+            float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+            float dist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + nearDist;
+            dist = FadedDistance(nearDist, dist);
             Matrix44 m;
             float out[3][4];
             m.Set(src->cameraOrientation);
@@ -594,20 +595,20 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             out[0][3] += shaken.x;
             out[1][3] += shaken.y;
             out[2][3] += shaken.z;
-        float ground = 0.0f;
-        Vec p = {0.0f, 0.0f, 0.0f};
-        p.y = y + groundBump;
-        p.z = hi - groundBump;
-        PSMTXMultVec(out, &p, &p);
-        if (Terrain_GetGroundHeightWithPenetration(&p, &ground, 0, 0, 10.0f) == 1 && p.y < ground) {
-            if (Math_FAbs(ground - p.y) >= 2.0f) {
-                groundBump = 2.0f;
-            } else {
-                groundBump += 1.2f * (ground - p.y);
+            float ground = 0.0f;
+            Vec probe = {0.0f, 0.0f, 0.0f};
+            probe.y = eyeHeight + groundBump;
+            probe.z = dist - groundBump;
+            PSMTXMultVec(out, &probe, &probe);
+            if (Terrain_GetGroundHeightWithPenetration(&probe, &ground, 0, 0, 10.0f) == 1 && probe.y < ground) {
+                if (Math_FAbs(ground - probe.y) >= 2.0f) {
+                    groundBump = 2.0f;
+                } else {
+                    groundBump += 1.2f * (ground - probe.y);
+                }
             }
-            }
-            y += groundBump;
-            lineCam->LinePath_Step(out[0], x, y, hi - groundBump);
+            eyeHeight += groundBump;
+            lineCam->LinePath_Step(out[0], lookHeight, eyeHeight, dist - groundBump);
         } else {
             ClearFade(courseCamWeight);
             Matrix44 m;
@@ -638,11 +639,11 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             out[0][0] += shaken.x;
             out[1][0] += shaken.y;
             out[2][0] += shaken.z;
-            float x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
-            float y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-            float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
-            float hi = FadedDistance(lo, (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo);
-            lineCam->LinePath_Step(out[0], x, y, hi);
+            float lookHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
+            float eyeHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+            float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
+            float dist = FadedDistance(nearDist, (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + nearDist);
+            lineCam->LinePath_Step(out[0], lookHeight, eyeHeight, dist);
             PSMTXInverse(out, out);
             lineCam->SetViewMatrix(out);
         }
