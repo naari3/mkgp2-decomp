@@ -237,8 +237,16 @@ csSceneCoinMilage), blocks that need a counter or scratch variable by
 reference (clDNStartDino's puff loop). No block of GroundedMovement,
 clEnemyThink::Update/UpdateItemEffects, DrawPoly, clMapAnim::Update,
 clCSSceneAccoladeTA::Update, AlignToGround, TestPair or clRsCard::Result keeps
-the object. The tool cannot read constructors with an initialiser list
-(clFlowBtPlease, clCSOrgKartModel, clFlowCCCharaItem, clFlowCourse ...).
+the object. Constructors (12-30, extract_blocks.py since adf36005f): no block of the
+clFlowBtPlease, clFlowCCCharaItem, clFlowCCItem constructors keeps the
+object; clCSOrgKartModel's driver loading and csSceneCoinMilage's bonus
+choice do not compile as helpers in any form; clFlowCourse's one candidate is
+a 5-line TA test. Their locals are loop counters, except csSceneCoinMilage's
+(`spin`, `glyphs` now). Locals moved to their use in 22 units
+(narrow_locals.py); simplify.py --rules paren,yoda found 19 sites in
+clEnemyRunInterface/clEnemyThinkBox, all of which change the object; the three
+`return; } else {` pairs (VsBonus_IsEnabled, clEnemyThinkBox's speed bonus,
+clFlowBtPlease::Update) are two-way returns, kept.
 
 ## Kinds of odd code left (lane 1, 12-29)
 
