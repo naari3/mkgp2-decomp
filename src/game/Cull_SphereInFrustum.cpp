@@ -18,6 +18,7 @@
 #include "game/DObjNav.h"
 #include "game/PObjNav.h"
 #include "game/types/Vec3c.h"
+#include "game/KeepWithin.h"
 struct OccluderShape {
     Vec pts[4];
     float zmax;
@@ -58,15 +59,9 @@ static inline void Vec_Max(Vec *v, const Vec *p) {
 }
 
 static inline void Vec_Min(Vec *v, const Vec *p) {
-    if (p->x < v->x) {
-        v->x = p->x;
-    }
-    if (p->y < v->y) {
-        v->y = p->y;
-    }
-    if (p->z < v->z) {
-        v->z = p->z;
-    }
+    KeepAtMost(v->x, p->x);
+    KeepAtMost(v->y, p->y);
+    KeepAtMost(v->z, p->z);
 }
 
 /* Occluder from four corner points: stores the quad and a bounding sphere

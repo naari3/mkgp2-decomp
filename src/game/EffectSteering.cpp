@@ -20,6 +20,7 @@
 #include "game/StrPcbDevice.h"
 #include "game/types/clEffectSteering.h"
 #include "game/Debug.h"
+#include "game/KeepWithin.h"
 
 namespace nsEffectSteering {
 /* The steering actions' base; ef_speed.cpp's clAction is another class,
@@ -35,7 +36,7 @@ struct clAction {
 struct ESRing {
     ESRing(int n) : count(n)
     {
-        if (count < 3) count = 3;
+        KeepAtLeast(count, 3);
         count++;
         samples = 0;
         samples = new float[count];

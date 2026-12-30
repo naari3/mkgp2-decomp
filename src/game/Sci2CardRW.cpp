@@ -39,6 +39,7 @@
  * unit has a static initializer that registers them for destruction. */
 #include "game/types/Stopwatch.h"
 #include "game/types/teSingleton.h"
+#include "game/KeepWithin.h"
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
 int Sci2Card_BuildScoreCardFaceLine(int line);
 int Sci2Card_BuildTestCardFaceLine(int line);
@@ -302,9 +303,7 @@ static void CardSM_CountPrint(void)
 {
     BackupData *backup = &g_backupData;
     ++backup->card.printCount;
-    if (backup->card.printCount > 200) {
-        backup->card.printCount = 200;
-    }
+    KeepAtMost(backup->card.printCount, 200);
     Backup_PublishShadowCopy_Inline();
 }
 

@@ -19,6 +19,7 @@
 #include "game/types/Vec3c.h"
 #include "game/types/operator_new.h"
 #include "game/clPlaneHitManager.h"
+#include "game/KeepWithin.h"
 #include <vector>
 struct FaceRayBounds;
 struct FaceRaySegment;
@@ -274,9 +275,7 @@ inline SpecialFaceNative::SpecialFaceNative(const SpecialFaceSource *src) {
     }
     maxZ = source.vertices[0].z;
     for (int i = 1; i < source.count; i++) {
-        if (maxZ < source.vertices[i].z) {
-            maxZ = source.vertices[i].z;
-        }
+        KeepAtLeast(maxZ, source.vertices[i].z);
     }
 }
 

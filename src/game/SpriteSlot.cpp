@@ -18,6 +18,7 @@
 #include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SafeDelete.h"
+#include "game/KeepWithin.h"
 
 /* The animation row the slot plays. */
 inline SpriteAnimEntry *SpriteSlot::GetAnim() {
@@ -313,9 +314,7 @@ void SpriteSlot::SetAnim(signed char anim, float frame) {
     }
     this->anim = anim;
     float t = frame + g_itemDescriptorTable[modelIndex].anims[this->anim].start;
-    if (g_itemDescriptorTable[modelIndex].anims[this->anim].end < t) {
-        t = g_itemDescriptorTable[modelIndex].anims[this->anim].end;
-    }
+    KeepAtMost(t, g_itemDescriptorTable[modelIndex].anims[this->anim].end);
     state = SPRITE_ANIM_PLAYING;
     this->frame = t - g_itemDescriptorTable[modelIndex].anims[this->anim].start;
     object->SetAnimLoop(GetFrame());

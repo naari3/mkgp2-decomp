@@ -6,6 +6,7 @@
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
 #include "game/DrawEffectPool.h"
+#include "game/KeepWithin.h"
 
 /* Index of the first of the 8 channels on which the SE id is not playing,
  * or -1 if it plays on all of them (or id is 0). */
@@ -22,12 +23,7 @@ int SoundMgr_FindFreeSEChannel(unsigned int id) {
 }
 
 static inline void Clamp127(float &value) {
-    if (value < 0.0f) {
-        value = 0.0f;
-    }
-    if (127.0f < value) {
-        value = 127.0f;
-    }
+    KeepWithin(value, 0.0f, 127.0f);
 }
 
 /* Start a sound effect and set its volume and pan from a world position.

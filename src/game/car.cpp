@@ -708,6 +708,7 @@ inline void ItemSecondaryLane::TickTimeout() {
 /* RunCollisionSweep is inline: it is generated right behind MainUpdate, its
  * first user, as in the target's exception tables. */
 #include "src/game/car_clCollPlayer.inc"
+#include "game/KeepWithin.h"
 /* The steps of MainUpdate's item part. Each one stays under the inliner's size
  * limit (512); their split decides the order in which the compiler creates its
  * temporaries, and with it the saved registers (docs/thread_tips.md, "The step
@@ -1340,9 +1341,7 @@ void clCarObject::UpdateCoinBonus() {
     }
     if (coinBonusSmoothed > bonus) {
         coinBonusSmoothed -= 0.1f;
-        if (coinBonusSmoothed < bonus) {
-            coinBonusSmoothed = bonus;
-        }
+        KeepAtLeast(coinBonusSmoothed, bonus);
     } else {
         coinBonusSmoothed += 0.1f;
         if (coinBonusSmoothed > bonus) {
@@ -1593,9 +1592,7 @@ void clCarObject::Tick() {
     if (boost->IsActive() == 0) {
         if (engineVolume > 0.78f) {
             engineVolume -= 0.002f;
-            if (engineVolume < 0.78f) {
-                engineVolume = 0.78f;
-            }
+            KeepAtLeast(engineVolume, 0.78f);
         }
     }
     float volume = GetEngineVolume();

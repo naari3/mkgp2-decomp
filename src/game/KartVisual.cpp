@@ -26,6 +26,7 @@
 #include "game/Item.h"
 #include "game/clDrawManager.h"
 #include "game/types/teSingleton.h"
+#include "game/KeepWithin.h"
 
 /* Whether the item being set is the one already shown; the tests on it read
  * it once and keep it, as an enum does. The names are ours. */
@@ -603,9 +604,7 @@ void KartVisual::Tick(int display) {
     case WHEELSCALE_NORMAL:
         if (old > 1.0f) {
             wheelScale -= 0.1f;
-            if (wheelScale < 1.0f) {
-                wheelScale = 1.0f;
-            }
+            KeepAtLeast(wheelScale, 1.0f);
         } else {
             wheelScale += 0.1f;
             if (wheelScale > 1.0f) {

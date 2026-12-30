@@ -22,6 +22,7 @@
 
 #include <dolphin/mtx.h>
 #include "game/Lerp.h"
+#include "game/KeepWithin.h"
 
 static void Vec3_NormalizeInline(Vec *out, Vec v) {
     float mag = PSVECMag(&v);
@@ -103,18 +104,14 @@ float Rand_RangeFloat(float min, float max) {
 int Rand_RangeIntMax(int max) {
     int value = ((max + 1) * Rand15()) / 32767;
 
-    if (max < value) {
-        value = max;
-    }
+    KeepAtMost(value, max);
     return value;
 }
 
 /* Random int in [min, max], clamped the same way. */
 int Rand_RangeInt(int min, int max) {
     int value = min + ((max - min + 1) * Rand15()) / 32767;
-    if (max < value) {
-        value = max;
-    }
+    KeepAtMost(value, max);
     return value;
 }
 

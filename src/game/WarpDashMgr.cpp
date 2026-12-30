@@ -23,6 +23,7 @@
 #include "game/types/WarpAutoRun.h"
 #include "game/types/WarpZone.h"
 #include "game/WarpDashMgr.h"
+#include "game/KeepWithin.h"
 extern "C" {
 /* Course-side warp node: four ground corners plus entry/exit points. */
 struct WarpNode {
@@ -288,9 +289,7 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
     if (diff > 0.0f) {
         float step = (float)__fabs(diff) * 0.05f;
         angle += step;
-        if (this->yaw < angle) {
-            angle = this->yaw;
-        }
+        KeepAtMost(angle, this->yaw);
     } else {
         float step = (float)__fabs(diff) * 0.05f;
         angle -= step;

@@ -25,6 +25,7 @@
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
+#include "game/KeepWithin.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 
@@ -607,9 +608,7 @@ inline unsigned char TransitionRoulette::Tick() {
             }
         } else {
             fade -= 0.04f;
-            if (fade < 0.0f) {
-                fade = 0.0f;
-            }
+            KeepAtLeast(fade, 0.0f);
         }
         if (fade >= 1.0f) {
             speed += 0.0005f;

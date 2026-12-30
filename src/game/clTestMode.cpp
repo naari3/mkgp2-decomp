@@ -42,6 +42,7 @@
 #include "game/types/clMenuInput.h"
 #include <dolphin/os.h>
 #include "game/sprite/OptionalSprite.h"
+#include "game/KeepWithin.h"
 /* The lines of the pages' menus, as `cursor` counts them. */
 
 /* clTestMode::blink: the cursor line and the blinking texts are drawn for the
@@ -1924,12 +1925,8 @@ int clTestMode::HandleInitialize_Page(int phase, int startCursor)
             int ds = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING] - this->steer;
             int da = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL] - this->accel;
             int db = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE] - brake;
-            if (da < 0) {
-                da = 0;
-            }
-            if (db < 0) {
-                db = 0;
-            }
+            KeepAtLeast(da, 0);
+            KeepAtLeast(db, 0);
             DrawText(text, 375, 96, 7, 1.0f, "%+03d", ds / 64);
             DrawText(text, 375, 120, 7, 1.0f, "%03d", da / 64);
             DrawText(text, 375, 144, 7, 1.0f, "%03d", db / 64);
@@ -1976,12 +1973,8 @@ int clTestMode::SwitchTest_Page(int phase, int startCursor)
         s32 steer = g_jvsOperatorInput.analog[JVS_ANALOG_STEERING] - this->steer;
         s32 accel = g_jvsOperatorInput.analog[JVS_ANALOG_ACCEL] - this->accel;
         s32 brake = g_jvsOperatorInput.analog[JVS_ANALOG_BRAKE] - this->brake;
-        if (accel < 0) {
-            accel = 0;
-        }
-        if (brake < 0) {
-            brake = 0;
-        }
+        KeepAtLeast(accel, 0);
+        KeepAtLeast(brake, 0);
         steer /= 64;
         accel /= 64;
         brake /= 64;

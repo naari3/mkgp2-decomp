@@ -27,6 +27,7 @@
 #include "game/types/mem_fns.h"
 #include "game/speed_curves.h"
 #include "game/PlayStats.h"
+#include "game/KeepWithin.h"
 
 /* The speed table of the shared header opens this file's .rodata
  * (0x80310DE0..0x803114C0), as in every unit that includes it. */
@@ -193,7 +194,7 @@ unsigned int OperationClock_GetLifetimeSeconds(void) {
     unsigned int seconds = g_backupData.stats.totalPlaySeconds;
     g_operationClock.RefreshCurrent();
     seconds += g_operationClock.currentSeconds;
-    if (seconds > 99999999U) seconds = 99999999U;
+    KeepAtMost(seconds, 99999999U);
     return seconds;
 }
 

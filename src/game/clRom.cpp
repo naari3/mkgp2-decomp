@@ -15,6 +15,7 @@
 #include "sysdolphin/baselib/archive.h"
 #include "sysdolphin/baselib/memory.h"
 #include "libc/string.h"
+#include "game/KeepWithin.h"
 
 extern "C" {
 clRom *g_romListHead;
@@ -152,9 +153,7 @@ void *DVDFile_LoadSync(const char *path) {
  * path.) */
 clRom::clRom(const char *name) {
     g_romActiveCount++;
-    if (g_romActiveCountPeak < g_romActiveCount) {
-        g_romActiveCountPeak = g_romActiveCount;
-    }
+    KeepAtLeast(g_romActiveCountPeak, g_romActiveCount);
     rawBlock = 0;
     references = 1;
     path = name;
