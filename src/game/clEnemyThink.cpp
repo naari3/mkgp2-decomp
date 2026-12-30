@@ -108,7 +108,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int flag, int slot)
     pumpTimer = 0;
     effectItem = -1;
     itemTimer = 0;
-    hitTimer = 0;
+    holdTimer = 0;
     GetStartPosition(kartId, &position.x, &position.y, &position.z);
     Matrix44 m;
     m.Identity();
@@ -147,7 +147,8 @@ void clEnemyThink::TimedUpdate() {
     Update();
 }
 
-// Shared AI tuning curves, followed by kart bounds and attachment offsets.
+/* The offsets from the kart root of its collision box centre and of the
+ * attachment point (KartVisual::SetMatrixRow). */
 static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
 
@@ -467,7 +468,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     return 1;
 }
 
-/* Pushed by another kart */
+/* Pushed away from another kart, unless either has ITEMFX_REIKONKA;
+ * an invincible one knocks it into the medium hit posture. */
 unsigned char clEnemyThink::Collide(KartDriver *other) {
     float (*m)[4];
     if (!other) {
@@ -500,14 +502,14 @@ unsigned char clEnemyThink::Collide(KartDriver *other) {
     position.y += dy;
     position.z += dz;
     if ((status->HasFlag(ITEMFX_INVINCIBLE))) {
-        posture->ForcePosture(2);
+        posture->ForcePosture(POSTURE_MEDIUM);
     }
     return 1;
 }
 
 /* The item effect helpers of CancelItem, GrantItem and UpdateItemEffects. */
 /* Start an item effect for `duration` frames: confirm it on the item bus
- * and show it on the tornado visuals. */
+ * and show it on the kart (KartVisual). */
 inline void clEnemyThink::StartEffectTimer(ItemEffectBus *bus, int &timer, int duration, int id) {
     timer = duration;
     bus->ApplyItemConfirm(id);
@@ -521,8 +523,8 @@ inline void clEnemyThink::StartEffectItem(ItemEffectBus *bus, int effect, int id
 }
 
 /* Count an item effect's timer down; when it runs out, clear the effect
- * from the item bus and the tornado visuals. Each timer is named after its
- * item event id (highBeamTimer for 0x52). */
+ * from the item bus and the kart. Each timer is named after its item
+ * (highBeamTimer for ITEM_HIGH_BEAM). */
 inline void clEnemyThink::Expire(ItemEffectBus *bus, int &timer, int id) {
     if (timer > 0) {
         --timer;

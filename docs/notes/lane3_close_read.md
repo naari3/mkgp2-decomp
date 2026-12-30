@@ -4,35 +4,37 @@ Files from 0x801D0000 up (lane 3's range) read against their callers: do the
 names of parameters, fields and functions say what the callers and the
 disassembly show, and do the comments say what the code does. A thread that
 continues the work takes the next file under "To read" and moves it to "Read"
-when it lands.
+when it lands. Since 12-30 06:00Z lane 3 reads the files below 0x80200000 and
+the fable thread those from 0x80200000 on.
 
 ## Read
 
 - 12-30: clEnemyParam, clEnemyRunInterface, TextRenderer_Draw, FlowCardCheck,
   acLib, clResult, FlashFx, clEnemyFace, clCSSceneAccoladeTA,
   clCSSceneNextRaceBT, clCSSceneGetRace, CupRoundTable, csSceneCoinMilage,
-  FlowPanel, clFlowKart, clMnSetting
+  FlowPanel, clFlowKart, clMnSetting, clEnemyThinkBox, clEnemyThink
 
-## To read (most likely to hold guessed meanings first)
+## To read, below 0x80200000 (lane 3)
 
-Computer karts, items and paths: clEnemyThinkBox, clEnemyThink,
-clEnemyHitPosture, PathFollower, PathFollowerAux, PathData, EnemyParamAux,
-clObjCollChecker, clYokome, clRubDisp, clRubStar, clMslDisp, EName3D,
-clDNStartDino, dnBress, MapAnim, CollisionFile, KartVariantBindings, ModelBank,
-TireSprite, clCSOrgKartModel
+Computer karts and paths first: clEnemyHitPosture, PathFollower,
+PathFollowerAux, PathData, EnemyParamAux, CollisionFile, ModelBank.
+Then: clEzNamCam2, clMnBackTask, G2DLoad, clEzTop, clFlowBtPlease, clEzMenu,
+clMnCardT02, clMnCardT00, clMnCardT01, clMnCardT0, MnCardSys, DisplayContext,
+clFlowFigure, clTPLLoad, clSpriteViewer, clFlashViewer, CourseUiTables,
+UISeHelpers, clMnCardErr, DisplayBuffer, clFloatCntSchedule, clAdjustmentDraw,
+clMnCardT0Interface, clButtonLamp, clAdjustment
 
-The rest, largest first: clEzNamCam2, clMnBackTask, clMrrDisp2, FaceEffect,
-G2DLoad, clRsCard, clMnSystem, MnCardRenew, clEzTop, clFlowBtPlease, clEzMenu,
-HudManager, clRecDisp, clCrsDisp, CoinMilage, RsContinue00, clMnCardT02,
-CardReward, clMnCardT00, clDNFlash, RsContinueTaskBT, clFRnkDisp, clMnCardT01,
-clMnCardT0, clRsContinue, clTimDisp, clCpop, clNameDisp, MnCardSys,
-clCSPartsContPlayerBT, DisplayContext, clMnLabel, clFlowEntryBT,
-clFlowFigureBT, clStartNum, clTPLLoad, clRnkDisp, clFlowFigure, clTitleDisp2,
-clCoinDisp, clFloatCntScheduler, clSpriteViewer, LapDispControls,
-clDNStartCamera, clResultType00, clFlashViewer, SpriteAnimHandle, TimerDisp,
-SpritePairOwner, clTimeupDisp, clGameOver, CardSession, clButtonLamp,
-clCSSceneNextRaceGP, TextRow, clResultInterface, clResultType01,
-CourseUiTables, CreditHud, clCSSceneChangeSingle, clRaceCountNum,
-clMnTaskInterface, clResultType02, UISeHelpers, clMnCardErr, RoundResult,
-DNLensflare, FAllDisp, clCTaskManager, DisplayBuffer, clFloatCntSchedule,
-clAdjustmentDraw, clMnCardT0Interface, clAdjustment
+## To read, 0x80200000 and up (fable thread)
+
+clMnLabel, clMnTaskInterface, clObjCollChecker, CardReward, clYokome,
+clFloatCntScheduler, clMnSystem, clFlowFigureBT, clFlowEntryBT, clTimeupDisp,
+clCTaskManager, CardSession, clRaceCountNum, clCoinDisp, CoinMilage, TextRow,
+clCpop, CreditHud, clCrsDisp, clCSOrgKartModel, clCSPartsContPlayerBT,
+clCSSceneChangeSingle, clCSSceneNextRaceGP, dnBress, clDNFlash, DNLensflare,
+clDNStartCamera, clDNStartDino, TireSprite, EName3D, FaceEffect, FAllDisp,
+TimerDisp, clFRnkDisp, clGameOver, SpritePairOwner, KartVariantBindings,
+SpriteAnimHandle, LapDispControls, MapAnim, MnCardRenew, clMrrDisp2,
+clMslDisp, clNameDisp, clRecDisp, clResultType00, clResultType01,
+clResultType02, clResultInterface, clRnkDisp, clRsCard, clRsContinue,
+RsContinue00, RsContinueTaskBT, RoundResult, clRubDisp, clRubStar, clStartNum,
+clTimDisp, clTitleDisp2, HudManager

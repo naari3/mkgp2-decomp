@@ -83,7 +83,9 @@ public:
     int kyuusyuuTimer, shieldTimer, rakugakiTimer, hanakusoTimer, kyodaikaTimer; /* 0xC0 */
     int specialCoinTimer, starTimer, magnetTimer, uniboTimer, bananaTrainTimer, pumpTimer; /* 0xD4 */
     int itemTimer;                        /* 0xEC: EnemyParam_RollRandRange result; the item-use logic counts it down */
-    int hitTimer;                         /* 0xF0: 120 after a hit; counted down by the item-use logic (clEnemyThinkBox) */
+    int holdTimer;                        /* 0xF0: frames the kart keeps its item: 120 after a
+                                           * failed use roll, at least AI_GetHitCooldown after the
+                                           * last player kart is struck (clEnemyThinkBox) */
 
 public:
     unsigned int GetItemType() const;

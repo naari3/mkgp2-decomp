@@ -827,8 +827,8 @@ float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float ma
     }
     if (status->HasOrHadFlag(ITEMFX_ITEM_STRUCK)) {
         int cooldown = AI_GetHitCooldown(kart);
-        if (cooldown > 0 && kartObj->hitTimer < cooldown) {
-            kartObj->hitTimer = cooldown;
+        if (cooldown > 0 && kartObj->holdTimer < cooldown) {
+            kartObj->holdTimer = cooldown;
         }
     }
     if (hitTimer > 0) {
@@ -850,7 +850,7 @@ static void Decrement(int timer, int &result) {
 /* Whether a GP computer kart uses its item now: when its item timer has run
  * out (any target), or when the last player kart is in the item's reach and the
  * rank's chance roll succeeds (a failed roll waits 120 frames). Nothing while
- * a rule (lap, waypoint index) forbids items or after a hit. Item
+ * a rule (lap, waypoint index) forbids items or while holdTimer runs. Item
  * categories 1-4 are used on the kart itself. */
 void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
@@ -859,14 +859,14 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     int waypoint = ctrl->GetWaypointIndex();
     rank = ctrl->GetDriver()->rank;
     if (!AI_CheckItemSuppression(kart, lapsDone, waypoint)) return;
-    int hitTimer;
-    Decrement(ctrl->hitTimer, hitTimer);
-    ctrl->hitTimer = hitTimer;
+    int holdTimer;
+    Decrement(ctrl->holdTimer, holdTimer);
+    ctrl->holdTimer = holdTimer;
     if (!ctrl->HasItem()) return;
     int timer;
     Decrement(ctrl->itemTimer, timer);
     ctrl->itemTimer = timer;
-    if (hitTimer > 0) return;
+    if (holdTimer > 0) return;
     int use = 0;
     KartDriver *target = ctrl->GetDriver();
     if (timer <= 0) {
@@ -882,7 +882,7 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
                 use = 1;
                 target = car->GetDriver();
             } else {
-                ctrl->hitTimer = 120;
+                ctrl->holdTimer = 120;
                 return;
             }
         }
@@ -1103,8 +1103,8 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     AIPairRecord *record = &g_aiPairRecords[kart];
     int decisionValue;
-    Decrement(ctrl->hitTimer, decisionValue);
-    ctrl->hitTimer = decisionValue;
+    Decrement(ctrl->holdTimer, decisionValue);
+    ctrl->holdTimer = decisionValue;
     if (ctrl->HasItem()) {
         int timer;
         Decrement(ctrl->itemTimer, timer);
@@ -1128,7 +1128,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
                             use = 1;
                             target = record->nearestDriver;
                         } else {
-                            ctrl->hitTimer = 120;
+                            ctrl->holdTimer = 120;
                             return;
                         }
                     }

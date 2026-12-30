@@ -4310,7 +4310,8 @@ int PathRule_GetPath(int idx) {
     return g_pathRules[idx].variantB;
 }
 
-/* The least hitTimer (frames) a struck computer kart is given; 0 if no rule. */
+/* The least holdTimer (frames) a computer kart is given when the last player
+ * kart is struck by an item; 0 if no rule. */
 int AI_GetHitCooldown(int kart) {
     for (int i = 0; i < g_aiHitCooldownCount; i++) {
         if (KartCond_Matches(g_aiHitCooldownTable[i].cond, kart)) {
