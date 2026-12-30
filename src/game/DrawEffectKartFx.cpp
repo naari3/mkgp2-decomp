@@ -1198,6 +1198,38 @@ void KartFx_Smoke_Update(DrawEffect *self)
     self->PlaceSlotUnturned();
 }
 
+/* Each piece takes the place of the one ahead of it. */
+static inline void ShiftBack(DrawEffectWork *c) {
+    int i;
+    for (i = 4; i >= 1; i--) {
+        DrawEffect *cur = c->children[i];
+        if (cur != 0 && c->children[i - 1] != 0) {
+            Vec3_Copy(&cur->pos, &c->children[i - 1]->pos);
+            Vec3_Copy(&c->children[i]->rot, &c->children[i - 1]->rot);
+            c->children[i]->scale = c->children[i - 1]->scale;
+            c->children[i]->work.tireMark.drawn = c->children[i - 1]->work.tireMark.drawn;
+        }
+    }
+}
+
+/* The matrix of the wheel on the ground that this track belongs to. */
+static inline void GetWheelMatrix(DrawEffect *self, DrawEffectWork *c, float (*m)[4]) {
+    switch (self->variant) {
+    case 0:
+        c->driver->GetJointMatrix44(KARTJOINT_GROUND_RL, m);
+        break;
+    case 1:
+        c->driver->GetJointMatrix44(KARTJOINT_GROUND_RR, m);
+        break;
+    case 2:
+        c->driver->GetJointMatrix44(KARTJOINT_GROUND_FL, m);
+        break;
+    case 3:
+        c->driver->GetJointMatrix44(KARTJOINT_GROUND_FR, m);
+        break;
+    }
+}
+
 /* A tyre mark, a chain of six ribbon segments (drawn with TireSprite_Queue,
  * the texture picked by the terrain in flags[1]) that trails a wheel. The
  * head effect (index 0) follows the joint, spawns five child segments and,
@@ -1216,20 +1248,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
     int i;
 
     if (self->work.tireMark.place == 0) {
-        switch (self->variant) {
-        case 0:
-            c->driver->GetJointMatrix44(KARTJOINT_GROUND_RL, m);
-            break;
-        case 1:
-            c->driver->GetJointMatrix44(KARTJOINT_GROUND_RR, m);
-            break;
-        case 2:
-            c->driver->GetJointMatrix44(KARTJOINT_GROUND_FL, m);
-            break;
-        case 3:
-            c->driver->GetJointMatrix44(KARTJOINT_GROUND_FR, m);
-            break;
-        }
+        GetWheelMatrix(self, c, m);
         float groundY;
 
         Mtx44_GetTranslation_ColMajor(&pos, m);
@@ -1263,14 +1282,14 @@ void KartFx_TireMark_Update(DrawEffect *self)
         c->tireMark.drawn = 0;
         if (c->tireMark.place == 0) {
             Vec3_Copy(&c->offset, &pos);
-            for (i = 0; i < 5; i++) {
-                c->children[i] = DrawEffect_SpawnDirect(KartFx_TireMark_Update);
-                if (c->children[i] != 0) {
-                    c->children[i]->work.tireMark.place = i + 1;
-                    c->children[i]->work.tireMark.ground = c->tireMark.ground;
-                    c->children[i]->work.driver = c->driver;
-                }
-            }
+    for (i = 0; i < 5; i++) {
+        c->children[i] = DrawEffect_SpawnDirect(KartFx_TireMark_Update);
+        if (c->children[i] != 0) {
+            c->children[i]->work.tireMark.place = i + 1;
+            c->children[i]->work.tireMark.ground = c->tireMark.ground;
+            c->children[i]->work.driver = c->driver;
+        }
+    }
         }
         int idx = KartFx_GetCharacter(c->driver);
         if (idx < 0) {
@@ -1283,15 +1302,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_RUN:
         if (c->tireMark.place == 0) {
             if (6.0f < Vec3_Distance(&pos, &c->offset)) {
-                for (i = 4; i >= 1; i--) {
-                    DrawEffect *cur = c->children[i];
-                    if (cur != 0 && c->children[i - 1] != 0) {
-                        Vec3_Copy(&cur->pos, &c->children[i - 1]->pos);
-                        Vec3_Copy(&c->children[i]->rot, &c->children[i - 1]->rot);
-                        c->children[i]->scale = c->children[i - 1]->scale;
-                        c->children[i]->work.tireMark.drawn = c->children[i - 1]->work.tireMark.drawn;
-                    }
-                }
+                ShiftBack(c);
                 if (c->children[0] != 0) {
                     Vec3_Subtract_DestFirst(&d, &pos, &c->offset);
                     Vec3_Copy(&c->children[0]->pos, &pos);
@@ -3654,14 +3665,8 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
-        self->work.piece.grow += 0.3f;
-        if (1.0f <= self->work.piece.grow) {
-            self->work.piece.grow = 1.0f;
-        }
-        self->work.piece.alpha += 0.3f;
-        if (1.0f <= self->work.piece.alpha) {
-            self->work.piece.alpha = 1.0f;
-        }
+        Float_GrowTo(&self->work.piece.grow, 0.3f, 1.0f);
+        Float_GrowTo(&self->work.piece.alpha, 0.3f, 1.0f);
         if (1.0f <= self->work.piece.grow && 1.0f <= self->work.piece.alpha) {
             self->state++;
         }

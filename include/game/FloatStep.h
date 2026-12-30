@@ -16,6 +16,13 @@ static inline void Float_StepDown(float *value, float step, float limit)
     if (*value < limit) *value = limit;
 }
 
+/* Float_StepUp as the smoke pieces write it, with the comparison closed. */
+static inline void Float_GrowTo(float *value, float step, float limit)
+{
+    *value += step;
+    if (limit <= *value) *value = limit;
+}
+
 /* Moves *value by `step` towards `target` and stops there. */
 static inline void Float_StepTo(float *value, float target, float step)
 {

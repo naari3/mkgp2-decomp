@@ -440,6 +440,18 @@ void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
  * carried off by the item. */
 enum { ITEMSMOKE_TO_KART = 3, ITEMSMOKE_WITH_ITEM = 4 };
 
+/* Clear at 40 from the camera, full at 60. */
+static inline void FadeNearCamera(DrawEffect *self) {
+    float d = (Vec3_Distance(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
+    if (1.0f < d) {
+        d = 1.0f;
+    }
+    if (d < 0.0f) {
+        d = 0.0f;
+    }
+    self->slot.alpha = self->work.orb.alpha * d;
+}
+
 /* Item smoke puff (FXMODEL_SMOKE_NORMAL_W) with a colour per item type
  * (self->variant: ITEM_KINOKO_NO_KONA_HIT, ITEM_ENRAKU_HIT or
  * ITEM_ONARA_HIT). Phase 1 pulses outward, 2 scatters and fades,
@@ -585,14 +597,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     }
 
     if (self->work.itemSmoke.fadeNear) {
-        float d = (Vec3_Distance(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
-        if (1.0f < d) {
-            d = 1.0f;
-        }
-        if (d < 0.0f) {
-            d = 0.0f;
-        }
-        self->slot.alpha = self->work.orb.alpha * d;
+        FadeNearCamera(self);
     } else {
         self->slot.alpha = self->work.orb.alpha;
     }
