@@ -202,11 +202,13 @@ struct KartDriver {
     int SetRearTireSpin(float value);
     int SetFrontTireSpinAndPropeller(float pitch);
     int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int kartType);
+    void FindDriverJoints(int characterId, int special);
     void FindCannonJoints();
     void CreateItemDisplays();
     unsigned char IsBehind(struct Vec *from, struct Vec *to);
     int ShowCannonAmmo(int ammo);
     int UpdateEquipped();
+    void GetBazookaShot(int &alias, int &id);
     void SpinCannon();
     int TickKlaxon(int buttons);
     int TickBeroAttack();

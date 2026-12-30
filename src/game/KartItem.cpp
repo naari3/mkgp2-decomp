@@ -673,6 +673,31 @@ inline void KartDriver::FindCannonJoints() {
     }
 }
 
+/* The driver's joints; a special driver (special: 0 or more) has only the head and
+ * the hands. */
+inline void KartDriver::FindDriverJoints(int characterId, int special) {
+    if (special >= 0) {
+        info = driver->ResolveJointByName(g_jointNameInfo);
+        head = driver->ResolveJointByName(g_jointNameHead);
+        handNull = driver->ResolveJointByName(g_jointNameHandNull);
+        handFinJoint = 0;
+        handGoo = driver->ResolveJointByName(g_jointNameHandGoo);
+        handPa = driver->ResolveJointByName(g_jointNameHandPa);
+        fireJoint = 0;
+        headHappyJoint = 0;
+        headNormalJoint = 0;
+        headSadJoint = 0;
+    } else {
+        FindBaseJoints(characterId);
+        handFinJoint = driver->ResolveJointByName(chara_mario_hand_fin_joint[characterId]);
+        if (chara == CHARA_BOWSER)
+            fireJoint = driver->ResolveJointByName("chara_koopa_fire_null_joint");
+        else
+            fireJoint = 0;
+        FindHandJoints(characterId);
+    }
+}
+
 /* Loads everything a racing kart needs: kart (with its middle and far
  * models unless an original kart), driver, bones, all 49 animations, the
  * joints, item effects, shadow, the bazooka, tyre effects, the rear-target
@@ -742,26 +767,7 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
     BlendRoots(driver->GetRootJObj());
     HeapStats_DumpForTag("model", heap);
     FindModelJoints(characterId);
-    if (special >= 0) {
-        info = driver->ResolveJointByName(g_jointNameInfo);
-        head = driver->ResolveJointByName(g_jointNameHead);
-        handNull = driver->ResolveJointByName(g_jointNameHandNull);
-        handFinJoint = 0;
-        handGoo = driver->ResolveJointByName(g_jointNameHandGoo);
-        handPa = driver->ResolveJointByName(g_jointNameHandPa);
-        fireJoint = 0;
-        headHappyJoint = 0;
-        headNormalJoint = 0;
-        headSadJoint = 0;
-    } else {
-        FindBaseJoints(characterId);
-        handFinJoint = driver->ResolveJointByName(chara_mario_hand_fin_joint[characterId]);
-        if (chara == CHARA_BOWSER)
-            fireJoint = driver->ResolveJointByName("chara_koopa_fire_null_joint");
-        else
-            fireJoint = 0;
-        FindHandJoints(characterId);
-    }
+    FindDriverJoints(characterId, special);
     itemBus = new ItemEffectBus(this);
     FindSpecialJoints(characterId, kartType);
     if (g_raceCamera) {
@@ -2553,6 +2559,23 @@ inline void KartDriver::SpinCannon() {
     }
 }
 
+/* The item the bazooka fires, and the kind it counts as. */
+inline void KartDriver::GetBazookaShot(int &alias, int &id) {
+    if (currentItemId == ITEM_BANANA_HOU_2) {
+        id = ITEM_BANANA_HOU_2_HIT;
+        alias = ITEM_BANANA_HOU_2_HIT;
+    } else if (currentItemId == ITEM_DOKU_BANANA_HOU_2) {
+        id = ITEM_DOKU_BANANA_HOU_2_HIT;
+        alias = ITEM_DOKU_BANANA_HOU_2_HIT;
+    } else if (currentItemId == ITEM_KINOKO_HOU_2) {
+        id = ITEM_KINOKO_HOU_2_HIT;
+        alias = ITEM_KINOKO_HOU_2_HIT;
+    } else if (currentItemId == ITEM_KILLER_2) {
+        id = ITEM_KILLER_2_HIT;
+        alias = ITEM_KILLER_2_HIT;
+    }
+}
+
 /* Each frame while an accessory is shown (the cannon, the Killer): places it
  * at the hand, turning it for the Killer's swing, and runs the cannon's
  * timer: at 30 frames left the shot (the *_HIT item) leaves the muzzle,
@@ -2604,19 +2627,7 @@ int KartDriver::UpdateEquipped() {
             Vec pos;
             Vec dir;
 
-            if (currentItemId == ITEM_BANANA_HOU_2) {
-                id = ITEM_BANANA_HOU_2_HIT;
-                alias = ITEM_BANANA_HOU_2_HIT;
-            } else if (currentItemId == ITEM_DOKU_BANANA_HOU_2) {
-                id = ITEM_DOKU_BANANA_HOU_2_HIT;
-                alias = ITEM_DOKU_BANANA_HOU_2_HIT;
-            } else if (currentItemId == ITEM_KINOKO_HOU_2) {
-                id = ITEM_KINOKO_HOU_2_HIT;
-                alias = ITEM_KINOKO_HOU_2_HIT;
-            } else if (currentItemId == ITEM_KILLER_2) {
-                id = ITEM_KILLER_2_HIT;
-                alias = ITEM_KILLER_2_HIT;
-            }
+            GetBazookaShot(alias, id);
             ItemObject *obj = ItemObject_SpawnWithAlias(id, alias);
             jobj = bazookaItemJoint;
             muzzleMtx = jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);

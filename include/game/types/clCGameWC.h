@@ -9,6 +9,7 @@ struct ChallengeGoalCamera; struct clMap; struct HSD_LObj; struct HudManager; st
 /* The WC reverse-run challenge (src/game/clCGameWC.cpp). */
 struct clCGameWC : clCGame {
     virtual int Update();
+    void SteerFromStart(float &steer, float &accel, Vec &pos);
     virtual void Draw();
     virtual ~clCGameWC();
     clMap *environment;

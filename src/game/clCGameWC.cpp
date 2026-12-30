@@ -152,6 +152,25 @@ inline void clCGameWC::CheckBanana(float (*m)[4], Vec &cur, Vec &delta) {
     }
 }
 
+/* Around the start line the kart steers itself along the course, at full speed. */
+inline void clCGameWC::SteerFromStart(float &steer, float &accel, Vec &pos) {
+    if (RC_InsideStartQuad(&pos, *edges) == 1) {
+        int yaw = car->movement->yaw;
+        if (yaw < 0) {
+            yaw = -yaw % 360 - 360;
+        } else {
+            yaw = yaw % 360;
+        }
+        if (yaw >= 0 && yaw < 170) {
+            steer = 1.0f;
+        }
+        if (yaw > 190 && yaw < 360) {
+            steer = -1.0f;
+        }
+        accel = 1.0f;
+    }
+}
+
 /* One frame. Inside the start quad the game steers the kart round to face yaw
  * 170..190 at full throttle; the camera is turned 180 degrees about the kart;
  * a banana of the field hits it as an ITEM_BANANA would; the goal line or the
@@ -183,21 +202,7 @@ int clCGameWC::Update() {
             accel = 1.0f;
         }
         car->GetDriver()->GetRootPosition(&pos);
-        if (RC_InsideStartQuad(&pos, *edges) == 1) {
-            int yaw = car->movement->yaw;
-            if (yaw < 0) {
-                yaw = -yaw % 360 - 360;
-            } else {
-                yaw = yaw % 360;
-            }
-            if (yaw >= 0 && yaw < 170) {
-                steer = 1.0f;
-            }
-            if (yaw > 190 && yaw < 360) {
-                steer = -1.0f;
-            }
-            accel = 1.0f;
-        }
+        SteerFromStart(steer, accel, pos);
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
