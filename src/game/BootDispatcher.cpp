@@ -322,7 +322,7 @@ void BootDispatcher(unsigned char *serviceMode)
         if (!g_cameraAvailable || g_cameraOff == 1) other = 0;
         g_bootCheckManager = new BootCheckManager(g_backupData.options.steeringPower != 0, card, other);
         int state = g_bootCheckManager->Tick();
-        while (state == 2) {
+        while (state == BOOTRUN_RUNNING) {
             Frame_Begin();
             g_bootCheckManager->RenderOverlay();
             Frame_PostDraw_BackupBuffer();
@@ -331,10 +331,10 @@ void BootDispatcher(unsigned char *serviceMode)
             state = g_bootCheckManager->Tick();
             if (ServiceButton_Handler() == 1) {
                 DebugPrintf("wakeup:: jump to test mode\n");
-                state = 3;
+                state = BOOTRUN_TEST_MODE;
             }
         }
-        if (state == 3) Game_Shutdown();
+        if (state == BOOTRUN_TEST_MODE) Game_Shutdown();
     }
     delete g_bootCheckManager;
     g_bootCheckManager = 0;
