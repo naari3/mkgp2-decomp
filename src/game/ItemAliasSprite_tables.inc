@@ -2256,7 +2256,10 @@ const char *const g_itemShortDescEn[316][3] = {
     { "アイテム説明が入る予定", "　", "　" }
 };
 
-const int g_itemUnlockGrid[13][6] = {
+/* By character: unlock slots (PlayerData::ResolveUnlockedIdByIndex turns one
+ * into an item id), not item ids. Slot 60 is everyone's, the other five are the
+ * character's own. */
+const int g_itemUnlockGrid[CHARA_COUNT][6] = {
     { 60, 67, 61, 63, 65, 69 },
     { 60, 68, 62, 64, 66, 69 },
     { 60, 73, 70, 71, 72, 74 },

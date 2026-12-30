@@ -542,8 +542,10 @@ const char *g_dkDemoJointNames[2] = {
     "DK_demo_donkey_null_joint", "DK_demo_mario_null_joint",
 };
 static const CourseItemEvent kDemoItemEvents[7] = {
-    {695.0f, 2, 50, 1}, {719.0f, 2, 50, 0}, {750.0f, 3, 57, 1}, {779.0f, 3, 57, 0},
-    {800.0f, 4, 8, 1}, {839.0f, 4, 8, 0}, {-1.0f, -1, -1, 0},
+    {695.0f, 2, ITEM_BANANA, 1}, {719.0f, 2, ITEM_BANANA, 0},
+    {750.0f, 3, ITEM_TARAI, 1}, {779.0f, 3, ITEM_TARAI, 0},
+    {800.0f, 4, ITEM_DENGEKI_STICK, 1}, {839.0f, 4, ITEM_DENGEKI_STICK, 0},
+    {-1.0f, -1, -1, 0},
 };
 
 /* The key frames of the sprite tracks below, one list per sprite. */

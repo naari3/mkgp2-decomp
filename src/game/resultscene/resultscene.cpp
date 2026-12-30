@@ -27,8 +27,8 @@ extern const int kResultKartOrder[CHARA_COUNT] = {
     CHARA_PEACH, CHARA_DK, CHARA_YOSHI, CHARA_MSPACMAN,
     CHARA_BLINKY, CHARA_WARIO, CHARA_WALUIGI, CHARA_BOWSER
 };
-extern const float kResultModelPosA[3] = {0.0f, 0.0f, -5.0f};
-extern const float kResultModelPosB[3] = {0.0f, 0.0f, -5.0f};
+extern const Vec kResultModelPosA = {0.0f, 0.0f, -5.0f};
+extern const Vec kResultModelPosB = {0.0f, 0.0f, -5.0f};
 extern const float kStaffRollColors[3][4] = {
     {1.0f, 0.0f, 0.0f, 1.0f},
     {1.0f, 0.5f, 0.0f, 1.0f},

@@ -224,7 +224,7 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     item = 0;
     CupRoundTable *p = CupRoundTable::GetInstance();
     if (p != 0) {
-        course = p->GetCourse(cup, round);
+        course = p->GetLongRound(cup, round);
         variant = p->GetVariant(cup, round);
         item = CardReward_Pick(cup, round);
         if (item <= 0 || item >= ITEM_COUNT) {

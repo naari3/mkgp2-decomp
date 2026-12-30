@@ -4,6 +4,7 @@
  */
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
+#include "game/SpriteAnimIds.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/ItemInfoPanel.h"
 #include "game/ItemTables.h"
@@ -16,7 +17,7 @@ extern const ItemInfoEntry g_itemInfoPanelEntries[];
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */
 const ItemInfoEntry g_itemInfoPanelEntries[] = {
-    { 0x19F, { RES_ITEMINFO_PANEL_GREEN, RES_ITEM_OVERLAY_0, RES_ITEM_TILE_MIDORI_KOURA }, RES_BLANK, { RES_SYSFONT_DIGIT_0, RES_SYSFONT_DIGIT_0 + 2, RES_SYSFONT_DIGIT_0 + 4 } },
+    { SPR_TAB_ITEMINFO_CARD, { RES_ITEMINFO_PANEL_GREEN, RES_ITEM_OVERLAY_0, RES_ITEM_TILE_MIDORI_KOURA }, RES_BLANK, { RES_SYSFONT_DIGIT_0, RES_SYSFONT_DIGIT_0 + 2, RES_SYSFONT_DIGIT_0 + 4 } },
 };
 
 /* MSL <wchar.h>, which game units do not see. */

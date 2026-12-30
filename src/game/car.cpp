@@ -341,6 +341,8 @@ static const Vec sSweepHalfExtentA = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepCentreA = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepHalfExtentB = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepCentreB = { 0.0f, 0.0f, 0.0f };
+/* 278 to 289 here and in the tables below are effects of their own, not the
+ * ITEM_*_X2 and _X3 icons that share the numbers. */
 static const ItemRemapEntry sItemRemapTable[7] = {
     {1, ITEM_NAZO_NO_TAMAGO, 3, {ITEM_DASH_KINOKO, ITEM_TERESA, ITEM_BLACK_KOURA}},
     {0, ITEM_DOKU_KINOKO, 2, {279, ITEM_DASH_KINOKO, -1}},

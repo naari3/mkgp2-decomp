@@ -101,6 +101,7 @@ public:
 extern "C" {
 unsigned char g_ezTopFirstCreate = 1;
 unsigned char g_ezTopUseMenuSystem = 1;
+/* Unlock slots (g_itemUnlockGrid), not item ids. */
 int g_ezTopDefaultItems[3] = {114, 115, 115};
 }
 
@@ -421,7 +422,7 @@ void clEzTopForText::Update() {
                 roundIndex = WrapInRange(roundIndex, 0, 7);
             }
             if (mode == 0) {
-                longRound = CupRoundTable::GetInstance()->GetCourse(cup, roundIndex);
+                longRound = CupRoundTable::GetInstance()->GetLongRound(cup, roundIndex);
                 variant = CupRoundTable::GetInstance()->GetVariant(cup, roundIndex);
                 reverse = CupRoundTable::GetInstance()->GetReverse(cup, roundIndex);
             }

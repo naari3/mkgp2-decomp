@@ -112,7 +112,7 @@ extern const int g_dnBressPhaseFrames[4][2] = {
 extern const float g_dnBressSmokeColor[3] = {
     1.0f, 0.3f, 0.3f
 };
-extern const float g_dnBressBreathColor[3] = {
+extern const Vec g_dnBressBreathColor = {
     1.0f, 1.0f, 1.0f
 };
 extern const float g_dnBressPlayerAreaRect[10] = {
@@ -328,7 +328,7 @@ void clDNBress::SpawnFire2() {
     freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.2f;
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
-    *(Vec *)freeSlot->c = *(const Vec *)g_dnBressBreathColor;
+    *(Vec *)freeSlot->c = g_dnBressBreathColor;
     float a = DEG_TO_RAD(180.0f) * g_randTable48[randIdx] - DEG_TO_RAD(90.0f);
     freeSlot->dvx = dir.x * LUTTrig_SinRad(a);
     freeSlot->dvz = dir.z * LUTTrig_CosRad(a);
@@ -389,7 +389,7 @@ void clDNBress::SpawnFire1() {
     freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.3f;
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
-    *(Vec *)freeSlot->c = *(const Vec *)g_dnBressBreathColor;
+    *(Vec *)freeSlot->c = g_dnBressBreathColor;
     freeSlot->dvx = dir.x * g_randTable48[randIdx];
     if (++randIdx >= 48) {
         randIdx = 0;

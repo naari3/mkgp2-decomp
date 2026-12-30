@@ -80,6 +80,7 @@ const int kItemSelectPalette[15][3] = { /* RGB triples */
     {0, 96, 255},
     {0, 96, 255},
 };
+/* Both tables hold unlock slots (kItemBaseIdTable's index), not item ids. */
 const int g_lastItemFallbackIds[3] = {6, 1, 0};
 extern const int g_itemGridIds[6][10] = {
     {6, 2, 1, 0, 11, 8, 10, 9, 13, 12},
