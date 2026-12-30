@@ -451,7 +451,8 @@ void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
 enum { ITEMSMOKE_TO_KART = 3, ITEMSMOKE_WITH_ITEM = 4 };
 
 /* Item smoke puff (FXMODEL_SMOKE_NORMAL_W) with a colour per item type
- * (self->variant = 0x65..0x67). Phase 1 pulses outward, 2 scatters and fades,
+ * (self->variant: ITEM_KINOKO_NO_KONA_HIT, ITEM_ENRAKU_HIT or
+ * ITEM_ONARA_HIT). Phase 1 pulses outward, 2 scatters and fades,
  * 3 is pulled into the kart's teresa joint (KARTJOINT_TERESA) and 4 homes
  * onto the tracked item at self->target. self->finished picks the next phase.
  * With self->flags[1] set, it also fades by distance from the camera. */
@@ -923,7 +924,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
 }
 
 /* Fireball of an explosion: FXMODEL_EXP_RED (variant 0, waits for its owner)
- * or 0x78 (variant 1, nudged towards the camera). */
+ * or FXMODEL_EXP_WHITE (variant 1, nudged towards the camera). */
 void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

@@ -66,11 +66,11 @@ static inline void CloseMouth(PakkunFlowerWork *w) {
     w->pace = 1.0f;
 }
 
-/* Per-frame tick of the pakkun flower item. On spawn it allocates its partner
- * object (ITEM_PAKKUN_FLOWER_HIT) and splits the two blade joints between
- * them. State 1 is held/flying, state 2 fades it out or tethers it back to
- * the kart. Each frame the partner follows the item's top joint, scaled by
- * the spin pace. */
+/* Per-frame tick of the pakkun flower item. On spawn it allocates its
+ * partner object (ITEM_PAKKUN_FLOWER_HIT) and splits the two blade joints
+ * between them. While ITEM_STATE_ACTIVE it is held or flying;
+ * ITEM_STATE_REACT fades it out or tethers it back to the kart. Each frame
+ * the partner follows the item's top joint, scaled by the spin pace. */
 void Item_Tick_PakkunFlower(ItemObject *self) {
     PakkunFlowerWork *w = &self->pakkunFlower;
     float m[4][4];

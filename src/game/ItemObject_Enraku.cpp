@@ -42,11 +42,11 @@ inline void EnrakuWork::KillSmoke() {
     DrawEffect_FinishAndClear(&eff);
 }
 
-/* Per-frame tick of the Enraku item. State 1 is held/flying, state 2
- * dispatches on how it left the flying state: most endings spawn its hit form
- * (ITEM_ENRAKU_HIT) and fade out, others tether it back to the kart or orbit
- * the hit kart. Its smoke cloud effect follows the item's "enraku_smoke"
- * joint. */
+/* Per-frame tick of the Enraku item. While ITEM_STATE_ACTIVE it is held or
+ * flying; ITEM_STATE_REACT goes by how it stopped flying: most endings
+ * spawn its hit form (ITEM_ENRAKU_HIT) and fade out, others tether it back
+ * to the kart or orbit the hit kart. Its smoke cloud effect follows the
+ * item's "enraku_smoke" joint. */
 void Item_Tick_Enraku(ItemObject *self) {
     EnrakuWork *w = (EnrakuWork *)(self->work);
     Vec jp;
@@ -109,10 +109,10 @@ void Item_Tick_Enraku(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
-/* Held and flying states of the Enraku item. Sub-state 1 holds it on the
- * kart's hand joint (KARTJOINT_HAND) with a smoke cloud until it is thrown,
- * sub-state 2 flies it forward with homing and a spin, and leaves the flying
- * state on a kart hit, a wall, a landing or a timeout. */
+/* The Enraku item held and flying. ITEM_STEP_HELD keeps it on the kart's
+ * hand joint (KARTJOINT_HAND) with a smoke cloud until it is thrown;
+ * ITEM_STEP_THROWN flies it forward, homing and spinning, until a kart hit,
+ * a wall, a landing or a timeout. */
 void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
     int hit;
     int landed;

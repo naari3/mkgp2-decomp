@@ -1403,10 +1403,11 @@ void KartFx_SideWaterPair_Update(DrawEffect *self)
     }
 }
 
-/* Side water splash (FXMODEL_SIDEWATER_IN or _OUT) on the kart root while the
- * linked item is in state 4. Its height follows a 5-key piecewise-linear
- * curve over the frame counter. The segment loop is unrolled by the compiler
- * and the curve is passed as an expression (regalloc_patterns 62). */
+/* Side water splash (FXMODEL_SIDEWATER_IN or _OUT) on the kart root while both
+ * wheels are in splashing water and the kart is not nearly still. Its height
+ * follows a 5-key piecewise-linear curve over the frame counter. The segment
+ * loop is unrolled by the compiler and the curve is passed as an expression
+ * (regalloc_patterns 62). */
 void KartFx_SideWater_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -1693,8 +1694,8 @@ void KartFx_Mud_Update(DrawEffect *self)
 }
 
 /* Grass thrown ahead (FXMODEL_GRASS_AHEAD) on the kart root, turned 180
- * degrees about Y. It fades in while the linked item is in state 6 and plays
- * faster with the item's speed. */
+ * degrees about Y. It fades in while a wheel is on grass and plays faster with
+ * the kart's speed. */
 void KartFx_GrassAhead_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -3245,7 +3246,7 @@ enum CreamStep { CREAM_START, CREAM_GROW, CREAM_STICK, CREAM_SLIDE };
  * and size around it). Each splats in after a random wait, stays, then
  * slides down and is gone below the screen, the big one stretching as it
  * goes. When the kart is struck again (ITEMFX_ITEM_STRUCK, after the first
- * 3 frames) the blots swell and fade at once (state 2). Hidden while the
+ * 3 frames) the blots swell and fade at once. Hidden while the
  * driver's effects are off. */
 void KartFx_Cream_Update(DrawEffect *self)
 {
@@ -3464,7 +3465,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
 }
 
 /* One curse wisp (FXMODEL_NOROI) rising from the kart, every 15 frames
- * while KartFxState::drawSpecial is set (KartVisual state 6). */
+ * while KartFxState::drawSpecial is set. */
 void KartFx_Curse_Update(DrawEffect *self) {
     Vec root, joint, displacement, currentRoot;
     switch (self->state) {
@@ -4359,8 +4360,8 @@ void Effect_RefreshBand_Update(DrawEffect *self)
 
 /* Drives the kyuusyuu (absorb) rings (ef_9syu_ring/_uzu/_wind.dat,
  * KyuusyuuFx_*) on the kart's teresa joint (KARTJOINT_TERESA) while the kart
- * has the magnet (ITEMFX_MAGNET), fading them in and out with a looping SE
- * 0x9F. */
+ * has the magnet (ITEMFX_MAGNET), fading them in and out with a looping
+ * SE_KYUUSYUU. */
 void KartFx_Kyuusyuu_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -4483,10 +4484,10 @@ void DrawEffect::SetPendingTireStrength(float value)
     }
 }
 
-/* Per-frame driver of the kart effect block at kart+0xCC. State 0 seeds the
- * previous root position; state 1 computes the local-space offset and
- * per-frame travel, gates the effects on distance/height, spawns the swing
- * effect and the dash lines and runs the five effect dispatch groups. */
+/* Runs a kart's effects (KartFxState). Notes where the kart was at first,
+ * then each frame finds how far it is from the camera and how far it has
+ * gone, spawns the swing effect and the dash lines and runs the five groups
+ * of effects, each only near enough to the camera. */
 void KartFx_Master_Update(DrawEffect *self)
 {
     float mtx[4][4];

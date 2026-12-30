@@ -43,8 +43,8 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
 void Item_Dossun_Drop(ItemObject *self, DossunWork *w);
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w);
 
-/* Per-frame tick of the Dossun (Thwomp) item. State 1 is held/flying, state 2
- * dispatches on the drop sub-state, sub-state 3 reels the item back to the
+/* Per-frame tick of the Dossun (Thwomp). While ITEM_STATE_ACTIVE it is held
+ * or flying; ITEM_STATE_REACT runs its reaction, or reels it back to the
  * kart's teresa joint (KARTJOINT_TERESA) before it is retired. */
 void Item_Tick_Dossun(ItemObject *self) {
     DossunWork *w = (DossunWork *)(self->work);

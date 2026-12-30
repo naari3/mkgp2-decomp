@@ -39,9 +39,10 @@ static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w);
 void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w);
 
-/* Per-frame tick of the Kuppa (Bowser) shell. State 1 is held/flying, state 2
- * dispatches on how it left the flying state: tether back to the kart, break
- * into a shell pile, or keep rolling while it fades out. */
+/* Per-frame tick of the Kuppa (Bowser) shell. While ITEM_STATE_ACTIVE it is
+ * held or flying; ITEM_STATE_REACT goes by how it stopped flying: tether
+ * back to the kart, break into a shell pile, or keep rolling while it fades
+ * out. */
 void Item_Tick_KuppaShell(ItemObject *self) {
     KuppaShellWork *w = (KuppaShellWork *)(self->work);
 
@@ -88,10 +89,10 @@ inline void KuppaShellWork::StopRollSE() {
     SoundMgr_EndSE(SE_KUPPA_SHELL_ROLL, seCh);
 }
 
-/* Held and flying states of the Kuppa (Bowser) shell. Sub-state 1 holds it in
- * the kart's hand until it is thrown, sub-state 2 rolls it forward, bouncing
- * off walls a few times and hopping along the ground, until a kart hit, a
- * wall stop, a fall or a timeout ends the flight. */
+/* The Kuppa (Bowser) shell held and flying. ITEM_STEP_HELD keeps it in the
+ * kart's hand until it is thrown; ITEM_STEP_THROWN rolls it forward,
+ * bouncing off walls a few times and hopping along the ground, until a kart
+ * hit, a wall stop, a fall or a timeout. */
 void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
     Vec n;
     int hit;

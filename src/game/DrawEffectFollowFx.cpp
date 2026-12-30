@@ -445,8 +445,8 @@ void DrawEffect::RefreshStandby_FollowItem(Vec position, float scale, float alph
     }
 }
 
-/* The Boss Galaga item's effect (Item_BossGaraga.cpp): keeps sound effect
- * 0xC2 playing at its position until it is finished. The item calls
+/* The Boss Galaga item's effect (Item_BossGaraga.cpp): keeps
+ * SE_BOSS_GARAGA playing at its position until it is finished. The item calls
  * DrawEffect::BossGaraga_FollowItem each frame: FXMODEL_TRACTORBEAM_UPDOWN held
  * at a frame of the phase while it is below 1, then FXMODEL_TRACTORBEAM_LOOP
  * playing, on the item's matrix. */

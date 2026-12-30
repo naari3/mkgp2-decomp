@@ -1430,7 +1430,7 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* One of the twelve parts of the character "pop" model (sprite 0x9A, joints
+/* One of the twelve parts of the character "pop" model (ITEMMODEL_AT_DEMO_CUT10, joints
  * g_charaPopJointNames) flying off: the other joints are hidden, the part
  * keeps its offset from the model origin and is flung outward with a spin for
  * 55 frames. */
@@ -1485,7 +1485,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
-/* Effect type 12: breaks the pop model into its twelve parts. */
+/* DRAWFX_CHARA_POP: breaks the pop model into its twelve parts. */
 void Effect_CharaPop_SpawnParts(DrawEffect *self) {
     for (int i = 0; i < 12; i++) {
         ItemObject *obj = ItemObject_AllocFromPool(Item_CharaPop_Part_Update);
@@ -1591,7 +1591,7 @@ const int g_fireMovieFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
-/* Effect_FireMovie_Update (0x800B08FC), effect type 14: plays the 68-frame
+/* Effect_FireMovie_Update (0x800B08FC), DRAWFX_FIRE_MOVIE: plays the 68-frame
  * fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two
  * frames ahead and releasing the previous one, then fades in a full-screen
  * overlay after frame 110 and tears both sprites down after frame 190. */
@@ -1688,7 +1688,7 @@ static void FadeToBlack(DrawEffect *self) {
     }
 }
 
-/* Effect types 15 and 16 (DRAWFX_FADE_TO_BLACK_A / _B): two identical fades. */
+/* DRAWFX_FADE_TO_BLACK_A and _B: two identical fades. */
 void Effect_FadeToBlackA_Update(DrawEffect *self) {
     FadeToBlack(self);
 }
