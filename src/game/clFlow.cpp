@@ -472,6 +472,7 @@ static inline void TickCaption() {
     }
 }
 
+/* Fades the button hint in or out and runs its two sprites. */
 static inline void TickHint() {
     if (g_flowHintFade > 0) {
         g_flowHintAlpha += 0.125;
@@ -621,6 +622,7 @@ static inline void DrawHintSprite(Sprite *&sprite) {
     }
 }
 
+/* The button hint at the bottom with its captions. */
 inline void clFlow::DrawHint() {
     if (g_flowHintAlpha > 0.0f) {
         DrawHintSprite(g_flowHintSpriteA);
@@ -678,6 +680,8 @@ void clFlow::Draw() {
     SpriteHandle_DrawAllLayersThunk1();
 }
 
+/* Makes the background of the game mode and the banner over it, or takes both
+ * away. Returns 0 when that is already so. */
 int SetupBgSprites(unsigned char enable) {
     if (g_flowBannerState >= FLOWBANNER_OPENING && enable == 1) {
         return 0;
@@ -864,6 +868,7 @@ int FlowCaption_SetValue(short value) {
     return 1;
 }
 
+/* Starts the closing animation of a caption that is waiting. */
 int FlowCaption_Exit(void) {
     if (g_flowCaptionSprite == 0) {
         return 0;
@@ -999,6 +1004,8 @@ int FlowTimer_UpdateDigits(void) {
     return 1;
 }
 
+/* Shows the coins a player has put in and the price of a credit; -1 takes the
+ * display away. */
 void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;
     if (player == -1 && g_flowCoinSprite == 0) return;

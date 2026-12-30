@@ -364,6 +364,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
     self->PlaceSlotUnturned();
 }
 
+/* Picks the puff's model and colour and a random size around its size class. */
 static inline void SmokePiece_Setup(DrawEffect *self) {
     switch (self->work.smoke.kind) {
     case SMOKE_WHITE:
@@ -479,6 +480,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     self->HideInFirstPerson();
 }
 
+/* Picks the drop's model by kind, with a random size and stretch. */
 static inline void HitSplash_Setup(DrawEffect *self) {
     switch (self->variant) {
     case HITSPLASH_OIL:

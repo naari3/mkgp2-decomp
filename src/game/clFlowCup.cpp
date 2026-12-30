@@ -356,6 +356,7 @@ inline void clFlowCup::TickBanner() {
     }
 }
 
+/* A second after the choice, closes the tile, the guide and the banner. */
 inline void clFlowCup::TickDecided() {
     if (timer == 60) {
         SetTileState(cursor, TILE_LEAVE);

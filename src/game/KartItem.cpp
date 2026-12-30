@@ -1504,6 +1504,7 @@ static float (*JointMatrix(HSD_JObj *jobj))[4] {
     return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
 
+/* The matrix of one of the kart's joints (KARTJOINT_*), 0 when it has none. */
 float (*KartDriver::GetJointByIdx(int idx))[4] {
     if (idx == KARTJOINT_TIRE_FL) {
         return JointMatrix(wheel[0]);

@@ -119,6 +119,8 @@ static inline void AddItems() {
     }
 }
 
+/* Sets up the demo's course and items with a fixed random seed, so that the
+ * recorded inputs give the same race every time. */
 DemoRace::DemoRace(int demo, int record) {
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
@@ -314,6 +316,9 @@ inline void DemoRace::CountTimeDown() {
     }
 }
 
+/* One frame of the demo race: steers the kart from the recorded inputs (or
+ * automatically once the race is over), updates the course and fades the
+ * picture at both ends. Returns 1 when the time is up. */
 unsigned char DemoRace::Tick() {
     if (done || time <= 0.0f) {
         done = 1;

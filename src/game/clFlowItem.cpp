@@ -311,6 +311,8 @@ static PlayerData *ChoicePlayerData() {
     return player;
 }
 
+/* Steps to the next row whose item no other choice holds and shows its icon,
+ * or the unknown tile while the item is still locked. */
 int RefillChoice::AdvanceRow() {
     do {
         ++row;
@@ -347,6 +349,7 @@ inline void RefillChoice::Draw() {
     }
 }
 
+/* Draws the visible sprites, then the texts on the cards. */
 inline void ItemGridState::DrawGrid() {
     int j;
 
@@ -714,6 +717,8 @@ void ItemGridState::Update() {
     SpriteHandle_RecomputeCull(handle);
 }
 
+/* Makes the panel, the three cards with their icon, name and description, and
+ * the cursor. The cards start out transparent. */
 void ItemGridState::InitSprites() {
     SpriteGroup_CreateOrInit(&groups[GRID_PLATE], &sItemGridGroup0Id, 0, 320.0f, 150.0f);
     SpriteGroup_CreateOrInit(&groups[GRID_NEW], &sItemGridGroup1Id, 0, 210.0f, 148.0f);

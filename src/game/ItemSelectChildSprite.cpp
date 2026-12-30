@@ -118,6 +118,7 @@ inline void ItemSelectChildSprite::TickFade() {
     }
 }
 
+/* Blinks the icon: dark up to frame 5 of each round, then normal. */
 inline void ItemSelectChildSprite::TickGlow() {
     if (phase != 0) {
         int value = timer->Value();

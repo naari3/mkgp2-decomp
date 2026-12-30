@@ -317,6 +317,7 @@ inline void clEFacePolyEffect::ClearIfFaded() {
     }
 }
 
+/* The booger: fades in, holds and goes at once. */
 inline void clEFacePolyEffect::UpdHanakuso() {
     switch (state) {
     case ITEMFACE_START:
@@ -336,6 +337,7 @@ inline void clEFacePolyEffect::UpdHanakuso() {
     }
 }
 
+/* The mask: rises over the face in 40 frames and stays for 600. */
 inline void clEFacePolyEffect::UpdKamen() {
     switch (state) {
     case KAMENFACE_START:
@@ -362,6 +364,7 @@ inline void clEFacePolyEffect::UpdKamen() {
     }
 }
 
+/* The pumpkin: fades in, holds and fades out fast. */
 inline void clEFacePolyEffect::UpdPump() {
     switch (state) {
     case ITEMFACE_START:
@@ -381,6 +384,7 @@ inline void clEFacePolyEffect::UpdPump() {
     }
 }
 
+/* The pie: fades in, holds and fades out slowly. */
 inline void clEFacePolyEffect::UpdPie() {
     switch (state) {
     case ITEMFACE_START:
@@ -917,6 +921,8 @@ typedef Vec FaceDrawVec;
 typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
 
+/* Puts the corners of the two face quads into the world: the plain quad for a
+ * character's face, otherwise the one for the photo's kind. */
 inline void clEFacePoly::BuildFaceQuads(FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase, FaceMtx *world) {
     FaceMtx *matrix;
     const FaceDrawVec *standard;

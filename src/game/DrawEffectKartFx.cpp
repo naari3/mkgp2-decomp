@@ -1122,6 +1122,7 @@ const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
 const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
 const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
 
+/* Colours the puff by the ground and starts it near the kart, at a random size. */
 static inline void Smoke_Setup(DrawEffect *self, Vec &kartPos) {
     self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
     switch (self->work.spray.ground) {
@@ -2150,6 +2151,8 @@ static inline void Shield_HideInFirstPerson(DrawEffect *&part, KartDriver *&kart
     }
 }
 
+/* Turns the arrows once around in half a second, then holds the shield or, if
+ * it is already ending, starts blocking. */
 static inline void Shield_Open(DrawEffect *self, int ending) {
     switch (self->step) {
     case DRAWEFFECT_STATE_SETUP:
@@ -2181,6 +2184,7 @@ static inline void Shield_Open(DrawEffect *self, int ending) {
     }
 }
 
+/* Picks the model of the shield and makes the parts its kind has. */
 static inline void Shield_Setup(DrawEffect *self) {
     if (self->variant == SHIELDFX_PLAIN)
         self->slot.BindResourceEx(FXMODEL_SIELD_CUP);

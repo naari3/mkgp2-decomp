@@ -678,6 +678,7 @@ struct TransitionEffect;
 class clItemBoxManager;
 class clDrawManager;
 
+/* Draws the marker and the trail that fades behind it. */
 inline void LandingGrid::DrawDigit(GridCell *cells) {
     GridCell *part = cells;
     markers[0]->SetScreenPos(part->x, cells->y);
@@ -754,6 +755,7 @@ static inline unsigned char HasPassed(GoalLine *goal, KartDriver *ro) {
     return goal->IsInFront(ro->GetKartRootMtx());
 }
 
+/* Whether the point is inside the rectangle, edges included. */
 inline unsigned char Rect::InRect(const XZ &p) const {
     if (p.x < minX) {
         return 0;

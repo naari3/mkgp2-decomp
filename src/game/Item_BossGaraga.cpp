@@ -273,6 +273,7 @@ enum GaragaCaptureSubStep {
     GARAGA_LET_GO = 3 /* winds the beam down and fades */
 };
 
+/* Keeps the effect in front of the body; it only runs while the model does. */
 static inline void PlaceMouth(ItemObject *self, ItemWorkCommon *work) {
     if (work->fx) {
         Mtx44 m;
