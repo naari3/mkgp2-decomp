@@ -31,8 +31,8 @@
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
-    short id0;
-    short id1;
+    short selected;
+    short normal;
     float x;
     float y;
 };
@@ -44,8 +44,8 @@ RoundPos g_roundTilePos[4] = {
     { RES_ROUND_4_SELECTED, RES_ROUND_4, 456.0f, 260.0f }
 };
 struct RoundResPair {
-    short a;
-    short b;
+    short thumb;
+    short map;
 };
 
 static RoundResPair s_roundRes[8][4] = {
@@ -182,14 +182,14 @@ clFlowRound::clFlowRound() {
     SetSyncTarget(FLOW_ROUND);
     PreloadResource(g_cupBannerRes[cup]);
     PreloadResource(g_cupBannerRes[cup] + 12);
-    PreloadResource(s_roundRes[cup][0].b);
-    PreloadResource(s_roundRes[cup][0].b + 6);
-    PreloadResource(s_roundRes[cup][0].a);
-    PreloadResource(s_roundRes[cup][0].a + 9);
-    PreloadResource(s_roundRes[cup][1].b);
-    PreloadResource(s_roundRes[cup][1].b + 6);
-    PreloadResource(s_roundRes[cup][1].a);
-    PreloadResource(s_roundRes[cup][1].a + 9);
+    PreloadResource(s_roundRes[cup][0].map);
+    PreloadResource(s_roundRes[cup][0].map + 6);
+    PreloadResource(s_roundRes[cup][0].thumb);
+    PreloadResource(s_roundRes[cup][0].thumb + 9);
+    PreloadResource(s_roundRes[cup][1].map);
+    PreloadResource(s_roundRes[cup][1].map + 6);
+    PreloadResource(s_roundRes[cup][1].thumb);
+    PreloadResource(s_roundRes[cup][1].thumb + 9);
     /* Original slip: cup is the course-select row, but kCupPanelResIds
      * goes by g_cupId - 1 (see cupPanel below), so this preloads another
      * cup's locked panel (original_bugs.md). */
@@ -662,19 +662,19 @@ void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     }
     switch (slot->variant) {
     case ROUNDLOOK_OPEN:
-        slot->spr->SetAnimParam(RES_ROUND_1_SELECTED, pos->id0);
-        slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->b);
+        slot->spr->SetAnimParam(RES_ROUND_1_SELECTED, pos->selected);
+        slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->map);
         break;
     case ROUNDLOOK_NEXT:
-        slot->spr->SetAnimParam(RES_ROUND_1, pos->id1);
-        slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->b);
+        slot->spr->SetAnimParam(RES_ROUND_1, pos->normal);
+        slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->map);
         break;
     case ROUNDLOOK_LOCKED:
-        slot->spr->SetAnimParam(RES_ROUND_1, pos->id1);
-        slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->b);
+        slot->spr->SetAnimParam(RES_ROUND_1, pos->normal);
+        slot->spr->SetAnimParam(RES_COURSE_MAPSEL_MR_1, res->map);
         break;
     }
-    slot->spr->SetAnimParam(RES_ROUND_THUMB_MR_1, res->a);
+    slot->spr->SetAnimParam(RES_ROUND_THUMB_MR_1, res->thumb);
     slot->spr->Preload();
     slot->spr->SetPos(pos->x, pos->y + dy);
     slot->spr->SetScale(scale, scale);

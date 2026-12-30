@@ -32,8 +32,8 @@ extern const short g_figureCupLabelIds[8] = {
 };
 
 struct CupName {
-    short id0;
-    short id1;
+    short level;
+    short name;
     float xJp;
     float xEn;
 };
@@ -163,8 +163,8 @@ clFlowCup::clFlowCup() {
     SpriteSystem_EnsureInit();
     PCBComm_PackAndTriggerCardSnapshot();
     SetSyncTarget(FLOW_CUP);
-    PreloadResource(g_cupNames[0].id0);
-    PreloadResource(g_cupNames[0].id1);
+    PreloadResource(g_cupNames[0].level);
+    PreloadResource(g_cupNames[0].name);
     PreloadResource(RES_CUPNAME_GLOW);
     PreloadResource(RES_TITLE_CUP_SELECT);
     PreloadResource(RES_CUPSEL_ICON_YI);
@@ -276,8 +276,8 @@ clFlowCup::~clFlowCup() {
     g_roundIndex = GetRound();
     MenuInput_Disable();
     FlowTimer_Set(-1.0f);
-    ReleaseResource(g_cupNames[0].id1);
-    ReleaseResource(g_cupNames[0].id0);
+    ReleaseResource(g_cupNames[0].name);
+    ReleaseResource(g_cupNames[0].level);
     delete arrowLeft;
     delete arrowRight;
     delete pageBack;
@@ -676,11 +676,11 @@ void clFlowCup::Draw() {
     if (state != STATE_PAGE_TURN && cursor % 2 == 0) {
         DrawSide();
     }
-    SprSlot_Create(g_cupNames[cursor].id0, 4, 0, 0, 0);
+    SprSlot_Create(g_cupNames[cursor].level, 4, 0, 0, 0);
     SprSlot_SetPos(425.0f, 338.0f);
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, markAlpha);
     SprSlot_Commit();
-    SprSlot_Create(g_cupNames[cursor].id1, 4, 0, 0, 0);
+    SprSlot_Create(g_cupNames[cursor].name, 4, 0, 0, 0);
     if (isEnglishVersion() == 0) {
         SprSlot_SetPos(g_cupNames[cursor].xJp, 338.0f);
     } else {
