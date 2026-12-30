@@ -115,11 +115,6 @@ static const ArrowLayout courseArrows[16] = {
         { 492.0f, 185.0f, -130.0f, 0.0f, 0.0f, 0.0f },
     };
 
-static inline void SetWhiteAlpha(ResCtrl *ctrl, float alpha) {
-    unsigned char bits = (unsigned char)(255.0f * alpha);
-    ctrl->SetColor(0xFFFFFF00u | bits);
-}
-
 inline void clFlowCourse::UpdatePreview(int track) {
     int cup = track / 2;
     *mapIdA = g_cupMapIds[cup][0];
@@ -538,7 +533,7 @@ int clFlowCourse::Update() {
             float alpha = (float)(timer - 50) / 10.0f;
             map->alpha = alpha;
             FadeFrames(alpha);
-            SetWhiteAlpha(&preview, alpha);
+            preview.SetWhiteAlpha(alpha);
         }
         if (timer == 60) {
             FlowTimer_Set(timeLeft);
@@ -686,7 +681,7 @@ int clFlowCourse::Update() {
         if (timer <= 5) {
             float alpha = 1.0f - (float)timer / 5.0f;
             map->alpha = alpha;
-            SetWhiteAlpha(&preview, alpha);
+            preview.SetWhiteAlpha(alpha);
             HideMark(this->reverseMark);
         }
         if (timer >= 30) {
@@ -984,7 +979,7 @@ void clFlowCourse::UpdateRemoteIcons(float &pageX) {
                 /* hidden once the pick is shown, and while the page scrolls (98, 99) */
                 if (state >= STATE_VS_SHOW_PICK) alpha = 0.0f;
                 if (selection / 8 != selected / 8) alpha = 0.0f;
-                SetWhiteAlpha(&(*slot)->ctrl, alpha);
+                (*slot)->ctrl.SetWhiteAlpha(alpha);
             }
         }
     }

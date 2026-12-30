@@ -170,12 +170,6 @@ inline void clFlowRound::SetTitle(int idx) {
     }
 }
 
-/* White at alpha t (0..1). */
-static inline void SetPanelAlpha(ResCtrl &panel, float t) {
-    unsigned char alpha = 255.0f * t;
-    panel.SetColor(0xFFFFFF00 | alpha);
-}
-
 clFlowRound::clFlowRound() {
     SpriteSystem_EnsureInit();
     short cup = g_cupRoundResRow[g_cupId];
@@ -450,11 +444,11 @@ int clFlowRound::Update() {
             t = 1.0f - (float)phaseTimer / 5.0f;
             SetSpriteAlpha(challengeMsg, t);
             SetSpriteAlpha(roundLine, t);
-            SetPanelAlpha(cupPanel, t);
+            cupPanel.SetWhiteAlpha(t);
         }
         if (phaseTimer >= 40) {
             t = 1.0f - (float)(phaseTimer - 40) / 5.0f;
-            SetPanelAlpha(modePanel, t);
+            modePanel.SetWhiteAlpha(t);
         }
         if (phaseTimer == 45) {
             guide->SetupAnim(SPR_ANI_TITLE_FONT_END, 1, 0);

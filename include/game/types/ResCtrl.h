@@ -59,6 +59,11 @@ struct ResCtrl {
         colors[2] = c;
         colors[3] = c;
     }
+    /* White at alpha 0..1. */
+    void SetWhiteAlpha(float alpha) {
+        unsigned char bits = (unsigned char)(255.0f * alpha);
+        SetColor(0xFFFFFF00 | bits);
+    }
     /* A plain quad over the whole screen, for fades. */
     void FillScreen() {
         mode = RESCTRL_TEV_COLOR;

@@ -1578,7 +1578,7 @@ static void RaceDrawLogo(float alpha) {
     h = kLogoSize[1];
     c.mode = RESCTRL_TEV_COLOR;
     c.SetSize(w, h);
-    c.SetColor(0xFFFFFF00 | (unsigned char)(255.0f * alpha));
+    c.SetWhiteAlpha(alpha);
     c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f);
     c.DrawOnce(6);
 }
