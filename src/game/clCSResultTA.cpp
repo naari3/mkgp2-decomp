@@ -270,10 +270,8 @@ void clCSResultTA::run() {
         break;
     }
     box->Tick();
-    if (goal != 0) {
-        if (goal->CanUpdate()) {
-            goal->run();
-        }
+    if (goal != 0 && goal->CanUpdate()) {
+        goal->run();
     }
     if (ghostMsg != 0) {
         ghostMsg->Draw();
@@ -284,10 +282,8 @@ void clCSResultTA::run() {
 /* The record box, the goal sign and the ghost message. */
 void clCSResultTA::Draw() {
     box->Draw();
-    if (goal != 0) {
-        if (goal->CanDraw()) {
-            goal->Draw();
-        }
+    if (goal != 0 && goal->CanDraw()) {
+        goal->Draw();
     }
     if (ghostMsg != 0) {
         ghostMsg->Render();

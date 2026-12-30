@@ -99,10 +99,8 @@ void DbgMenu_Update(void) {
             return;
         }
         unsigned int key = g_dbgMenuTop->ReadInput();
-        if (key != 0) {
-            if (g_dbgMenuTop->callback != 0) {
-                g_dbgMenuTop->callback(DBGMENU_MSG_KEY, g_dbgMenuTop->user, g_dbgMenuTop->cursor, 1, key);
-            }
+        if (key != 0 && g_dbgMenuTop->callback != 0) {
+            g_dbgMenuTop->callback(DBGMENU_MSG_KEY, g_dbgMenuTop->user, g_dbgMenuTop->cursor, 1, key);
         }
     }
     if (g_dbgMenuTop->callback != 0) {
@@ -310,10 +308,8 @@ void Menu::Draw(int x, int y, unsigned char dim) {
         for (i = 0; i < count; i++) {
             if (item != 0) {
                 if (i >= start && i < start + 9) {
-                    if (i == cursor) {
-                        if (g_dbgMenuBlinkTimer <= 15 || !dim) {
-                            DbgConsole_Printf(x + 1, top + i - start, ">");
-                        }
+                    if (i == cursor && (g_dbgMenuBlinkTimer <= 15 || !dim)) {
+                        DbgConsole_Printf(x + 1, top + i - start, ">");
                     }
                     DbgConsole_Printf(x + 2, top + i - start, item->name);
                 }

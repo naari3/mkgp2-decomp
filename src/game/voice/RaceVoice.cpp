@@ -3023,13 +3023,11 @@ int RaceVoice_SetSpeaker(KartDriver *kart, int bombTimer, unsigned char shielded
 /* Mutes the queue for the goal and queues the goal line (Z214, which passes
  * the mute). */
 void VoiceSystem_StartGoalFanfare(void) {
-    if (g_voiceSystemInitDone) {
-        if (!g_voiceQueueMuted) {
-            g_voiceQueueMuted = 1;
-            g_goalFanfareSubState = 1;
-            ResetVoiceQueue();
-            VoiceQueue_PushSimple(VOICE_LIVE_Z214, VOICE_PRIORITY_GOAL);
-        }
+    if (g_voiceSystemInitDone && !g_voiceQueueMuted) {
+        g_voiceQueueMuted = 1;
+        g_goalFanfareSubState = 1;
+        ResetVoiceQueue();
+        VoiceQueue_PushSimple(VOICE_LIVE_Z214, VOICE_PRIORITY_GOAL);
     }
 }
 
@@ -5342,10 +5340,8 @@ unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     float oz = s->z1 - pz;
     float t = sx * oz - sz * ox;
     float u = dx * oz - dz * ox;
-    if (WITHIN_SPAN(u, den)) {
-        if (WITHIN_SPAN(t, den)) {
-            return 1;
-        }
+    if (WITHIN_SPAN(u, den) && WITHIN_SPAN(t, den)) {
+        return 1;
     }
     return 0;
 }

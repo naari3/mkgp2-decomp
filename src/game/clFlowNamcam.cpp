@@ -287,11 +287,9 @@ int clFlowNamcam::Update() {
         labels[i]->AdvanceAnim(0.0165f);
     }
     frameCursor->AdvanceAnim(0.0165f);
-    if (slots[slot] != 0) {
-        if (slots[slot]->AdvanceAnim(0.0165f) == 0) {
-            slot = (slot + 1) % 2;
-            slots[slot]->SetAnimTime(0.0f);
-        }
+    if (slots[slot] != 0 && slots[slot]->AdvanceAnim(0.0165f) == 0) {
+        slot = (slot + 1) % 2;
+        slots[slot]->SetAnimTime(0.0f);
     }
     AdvanceSprite(frameA);
     AdvanceSprite(frameB);
@@ -379,15 +377,11 @@ int clFlowNamcam::Confirm() {
     }
     unsigned char confirmed = 0;
     player = GetInputManager()->GetPlayer(0);
-    if (countdownL != 0) {
-        if (countdownL->AdvanceAnim(0.0165f) == 0) {
-            confirmed = 1;
-        }
+    if (countdownL != 0 && countdownL->AdvanceAnim(0.0165f) == 0) {
+        confirmed = 1;
     }
-    if (namcam->ready != 0) {
-        if (player->GetPressed(INPUT_ITEM) != 0) {
-            confirmed = 1;
-        }
+    if (namcam->ready != 0 && player->GetPressed(INPUT_ITEM) != 0) {
+        confirmed = 1;
     }
     AdvanceSprite(countdownR);
     if (confirmed != 0) {

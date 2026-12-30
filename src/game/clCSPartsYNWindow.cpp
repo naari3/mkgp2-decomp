@@ -448,10 +448,8 @@ void clCSPartsYNWindow::Draw() {
 
 void clCSPartsYNWindow::Render() {
     prompts->Draw();
-    if (cd) {
-        if (cd->CanDraw()) {
-            cd->Draw();
-        }
+    if (cd && cd->CanDraw()) {
+        cd->Draw();
     }
 }
 

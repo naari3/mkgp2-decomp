@@ -235,10 +235,8 @@ void clAccoladeTask::Update() {
     if (stage == STAGE_DONE) {
         return;
     }
-    if (!soundStarted) {
-        if (SoundMgr_Play(sound)) {
-            soundStarted = 1;
-        }
+    if (!soundStarted && SoundMgr_Play(sound)) {
+        soundStarted = 1;
     }
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
     switch (stage) {

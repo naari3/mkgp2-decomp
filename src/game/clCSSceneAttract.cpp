@@ -1838,38 +1838,38 @@ inline void clCSPartsNamcam::Release() {
  * teSingleton<clItemBoxManager>::GetInstance(), so it would stay a call. */
 inline void clCSPartsExplain::Draw() {
     if (active && cam != 0) {
-    if (cam->Ready()) {
-        lobjs->ApplyForCObj();
-        cam->DebugFlush();
-        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        stage->RenderJObjTree(7);
-        for (int j = 0; j < 2; j++) {
-            if (jobjs[j] != 0) {
-                HSD_JObjClearFlagsAll(jobjs[j], JOBJ_HIDDEN);
-                objs[j]->effect->DispatchEffectRenderByState();
-                HSD_JObjDispAll(jobjs[j], 0, 7, 0);
-                objs[j]->effect->EndRenderOverride();
-                objs[j]->effect->SubmitRender();
-                HSD_JObjSetFlagsAll(jobjs[j], JOBJ_HIDDEN);
+        if (cam->Ready()) {
+            lobjs->ApplyForCObj();
+            cam->DebugFlush();
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
+            stage->RenderJObjTree(7);
+            for (int j = 0; j < 2; j++) {
+                if (jobjs[j] != 0) {
+                    HSD_JObjClearFlagsAll(jobjs[j], JOBJ_HIDDEN);
+                    objs[j]->effect->DispatchEffectRenderByState();
+                    HSD_JObjDispAll(jobjs[j], 0, 7, 0);
+                    objs[j]->effect->EndRenderOverride();
+                    objs[j]->effect->SubmitRender();
+                    HSD_JObjSetFlagsAll(jobjs[j], JOBJ_HIDDEN);
+                }
             }
+            scene->RenderJObjTree(7);
+            Scene_DrawItemsAndFlush();
+            if (t < 300.0f) {
+                SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance)->Draw();
+            }
+            if (t >= 600.0f) {
+                CoinRows_DrawTimed();
+            }
+            if (t >= 300.0f && t < 600.0f) {
+                marker->Draw();
+            }
+            cam->Render();
         }
-        scene->RenderJObjTree(7);
-        Scene_DrawItemsAndFlush();
-        if (t < 300.0f) {
-            SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance)->Draw();
+        cache->FlushAll();
+        if (alpha > 0.0f) {
+            DrawColoredQuad(0, 0, 0, (int)(255.0f * alpha), 0.0f, 0.0f, 640.0f, 480.0f);
         }
-        if (t >= 600.0f) {
-            CoinRows_DrawTimed();
-        }
-        if (t >= 300.0f && t < 600.0f) {
-            marker->Draw();
-        }
-        cam->Render();
-    }
-    cache->FlushAll();
-    if (alpha > 0.0f) {
-        DrawColoredQuad(0, 0, 0, (int)(255.0f * alpha), 0.0f, 0.0f, 640.0f, 480.0f);
-    }
     }
 }
 
@@ -2705,10 +2705,8 @@ inline void clCSPartsSales::Update() {
     if (state == STATE_DONE) {
         return;
     }
-    if (!bgmOn) {
-        if (clSound::playStream(BGM_DEMO)) {
-            bgmOn = 1;
-        }
+    if (!bgmOn && clSound::playStream(BGM_DEMO)) {
+        bgmOn = 1;
     }
     if (!active) {
         active = 1;
@@ -2745,21 +2743,21 @@ inline void clCSPartsSales::Update() {
         if (kDemoItemEvents[i].time < 0.0f) {
             break;
         }
-            if (t == kDemoItemEvents[i].time) {
-                if (kDemoItemEvents[i].set) {
-                    drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventSet(kDemoItemEvents[i].item, 1);
-                    effects[kDemoItemEvents[i].kart]->SetSecondaryItemVisual(kDemoItemEvents[i].item, 1);
-                    if (kDemoItemEvents[i].item == ITEM_BANANA) {
-                        drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 2.0f * GAME_PI / 30.0f;
-                    }
-                } else {
-                    drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventClear(kDemoItemEvents[i].item);
-                    effects[kDemoItemEvents[i].kart]->ClearItemVisual(kDemoItemEvents[i].item);
-                    if (kDemoItemEvents[i].item == ITEM_BANANA) {
-                        drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.0f;
-                    }
+        if (t == kDemoItemEvents[i].time) {
+            if (kDemoItemEvents[i].set) {
+                drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventSet(kDemoItemEvents[i].item, 1);
+                effects[kDemoItemEvents[i].kart]->SetSecondaryItemVisual(kDemoItemEvents[i].item, 1);
+                if (kDemoItemEvents[i].item == ITEM_BANANA) {
+                    drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 2.0f * GAME_PI / 30.0f;
+                }
+            } else {
+                drivers[kDemoItemEvents[i].kart]->itemBus->ApplyItemEventClear(kDemoItemEvents[i].item);
+                effects[kDemoItemEvents[i].kart]->ClearItemVisual(kDemoItemEvents[i].item);
+                if (kDemoItemEvents[i].item == ITEM_BANANA) {
+                    drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.0f;
                 }
             }
+        }
     }
     if (t == 1080.0f) {
         effects[2]->SuppressTireEffect();
@@ -3175,11 +3173,9 @@ static inline void DeleteCut(clACamera *&camera, LObjList *&lights, clNormal3D *
 
 /* Makes the sprite for a cut's text, where it has one. */
 static inline void LoadSprite(Sprite **sprites, int *spriteOn, int idx) {
-    if (sprites[idx] == 0) {
-        if (g_salesSpriteIds[idx] != -1) {
-            sprites[idx] = new Sprite(g_salesSpriteIds[idx]);
-            spriteOn[idx] = 1;
-        }
+    if (sprites[idx] == 0 && g_salesSpriteIds[idx] != -1) {
+        sprites[idx] = new Sprite(g_salesSpriteIds[idx]);
+        spriteOn[idx] = 1;
     }
 }
 
@@ -3722,12 +3718,10 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
  * state) fades out over 60 frames after frame 180. */
 void clCSPartsRogo2::Update() {
     SprSlot_ClearAll();
-    if (sprite != 0) {
-        if (!sprite->AdvanceAnim(0.0165f)) {
-            delete sprite;
-            sprite = 0;
-            done = 1;
-        }
+    if (sprite != 0 && !sprite->AdvanceAnim(0.0165f)) {
+        delete sprite;
+        sprite = 0;
+        done = 1;
     }
     timer++;
     switch (state) {
