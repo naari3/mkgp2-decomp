@@ -1317,6 +1317,23 @@ inline void clCGameKP::TickFogSound() {
     }
 }
 
+/* Bowser's flame hits the player: it burns like the fire ball and the shell is
+ * lost. */
+inline void clCGameKP::CheckFlame(const Vec &pos) {
+    unsigned char hitFlame = koopa->fireball->HitsPlayer(pos);
+    if (hitFlame) {
+        HitByFlame();
+        if (blackShell->IsFlying()) {
+            blackShell->EndFlight();
+        }
+        driver->itemBus->ApplyItemEventSet(ITEM_FIRE_BALL_M, 1);
+        visual->SetSecondaryItemVisual(ITEM_FIRE_BALL_M, 1);
+        audio->PlayVoice(CHARAVOICE_TROUBLE);
+        playerKart->AnimFireballHit();
+        hitT = 0.0f;
+    }
+}
+
 /* One frame of the Bowser challenge. Before the start the fog sound plays.
  * The kart stays in front of Bowser in one of five lanes: left and right on
  * the menu input hop it to the next lane, and an input pattern the command
@@ -1458,18 +1475,7 @@ int clCGameKP::Update() {
         MoveKart(stepMtx, pos);
 
         koopa->UpdateAnim();
-        unsigned char hitFlame = koopa->fireball->HitsPlayer(pos);
-        if (hitFlame) {
-            HitByFlame();
-            if (blackShell->IsFlying()) {
-                blackShell->EndFlight();
-            }
-            driver->itemBus->ApplyItemEventSet(ITEM_FIRE_BALL_M, 1);
-            visual->SetSecondaryItemVisual(ITEM_FIRE_BALL_M, 1);
-            audio->PlayVoice(CHARAVOICE_TROUBLE);
-            playerKart->AnimFireballHit();
-            hitT = 0.0f;
-        }
+        CheckFlame(pos);
         TickBurn();
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         visual->Tick(GetDisplayBufferIndex());
