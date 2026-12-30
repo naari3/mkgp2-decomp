@@ -105,6 +105,19 @@ static RaceParams kRaceParamsDemo[8][3][2] = {
     },
 };
 
+/* The three items of the roulette, or a fixed set. */
+static inline void AddItems() {
+    if (g_itemChoiceMode == 1) {
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1]);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2]);
+    } else {
+        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA);
+        g_itemSelects[0]->AddSlotItem(ITEM_TERESA);
+        g_itemSelects[0]->AddSlotItem(ITEM_BANANA);
+    }
+}
+
 DemoRace::DemoRace(int demo, int record) {
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
@@ -234,15 +247,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_itemSelects[0] = select;
     g_carObjects[0]->itemSelect = select;
     g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
-    if (g_itemChoiceMode == 1) {
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0]);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1]);
-        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2]);
-    } else {
-        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA);
-        g_itemSelects[0]->AddSlotItem(ITEM_TERESA);
-        g_itemSelects[0]->AddSlotItem(ITEM_BANANA);
-    }
+    AddItems();
     g_raceEnded = 0;
     g_finalRacePosition = 6;
     Race_ResetProgress();
