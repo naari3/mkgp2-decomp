@@ -1,9 +1,9 @@
 #ifndef GAME_TYPES_REVERSEMARK_H
 #define GAME_TYPES_REVERSEMARK_H
 
-/* The mark the time attack screens show on a reverse round (the ranking
- * panel, the "please" page and the result scene): a sprite that fades in
- * over 8 frames, or fades out and turns off. */
+/* The mark the course, round and time attack screens show for a reverse
+ * course: a sprite that fades in over 8 frames, or fades out and turns off. */
+#include "game/SpriteAnimIds.h"
 #include "game/sprite/Sprite.h"
 
 struct ReverseMark {
@@ -17,7 +17,7 @@ struct ReverseMark {
     int timer;
 
     ReverseMark() : on(0), fade(FADE_IN), timer(0) {
-        sprite = new Sprite(0x9E, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+        sprite = new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     ~ReverseMark() { delete sprite; }
     void FadeIn() {

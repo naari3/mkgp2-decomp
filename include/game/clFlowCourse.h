@@ -2,23 +2,10 @@
 #define GAME_CLFLOWCOURSE_H
 
 #include "game/FlowScene.h"
+#include "game/types/ReverseMark.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/clFlowProcess.h"
 #include "game/types/CourseBanner.h"
-
-/* The reverse mark that fades in while CANCEL is held (8 frames). */
-struct CoursePulse {
-    Sprite *sprite;
-    unsigned char active, fadingOut;
-    int timer;
-    CoursePulse();
-    ~CoursePulse() { delete sprite; }
-    /* flow_course.cpp */
-    inline void FadeIn();
-    inline void FadeOut();
-    inline void Update();
-    inline float GetAlpha();
-};
 
 struct CourseIcon {
     ResCtrl ctrl;
@@ -71,7 +58,7 @@ struct clFlowCourse : clFlowProcess {
     short *mapIdA, *mapIdB;
     ResCtrl preview;
     Sprite *leftFrame, *rightFrame;
-    CoursePulse *pulse;
+    ReverseMark *reverseMark;
     Sprite *prevArrow, *nextArrow;
     unsigned char prevArrowShown, nextArrowShown, pad142[2];
     CourseIcon *icons[4];
