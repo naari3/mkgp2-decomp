@@ -160,29 +160,29 @@ struct ResultFlakes {
     }
 };
 
-static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
-    if (e->on >= 0) {
+static inline void ResultStar_Draw(ResultFlakes *flakes, ResultStar *star) {
+    if (star->on >= 0) {
         for (int j = 0; j < 10; j++) {
-            if (e->subs[j].n >= 0) {
+            if (star->subs[j].n >= 0) {
                 float t;
-                float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
-                clCSModel *b = p->b;
-                b->SetScreenPos(e->subs[j].x, e->subs[j].y);
-                p->b->SetAlpha(t);
-                p->b->SetScale(ssc, ssc, ssc);
-                p->b->Draw();
+                float ssc = 0.035f * (t = 1.0f - (float)star->subs[j].n / 15.0f);
+                clCSModel *b = flakes->b;
+                b->SetScreenPos(star->subs[j].x, star->subs[j].y);
+                flakes->b->SetAlpha(t);
+                flakes->b->SetScale(ssc, ssc, ssc);
+                flakes->b->Draw();
             }
         }
-        float sc = 0.05f * e->scale;
-        p->a->SetScreenPos(e->x, e->y);
-        p->a->SetRotation(MTXDegToRad(e->rx), MTXDegToRad(e->ry), MTXDegToRad(e->rz));
-        p->a->SetScale(sc, sc, sc);
-        p->a->Draw();
+        float sc = 0.05f * star->scale;
+        flakes->a->SetScreenPos(star->x, star->y);
+        flakes->a->SetRotation(MTXDegToRad(star->rx), MTXDegToRad(star->ry), MTXDegToRad(star->rz));
+        flakes->a->SetScale(sc, sc, sc);
+        flakes->a->Draw();
     }
 }
 
-static inline void ResultFlakes_Draw(ResultFlakes *p) {
-    for (int i = 0; i < 3; i++) ResultStar_Draw(p, &p->e[i]);
+static inline void ResultFlakes_Draw(ResultFlakes *flakes) {
+    for (int i = 0; i < 3; i++) ResultStar_Draw(flakes, &flakes->e[i]);
 }
 
 class clRankLog;
@@ -193,12 +193,12 @@ static inline bool RSInput_Pressed(clMenuInput *in) {
     return in->command == 1;
 }
 
-static inline int RSDetail_Mode(ChoicePanel *d) {
-    return d->state < ChoicePanel::STATE_START_CONFIRM ? 2 : d->mode;
+static inline int RSDetail_Mode(ChoicePanel *panel) {
+    return panel->state < ChoicePanel::STATE_START_CONFIRM ? 2 : panel->mode;
 }
 
-static inline bool RSDetail_Accept(ChoicePanel *d) {
-    return RSDetail_Mode(d) == 0;
+static inline bool RSDetail_Accept(ChoicePanel *panel) {
+    return RSDetail_Mode(panel) == 0;
 }
 
 inline void clCSPartsGetTitle::SaveTitle() {
@@ -351,11 +351,11 @@ static inline void KartSet_Draw(ResultKartSet *k) {
 }
 
 struct ResultFade {
-    ResultFade(int h) {
+    ResultFade(int half_) {
         timer = 0;
         state = 0;
         step = 0;
-        half = h;
+        half = half_;
         a.centered = 1;
         a.x = 139.0f;
         a.y = 171.0f;

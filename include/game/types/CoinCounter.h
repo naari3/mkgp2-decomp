@@ -13,7 +13,7 @@ struct CoinCounter {
     int timer;
     unsigned char done; /* the window has finished its animation */
     FlowPanel *window;
-    CoinCounter(int s);
+    CoinCounter(int slot);
     ~CoinCounter();
     void Update();
     void Draw();

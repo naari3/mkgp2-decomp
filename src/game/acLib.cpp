@@ -50,7 +50,7 @@ int AmJvs_GetSwitches(unsigned char board, unsigned char **data, unsigned char *
 void AmCoin_UpdateChute(int id, unsigned char count, int counters, unsigned int pressed);
 MediaRequest *AmCoin_PopEvent(void);
 int AmSys_IsReady(void); /* amsys.c returns u32; acLib tests it signed (cmpwi) */
-int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
+int AmJvs_DecCoin(unsigned char port, unsigned char index, unsigned short len);
 
 extern MediaConfig g_mediaConfig;
 extern unsigned int g_coinHistory[8];

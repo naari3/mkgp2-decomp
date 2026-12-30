@@ -45,17 +45,17 @@ struct SlotIcon {
     int slot;
     unsigned char isMe;
     unsigned char locked;
-    SlotIcon(int s) : anim(0), state(1), slot(s), isMe(0), locked(0) {
-        if (s == GetMyCabinetIndex()) {
+    SlotIcon(int slot_) : anim(0), state(1), slot(slot_), isMe(0), locked(0) {
+        if (slot_ == GetMyCabinetIndex()) {
             isMe = 1;
         }
         anim = new SpriteAnimHandle(SPR_ANI_VSID_PLATE_STANDBY);
-        anim->SetAnimParamCached(RES_SLOT_LABEL_0, s + RES_SLOT_LABEL_0);
+        anim->SetAnimParamCached(RES_SLOT_LABEL_0, slot_ + RES_SLOT_LABEL_0);
         anim->sprite->SetLoop(1);
         if (isMe == 1) {
-            anim->SetAnimParamCached(RES_SLOT_FRAME_0, s + RES_SLOT_FRAME_SELF_0);
+            anim->SetAnimParamCached(RES_SLOT_FRAME_0, slot_ + RES_SLOT_FRAME_SELF_0);
         } else {
-            anim->SetAnimParamCached(RES_SLOT_FRAME_0, s + RES_SLOT_FRAME_0);
+            anim->SetAnimParamCached(RES_SLOT_FRAME_0, slot_ + RES_SLOT_FRAME_0);
         }
     }
     ~SlotIcon() {

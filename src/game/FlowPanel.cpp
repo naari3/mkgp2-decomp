@@ -50,7 +50,7 @@ enum FlowPanelPlace {
     PANEL_PLACE_COUNT = 10
 };
 static inline void PanelPlaceText(TextManager *t, const FlowPanelOffset &p) { t->SetPos(p.x,p.y); }
-static inline FlowPanelOffset PanelOffsetAt(float x,float y,const FlowPanelOffset &b) { FlowPanelOffset r; r.x=x+b.x; r.y=y+b.y; return r; }
+static inline FlowPanelOffset PanelOffsetAt(float x,float y,const FlowPanelOffset &base) { FlowPanelOffset r; r.x=x+base.x; r.y=y+base.y; return r; }
 
 static inline void PanelShowIcon(ResCtrl *r, const FlowPanelOffset &p) { r->Show(p.x,p.y); }
 

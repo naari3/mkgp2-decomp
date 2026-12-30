@@ -71,7 +71,7 @@ struct TaRun {
     int cc;
     int chara;
     int kart;
-    void Set(int k, int ch, int c, bool rev, bool lng, int cu, int t) { time = t; cup = cu; longRound = lng; reverse = rev; cc = c; chara = ch; kart = k; }
+    void Set(int kart_, int chara_, int cc_, bool reverse_, bool longRound_, int cup_, int time_) { time = time_; cup = cup_; longRound = longRound_; reverse = reverse_; cc = cc_; chara = chara_; kart = kart_; }
 };
 
 /* A player name as the name entry builds it (TaEntry::name). */

@@ -1157,8 +1157,8 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
 }
 
 typedef Vec AIVec;
-/* The nearest other kart of record (into record), with p as scratch. */
-static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
+/* The nearest other kart of record (into record), with scratch for the other kart's position. */
+static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *scratch) {
     float (*m)[4];
     ResetNearest(record);
     for (int j = 0; j < 8; ++j) {
@@ -1168,10 +1168,10 @@ static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
             float px = m[0][3];
             float py = m[1][3];
             float pz = m[2][3];
-            p->x = px;
-            p->y = py;
-            p->z = pz;
-            float d = PSVECSquareDistance(p, pos);
+            scratch->x = px;
+            scratch->y = py;
+            scratch->z = pz;
+            float d = PSVECSquareDistance(scratch, pos);
             if (d < record->nearestDistanceSq) {
                 record->nearestDistanceSq = d;
                 record->nearestKart = j;

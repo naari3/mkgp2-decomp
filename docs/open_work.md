@@ -127,6 +127,10 @@ Done on 12-30 from this list (lane 3, byte-identical): clMrrDisp2's
 of `clRsCard_Create` is in game/clRsCard.h; clYokome's doubled null test is
 the static release helper CupRoundTable.cpp has (`DestroyInstance`);
 `NameBuf::Get` reads `c[i + 1]` instead of a byte offset from `this`.
+Arguments named from their use (W7): `TaRun::Set` (kart, chara, cc,
+reverse, longRound, cup, time), the result scene helpers (`flakes`, `star`,
+`panel`, `half_`), `CoinCounter` and `SlotIcon` (`slot`), `PanelOffsetAt`
+(`base`), FindNearestKart's `scratch`, acLib's `AmJvs_DecCoin` (`index`).
 
 ## Blocked, with the reason
 

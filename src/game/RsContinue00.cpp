@@ -52,7 +52,7 @@ const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d0
 extern const int g_continueTimerStart = g_countdownFrames;
 }
 
-CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
+CoinCounter::CoinCounter(int slot_) : slot(slot_), timer(0), done(1), window(0) {
     window = new FlowPanel;
     window->showBg = 1;
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
