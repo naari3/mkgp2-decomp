@@ -862,7 +862,9 @@ inline void RIRival::PickAccel(float dist) {
     }
 }
 
-/* A banana for a player behind, something to throw at one ahead. */
+/* A banana for a player behind, something to throw at one ahead, by the odds
+ * in info. (One helper for both sets of odds reads them before the clock, the
+ * game after it.) */
 inline void RIRival::PickItem(float dist) {
     if (dist < -50.0f) {
         item = ITEM_BANANA;
@@ -1188,13 +1190,13 @@ inline void clCGameRB::ShowResult() {
 /* The first of the two over the goal ends the race. */
 inline void clCGameRB::CheckGoal() {
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        int mine = car->GetDriver()->lapsLeft;
-        int rival = this->rival->car->GetDriver()->lapsLeft;
-        if (mine <= 0) {
+        int ownLapsLeft = car->GetDriver()->lapsLeft;
+        int rivalLapsLeft = rival->car->GetDriver()->lapsLeft;
+        if (ownLapsLeft <= 0) {
             finished = 1;
             won = true;
             car->GetDriver()->ShowWinPose();
-        } else if (rival <= 0) {
+        } else if (rivalLapsLeft <= 0) {
             finished = 1;
             car->GetDriver()->ShowLosePose();
         } else {
@@ -1216,7 +1218,7 @@ int clCGameRB::Update() {
     } else {
         Challenge_RollPastGoal(car, 0.5f, goalCamera, scene);
     }
-    this->rival->Update();
+    rival->Update();
     clSound::updateListenerFromCourseCamera();
     participants->UpdateAll();
     lakitu->UpdateCountdown();
