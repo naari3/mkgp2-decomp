@@ -117,7 +117,10 @@ extern int g_reverseRoundFlag;
 extern int g_roundIndex;
 extern unsigned char g_roundItemChoices[3];
 extern int g_spawnedKartCount;
-extern int g_syncCupId;
+/* The entry picked on the course select screen (GetCourseSelectEntry: two
+ * to a cup, short and long), or the host's in versus; sent to the other
+ * cabinets as the slot's round. Not a cup id. -1 until a course is picked. */
+extern int g_courseSelection;
 
 /* teSingleton<clGame>::ms_instance; the class is defined further down. */
 extern "C++" { class clGame; }
@@ -134,9 +137,13 @@ extern unsigned char g_cardUse;
 extern int g_courseObjectLap;
 extern struct clCamera *g_courseScene3D;
 extern unsigned char g_lakituDropStarted;
-extern int g_battleRouletteCounter;
+/* The number the item roulette takes its slot from (ItemSelect::RollSlot,
+ * % 3). Each mode's frame sets it: Grand Prix to rand() % 100, the attract
+ * demo to the next value of its own sequence; in versus it only counts up
+ * here, so the linked cabinets draw the same slots. */
+extern int g_itemRouletteCounter;
 
-int BattleRoulette_TickAndGetCounter(void);
+int ItemRoulette_TickAndGetCounter(void);
 const char *DebugOverlay_GetCupLabel(int i);
 const char *DebugOverlay_GetDaytimeLabel(int i);
 const char *DebugOverlay_GetLongRoundLabel(int i);

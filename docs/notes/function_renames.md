@@ -5853,3 +5853,5 @@ Files:
 
 - `include/game/types/PaceKey.h` -> `include/game/types/ScaleCurve4.h` (type `PaceKey` -> `ScaleCurve4`)
 - 2026-12-30 lane 2: RaceVoice.cpp `RaceEntry::lapsLeft` (0x32) -> `lapsDone`, `MidRaceTrigger::lapsLeft` -> `lapsDone`, `g_voiceLeaderLapsLeft` -> `g_voiceLeaderLapsDone`: total minus KartDriver::lapsLeft is the laps finished (-1 before the start line), so g_goalTriggerCheckpoint (total - 1) is the final lap.
+
+- 2026-12-30 lane 1 (globals pass): `g_syncCupId` -> `g_courseSelection` (0x806CF12C): it holds the course select entry (cup * 2 + long), not a cup id. `g_battleRouletteCounter` -> `g_itemRouletteCounter` (0x806D12B8) and `BattleRoulette_TickAndGetCounter` -> `ItemRoulette_TickAndGetCounter` (0x8009BB00): the item roulette of every mode takes its slot from it; only versus counts it there.

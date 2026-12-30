@@ -394,7 +394,7 @@ void DebugOverlay_DumpPcbState(void)
 int SyncSlot_ApplyCourseChoice(void) {
     CourseSelectEntry *entry = GetCourseSelectEntry(PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value));
     SetCourseParams(entry->cup, entry->longRound, entry->variant, g_pcbHostSnapshots[0].choice.bytes.reverse);
-    g_syncCupId = PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value);
+    g_courseSelection = PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value);
     return 1;
 }
 
@@ -1426,7 +1426,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.status.vsBonus = g_backupData.options.vsBonus;
     slot->info.display.screen = GetDisplayBufferIndex();
     slot->info.display.character = (unsigned char)g_characterId;
-    slot->info.round.round = g_syncCupId;
+    slot->info.round.round = g_courseSelection;
     slot->info.round.reverse = (unsigned char)g_reverseRoundFlag;
     slot->info.classes.bytes.mode = g_pcbSlotMode;
     slot->info.classes.bytes.cc = g_ccClass;

@@ -3284,7 +3284,7 @@ sits in front of the first function's own constants is a dropped function.
     stands in front of the RaceData tables (its strings come before
     "DAYTIME");
   - `g_debugLongRoundLabels = { "SHORT", "LONG" }` and the other ten small
-    objects of .sdata 0x806CF100..0x806CF130 (g_cupId .. g_syncCupId) are
+    objects of .sdata 0x806CF100..0x806CF130 (g_cupId .. g_courseSelection) are
     defined right in front of g_debugDaytimeLabels;
   - the three marks the name check counts are a file-level
     `static const NameCode sNameMarks[4]` (8 constant bytes go to .sdata2 at

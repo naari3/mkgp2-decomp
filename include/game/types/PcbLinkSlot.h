@@ -39,7 +39,7 @@ typedef union PcbLinkHeader {
  * classes.half.frame crosses a byte: read it with PCB_SLOT_FRAME. */
 struct PcbLinkInfo {
     /* 0x04 */ struct { BITFIELDS2(unsigned char character:4 /* g_characterId */, unsigned char screen:4 /* display buffer index */) } display;
-    /* 0x05 */ struct { BITFIELDS2(unsigned char round:7 /* g_syncCupId */, unsigned char reverse:1 /* g_reverseRoundFlag */) } round;
+    /* 0x05 */ struct { BITFIELDS2(unsigned char round:7 /* g_courseSelection */, unsigned char reverse:1 /* g_reverseRoundFlag */) } round;
     /* 0x06 */ union {
         struct {
             BITFIELDS5(unsigned char mode:2, unsigned char cc:2 /* g_ccClass */, unsigned char allCleared:1, unsigned char kart:2 /* g_kartVariant, enum KartType */, unsigned char low:1)

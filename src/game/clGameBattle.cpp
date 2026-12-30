@@ -340,7 +340,7 @@ void VSMode_Init(void* self_)
     RaceSound_Create();
     SetResourceLoadingFlag(1);
     g_battleLoadDone = 1;
-    g_battleRouletteCounter = 0;
+    g_itemRouletteCounter = 0;
     Race_LoadCourseEffects();
     ProcessSystemTick("OK etc course effect file load!");
     PreloadEffectResources(FXSET_KART);

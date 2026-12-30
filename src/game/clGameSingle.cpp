@@ -266,7 +266,7 @@ clGameSingle::clGameSingle() {
     AutoDrivePath_Load();
     RaceSound_Create();
     SetResourceLoadingFlag(1);
-    g_battleRouletteCounter = 0;
+    g_itemRouletteCounter = 0;
     Race_LoadCourseEffects();
     ProcessSystemTick("OK etc course effect file load!");
     PreloadEffectResources(FXSET_KART);
@@ -462,7 +462,7 @@ int clGameSingle::Update() {
         overlay = 0;
     }
 
-    g_battleRouletteCounter = rand() % 100;
+    g_itemRouletteCounter = rand() % 100;
     if (g_currentSceneState == SYNC_RACE_EXIT) {
         if (RaceVoice_IsSilent()) {
             if (--g_sceneTransitionTimer <= 0) {

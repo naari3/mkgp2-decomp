@@ -341,7 +341,7 @@ clFlowCourse::clFlowCourse() {
     FlowGuide_Open(RES_TITLE_COURSE_SELECT);
     InitBGM();
     SetupBgSprites(1);
-    g_syncCupId = 0;
+    g_courseSelection = 0;
     InitRumbleController(1);
 }
 
@@ -358,7 +358,7 @@ clFlowCourse::~clFlowCourse() {
     MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     if (g_gameMode == GAMEMODE_VS) {
-        g_syncCupId = selected;
+        g_courseSelection = selected;
         g_cupId = FlowCourse_GetCup(selected / 2);
         SetReverseRoundFlag(reverse);
         g_roundIndex = selected % 2 + (!reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
@@ -642,7 +642,7 @@ int clFlowCourse::Update() {
             }
             ShowCupName();
             PlaySelectChangeSE();
-            g_syncCupId = selection;
+            g_courseSelection = selection;
         }
         CheckReverse();
         int next = nextFlow;
@@ -788,7 +788,7 @@ void clFlowCourse::TickDecision() {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         MenuInput_Disable();
         CourseSelectEntry *params = GetCourseSelectEntry(selection);
-        g_syncCupId = selection;
+        g_courseSelection = selection;
         SetCourseParams(params->cup, params->longRound, params->variant, reverse);
         g_roundIndex = selection % 2 + (!reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
         if (g_gameMode == GAMEMODE_TA) {
