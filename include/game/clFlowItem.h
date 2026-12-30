@@ -35,6 +35,9 @@ public:
     clFlowItem();
     virtual ~clFlowItem();
     virtual int Update();
+    void TickTimer();
+    void TickSprites(int &i);
+    void TickDone();
     virtual void Draw();
 }; /* size 0x34 */
 
