@@ -74,6 +74,9 @@ static float Lerp(float a, float b, float r) {
     return d * r + a;
 }
 
+/* The cup-cleared trophy: the trophy model of the cup's place in kCupOrder
+ * and which cups are cleared (rank 4, or 9 for the ura trophy, which needs
+ * ura unlocked and a round past ROUND_INDEX_LAST_NORMAL). */
 clCSPartsConquer::clCSPartsConquer() {
     state = STATE_DONE;
     t = 0.0f;

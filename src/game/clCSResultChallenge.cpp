@@ -146,6 +146,8 @@ static inline void ShowDigit(ResCtrl &digit, ResCtrl &flash, short v, float x) {
  * those places, expanded into Update by automatic inlining and dropped by
  * the linker. The names are ours. */
 
+/* The challenge result plate: the coin count in two digits and the score
+ * (record) in three, each digit twice, the second copy tinted. */
 inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     int i;
     DebugPrintf("Param : %d, Coin : %d\n", score, coins);

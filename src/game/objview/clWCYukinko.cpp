@@ -53,6 +53,8 @@ static const YukinkoPlacement sLongPositions[4] = {
 
 /* Particles in the particles array. */
 enum { YUKINKO_PARTICLES = 60 };
+/* The snowmen of the WC course: the model and placements of the short or
+ * long round in variant g_courseVariantIdx. */
 clWCYukinko::clWCYukinko() {
     int i;
     const YukinkoPlacement *positions;

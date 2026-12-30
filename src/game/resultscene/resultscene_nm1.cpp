@@ -97,6 +97,8 @@ void clCSSceneGetTitle::Draw() {
     }
 }
 
+/* The "new title" window: the title, rank and character from clRankLog,
+ * its name and the global title name as text, and the card sprites. */
 clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     this->mode = mode;
     state = STATE_OPEN;

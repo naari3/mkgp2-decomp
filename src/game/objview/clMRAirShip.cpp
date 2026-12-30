@@ -70,6 +70,8 @@ inline const Vec *AirShipPathState::CyclicPoint(int count, int index) {
     }
     return &points[index];
 }
+/* The MR airships: the model of the variant and the joints and path of
+ * each ship. */
 clMRAirShip::clMRAirShip() {
     DebugPrintf(" CreateMapEffect : clMRAirShip\n");
     object = 0;

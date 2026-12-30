@@ -599,3 +599,29 @@ tried and does not keep the object, so try it again only in a new form:
   own position and velocity, `FlyFreeFor`) in 30 item files: as a helper the
   two Vec copies for the call change places on the stack (20 or more lines
   everywhere, ten forms tried).
+
+### Lane 2's range (0x80140000-0x801D0000 and the card files), 12-30
+
+`inline_calls.py` (also `--own`) and `repeated_shapes.py [--across] 5` over
+the range: DrawSprite, Timers_Start, DK_TickRandomCall (mapeffect.cpp) and
+FindCloseChasers (RaceVoice.cpp) are calls now. Repeats kept as they are,
+because a helper changes the object:
+
+- clCSSceneAttract.cpp the logo draw of clCSPartsNintendo and clCSPartsNamco
+  (`Logo_Draw`): the three Vec initialisers and the two matrices take other
+  stack slots (13 to 26 lines, also with the matrices passed in).
+- RaceVoice.cpp: in RaceVoice_Update the call-state block after
+  VoiceEvent_PushRace, in RaceVoice_OnItemHitKart the calls once the named
+  target is hit, in RaceVoice_CheckGoalTrigger the Z166 call with three
+  endings. Each helper stays an out-of-line function (the caller is past the
+  inliner's size limit), 96 to 387 lines.
+- FlowCardCheck.cpp clFlowCCCharaItem::SetPageCharaGroup as a call of
+  SetCharaGroupForPlayer or SetCharaGroup: 75 and 87 lines in Select.
+- Not tried, each needs a different return or member set: Sprite.cpp the
+  layer collection of two draws (`return;` against `return 0;`), the two
+  clCSSceneAttract constructors' field resets, Sci2CardRW.cpp the start of
+  the two card face line builders, the paired arrow and timer runs in
+  clFlowChara.cpp and clCSSceneAccolade.cpp.
+
+Comments: the 19 functions of 40 lines or more without one (all
+constructors) have one now.

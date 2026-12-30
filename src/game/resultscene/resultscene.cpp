@@ -516,6 +516,8 @@ clCSSceneEnding::~clCSSceneEnding() {
     clSound::stopStreamIfPlaying(BGM_SYS_END);
 }
 
+/* The staff roll after cup: karts, slides and snow, the caption backdrop
+ * and the region's ending textures preloaded. */
 clStaffrollTask::clStaffrollTask(int cup) {
     SpriteHandle_ResetAll();
     region = Backup_GetRegion();

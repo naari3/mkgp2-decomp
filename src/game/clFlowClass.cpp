@@ -29,6 +29,8 @@ static float interpolate(float start, float end, int frame, float duration) {
     return step * frame + start;
 }
 
+/* The class select screen: the class sprites (positions differ in versus),
+ * 100cc selected, and the hint sprite outside versus. */
 clFlowClass::clFlowClass() {
     SetSyncTarget(FLOW_CLASS);
     SpriteSystem_EnsureInit();

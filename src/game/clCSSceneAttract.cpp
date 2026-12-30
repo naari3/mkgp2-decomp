@@ -3046,6 +3046,9 @@ static const int g_salesSpriteIds[48] = {
     SPR_JP_AT_ANIM_C27_TITLE,
 };
 
+/* The attract sales script: the script of the region (and card play),
+ * starting at page mode (-1 keeps the first); card tells whether a card
+ * reader is on. */
 clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     int i;
 
@@ -3926,6 +3929,8 @@ void clCSSceneAttract_DebugPrint(void) {
 void clCSSceneAttract::Destroy() {
     delete this;
 }
+/* The attract loop from its start: credits, rumble (off in REGION_ENG),
+ * the PCB commands reset and the attract sync target set. */
 clCSSceneAttract::clCSSceneAttract() {
     loopCount = 0;
     scene = 0;
