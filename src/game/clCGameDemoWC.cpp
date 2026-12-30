@@ -4,6 +4,7 @@
  * g_demoWCEventActions at g_demoWCEventFrames (DemoWCAction); INPUT_CANCEL
  * skips it. This unit also emits the weak copy of clACamera's destructor. */
 #include "game/DemoKartScene.h"
+#include "game/DemoSceneInline.h"
 #include "game/clJobRunner.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -77,16 +78,10 @@ int clCGameDemoWC::Update() {
     } else if (270.0f <= (time += 1.0f)) {
         return SCENE_CHALLENGE;
     }
-    normal->SetAnimFrame(time);
-    normal->Exec();
-    scene->SetFrame(time);
-    scene->Tick(-1.0f);
+    DemoScene_Seek(normal, scene, time);
     blossom->Update();
     Mtx_GetTranslation(&previous, matrix);
-    PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
-    HSD_JObj *joint = this->joint;
-    HSD_JObjSetupMatrix(joint);
-    PSMTXConcat(joint->mtx, matrix, matrix);
+    DemoScene_PlaceOnJoint(joint, matrix, 1.45f);
     Mtx_GetTranslation(&current, matrix);
     PSVECSubtract(&current, &previous, &delta);
     float distance = -1.0f * PSVECMag(&delta);

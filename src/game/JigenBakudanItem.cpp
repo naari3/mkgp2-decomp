@@ -566,8 +566,7 @@ void Item_JigenBakudan_OnImpact(ItemObject *self, ItemWorkCommon *work)
         if (self->mode == ITEM_REACT_TIMEOUT) self->velocity.y = 0.0f;
         if (work->target) {
             self->Stop();
-            work->target->GetRootPosition(&initialTranslation);
-            Vec3_Subtract_DestFirst(&work->anchor, &self->position, &initialTranslation);
+            Item_SetOffsetFromKart(self, work->target, work->anchor, initialTranslation);
             Vec3_Set(&work->vel, 0.0f, 2.0f, 0.0f);
             SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         }

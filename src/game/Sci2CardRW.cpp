@@ -1,11 +1,11 @@
 /*
- * The card reader flow, 0x80091FD4..0x80099958: the commands the card
- * pages start and poll (status, cancelling the wait for a card, taking in an
- * inserted card, reading, dispensing a new card, cleaning, eject, font
- * transfer), the write and print state machines, the save after a race, the
- * prints of the results and the name after it, and the text printed on the
- * card face (name, title, mileage, wins, ranks and records). All of it works
- * on one set of globals through the reader link Sci2Card.
+ * The card reader flow: the commands the card pages start and poll (status,
+ * cancelling the wait for a card, taking in an inserted card, reading,
+ * dispensing a new card, cleaning, eject, font transfer), the write and print
+ * state machines, the save after a race, the prints of the results and the
+ * name after it, and the text printed on the card face (name, title, mileage,
+ * wins, ranks and records). All of it works on one set of globals through the
+ * reader link Sci2Card.
  *
  * One file in the original: the callers carry whole copies of functions that
  * stand elsewhere in this range (Sci2Card_PrintCardFace_StartFlow, PollState,
@@ -87,7 +87,7 @@ static const unsigned int sCardFaceSpecialItems[12] = {
     0x36, ITEM_TARAI, ITEM_TARU, ITEM_GOROGOR_TAMAGO
 };
 
-/* .sdata 0x806CF0D0..0x806CF100: the card command settings, in this order. */
+/* The card command settings, in this order. */
 int g_cardCmdSubStep = CARDCMD_DONE;
 unsigned char g_cardFaceSkipHeader = 1;
 int g_cardRwSubState = CARDRWSUB_EJECTING;
@@ -100,9 +100,9 @@ int g_cardFaceMode = CARDFACE_FULL;
  * card of a renewal. */
 const char *g_cardFaceUsedMark[2] = { "使用済", "[used]" };
 int g_cardEjectRetriesLeft[2] = { 5, 0 };
-/* ItemGet card-face tables (.data 0x803FFDF0): before the first function, so
- * they precede the switch tables, and after the retry title, whose strings
- * come first in .sdata2. */
+/* ItemGet card-face tables: before the first function, so they precede the
+ * switch tables, and after the retry title, whose strings come first in
+ * .sdata2. */
 extern const char *g_cardFaceDigitGlyphs[10] = {
 "０", "１", "２", "３", "４", "５", "６", "７", "８", "９"
 };
@@ -112,8 +112,8 @@ static const char *sItemGetLinesJa[8] = {
 static const char *sItemGetLinesEn[8] = {
 "%s%s%s                   ", "%s%s%s Basic Item Get!   ", "%s%s%s Gold Item Get!    ", "%s%s%s Plus Item Get!    ", "%s%s%s SP Item Get!      ", "%s%s%s %s more left      ", "１１６ item complete     ", "%s%s%s triple item get   "
 };
-/* The card state the card units share: this unit's .sbss runs from
- * 0x806D1210 to 0x806D1258 in this order. */
+/* The card state the card units share: this unit's .sbss holds them in this
+ * order. */
 int g_cardJobResult;
 int g_cardUnpackStatus;
 int g_cardFaceLine;
@@ -1384,11 +1384,9 @@ unsigned char Sci2Card_PrintCardFace_PollState(void)
             Sci2Card_SetFailCode();
             return 1;
         }
-        if (card->IsCommandDone() == 1) {
-            if (CardFace_Advance() == 1) {
-                Command_Finish(CARDRW_OK);
-                return 1;
-            }
+        if (card->IsCommandDone() == 1 && CardFace_Advance() == 1) {
+            Command_Finish(CARDRW_OK);
+            return 1;
         }
     }
     return 0;

@@ -23,6 +23,7 @@
 #include "game/RaceClock.h"
 #include "game/types/RankSlot.h"
 #include "game/RoundResult.h"
+#include "game/KeepWithin.h"
 
 /* One course's coin time attack record. */
 struct CoinTimeEntry {
@@ -276,9 +277,7 @@ int CalcEarnedCoins(void) {
 
 /* Adds the challenge coins (none if negative) to the earned coins. */
 void AddChallengeCoins(void) {
-    if (g_challengeCoins < 0) {
-        g_challengeCoins = 0;
-    }
+    KeepAtLeast(g_challengeCoins, 0);
     int total = g_earnedCoins;
     total += g_challengeCoins;
     g_earnedCoins = total;

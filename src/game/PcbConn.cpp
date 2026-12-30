@@ -283,8 +283,7 @@ int TCPConn::PollSend()
 
 /* ---- TCPConnPoll: steps ---- */
 
-/* Wait for and consume a pending TCP acknowledgement,
- * 0x80086CCC..0x80086D6C. */
+/* Wait for and consume a pending TCP acknowledgement. */
 int TCPConn::TryReceiveAck()
 {
     if (sendPending == 0) {
@@ -378,20 +377,18 @@ unsigned char TCPConn::PollConnect()
         acConnect(socket, &address, sizeof(address));
         ++connectPhase;
     }
-    if (connectPhase == 1) {
-        if (acPollResponse(socket) == 1) {
-            int result = acReadResponse(socket);
-            if (result < 0) {
-                TCPConn_LogError(result, socket, "connect");
-                state = PCBCONN_CLOSE;
-                return 0;
-            }
-            acSetTimeOuts(socket, 80000, 80000, 80000);
-            state = PCBCONN_ACTIVE;
-            cycleEnabled = 0;
-            ResetTransfer();
-            return 1;
+    if (connectPhase == 1 && acPollResponse(socket) == 1) {
+        int result = acReadResponse(socket);
+        if (result < 0) {
+            TCPConn_LogError(result, socket, "connect");
+            state = PCBCONN_CLOSE;
+            return 0;
         }
+        acSetTimeOuts(socket, 80000, 80000, 80000);
+        state = PCBCONN_ACTIVE;
+        cycleEnabled = 0;
+        ResetTransfer();
+        return 1;
     }
     return 0;
 }

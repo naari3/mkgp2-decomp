@@ -6,7 +6,8 @@ Usage: python3 -I tools/helpers/wrap_long.py [--write] FILES
 Only lines over 120 columns are touched, and they are filled to 100. An `if (...) x;`
 on one line becomes two lines first. A break goes after a comma or after an
 operator at the outermost level that has one; the next line starts under the
-opening parenthesis. Rows of a data table (lines that start with a brace) stay.
+opening parenthesis. Rows of a data table stay (lines that start with a brace,
+lines of plain values, and everything between `= {` and `};`).
 Whitespace only.
 """
 import re
@@ -74,9 +75,13 @@ def main():
     total = 0
     for p in args:
         lines = open(p, encoding='latin-1').read().split('\n')
-        out, comment = [], False
+        out, comment, table = [], False, False
         for l in lines:
-            skip = comment or '/*' in l or '//' in l or l.lstrip()[:1] in ('{', '#', '"') or l.endswith('\\')
+            if re.match(r'\s*\};?', l):
+                table = False
+            elif re.search(r'=\s*\{\s*$', l):
+                table = True
+            skip = table or re.fullmatch(r'\s*([-+\w.]+,\s*)+[-+\w.]*', l) or comment or '/*' in l or '//' in l or l.lstrip()[:1] in ('{', '#', '"') or l.endswith('\\')
             comment = (comment or '/*' in l) and l.rfind('*/') <= l.rfind('/*') if '/*' in l or '*/' in l else comment
             new = wrap(l) if len(l) > LIMIT and not skip else [l]
             total += len(new) > 1

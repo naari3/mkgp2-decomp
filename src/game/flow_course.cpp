@@ -238,21 +238,8 @@ int FlowCourse_GetCup(int i) {
     }
 }
 
-/* The repeated sprite arguments are float literals: a named constant read
- * twice is merged before the arguments are ordered, a literal is not. */
-clFlowCourse::clFlowCourse() {
-    int cup;
-    int sel;
-    int i;
-    short(*mapIds)[2];
-    SpriteSystem_EnsureInit();
-    if (!PCBComm_PackAndTriggerCardSnapshot()) {
-        DebugPrintf("Send card error!!  - %s %d\n", "flow_course.cpp", 161);
-    }
-    for (i = 0; i < 9; i++) {
-        PreloadResource(g_courseRowLayouts[i].thumb);
-        PreloadResource(g_courseRowLayouts[i].thumb + 6);
-    }
+/* Loads the pictures the course select shows besides the thumbnails. */
+static inline void PreloadTextures() {
     PreloadResource(RES_ROUND_BANNER_YI);
     PreloadResource(RES_ROUND_BANNER_GLOW);
     PreloadResource(RES_CUPSEL_ICON_YI);
@@ -270,6 +257,38 @@ clFlowCourse::clFlowCourse() {
     PreloadResource(RES_VS_ID_ICON_GLOW);
     PreloadResource(RES_VS_WAIT_BAR);
     PreloadResource(RES_VS_WAIT_BAR_GLOW);
+}
+
+/* The cup map and the first course's name, transparent until the intro is over. */
+inline void clFlowCourse::CreateMap() {
+    map = new Sprite(SPR_TAB_CUPFIG, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
+    mapIdA = map->FindParam(RES_CUPSEL_ICON_YI);
+    mapIdB = map->FindParam(RES_CUPSEL_NAME_YI);
+    int cup;
+    int sel = selection;
+    cup = sel / 2;
+    short(*mapIds)[2] = g_cupMapIds;
+    *mapIdA = mapIds[cup][0];
+    *mapIdB = mapIds[cup][1];
+    preview.Clear();
+    preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), sel % 2);
+    preview.Show(265.0f, 388.0f, 1.0f);
+    preview.SetColor(0xFFFFFF00);
+}
+
+/* The repeated sprite arguments are float literals: a named constant read
+ * twice is merged before the arguments are ordered, a literal is not. */
+clFlowCourse::clFlowCourse() {
+    int i;
+    SpriteSystem_EnsureInit();
+    if (!PCBComm_PackAndTriggerCardSnapshot()) {
+        DebugPrintf("Send card error!!  - %s %d\n", "flow_course.cpp", 161);
+    }
+    for (i = 0; i < 9; i++) {
+        PreloadResource(g_courseRowLayouts[i].thumb);
+        PreloadResource(g_courseRowLayouts[i].thumb + 6);
+    }
+    PreloadTextures();
     if (g_gameMode == GAMEMODE_TA) {
         SetSyncTarget(FLOW_COURSE);
     } else {
@@ -299,18 +318,7 @@ clFlowCourse::clFlowCourse() {
     timeLeft = 20.0f;
     left->SetPos(320.0f, 213.0f);
     right->SetPos(960.0f, 213.0f);
-    map = new Sprite(SPR_TAB_CUPFIG, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
-    mapIdA = map->FindParam(RES_CUPSEL_ICON_YI);
-    mapIdB = map->FindParam(RES_CUPSEL_NAME_YI);
-    sel = selection;
-    cup = sel / 2;
-    mapIds = g_cupMapIds;
-    *mapIdA = mapIds[cup][0];
-    *mapIdB = mapIds[cup][1];
-    preview.Clear();
-    preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), sel % 2);
-    preview.Show(265.0f, 388.0f, 1.0f);
-    preview.SetColor(0xFFFFFF00);
+    CreateMap();
     leftFrame = new Sprite(SPR_TAB_COURSESEL_EBG_LINE, 1, 310.0f, 215.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     rightFrame = new Sprite(SPR_TAB_COURSESEL_HBG_LINE, 1, 960.0f, 215.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     reverseMark = new ReverseMark;
@@ -486,6 +494,59 @@ inline void clFlowCourse::MoveSelection() {
 }
 
 #include "game/clFlowCourseBanner.h"
+/* Holding cancel picks the reverse course and shows its mark. */
+inline void clFlowCourse::CheckReverse() {
+    if (GetInputManager()->GetPlayer(0)->GetHeld(INPUT_CANCEL)) {
+        reverse = 1;
+        ShowMark(this->reverseMark);
+    } else {
+        reverse = 0;
+        HideMark(this->reverseMark);
+    }
+}
+
+/* The picked row moves to the middle of the screen in 10 frames. */
+inline void clFlowCourse::MovePickToCenter() {
+    float t = (float)(timer - 20) / 10.0f;
+    float y =
+        g_courseRowLayouts[selected].y + t * (218.0f - g_courseRowLayouts[selected].y);
+    float x;
+    /* Original bug: the page test uses this cabinet's own selection,
+     * and `> 8` misses course 8, which is on the second page too
+     * (UpdateRemoteIcons tests `>= 8`; original_bugs.md). */
+    if (selection > 8) {
+        float from = g_courseRowLayouts[selected].x - 640.0f;
+        x = from + t * (320.0f - from);
+    } else {
+        x = g_courseRowLayouts[selected].x +
+            t * (320.0f - g_courseRowLayouts[selected].x);
+    }
+    slots[selected].sprite->SetPos(x, y);
+}
+
+/* Fades the frames, then lets the chosen row leave. */
+inline void clFlowCourse::TickDecided() {
+    if (timer <= 5 && leftFrame->alpha > 0.0f) {
+        float alpha = 1.0f - (float)timer / 5.0f;
+        FadeFrames(alpha);
+    }
+    if (timer > 42) {
+        SetRowState(selection, ROW_LEAVE);
+        SetupExitSprites();
+        exiting = 1;
+        advance = 1;
+        timer = 0;
+    }
+}
+
+/* Fades the map and the preview. */
+inline void clFlowCourse::FadeOut() {
+    float alpha = 1.0f - (float)timer / 5.0f;
+    map->alpha = alpha;
+    preview.SetWhiteAlpha(alpha);
+    HideMark(this->reverseMark);
+}
+
 /* One frame of the course select (16 courses on two pages of 8, only the
  * first page while firstHalfOnly): STATE_INTRO brings the rows in;
  * STATE_SELECT moves the choice with the wheel (the page scrolls between the
@@ -579,13 +640,7 @@ int clFlowCourse::Update() {
             PlaySelectChangeSE();
             g_syncCupId = selection;
         }
-        if (GetInputManager()->GetPlayer(0)->GetHeld(INPUT_CANCEL)) {
-            reverse = 1;
-            ShowMark(this->reverseMark);
-        } else {
-            reverse = 0;
-            HideMark(this->reverseMark);
-        }
+        CheckReverse();
         int next = nextFlow;
         switch (next) {
         case -1: {
@@ -640,21 +695,7 @@ int clFlowCourse::Update() {
             break;
         }
         if (timer <= 30) {
-            float t = (float)(timer - 20) / 10.0f;
-            float y =
-                g_courseRowLayouts[selected].y + t * (218.0f - g_courseRowLayouts[selected].y);
-            float x;
-            /* Original bug: the page test uses this cabinet's own selection,
-             * and `> 8` misses course 8, which is on the second page too
-             * (UpdateRemoteIcons tests `>= 8`; original_bugs.md). */
-            if (selection > 8) {
-                float from = g_courseRowLayouts[selected].x - 640.0f;
-                x = from + t * (320.0f - from);
-            } else {
-                x = g_courseRowLayouts[selected].x +
-                    t * (320.0f - g_courseRowLayouts[selected].x);
-            }
-            slots[selected].sprite->SetPos(x, y);
+            MovePickToCenter();
         }
         if (timer == 30) {
             centerSelected = 1;
@@ -668,24 +709,11 @@ int clFlowCourse::Update() {
         }
         break;
     case STATE_DECIDED:
-        if (timer <= 5 && leftFrame->alpha > 0.0f) {
-            float alpha = 1.0f - (float)timer / 5.0f;
-            FadeFrames(alpha);
-        }
-        if (timer > 42) {
-            SetRowState(selection, ROW_LEAVE);
-            SetupExitSprites();
-            exiting = 1;
-            advance = 1;
-            timer = 0;
-        }
+        TickDecided();
         break;
     case STATE_EXIT:
         if (timer <= 5) {
-            float alpha = 1.0f - (float)timer / 5.0f;
-            map->alpha = alpha;
-            preview.SetWhiteAlpha(alpha);
-            HideMark(this->reverseMark);
+            FadeOut();
         }
         if (timer >= 30) {
             StopRumble();

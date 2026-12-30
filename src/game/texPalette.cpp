@@ -1,8 +1,8 @@
 /*
- * texPalette.cpp (the name is in the version check's OSPanic): the game's
- * copy of the Dolphin SDK texture palette loader, 0x8008E3E0..0x8008E9A0.
- * Palettes are read through the game's DVD loader, optionally compressed,
- * into the heap g_texPaletteHeap names.
+ * texPalette.cpp (the name is in the version check's OSPanic): the game's copy
+ * of the Dolphin SDK texture palette loader. Palettes are read through the
+ * game's DVD loader, optionally compressed, into the heap g_texPaletteHeap
+ * names.
  */
 #include "game/types/le.h"
 #include "dolphin/dvd.h"

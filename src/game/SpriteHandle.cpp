@@ -1001,6 +1001,24 @@ void SpriteHandle_DrawLayer(int type) {
     }
 }
 
+/* Loads the second texture and its colour table. */
+inline void SpriteHandle::LoadSecondTexture() {
+    if (tlut2 != 0) {
+        GXLoadTlut(tlut2, GX_TLUT1);
+    }
+}
+
+/* Loads the texture unless it is the one loaded last. */
+inline void SpriteHandle::LoadFirstTexture() {
+    if (texObj != g_spriteCachedTexObj) {
+        if (tlut != 0) {
+            GXLoadTlut(tlut, GX_TLUT0);
+        }
+        GXLoadTexObj(texObj, GX_TEXMAP0);
+        g_spriteCachedTexObj = texObj;
+    }
+}
+
 /* Draws the sprite as a textured (or plain colour, RESCTRL_TEV_COLOR) quad with its
  * corner colours, flip and blend mode, setting only the GX state that
  * changed since the last one. */
@@ -1125,22 +1143,14 @@ void SpriteHandle::DrawDefault() {
         }
     }
     if (useTex) {
-        if (texObj != g_spriteCachedTexObj) {
-            if (tlut != 0) {
-                GXLoadTlut(tlut, GX_TLUT0);
-            }
-            GXLoadTexObj(texObj, GX_TEXMAP0);
-            g_spriteCachedTexObj = texObj;
-        }
+        LoadFirstTexture();
         if (tevChanged || modeChanged) {
             GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
             GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
         }
     }
     if (useTex2) {
-        if (tlut2 != 0) {
-            GXLoadTlut(tlut2, GX_TLUT1);
-        }
+        LoadSecondTexture();
         GXLoadTexObj(texObj2, GX_TEXMAP1);
         g_spriteCachedTexObj2 = texObj2;
         GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);

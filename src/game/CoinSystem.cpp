@@ -1,5 +1,4 @@
-/* 0x80138CE4..0x8013AB74: the course coins (g_coinRows): set-up, respawning,
- * pickup and drawing.
+/* The course coins (g_coinRows): set-up, respawning, pickup and drawing.
  *
  * Its own unit, not part of Cull_SphereInFrustum.cpp before it: the target
  * has two separate 0.0f pool entries (the one at 0x806D73E0 used only before
@@ -58,7 +57,7 @@ int g_coinSparkYIdx;
 unsigned char g_coinChallengeBonusPending[8];
 int g_coinsCollectedBySlot[4];
 
-/* This unit's .rodata, 0x8035C240..0x8035C678. */
+/* This unit's .rodata. */
 
 /* Defined below. */
 static void ReturnToRow(Coin *coin);

@@ -547,6 +547,18 @@ inline void KartDriver::HideHead(HSD_JObj *head)
     }
 }
 
+/* Peach's ponytail is a model of its own on the head. */
+inline void KartDriver::FindPonytail() {
+    if (chara == CHARA_PEACH) {
+        ponytailJoint = driver->ResolveJointByName("chara_peach_pony_null_joint");
+        ponytail = new clNormal3D("peach_pony.dat", 0);
+        ponytail->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
+    } else {
+        ponytailJoint = 0;
+        ponytail = 0;
+    }
+}
+
 /* The joints and extras only some characters have (suspension, propeller,
  * wing, bar, ponytail), and the resting heights of engine and body. */
 inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
@@ -582,14 +594,7 @@ inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
     } else
         barJoint = 0;
     bouncePhase = 0.0f;
-    if (chara == CHARA_PEACH) {
-        ponytailJoint = driver->ResolveJointByName("chara_peach_pony_null_joint");
-        ponytail = new clNormal3D("peach_pony.dat", 0);
-        ponytail->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
-    } else {
-        ponytailJoint = 0;
-        ponytail = 0;
-    }
+    FindPonytail();
     HideHead(headHappyJoint);
     ShowHead(headNormalJoint);
     HideHead(headSadJoint);
@@ -1504,6 +1509,7 @@ static float (*JointMatrix(HSD_JObj *jobj))[4] {
     return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
 
+/* The matrix of one of the kart's joints (KARTJOINT_*), 0 when it has none. */
 float (*KartDriver::GetJointByIdx(int idx))[4] {
     if (idx == KARTJOINT_TIRE_FL) {
         return JointMatrix(wheel[0]);

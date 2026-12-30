@@ -8,6 +8,7 @@
 #include "game/types/clCamera.h"
 #include "game/PathManager.h"
 #include "game/GameIds.h"
+#include "game/KeepWithin.h"
 
 clEFace3D::~clEFace3D() { delete model; }
 
@@ -228,9 +229,7 @@ void clEnemyFace::Draw() {
 }
 
 void clEnemyFace::Start(int delay) {
-    if (state < 2) {
-        state = 2;
-    }
+    KeepAtLeast(state, 2);
 }
 
 /* Queues a face reaction (the item hit) for another cabinet's kart; up to four a frame. */

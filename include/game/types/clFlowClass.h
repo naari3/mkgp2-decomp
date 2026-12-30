@@ -12,11 +12,15 @@
 #include "game/sprite/Sprite.h"
 #include "game/types/clFlowProcess.h"
 
+class clInputInterface;
+
 class clFlowClass : public clFlowProcess {
 public:
     clFlowClass();
     virtual ~clFlowClass();
     virtual int Update();
+    void SwitchModeOnCancel(clInputInterface *player);
+    void PlaceArrows();
     virtual void Draw();
     int TickConfirm();
 

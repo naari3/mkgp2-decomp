@@ -1,5 +1,4 @@
-/* PathManager: the path manager of a race (cursor at 0, eight participants),
- * 0x8003B314..0x8003D2FC. */
+/* PathManager: the path manager of a race (cursor at 0, eight participants). */
 #include "game/types/RaceContextSlot.h"
 #include "game/PathManager.h"
 #include "game/types/clCarObject.h"
@@ -14,7 +13,7 @@
 #include "game/MathInline.h"
 #include "MSL_C/arith.h"
 
-/* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
+/* Set by SceneFlow while the attract demo runs. */
 unsigned char g_playDemoActive;
 
 static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int to) {

@@ -55,6 +55,8 @@ struct DemoRace {
     ~DemoRace();
     unsigned char Tick();
     void CountTimeDown();
+    void CreateLakitu();
+    void CreateItemSelect();
     void CheckLap();
     void Draw();
 };

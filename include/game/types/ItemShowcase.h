@@ -16,6 +16,7 @@ struct ItemShowcase {
     TripleHolder *triple; /* ITEM_BANANA_TRAIN shows a triple holder, ITEM_PUMP a pair */
     PairHolder *pair;
     ItemShowcase(int t);
+    void CreateModel();
     ~ItemShowcase();
     void Draw();
     bool Update();

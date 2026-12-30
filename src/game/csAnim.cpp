@@ -1,6 +1,5 @@
 /*
  * clCSAnim (csAnim.cpp): keyframed sprite animation node list.
- * .text 0x8013AB74..0x8013BA90
  *
  * Built with -inline deferred,auto: the functions are generated from the last
  * to the first, so the source runs against the addresses.
@@ -17,8 +16,7 @@
 #include "game/ColorPack.h"
 #include "game/Lerp.h"
 
-/* .sdata2 0x806D7480..0x806D74A0: each flag word enters the pool at the first
- * function that uses it. */
+/* Each flag word enters the pool at the first function that uses it. */
 static const int kCSAnimFlagPlaying = 1;
 static const int kCSAnimFlagDone = 4;
 

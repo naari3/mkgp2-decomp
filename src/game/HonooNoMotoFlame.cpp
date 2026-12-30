@@ -1,4 +1,4 @@
-/* Item_Tick_HonooNoMotoFlame (0x800F38F8): the flame of the fire breath
+/* Item_Tick_HonooNoMotoFlame: the flame of the fire breath
  * (ITEM_HONOO_NO_MOTO_HIT, spawned by ISESlot::FrameUpdate). */
 #include "game/types/ItemObject.h"
 #include "game/GameIds.h"

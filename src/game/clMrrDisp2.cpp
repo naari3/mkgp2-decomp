@@ -26,6 +26,7 @@
 
 #include "game/ResourceTable.h"
 #include "game/SafeDelete.h"
+#include "game/KeepWithin.h"
 #include <dolphin/gx/GXEnum.h>
 extern "C" {
 extern const Vec2 g_itemPanelFacePartOffsets[6];
@@ -779,7 +780,5 @@ void clMrrDisp2::Draw() {
 }
 
 void clMrrDisp2::Start(int) {
-    if (state < STATE_SLIDE_OUT) {
-        state = STATE_SLIDE_OUT;
-    }
+    KeepAtLeast(state, STATE_SLIDE_OUT);
 }

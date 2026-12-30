@@ -1,8 +1,7 @@
-/* 0x8002BCA0..0x8002CD7C: FlowDispatcher, the scene loop. It runs a flow
- * table (FlowEntry rows: a scene's constructor and name), calls the current
- * scene's Update and Draw each frame and moves to the row Update returns
- * (TransitionTo); DrawDebugOverlay is the debug build's scene and timing
- * overlay. */
+/* FlowDispatcher, the scene loop. It runs a flow table (FlowEntry rows: a
+ * scene's constructor and name), calls the current scene's Update and Draw
+ * each frame and moves to the row Update returns (TransitionTo);
+ * DrawDebugOverlay is the debug build's scene and timing overlay. */
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/TCPConn.h"
@@ -37,11 +36,11 @@
 
 extern const char g_emptyLabel[4];
 
-/* .rodata 0x802E89A0..0x802E8F38: the shared speed curve table, the build
- * stamp, the label the constructor prints, then the string literals of the
- * functions. The label is a named object: the constructor loads it by its
- * own address, not through the section base the literals use, and it lies
- * ahead of the literals of functions generated before the constructor. */
+/* The shared speed curve table, the build stamp, the label the constructor
+ * prints, then the string literals of the functions. The label is a named
+ * object: the constructor loads it by its own address, not through the section
+ * base the literals use, and it lies ahead of the literals of functions
+ * generated before the constructor. */
 extern const char *const g_buildStampLabel;
 const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";
 extern const char g_emptyLabel[] = "";
@@ -81,8 +80,8 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
 }
 
 /* ~ScopedTimer stays inline (inlined in FlowDispatcher::MainLoop); MainLoop's
- * cleanup actions reference it, so its one out-of-line copy (0x8002CCD8) is
- * emitted after this function. */
+ * cleanup actions reference it, so its one out-of-line copy is emitted after
+ * this function. */
 FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {
         g_flowDispatcher = new FlowDispatcher(table, start);
@@ -331,10 +330,8 @@ void FlowDispatcher::DrawDebugOverlay() {
  * starts flow entry index, the next entry with a scene, or the debug menu
  * (enum FlowJump), printing the heap use around its construction. */
 void FlowDispatcher::TransitionTo(int index) {
-    if (currentIndex != FLOWJUMP_MENU) {
-        if (current) {
-            delete current;
-        }
+    if (currentIndex != FLOWJUMP_MENU && current) {
+        delete current;
     }
     SpriteHandlePool_GC();
     SpriteHandle_ResetAll();

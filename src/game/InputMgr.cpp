@@ -1,6 +1,6 @@
-/* The input manager (types/InputManager.h), 0x80039020..0x80039154: the one
- * g_inputManager, which reads the cabinet inputs (clInputJAMMA) each frame and
- * hands out the player's clInputInterface. */
+/* The input manager (types/InputManager.h): the one g_inputManager, which
+ * reads the cabinet inputs (clInputJAMMA) each frame and hands out the
+ * player's clInputInterface. */
 #include "game/InputMgr.h"
 #include "game/types/operator_new.h"
 #include "game/types/InputManager.h"

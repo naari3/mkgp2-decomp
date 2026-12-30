@@ -1,5 +1,5 @@
-/* clDrawManager: the singleton that collects draw callbacks into depth
- * buckets and runs them back to front. 0x80079B24..0x8007ADC0. */
+/* clDrawManager: the singleton that collects draw callbacks into depth buckets
+ * and runs them back to front. */
 #include "game/clDrawManager.h"
 #include "game/types/clCamera.h"
 

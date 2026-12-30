@@ -15,6 +15,7 @@ struct clCGameKP : clCGame {
     void HitByFlame();
     void TickBurn();
     void CountTimeDown();
+    void CheckFlame(const Vec &pos);
     void Hop();
     void ShowResult();
     void LandKart(float tireStrength);

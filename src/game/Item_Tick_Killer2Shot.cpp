@@ -106,8 +106,7 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *work) {
     } else {
         Vec kartPos;
         Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
-        work->target->GetRootPosition(&kartPos);
-        Vec3_Add_DestFirst(&self->position, &kartPos, &work->vel);
+        Item_StayBesideKart(self, work->target, work->vel, kartPos);
     }
 }
 

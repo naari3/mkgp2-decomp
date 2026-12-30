@@ -1,6 +1,6 @@
-/* Orthographic HSD camera wrapper and its ref-counted singleton
- * (0x8013BA90..0x8013BE98). HSD_CObjSetFrustum takes (cobj, top, bottom,
- * left, right) like HSD_CObjSetOrtho. */
+/* Orthographic HSD camera wrapper and its ref-counted singleton.
+ * HSD_CObjSetFrustum takes (cobj, top, bottom, left, right) like
+ * HSD_CObjSetOrtho. */
 #include "game/DegToRad.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/HSD_Obj.h"
@@ -11,7 +11,7 @@
 #include "game/types/operator_new.h"
 #include "game/HsdRefInline.h"
 
-/* The camera description (this unit's .data, 0x8048E4E8..0x8048E548). */
+/* The camera description (this unit's .data). */
 extern "C" {
 HSD_WObjDesc g_orthoCamEyeDesc = { 0, { 0.0f, 0.0f, 1.0f }, 0 };   /* eye */
 HSD_WObjDesc g_orthoCamInterestDesc = { 0, { 0.0f, 0.0f, 0.0f }, 0 };   /* interest */

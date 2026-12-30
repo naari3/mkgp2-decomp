@@ -40,6 +40,7 @@
 #include "game/SpriteGroupCreate.h"
 #include "game/types/teSingleton.h"
 #include "game/sprite/OptionalSprite.h"
+#include "game/KeepWithin.h"
 /* .rodata 0x8039E508..0x8039E9F8 */
 /* The shared tables come first. */
 static const Vec s_position = { 10.0f, -5.5f, 3.0f };
@@ -204,12 +205,8 @@ int clFlowKart::Update() {
         int previous = selection;
         if (teSingleton<clMenuInput>::GetInstance()) {
             ApplyInput(teSingleton<clMenuInput>::GetInstance());
-            if (selection > 1) {
-                selection = 1;
-            }
-            if (selection < 0) {
-                selection = 0;
-            }
+            KeepAtMost(selection, 1);
+            KeepAtLeast(selection, 0);
             if (previous != selection) {
                 PlaySelectChangeSE();
             }

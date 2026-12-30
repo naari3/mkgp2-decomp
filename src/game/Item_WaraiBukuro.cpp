@@ -277,8 +277,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *work) {
         self->BeginFallFade(&work->timers[0]);
         if (work->target != 0) {
             Vec kartPos;
-            work->target->GetRootPosition(&kartPos);
-            Vec3_Subtract_DestFirst(&work->offset, &self->position, &kartPos);
+            Item_SetOffsetFromKart(self, work->target, work->offset, kartPos);
             Vec3_Copy(&work->vel, &self->velocity);
             self->Stop();
         }
@@ -300,8 +299,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *work) {
         Vec kartPos;
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->offset, &work->offset, &work->vel);
-        work->target->GetRootPosition(&kartPos);
-        Vec3_Add_DestFirst(&self->position, &kartPos, &work->offset);
+        Item_StayBesideKart(self, work->target, work->offset, kartPos);
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:

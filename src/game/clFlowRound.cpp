@@ -174,10 +174,8 @@ inline void clFlowRound::SetTitle(int idx) {
     }
 }
 
-clFlowRound::clFlowRound() {
-    SpriteSystem_EnsureInit();
-    short cup = g_cupRoundResRow[g_cupId];
-    SetSyncTarget(FLOW_ROUND);
+/* Loads the pictures the round select shows for a course-select row. */
+static inline void PreloadTextures(int cup) {
     PreloadResource(g_cupBannerRes[cup]);
     PreloadResource(g_cupBannerRes[cup] + 12);
     PreloadResource(s_roundRes[cup][0].map);
@@ -206,6 +204,79 @@ clFlowRound::clFlowRound() {
     PreloadResource(RES_JOU_DIGIT_1_GLOW);
     PreloadResource(RES_ROUND_PANEL);
     PreloadResource(RES_ROUND_PANEL_GLOW);
+}
+
+/* The state before the screen opens. */
+inline void clFlowRound::ResetState() {
+    round = 0;
+    nextScene = -1;
+    phase = PHASE_OPEN;
+    nextPhase = 0;
+    phaseTimer = 0;
+    roundLine = 0;
+    challengeMsg = 0;
+    reverseMark = 0;
+    title = 0;
+    titleState = FLOWBANNER_OPENING;
+    timerOn = 0;
+    timeLeft = 20.0f;
+    cupBannerAlpha = 0.0f;
+    courseAlpha = 0.0f;
+    mirrorLabelAlpha = 0.0f;
+}
+
+/* Puts the cursor on the round after the last one already won. */
+inline void clFlowRound::PickFirstRound(int base) {
+    for (int i = 3; i >= 0; i--) {
+        if (g_playerData.RoundIsUnlocked(base + i) == 1) {
+            round = i == 3 ? 3 : i + 1;
+            break;
+        }
+    }
+}
+
+/* The cup's panel: closed, open for its last round, or completed. */
+inline void clFlowRound::ShowCupPanel() {
+    int level = 0;
+    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
+        level = 1;
+    }
+    if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, mode == ROUNDS_URA ? 1 : 0)) {
+        level = 2;
+    }
+    cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
+    cupPanel.Show(1212.0f, 187.0f, 1.0f);
+    cupPanel.SetColor(-1);
+}
+
+/* The title line, with a star in front of it for the ura rounds. */
+inline void clFlowRound::CreateGuide() {
+    guide = new Sprite(SPR_TAB_TITLE_FONT_LOOP, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
+    if (mode == ROUNDS_URA) {
+        PreloadResource(RES_CARDINFO_URA_STAR);
+        PreloadResource(RES_CARDINFO_URA_STAR_GLOW);
+        guide->SetPos(-640.0f, 45.0f);
+        modePanel.resId = RES_CARDINFO_URA_STAR;
+        modePanel.Show(-612.0f, 45.0f, 1.0f);
+    } else {
+        modePanel.resId = RES_BLANK;
+    }
+}
+
+/* The arrows beside the chosen round, hidden at first. */
+inline void clFlowRound::CreateArrows() {
+    arrowLeft = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
+    arrowRight = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
+    showArrowLeft = 0;
+    showArrowRight = 0;
+}
+
+clFlowRound::clFlowRound() {
+    SpriteSystem_EnsureInit();
+    short cup = g_cupRoundResRow[g_cupId];
+    SetSyncTarget(FLOW_ROUND);
+    PreloadTextures(cup);
     bool first = true;
     mode = g_roundIndex >= ROUND_INDEX_URA_FIRST;
     unlocked = 0;
@@ -227,56 +298,15 @@ clFlowRound::clFlowRound() {
         }
         SetTileState(i, TILE_APPEAR);
     }
-    round = 0;
-    nextScene = -1;
-    phase = PHASE_OPEN;
-    nextPhase = 0;
-    phaseTimer = 0;
-    roundLine = 0;
-    challengeMsg = 0;
-    reverseMark = 0;
-    title = 0;
-    titleState = FLOWBANNER_OPENING;
-    timerOn = 0;
-    timeLeft = 20.0f;
-    cupBannerAlpha = 0.0f;
-    courseAlpha = 0.0f;
-    mirrorLabelAlpha = 0.0f;
+    ResetState();
     roundLine = new Sprite(SPR_TAB_ROUNDSEL_LINE, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    for (int i = 3; i >= 0; i--) {
-        if (g_playerData.RoundIsUnlocked(base + i) == 1) {
-            round = i == 3 ? 3 : i + 1;
-            break;
-        }
-    }
-    int level = 0;
-    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
-        level = 1;
-    }
-    if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, mode == ROUNDS_URA ? 1 : 0)) {
-        level = 2;
-    }
-    cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
-    cupPanel.Show(1212.0f, 187.0f, 1.0f);
-    cupPanel.SetColor(-1);
+    PickFirstRound(base);
+    ShowCupPanel();
     if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
         challengeMsg = new Sprite(SPR_ANI_ROUNDSEL_MSG_CHOK, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
-    guide = new Sprite(SPR_TAB_TITLE_FONT_LOOP, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
-    if (mode == ROUNDS_URA) {
-        PreloadResource(RES_CARDINFO_URA_STAR);
-        PreloadResource(RES_CARDINFO_URA_STAR_GLOW);
-        guide->SetPos(-640.0f, 45.0f);
-        modePanel.resId = RES_CARDINFO_URA_STAR;
-        modePanel.Show(-612.0f, 45.0f, 1.0f);
-    } else {
-        modePanel.resId = RES_BLANK;
-    }
-    arrowLeft = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
-    arrowRight = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
-    showArrowLeft = 0;
-    showArrowRight = 0;
+    CreateGuide();
+    CreateArrows();
     if (mode == ROUNDS_URA) {
         reverseMark = new ReverseMark;
     }
@@ -353,6 +383,29 @@ inline void clFlowRound::MoveSelection() {
             this->round = unlocked - 1;
         }
         KeepAtLeast(this->round, 0);
+    }
+}
+
+/* The course picture, the cup banner and the label go one after the other. */
+inline void clFlowRound::FadeOut() {
+    if (phaseTimer <= 5) {
+        courseAlpha = 1.0f - (float)phaseTimer / 5.0f;
+    }
+    if (phaseTimer <= 6) {
+        cupBannerAlpha = 1.0f - (float)phaseTimer / 6.0f;
+    }
+    if (phaseTimer <= 7) {
+        mirrorLabelAlpha = 1.0f - (float)phaseTimer / 7.0f;
+    }
+}
+
+/* Starts the title's closing animation. */
+inline void clFlowRound::CloseTitle() {
+    if (title != 0 && titleState == FLOWBANNER_SHOWN) {
+        titleState = FLOWBANNER_CLOSING;
+        title->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 0, 0);
+        title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        title->Preload();
     }
 }
 
@@ -457,12 +510,7 @@ int clFlowRound::Update() {
             guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
             SetTileState(this->round, TILE_LEAVE);
             FlowCaption_Exit();
-            if (title != 0 && titleState == FLOWBANNER_SHOWN) {
-                titleState = FLOWBANNER_CLOSING;
-                title->SetupAnim(SPR_ANI_ROUNDINFO_BASE_END, 0, 0);
-                title->SetAnimParam(RES_ROUND_BANNER_MR, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-                title->Preload();
-            }
+            CloseTitle();
             phaseTimer = 0;
             nextPhase = 1;
             if (reverseMark != 0) {
@@ -472,15 +520,7 @@ int clFlowRound::Update() {
         }
         break;
     case PHASE_CLOSE:
-        if (phaseTimer <= 5) {
-            courseAlpha = 1.0f - (float)phaseTimer / 5.0f;
-        }
-        if (phaseTimer <= 6) {
-            cupBannerAlpha = 1.0f - (float)phaseTimer / 6.0f;
-        }
-        if (phaseTimer <= 7) {
-            mirrorLabelAlpha = 1.0f - (float)phaseTimer / 7.0f;
-        }
+        FadeOut();
         if (phaseTimer == 15) {
             guide->x = -24.0f;
         }

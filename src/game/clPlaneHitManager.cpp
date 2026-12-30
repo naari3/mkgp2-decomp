@@ -1,21 +1,20 @@
 /*
- * 0x8007B798..0x8007CC9C: clPlaneHitManager, the singleton that holds the
- * special collision faces of a course (one SpecialFaceNative per face, in a
- * vector of pointers) and casts rays against them.
+ * clPlaneHitManager, the singleton that holds the special collision faces of a
+ * course (one SpecialFaceNative per face, in a vector of pointers) and casts
+ * rays against them.
  *
  * One TU, compiled with -inline deferred: the definitions are in reverse
- * address order. It owns .rodata 0x80311BA8..0x80311C50, .data
- * 0x803FE0A0..0x803FE0C8 and .sdata 0x806CEF88..0x806CEF98; the compiler
- * emits the class names, RTTI, base list and both vtables. Under -sym on the
- * header functions (Vec3c(), the vector's destructor, insert and reserve,
+ * address order. It owns its .rodata, .data and .sdata; the compiler emits the
+ * class names, RTTI, base list and both vtables. Under -sym on the header
+ * functions (Vec3c(), the vector's destructor, insert and reserve,
  * ~teSingleton) follow the file's .text; the constructor leaves its inline
  * callees and cleanup destructors pending, and they are flushed in reverse
  * order of reference (docs/notes/rtti_classes.md).
  */
 #include "game/types/SpecialFaceSource.h"
-/* This unit holds the linked copy of Vec3c's empty constructor (0x8007C5DC):
- * under -sym on it and the vector's destructor follow the unit's own
- * functions, ahead of <vector>'s insert and reserve. */
+/* This unit holds the linked copy of Vec3c's empty constructor: under -sym on
+ * it and the vector's destructor follow the unit's own functions, ahead of
+ * <vector>'s insert and reserve. */
 #include "game/types/Vec3c.h"
 #include "game/types/operator_new.h"
 #include "game/clPlaneHitManager.h"

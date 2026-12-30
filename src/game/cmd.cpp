@@ -1,8 +1,8 @@
-/* cmd.cpp (the name is in its debug messages), 0x8005AA04..0x8005B118: the
- * input command buffer, a ring of the kart's pedal and steering samples, and
- * the detector of the jump input set in the operator menu (both pedals
- * pressed together, the brake added while the accelerator is held, or the
- * accelerator pressed twice, each within about 15 samples).
+/* cmd.cpp (the name is in its debug messages): the input command buffer, a
+ * ring of the kart's pedal and steering samples, and the detector of the jump
+ * input set in the operator menu (both pedals pressed together, the brake
+ * added while the accelerator is held, or the accelerator pressed twice, each
+ * within about 15 samples).
  *
  * The helpers are ordinary static functions that -inline auto expands at
  * their only callers. MWCC still generates each of them, which is what puts

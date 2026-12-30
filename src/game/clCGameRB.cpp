@@ -96,6 +96,8 @@ struct RIRival {
     ~RIRival();
     void Update();
     void Tactics();
+    void ChangeLane(int lane);
+    void TakeItem();
     void ItemDone();
     void PickAccel(float dist);
     void PickItem(float dist);
@@ -893,6 +895,28 @@ inline void RIRival::ItemDone() {
     itemCooldown = info->itemCooldown + (int)(60.0f * RR_RandF());
 }
 
+/* Takes the picked item in the hand, or gives it up when the kart cannot. */
+inline void RIRival::TakeItem() {
+    if (item != 0) {
+        GetRaceContextPtr()->GetIfAlive(raceSlot)->SetTarget(0);
+        if (car->GetDriver()->EquipItem(item)) {
+            aimFrames = info->aimFrames;
+        } else {
+            item = 0;
+        }
+    }
+}
+
+/* Goes over to the lane, at most once in two seconds. */
+inline void RIRival::ChangeLane(int lane) {
+    if (laneCooldown > 0) {
+        laneCooldown--;
+    } else if (lane != follower->lane) {
+        RR_SetLane(follower, lane);
+        laneCooldown = 120;
+    }
+}
+
 /* The rival's plan for this frame: scales its accelerator by how far the
  * player is ahead or behind (info->accelBehind / Level / Ahead), changes lane to
  * get in front of or round the player, and picks, aims and fires an item
@@ -956,12 +980,7 @@ void RIRival::Tactics() {
             }
         }
     }
-    if (laneCooldown > 0) {
-        laneCooldown--;
-    } else if (lane != follower->lane) {
-        RR_SetLane(follower, lane);
-        laneCooldown = 120;
-    }
+    ChangeLane(lane);
 
     if (g_raceEnded) {
         return;
@@ -972,14 +991,7 @@ void RIRival::Tactics() {
     }
     if (item == 0) {
         PickItem(dist);
-        if (item != 0) {
-            GetRaceContextPtr()->GetIfAlive(raceSlot)->SetTarget(0);
-            if (car->GetDriver()->EquipItem(item)) {
-                aimFrames = info->aimFrames;
-            } else {
-                item = 0;
-            }
-        }
+        TakeItem();
     } else if (dist < 50.0f && dist > -50.0f) {
         car->GetDriver()->CancelHeldItem();
         car->GetDriver()->ResetHoldPose();
@@ -1037,6 +1049,7 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
     }
 }
 
+/* Follows the route from the point nearest to pos. */
 void RRPathFollower::Update(const Vec *pos) {
     const Vec *pts = g_rivalRoutes[lane][route].pts;
     int count = g_rivalRoutes[lane][route].count;

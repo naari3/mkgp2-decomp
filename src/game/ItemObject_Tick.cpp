@@ -565,6 +565,7 @@ void Item_Tick_Food(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
+/* Picks the mushroom's model and puts it in the hand. */
 static inline void Mushroom_Spawn(ItemObject *self, HeldPropWork *work) {
     switch (self->kind) {
     case ITEM_MIRACLE_KINOKO:
@@ -891,6 +892,7 @@ void Item_Tick_KartGear(ItemObject *self) {
     }
 }
 
+/* Runs the item's own behaviour. */
 static inline void Powerup_React(ItemObject *self, HandheldItemWork *work) {
     switch (self->kind) {
     case ITEM_STAR:
@@ -914,6 +916,7 @@ static inline void Powerup_React(ItemObject *self, HandheldItemWork *work) {
     }
 }
 
+/* Picks the item's model, its animation or colour and the glow around it. */
 static inline void Powerup_Spawn(ItemObject *self, HandheldItemWork *work) {
     switch (self->kind) {
     case ITEM_STAR:

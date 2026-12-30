@@ -119,6 +119,48 @@ static inline void AddItems() {
     }
 }
 
+/* Five computer karts and the demo's character in the race slots. */
+static inline void SetupSlots(int demo) {
+    int sequence = RaceSlot_FillRandomCpus(0, demoEntries[demo].character, 5);
+    RaceSlot_InitSlot(sequence, 0, demoEntries[demo].character, 1, 0);
+    g_characterId = (CharacterId)demoEntries[demo].character;
+}
+
+/* Lakitu and his flags; the countdown waits for 320 frames. */
+inline void DemoRace::CreateLakitu() {
+    lakitu = new LakituStart("jyugemu_start.dat", slot);
+    lakitu->SetCountdownHoldFrames(320);
+    flag = new JyugemuFlag(scene);
+    reverseFlag = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());
+    banner = new FinalLapBanner(g_carObjects[0]->GetDriver());
+}
+
+/* Gives the kart its item slots. */
+inline void DemoRace::CreateItemSelect() {
+    for (int k = 0; k < 4; k++) g_itemSelects[k] = 0;
+    RaceSlot_GetDriverPtr(slot)->SetLocalPlayer();
+    ItemSelect *select = new ItemSelect(slot, 0);
+    g_itemSelects[0] = select;
+    g_carObjects[0]->itemSelect = select;
+    g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
+}
+
+/* Laps and time limit of the course at 100cc. */
+static inline void SetRaceLimits() {
+    g_totalLaps = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].laps;
+    g_raceTimeRemaining = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].timeLimit;
+    g_lapBonusTimeDelta = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].lapBonus;
+}
+
+/* Loads the items the computer karts may use. */
+static inline void PreloadDemoItems() {
+    FillDemoItemList();
+    int *items = GetDemoItemList();
+    for (int i = 0; items[i] != -1; i++) PreloadItemResources(items[i]);
+}
+
+/* Sets up the demo's course and items with a fixed random seed, so that the
+ * recorded inputs give the same race every time. */
 DemoRace::DemoRace(int demo, int record) {
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
@@ -174,9 +216,7 @@ DemoRace::DemoRace(int demo, int record) {
     inputIndex = 0;
     ProcessSystemTick(0);
     RaceSlot_ResetAll();
-    int sequence = RaceSlot_FillRandomCpus(0, demoEntries[demo].character, 5);
-    RaceSlot_InitSlot(sequence, 0, demoEntries[demo].character, 1, 0);
-    g_characterId = (CharacterId)demoEntries[demo].character;
+    SetupSlots(demo);
     HSD_FObjForceLinearInterp(1);
     g_itemChoiceMode = 1;
     SetLocalPcbRole(PCBROLE_NONE);
@@ -230,11 +270,7 @@ DemoRace::DemoRace(int demo, int record) {
     scene->SetFarClip(GetCourseFarPlane());
     SetCourseScene3D(scene);
     ProcessSystemTick(0);
-    lakitu = new LakituStart("jyugemu_start.dat", slot);
-    lakitu->SetCountdownHoldFrames(320);
-    flag = new JyugemuFlag(scene);
-    reverseFlag = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());
-    banner = new FinalLapBanner(g_carObjects[0]->GetDriver());
+    CreateLakitu();
     ProcessSystemTick(0);
     g_lakituStartAnimDone = 0;
     collision = new clObjCollChecker;
@@ -243,19 +279,12 @@ DemoRace::DemoRace(int demo, int record) {
     ai = new clEnemyThinkManager(paths, collision, 0);
     ProcessSystemTick(0);
     g_sceneTransitionTimer = -1;
-    for (int k = 0; k < 4; k++) g_itemSelects[k] = 0;
-    RaceSlot_GetDriverPtr(slot)->SetLocalPlayer();
-    ItemSelect *select = new ItemSelect(slot, 0);
-    g_itemSelects[0] = select;
-    g_carObjects[0]->itemSelect = select;
-    g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
+    CreateItemSelect();
     AddItems();
     g_raceEnded = 0;
     g_finalRacePosition = 6;
     Race_ResetProgress();
-    g_totalLaps = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].laps;
-    g_raceTimeRemaining = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].timeLimit;
-    g_lapBonusTimeDelta = kRaceParamsDemo[g_cupId - 1][CCCLASS_100][g_longRoundFlag].lapBonus;
+    SetRaceLimits();
     AutoDrivePath_Load();
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
@@ -268,9 +297,7 @@ DemoRace::DemoRace(int demo, int record) {
         if (id) PreloadItemResources(id);
     }
     ProcessSystemTick(0);
-    FillDemoItemList();
-    int *items = GetDemoItemList();
-    for (int i = 0; items[i] != -1; i++) PreloadItemResources(items[i]);
+    PreloadDemoItems();
     ProcessSystemTick(0);
     done = 0;
     ready = 0;
@@ -314,6 +341,9 @@ inline void DemoRace::CountTimeDown() {
     }
 }
 
+/* One frame of the demo race: steers the kart from the recorded inputs (or
+ * automatically once the race is over), updates the course and fades the
+ * picture at both ends. Returns 1 when the time is up. */
 unsigned char DemoRace::Tick() {
     if (done || time <= 0.0f) {
         done = 1;

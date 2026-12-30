@@ -1,9 +1,9 @@
-/* The link between the cabinets, 0x8008299C..0x80086A0C: this cabinet's state
- * is broadcast to the other three, theirs is received, the host computes what
- * all must agree on (class, course, items, start order), and the race runs
- * from a ring of input entries. Also the boot-time link check, the debug
- * overlay and the "link error" message. The messages are listed in enum
- * PcbMessageType (TCPConn::EnqueueMessage).
+/* The link between the cabinets: this cabinet's state is broadcast to the
+ * other three, theirs is received, the host computes what all must agree on
+ * (class, course, items, start order), and the race runs from a ring of input
+ * entries. Also the boot-time link check, the debug overlay and the "link
+ * error" message. The messages are listed in enum PcbMessageType
+ * (TCPConn::EnqueueMessage).
  *
  * The functions are written last address first (-inline deferred,auto):
  * PCBComm_Init, PCBComm_ComputeSyncState and
@@ -65,7 +65,7 @@ struct PcbBlockMessage {
 
 #define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.byte.sendUp && (s)->flags.byte.recvUp))
 
-/* .sbss 0x806D1188..0x806D11D0 */
+/* This unit's .sbss. */
 unsigned int g_pcbLastUpdateTick;      /* OSGetTick of the last PCBComm_Process update */
 signed char g_pcbSyncPhasePerPcb[LINK_PCBS];
 unsigned char g_pcbCommEnabled;
@@ -97,7 +97,7 @@ enum PcbMessageType {
     PCBMSG_CARD = 6           /* CardRow: the cabinet's card */
 };
 
-/* .bss 0x805A5EC0..0x805AC290 */
+/* This unit's .bss. */
 PcbBlockMessage g_pcbBlockMessage;
 PcbBroadcast g_pcbBroadcastSlot;
 PcbSyncTable g_pcbSyncTable;

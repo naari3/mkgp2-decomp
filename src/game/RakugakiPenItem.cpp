@@ -416,8 +416,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *self, ItemWorkCommon *work) {
             self->sprite.SetAnim(PENANIM_HELD);
             self->sprite.SetSpeed(0.0f);
             Vec root;
-            work->target->GetRootPosition(&root);
-            Vec3_Subtract_DestFirst(&work->anchor, &self->position, &root);
+            Item_SetOffsetFromKart(self, work->target, work->anchor, root);
             Vec3_Set(&work->vel, 0.0f, 2.0f, 0.0f);
             self->step = ITEM_CLING_KNOCKED_OFF;
             self->subStep = ITEM_STEP_SETUP;
@@ -433,8 +432,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *self, ItemWorkCommon *work) {
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
         Vec fallingRoot;
-        work->target->GetRootPosition(&fallingRoot);
-        Vec3_Add_DestFirst(&self->position, &fallingRoot, &work->anchor);
+        Item_StayBesideKart(self, work->target, work->anchor, fallingRoot);
         Angle_TurnBackBy(self->rotation.x, 10.0f);
         break;
     }

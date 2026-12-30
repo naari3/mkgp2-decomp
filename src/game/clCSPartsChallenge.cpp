@@ -1,4 +1,4 @@
-/* clCSPartsChallenge : clCSPartsInerface (0x8013EC58..0x8014017C), the
+/* clCSPartsChallenge : clCSPartsInerface, the
  * challenge invitation of the result screen after a cup is cleared: the
  * award banner ("cleared" and the cup's name), the invitation letter that
  * has arrived, then the cup's challenge card with its rules
@@ -32,7 +32,7 @@
 #include "game/InputButtons.h"
 #include "game/SafeDelete.h"
 extern "C" {
-/* This unit's .rodata, 0x80360498..0x803604F8. */
+/* This unit's .rodata. */
 extern const int g_resultCupModelRes[8][2] = {
     { 2720, 2721 }, /* CUP_MR */
     { 2692, 2693 }, /* CUP_DK */

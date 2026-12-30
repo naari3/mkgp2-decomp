@@ -1,9 +1,8 @@
-/* SuikaBallObj: the watermelon ball model and its rolling physics.
- * .text 0x801240B4..0x80124AE8. The unit is compiled with -inline deferred,
- * so the image has the functions in the reverse of this order (Render
- * first, the constructor last), while .rodata 0x80355900..0x80355978 keeps
- * the order of the source: the constructor's two zero bounds, then the two
- * zero probe sets of UpdatePhysics. All four are the images of local
+/* SuikaBallObj: the watermelon ball model and its rolling physics. The unit is
+ * compiled with -inline deferred, so the image has the functions in the
+ * reverse of this order (Render first, the constructor last), while .rodata
+ * keeps the order of the source: the constructor's two zero bounds, then the
+ * two zero probe sets of UpdatePhysics. All four are the images of local
  * aggregate initialisers. */
 #include "game/DegToRad.h"
 #include "game/types/SuikaBallObj.h"
@@ -48,7 +47,7 @@ SuikaBallObj::SuikaBallObj(const char *file) {
     }
 }
 
-/* The destructor (0x8012491C) frees the model. */
+/* The destructor frees the model. */
 SuikaBallObj::~SuikaBallObj() {
     if (obj != 0) {
         delete obj;

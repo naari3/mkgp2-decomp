@@ -45,6 +45,7 @@
 #include "game/ThinkBoxCreate.h"
 #include "game/EnemyParamAux.h"
 #include "game/PathManager.h"
+#include "game/KeepWithin.h"
 #include <dolphin/mtx.h>
 extern "C" {
 
@@ -391,7 +392,7 @@ void clEnemyRunInterface::GroundedMovement() {
     }
     float fullBlend = 1.0f;
     pathBlend += 1.0f / 120.0f;
-    if (fullBlend < pathBlend) pathBlend = fullBlend;
+    KeepAtMost(pathBlend, fullBlend);
 
     Vec current = {0.0f, 0.0f, 0.0f};
     int currentPath = this->currentPath;
@@ -512,9 +513,9 @@ void clEnemyRunInterface::GroundedMovement() {
     groundedAngle(normalized);
     float converted = speed / 60.0f / 60.0f / 60.0f;
     float speedFactor = 0.07f * converted;
-    if (1.0f < speedFactor) speedFactor = 1.0f;
+    KeepAtMost(speedFactor, 1.0f);
     float distanceFactor = 100.0f / distance;
-    if (1.0f < distanceFactor) distanceFactor = 1.0f;
+    KeepAtMost(distanceFactor, 1.0f);
     float turn = 0.1f * (speedFactor * (normalized * distanceFactor));
     if (turnStep) {
         float oldTurn = angularVelocity;
@@ -542,7 +543,7 @@ void clEnemyRunInterface::GroundedMovement() {
         float zero = 0.0f;
         slipStrength = fabsf(MTXRadToDeg(normalized));
         slipStrength -= 3.4f;
-        if (slipStrength < zero) slipStrength = zero;
+        KeepAtLeast(slipStrength, zero);
         slipStrength *= 0.8f;
     }
     float speed = this->speed;
@@ -557,8 +558,8 @@ void clEnemyRunInterface::GroundedMovement() {
     if (collisionTimer > 0) step = 1.4f;
     if (slip < roll) roll -= step;
     if (roll < slip) roll += step;
-    if (30.0f < roll) roll = 30.0f;
-    if (roll < -30.0f) roll = -30.0f;
+    KeepAtMost(roll, 30.0f);
+    KeepAtLeast(roll, -30.0f);
     float slipYaw = MTXDegToRad(roll);
     matrixYaw = this->yaw + slipYaw;
     TravelForward();
@@ -921,7 +922,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
         position->y += fallingVelocity;
         if (position->y - clearance < groundHeight) {
             fallingVelocity = (groundHeight - previous.y) - clearance;
-            if (0.0f < fallingVelocity) fallingVelocity = 0.0f;
+            KeepAtMost(fallingVelocity, 0.0f);
             position->y = groundHeight;
         } else {
             airborne = 1;
@@ -1152,12 +1153,12 @@ void clEnemyRunInterface::RenewLine() {
  * float pool has its 1.0f, 0.5 and 3.0. */
 void clEnemyRunInterface::TravelForward() {
     float speed = this->speed / 60.0f / 60.0f / 60.0f;
-    if (speed < 1.0f) speed = 1.0f;
+    KeepAtLeast(speed, 1.0f);
     float length = sqrtf(speed * speed + velocity.y * velocity.y);
     float delta = length - speed;
     if (0.0f < speed) {
         speed -= delta;
-        if (speed < 0.0f) speed = 0.0f;
+        KeepAtLeast(speed, 0.0f);
     }
     position.x += speed * LUTTrig_SinRad(yaw);
     position.z += speed * LUTTrig_CosRad(yaw);
@@ -1303,12 +1304,8 @@ float clEnemyRunType1::CalcSteering(float scale) {
     int cup = g_cupId;
 
     float steering = GetEnemyParam()->GetKartTuningEntry(cup, round, kartId)->steerGain;
-    if (100.0f < steering) {
-        steering = 100.0f;
-    }
-    if (steering < 0.0f) {
-        steering = 0.0f;
-    }
+    KeepAtMost(steering, 100.0f);
+    KeepAtLeast(steering, 0.0f);
     steering *= 0.01f;
     float result = (0.7f - 0.1f) * steering + 0.1f;
     result *= scale;
@@ -1326,12 +1323,8 @@ float clEnemyRunType2::CalcSteering(float input) {
     int cup = g_cupId;
 
     float gain = GetEnemyParam()->GetKartTuningEntry(cup, round, kartId)->steerGain;
-    if (100.0f < gain) {
-        gain = 100.0f;
-    }
-    if (gain < 0.0f) {
-        gain = 0.0f;
-    }
+    KeepAtMost(gain, 100.0f);
+    KeepAtLeast(gain, 0.0f);
     gain *= 0.01f;
     float result = g_enemyType2SteerGain * gain;
     result -= 0.25f * input;

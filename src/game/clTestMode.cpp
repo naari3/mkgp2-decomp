@@ -176,7 +176,7 @@ enum ClearLine {
     CLEARLINE_EXIT
 };
 
-/* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
+/* The test menu pages' texts and tables. */
 
 struct TestMenuLine g_gameTestItems[16] = {
     {3, 1, "               GAME TEST        "},
@@ -1245,11 +1245,9 @@ inline int clTestMode::BeginCardDataTransfer(int st) {
 
 inline void clTestMode::DrawItems(int sel) {
     for (int i = 0; g_cardDataTransferItems[i].text != 0; i++) {
-        if (i != sel || blink <= BLINK_SHOWN) {
-            if (text != 0) {
-                DrawText(text, g_cardDataTransferItems[i].x * 14, g_cardDataTransferItems[i].y * 24, 7,
-                         1.0f, g_cardDataTransferItems[i].text);
-            }
+        if ((i != sel || blink <= BLINK_SHOWN) && text != 0) {
+            DrawText(text, g_cardDataTransferItems[i].x * 14, g_cardDataTransferItems[i].y * 24, 7,
+                     1.0f, g_cardDataTransferItems[i].text);
         }
     }
 }
@@ -1261,10 +1259,8 @@ inline void clTestMode::DrawCardDataCheckItems() {
     int sel = sub + 3;
     TestMenuLine *it;
     for (it = g_cardDataCheckItems, i = 0; it->text != 0; ++it, ++i) {
-        if (i != sel || blink <= BLINK_SHOWN) {
-            if (text != 0) {
-                DrawText(text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
-            }
+        if ((i != sel || blink <= BLINK_SHOWN) && text != 0) {
+            DrawText(text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
         }
     }
 }
@@ -1344,12 +1340,12 @@ extern unsigned int AmJvs_GetBaseStatus(void);
 /* The three entry points of the service menu close the unit's .text. */
 void Sci2Card_StartTestCardFace(void)
 {
-    Sci2Card_PrintCardFace_StartFlow(3, 1, 1);
+    Sci2Card_PrintCardFace_StartFlow(CARDFACE_FULL, 1, 1);
 }
 
 void Sci2Card_StartFullCardFace(void)
 {
-    Sci2Card_PrintCardFace_StartFlow(3, 1, 0);
+    Sci2Card_PrintCardFace_StartFlow(CARDFACE_FULL, 1, 0);
 }
 
 clJobRunner *OpenFullServiceMenu(void)

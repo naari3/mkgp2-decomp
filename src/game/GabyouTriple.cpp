@@ -1,7 +1,7 @@
 /*
- * GabyouTriple (0x800F3B20..0x800F4C28): ITEM_TRIPLE_GABYOU, three tacks
- * (it_c_06_gabyou.dat) held over the kart and thrown in a spread, each an
- * ITEM_GABYOU (Item_Tick_GabyouTriple at the end of the text).
+ * GabyouTriple: ITEM_TRIPLE_GABYOU, three tacks (it_c_06_gabyou.dat) held over
+ * the kart and thrown in a spread, each an ITEM_GABYOU (Item_Tick_GabyouTriple
+ * at the end of the text).
  *
  * The thrown tack (Item_GabyouTripleChild_Update): per-frame state machines
  * for the homing phase (TickActive), the post-hit / anchored-follow resolve
@@ -195,7 +195,7 @@ void Item_GabyouTripleChild_Update(ItemObject *self) {
         self->sprite.SetMatrix(m44);
     }
     if (sub->fx != 0) {
-                                                                   Mtx44 m44b;
+        Mtx44 m44b;
         /* The trail effect, 4 above the tack in its own space (the
          * initialiser comes after the parent's launch tables in .rodata:
          * deferred inlining emits those first). */
@@ -215,7 +215,7 @@ enum GabyouSubStep {
 };
 
 /*
- * The empty `case 2: break;` in the state_ca switch gives the target's
+ * The empty `case 2: break;` in the step switch gives the target's
  * second (dead) `b` after the compare tree. The hit callback is one call
  * with the args evaluated right to left (flag, remap, kart), which gives
  * hit/remap their target registers; `!!` makes the bool flag.
@@ -299,11 +299,9 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != GABYOU_STUCK) {
-            if (self->CheckWallCollision(&wallNormal) != 0) {
-                Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, HITFX_SMALL);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
-            }
+        if (self->subStep != GABYOU_STUCK && self->CheckWallCollision(&wallNormal) != 0) {
+            Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, HITFX_SMALL);
+            self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(sum, &groundY) != 0) {
@@ -389,11 +387,9 @@ void Item_GabyouTripleChild_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (sub->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (sub->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->EaseScale(1.5f);
     switch (self->mode) {

@@ -12,6 +12,7 @@
 #include "game/clGame.h"
 #include "game/CounterPop.h"
 #include "game/SpriteShowInline.h"
+#include "game/KeepWithin.h"
 
 /* Where the rank sits on screen. */
 static const float sRankPos[2] = { 582.5f, 58.5f };
@@ -48,9 +49,7 @@ void clRnkDisp::SetPosition(int newPosition) {
     if (p >= 8) {
         p = 7;
     }
-    if (p < 0) {
-        p = 0;
-    }
+    KeepAtLeast(p, 0);
     if (position != p) {
         ScaleCounter_StartPop(scale);
     }

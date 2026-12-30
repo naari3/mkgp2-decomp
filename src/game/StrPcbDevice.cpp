@@ -22,9 +22,9 @@ extern int g_strPcbRespLen;
 
 extern "C" StrPcb *g_strPcbInstance;
 
-/* The two tick stamps (.sbss 0x806D1008/0x806D100C) are stopwatches: global
- * objects of a class with a destructor, which the file's static initializer
- * registers for destruction at exit. */
+/* The two tick stamps are stopwatches: global objects of a class with a
+ * destructor, which the file's static initializer registers for destruction at
+ * exit. */
 extern "C" {
 extern Stopwatch g_strPcbLastOutputTick;
 extern Stopwatch g_strPcbLastResponseTick;
@@ -44,9 +44,9 @@ const int g_strPcbCabinetIdBits[4] = { 16, 80, 48, 112 };
 const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 /* The class part: constructor, destructor and accessors. */
 } /* extern "C" */
-/* The rx/tx/control buffers are owned here (.bss 0x80598100..0x80598530): the
- * StrPcb constructor addresses them all from one base register, which MWCC
- * only does for data defined in the same TU. */
+/* The rx/tx/control buffers are owned here: the StrPcb constructor addresses
+ * them all from one base register, which MWCC only does for data defined in
+ * the same TU. */
 extern "C" {
 u8 g_strPcbUartTxBuf[0x200]; /* AmUart_Open0: the send buffer */
 u8 g_strPcbUartRxBuf[0x200]; /* AmUart_Open0: the receive ring (jvsio ring 0) */
@@ -236,7 +236,7 @@ void StrPcb::StartShake(int frames, int period, float level) {
     shakePeriod = period;
 }
 
-/* StrPcb command / status setters, 0x80037E08..0x80038288. */
+/* StrPcb command / status setters. */
 /* One pulse on the wheel: the level times 127, lasting `frames` frames. */
 void StrPcb::StartPulse(float level, int frames) {
     pulseLevel = 127.0f * level;
@@ -374,10 +374,8 @@ u8 StrPcb::GetCommErrorFlag() {
 }
 
 u8 StrPcb::HasError() {
-    if (errorCode[0] == 'E') {
-        if (errorCode[1] != '0' || errorCode[2] != '0') {
-            return 1;
-        }
+    if (errorCode[0] == 'E' && (errorCode[1] != '0' || errorCode[2] != '0')) {
+        return 1;
     }
     return stickyError;
 }
@@ -665,9 +663,8 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
 }
 
 /*
- * StrPcb serial protocol ticks, 0x80036E7C..0x80037AB0:
- * StrPcb::StateTick, StrPcb::ParseResponse, StrPcb::InputTick,
- * StrPcb::OutputTick, StrPcb::TimerTick.
+ * StrPcb serial protocol ticks: StrPcb::StateTick, StrPcb::ParseResponse,
+ * StrPcb::InputTick, StrPcb::OutputTick, StrPcb::TimerTick.
  */
 void StrPcb::StateTick() {
     JvsStats chanStatus;

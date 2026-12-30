@@ -28,11 +28,11 @@ extern "C" {
 #include "game/RaceParamsVs.h"
 #include "game/RaceParamsTa.h"
 #include "game/PlayerDataCard.h"
-/* game/ranklog.cpp (the file name is in its own error strings),
- * 0x800A59F0..0x800A8D34: clRankLog, the per-race stat counters used to pick
- * the player's title after a race, the title check predicates and the
- * name/title lookup. Each counter function takes the tracker singleton
- * (unused) and a display slot that must be the local player's.
+/* game/ranklog.cpp (the file name is in its own error strings), clRankLog, the
+ * per-race stat counters used to pick the player's title after a race, the
+ * title check predicates and the name/title lookup. Each counter function
+ * takes the tracker singleton (unused) and a display slot that must be the
+ * local player's.
  *
  * -inline deferred: the functions are defined in reverse address order. */
 /* ~teSingleton<clRankLog> is defined in RankLog_singleton.inc. */
@@ -868,10 +868,8 @@ void clRankLog::IncJumpCount(int slot)
 
 void clRankLog::OnDriftEnd(int slot, float seconds)
 {
-    if (IsLocalSlot(slot) == 1) {
-        if (seconds >= 5.0f) {
-            g_longDriftDone = 1;
-        }
+    if (IsLocalSlot(slot) == 1 && seconds >= 5.0f) {
+        g_longDriftDone = 1;
     }
 }
 

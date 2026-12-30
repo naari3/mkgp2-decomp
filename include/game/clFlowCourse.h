@@ -66,6 +66,7 @@ struct clFlowCourse : clFlowProcess {
     int selected;
     unsigned char centerSelected, firstHalfOnly;  /* centerSelected: pin the chosen slot to the centre */  /* 50cc in game mode 2: only selections 0..7 */
     clFlowCourse();
+    void CreateMap();
     virtual ~clFlowCourse();
     virtual int Update();
     void MoveSelection();
@@ -83,6 +84,10 @@ private:
     inline void SetupExitSprites();
     void FadeFrames(float alpha);
     void BeginScroll(State scroll);
+    void MovePickToCenter();
+    void CheckReverse();
+    void TickDecided();
+    void FadeOut();
     void ScrollFrames();
 };
 

@@ -405,8 +405,7 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *work) {
         return;
     }
     Vec3_AddNormalizedXZ(self, &work->rebound, work->launchPos);
-    work->target->GetRootPosition(&root);
-    Vec3_Add_DestFirst(&self->position, &root, &work->rebound);
+    Item_StayBesideKart(self, work->target, work->rebound, root);
     GreenShell_Spin(self, work);
 }
 

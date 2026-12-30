@@ -1,5 +1,5 @@
-/* The ref-counted light set (an HSD LObj) of the kart preview
- * (0x8013C334..0x8013C4A4), made like OrthoCam's camera. */
+/* The ref-counted light set (an HSD LObj) of the kart preview, made like
+ * OrthoCam's camera. */
 
 #include "game/PreviewLight.h"
 

@@ -1,5 +1,4 @@
-/* ISESlot, 0x80049940..0x80049EDC: one of KartItem's ten item spawn slots
- * (types/ISESlot.h). */
+/* ISESlot: one of KartItem's ten item spawn slots (types/ISESlot.h). */
 #include "game/ItemObjectAccess.h"
 #include "game/GameIds.h"
 #include "game/types/ISESlot.h"
@@ -86,7 +85,7 @@ int ISESlot::SetItemLaunch(char val) {
     return 1;
 }
 
-/* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,
+/* ASSUMED: the file's constants are 0.0,
  * 8.0, -1.0, 1.0, 10.0. The first three are the ones of the launch step of
  * ISESlot::FrameUpdate, in its order, and they come in front of the two of
  * ISESlot::TimedRemapAndSpawn, the first function of the text and of the

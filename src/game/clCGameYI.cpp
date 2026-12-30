@@ -455,6 +455,7 @@ inline void CoinIcons::UpdateIcons() {
         SpriteHandle_RecomputeCull(icons[i]);
 }
 
+/* Shows the coins collected, saves the result and slides the icons away. */
 inline void clCGameYI::ShowResult() {
     SetChallengeCoins(awards);
     if (won) {

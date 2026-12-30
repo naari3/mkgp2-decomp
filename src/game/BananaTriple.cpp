@@ -1,6 +1,6 @@
-/* 0x800E8818..0x800E9E94: the banana items 0x32..0x36 (ITEM_BANANA,
- * ITEM_GOLD_BANANA, ITEM_JUMBO_BANANA and the banana cannon shots' hit
- * forms): held, thrown, on the road and stuck on a kart. */
+/* The banana items 0x32..0x36 (ITEM_BANANA, ITEM_GOLD_BANANA,
+ * ITEM_JUMBO_BANANA and the banana cannon shots' hit forms): held, thrown, on
+ * the road and stuck on a kart. */
 #include "game/DegToRad.h"
 #include "game/ItemTimer.h"
 #include "game/ItemReactInline.h"
@@ -38,7 +38,7 @@
 
 extern unsigned char g_bananaTripleModelIndex[6];
 
-/* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
+/* The unit's initialised small data. */
 unsigned char g_bananaTripleModelIndex[] = { /* by variant */
     ITEMMODEL_IT_A_01_BANANA,
     ITEMMODEL_IT_A_06_BANANA_GOLD,
@@ -510,11 +510,9 @@ void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (state->timers[0] == 0) {
-            if (item->FadeStep(0.05f)) {
-                item->Finish();
-                return;
-            }
+        if (state->timers[0] == 0 && item->FadeStep(0.05f)) {
+            item->Finish();
+            return;
         }
         state->delta.y += -0.1f;
         Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);

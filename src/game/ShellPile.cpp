@@ -1,6 +1,6 @@
-/* 0x800DF56C..0x800DFC9C: how the shell-type items (barrel, eggs, Kuppa
- * shell, blocks, ...) break into flying pieces: the piece tables,
- * Item_ShellPile_Spawn and the pieces' tick. */
+/* How the shell-type items (barrel, eggs, Kuppa shell, blocks, ...) break into
+ * flying pieces: the piece tables, Item_ShellPile_Spawn and the pieces' tick.
+ */
 #include "game/DegToRad.h"
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
@@ -25,8 +25,7 @@
 #include "game/DrawEffectScatter.h"
 #include "game/RandAngleInline.h"
 
-/* How each shell-type item breaks into pieces (.data
- * 0x8041EEC0..0x80420808). */
+/* How each shell-type item breaks into pieces. */
 /* ITEM_TARU */
 static ShellPilePieceDef sPieces37[18] = {
     { "item_hahen_taru_futa_joint", { -1.85f, 0.0f, 0.0f }, 0.0f },
@@ -269,11 +268,9 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
 
     self->HideInFirstPerson(w->target);
     self->velocity.y -= 0.01f * w->spin;
-    if (w->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->FreeToPool();
-            return;
-        }
+    if (w->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->FreeToPool();
+        return;
     }
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_Translate(m, m, self->velocity);

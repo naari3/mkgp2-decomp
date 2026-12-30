@@ -61,8 +61,15 @@ struct clFlowRound : clFlowProcess {
     clFlowRound();
     virtual ~clFlowRound();
     virtual int Update();
+    void CloseTitle();
     void MoveSelection();
     void UpdateReverseMark();
+    void ResetState();
+    void PickFirstRound(int base);
+    void ShowCupPanel();
+    void CreateGuide();
+    void CreateArrows();
+    void FadeOut();
     void TickTitle();
     virtual void Draw();
     int SetTileState(int index, int state);

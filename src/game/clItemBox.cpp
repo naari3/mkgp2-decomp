@@ -1,15 +1,14 @@
 /*
  * clItemBox: item box objects, the manager's assets and the debris burst with
- * its responder, 0x8005D954..0x8005F5CC (GC/2.6). The .data at 0x803F9C60
- * holds the compiler's member-function-pointer constants
- * (&clItemBox::PopOut, ...): two from the constructors, four from the step
- * table initializer, which the unit's __sinit copies into g_itemBoxStepTable.
- * Built with -inline deferred, which emits functions in reverse source order,
- * so the source runs from the asset functions down to TransitionToDebris, the
- * step functions and last the debris responder. The float pool
- * (0x806D29A8..0x806D2A10) comes from the literals in that emission order.
+ * its responder (GC/2.6). The unit's .data holds the compiler's
+ * member-function-pointer constants (&clItemBox::PopOut, ...): two from the
+ * constructors, four from the step table initializer, which the unit's __sinit
+ * copies into g_itemBoxStepTable. Built with -inline deferred, which emits
+ * functions in reverse source order, so the source runs from the asset
+ * functions down to TransitionToDebris, the step functions and last the debris
+ * responder. The float pool comes from the literals in that emission order.
  * The PMF temporaries are created at parse time, which puts the GroundSnap
- * constant (0x803F9C60) before the XYZ one (0x803F9C6C), as in the target.
+ * constant before the XYZ one, as in the target.
  */
 #include "game/Clamp.h"
 #include "game/DegToRad.h"
@@ -34,7 +33,7 @@
 extern "C" clItemBoxStep g_itemBoxStepTable[4];
 
 /*
- * clItemBoxManager channel binding and asset lifetime, 0x8005F194..0x8005F53C.
+ * clItemBoxManager channel binding and asset lifetime.
  */
 
 extern "C" {
@@ -263,7 +262,7 @@ clItemBoxStep g_itemBoxStepTable[4] = {
     PMF_OF(&clItemBox::Idle),
 };
 
-/* Step functions, debris burst and its responder (0x8005D954..0x8005EA94). */
+/* Step functions, debris burst and its responder. */
 
 bool clItemBox::IsPickedUp() {
     return state == ITEMBOX_GONE;

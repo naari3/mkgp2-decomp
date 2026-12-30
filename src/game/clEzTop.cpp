@@ -46,6 +46,7 @@
 #include "game/ItemAlias.h"
 #include "game/Profiler.h"
 #include "game/SpriteHandle.h"
+#include "game/KeepWithin.h"
 
 inline void ItemSelectChildSprite::SetWidgetPosition(float x, float y) {
     this->x = x;
@@ -218,9 +219,7 @@ clEzTop::clEzTop() {
     roundIndex = g_roundIndex;
     timerOn = g_raceTimerOn;
     kart = g_kartVariant;
-    if (kart < 0) {
-        kart = 0;
-    }
+    KeepAtLeast(kart, 0);
     switch (AI_GetLapBonusSet()) {
     case 0:
         enemyLevel = 1;
@@ -279,9 +278,7 @@ clEzTopInterface::clEzTopInterface() {
     timerOn = g_raceTimerOn;
     kart = g_kartVariant;
     enemyLevel = 1;
-    if (kart < 0) {
-        kart = 0;
-    }
+    KeepAtLeast(kart, 0);
 }
 
 clEzTopForText::~clEzTopForText() {

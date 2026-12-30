@@ -1,6 +1,5 @@
-/* clInputInterface, 0x80039A78..0x80039B1C: the input base class's own file
- * (its own vtable, name string and RTTI). Definitions in reverse order for
- * deferred emission. */
+/* clInputInterface: the input base class's own file (its own vtable, name
+ * string and RTTI). Definitions in reverse order for deferred emission. */
 #include "game/types/clInputInterface.h"
 clInputInterface::clInputInterface() {}
 clInputInterface::~clInputInterface() {}

@@ -343,8 +343,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *work) {
         self->BeginFallFade(&work->timers[0]);
         if (work->target != 0) {
             Vec kartPos;
-            work->target->GetRootPosition(&kartPos);
-            Vec3_Subtract_DestFirst(&work->anchor, &self->position, &kartPos);
+            Item_SetOffsetFromKart(self, work->target, work->anchor, kartPos);
             Vec3_Copy(&work->motion, &self->velocity);
             self->Stop();
         }
@@ -368,8 +367,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *work) {
         Vec kartPos;
         work->motion.y += -0.2f;
         Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->motion);
-        work->target->GetRootPosition(&kartPos);
-        Vec3_Add_DestFirst(&self->position, &kartPos, &work->anchor);
+        Item_StayBesideKart(self, work->target, work->anchor, kartPos);
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:

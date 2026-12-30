@@ -1,5 +1,5 @@
-/* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
- * its vtable, base list and RTTI; deferred generation reverses method order. */
+/* clGameSingle: the race scene. The compiler emits its vtable, base list and
+ * RTTI; deferred generation reverses method order. */
 #include "game/InputButtons.h"
 #include "game/DrawManagerFrame.h"
 #include "game/clGameMain.h"

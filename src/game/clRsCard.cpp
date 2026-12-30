@@ -88,6 +88,7 @@ struct clRsCard : clSceneInterface {
     void StartPrint();
     virtual void Destroy();
     virtual void Update();
+    void CloseTasks();
     virtual void Draw();
     void RewriteOldCard();
     void Result();
@@ -103,21 +104,21 @@ struct clRsCard : clSceneInterface {
 inline clRsCardT1::clRsCardT1() :
     clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), message(new FlowPanel),
     phase(PHASE_WAIT_START) {
-        PreloadResource(RES_BLANK);
-        PreloadResource(RES_SEL3_SHADOW);
-        PreloadResource(RES_SEL_CARD_MARIO);
-        fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
-        message->showBg = 1;
-        message->autoClose = 0;
-        if (CardSession_IsRwDone() == 1) {
-            message->SetLayout(FLOWMSG_TAKE_CARD);
-        } else {
-            message->SetLayout(FLOWMSG_SAVING);
-        }
-        CardSession_PrintResults();
-        CardSession_Start(1);
-        CardSession_RequestEject();
+    PreloadResource(RES_BLANK);
+    PreloadResource(RES_SEL3_SHADOW);
+    PreloadResource(RES_SEL_CARD_MARIO);
+    fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
+    message->showBg = 1;
+    message->autoClose = 0;
+    if (CardSession_IsRwDone() == 1) {
+        message->SetLayout(FLOWMSG_TAKE_CARD);
+    } else {
+        message->SetLayout(FLOWMSG_SAVING);
     }
+    CardSession_PrintResults();
+    CardSession_Start(1);
+    CardSession_RequestEject();
+}
 
 extern int g_cardMenuStep;
 
@@ -325,12 +326,12 @@ void clRsCardT1::Draw() {
 clRsCard::clRsCard() :
     list(new clMnTaskManager), fader(new clIntCounter), state(STATE_INITIAL), selection(0), name(0),
     message(new FlowPanel), oldCard(0) {
-        MenuInput_Enable();
-        fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
-        name = new NameEntry(isEnglishVersion() == 0 ? 1 : 0);
-        message->showBg = 1;
-        message->autoClose = 0;
-    }
+    MenuInput_Enable();
+    fader->Set(0, g_cardFadeFrames, g_cardFadeFrames);
+    name = new NameEntry(isEnglishVersion() == 0 ? 1 : 0);
+    message->showBg = 1;
+    message->autoClose = 0;
+}
 
 clRsCard::~clRsCard() {
     MenuInput_Disable();
@@ -496,6 +497,21 @@ void clRsCard::RewriteOldCard() {
     }
 }
 
+/* Closes the wheel and pedal hints and stops the timer. */
+inline void clRsCard::CloseTasks() {
+    clMnTaskInterface *task = list->Find(TASK_HANDLE);
+    if (task) {
+        task->CloseHandleTask();
+    }
+    task = list->Find(TASK_PEDAL);
+    if (task) {
+        task->ClosePedalTask();
+    }
+    list->Kill(TASK_TIMER);
+    state = STATE_CLOSING;
+    ItemDisplay_GetOrCreate()->Hide();
+}
+
 /* Runs the step of the card screen after a race (the notice waits for the
  * fade or the decide button); then closes the handle, pedal and timer
  * tasks and is done once they and the message are gone. The old card's
@@ -532,17 +548,7 @@ void clRsCard::Update() {
             RewriteOldCard();
             break;
         case STATE_CLOSE: {
-            clMnTaskInterface *task = list->Find(TASK_HANDLE);
-            if (task) {
-                task->CloseHandleTask();
-            }
-            task = list->Find(TASK_PEDAL);
-            if (task) {
-                task->ClosePedalTask();
-            }
-            list->Kill(TASK_TIMER);
-            state = STATE_CLOSING;
-            ItemDisplay_GetOrCreate()->Hide();
+            CloseTasks();
             break;
         }
         case STATE_CLOSING:

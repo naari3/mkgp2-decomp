@@ -57,9 +57,9 @@ void DemoFlow_ResetTwoFlags(void)
     g_demoFlowUnreadFlag = 0;
 }
 
-/* 0x800AC894: boot, build the scene dispatcher (test mode when the boot
- * asked for it), run the game loop, shut down. Called from __start.
- * It returns nothing in the original; other compilers insist on int. */
+/* Boot, build the scene dispatcher (test mode when the boot asked for it), run
+ * the game loop, shut down. Called from __start. It returns nothing in the
+ * original; other compilers insist on int. */
 #ifdef __MWERKS__
 void
 #else

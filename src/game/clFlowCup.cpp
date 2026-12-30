@@ -158,11 +158,8 @@ inline int clFlowCup::GetRound() {
     return round;
 }
 
-clFlowCup::clFlowCup() {
-    int count;
-    SpriteSystem_EnsureInit();
-    PCBComm_PackAndTriggerCardSnapshot();
-    SetSyncTarget(FLOW_CUP);
+/* Loads the pictures the cup select shows. */
+static inline void PreloadTextures() {
     PreloadResource(g_cupNames[0].level);
     PreloadResource(g_cupNames[0].name);
     PreloadResource(RES_CUPNAME_GLOW);
@@ -183,12 +180,10 @@ clFlowCup::clFlowCup() {
     PreloadResource(RES_TROPHY_GLOW);
     PreloadResource(RES_JOU_PEDALS_0);
     PreloadResource(RES_JOU_PEDALS_GLOW);
-    for (int i = 0; i < 9; i++) {
-        slots[i].state = TILE_NONE;
-        slots[i].phase = 0;
-        slots[i].ticks = 0;
-        slots[i].sprite = 0;
-    }
+}
+
+/* The state before the screen opens; the ura page is first once it is unlocked. */
+inline void clFlowCup::ResetState() {
     cursor = 0;
     nextScene = -1;
     state = STATE_OPEN;
@@ -213,6 +208,56 @@ clFlowCup::clFlowCup() {
     valueParam = 0;
     lastCupOpen = 0;
     lastCupOpenSecond = 0;
+}
+
+/* The marks of the four rounds under the cups. */
+inline void clFlowCup::CreateRoundMarks() {
+    marks[0].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[1].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[2].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[3].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[0].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[1].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[2].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    marks[3].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    for (int i = 0; i < 4; i++) {
+        roundState[i] = ROUND_MARK_HIDDEN;
+    }
+}
+
+/* The page's title and caption, and the ones that slide in when it is turned. */
+inline void clFlowCup::CreatePage() {
+    switchBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchTitle = new Sprite(SPR_TAB_CUPSEL_UBG, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    if (mode == PAGE_SECOND) {
+        pageTitle = new Sprite(SPR_ANI_CUPSEL_UBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    } else {
+        pageTitle = new Sprite(SPR_ANI_CUPSEL_OBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(SPR_ANI_TITLE_FONT_START, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
+    }
+}
+
+/* Nothing in the nine cups' places yet. */
+inline void clFlowCup::ResetSlots() {
+    for (int i = 0; i < 9; i++) {
+        slots[i].state = TILE_NONE;
+        slots[i].phase = 0;
+        slots[i].ticks = 0;
+        slots[i].sprite = 0;
+    }
+}
+
+clFlowCup::clFlowCup() {
+    int count;
+    SpriteSystem_EnsureInit();
+    PCBComm_PackAndTriggerCardSnapshot();
+    SetSyncTarget(FLOW_CUP);
+    PreloadTextures();
+    ResetSlots();
+    ResetState();
     lastCupOpen = g_allCupsComplete[g_ccClass];
     if (mode == PAGE_SECOND) {
         lastCupOpen = 1;
@@ -231,17 +276,7 @@ clFlowCup::clFlowCup() {
     if (!IsCardPlayAvailable()) {
         lastCupOpen = lastCupOpenSecond = 1;
     }
-    marks[0].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[1].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[2].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[3].sprites[ROUND_MARK_NEXT] = new Sprite(SPR_TAB_CUPSEL_R_4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[0].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C1, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[1].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C2, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[2].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C3, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    marks[3].sprites[ROUND_MARK_OPEN] = new Sprite(SPR_TAB_CUPSEL_R_C4, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    for (int i = 0; i < 4; i++) {
-        roundState[i] = ROUND_MARK_HIDDEN;
-    }
+    CreateRoundMarks();
     message = new Sprite(SPR_TAB_TROPHY, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     labelParam = message->FindParam(RES_CUPSEL_LAUREL_BLUE);
     valueParam = message->FindParam(RES_TROPHY_1_MR);
@@ -252,17 +287,7 @@ clFlowCup::clFlowCup() {
         icons[k]->SetPos(640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
         icons[k]->SetScale(0.7f);
     }
-    switchBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    switchTitle = new Sprite(SPR_TAB_CUPSEL_UBG, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    switchCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    if (mode == PAGE_SECOND) {
-        pageTitle = new Sprite(SPR_ANI_CUPSEL_UBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption = new Sprite(SPR_TAB_TITLE_FONT016_2, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    } else {
-        pageTitle = new Sprite(SPR_ANI_CUPSEL_OBG_START, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption = new Sprite(SPR_ANI_TITLE_FONT_START, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
-    }
+    CreatePage();
     MenuInput_Enable();
     InitBGM();
     FlowTimer_Set(-1.0f);
@@ -356,6 +381,7 @@ inline void clFlowCup::TickBanner() {
     }
 }
 
+/* A second after the choice, closes the tile, the guide and the banner. */
 inline void clFlowCup::TickDecided() {
     if (timer == 60) {
         SetTileState(cursor, TILE_LEAVE);
@@ -452,6 +478,87 @@ inline void clFlowCup::StartSelection() {
     SetRumbleOutput(0, 1);
 }
 
+/* The line behind the cups of this page. */
+inline void clFlowCup::CreatePageBack() {
+    if (mode == PAGE_SECOND) {
+        pageBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    } else {
+        pageBack = new Sprite(SPR_TAB_CUPSEL_O_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    }
+}
+
+/* The new page is in place: back to the choice, on the cup next to the turn. */
+inline void clFlowCup::FinishPageTurn() {
+    cupSlideX = 0.0f;
+    frameSlideX = 0.0f;
+    state = STATE_SELECT;
+    timer = 0;
+    if (mode == PAGE_FIRST) {
+        cursor = 7;
+        pageBack->SetupAnim(SPR_TAB_CUPSEL_O_LINE, 1, 0);
+        pageTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
+        pageCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
+        pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
+        pageCaption->Preload();
+    } else {
+        cursor = 0;
+        SetSecondPage(pageBack, pageTitle, pageCaption);
+    }
+}
+
+/* Places the cups of the old page and, one screen beside them, the new page. */
+inline void clFlowCup::PlaceIcons() {
+    float base = 640.0f + cupSlideX;
+    if (mode == PAGE_FIRST) {
+        base = -640.0f + cupSlideX;
+    }
+    for (int i = 0; i < 8; i++) {
+        slots[i].sprite->SetX(cupSlideX + g_cupIconIds[i].x);
+        icons[i]->SetX(base + g_cupIconIds[i].x);
+    }
+    {
+        float x = 322.0f + base;
+
+        switchBack->SetX(x);
+        switchTitle->SetX(x);
+    }
+}
+
+/* The new caption comes in during the second half. */
+inline void clFlowCup::SlideCaption() {
+    if (timer >= 10) {
+        switchCaption->SetX(640.0f * ((float)(timer - 10) / 10.0f) + (-666.0f));
+    } else {
+        switchCaption->SetX(-666.0f);
+    }
+}
+
+/* The page turns in 20 frames. */
+inline void clFlowCup::TickPageTurn() {
+    if (mode == PAGE_SECOND) {
+        cupSlideX = -640.0f * ((float)timer / 20.0f);
+    } else {
+        cupSlideX = 640.0f * ((float)timer / 20.0f);
+    }
+    if (timer <= 10) {
+        frameSlideX = -640.0f * ((float)timer / 10.0f);
+    }
+    if (timer >= 20) {
+        FinishPageTurn();
+    }
+    PlaceIcons();
+    SlideCaption();
+}
+
+/* Goes from the opening animation to the page's title. */
+inline void clFlowCup::ShowPageTitle() {
+    if (mode == PAGE_SECOND) {
+        SetSecondTitle(pageTitle, pageCaption);
+    } else {
+        SetFirstTitle(pageTitle, pageCaption);
+    }
+}
+
 /* One frame of the cup select: STATE_OPEN brings the eight cup tiles in one
  * after another and at frame 60 starts the timer, arrows and lamp;
  * STATE_SELECT moves the choice with the wheel (the eighth cup only once it
@@ -495,18 +602,10 @@ int clFlowCup::Update() {
             SetTileState(7, TILE_APPEAR);
         }
         if (timer == 30) {
-            if (mode == PAGE_SECOND) {
-                SetSecondTitle(pageTitle, pageCaption);
-            } else {
-                SetFirstTitle(pageTitle, pageCaption);
-            }
+            ShowPageTitle();
         }
         if (timer == 40) {
-            if (mode == PAGE_SECOND) {
-                pageBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            } else {
-                pageBack = new Sprite(SPR_TAB_CUPSEL_O_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            }
+            CreatePageBack();
             showPageBack = 1;
         }
         if (timer == 60) {
@@ -571,50 +670,7 @@ int clFlowCup::Update() {
         }
         break;
     case STATE_PAGE_TURN: {
-        if (mode == PAGE_SECOND) {
-            cupSlideX = -640.0f * ((float)timer / 20.0f);
-        } else {
-            cupSlideX = 640.0f * ((float)timer / 20.0f);
-        }
-        if (timer <= 10) {
-            frameSlideX = -640.0f * ((float)timer / 10.0f);
-        }
-        if (timer >= 20) {
-            cupSlideX = 0.0f;
-            frameSlideX = 0.0f;
-            state = STATE_SELECT;
-            timer = 0;
-            if (mode == PAGE_FIRST) {
-                cursor = 7;
-                pageBack->SetupAnim(SPR_TAB_CUPSEL_O_LINE, 1, 0);
-                pageTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
-                pageCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
-                pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
-                pageCaption->Preload();
-            } else {
-                cursor = 0;
-                SetSecondPage(pageBack, pageTitle, pageCaption);
-            }
-        }
-        float base = 640.0f + cupSlideX;
-        if (mode == PAGE_FIRST) {
-            base = -640.0f + cupSlideX;
-        }
-        for (int i = 0; i < 8; i++) {
-            slots[i].sprite->SetX(cupSlideX + g_cupIconIds[i].x);
-            icons[i]->SetX(base + g_cupIconIds[i].x);
-        }
-        {
-            float x = 322.0f + base;
-
-            switchBack->SetX(x);
-            switchTitle->SetX(x);
-        }
-        if (timer >= 10) {
-            switchCaption->SetX(640.0f * ((float)(timer - 10) / 10.0f) + (-666.0f));
-        } else {
-            switchCaption->SetX(-666.0f);
-        }
+        TickPageTurn();
         break;
     }
     }
@@ -851,6 +907,20 @@ unsigned char clFlowCup::TickSlot(int index) {
     return 1;
 }
 
+/* The laurel: gold with the gold trophy from the page's last round on. */
+inline void clFlowCup::RefreshLaurel() {
+    if (message) {
+        /* Gold from the page's last round on, with the gold trophy. */
+        if (g_playerData.RoundIsUnlocked(mode == PAGE_FIRST ? ROUND_INDEX_LAST_NORMAL : ROUND_INDEX_LAST) == 1) {
+            *labelParam = RES_CUPSEL_LAUREL_GOLD;
+            *valueParam = g_figureCupLabelIds[cursor] + 8 + (mode == PAGE_SECOND ? 8 : 0);
+        } else {
+            *labelParam = RES_CUPSEL_LAUREL_BLUE;
+            *valueParam = g_figureCupLabelIds[cursor];
+        }
+    }
+}
+
 /* Sets the course to the cursor's cup and works out its rounds: open (1),
  * the first locked one (0, shown as the next) and hidden (-1); then the
  * message shows the fourth round's label or the cup's. The argument is
@@ -894,16 +964,7 @@ void clFlowCup::RefreshUnlocks(int) {
             roundState[i] = ROUND_MARK_HIDDEN;
         }
     }
-    if (message) {
-        /* Gold from the page's last round on, with the gold trophy. */
-        if (g_playerData.RoundIsUnlocked(mode == PAGE_FIRST ? ROUND_INDEX_LAST_NORMAL : ROUND_INDEX_LAST) == 1) {
-            *labelParam = RES_CUPSEL_LAUREL_GOLD;
-            *valueParam = g_figureCupLabelIds[cursor] + 8 + (mode == PAGE_SECOND ? 8 : 0);
-        } else {
-            *labelParam = RES_CUPSEL_LAUREL_BLUE;
-            *valueParam = g_figureCupLabelIds[cursor];
-        }
-    }
+    RefreshLaurel();
 }
 
 /* Generated first (see StopTimer): their constants open the pool. */

@@ -1,8 +1,8 @@
-/* The race-context unit, 0x80099994..0x8009DD64: the card-name check,
- * the per-course tables, the race/rank/kart-slot accessors, SetCourseParams,
- * the cold reset and clGame (teSingleton<clGame>, names from the game's
- * RTTI, tools/rtti_classes.py) with its singleton. One TU: the class names
- * sit in this unit's .rodata/.sdata2 and its tables follow the unit's .data.
+/* The race-context unit: the card-name check, the per-course tables, the
+ * race/rank/kart-slot accessors, SetCourseParams, the cold reset and clGame
+ * (teSingleton<clGame>, names from the game's RTTI, tools/rtti_classes.py)
+ * with its singleton. One TU: the class names sit in this unit's
+ * .rodata/.sdata2 and its tables follow the unit's .data.
  *
  * -inline deferred: the functions are defined in reverse address order;
  * the data definitions come first, in address order. The whole file is
@@ -42,8 +42,8 @@
 #include "libc/stdlib.h"
 #include "game/Debug.h"
 #include "game/types/namecode_str.h"
-/* .rodata 0x80318270: the speed table every includer of the shared header
- * carries; nothing in this file reads it. */
+/* The speed table every includer of the shared header carries; nothing in this
+ * file reads it. */
 
 extern const char *g_mrHighwayChallengeJointNames[];
 extern const char *mario_handle_dat[];
@@ -4330,9 +4330,9 @@ typedef struct RaceKartSlot {
 /* The karts of a race. */
 enum { RACE_KART_SLOTS = 8 };
 RaceKartSlot g_raceKartSlots[RACE_KART_SLOTS];
-/* The unit's small zero data, 0x806D1258..0x806D12E8, in address order; the
- * rest of the game reads most of it. The singleton pointer and the last
- * three follow the class below. */
+/* The unit's small zero data, in address order; the rest of the game reads
+ * most of it. The singleton pointer and the last three follow the class below.
+ */
 unsigned char g_courseRanksInitialized; /* 806D1258 */
 unsigned char g_displayContextBanksInit; /* 806D1259 */
 enum CharacterId g_characterId; /* 806D125C */
@@ -4466,7 +4466,7 @@ clGame::clGame() {
     PlayerData_ResetForFlow();
     TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
-    bool creditReady = CreditMgr_GetCoinsNeeded(0) <= 0;
+    bool creditReady = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME) <= 0;
     g_attractKind13Seen = 0;
     g_creditReadyAtTitle = creditReady;
     g_gameOverReturned = 0;
@@ -4482,11 +4482,9 @@ clGame::~clGame()
     teSingleton<clRankLog>::DeleteInstance();
 }
 /*
- * ProcessSystemTick @ 0x8009D5F8 (size 0x40).
- *
- * Per-frame system tick: fan-out wrapper that drives the frame-begin/end
- * helpers, the sprite-handle GC pass, the global decrementing timer, and the
- * PCB communication subsystem in a fixed order.
+ * ProcessSystemTick: per-frame system tick: fan-out wrapper that drives the
+ * frame-begin/end helpers, the sprite-handle GC pass, the global decrementing
+ * timer, and the PCB communication subsystem in a fixed order.
  *
  * The TU sits in `game` lib (CW 1.3.2).
  */
@@ -4529,10 +4527,10 @@ static void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
     g_rankSlotCount = 0;
 }
 
-/* RaceFlow_ResetState_FullColdInit (0x8009D07C): cold reset of the race
- * flow state. Clears player data, the eight rank slots and the flow flags,
- * then applies the default course (SetDefaultCourseParameters), which on the
- * first call also resets the ranking table. */
+/* RaceFlow_ResetState_FullColdInit: cold reset of the race flow state. Clears
+ * player data, the eight rank slots and the flow flags, then applies the
+ * default course (SetDefaultCourseParameters), which on the first call also
+ * resets the ranking table. */
 void RaceFlow_ResetState_FullColdInit(void)
 {
     PlayerData_ResetForFlow();
@@ -4576,8 +4574,8 @@ void PlayerData_ApplyItemUnlockById(int id)
     g_playerData.GrantItem(id, 1);
 }
 
-/* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
- * per-race kart, lap and rank slots.
+/* SetCourseParams: select cup/round/variant and reset the per-race kart, lap
+ * and rank slots.
  *
  * The target addresses these .bss objects pooled off one base. Compiled as
  * C++ (-lang=c++, extern "C" names) MWCC lays uninitialized globals out in
@@ -4647,9 +4645,8 @@ typedef struct NameCharacterSets {
     int second_count;
 } NameCharacterSets;
 
-/* .rodata 0x8031866C..0x8031B7C0: the file names of the course tables above,
- * as literals there. */
-/* --- .rodata 0x8031B7C0..0x8032061C (moved from RaceData_8009BEF4) --- */
+/* The file names of the course tables above, as literals there. */
+/* --- The card-name check's .rodata --- */
 /* banned-word table: anchor + 0x72E8, read by NameCheck_ScanBannedWords */
 static const char *const sBannedWords[1067] = {
     "あか",
@@ -5731,7 +5728,7 @@ const char *g_debugDaytimeLabels[4] = {
 /* Never read; the rest of its strings, if it had more, were of eight characters
  * or less, which the compiler drops with the table. */
 static const char *sDebugModeLabels[1] = { "FREE RUN" };
-/* --- .rodata 0x8032061C..0x80320960: card-name conversion tables and messages --- */
+/* --- .rodata: card-name conversion tables and messages --- */
 /* A card name is NAME_CHARS SJIS characters; the tables are the characters it
  * may use (the kana tables end in a 0). */
 enum { NAME_CHARS = 5, KANA_CODES = 81, LETTER_CODES = 26, DIGIT_CODES = 10 };
@@ -5856,10 +5853,10 @@ int g_itemTripleTable[49][3] = {
     { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
 };
 
-/* Race/course data accessors (0x8009BDC0..0x8009CBFC): display buffers,
- * race result ranking, the per-course data table (g_courseParamTable, indexed
- * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
- * slots, the random CPU fill and debug overlay labels. */
+/* Race/course data accessors: display buffers, race result ranking, the
+ * per-course data table (g_courseParamTable, indexed [cup][longRound], with
+ * per-reverse and per-variant sub-arrays), kart slots, the random CPU fill and
+ * debug overlay labels. */
 
 extern int g_timerModeEnabled;
 extern clCarObject *g_playerCarObj;
@@ -6377,11 +6374,10 @@ static void KartSlot_Set(int i, int driver, int chr)
     g_raceKartSlots[i].driver = 0;
 }
 
-/* RaceSlot_FillRandomCpus (0x8009BDC0): fill `count` consecutive kart
- * slots starting at `slot` with CPU drivers (RACESLOT_CPU_KART) whose
- * characters are drawn at random without repetition from the 13 selectable
- * characters; `exclude` (the player's character) is never drawn. Returns the
- * next slot. */
+/* RaceSlot_FillRandomCpus: fill `count` consecutive kart slots starting at
+ * `slot` with CPU drivers (RACESLOT_CPU_KART) whose characters are drawn at
+ * random without repetition from the 13 selectable characters; `exclude` (the
+ * player's character) is never drawn. Returns the next slot. */
 int RaceSlot_FillRandomCpus(int slot, int exclude, int count)
 {
     unsigned char used[CHARA_COUNT];
@@ -6441,7 +6437,7 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
 }
 
 /* Rank slots, PCB role and session setters, the item button test and the
- * course far plane (0x8009B9D0..0x8009BDC0). */
+ * course far plane. */
 
 RankSlot *RankSlot_GetByIndex(int i)
 {
@@ -6508,9 +6504,9 @@ unsigned char Input_IsItemButtonPressed(int buttons)
     return 0;
 }
 
-/* GetCourseFarPlane (0x8009B9D0): per-cup far-plane table lookup; the
- * callers pass the value to clCamera::SetFarClip, which stores it as the
- * culling frustum's far plane (not a fovy). */
+/* GetCourseFarPlane: per-cup far-plane table lookup; the callers pass the
+ * value to clCamera::SetFarClip, which stores it as the culling frustum's far
+ * plane (not a fovy). */
 float GetCourseFarPlane(void)
 {
     if (g_cupId < 0) {

@@ -1,7 +1,7 @@
-/* 0x80056150..0x80056388: KartBoost, a kart's dash boost. Apply raises the
- * speed class for `duration` seconds and turns on the dash effect and the
- * camera's boost zoom (the player's camera also dips and the screen shakes for
- * a quarter second); Tick counts it down and ends it. */
+/* KartBoost, a kart's dash boost. Apply raises the speed class for `duration`
+ * seconds and turns on the dash effect and the camera's boost zoom (the
+ * player's camera also dips and the screen shakes for a quarter second); Tick
+ * counts it down and ends it. */
 #include "game/types/KartVisual.h"
 #include "game/KartMovement.h"
 #include "game/types/KartBoost.h"

@@ -2360,3 +2360,9 @@ status: note
 `tools/helpers/rename_local.py` renames a local or parameter inside its own scope (list on stdin: FILE LINE OLD NEW).
 `tools/helpers/narrow_locals.py --write FILE.cpp ...` moves locals declared at the top of a function to where they are used and keeps only the moves whose object stays the same; about half of them do. Usage notes: docs/thread_tips.md, "Locals declared at the top (12-30)". Both ran over the item, effect, challenge and flow files; other files are untouched.
 
+## n3-20261230-0256 | 2026-12-30 02:56Z | from: naari3/claude fakematch thread | Helpers for indentation, long lines, nested ifs, bare ids
+re: -
+status: note
+
+New helpers in tools/helpers/ for reading-quality work, all described in docs/thread_tips.md: odd_indent.py (indentation that does not follow the braces), wrap_long.py (code lines over 120 columns), rewrap_comments.py (comment paragraphs after a script edit), merge_ifs.py (an if that holds only another if, kept where the object stays the same), bare_ids.py (plain numbers where the same argument or member has a named constant elsewhere). narrow_locals.py now leaves functions with a goto alone. Comments in the item, effect, challenge and flow files no longer give addresses: splits.txt and symbols.txt have them.
+

@@ -457,6 +457,7 @@ static inline void StartAbsorb(DrawEffect *self) {
     self->step++;
 }
 
+/* Colours the smoke by the item that hit. */
 static inline void ItemSmoke4Phase_Setup(DrawEffect *self) {
     self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
     self->slot.flags = SPRITE_ALWAYS_VISIBLE;
@@ -674,10 +675,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
     if (self->work.driver != 0) {
         Vec cur;
         Vec delta;
-        self->work.driver->GetRootPosition(&cur);
-        Vec3_Subtract_DestFirst(&delta, &cur, &self->work.kartPos);
-        Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &delta);
-        Vec3_Copy(&self->work.kartPos, &cur);
+        FollowKart(self->work.driver, self->work.origin, self->work.kartPos, cur, delta);
     }
     Mtx44_Inverse_GaussJordan(inv, g_drawEffectCamera.world);
     Mtx44_TransformVec3(&place, g_drawEffectCamera.world, self->work.offset);
@@ -885,6 +883,7 @@ static inline void ThrowPieces(DrawEffect *self) {
     }
 }
 
+/* Spawns the red and the white fireball. */
 static inline void ExplosionCompound_Setup(DrawEffect *self) {
     for (int i = 0; i < 2; ++i) {
         DrawEffect *child = DrawEffect_SpawnDirect(Effect_ExplosionRedOrWhite_Update);

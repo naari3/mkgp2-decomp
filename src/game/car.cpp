@@ -316,10 +316,9 @@ int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *o
 int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 
-/* .rodata 0x802EBA18..0x802EDB20 is owned by this TU: the tables are
- * file-local, so functions that touch two or more of them address them off
- * one section anchor (lis/addi rBase, then addi rX, rBase, off), as
- * ItemStateBlock::TryStartByCategory does. */
+/* This TU owns its .rodata: the tables are file-local, so functions that touch
+ * two or more of them address them off one section anchor (lis/addi rBase,
+ * then addi rX, rBase, off), as ItemStateBlock::TryStartByCategory does. */
 struct BoostVisualBlend {
     float visual, speed, accel, grip;
 };
@@ -650,10 +649,8 @@ inline float clCarObject::GetEngineVolume() {
                                   0.0f, drift);
         } else if (mv->speedCurve.capped == 1) {
             float best = movement->speedCurve.TopSpeed();
-            if (mv->speedCurve.clamp == 1) {
-                if (best >= KMH(200.0f)) {
-                    best = KMH(200.0f);
-                }
+            if (mv->speedCurve.clamp == 1 && best >= KMH(200.0f)) {
+                best = KMH(200.0f);
             }
             vol = Saturate<float>(drift * (GetCurrentSpeed() / (3.6f * best)), 0.0f,
                                   drift);
@@ -1364,11 +1361,9 @@ void clCarObject::UpdateCoinBonus() {
     if (bus->HasFlag(ITEMFX_JUMP_FUUIN) == 1) {
         input->SetCooldown(2);
     }
-    if (boost->IsActive() == 0) {
-        if (boosting == 1) {
-            bus->ClearGroups(ITEMFX_GROUP_40);
-            boosting = 0;
-        }
+    if (boost->IsActive() == 0 && boosting == 1) {
+        bus->ClearGroups(ITEMFX_GROUP_40);
+        boosting = 0;
     }
 }
 
@@ -1406,15 +1401,13 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
     const unsigned int &terrainL = movement->GetTerrainL();
     const unsigned int &terrainR = movement->GetTerrainR();
     if (GetCurrentSpeed() > 0.0f) {
-        if (fwdSpeed < 0.999f || terrainL == 4 || terrainR == 4) {
-            if (rumbleCooldown <= 0) {
-                rumbleSign *= -1.0f;
-                fwdSpeed = 0.7f * rumbleSign;
-                if (isPlayer != 0) {
-                    StrPcb_GetInstance()->StartShake(3, 3, fwdSpeed);
-                }
-                rumbleCooldown = 3;
+        if ((fwdSpeed < 0.999f || terrainL == 4 || terrainR == 4) && rumbleCooldown <= 0) {
+            rumbleSign *= -1.0f;
+            fwdSpeed = 0.7f * rumbleSign;
+            if (isPlayer != 0) {
+                StrPcb_GetInstance()->StartShake(3, 3, fwdSpeed);
             }
+            rumbleCooldown = 3;
         }
     }
     if (movement->landed == 1) {
@@ -1589,11 +1582,9 @@ void clCarObject::Tick() {
         airTime = 0.0f;
         movement->maxFallSpeed = 35.0f;
     }
-    if (boost->IsActive() == 0) {
-        if (engineVolume > 0.78f) {
-            engineVolume -= 0.002f;
-            KeepAtLeast(engineVolume, 0.78f);
-        }
+    if (boost->IsActive() == 0 && engineVolume > 0.78f) {
+        engineVolume -= 0.002f;
+        KeepAtLeast(engineVolume, 0.78f);
     }
     float volume = GetEngineVolume();
     audio->SetEngineVolume(volume);
@@ -1654,12 +1645,10 @@ inline void ItemSecondaryLane::Confirm() {
  * and the second lane's item go back to normal. */
 void clCarObject::EndDrift() {
 
-    if (drifting != 0) {
-        if (driftTime >= 5.0f) {
-            clRankLog *t = teSingleton<clRankLog>::GetInstance();
-            if (t != 0) {
-                t->OnDriftEnd(kartSlot, driftTime);
-            }
+    if (drifting != 0 && driftTime >= 5.0f) {
+        clRankLog *t = teSingleton<clRankLog>::GetInstance();
+        if (t != 0) {
+            t->OnDriftEnd(kartSlot, driftTime);
         }
     }
     drifting = 0;
@@ -1770,10 +1759,8 @@ void clCarObject::ApplyImpact(bool heavyResists, float x, float y, float z) {
 
 int clCarObject::CancelItem() {
     int ret = driver->CancelHeldItem();
-    if (ret != -1 && itemSelect) {
-        if (!itemSelect->CancelItem(driver.get())) {
-            return -1;
-        }
+    if (ret != -1 && itemSelect && !itemSelect->CancelItem(driver.get())) {
+        return -1;
     }
     return ret;
 }
@@ -1797,15 +1784,11 @@ unsigned char clCarObject::GrantItem(int count, unsigned char force) {
     if (count <= 0) {
         return 0;
     }
-    if (!force) {
-        if (driver->GetCurrentItemId() >= 0) {
-            return 0;
-        }
+    if (!force && driver->GetCurrentItemId() >= 0) {
+        return 0;
     }
-    if (itemSelect) {
-        if (!itemSelect->GiveItemOrQueueDrop(driver.get(), count, 1)) {
-            return 0;
-        }
+    if (itemSelect && !itemSelect->GiveItemOrQueueDrop(driver.get(), count, 1)) {
+        return 0;
     }
     audio->PlayVoice(CHARAVOICE_ITEM);
     return 1;
@@ -1945,12 +1928,10 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     }
     ItemEffectBus *bus = driver->GetItemBus();
     if (!bus->MarkItemStruck(id)) {
-        if (drifting == 1) {
-            if (bus->HasFlag(ITEMFX_SHIELD) == 1) {
-                stats = teSingleton<clRankLog>::GetInstance();
-                if (stats != 0 && id < ITEM_COUNT) {
-                    stats->OnShieldBlock(kartSlot, ItemClass_GetCategory(id));
-                }
+        if (drifting == 1 && bus->HasFlag(ITEMFX_SHIELD) == 1) {
+            stats = teSingleton<clRankLog>::GetInstance();
+            if (stats != 0 && id < ITEM_COUNT) {
+                stats->OnShieldBlock(kartSlot, ItemClass_GetCategory(id));
             }
         }
         return 0;

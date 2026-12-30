@@ -1,8 +1,8 @@
-/* CardSaveData_Parser.cpp: the legacy card records. The parameter tables
- * (.rodata 0x80315378..), the record schemas and their field names, the two
- * decoders (v0 records through UnpackV1, v1 through CardSaveData_Parser),
- * the checksum check, the dispatcher, the item aliases and the defaults of a
- * fresh card. The decoders and the checksum keep C linkage. */
+/* CardSaveData_Parser.cpp: the legacy card records. The parameter tables, the
+ * record schemas and their field names, the two decoders (v0 records through
+ * UnpackV1, v1 through CardSaveData_Parser), the checksum check, the
+ * dispatcher, the item aliases and the defaults of a fresh card. The decoders
+ * and the checksum keep C linkage. */
 #include "game/GameIds.h"
 #include "game/CardTrack.h"
 #include "game/PlayerData.h"
@@ -683,20 +683,20 @@ u8 LegacyCardData::Unpack(const void *raw, u8 publish) {
     if (version < 0) return 0;
     memcpy(copy, raw, CARD_TRACK_BYTES);
     if (version >= 0) {
-      if (version == CARDVER_LEGACY_0) {
-        pack = new Bitpack(g_cardFieldsV0, 0x37, copy, 0);
-        if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES)
-            result = UnpackV1(pack, publish);
-        remain = 0;
-        if (publish == 1) g_playerData.locTestCard = 1;
-      } else if (version == CARDVER_LEGACY_1) {
-        pack = new Bitpack(g_cardFieldsV1, 0x40, copy, 0);
-        if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES)
-            result = CardSaveData_Parser(this, pack, publish);
-      } else {
-        DebugPrintf("no card data\n");
-        return 0;
-      }
+        if (version == CARDVER_LEGACY_0) {
+            pack = new Bitpack(g_cardFieldsV0, 0x37, copy, 0);
+            if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES)
+                result = UnpackV1(pack, publish);
+            remain = 0;
+            if (publish == 1) g_playerData.locTestCard = 1;
+        } else if (version == CARDVER_LEGACY_1) {
+            pack = new Bitpack(g_cardFieldsV1, 0x40, copy, 0);
+            if (bitpack_get_used_bytes(pack) <= CARD_TRACK_BYTES)
+                result = CardSaveData_Parser(this, pack, publish);
+        } else {
+            DebugPrintf("no card data\n");
+            return 0;
+        }
     } else {
         DebugPrintf("no card data\n");
         return 0;
@@ -926,10 +926,10 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     }
     unlock = 0;
     {
-    for (int unlockIndex = 0; unlockIndex < 100; unlockIndex++) {
-        bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &unlock, unlockIndex);
-        dest->getItemList[unlockIndex] = CardFlag(unlock);
-    }
+        for (int unlockIndex = 0; unlockIndex < 100; unlockIndex++) {
+            bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &unlock, unlockIndex);
+            dest->getItemList[unlockIndex] = CardFlag(unlock);
+        }
     }
     for (i = 0; i < 203; i++) {
         const CardUnlockRule *rule = &sCardUnlockTable.rules[i];
@@ -952,15 +952,15 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     bitpack_read_field_by_name(pack, "MISS-GP", &enabled, 0);
     dest->missGp = CardFlag(enabled);
     {
-    fields = kBattleTagFields;
-    for (unsigned int group = 0; group < 6; group++, fields += 2) {
-        selection = 0;
-        selectedFlag = 0;
-        bitpack_read_field_by_name(pack, fields[0], &selection, 0);
-        bitpack_read_field_by_name(pack, fields[1], &selectedFlag, 0);
-        dest->battleWin[group] = selection;
-        dest->battleLose[group] = CardFlag(selectedFlag);
-    }
+        fields = kBattleTagFields;
+        for (unsigned int group = 0; group < 6; group++, fields += 2) {
+            selection = 0;
+            selectedFlag = 0;
+            bitpack_read_field_by_name(pack, fields[0], &selection, 0);
+            bitpack_read_field_by_name(pack, fields[1], &selectedFlag, 0);
+            dest->battleWin[group] = selection;
+            dest->battleLose[group] = CardFlag(selectedFlag);
+        }
     }
     unsigned int mileage = 0;
     bitpack_read_field_by_name(pack, "PLAYCOUNT-TAG", &mileage, 0);

@@ -1122,6 +1122,7 @@ const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
 const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
 const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
 
+/* Colours the puff by the ground and starts it near the kart, at a random size. */
 static inline void Smoke_Setup(DrawEffect *self, Vec &kartPos) {
     self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
     switch (self->work.spray.ground) {
@@ -1919,6 +1920,7 @@ static inline void DriftGlow_Fade(DrawEffect *self, KartFxState *payload) {
     }
 }
 
+/* The glow has the spark's colour and a size per character. */
 static inline void DriftGlow_Setup(DrawEffect *self) {
     self->slot.BindResource(FXMODEL_DRIFT_GLOW);
     self->slot.SetMatrixSourceEnabled(1);
@@ -2150,6 +2152,8 @@ static inline void Shield_HideInFirstPerson(DrawEffect *&part, KartDriver *&kart
     }
 }
 
+/* Turns the arrows once around in half a second, then holds the shield or, if
+ * it is already ending, starts blocking. */
 static inline void Shield_Open(DrawEffect *self, int ending) {
     switch (self->step) {
     case DRAWEFFECT_STATE_SETUP:
@@ -2181,6 +2185,7 @@ static inline void Shield_Open(DrawEffect *self, int ending) {
     }
 }
 
+/* Picks the model of the shield and makes the parts its kind has. */
 static inline void Shield_Setup(DrawEffect *self) {
     if (self->variant == SHIELDFX_PLAIN)
         self->slot.BindResourceEx(FXMODEL_SIELD_CUP);
@@ -2227,6 +2232,46 @@ static inline void Shield_StartHold(DrawEffect *self, int active) {
     self->work.charge.scale = 1.0f;
     self->work.charge.t = 0.0f;
     ++self->step;
+}
+
+/* Frees the parts with the shield. */
+static inline void Shield_FreeParts(DrawEffect *self) {
+    self->work.children[SHIELD_ARROW]->Free();
+    self->work.children[SHIELD_GLOW]->Free();
+    self->work.children[SHIELD_REFLECT_ARROW]->Free();
+    self->work.children[SHIELD_WAVE]->Free();
+    self->work.children[SHIELD_ARROW] = 0;
+    self->work.children[SHIELD_GLOW] = 0;
+    self->work.children[SHIELD_REFLECT_ARROW] = 0;
+    self->work.children[SHIELD_WAVE] = 0;
+}
+
+/* The reflecting shield's pattern runs with the kart's speed. */
+static inline void Shield_Scroll(DrawEffect *self, KartFxState *owner) {
+    float scroll = Vec3_Magnitude(&owner->travel) / 100.0f;
+    KeepAtMost(scroll, 1.0f / 30.0f);
+    KeepAtLeast(scroll, 0.001f);
+    self->slot.SetUVScroll(scroll, 0.0f);
+}
+
+/* The size goes by the character and the size of the kart. */
+static inline void Shield_Resize(DrawEffect *self) {
+    int character = KartFx_GetCharacter(self->work.driver);
+    float factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
+    float scale = 1.3f * self->work.driver->GetFxSizeFactor();
+    scale = self->work.charge.scale * scale;
+    scale *= factor;
+    self->scale = scale;
+}
+
+/* The wave shows while the tires slip hard. */
+static inline void Shield_FadeWave(DrawEffect *self, KartFxState *owner, int active) {
+    if (active && 0.5f <= owner->tireStrength) {
+        Shield_FadeIn(self->work.children[SHIELD_WAVE], 0.1f);
+    } else {
+        self->work.children[SHIELD_WAVE]->slot.alpha -= 0.05f;
+        KeepAtLeast(self->work.children[SHIELD_WAVE]->slot.alpha, 0.0f);
+    }
 }
 
 /* The shield around the kart while ITEMFX_SHIELD is set (variant 0:
@@ -2301,12 +2346,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
             Shield_FadeOut(self->work.children[SHIELD_REFLECT_ARROW], 0.1f);
         }
         if (self->work.children[SHIELD_WAVE]) {
-            if (active && 0.5f <= owner->tireStrength) {
-                Shield_FadeIn(self->work.children[SHIELD_WAVE], 0.1f);
-            } else {
-                self->work.children[SHIELD_WAVE]->slot.alpha -= 0.05f;
-                KeepAtLeast(self->work.children[SHIELD_WAVE]->slot.alpha, 0.0f);
-            }
+            Shield_FadeWave(self, owner, active);
         }
         if (self->work.shield.opened && ending) {
             self->GoTo(SHIELD_BLOCKING);
@@ -2350,14 +2390,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        self->work.children[SHIELD_ARROW]->Free();
-        self->work.children[SHIELD_GLOW]->Free();
-        self->work.children[SHIELD_REFLECT_ARROW]->Free();
-        self->work.children[SHIELD_WAVE]->Free();
-        self->work.children[SHIELD_ARROW] = 0;
-        self->work.children[SHIELD_GLOW] = 0;
-        self->work.children[SHIELD_REFLECT_ARROW] = 0;
-        self->work.children[SHIELD_WAVE] = 0;
+        Shield_FreeParts(self);
         if (self->work.shield.seChannel >= 0) self->work.shield.seChannel = -1;
         self->Free();
         return;
@@ -2370,17 +2403,9 @@ void KartFx_Shield_Update(DrawEffect *self) {
     Vec3_Subtract_DestFirst(&offset, &world, camera);
     Vec3_SetLength(&offset, &offset, -8.0f, self->scale);
     Vec3_Add_DestFirst(&self->pos, &world, &offset);
-    int character = KartFx_GetCharacter(self->work.driver);
-    float factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
-    float scale = 1.3f * self->work.driver->GetFxSizeFactor();
-    scale = self->work.charge.scale * scale;
-    scale *= factor;
-    self->scale = scale;
+    Shield_Resize(self);
     if (self->variant != SHIELDFX_PLAIN) {
-        float scroll = Vec3_Magnitude(&owner->travel) / 100.0f;
-        KeepAtMost(scroll, 1.0f / 30.0f);
-        KeepAtLeast(scroll, 0.001f);
-        self->slot.SetUVScroll(scroll, 0.0f);
+        Shield_Scroll(self, owner);
     }
     self->slot.SetPositionFromVec(self->pos);
     self->UpdateSlotRotScale();
@@ -3860,6 +3885,7 @@ static inline void FreezeKart_Glint(DrawEffect *self) {
     }
 }
 
+/* Picks the size of the ice by character. */
 static inline void FreezeKart_Setup(DrawEffect *self) {
     self->slot.BindResource(FXMODEL_FREEZE_KART);
     self->slot.SetMatrixSourceEnabled(1);
@@ -3964,7 +3990,6 @@ void Effect_ItemSeal_Update(DrawEffect *self)
  * fades out otherwise. It is pulled 10 units towards the camera. */
 void Effect_OnchiSound_Update(DrawEffect *self)
 {
-    Vec toEye;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -3990,10 +4015,7 @@ void Effect_OnchiSound_Update(DrawEffect *self)
 
     self->scale = 2.0f * self->work.driver->GetFxSizeFactor();
     self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &self->pos);
-    Vec3_Subtract_DestFirst(&toEye, &g_drawEffectCamera.eye, &self->pos);
-    Vec3_SetLength(&toEye, &toEye, 10.0f);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &toEye);
-
+    self->MoveTowardCamera(10.0f);
     self->HideInFirstPerson();
     self->PlaceSlotUnturned();
 }
@@ -4135,6 +4157,19 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
     self->TickTimers();
 }
 
+/* Puts a star of the invincible kart somewhere around it, tilted at random. */
+static inline void PlaceStar(DrawEffect *self) {
+    Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
+    Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+    self->TiltAtRandom(180.0f);
+}
+
+/* One of the three star models. */
+static inline void PickStar(DrawEffect *self) {
+    self->slot.BindResourceEx(FXMODEL_MUTEKI);
+    self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(15) % 3]);
+}
+
 /* Companion sparkle that orbits the kart in a random direction while rising,
  * breathing in and out. */
 void Effect_MutekiStarVfxB_Update(DrawEffect *self)
@@ -4145,12 +4180,9 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_MUTEKI);
-        self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(15) % 3]);
+        PickStar(self);
         self->work.flash.t = 0.0f;
-        Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
-        Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->TiltAtRandom(180.0f);
+        PlaceStar(self);
         self->work.flash.size = Rand_RangeFloat(0.5f, 1.2f);
         self->work.orbitStar.reverse = Rand_RangeIntMax(15) % 2;
         self->state++;
@@ -4201,12 +4233,9 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_MUTEKI);
-        self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(15) % 3]);
+        PickStar(self);
         self->work.starTrail.t = 0.0f;
-        Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
-        Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->TiltAtRandom(180.0f);
+        PlaceStar(self);
         self->work.starTrail.size = Rand_RangeFloat(0.5f, 1.2f);
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         self->work.starTrail.reach = 0.0f;

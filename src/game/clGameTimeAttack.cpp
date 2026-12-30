@@ -1,9 +1,8 @@
-/* clGameTimeAttack (time-attack mode scene): one TU, 0x800A2B90..0x800A4578.
- * Built with -inline deferred, so functions are written in reverse address
- * order (constructor, destructor, Update, Draw). Deferred codegen runs the
- * class action (vtable + RTTI base list) before the ctor is generated, so the
- * ctor reaches the vtable through the .data section anchor (target:
- * anchor+0x658). */
+/* clGameTimeAttack (time-attack mode scene): one TU. Built with -inline
+ * deferred, so functions are written in reverse address order (constructor,
+ * destructor, Update, Draw). Deferred codegen runs the class action (vtable +
+ * RTTI base list) before the ctor is generated, so the ctor reaches the vtable
+ * through the .data section anchor (target: anchor+0x658). */
 #include "game/InputButtons.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/clJobRunner.h"
@@ -151,8 +150,8 @@ extern class clCarObject *g_taGhostCar;
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
 extern "C" {
-/* .sdata 0x806CF198: the ghost's item allowance and the finish time's
- * starting value; the two classes' RTTI records follow them. */
+/* The ghost's item allowance and the finish time's starting value; the two
+ * classes' RTTI records follow them. */
 int g_taGhostItemUses = 3;
 float g_taFinishTime = 10000.0f;
 }
@@ -221,7 +220,7 @@ static TaRecord *SelectTaRecord(int reversed, int cup)
 }
 
 extern "C" {
-/* The mode's own .sbss, in address order (0x806D1388..0x806D13D0). */
+/* The mode's own .sbss, in address order. */
 TaGhostFrame *g_taGhostCursor;
 unsigned long g_taGhostFrameCount;
 void *g_taGhostFileData;
@@ -281,7 +280,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ProcessSystemTick("OK shadow!");
     GetRaceContextPtr()->ClearSlots();
     clItemBoxManager_GetOrCreate(0);
-    CoinSystem_Init(0, 2);
+    CoinSystem_Init(0, COIN_KIND_MARIO);
     g_taKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     g_kartStartSlot = g_taKartSlot;
     GetStartPosition(g_taKartSlot, &startX, 0, &startY);
@@ -306,7 +305,7 @@ clGameTimeAttack::clGameTimeAttack() {
         const TaGhostSource &ghost = !g_reverseRoundFlag
             ? *(const TaGhostSource *)&taNormalRecords[cup][g_longRoundFlag]
             : *(const TaGhostSource *)&taReverseRecords[cup][g_longRoundFlag];
-        g_taGhostCar = new clCarObject(4, ghost.character, startX, startY, GetCourseStartYaw(), 2, 3, 0, -1, 0, 0);
+        g_taGhostCar = new clCarObject(RACESLOT_TA_GHOST, ghost.character, startX, startY, GetCourseStartYaw(), 2, 3, 0, -1, 0, 0);
         float *matrix = g_taGhostCar->GetTransformMatrix();
         g_taGhostHandle = g_taPathManager->RegisterCarObject(matrix + 12, matrix + 13, matrix + 14, g_taGhostCar,
                                                              g_taGhostCar->GetDriver(), 1);

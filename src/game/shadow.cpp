@@ -9,10 +9,10 @@
 #include "game/types/ScopedTimer.h"
 #include "sysdolphin/baselib/mtx.h"
 #include "game/types/Vec3c.h"
-/* clShadow methods and constructor, 0x8003A764..0x8003AC84.
- * Deferred generation emits the definitions below in reverse source order.
- * clCallback keeps its out-of-line destructor in callback.cpp; each TU
- * emits its own RTTI record, as in the original shadow.cpp/callback.cpp.
+/* clShadow methods and constructor. Deferred generation emits the definitions
+ * below in reverse source order. clCallback keeps its out-of-line destructor
+ * in callback.cpp; each TU emits its own RTTI record, as in the original
+ * shadow.cpp/callback.cpp.
  */
 
 /* sysdolphin's HSD_ViewingRect (shadow.c). */

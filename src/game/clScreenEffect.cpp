@@ -1,4 +1,4 @@
-/* clScreenEffect (screen transition effects), 0x8007E390..0x800806D4.
+/* clScreenEffect (screen transition effects).
  *
  * The class and its base teSingleton<clScreenEffect> are real C++ here: the
  * compiler emits both vtables, the RTTI records and the class-name strings

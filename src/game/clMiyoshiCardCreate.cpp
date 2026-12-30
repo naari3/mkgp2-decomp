@@ -2,11 +2,11 @@
 #include "game/types/operator_new.h"
 #include "game/clJobRunner.h"
 #include "game/types/clInputInterface.h"
-/* clMiyoshi (0x80061054..0x8006178C): a debug job that writes a made-up card.
- * A menu picks the character, the clears of each class, used / gold /
- * location-test flags, the wins, the mileage and the items; its last row
- * builds g_playerData from them (Construct) and saves it to the card. Also
- * the card command and test-word name tables. */
+/* clMiyoshi: a debug job that writes a made-up card. A menu picks the
+ * character, the clears of each class, used / gold / location-test flags, the
+ * wins, the mileage and the items; its last row builds g_playerData from them
+ * (Construct) and saves it to the card. Also the card command and test-word
+ * name tables. */
 #include "game/PlayerData.h"
 #include "game/DisplayContext.h"
 #include "game/Sci2CardRW.h"
@@ -16,10 +16,9 @@
 #include "game/WrapInRange.h"
 extern "C" {
 
-/* .rodata 0x802EE028..0x802EE320 belongs to this file (pool_audit): Draw
- * addresses its menu strings from the section start (lbl_802EE028 + 0x220..).
- * The tables below are in the order their strings take in .rodata and
- * .sdata2 (parse order). */
+/* This file's .rodata (pool_audit): Draw addresses its menu strings from the
+ * section start (+ 0x220..). The tables below are in the order their strings
+ * take in .rodata and .sdata2 (parse order). */
 extern const char *const g_miyCardCommandNames[18] = {
     "CMD RESET", "INIT", "EJECT", "ERASE", "GET CARD", "PRINT", "READ CARD ONLY", "READ CARD AND DATA", "WRITE DATA", "STATUS", "CANCEL", "SETTING", "CLEANING", "cp::Eject", "cp::Insert", "cp::Read", "cp::Write", "cp::Print"
 };
@@ -27,8 +26,8 @@ extern const char *const g_miyCardTestWords[20] = {
     "MARIO KART", "YAMANA", "YAMASITA", "YAMATO", "KIMURA", "YAMAZAKI", "MARIO", "PACMAN", "X68", "PANIC", "STOP", "1234567890", "ABCDEFGHIJ", "BLUE BACK", "ALPHA BLEND", "tron", "flying disc", "punch", "kick", "jump"
 };
 
-/* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name
- * tables from one data base (addi rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
+/* The file's .data too: Draw indexes the name tables from one data base (addi
+ * rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
 struct MiyoshiCardCmd { unsigned char (*init)(); unsigned char (*poll)(); const char *name; };
 struct MiyoshiCardCmd sMiyCardCmds[4] = {
     { card_eject_init, card_eject_state_machine, "eject" },

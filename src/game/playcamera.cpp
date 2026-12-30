@@ -535,6 +535,17 @@ inline void clPlayCamera::EaseSaturation() {
     }
 }
 
+/* Goes a third of the way to the wanted view each frame, or straight there. */
+inline void clPlayCamera::EaseView(Matrix44 &m2) {
+    if (snapNext == 0) {
+        for (int i = 0; i < 16; i++) {
+            m2.v[i] = mtx.v[i] + (m2.v[i] - mtx.v[i]) / 3.0f;
+        }
+    } else {
+        snapNext = 0;
+    }
+}
+
 /* The normal camera step: the spin and shake, the speed-effect saturation
  * eased towards its target, then the chase camera (the course camera blend
  * during the intro, the first-person view, ground bumps, the spin's tilt)
@@ -626,13 +637,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             if (dx * dx + dz * dz >= 3000.0f) {
                 snapNext = 1;
             }
-            if (snapNext == 0) {
-                for (int i = 0; i < 16; i++) {
-                    m2.v[i] = mtx.v[i] + (m2.v[i] - mtx.v[i]) / 3.0f;
-                }
-            } else {
-                snapNext = 0;
-            }
+            EaseView(m2);
             mtx.Set(m2);
             Mtx4x4_TransposeTo4x3(&m2, out);
             Vec shaken = shake.GetOffset();

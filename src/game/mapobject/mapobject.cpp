@@ -1604,6 +1604,7 @@ void clModel::Append(clModel *m) {
     }
 }
 
+/* Loads the entry's model and makes one clModel per placement in its table. */
 clModelGroup::clModelGroup(ModelEntry *entry) {
     next = 0;
     models = 0;

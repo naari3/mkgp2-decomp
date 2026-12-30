@@ -1,8 +1,7 @@
 /* nsCarBodyDamage: the car body's five damage actions (impact, tornado lift,
  * explosion tumble, slip, tractor-beam spin) under their abstract base
  * clDamageAction, and CarDamageActions, the per-car owner that creates them.
- * One original TU, 0x80052F20..0x80056150 (docs/notes/rtti_classes.md,
- * "nsCarBodyDamage").
+ * One original TU (docs/notes/rtti_classes.md, "nsCarBodyDamage").
  *
  * GC/2.6 (the game's compiler), code generated as it is read: the definitions
  * are in address order. The compiler emits the base lists, the six vtables,
@@ -10,13 +9,13 @@
  * queued at its destructor (the key function), the base, whose destructor is
  * inline, when ~clDamage first names its table, and the queue is emitted last
  * in, first out. The out-of-line ~clDamageAction follows the CarDamageActions
- * constructor, whose exception table is its first user.
- * clTornadoDamage::Work, clFlyDamage::Snap and clTractorBeamDamage::Work are
- * inline and read in that order (the order of their initialiser images at
- * .rodata 0x802EDB20); the two Work copies come out behind their Tick. The
- * arming helpers that set a damage action up from outside (BossGrab, the
- * TryArm* functions, TornadoLift as CarDamageActions members;
- * clFlyDamage::Start and clDamage::Start) take the action objects directly.
+ * constructor, whose exception table is its first user. clTornadoDamage::Work,
+ * clFlyDamage::Snap and clTractorBeamDamage::Work are inline and read in that
+ * order (the order of their initialiser images in .rodata); the two Work
+ * copies come out behind their Tick. The arming helpers that set a damage
+ * action up from outside (BossGrab, the TryArm* functions, TornadoLift as
+ * CarDamageActions members; clFlyDamage::Start and clDamage::Start) take the
+ * action objects directly.
  *
  * -sym on: the four weak auto_ptr destructors are the .text of <memory>, so
  * they land behind the Tick functions. */
@@ -208,11 +207,10 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     owner->kart->SetMatrix(mtx.v);
 }
 
-/* 0x80055F10..0x80056150: the weak std::auto_ptr destructors of the damage,
- * slip, fly and tornado owners come here, behind the Tick functions: the
- * compiler generates them after the CarDamageActions constructor (where their
- * extab entries are), and -sym on puts their text in the header's .text
- * section, after this file's. */
+/* The weak std::auto_ptr destructors of the damage, slip, fly and tornado
+ * owners come here, behind the Tick functions: the compiler generates them
+ * after the CarDamageActions constructor (where their extab entries are), and
+ * -sym on puts their text in the header's .text section, after this file's. */
 
 /* Defined here, after the tornado functions: the initializer templates of
  * its two Vec locals come after theirs in .rodata. */
@@ -531,8 +529,8 @@ unsigned char CarDamageActions::IsActive() {
     return active != 0;
 }
 
-/* 0x80052F20..0x80052FB0: the item state's hold on
- * the running damage action, dropped once its Tick reports it over. */
+/* The item state's hold on the running damage action, dropped once its Tick
+ * reports it over. */
 unsigned char CarDamageActions::PruneIfDeadAndReport() {
     if (active == 0) {
         return 0;

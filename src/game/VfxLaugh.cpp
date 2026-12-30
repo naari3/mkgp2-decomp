@@ -1,5 +1,4 @@
-/* 0x800B0454..0x800B0654: the laugh lines of the laughing bag
- * (ef_warai_line.dat, Item_WaraiBukuro). */
+/* The laugh lines of the laughing bag (ef_warai_line.dat, Item_Tick_WaraiBukuro). */
 #include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
@@ -24,7 +23,7 @@ void Effect_WaraiLine_Update(DrawEffect *self)
 }
 
 /* Places the laugh lines (ef_warai_line.dat) at pos each frame and steps
- * their three-pose wobble; Item_WaraiBukuro calls it for its effect. */
+ * their three-pose wobble; Item_Tick_WaraiBukuro calls it for its effect. */
 void DrawEffect::WaraiLine_FollowItem(Vec pos, unsigned char visible, float scale, float alpha)
 {
     if (this != 0 && state) {

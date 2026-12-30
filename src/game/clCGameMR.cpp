@@ -281,6 +281,18 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     }
 }
 
+/* The melon that rolls over the course. */
+inline void clCGameMR::CreateSuikaBall() {
+    if ((suikaBall = new SuikaBallObj("MRO_suikaball.dat")) != 0) {
+        suikaBall->SetPos(1950.6f, -195.0f, 539.1f);
+        AddBallToCamera(g_raceCamera);
+        if (courseData != 0) {
+            suikaBall->SetParams(courseData->inner, courseData->outer, courseData->restitution,
+                                 courseData->gravity, courseData->airDrag, courseData->groundDrag);
+        }
+    }
+}
+
 /* Builds the challenge: course, light and shadow, the kart at the start,
  * Lakitu, camera, HUD, the ball, sea and ripples, the goal line and
  * checkpoints, the Toad, Monty and Poihana figures and the coin
@@ -307,14 +319,7 @@ clCGameMR::clCGameMR() {
     prevPos.x = 0.0f;
     prevPos.y = 0.0f;
     prevPos.z = 0.0f;
-    if ((suikaBall = new SuikaBallObj("MRO_suikaball.dat")) != 0) {
-        suikaBall->SetPos(1950.6f, -195.0f, 539.1f);
-        AddBallToCamera(g_raceCamera);
-        if (courseData != 0) {
-            suikaBall->SetParams(courseData->inner, courseData->outer, courseData->restitution,
-                                 courseData->gravity, courseData->airDrag, courseData->groundDrag);
-        }
-    }
+    CreateSuikaBall();
     sea = new clSea;
     ripple = new clRipple;
     goalLine = new GoalSegment(-150.37912f, -195.0f, 752.06f, -184.21106f, -195.0f, 842.5418f);
@@ -377,6 +382,7 @@ clCGameMR::~clCGameMR() {
     ChallengeGame_ReleaseAll();
 }
 
+/* The course's sounds play until the start. */
 inline void clCGameMR::PlayAmbience() {
     if (!IsRaceStarted()) {
         if (bgmOn == 0) {
@@ -391,6 +397,7 @@ inline void clCGameMR::PlayAmbience() {
     }
 }
 
+/* Cleared or out of time; the camera circles the kart. */
 inline void clCGameMR::ShowResult() {
     if (goalReached) {
         car->GetDriver()->ResetOnGoal();

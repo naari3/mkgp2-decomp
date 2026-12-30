@@ -169,6 +169,7 @@ inline LandingGrid::~LandingGrid() {
     delete markers[1];
 }
 
+/* The two marker models and 15 empty cells, 5 to a row. */
 inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, const float *xs, const float *ys) {
     markers[0] = 0;
     next = 0;
@@ -608,6 +609,8 @@ inline void clCGameDN::CountTimeDown() {
     }
 }
 
+/* The flight is over: hands out the coins and shows whether the target distance
+ * was reached. */
 inline void clCGameDN::ShowResult() {
     KeepAtMost(coinCount, 15);
     grid->pending = coinCount - grid->next;
@@ -678,6 +681,7 @@ struct TransitionEffect;
 class clItemBoxManager;
 class clDrawManager;
 
+/* Draws the marker and the trail that fades behind it. */
 inline void LandingGrid::DrawDigit(GridCell *cells) {
     GridCell *part = cells;
     markers[0]->SetScreenPos(part->x, cells->y);
@@ -754,6 +758,7 @@ static inline unsigned char HasPassed(GoalLine *goal, KartDriver *ro) {
     return goal->IsInFront(ro->GetKartRootMtx());
 }
 
+/* Whether the point is inside the rectangle, edges included. */
 inline unsigned char Rect::InRect(const XZ &p) const {
     if (p.x < minX) {
         return 0;
@@ -1028,6 +1033,16 @@ inline void JDCamera::Place(const Vec &at, float vx, float vy, float vz) {
     SetVec(&vel, vx, vy, vz);
 }
 
+/* A second after the start the kart may fall at full speed. */
+inline void clCGameDN::TickLaunch() {
+    if (launchTimer < 1.0f) {
+        launchTimer += 1.0f / 60.0f;
+        if (launchTimer >= 1.0f) {
+            sim->maxFallSpeed = 80.0f;
+        }
+    }
+}
+
 /* Runs a copy of the kart's movement until it lands, and puts the flight
  * camera 50 to the side of that point (the other side if a wall is between).
  * Note: both branches give the camera the same drift. */
@@ -1047,12 +1062,7 @@ void clCGameDN::PredictLanding() {
     memcpy(sim, car->GetMovement(), sizeof(KartMovement));
     unsigned char grounded = 0;
     for (int i = 0; i < 0xFFFF; i++) {
-        if (launchTimer < 1.0f) {
-            launchTimer += 1.0f / 60.0f;
-            if (launchTimer >= 1.0f) {
-                sim->maxFallSpeed = 80.0f;
-            }
-        }
+        TickLaunch();
         sim->PhysicsStep(0.0f, 0.0f, 0.0f, 1);
         if (sim->hit == 1) {
             grounded = 1;

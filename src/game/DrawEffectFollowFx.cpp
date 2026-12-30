@@ -767,10 +767,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &self->vel);
     if (self->work.driver) {
         Vec kartPosition, delta;
-        self->work.driver->GetRootPosition(&kartPosition);
-        Vec3_Subtract_DestFirst(&delta, &kartPosition, &self->work.kartPos);
-        Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &delta);
-        Vec3_Copy(&self->work.kartPos, &kartPosition);
+        FollowKart(self->work.driver, self->work.offset, self->work.kartPos, kartPosition, delta);
     }
     Vec worldDelta;
     Mtx44_TransformVec3(&worldDelta, g_drawEffectCamera.world, self->work.origin);
