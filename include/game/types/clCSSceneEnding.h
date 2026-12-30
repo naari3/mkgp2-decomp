@@ -92,7 +92,7 @@ struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
     virtual void Draw();
     virtual unsigned char IsFinished();
     int region;             /* Backup_GetRegion: picks the logo sprites */
-    int half;               /* idx / 2: picks the picture set */
+    int ccClass;            /* idx / 2, 50cc / 100cc / 150cc: picks the picture set */
     int idx;
     float timer;
     unsigned char drawPending; /* set by Update, cleared by Draw */

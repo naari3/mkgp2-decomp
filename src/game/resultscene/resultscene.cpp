@@ -140,7 +140,8 @@ ResultMessageRecord g_resultMessageRecords[99] = {
     { 0, 0, 0.0f, 0, 0, 0 }
 };
 #undef STAFF
-/* First sprite of the 13-frame ending picture set per cup half. */
+/* First sprite of the 13-frame ending picture set of each class (the
+ * ending / 2). */
 extern const short g_resultFrameAnimBase[3] = {
     RES_ENDING_50CC_01, RES_ENDING_100CC_01, RES_ENDING_150CC_01
 };
@@ -409,17 +410,17 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
     }
 }
 
-/* The staff roll: the slides change every 211 (192 on the second half)
- * frames after 150, the karts drive in at 60 and 2575, the stars stop at
- * 2842, the credits scroll up, and from 3042 the closing notices rise into
- * place. The item button or the pedal fades the music and the screen out
+/* The staff roll: from frame 150 the slides change every 211 frames (192
+ * after the 100cc and 150cc endings), the karts drive in at 60 and 2575,
+ * the stars stop at 2842, the credits scroll up, and from 3042 the closing
+ * notices rise into place. The item button or the pedal fades the music and the screen out
  * early. */
 void clStaffrollTask::Update() {
     float a;
     timer += 1.0f;
     if (timer > 150.0f) {
         float lim;
-        if (half == 0) {
+        if (ccClass == 0) {
             lim = 211.0243f;
         } else {
             lim = 192.48398f;
@@ -521,12 +522,12 @@ clCSSceneEnding::~clCSSceneEnding() {
     clSound::stopStreamIfPlaying(BGM_SYS_END);
 }
 
-/* The staff roll after cup: karts, slides and snow, the caption backdrop
+/* The staff roll after ending `cup` (0..5): karts, slides and snow, the caption backdrop
  * and the region's ending textures preloaded. */
 clStaffrollTask::clStaffrollTask(int cup) {
     SpriteHandle_ResetAll();
     region = Backup_GetRegion();
-    half = cup / 2;
+    ccClass = cup / 2;
     idx = cup;
     timer = 0.0f;
     drawPending = 0;
@@ -536,7 +537,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
     unused24 = 0.0f;
     fade = -1.0f;
     karts = new ResultKartSet;
-    slides = new ResultFade(half);
+    slides = new ResultFade(ccClass);
     flakes = new ResultFlakes;
     backdrop.mode = RESCTRL_TEV_COLOR;
     backdrop.SetSize(370.0f, 38.0f);
@@ -548,7 +549,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
     fadeQuad.FillScreen();
     fadeQuad.SetColor(0);
     for (int i = 0; i < 13; i++) {
-        PreloadResource(g_resultFrameAnimBase[half] + i);
+        PreloadResource(g_resultFrameAnimBase[ccClass] + i);
     }
     for (int i = RES_ENDING_FONT_A; i <= RES_ENDING_FONT_A + 72; i++) {
         PreloadResource(i);
