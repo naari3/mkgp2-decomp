@@ -1571,6 +1571,23 @@ int KartDriver::ReactRear() {
     return 1;
 }
 
+/* The jump animations, all at the same speed and length. */
+inline void KartDriver::PlayJumpAnim(int anim) {
+    SetAnimState(anim, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut,
+                 g_kartAnimJumpFrameEnd);
+}
+
+/* The driver uses `item`: the animation once, blending out from frameEnd. */
+inline void KartDriver::PlayItemAnim(int anim, ItemClassRow *item, float frameEnd) {
+    SetAnimState(anim, item, 0, 1.0f, 0.1f, 0.1f, frameEnd);
+}
+
+/* The same with the usual timing. */
+inline void KartDriver::PlayItemAnim(int anim, ItemClassRow *item) {
+    SetAnimState(anim, item, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut,
+                 g_kartAnimUseItemFrameEnd);
+}
+
 /* A hit from the side, from the plain driving pose only. */
 inline int KartDriver::ReactSideHit(int anim, const float &speed, const float &inStep, const float &outStep,
                                     const float &frameEnd) {
@@ -1604,13 +1621,13 @@ int KartDriver::SetAnimJump() {
         return 0;
     }
     if (holdPose == HOLDPOSE_EMPTY) {
-        SetAnimState(KARTANIM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+        PlayJumpAnim(KARTANIM_JUMP);
     } else if (holdPose == HOLDPOSE_FART) {
-        SetAnimState(KARTANIM_FART_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+        PlayJumpAnim(KARTANIM_FART_JUMP);
     } else if (holdPose == HOLDPOSE_PICK) {
-        SetAnimState(KARTANIM_PICK_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+        PlayJumpAnim(KARTANIM_PICK_JUMP);
     } else {
-        SetAnimState(KARTANIM_ITEM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+        PlayJumpAnim(KARTANIM_ITEM_JUMP);
     }
     return 1;
 }
@@ -1927,47 +1944,47 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         itemKind = itemClass->targetPick;
     }
     if (currentItemId == ITEM_BIYOYON_PUNCH) {
-        SetAnimState(KARTANIM_BIYOYONPUNCH, itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
+        PlayItemAnim(KARTANIM_BIYOYONPUNCH, itemClass, 95.0f);
     } else if (currentItemId == ITEM_NINNIKU) {
-        SetAnimState(KARTANIM_ITEM_EAT, itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        PlayItemAnim(KARTANIM_ITEM_EAT, itemClass, 25.0f);
     } else if (currentItemId == ITEM_ONARA) {
-        SetAnimState(KARTANIM_FART_ATTACK, itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        PlayItemAnim(KARTANIM_FART_ATTACK, itemClass, 25.0f);
     } else if (currentItemId == ITEM_PRINCESS_DRINK) {
-        SetAnimState(KARTANIM_BIYOYONPUNCH, itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        PlayItemAnim(KARTANIM_BIYOYONPUNCH, itemClass, 25.0f);
     } else if (currentItemId == ITEM_NIKU) {
-        SetAnimState(KARTANIM_BIYOYONPUNCH, itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        PlayItemAnim(KARTANIM_BIYOYONPUNCH, itemClass, 25.0f);
     } else if (currentItemId == ITEM_KILLER_2) {
-        SetAnimState(KARTANIM_ITEM_EAT, itemClass, 0, 1.0f, 0.1f, 0.1f, 50.0f);
+        PlayItemAnim(KARTANIM_ITEM_EAT, itemClass, 50.0f);
     } else if (currentItemId == ITEM_HONOO_NO_MOTO) {
-        SetAnimState(KARTANIM_FART_ATTACK, itemClass, 0, 1.0f, 0.1f, 0.1f, 85.0f);
+        PlayItemAnim(KARTANIM_FART_ATTACK, itemClass, 85.0f);
     } else if (currentItemId == ITEM_OISII_BANANA) {
-        SetAnimState(KARTANIM_FART_ATTACK, itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        PlayItemAnim(KARTANIM_FART_ATTACK, itemClass, 25.0f);
     } else if (currentItemId == ITEM_CONGA) {
-        SetAnimState(KARTANIM_CONGA, itemClass, 0, 1.0f, 0.1f, 0.1f, 215.0f);
+        PlayItemAnim(KARTANIM_CONGA, itemClass, 215.0f);
     } else if (currentItemId == ITEM_MONSTER_ESA) {
-        SetAnimState(KARTANIM_BIYOYONPUNCH, itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        PlayItemAnim(KARTANIM_BIYOYONPUNCH, itemClass, 25.0f);
     } else if (currentItemId == ITEM_BERO) {
-        SetAnimState(KARTANIM_BIYOYONPUNCH, itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
+        PlayItemAnim(KARTANIM_BIYOYONPUNCH, itemClass, 95.0f);
     } else if (throwBack == 1) {
-        SetAnimState(KARTANIM_ITEM_B_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
+        PlayItemAnim(KARTANIM_ITEM_B_ATTACK, itemClass);
     } else if (currentItemId == ITEM_TARU) {
-        SetAnimState(KARTANIM_BIYOYONPUNCH, itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        PlayItemAnim(KARTANIM_BIYOYONPUNCH, itemClass, 25.0f);
     } else if (itemClass->category == ITEMCAT_THROW) {
-        SetAnimState(KARTANIM_ITEM_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
+        PlayItemAnim(KARTANIM_ITEM_ATTACK, itemClass);
     } else if (itemClass->category == ITEMCAT_PIE) {
-        SetAnimState(KARTANIM_ITEM_B_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
+        PlayItemAnim(KARTANIM_ITEM_B_ATTACK, itemClass);
     } else if (itemClass->category == ITEMCAT_DROP) {
-        SetAnimState(KARTANIM_ITEM_B_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
+        PlayItemAnim(KARTANIM_ITEM_B_ATTACK, itemClass);
     } else if (itemClass->category == ITEMCAT_DASH) {
         SetAnimState(KARTANIM_TURBO_LV1, itemClass, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn, g_kartAnimTurboBlendOut, g_kartAnimTurboFrameEnd);
     } else if (itemClass->category == ITEMCAT_HAMMER) {
         SetAnimState(KARTANIM_HAMMER, itemClass, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn, g_kartAnimHammerBlendOut, g_kartAnimHammerFrameEnd);
     } else if (itemClass->category == ITEMCAT_FOOD) {
-        SetAnimState(KARTANIM_ABSORPTION, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
+        PlayItemAnim(KARTANIM_ABSORPTION, itemClass);
     } else if (itemClass->category == ITEMCAT_CANNON) {
         SetAnimState(KARTANIM_BAZOOKA, itemClass, 0, g_kartAnimBazookaSpeed, g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaFrameEnd);
     } else {
-        SetAnimState(KARTANIM_ITEM_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
+        PlayItemAnim(KARTANIM_ITEM_ATTACK, itemClass);
     }
     if (currentItemId == ITEM_KLAXON) {
         if (starLocked == 1) {
