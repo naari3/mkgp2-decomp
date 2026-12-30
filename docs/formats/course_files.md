@@ -94,12 +94,14 @@ File names are looked up without regard to case (`DVDConvertPathToEntrynum`,
 src/dolphin/dvd/dvdfs.c), so "DK_jungle_long_A.dat" finds DK_jungle_long_a.dat.
 Every file the course table names is on the disc except
 `dn_stadium__long.bin` (two underscores), which `CourseDir::collision[3]`
-names for the long DN course in both directions. The DN cup's last round
-(`CupRoundParamTable[CUP_DN - 1][7]`: long, variant 3, forward) selects it;
-`CollisionFile::Load` then leaves `collision` at 0, and `clMap::Load` hands
-that to `Collision_SetGlobalData` and `Collision_RegisterSpecialFaces`,
-which reads `grid->cells` without a check. Whether that round can be played
-on a real cabinet has not been checked.
+names for the long DN course in both directions. Only the debug menus
+reach it: the debug race setup (clEzTop) takes DN round 8 from
+`CupRoundParamTable` (long, variant 3), and DbgMenu lets any variant be
+picked. GP and URA rounds come from `g_cupCourseEntries` (clFlow.cpp, DN:
+variant 0) and versus and time attack from `g_courseSelectEntries`
+(variant 0). On that debug path `CollisionFile::Load` leaves `collision` at
+0 and `Collision_RegisterSpecialFaces` reads the grid without a check
+(docs/notes/original_bugs.md).
 
 ## Path lines (`<course>_<short|long>_line.bin`, `_b_line.bin`)
 

@@ -100,5 +100,6 @@ the shipped game never opens through play:
   `CupRoundParamTable`) and the debug menu's free variant choice (DbgMenu)
   select DN long with variant 3; GP, URA, versus and time attack use
   variant 0 for DN (`g_cupCourseEntries`, `g_courseSelectEntries`).
-  docs/notes/original_bugs.md has the row; what the PC port does there:
-  same row.
+  On the console the race would then read a null collision grid
+  (docs/notes/original_bugs.md has the row); the PC port refuses to start
+  that race and goes back to the menu.
