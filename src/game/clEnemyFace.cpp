@@ -59,7 +59,7 @@ clEnemyFace::clEnemyFace(PathManager *path, int p) : state(STATE_RUNNING), prio(
         order[i] = i;
         labelScale[i] = 1.0f;
         g_enemyFaceRequests[i].kart = 0;
-        g_enemyFaceRequests[i].arg = 0;
+        g_enemyFaceRequests[i].item = 0;
     }
 }
 
@@ -171,7 +171,7 @@ void clEnemyFace::Update() {
         if (g_enemyFaceRequests[i].kart) {
             for (int k = 0; k < 4; k++) {
                 if (faces[k] && karts[k] == g_enemyFaceRequests[i].kart) {
-                    faces[k]->model->Trigger(g_enemyFaceRequests[i].arg);
+                    faces[k]->model->Trigger(g_enemyFaceRequests[i].item);
                     break;
                 }
             }
@@ -233,7 +233,7 @@ void clEnemyFace::Start(int delay) {
 }
 
 /* Queues a face reaction (the item hit) for another cabinet's kart; up to four a frame. */
-void EnemyFace_Request(KartDriver *kart, int resource) {
+void EnemyFace_Request(KartDriver *kart, int item) {
     if (kart == 0) {
         return;
     }
@@ -243,7 +243,7 @@ void EnemyFace_Request(KartDriver *kart, int resource) {
     for (int i = 0; i < 4; i++) {
         if (g_enemyFaceRequests[i].kart == 0) {
             g_enemyFaceRequests[i].kart = kart;
-            g_enemyFaceRequests[i].arg = resource;
+            g_enemyFaceRequests[i].item = item;
             return;
         }
     }

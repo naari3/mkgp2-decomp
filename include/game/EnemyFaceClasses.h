@@ -72,7 +72,7 @@ struct clEnemyFace : clCDispInterface {
 
 struct FaceRequest {
     KartDriver *kart;
-    int arg;
+    int item; /* the item that hit the kart, for clEFacePoly::Trigger */
 };
 
 #endif /* GAME_ENEMYFACECLASSES_H */
