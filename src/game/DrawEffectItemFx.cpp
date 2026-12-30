@@ -137,23 +137,11 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     default:
         break;
     case DRAWEFFECT_STATE_SETUP:
-        switch (Rand_RangeIntMax(15) % 3) {
-        case 0:
-            self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1);
-            break;
-        case 1:
-            self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE2);
-            break;
-        case 2:
-            self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3);
-            break;
-        }
-        self->work.driver->GetRootMatrix44(inv);
-        Mtx44_Inverse_GaussJordan(inv, inv);
+        self->BindNote();
+        self->work.driver->GetRootMatrix44(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);
-        self->work.driver->GetRootMatrix44(inv2);
-        Mtx44_Inverse_GaussJordan(inv2, inv2);
+        self->work.driver->GetRootMatrix44(inv2, inv2);
         Mtx44_TransformVec3(&joint, inv2, joint);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->work.offset);
         pitch =
@@ -314,12 +302,12 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL__KOOPA_FIRE2);
-        Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &kartPos);
+        self->KeepOffsetFrom(kartPos);
         self->work.impactRing.grow = 0.2f;
         self->work.impactRing.size = 0.8f * Rand_RangeFloat(0.7f, 1.3f);
         self->work.impactRing.fade = 1.0f;
         self->work.impactRing.peakAlpha = 0.6f * Rand_RangeFloat(0.6f, 1.0f);
-        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->TiltAtRandom(180.0f);
         self->work.impactRing.spin = Rand_Angle(-10.0f, 10.0f);
         self->work.timers[0] = 20;
         self->state++;
@@ -335,7 +323,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
         }
     }
     self->MoveOffset();
-    Vec3_Add_DestFirst(&self->pos, &kartPos, &self->work.offset);
+    self->StayByAnchor(kartPos);
     self->work.impactRing.grow += 0.05f;
     self->scale = self->work.impactRing.grow * self->work.impactRing.size;
     self->slot.alpha = self->work.impactRing.fade * self->work.impactRing.peakAlpha;
@@ -453,7 +441,8 @@ void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
 enum { ITEMSMOKE_TO_KART = 3, ITEMSMOKE_WITH_ITEM = 4 };
 
 /* Item smoke puff (FXMODEL_SMOKE_NORMAL_W) with a colour per item type
- * (self->variant = 0x65..0x67). Phase 1 pulses outward, 2 scatters and fades,
+ * (self->variant: ITEM_KINOKO_NO_KONA_HIT, ITEM_ENRAKU_HIT or
+ * ITEM_ONARA_HIT). Phase 1 pulses outward, 2 scatters and fades,
  * 3 is pulled into the kart's teresa joint (KARTJOINT_TERESA) and 4 homes
  * onto the tracked item at self->target. self->finished picks the next phase.
  * With self->flags[1] set, it also fades by distance from the camera. */
@@ -496,7 +485,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
                     self->work.orb.rate = 1.0f / Rand_RangeFloat(70.0f, 80.0f);
                 }
             }
-            self->rot.z = Rand_Angle(-180.0f, 180.0f);
+            self->TiltAtRandom(180.0f);
             self->work.timers[0] = 90;
             self->work.itemSmoke.again = 1;
             self->step++;
@@ -925,7 +914,7 @@ void Effect_ExplosionCompound_Update(DrawEffect *self) {
 }
 
 /* Fireball of an explosion: FXMODEL_EXP_RED (variant 0, waits for its owner)
- * or 0x78 (variant 1, nudged towards the camera). */
+ * or FXMODEL_EXP_WHITE (variant 1, nudged towards the camera). */
 void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -996,8 +985,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
     }
     self->work.scaled.grow += 0.1f;
     self->scale = 3.0f * (self->work.scaled.base * self->work.scaled.grow);
-    Matrix4_Identity(matrix);
-    Mtx44_Scale_Uniform(self->scale, matrix, matrix);
+    Matrix4_FromScale(matrix, self->scale);
     self->LayOnGround(matrix);
     self->TickTimers();
 }
@@ -1034,8 +1022,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
         self->rot.z = Item_ProbeLateralGroundPitch(self->pos, 0.0f, 10.0f, 0.0f);
         self->pos.y += 2.0f;
         self->scale = 3.0f * self->scale;
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(self->scale, matrix, matrix);
+        Matrix4_FromScale(matrix, self->scale);
         self->LayOnGround(matrix);
         self->work.ramp.t = 0.0f;
         self->work.jointChain.shown = -1;
@@ -1195,7 +1182,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
         self->slot.BindResourceEx(FXMODEL_KANSYAKUDAMA);
         self->slot.SetAnimSpeed(0.25f);
         if (self->work.driver) {
-            Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &position);
+            self->KeepOffsetFrom(position);
         }
         self->scale = 3.0f;
         if (self->variant) {
@@ -1218,7 +1205,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
             break;
         }
         if (self->work.driver) {
-            Vec3_Add_DestFirst(&self->pos, &position, &self->work.offset);
+            self->StayByAnchor(position);
         }
         self->PlaceSlotUnturned();
         break;
@@ -1242,7 +1229,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         self->work.ramp.t = 0.0f;
         self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);
         self->pos.y = 4.0f * self->work.driver->GetItemSizeFactor() + joint.y;
-        Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
+        self->KeepOffsetFrom(root);
         self->work.timers[0] = 5;
         ++self->state;
         break;
@@ -1257,7 +1244,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         }
     }
     self->work.ramp.t += 0.3f;
-    Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
+    self->StayByAnchor(root);
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleVec3(self->scale, self->scale * self->work.ramp.t, self->scale);

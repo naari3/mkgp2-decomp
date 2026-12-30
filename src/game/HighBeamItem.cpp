@@ -1,12 +1,12 @@
 /* The onara and the high beam: Item_Tick_Onara, then the HighBeamItem
  * functions.
  *
- * Item_Tick_Onara (0x800FBBD4): the onara (ITEM_ONARA). State 0 waits for the
- * use flag, then lights the kart wave glow, plays its sound at the kart and
- * starts a 10-frame countdown. State 1 spawns the cloud (ITEM_ONARA_HIT,
- * Item_Tick_SmokeCloud) by the kart once it runs out and frees the item. All
- * four item timers tick down every frame. */
+ * Item_Tick_Onara (0x800FBBD4): the onara (ITEM_ONARA). Once used it
+ * lights the kart wave glow and plays its sound at the kart; 10 frames later it
+ * spawns the cloud (ITEM_ONARA_HIT, Item_Tick_SmokeCloud) by the kart and is
+ * gone. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/types/Vec.h"
@@ -50,14 +50,13 @@ enum HighBeamSubStep {
     HIGHBEAM_FADE = 3
 };
 
-/* The high beam (ITEM_HIGH_BEAM, it_b_01_high_beam.dat) in the kart's hand.
- * State 1 keeps it on the hand joint until it is used (flag 1) or discarded
- * (flag 2). Once used, phase 0 starts the timer (900 or 600 frames by team)
- * and phase 1 grows it in and spawns the beam
- * (Item_HighBeam_InitOrDestroyBeam), phase 2 ends it when the timer runs out
- * or the kart loses the item flag, and phase 3 fades it out. While thrown it
- * rides in front of the kart, lerped from the hand matrix. State 3 frees the
- * item. */
+/* The high beam (ITEM_HIGH_BEAM, it_b_01_high_beam.dat). Held on the hand
+ * joint until it is used (ITEM_LAUNCH_RELEASE) or taken away
+ * (ITEM_LAUNCH_DISCARD). Once used it rides in front of the kart, lerped
+ * from the hand matrix: it moves there (HIGHBEAM_MOUNT), starts its timer
+ * and grows the beam (Item_HighBeam_InitOrDestroyBeam), shines until the
+ * timer runs out or the kart loses the item flag (HIGHBEAM_SHINE) and fades
+ * out (HIGHBEAM_FADE). */
 void Item_Tick_HighBeam(ItemObject *self) {
     Mtx44 m;
     Mtx44 root;
@@ -141,7 +140,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             Matrix4_Multiply(m, local, m);
             Mtx_TransposeFromMtx44(m34, m);
             Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.tether);
-            Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+            self->PositionFromMatrix();
             self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
             Item_HighBeam_UpdateBeam(self->common.child, self->sprite.matrix);
             break;
@@ -198,7 +197,7 @@ void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
 }
 
 static float HighBeam_Scale(ItemObject *self) {
-    return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
+    return 1.5f * ((BombWork *)self->work)->driver->GetItemSizeFactor();
 }
 
 /* Scales the light on the wall, where the beam reaches it at reach of dist,
@@ -252,7 +251,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     self->rotation.x = Mtx44_GetPitchOfPosZ(m);
     Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->scale = 10.0f * (1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor());
+    self->scale = 10.0f * (1.5f * ((BombWork *)self->work)->driver->GetItemSizeFactor());
     self->PropagateHitToDriversInRadius(w->driver);
     Vec3_Set(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);

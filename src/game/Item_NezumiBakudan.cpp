@@ -33,6 +33,12 @@
 #include "game/AngleTurnInline.h"
 #include "game/DrawEffectFreeInline.h"
 
+/* The animations of the mouse's model that the item uses. */
+enum NezumiAnim {
+    NEZUMIANIM_HELD = 0,
+    NEZUMIANIM_RUN = 3
+};
+
 void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);
@@ -61,7 +67,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetMatrixSourceEnabled(1);
-                self->sprite.SetAnim(0);
+                self->sprite.SetAnim(NEZUMIANIM_HELD);
                 self->BeginFadeIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -144,10 +150,9 @@ void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->HitOnWithShadow();
-        self->sprite.SetAnim(3);
+        self->sprite.SetAnim(NEZUMIANIM_RUN);
         w->fx = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
-        w->timers[0] = 900;
-        w->timers[1] = 0;
+        Timers_Start(w->timers, 900);
         w->timers[2] = 10;
         self->subStep++;
         self->AddHitEntry();

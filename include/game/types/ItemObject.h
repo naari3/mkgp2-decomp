@@ -157,6 +157,7 @@ struct ItemObject {
     void HitOrBlockedHere(struct KartDriver *&driver, int hit);
     template <class Work> void HitKart(Work *&work);
     template <class Work> void EndKartHit(Work *&work, int hit);
+    template <class Work> void HitIfDirect(Work *&work);
     template <class Work> void SayBlockedHitOff(Work *&work);
     template <class Work> void TetherToKart(Work *&work);
     template <class Work> void StopRolling(Work *&work, int reaction);
@@ -173,6 +174,7 @@ struct ItemObject {
     void DetachAndLaunch(float distance, float bend, const Vec *origin);
     void LetGo(signed char *launch);
     void Throw(signed char *launch, float distance, float bend, const Vec *origin);
+    void Launch(float distance, float bend, Vec &origin);
     /* game/ItemMotionInline.h */
     void Stop();
     void Move();
@@ -191,6 +193,9 @@ struct ItemObject {
     void FallAndSteer();
     void BeginTracking();
     void FollowGround(float &ground, float &last);
+    void RideGround(float &ground, float &last);
+    void GetMatrix44(float (*out)[4]);
+    void PositionFromMatrix();
     /* game/ItemPlaceInline.h */
     void Place(float (*work)[4]);
     void PlaceScaled(float (*mtx)[4], float (*work)[4]);
@@ -212,6 +217,7 @@ struct ItemObject {
     void DropAndFade(float *height, float scale, float targetHeight);
     /* game/ItemSpriteAnim.h */
     void StartSpriteAnim(int anim);
+    void ShowOnHand(int anim);
     void StartAnimAfter(int anim);
     /* game/ItemSpriteInline.h */
     void BeginFadeIn();

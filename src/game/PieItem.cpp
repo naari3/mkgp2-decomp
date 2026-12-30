@@ -163,8 +163,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
             item->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(item->position, &context->groundY);
             context->groundY = item->position.y - context->groundY;
-            context->timers[0] = 30;
-            context->timers[1] = 0;
+            Timers_Start(context->timers, 30);
             context->timers[2] = 0;
             ++item->subStep;
         case PIE_FLY:

@@ -55,10 +55,10 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub);
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub);
 void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub);
 
-/* Teresa (Boo) item. State 1 runs the hold/throw/homing logic
- * (ItemObject_Teresa_Tick_HeldAndHoming); state 2 plays the ending picked by
- * the end code in mode: track the robbed kart, burst into pieces, tether back
- * to the owner, orbit the kart or fade away. */
+/* Teresa (Boo) item. ITEM_STATE_ACTIVE runs
+ * ItemObject_Teresa_Tick_HeldAndHoming; ITEM_STATE_REACT plays the ending
+ * picked by the ItemReaction in mode: track the robbed kart, burst into
+ * pieces, tether back to the owner, orbit the kart or fade away. */
 void Item_Tick_Teresa(ItemObject *self) {
     TeresaWork *sub = (TeresaWork *)self->work;
 
@@ -129,9 +129,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(TERESAANIM_HELD);
-            self->BeginFadeIn();
+            self->ShowOnHand(TERESAANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, ITEMHOLD_FADE_IN);
@@ -163,8 +161,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             self->sprite.SetSpeed(1.5f);
             ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
             sub->groundY = self->position.y - sub->groundY;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 300);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             self->StartAnimAfter(TERESAANIM_FLY);

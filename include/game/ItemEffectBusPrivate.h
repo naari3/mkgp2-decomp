@@ -14,7 +14,7 @@ struct ItemEffectBus {
     ItemEffectMask mask;
     ItemEffectMask snapshot;
     unsigned char positionPending;
-    float timer24;
+    float unusedTimer;
     float slipYawRate;     /* yaw turned per frame by a slip or spin (horn, attract demo, hit posture, traps); above 4 degrees the skid effect shows */
     int actionMode;        /* PunctureSide; the other items pass one too, nothing reads it */
     float position[3];
@@ -34,7 +34,7 @@ struct ItemEffectBus {
         mask = o.mask;
         snapshot = o.snapshot;
         positionPending = o.positionPending;
-        timer24 = o.timer24;
+        unusedTimer = o.unusedTimer;
         slipYawRate = o.slipYawRate;
         actionMode = o.actionMode;
         position[0] = o.position[0];

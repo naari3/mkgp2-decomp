@@ -53,8 +53,7 @@ static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offset
         self->sprite.alpha = 1.0f;
         if (sub->driver) {
             float m[4][4];
-            sub->driver->GetRootMatrix44(m);
-            Mtx44_Inverse_GaussJordan(m, m);
+            sub->driver->GetRootMatrix44(m, m);
             Mtx44_TransformVec3(&sub->anchor, m, self->position);
         }
         self->SetState(ITEM_STATE_REACT);

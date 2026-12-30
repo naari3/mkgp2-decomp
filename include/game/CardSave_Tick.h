@@ -5,10 +5,6 @@
  * card_save_trigger. 0 while it runs, 1 once it is over, the result then in
  * Sci2Card_GetJobResult. */
 
-extern "C" {
-
 unsigned char CardSave_Tick(void);
-
-}
 
 #endif /* GAME_CARDSAVE_TICK_H */

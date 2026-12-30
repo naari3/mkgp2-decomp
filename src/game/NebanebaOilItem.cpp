@@ -160,8 +160,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            sub->timers[0] = 900;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 900);
             sub->timers[2] = 0;
             self->subStep++;
             self->AddHitEntry();
@@ -348,9 +347,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         }
         child = sub->child;
         if (child != 0) {
-            if (((ItemWorkCommon *)child->work)->timers[0] != 0) {
-                ((ItemWorkCommon *)child->work)->timers[0]--;
-            }
+            Timer_Tick(&child->common.timers[0]);
             Vec3_Copy(&sub->child->position, &self->position);
             sub->child->position.y -= 1.2f * self->scale;
         }
@@ -401,8 +398,7 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *sub) {
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY) != 0) {
-            self->position.y += groundY - sub->groundY;
-            sub->groundY = groundY;
+            self->RideGround(groundY, sub->groundY);
         }
     } else {
         NebanebaOilItem_Fall(&sub->vel.y, -0.1f);

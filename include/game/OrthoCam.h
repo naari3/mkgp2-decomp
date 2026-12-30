@@ -20,11 +20,8 @@ struct CamView {
 };
 
 int OrthoCam_Acquire();
-extern "C" {
 
 CamView *OrthoCam_GetView();
 void OrthoCam_Release();
-
-}
 
 #endif /* GAME_ORTHOCAM_H */

@@ -1,6 +1,7 @@
 /* 0x8010BF20..0x8010DA90: the cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO,
  * ITEM_AMA_GUMO). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -182,9 +183,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(KUMOANIM_HELD);
-            self->BeginFadeIn();
+            self->ShowOnHand(KUMOANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(-15.0f), 1.7f);
@@ -209,8 +208,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             self->StartSpriteAnim(KUMOANIM_WIND_UP);
             ItemObject_GetGroundTypeAt(self->position, &sub->grow);
             sub->grow = self->position.y - sub->grow;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 300);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             self->StartAnimAfter(KUMOANIM_FLY);
@@ -290,8 +288,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - sub->grow;
-        sub->grow = gy;
+        self->RideGround(gy, sub->grow);
     }
     self->EaseScale(3.0f);
 }
@@ -341,8 +338,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         self->StartSpriteAnim(KUMOANIM_OVER_KART);
         self->StopNoShadow();
         sub->grow = 0.0f;
-        sub->timers[0] = 1800;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 1800);
         sub->timers[2] = 10;
         sub->seLoop = 0;
         sub->seCh = -1;

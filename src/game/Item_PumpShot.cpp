@@ -1,6 +1,7 @@
 /* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
  * shot. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/AngleTurnInline.h"
 #include "game/SoundIds.h"
 #include "game/ItemReactInline.h"
@@ -207,14 +208,14 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     }
     Matrix4_Identity(rotMtx);
     Matrix4_PreMultiplyRotY(DEG_TO_RAD(90.0f), rotMtx, rotMtx);
-    Mtx_TransposeToMtx44(spriteMtx, self->sprite.matrix);
+    self->GetMatrix44(spriteMtx);
     Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);
     self->sprite.SetMatrix(spriteMtx);
     self->sprite.TickAnim();
     if (sub->child) {
         Mtx_Copy(sub->child->sprite.matrix, self->sprite.matrix);
         ItemObject *o = sub->child;
-        Mtx44_GetTranslation_RowMajor(&o->position, o->sprite.matrix);
+        o->PositionFromMatrix();
         sub->child->sprite.animated = self->sprite.animated;
         sub->child->sprite.alpha = self->sprite.alpha;
     }
@@ -228,7 +229,7 @@ inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
     Vec tr;
 
     JointByName_GetWorldPosition(&jp, &self->sprite, sNozzleJoint);
-    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    self->GetMatrix44(m);
     Mtx44_GetTranslation_ColMajor(&tr, m);
     Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
     slot.SetMatrix(m);
@@ -247,6 +248,26 @@ static void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
                                      a->GetTotalScaleZ());
     self->sprite.SetJointScaleByName(sNozzleJoint, b->GetTotalScaleX(), b->GetTotalScaleY(),
                                      b->GetTotalScaleZ());
+}
+
+/* Fires a shot at the target from the pump's nozzle. */
+static inline void FireShot(ItemObject *self, LauncherItemWork *sub) {
+    ItemObject *it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT);
+    if (it != 0) {
+        JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
+        it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
+        Angle_Turn(it->rotation.y, sub->swing);
+        it->common.SetUserFrom(*sub);
+        it->common.homing = sub->target;
+    }
+}
+
+/* The splash at the nozzle as it fires. */
+static inline void SplashAtNozzle(ItemObject *self, LauncherItemWork *sub) {
+    DrawEffect *splat = DrawEffect_SpawnDirect(Effect_PompSplat_Spawn);
+    splat->PlaceAtNozzle(self);
+    splat->work.driver = sub->driver;
+    Effect_PompSplat_Spawn(splat);
 }
 
 /* The sub steps of the mounted pump (0 is ITEM_STEP_SETUP). */
@@ -268,7 +289,6 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     float prev[4][4];
     float r[4][4];
     Vec pos;
-    ItemObject *it; /* also holds the burst effect below: a variable of its own allocates differently */
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -346,16 +366,15 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     Matrix4_Multiply(m, m, joint);
     if (self->subStep == PUMP_MOUNT) {
         if (sub->child != 0) {
-            Mtx_TransposeToMtx44(prev, sub->child->sprite.matrix);
+            sub->child->GetMatrix44(prev);
         } else {
-            Mtx_TransposeToMtx44(prev, self->sprite.matrix);
+            self->GetMatrix44(prev);
         }
         Mtx44_Lerp(m, m, prev, sub->mount);
     }
     if (sub->child != 0) {
         sub->child->sprite.SetMatrix(m);
-        it = sub->child;
-        Mtx44_GetTranslation_RowMajor(&it->position, it->sprite.matrix);
+        sub->child->PositionFromMatrix();
         sub->child->sprite.animated = self->sprite.animated;
         sub->child->sprite.alpha = self->sprite.alpha;
     }
@@ -387,19 +406,9 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     self->sprite.animated = visible;
 
     if (sub->fire) {
-        it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT);
-        if (it != 0) {
-            JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
-            it->rotation.y = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
-            Angle_Turn(it->rotation.y, sub->swing);
-            it->common.SetUserFrom(*sub);
-            it->common.homing = sub->target;
-        }
+        FireShot(self, sub);
         if (self->sprite.animated) {
-            it = (ItemObject *)DrawEffect_SpawnDirect(Effect_PompSplat_Spawn);
-            ((DrawEffect *)it)->PlaceAtNozzle(self);
-            ((DrawEffect *)it)->work.driver = sub->driver;
-            Effect_PompSplat_Spawn((DrawEffect *)it);
+            SplashAtNozzle(self, sub);
         }
         SoundMgr_PlaySE_Positional(SE_PUMP_FIRE, self->position);
         sub->fire = 0;
@@ -464,8 +473,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
-        sub->timers[0] = 300;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 300);
         self->step++;
     case ITEM_STEP_RUN:
         break;

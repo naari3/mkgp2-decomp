@@ -1,4 +1,5 @@
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteInline.h"
@@ -106,7 +107,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.SetMatrixSourceEnabled(1);
                 if (i != 0) {
-                    sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 1);
+                    sub->items[i]->sprite.HideJoint("item_banana_head_joint");
                 }
             }
         }
@@ -133,9 +134,9 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
             for (i = 0; i < TRIPLE_ITEMS; i++) {
                 if (sub->items[i] != 0) {
                     sub->items[i]->sprite.SetMatrixSourceEnabled(0);
-                    sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 0);
+                    sub->items[i]->sprite.ShowJoint("item_banana_head_joint");
                     sub->items[i]->sprite.alpha = 1.0f;
-                    Mtx_TransposeToMtx44(m, sub->items[i]->sprite.matrix);
+                    sub->items[i]->GetMatrix44(m);
                     sub->items[i]->rotation.y = Mtx44_GetYawOfPosZ(m);
                     sub->items[i]->scale = Mtx44_GetZAxisScale(m);
                     Item_BendVelocityByGroundProbe(&sub->items[i]->velocity, sub->items[i]->position,

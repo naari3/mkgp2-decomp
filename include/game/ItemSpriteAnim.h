@@ -13,6 +13,15 @@ inline void ItemObject::StartSpriteAnim(int anim)
     sprite.SetSpeed(1.0f);
 }
 
+/* Has the sprite placed by a matrix (the hand joint's), plays `anim` and
+ * fades it in. */
+inline void ItemObject::ShowOnHand(int anim)
+{
+    sprite.SetMatrixSourceEnabled(1);
+    StartSpriteAnim(anim);
+    BeginFadeIn();
+}
+
 /* Once the running animation has played to its end, start `anim` and go to
  * the next sub-step. */
 inline void ItemObject::StartAnimAfter(int anim)

@@ -51,8 +51,8 @@ void Item_Tick_Taru(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_R_01_TARU);
-        item->sprite.SetJointVisibilityByName("item_taru_joint", JOBJ_HIDDEN, 0);
-        item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
+        item->sprite.ShowJoint("item_taru_joint");
+        item->sprite.HideJoint("item_hahen_taru_joint");
         item->sprite.SetMatrixSourceEnabled(1);
         state->matrixEnabled = 1;
         item->StartActiveWithPriority(ITEMPRI_HEAVY);
@@ -92,8 +92,7 @@ void Item_Tick_Taru(ItemObject *item) {
     }
     item->Move();
     if (state->matrixEnabled) {
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(item->scale, matrix, matrix);
+        Matrix4_FromScale(matrix, item->scale);
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
         Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
@@ -115,11 +114,11 @@ inline void ItemWorkCommon::StopBarrelRollSE() {
     SoundMgr_EndSE(SE_TARU_ROLL, rollSeCh);
 }
 
-/* The barrel item while held on the kart (state 1) and while rolling/homing
- * after launch (state 2). Structural twin of Item_Egg_HeldAndHoming. sub =
- * self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
- * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE_TARU_ROLL
- * channel. */
+/* The barrel while held on the kart (ITEM_STEP_HELD) and while rolling and
+ * homing after launch (ITEM_STEP_THROWN). Structural twin of
+ * Item_Egg_HeldAndHoming. sub = self->work (ItemWorkCommon): timers[0]
+ * life, timers[1] landing burst, timers[2] track timer, bounces = wall
+ * bounces left, rollSeCh = SE_TARU_ROLL channel. */
 void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;

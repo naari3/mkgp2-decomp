@@ -1,6 +1,7 @@
 /* 0x800FD784..0x800FEE8C: the scribble pen item (ITEM_RAKUGAKI_PEN,
  * it_j_00_rakugaki_pen.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/ItemTimer.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -170,8 +171,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             work->groundY = item->position.y - work->groundY;
             item->sprite.SetAnim(PENANIM_WIND_UP);
             item->sprite.SetSpeed(2.0f);
-            work->timers[0] = 300;
-            work->timers[1] = 0;
+            Timers_Start(work->timers, 300);
             item->subStep++;
         }
         case ITEM_CHASE_WIND_UP:
@@ -293,8 +293,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     if (work->target == 0) {
         item->FallUnlessTimeout(-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &ground)) {
-            item->position.y += ground - work->groundY;
-            work->groundY = ground;
+            item->RideGround(ground, work->groundY);
         }
     } else {
         work->vel.y += -0.1f;

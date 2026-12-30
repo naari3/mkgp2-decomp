@@ -66,11 +66,11 @@ static inline void CloseMouth(PakkunFlowerWork *w) {
     w->pace = 1.0f;
 }
 
-/* Per-frame tick of the pakkun flower item. On spawn it allocates its partner
- * object (ITEM_PAKKUN_FLOWER_HIT) and splits the two blade joints between
- * them. State 1 is held/flying, state 2 fades it out or tethers it back to
- * the kart. Each frame the partner follows the item's top joint, scaled by
- * the spin pace. */
+/* Per-frame tick of the pakkun flower item. On spawn it allocates its
+ * partner object (ITEM_PAKKUN_FLOWER_HIT) and splits the two blade joints
+ * between them. While ITEM_STATE_ACTIVE it is held or flying;
+ * ITEM_STATE_REACT fades it out or tethers it back to the kart. Each frame
+ * the partner follows the item's top joint, scaled by the spin pace. */
 void Item_Tick_PakkunFlower(ItemObject *self) {
     PakkunFlowerWork *w = &self->pakkunFlower;
     float m[4][4];
@@ -79,8 +79,8 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         w->spawned = 1;
         self->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN);
-        self->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
+        self->sprite.ShowJoint("item_hati_joint");
+        self->sprite.HideJoint("item_flower_joint");
         self->sprite.SetMatrixSourceEnabled(1);
         w->thrown = 1;
         self->sprite.flags = SPRITE_OWN_ANIM;
@@ -93,8 +93,8 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             w->hand->kind = ITEM_PAKKUN_FLOWER_HIT;
             w->hand->parent = self;
             w->hand->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN_56);
-            w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
-            w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
+            w->hand->sprite.HideJoint("item_hati_joint");
+            w->hand->sprite.ShowJoint("item_flower_joint");
             w->hand->common.ownerSlot = w->ownerSlot;
             w->hand->common.driver = w->driver;
             w->hand->hitPriority = ITEMPRI_HEAVY;
@@ -138,8 +138,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
     }
     self->Move();
     if (w->thrown != 0) {
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_FromScale(m, self->scale);
         Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
         self->sprite.SetMatrix(m);
@@ -465,8 +464,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
                     Vec pos;
                     KartDriver *kart = slot->ownerKart;
 
-                    kart->GetRootMatrix44(m);
-                    Mtx44_GetTranslation_ColMajor(&pos, m);
+                    kart->GetRootMatrix44(m, &pos);
                     Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - Mtx44_GetYawOfPosZ(m));
                     float dist = Vec3_HorizontalDistance(&hand->position, &pos);
                     if (dist < 300.0f && (hand->common.target == 0 || dist < bestDist)) {

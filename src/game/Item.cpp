@@ -615,8 +615,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
     float inv[4][4];
     Vec v;
     Vec3_Copy(&v, &world);
-    kart->GetRootMatrix44(m);
-    Mtx44_Inverse_GaussJordan(inv, m);
+    kart->GetRootMatrix44(m, inv);
     Mtx44_TransformVec3(&v, inv, v);
     v.x = 0.0f;
     Mtx44_TransformVec3(out, m, v);
@@ -748,8 +747,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Vec handPos;
     kart->GetJointTranslation(KARTJOINT_HAND, &handPos);
     MoveRootTo(mtx, root, rootPos, handPos);
-    Matrix4_Identity(sm);
-    Mtx44_Scale_Uniform(item->scale, sm, sm);
+    Matrix4_FromScale(sm, item->scale);
     Matrix4_PreMultiplyTranslation(0.0f, kart->GetVfxBindHeightOffset(), 0.0f, sm, sm);
     Matrix4_Multiply(mtx, sm, mtx);
     item->sprite.SetMatrix(mtx);
@@ -996,8 +994,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
         }
         effect = DrawEffect_SpawnDirect(Effect_BazookaBlast_Update);
         if (effect != 0) {
-            common.driver->GetRootMatrix44(inverseMatrix);
-            Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
+            common.driver->GetRootMatrix44(inverseMatrix, inverseMatrix);
             Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, position);
             effect->work.driver = common.driver;
         }
@@ -1189,11 +1186,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     float height = common.driver->GetVfxBindHeightOffset();
     Matrix4_PreMultiplyTranslation(offset.x * this->scale, offset.y * this->scale + height, offset.z * this->scale, local, local);
     Matrix4_Multiply(work, local, work);
-    Matrix4_Identity(local);
-    Mtx44_Scale_Uniform(this->scale, local, local);
-    Matrix4_Multiply(work, local, work);
-    sprite.SetMatrix(work);
-    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
+    PlaceScaled(work, local);
 }
 
 /* ItemObject::HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
@@ -1212,7 +1205,7 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
     }
     this->scale = scale * common.driver->GetHeldItemScale();
     sprite.BuildJoint12EulerTransform(common.driver, offset, euler, this->scale);
-    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
+    PositionFromMatrix();
 }
 
 /* Holds an item on the item-set hand model (attachment, see
@@ -1235,13 +1228,12 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
     this->scale = scale;
     Item_BuildOrUpdateAttachTransform(attachmentTransform, attachment,
         common.driver);
-    Matrix4_Identity(localTransform);
-    Mtx44_Scale_Uniform(this->scale, localTransform, localTransform);
+    Matrix4_FromScale(localTransform, this->scale);
     Matrix4_PreMultiplyRotY(yaw, localTransform, localTransform);
     Matrix4_PreMultiplyTranslation(0.0f, height * this->scale, 0.0f, localTransform, localTransform);
     Matrix4_Multiply(attachmentTransform, localTransform, attachmentTransform);
     sprite.SetMatrix(attachmentTransform);
-    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
+    PositionFromMatrix();
 }
 
 /* A launch velocity of `length` along yaw, following the slope of the ground 20
@@ -1274,8 +1266,7 @@ inline void ItemObject::ClampLaunchPosition(KartDriver *kart, Vec position,
     float matrix[4][4], float inverse[4][4]) {
     Vec localPosition;
     Vec3_Copy(&localPosition, &position);
-    kart->GetRootMatrix44(matrix);
-    Mtx44_Inverse_GaussJordan(inverse, matrix);
+    kart->GetRootMatrix44(matrix, inverse);
     Mtx44_TransformVec3(&localPosition, inverse, localPosition);
     localPosition.x = 0.0f;
     Mtx44_TransformVec3(&this->position, matrix, localPosition);

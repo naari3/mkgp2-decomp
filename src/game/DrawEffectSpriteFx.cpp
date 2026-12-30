@@ -3,6 +3,7 @@
  * text, the magnet ring and item models drawn on a kart (banana train, rabbit
  * ears). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
@@ -1039,7 +1040,7 @@ void Item_OjamaScreen_Render(void *arg) {
         int uvIdx[4][2] = { { 0, 1 }, { 1, 1 }, { 1, 0 }, { 0, 0 } };
         float uv[2][2];
         if (carrots->names[1] != -1) {
-            if (!FaceEffect_IsEmblemId__Fi(carrots->names[0])) {
+            if (!FaceEffect_IsEmblemId(carrots->names[0])) {
                 for (k = 0; k < 4; k++) {
                     pts[k].y += 0.47f;
                 }
@@ -1091,7 +1092,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_02_RABBIT_JUMP);
         self->sprite.SetAnim(1);
-        self->sprite.SetJointVisibilityByName("item_carrot_1_joint", JOBJ_HIDDEN, 1);
+        self->sprite.HideJoint("item_carrot_1_joint");
         self->sprite.SetMatrixSourceEnabled(1);
         self->common.timers[0] = 600;
         self->common.timers[1] = 3;
@@ -1126,7 +1127,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
         Mtx44_Translate(m, m, g_usaMimiEarsOffsets[self->common.target->GetCharaIndex()]);
         Matrix4_Multiply(m, m, joint);
         self->sprite.SetMatrix(m);
-        Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+        self->PositionFromMatrix();
     }
 
     Timers_Tick(self->common.timers);
@@ -1429,7 +1430,7 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* One of the twelve parts of the character "pop" model (sprite 0x9A, joints
+/* One of the twelve parts of the character "pop" model (ITEMMODEL_AT_DEMO_CUT10, joints
  * g_charaPopJointNames) flying off: the other joints are hidden, the part
  * keeps its offset from the model origin and is flung outward with a spin for
  * 55 frames. */
@@ -1444,7 +1445,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         for (int i = 0; i < 14; i++) {
             if (self->variant != i) {
-                self->sprite.SetJointVisibilityByName(g_charaPopJointNames[i], JOBJ_HIDDEN, 1);
+                self->sprite.HideJoint(g_charaPopJointNames[i]);
             }
         }
         JointByName_GetWorldPosition(&self->position, &self->sprite, g_charaPopJointNames[self->variant]);
@@ -1484,7 +1485,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
-/* Effect type 12: breaks the pop model into its twelve parts. */
+/* DRAWFX_CHARA_POP: breaks the pop model into its twelve parts. */
 void Effect_CharaPop_SpawnParts(DrawEffect *self) {
     for (int i = 0; i < 12; i++) {
         ItemObject *obj = ItemObject_AllocFromPool(Item_CharaPop_Part_Update);
@@ -1590,7 +1591,7 @@ const int g_fireMovieFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
-/* Effect_FireMovie_Update (0x800B08FC), effect type 14: plays the 68-frame
+/* Effect_FireMovie_Update (0x800B08FC), DRAWFX_FIRE_MOVIE: plays the 68-frame
  * fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two
  * frames ahead and releasing the previous one, then fades in a full-screen
  * overlay after frame 110 and tears both sprites down after frame 190. */
@@ -1687,7 +1688,7 @@ static void FadeToBlack(DrawEffect *self) {
     }
 }
 
-/* Effect types 15 and 16 (DRAWFX_FADE_TO_BLACK_A / _B): two identical fades. */
+/* DRAWFX_FADE_TO_BLACK_A and _B: two identical fades. */
 void Effect_FadeToBlackA_Update(DrawEffect *self) {
     FadeToBlack(self);
 }

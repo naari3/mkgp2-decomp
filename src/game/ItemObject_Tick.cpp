@@ -59,6 +59,19 @@ struct PulseKey {
 };
 
 
+/* The animations of the fairy's model. */
+enum FairyAnim {
+    FAIRYANIM_HELD = 0,
+    FAIRYANIM_USED = 1
+};
+
+/* The animations of the false alarm's model. */
+enum UsoAlarmAnim {
+    USOALARMANIM_HELD = 0,
+    USOALARMANIM_START = 1,
+    USOALARMANIM_RING = 2
+};
+
 /* ItemObject::variant of the swung items (Item_Tick_Hammer): the row of g_hammerPoses. */
 enum HammerKind {
     HAMMERKIND_HAMMER_L = 0,
@@ -357,7 +370,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     rot.y = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.y);
     rot.z = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.z);
     self->sprite.BuildJoint12EulerTransform(w->driver, lp, rot, self->scale);
-    Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+    self->PositionFromMatrix();
     if (self->kind == ITEM_BIYOYON_PUNCH) {
         self->sprite.SetAnim(1, 20.0f * w->grow);
         self->sprite.SetSpeed(0.0f);
@@ -522,7 +535,7 @@ void Item_Tick_Food(ItemObject *self) {
         break;
     default:
         Vec3_Set(&v, 0.0f, g_foodEffectAnchors[self->variant].y, 0.0f);
-        Mtx_TransposeToMtx44(m, self->sprite.matrix);
+        self->GetMatrix44(m);
         Mtx44_TransformVec3(&v, m, v);
         break;
     }
@@ -618,14 +631,14 @@ void Item_Tick_Mushroom(ItemObject *self) {
             w->fx = DrawEffect_SpawnDirect(Effect_Kyuusyuu_Init);
             break;
         case ITEM_NURUNURU_KINOKO:
-            self->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 1);
+            self->sprite.ShowJoint("item_a_nuru_k_joint");
+            self->sprite.HideJoint("item_b_nuru_effect_joint");
             w->child = ItemObject_AllocFromPool(Item_Tick_Null);
             if (w->child != 0) {
                 w->child->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
                 w->child->sprite.SetTranslateDxDy(0.0f, -(1.0f / 120.0f));
-                w->child->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
-                w->child->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
+                w->child->sprite.HideJoint("item_a_nuru_k_joint");
+                w->child->sprite.ShowJoint("item_b_nuru_effect_joint");
                 w->child->sprite.SetMatrixSourceEnabled(1);
             }
             break;
@@ -727,7 +740,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             }
             Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &w->child->position);
             Vec3_SetLength(&d, &d, 0.1f);
-            Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
+            w->child->GetMatrix44(tm);
             Mtx44_Translate(tm, tm, d);
             w->child->sprite.SetMatrix(tm);
         }
@@ -836,7 +849,7 @@ void Item_Tick_KartGear(ItemObject *self) {
                                    g_kartGearPoses[self->variant].scale);
     self->HideInFirstPerson(w->driver);
     self->sprite.TickAnim();
-    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    self->GetMatrix44(m);
     if (w->fx != 0) {
         switch (self->kind) {
         case ITEM_WARIO_CAR:
@@ -946,17 +959,17 @@ void Item_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_FAIRY:
-            self->sprite.SetAnim(0);
+            self->sprite.SetAnim(FAIRYANIM_HELD);
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_MONSTER_SHIELD:
-            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("itrm_pink_joint");
+            self->sprite.ShowJoint("itrm_orange_joint");
+            self->sprite.HideJoint("itrm_mizuiro_joint");
             sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_USO_ALARM:
-            self->sprite.SetAnim(0);
+            self->sprite.SetAnim(USOALARMANIM_HELD);
             break;
         }
         self->sprite.SetMatrixSourceEnabled(1);
@@ -982,8 +995,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             DrawEffect_FinishAndClear(&sub->fx);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                sub->driver->GetRootMatrix44(inv);
-                Mtx44_Inverse_GaussJordan(inv, inv);
+                sub->driver->GetRootMatrix44(inv, inv);
                 Mtx44_TransformVec3(&sub->offset, inv, self->position);
             }
             self->SetState(ITEM_STATE_REACT);
@@ -1026,7 +1038,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         self->sprite.SetTransform(self->position, self->rotation, self->scale);
     }
     self->sprite.TickAnim();
-    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    self->GetMatrix44(m);
     if (sub->fx != 0) {
         switch (self->kind) {
         case ITEM_STAR:
@@ -1176,7 +1188,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->StartSpriteAnim(1);
+        self->StartSpriteAnim(FAIRYANIM_USED);
         sub->angle = 0.0f;
         sub->timers[0] = 0;
         self->step++;
@@ -1326,19 +1338,19 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_T_00_MONSTER_SHIELD);
         switch (self->variant) {
         case MSHIELD_GHOST_PINK:
-            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            self->sprite.ShowJoint("itrm_pink_joint");
+            self->sprite.HideJoint("itrm_orange_joint");
+            self->sprite.HideJoint("itrm_mizuiro_joint");
             break;
         case MSHIELD_GHOST_ORANGE:
-            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 0);
-            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("itrm_pink_joint");
+            self->sprite.ShowJoint("itrm_orange_joint");
+            self->sprite.HideJoint("itrm_mizuiro_joint");
             break;
         case MSHIELD_GHOST_LIGHT_BLUE:
-            self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 0);
+            self->sprite.HideJoint("itrm_pink_joint");
+            self->sprite.HideJoint("itrm_orange_joint");
+            self->sprite.ShowJoint("itrm_mizuiro_joint");
             break;
         }
         self->sprite.alpha = 0.0f;
@@ -1405,7 +1417,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->angle = 0.0f;
-        self->sprite.SetAnim(1);
+        self->sprite.SetAnim(USOALARMANIM_START);
         self->sprite.SetSpeed(2.0f);
         sub->applyTransform = 0;
         self->PropagateHitToAllDrivers(sub->driver);
@@ -1413,7 +1425,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     case USOALARM_RING:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             sub->timers[0] = 180;
-            self->StartSpriteAnim(2);
+            self->StartSpriteAnim(USOALARMANIM_RING);
             sub->applyTransform = 1;
             sub->fx = DrawEffect_SpawnDirect(Effect_UsoAlarmLights_Init);
             self->step++;

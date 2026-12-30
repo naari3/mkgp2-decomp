@@ -92,8 +92,12 @@ inline void KPPlayerKart::StartAnim(int anim, const float &speed, const float &i
     frame = 0.0f;
 }
 
+inline void KPPlayerKart::PlayJumpAnim(int anim) {
+    StartAnim(anim, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
+}
+
 int KPPlayerKart::AnimFireballHit() {
-    StartAnim(KARTANIM_DAMAGE, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageWeight);
+    StartAnim(KARTANIM_DAMAGE, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageFrameEnd);
     return 1;
 }
 
@@ -104,13 +108,13 @@ int KPPlayerKart::AnimJump() {
         return 0;
     }
     if (animBase == 0) {
-        StartAnim(KARTANIM_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+        PlayJumpAnim(KARTANIM_JUMP);
     } else if (animBase == HOLDPOSE_FART) {
-        StartAnim(KARTANIM_FART_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+        PlayJumpAnim(KARTANIM_FART_JUMP);
     } else if (animBase == HOLDPOSE_PICK) {
-        StartAnim(KARTANIM_PICK_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+        PlayJumpAnim(KARTANIM_PICK_JUMP);
     } else {
-        StartAnim(KARTANIM_ITEM_JUMP, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+        PlayJumpAnim(KARTANIM_ITEM_JUMP);
     }
     return 1;
 }
@@ -124,7 +128,7 @@ int KPPlayerKart::AnimShellHit() {
     if (animBase != 0) {
         return 0;
     }
-    StartAnim(KARTANIM_JOY, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight);
+    StartAnim(KARTANIM_JOY, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyFrameEnd);
     return 1;
 }
 
@@ -133,7 +137,7 @@ unsigned char KPPlayerKart::AnimHoldShell() {
     if (animNext != 0) {
         return 0;
     }
-    StartAnim(KARTANIM_ITEM_HANDLE, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
+    StartAnim(KARTANIM_ITEM_HANDLE, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
     animBase = HOLDPOSE_PA;
     handPose = HANDPOSE_PA;
     return 1;
@@ -145,7 +149,7 @@ unsigned char KPPlayerKart::AnimThrowShell() {
     if (animBase == 0) {
         return 0;
     }
-    StartAnim(KARTANIM_ITEM_ATTACK, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+    StartAnim(KARTANIM_ITEM_ATTACK, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
     animBase = 0;
     return 1;
 }

@@ -98,9 +98,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(HANDANIM_HELD);
-            self->BeginFadeIn();
+            self->ShowOnHand(HANDANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnHandJoint(sub->driver, 1.0f, DEG_TO_RAD(-15.0f), 1.5f);
@@ -119,8 +117,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         }
         break;
     case ITEM_STEP_THROWN: {
-        sub->driver->GetRootMatrix44(m);
-        Mtx44_GetTranslation_ColMajor(&pos, m);
+        sub->driver->GetRootMatrix44(m, &pos);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->StartSpriteAnim(HANDANIM_THROWN);

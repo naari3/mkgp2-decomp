@@ -52,8 +52,8 @@ void Item_Tick_Egg(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_P_01_GORO_EGG);
-        self->sprite.SetJointVisibilityByName("item_goro_egg_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("item_goro_egg_hahen_joint", JOBJ_HIDDEN, 1);
+        self->sprite.ShowJoint("item_goro_egg_joint");
+        self->sprite.HideJoint("item_goro_egg_hahen_joint");
         self->StartActiveWithPriority(ITEMPRI_HEAVY);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
@@ -293,9 +293,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        if (sub->directHit != 0) {
-            self->DispatchHit(0, &self->position, sub->target);
-        }
+        self->HitIfDirect(sub);
         Item_ShellPile_Spawn(self, sub);
         self->Finish();
     } else {

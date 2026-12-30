@@ -11,8 +11,7 @@
 /* Draws the item by mtx at the item's scale, and keeps where that is. */
 inline void ItemObject::PlaceScaled(float (*mtx)[4], float (*work)[4])
 {
-    Matrix4_Identity(work);
-    Mtx44_Scale_Uniform(scale, work, work);
+    Matrix4_FromScale(work, scale);
     Matrix4_Multiply(mtx, work, mtx);
     sprite.SetMatrix(mtx);
     Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
@@ -31,8 +30,7 @@ inline void ItemObject::Stretch(float (*mtx)[4], float (*work)[4], const float *
 /* Draws the item at its own place, turned by pitch and yaw. */
 inline void ItemObject::PlaceTurned(float (*work)[4], float pitch, float yaw)
 {
-    Matrix4_Identity(work);
-    Mtx44_Scale_Uniform(scale, work, work);
+    Matrix4_FromScale(work, scale);
     Matrix4_PreMultiplyRotZ(rotation.z, work, work);
     Matrix4_PreMultiplyRotX(pitch, work, work);
     Matrix4_PreMultiplyRotY(yaw, work, work);
@@ -43,20 +41,38 @@ inline void ItemObject::PlaceTurned(float (*work)[4], float pitch, float yaw)
 /* Draws the item at its own place, turn and scale. */
 inline void ItemObject::Place(float (*work)[4])
 {
-    Matrix4_Identity(work);
-    Mtx44_Scale_Uniform(scale, work, work);
+    Matrix4_FromScale(work, scale);
     Matrix4_RotateZXY(work, rotation);
     Mtx44_Translate(work, work, position);
     sprite.SetMatrix(work);
 }
 
-/* Moves the item up and down with the ground, whose height was `last`. */
+/* The ground under the item is at `ground` now and was at `last`: the item
+ * goes up or down with it. */
+inline void ItemObject::RideGround(float &ground, float &last)
+{
+    position.y += ground - last;
+    last = ground;
+}
+
+/* The same, wherever there is ground. */
 inline void ItemObject::FollowGround(float &ground, float &last)
 {
     if (ItemObject_GetGroundTypeAt(position, &ground)) {
-        position.y += ground - last;
-        last = ground;
+        RideGround(ground, last);
     }
+}
+
+/* Puts the item where its sprite was last drawn. */
+inline void ItemObject::PositionFromMatrix()
+{
+    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
+}
+
+/* The item's matrix in the row order of the item and effect code. */
+inline void ItemObject::GetMatrix44(float (*out)[4])
+{
+    Mtx_TransposeToMtx44(out, sprite.matrix);
 }
 
 #endif /* GAME_ITEMPLACEINLINE_H */

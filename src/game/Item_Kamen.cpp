@@ -1,5 +1,6 @@
 /* 0x8011AD98..0x8011BE4C: the mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -41,6 +42,12 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/Lerp.h"
+
+/* The animations of the mask's model that the item uses. */
+enum KamenAnim {
+    KAMENANIM_STILL = 0,
+    KAMENANIM_SHOW = 9
+};
 
 /* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
  * in versus mode, else a random one). Held until used, then thrown (speed
@@ -88,7 +95,7 @@ void Item_Tick_Kamen(ItemObject *self) {
         case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(0);
+                self->sprite.SetAnim(KAMENANIM_STILL);
                 self->BeginFadeIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -97,8 +104,7 @@ void Item_Tick_Kamen(ItemObject *self) {
                 case ITEM_LAUNCH_RELEASE:
                     self->BeginFadeIn();
                     sub->launch = 0;
-                    Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                    self->NextStep();
+                    self->Launch(5.0f, 0.0f, sub->anchor);
                     break;
                 case ITEM_LAUNCH_DISCARD:
                     self->Discard(&sub->launch);
@@ -159,8 +165,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
-        sub->timers[0] = 300;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 300);
         sub->phase = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
@@ -259,8 +264,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->Stop();
         sub->t = 0.0f;
-        sub->target->GetRootMatrix44(kartMtx);
-        Mtx44_Inverse_GaussJordan(kartMtx, kartMtx);
+        sub->target->GetRootMatrix44(kartMtx, kartMtx);
         Mtx44_TransformVec3(&sub->anchor, kartMtx, self->position);
         self->step++;
     case KAMEN_MOVE_IN:
@@ -278,7 +282,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
             sub->t = 1.0f;
             Vec3_Copy(&sub->anchor, &target);
             sub->timers[0] = 20;
-            self->sprite.SetAnim(9);
+            self->sprite.SetAnim(KAMENANIM_SHOW);
             self->sprite.SetSpeed(5.0f);
             self->step++;
         }
@@ -286,7 +290,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     case KAMEN_SHOW:
         if (sub->timers[0] == 0) {
             sub->timers[0] = 5;
-            self->sprite.SetAnim(0);
+            self->sprite.SetAnim(KAMENANIM_STILL);
             self->step++;
         }
         break;

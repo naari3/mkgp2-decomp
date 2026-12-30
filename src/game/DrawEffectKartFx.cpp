@@ -487,7 +487,7 @@ void KartFx_TipFire_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP: {
         self->slot.BindResourceEx(FXMODEL_TIP_FIRE);
         self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&self->vel, &self->vel, DEG_TO_RAD(180.0f));
         float pitch = ItemStarAura_GetPitch(self->work.driver);
@@ -528,16 +528,16 @@ void KartFx_TipFire_Update(DrawEffect *self)
         self->slot.alpha = self->scale;
     }
     self->MoveOffset();
-    Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
+    self->StayByAnchor(trans);
     self->scale = self->work.aura.size * self->work.aura.charScale;
     self->PlaceSlot();
     self->TickTimers();
     self->HideInFirstPerson();
 }
 
-/* Grains (FXMODEL_CH_A_02_TUBU) from a muffler. Normal grains fly out
- * in a random cone and fall; the 0x190 variant flies toward the camera. The
- * sprite is rotated to face its screen-space velocity. */
+/* Grains (FXMODEL_CH_A_02_TUBU) from a muffler, flying out in a random
+ * cone and falling, or flying at the camera (grain.towardCamera). The sprite is
+ * rotated to face its screen-space velocity. */
 void KartFx_Tubu_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -610,7 +610,7 @@ void KartFx_Tubu_Update(DrawEffect *self)
 
     self->MoveOffset();
     self->vel.y -= 0.015f;
-    Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
+    self->StayByAnchor(trans);
     Mtx44_Inverse_GaussJordan(inv, g_drawEffectCamera.world);
     Mtx44_TransformVec3(&a, inv, self->pos);
     Vec3_Add_DestFirst(&b, &self->pos, &self->vel);
@@ -723,8 +723,7 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (strength < 0.1f) return;
     signed char kind = 0;
     if (fx->terrain[0] == fx->terrain[1]) kind = fx->terrain[0];
-    fx->kart->GetRootMatrix44(base);
-    Mtx44_GetTranslation_ColMajor(&position, base);
+    fx->kart->GetRootMatrix44(base, &position);
     switch (kind) {
     case TERRAIN_ROAD: case TERRAIN_SAND: case TERRAIN_MUD:
         if (active) {
@@ -796,8 +795,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
     Vec side;
     Vec pos;
 
-    self->work.driver->GetRootMatrix44(root);
-    Mtx44_GetTranslation_ColMajor(&trans, root);
+    self->work.driver->GetRootMatrix44(root, &trans);
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -822,7 +820,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
         Mtx44_TransformVec3(&dir, root, dir);
         Vec3_Subtract_DestFirst(&dir, &dir, &trans);
         Vec3_Scale(!self->work.landSmoke.outer ? Rand_RangeFloat(4.0f, 5.5f) : Rand_RangeFloat(5.5f, 7.5f), &self->work.offset, &dir);
-        Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
+        self->StayByAnchor(trans);
         Vec3_Scale(Rand_RangeFloat(0.9f, 1.1f), &self->vel, &dir);
         view = g_drawEffectCamera.view;
         Mtx44_TransformVec3(&a, view, self->pos);
@@ -872,7 +870,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
         self->vel.z *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.y *= 0.9f * (1.0f - self->work.driftRing.squash);
         self->MoveOffset();
-        Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
+        self->StayByAnchor(trans);
         self->slot.SetPositionFromVec(self->pos);
         self->slot.SetRotationZ(self->rot.z);
         self->slot.SetScaleVec3(self->scale, self->scale, self->scale);
@@ -892,8 +890,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     Vec origin;
     float yaw;
 
-    self->work.driver->GetRootMatrix44(kart);
-    Mtx44_GetTranslation_ColMajor(&origin, kart);
+    self->work.driver->GetRootMatrix44(kart, &origin);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->BindEither(FXMODEL_TIP_WATER1, FXMODEL_TIP_WATER2);
@@ -923,7 +920,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     }
     self->vel.y -= 0.09f;
     self->MoveOffset();
-    Vec3_Add_DestFirst(&self->pos, &origin, &self->work.offset);
+    self->StayByAnchor(origin);
     self->PlaceSlotUnturned();
     self->TickTimers();
     self->HideInFirstPerson();
@@ -957,8 +954,7 @@ void KartFx_WaterRing_Update(DrawEffect *self)
     self->work.swell.grow += self->work.swell.rate;
     self->scale = self->work.swell.base * self->work.swell.grow;
     self->work.driver->GetRootMatrix44(root);
-    Matrix4_Identity(local);
-    Mtx44_Scale_Uniform(self->scale, local, local);
+    Matrix4_FromScale(local, self->scale);
     Matrix4_PreMultiplyTranslation(0.0f, 2.0f, 0.0f, local, local);
     Matrix4_Multiply(root, local, root);
     FollowMatrix(self, root);
@@ -1407,10 +1403,11 @@ void KartFx_SideWaterPair_Update(DrawEffect *self)
     }
 }
 
-/* Side water splash (FXMODEL_SIDEWATER_IN or _OUT) on the kart root while the
- * linked item is in state 4. Its height follows a 5-key piecewise-linear
- * curve over the frame counter. The segment loop is unrolled by the compiler
- * and the curve is passed as an expression (regalloc_patterns 62). */
+/* Side water splash (FXMODEL_SIDEWATER_IN or _OUT) on the kart root while both
+ * wheels are in splashing water and the kart is not nearly still. Its height
+ * follows a 5-key piecewise-linear curve over the frame counter. The segment
+ * loop is unrolled by the compiler and the curve is passed as an expression
+ * (regalloc_patterns 62). */
 void KartFx_SideWater_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -1485,8 +1482,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
     float kart[4][4];
     Vec origin;
 
-    self->work.driver->GetRootMatrix44(kart);
-    Mtx44_GetTranslation_ColMajor(&origin, kart);
+    self->work.driver->GetRootMatrix44(kart, &origin);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_PLATE_WATERRING);
@@ -1510,8 +1506,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
         self->work.swell.grow += self->work.swell.rate;
         self->scale = self->work.swell.base * self->work.swell.grow;
         self->MoveOffset();
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_FromScale(m, self->scale);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 5.0f, m, m);
         Matrix4_Multiply(m, m, kart);
         Matrix4_Identity(t);
@@ -1524,7 +1519,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
     self->HideInFirstPerson();
 }
 
-/* Mud (FXMODEL_DORO_L/_S) or, for the type-4 variant, water drops
+/* Mud (FXMODEL_DORO_L/_S) or, on splashing water, water drops
  * (FXMODEL_TIP_WATER1/2) thrown from a wheel joint. They burst out, slow
  * down, drop and fade. */
 void KartFx_MudOrWaterTip_Update(DrawEffect *self)
@@ -1575,8 +1570,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
             self->work.spark.size *= 0.1f;
             break;
         }
-        self->work.driver->GetRootMatrix44(root);
-        Mtx44_GetTranslation_ColMajor(&trans, root);
+        self->work.driver->GetRootMatrix44(root, &trans);
         float yaw = Mtx44_GetYawOfPosZ(root);
         if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             if (!self->work.spray.fromTire) {
@@ -1602,7 +1596,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
         self->work.offset.z = Rand_RangeFloat(-2.0f, 2.0f);
         self->work.timers[0] = 0;
         Vec3_Scale(0.2f, &self->vel, &self->vel);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.spark.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->state++;
     }
@@ -1630,7 +1624,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
     }
 
     self->MoveOffset();
-    Vec3_Add_DestFirst(&self->pos, &joint, &self->work.offset);
+    self->StayByAnchor(joint);
     Angle_Turn(self->rot.z, self->work.spark.spin);
     self->scale = self->work.spark.size * self->work.spark.life;
     self->PlaceSlot();
@@ -1663,7 +1657,7 @@ void KartFx_Mud_Update(DrawEffect *self)
         self->work.offset.y = 0.0f;
         self->work.offset.z = 0.0f;
         self->work.timers[0] = 5;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.orbit.spin = DEG_TO_RAD(Rand_RangeFloat(-10.0f, 10.0f));
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -1700,8 +1694,8 @@ void KartFx_Mud_Update(DrawEffect *self)
 }
 
 /* Grass thrown ahead (FXMODEL_GRASS_AHEAD) on the kart root, turned 180
- * degrees about Y. It fades in while the linked item is in state 6 and plays
- * faster with the item's speed. */
+ * degrees about Y. It fades in while a wheel is on grass and plays faster with
+ * the kart's speed. */
 void KartFx_GrassAhead_Update(DrawEffect *self)
 {
     float root[4][4];
@@ -1956,8 +1950,8 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
     }
 }
 
-/* The drift blur (FXMODEL_DRIFT_BLUR) under the front (variant 0) or rear
- * (variant 1) tire pair, trailing after the kart and kept on the ground.
+/* The drift blur (FXMODEL_DRIFT_BLUR) under the front (DRIFTBLUR_FRONT) or
+ * rear tire pair, trailing after the kart and kept on the ground.
  * Fades over five frames; per-character colours for original karts. */
 void KartFx_DriftBlur_Update(DrawEffect *self) {
     float offsetMatrix[4][4], root[4][4], matrix[4][4];
@@ -1975,8 +1969,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     Vec3_Lerp(&center, first, second, 0.5f);
     center.y -= 2.0f;
     if (self->variant != DRIFTBLUR_FRONT) {
-        self->work.driver->GetRootMatrix44(offsetMatrix);
-        Mtx44_GetTranslation_ColMajor(&translation, offsetMatrix);
+        self->work.driver->GetRootMatrix44(offsetMatrix, &translation);
         Vec offset = { 0.0f, 0.0f, -7.0f };
         Mtx44_TransformVec3(&offset, offsetMatrix, offset);
         Vec3_Subtract_DestFirst(&offset, &offset, &translation);
@@ -2494,7 +2487,7 @@ void KartFx_DashLine_Update(DrawEffect *self) {
         self->pos.x = 1.7f * screen.x;
         self->pos.y = 1.7f * screen.y;
         self->pos.z = 0.0f;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         Vec3_Set(&self->vel, 0.0f, -0.1f, 0.0f);
         Vec2_RotateZ(&self->vel, &self->vel, self->rot.z);
         self->vel.y *= -1.0f;
@@ -2786,7 +2779,7 @@ void KartFx_ElecSpark_Update(DrawEffect *self) {
             Rand_RangeFloat(5.0f, 15.0f),
             Rand_RangeFloat(10.0f, 15.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.0f);
         self->work.scaled.grow = 0.0f;
         ++self->state;
@@ -2807,7 +2800,7 @@ void KartFx_ElecSpark_Update(DrawEffect *self) {
         break;
     }
     self->StandByKart(self->pos);
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->UpdateGrownScale();
     self->HideInFirstPerson();
     self->PlaceSlot();
     self->TickTimers();
@@ -2901,11 +2894,11 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP: {
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
         Vec3_Set(&self->slot.color, 0.5f, 0.5f, 0.5f);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.driver->GetRootMatrix44(matrix);
         Mtx44_TransformVec3(&self->pos, matrix, self->work.offset);
         Mtx44_GetTranslation_ColMajor(&translation, matrix);
-        Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &translation);
+        self->KeepOffsetFrom(translation);
         Vec3_Set(&self->vel, 0.0f, 0.5f, 0.0f);
         self->work.piece.grow = 0.2f;
         self->work.piece.size = Rand_RangeFloat(0.8f, 1.2f);
@@ -2932,8 +2925,8 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
     self->HideInFirstPerson();
 }
 
-/* The burst tire (FXMODEL_TIRE_CRASH) on the left (variant 0) or right
- * side when ITEMFX_PUNCTURE starts. */
+/* The burst tire (FXMODEL_TIRE_CRASH) on the left (DRAWFXSIDE_LEFT) or
+ * right side when ITEMFX_PUNCTURE starts. */
 void KartFx_TireCrash_Update(DrawEffect *self) {
     Vec position;
     Vec direction;
@@ -3084,17 +3077,13 @@ void KartFx_KlaxonWave_Update(DrawEffect *self) {
 void KartFx_KlaxonWaveNote_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        switch (Rand_RangeIntMax(15) % 3) {
-        case 0: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1); break;
-        case 1: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE2); break;
-        case 2: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3); break;
-        }
+        self->BindNote();
         Vec3_Set(&self->work.offset, 0.0f, 0.0f, 0.0f);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 3.0f);
         Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
         Vec2_RotateY(&self->vel, &self->vel, self->rot.y);
         self->work.timers[0] = 5;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-45.0f, 45.0f));
+        self->TiltAtRandom(45.0f);
         self->scale = 0.5f;
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
@@ -3170,11 +3159,7 @@ void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self) {
 void KartFx_KlaxonNote_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        switch (Rand_RangeIntMax(15) % 3) {
-        case 0: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1); break;
-        case 1: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE2); break;
-        case 2: self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3); break;
-        }
+        self->BindNote();
         self->slot.flags = SPRITE_ALWAYS_VISIBLE;
         self->slot.SetRotationZ(DEG_TO_RAD(Rand_RangeFloat(-45.0f, 45.0f)));
         self->slot.alpha = 1.0f;
@@ -3253,7 +3238,7 @@ enum CreamStep { CREAM_START, CREAM_GROW, CREAM_STICK, CREAM_SLIDE };
  * and size around it). Each splats in after a random wait, stays, then
  * slides down and is gone below the screen, the big one stretching as it
  * goes. When the kart is struck again (ITEMFX_ITEM_STRUCK, after the first
- * 3 frames) the blots swell and fade at once (state 2). Hidden while the
+ * 3 frames) the blots swell and fade at once. Hidden while the
  * driver's effects are off. */
 void KartFx_Cream_Update(DrawEffect *self)
 {
@@ -3472,7 +3457,7 @@ void KartFx_KartTint_Update(DrawEffect *self) {
 }
 
 /* One curse wisp (FXMODEL_NOROI) rising from the kart, every 15 frames
- * while KartFxState::drawSpecial is set (KartVisual state 6). */
+ * while KartFxState::drawSpecial is set. */
 void KartFx_Curse_Update(DrawEffect *self) {
     Vec root, joint, displacement, currentRoot;
     switch (self->state) {
@@ -3502,13 +3487,13 @@ void KartFx_Curse_Update(DrawEffect *self) {
         Vec3_Subtract_DestFirst(&displacement, &joint, &root);
         Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &displacement);
         Vec3_Scale(0.2f, &self->vel, &self->vel);
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         if (self->work.curse.wide == 0)
             self->work.scaled.base = Rand_RangeFloat(0.1f, 0.2f);
         else
             self->work.scaled.base = Rand_RangeFloat(0.2f, 0.4f);
         self->work.scaled.grow = 0.2f;
-        self->scale = self->work.scaled.base * self->work.scaled.grow;
+        self->UpdateGrownScale();
         self->work.timers[0] = 60;
         ++self->state;
         break;
@@ -3651,7 +3636,7 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
         self->work.piece.grow = 1.0f;
         self->work.piece.size = 0.2f * Rand_RangeFloat(0.5f, 1.5f);
         self->work.piece.alpha = 0.0f;
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.piece.spin = DEG_TO_RAD(Rand_RangeFloat(-2.0f, 2.0f));
         Vec3_Set(&self->vel, 0.0f, 0.0f, 0.2f * Rand_RangeFloat(0.5f, 1.5f));
         Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(Rand_RangeFloat(-90.0f, 0.0f)));
@@ -3659,10 +3644,8 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
         if (self->variant != DRAWFXSIDE_LEFT) {
             self->vel.x *= -1.0f;
         }
-        self->work.driver->GetRootMatrix44(root);
-        Mtx44_GetTranslation_ColMajor(&trans, root);
-        self->work.driver->GetRootMatrix44(inv);
-        Mtx44_Inverse_GaussJordan(inv, inv);
+        self->work.driver->GetRootMatrix44(root, &trans);
+        self->work.driver->GetRootMatrix44(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         self->work.offset.z -= 3.0f;
         self->state++;
@@ -3749,7 +3732,7 @@ void Effect_OilSplash_Update(DrawEffect *self)
     self->MoveOffset();
     int joints[2] = {2, 3};
     self->work.driver->GetJointTranslation(joints[self->variant], &wheel);
-    Vec3_Add_DestFirst(&self->pos, &wheel, &self->work.offset);
+    self->StayByAnchor(wheel);
     self->scale = self->work.fadeOut.level * self->work.fadeOut.size;
     self->slot.SetPosV(self->pos);
     self->slot.SetScaleUniform(self->scale);
@@ -4137,7 +4120,7 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
         self->work.flash.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.flash.size = Rand_RangeFloat(0.5f, 1.2f);
         self->work.orbitStar.reverse = Rand_RangeIntMax(15) % 2;
         self->state++;
@@ -4195,7 +4178,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
         self->work.starTrail.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->rot.z = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        self->TiltAtRandom(180.0f);
         self->work.starTrail.size = Rand_RangeFloat(0.5f, 1.2f);
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         self->work.starTrail.reach = 0.0f;
@@ -4210,8 +4193,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
         return;
     }
     self->work.offset.y += 1.0f;
-    self->work.driver->GetRootMatrix44(root);
-    Mtx44_GetTranslation_ColMajor(&trans, root);
+    self->work.driver->GetRootMatrix44(root, &trans);
     if (self->work.starTrail.reach == 0.0f) {
         Vec3_Copy(&follow, &trans);
     } else {
@@ -4226,7 +4208,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     }
     Vec3_Copy(&self->work.origin, &follow);
     self->work.starTrail.reach += 2.0f;
-    Vec3_Add_DestFirst(&self->pos, &follow, &self->work.offset);
+    self->StayByAnchor(follow);
     Angle_TurnBy(self->rot.z, 2.0f);
     t = self->work.starTrail.t;
     if (t < 0.2f) {
@@ -4370,8 +4352,8 @@ void Effect_RefreshBand_Update(DrawEffect *self)
 
 /* Drives the kyuusyuu (absorb) rings (ef_9syu_ring/_uzu/_wind.dat,
  * KyuusyuuFx_*) on the kart's teresa joint (KARTJOINT_TERESA) while the kart
- * has the magnet (ITEMFX_MAGNET), fading them in and out with a looping SE
- * 0x9F. */
+ * has the magnet (ITEMFX_MAGNET), fading them in and out with a looping
+ * SE_KYUUSYUU. */
 void KartFx_Kyuusyuu_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -4494,10 +4476,10 @@ void DrawEffect::SetPendingTireStrength(float value)
     }
 }
 
-/* Per-frame driver of the kart effect block at kart+0xCC. State 0 seeds the
- * previous root position; state 1 computes the local-space offset and
- * per-frame travel, gates the effects on distance/height, spawns the swing
- * effect and the dash lines and runs the five effect dispatch groups. */
+/* Runs a kart's effects (KartFxState). Notes where the kart was at first,
+ * then each frame finds how far it is from the camera and how far it has
+ * gone, spawns the swing effect and the dash lines and runs the five groups
+ * of effects, each only near enough to the camera. */
 void KartFx_Master_Update(DrawEffect *self)
 {
     float mtx[4][4];

@@ -24,7 +24,6 @@ extern int g_creditQueriedSlot;
 /* Sprite draw request (ResCtrl). */
 static void DrawBannerSprite(int id, float x, float y, unsigned int color);
 
-extern "C" {
 int CreditMgr_ResetState(int initialized) {
     g_creditReadyAtTitle = 0;
     g_testModeActive = 0;
@@ -435,7 +434,6 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
         }
     }
 }
-} /* extern "C" */
 
 static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
     ResCtrl ctrl;

@@ -1,6 +1,7 @@
 /* 0x80103144..0x801046C4: the thrown kart parts (ITEM_KAKUKAKU_TIYA,
  * ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE), which break into six pieces. */
 #include "game/DegToRad.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -135,8 +136,7 @@ void Item_Tick_KartPart(ItemObject *self) {
     }
     self->Move();
     if (w->applyTransform) {
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_FromScale(m, self->scale);
         Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
         self->sprite.SetMatrix(m);
@@ -224,8 +224,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
-                self->NextStep();
+                self->Launch(5.0f, 0.0f, w->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;
@@ -245,8 +244,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(self->position, &w->groundY);
             w->groundY = self->position.y - w->groundY;
-            w->timers[0] = 300;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 300);
             self->sprite.SetAnim(PARTANIM_WIND_UP);
             w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             w->fx2->GlowTrail_SetVariantAndColor(GLOWTRAIL_BLUR, 0.5f, 0.0f, 0.8f);
@@ -326,8 +324,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - w->groundY;
-        w->groundY = gy;
+        self->RideGround(gy, w->groundY);
     }
     self->EaseScale(2.0f);
 }

@@ -1,6 +1,7 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
 #include "game/ItemLaunchInline.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -49,10 +50,11 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w);
 static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w);
 
 /* Per-frame tick of the thrown shells (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA,
- * ITEM_GOLD_KOURA). State 1 is held/flying, state 2 dispatches on how the
- * shell left the flying state: hit rebound, tether back to the kart, shatter,
- * orbit, or a fade on the ground. ITEM_GOLD_KOURA also drives a spark spray,
- * and the shell's trail effect follows it. */
+ * ITEM_GOLD_KOURA). While ITEM_STATE_ACTIVE it is held or flying;
+ * ITEM_STATE_REACT goes by how the shell stopped flying: hit rebound,
+ * tether back to the kart, shatter, orbit, or a fade on the ground.
+ * ITEM_GOLD_KOURA also drives a spark spray, and the shell's trail effect
+ * follows it. */
 void Item_Tick_Shell(ItemObject *self) {
     GreenShellWork *w = (GreenShellWork *)(self->work);
 
@@ -144,11 +146,11 @@ static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->EaseScale(1.75f);
 }
 
-/* Held and flying states of the thrown shells (ITEM_MIDORI_KOURA,
- * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). Sub-state 1 holds the shell in the
- * kart's hand until it is thrown, sub-state 2 rolls it along the ground with
- * a spin, bouncing off walls a few times and leaving the flying state on a
- * kart hit, a wall stop, a fall or a timeout. */
+/* The thrown shells (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA)
+ * held and flying. ITEM_STEP_HELD keeps the shell in the kart's hand until
+ * it is thrown; ITEM_STEP_THROWN rolls it along the ground with a spin,
+ * bouncing off walls a few times, until a kart hit, a wall stop, a fall or
+ * a timeout. */
 void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
     Vec n;
 
@@ -180,8 +182,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
                 self->LetGo(&w->launch);
                 Item_FreeAndClear(&w->setEffect);
                 w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
-                self->NextStep();
+                self->Launch(5.0f, 0.0f, w->launchPos);
                 break;
             case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;
@@ -208,8 +209,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             }
             w->spin = DEG_TO_RAD(5.0f);
             w->phase = 0.0f;
-            w->timers[0] = 300;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 300);
             w->eff = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             if (w->eff != 0) {
                 switch (self->kind) {
@@ -330,8 +330,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     }
     self->FallUnlessTimeout(-0.2f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - w->groundY;
-        w->groundY = gy;
+        self->RideGround(gy, w->groundY);
     }
     GreenShell_Spin(self, w);
 }

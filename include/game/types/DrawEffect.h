@@ -218,6 +218,10 @@ struct DrawEffect {
     void PlaceSlot();
     void Move();
     void MoveOffset();
+    void TiltAtRandom(float range);
+    void KeepOffsetFrom(Vec &anchor);
+    void StayByAnchor(Vec &anchor);
+    void UpdateGrownScale();
     void PlaceSlotUnturned();
     void HideInFirstPerson(struct KartDriver *kart);
     void HideInFirstPerson(); /* of its own kart */
@@ -226,6 +230,7 @@ struct DrawEffect {
     void GoTo(int state);
     void MoveTowardCamera(float distance);
     void BindEither(int a, int b);
+    void BindNote();
     void FadeOut(float step);
     int FadeStep(float step);
     int FadeStepToZero(float step);

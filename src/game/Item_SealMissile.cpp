@@ -204,9 +204,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(SEALANIM_HELD);
-            self->BeginFadeIn();
+            self->ShowOnHand(SEALANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
@@ -240,8 +238,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             ItemObject_GetGroundTypeAt(self->position, &w->height);
             w->height = self->position.y - w->height;
             self->StartSpriteAnim(SEALANIM_WIND_UP);
-            w->timers[0] = 300;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 300);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             self->StartAnimAfter(SEALANIM_FLY);
@@ -391,8 +388,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     float gy;
     float dist;
 
-    w->target->GetRootMatrix44(m);
-    Mtx44_GetTranslation_ColMajor(&rootPos, m);
+    w->target->GetRootMatrix44(m, &rootPos);
     Vec clampOffset = { 0.0f, 1.0f, -6.0f };
     Mtx44_TransformVec3(&target, m, clampOffset);
     switch (self->step) {
@@ -423,10 +419,9 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetJointVisibilityByName("item_kase_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("item_kase_joint");
             self->StartSpriteAnim(SEALANIM_CLAMPED);
-            w->timers[0] = 1200;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 1200);
             w->timers[2] = 10;
             w->pitchVel = 0.0f;
             Vec3_Copy(&w->anchor, &self->position);
@@ -484,7 +479,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             self->StartSpriteAnim(SEALANIM_LET_GO);
-            self->sprite.SetJointVisibilityByName("item_kase_joint", JOBJ_HIDDEN, 0);
+            self->sprite.ShowJoint("item_kase_joint");
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
@@ -521,8 +516,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     float gy2;
     float dist;
 
-    w->target->GetRootMatrix44(m);
-    Mtx44_GetTranslation_ColMajor(&rootPos, m);
+    w->target->GetRootMatrix44(m, &rootPos);
     Vec clampOffset = { 0.0f, 3.0f, -9.0f };
     Mtx44_TransformVec3(&target, m, clampOffset);
     switch (self->step) {
@@ -558,15 +552,14 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("item_null2_joint");
             self->sprite.SetMatrixSourceEnabled(1);
             self->sprite.flags = SPRITE_OWN_ANIM;
             self->StartSpriteAnim(SEALANIM_CLAMPED);
             self->Stop();
             w->sparkPoint = 0;
             w->shaken = 0;
-            w->timers[0] = 1200;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 1200);
             w->timers[2] = 10;
             w->pitchVel = 0.0f;
             w->rollVel = 0.0f;
@@ -666,7 +659,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             self->StartSpriteAnim(SEALANIM_LET_GO);
-            self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 0);
+            self->sprite.ShowJoint("item_null2_joint");
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);

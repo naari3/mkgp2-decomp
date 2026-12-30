@@ -3,7 +3,6 @@
 
 void PlayStats_IncTaBestRecord();
 void PlayStats_IncTaPlay();
-extern "C" {
 
 void PlayStats_CountCardPlay(unsigned char catchUp);
 int PlayStats_BeginPlaySession();
@@ -34,8 +33,6 @@ int PlayStats_PublishStatsBlockShadow();
 
 void PlayStats_LoadOrInitForBoot();
 void PlayStats_ShutdownStub();
-
-}
 
 /* Operator play statistics, 0x26C bytes (g_playStats; saved as
  * BackupData::stats). Members as PlayStats.cpp updates them; the names follow the test menu BOOKKEEPING pages that show

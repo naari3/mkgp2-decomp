@@ -1,6 +1,7 @@
 /* 0x80113114..0x80113F30: the moustache missile (ITEM_HIGE_MISSILE,
  * it_u_01_hige.dat). */
 #include "game/DrawEffectFreeInline.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -142,9 +143,7 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     sub->target->GetRootPosition(&t);
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     if (sub->timers[0] == 0) {
-        if (sub->directHit != 0) {
-            self->DispatchHit(0, &self->position, sub->target);
-        }
+        self->HitIfDirect(sub);
         Item_Explode(self, sub);
     }
 }
@@ -202,8 +201,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
-        sub->timers[0] = 300;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 300);
         sub->fx = DrawEffect_SpawnDirect(Effect_KillerFire_Init);
         self->subStep++;
     case ITEM_STEP_RUN:
@@ -272,8 +270,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->position.y += gy - sub->groundY;
-        sub->groundY = gy;
+        self->RideGround(gy, sub->groundY);
     }
     self->EaseScale(2.0f);
 }

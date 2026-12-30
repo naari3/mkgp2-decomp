@@ -32,7 +32,7 @@ struct KPPlayerKart {
     /* 0x104 */ int leanSet;
     /* 0x108 */ float frame;
     /* 0x10C */ float speed;                /* g_kartAnim*Speed */
-    /* 0x110 */ float frameEnd;             /* g_kartAnim*Weight */
+    /* 0x110 */ float frameEnd;             /* g_kartAnim*FrameEnd */
     /* 0x114 */ float inBlend;
     /* 0x118 */ float inBlendStep;          /* g_kartAnim*BlendIn */
     /* 0x11C */ float outBlend;
@@ -71,6 +71,7 @@ struct KPPlayerKart {
     void HideHand(HSD_JObj *hand);
     void DriveLean(int set);
     void StartAnim(int anim, const float &speed, const float &inStep, const float &outStep, const float &end);
+    void PlayJumpAnim(int anim);
 };
 
 typedef char KPPlayerKart_size_check[sizeof(KPPlayerKart) == 0x168 ? 1 : -1];

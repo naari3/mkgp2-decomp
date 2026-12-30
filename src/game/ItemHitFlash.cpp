@@ -110,7 +110,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         self->work.hitFlash.time = 0.0f;
         self->work.hitFlash.keyOffset = hitFlashDelay[self->work.flashPart.bank][self->work.flashPart.slot];
         if (self->work.driver) {
-            Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &parent);
+            self->KeepOffsetFrom(parent);
         }
         self->state++;
         break;
@@ -162,7 +162,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     }
     self->scale *= 1.5f;
     if (self->work.driver) {
-        Vec3_Add_DestFirst(&self->pos, &parent, &self->work.offset);
+        self->StayByAnchor(parent);
     }
     Vec *camera = &g_drawEffectCamera.eye;
     phase = Vec3_Distance(&self->pos, camera);

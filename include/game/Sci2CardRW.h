@@ -8,8 +8,6 @@
 
 #include "game/CardRwResult.h"
 
-extern "C" {
-
 unsigned char Sci2Card_EjectAndFinalize_Step(void);
 unsigned char Sci2Card_WriteTrackData_PollState(void);
 unsigned char Sci2Card_WriteTrackData_StartFlow(void);
@@ -66,6 +64,5 @@ extern int g_cardRwSubState;
 extern int g_cardSaveStep;
 extern int g_cardCmdSubStep;
 unsigned char card_is_ejected();
-}
 
 #endif /* GAME_SCI2CARDRW_H */

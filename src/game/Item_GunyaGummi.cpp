@@ -1,6 +1,7 @@
 /* 0x80116120..0x801172D8: the gummy (ITEM_GUNYA_GUMMI,
  * it_w_05_gunya_gumi.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -41,6 +42,12 @@
 #include "game/DrawEffectScatter.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+
+/* The animations of the gummi's model that the item uses. */
+enum GummiAnim {
+    GUMMIANIM_HELD = 0,
+    GUMMIANIM_BOUNCE = 1
+};
 
 /* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
  * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
@@ -156,7 +163,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnim(0);
+        self->sprite.SetAnim(GUMMIANIM_HELD);
         self->sprite.SetMatrixSourceEnabled(1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
         w->anim->SetSpeed(1.5f);
@@ -172,7 +179,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
             float z = anim->GetTotalScaleZ();
             y = anim->GetTotalScaleY();
             Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, z);
-            Mtx_TransposeToMtx44(m, self->sprite.matrix);
+            self->GetMatrix44(m);
             Matrix4_Multiply(m, scale, m);
             self->sprite.SetMatrix(m);
         }
@@ -206,8 +213,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
         self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
-        sub->timers[0] = 300;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 300);
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
@@ -270,7 +276,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnim(1);
+        self->sprite.SetAnim(GUMMIANIM_BOUNCE);
         self->BeginTracking();
         self->sprite.castShadow = 1;
         w->timers[1] = 0;
@@ -335,9 +341,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
         self->step++;
     case ITEM_REBOUND_SLIDE:
         if (sub->timers[0] == 0) {
-            if (sub->directHit) {
-                self->DispatchHit(0, &self->position, sub->target);
-            }
+            self->HitIfDirect(sub);
             sub->target->GetRootPosition(&kpos);
             for (int i = 0; i < 3; i++) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);

@@ -571,7 +571,7 @@ ItemEffectBus::ItemEffectBus(KartDriver *driver) {
     mask = 0;
     snapshot = 0;
     positionPending = 0;
-    timer24 = 0.0f;
+    unusedTimer = 0.0f;
     slipYawRate = 0.0f;
     lean = 0.0f;
     heldItemType = 0;

@@ -73,8 +73,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
 
             w->phase = tbl[self->variant];
         }
-        w->timers[0] = 600;
-        w->timers[1] = 0;
+        Timers_Start(w->timers, 600);
         w->timers[2] = 0;
         w->timers[3] = 60;
         w->seCh = -1;

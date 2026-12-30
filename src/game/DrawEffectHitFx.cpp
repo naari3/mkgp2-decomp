@@ -274,7 +274,7 @@ void Effect_StarBurst_Update(DrawEffect *self) {
         self->work.pulse.t = 0.0f;
         RandomizeOffset(self);
         self->work.pulse.yOffset = 0.0f;
-        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->TiltAtRandom(180.0f);
         ++self->state;
         self->step = 0;
     case DRAWEFFECT_STATE_RUN:
@@ -337,7 +337,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         if (self->work.driver) {
             Vec translation;
             self->work.driver->GetRootPosition(&translation);
-            Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &translation);
+            self->KeepOffsetFrom(translation);
         } else {
             Vec3_Copy(&self->work.offset, &self->pos);
         }
@@ -409,7 +409,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
         } else {
             self->work.piece.alpha = 1.0f;
         }
-        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->TiltAtRandom(180.0f);
         self->work.piece.spin = Rand_Angle(-2.0f, 2.0f);
         if (self->work.driver) {
             self->work.driver->GetRootPosition(&self->work.offset);
@@ -533,7 +533,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
         }
         self->work.hitBurst.life = 1.0f;
         self->work.hitBurst.stretch = Rand_RangeFloat(-0.5f, 0.5f);
-        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->TiltAtRandom(180.0f);
         self->work.hitBurst.spin = Rand_Angle(-10.0f, 10.0f);
         self->work.timers[0] = 30;
         if (self->work.driver) {

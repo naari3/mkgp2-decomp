@@ -1,6 +1,7 @@
 /* 0x800E5380..0x800E69E8: the harisenbon item (ITEM_HARISENBON,
  * it_c_04_harisenbon_A..C.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemReactInline.h"
@@ -84,8 +85,7 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
-        self->position.y += groundY - sub->groundY;
-        sub->groundY = groundY;
+        self->RideGround(groundY, sub->groundY);
     }
     self->velocity.y += -0.1f;
     switch (self->mode) {
@@ -99,11 +99,11 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
 }
 
 /* Harisenbon (it_c_04_harisenbon_A) with its two child parts (harisenbon_B
- * and _C). State 1 runs the hold/throw logic
- * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending picked
- * by the end code in 0xCB (orbit the bound kart, tether back, fall and fade
- * out). Every frame the children follow the parent's null joint, scaled by a
- * keyframe curve of the parent's animation. */
+ * and _C). ITEM_STATE_ACTIVE runs ItemObject_Harisenbon_Tick_HeldAndHoming;
+ * ITEM_STATE_REACT plays the ending picked by the ItemReaction in mode
+ * (orbit the bound kart, tether back, fall and fade out). Every frame the
+ * children follow the parent's null joint, scaled by a keyframe curve of
+ * the parent's animation. */
 void Item_Tick_Harisenbon(ItemObject *self) {
     float m[4][4];
     float s44[4][4];
@@ -241,9 +241,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(HARISENANIM_HELD);
-            self->BeginFadeIn();
+            self->ShowOnHand(HARISENANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(-30.0f), 0.7f);
@@ -267,8 +265,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->height);
             sub->height = self->position.y - sub->height;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 300);
             sub->phase = HARISENBON_PHASE_THROWN;
             self->subStep++;
             self->mode = ITEM_STEP_SETUP;
@@ -425,10 +422,11 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     }
 }
 
-/* Per-frame motion of a harisenbon bound to a kart. State 0 picks a hit
- * rebound or captures the launch offset, state 1 slides along the bound
- * direction, state 2 bounces up once and then fades out. The world position
- * is always the kart position plus the stored offset. */
+/* Per-frame motion of a harisenbon bound to a kart. It starts with a hit
+ * rebound or from where it is on the kart (HARISENBON_BOUND_START), slides
+ * along the bound direction (HARISENBON_BOUND_REBOUND), then bounces up
+ * once and fades out (HARISENBON_BOUND_FALL_OFF). The world position is
+ * always the kart position plus the stored offset. */
 void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w) {
     Vec kartPos;
 

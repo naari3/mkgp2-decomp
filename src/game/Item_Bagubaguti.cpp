@@ -28,6 +28,12 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 
+/* The animations of the Bagubaguti's model that the item uses. */
+enum BaguAnim {
+    BAGUANIM_HELD = 0,
+    BAGUANIM_RUN = 10
+};
+
 /* The bagubaguti (ITEM_BAGUBAGUTI, it_v_03_bag.dat): a biting bag held in the
  * hand and thrown (ITEM_LAUNCH_RELEASE) or taken away (ITEM_LAUNCH_DISCARD).
  * On the ground it wanders in a slow circle around the spot it landed on,
@@ -56,7 +62,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 self->sprite.SetMatrixSourceEnabled(1);
-                self->sprite.SetAnim(0);
+                self->sprite.SetAnim(BAGUANIM_HELD);
                 self->BeginFadeIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -110,9 +116,8 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->BeginTracking();
         self->sprite.castShadow = 1;
-        self->sprite.SetAnim(10);
-        sub->timers[0] = 900;
-        sub->timers[1] = 0;
+        self->sprite.SetAnim(BAGUANIM_RUN);
+        Timers_Start(sub->timers, 900);
         sub->timers[2] = 10;
         sub->seCh = -1;
         self->subStep++;

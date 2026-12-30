@@ -13,8 +13,8 @@ struct clWCBlossom;
 
 /* The WC challenge cup's opening demo (clCGameDemoWC.cpp). */
 struct clCGameDemoWC : clCGameDemo {
-    unsigned char first, pad5[3];
-    float frame;
+    unsigned char first;
+    float time;
     clACamera *scene;
     int lightsOwner;
     clNormal3D *normal;

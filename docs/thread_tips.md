@@ -16153,3 +16153,14 @@ runs written out more than once. What decided whether a helper fits:
   tools/helpers/param_type.py <f> <index> <type>` tries it with the callers'
   casts dropped. A `void *` or `float *` that every caller fills with a matrix
   is `float (*)[4]`. Rename the symbol in symbols.txt afterwards.
+- Why calls with struct copies stay out of helpers (measured on
+  Item_Pooka_HeldThrown): copies made by direct calls all get their stack
+  slots before those of inlined calls, and two copies in one inlined call
+  (`f(out, kart, s->position, s->velocity)`) get them in the opposite order
+  from a direct call, however the helper is written (18 forms, never under 20
+  differing lines). So a function with one direct two-`Vec` call had all its
+  copies made directly, and a helper with a single copy (`FollowGround`) fits
+  only where the function has no direct copy.
+- A helper as a member, with `this` by value and the other operands by
+  reference (`KartDriver *&driver`, `const float &scale`), often matches where
+  all-by-value and all-by-reference both differ.

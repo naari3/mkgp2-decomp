@@ -1,6 +1,7 @@
 /* 0x8011BE4C..0x8011C008: the mame drink (ITEM_MAME_DRINK,
  * it_v_04_mamedrink.dat) while held. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
 #include "game/types/DrawEffect.h"
@@ -43,7 +44,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
     self->HoldOnHandJoint(w->driver, g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_mameDrinkFxHeight, 0.0f);
-        Mtx_TransposeToMtx44(m, self->sprite.matrix);
+        self->GetMatrix44(m);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
             w->fx->RefreshStandby_FollowItem(pos, self->scale * g_mameDrinkFxScale, self->sprite.alpha);

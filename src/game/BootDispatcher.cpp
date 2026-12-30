@@ -57,14 +57,12 @@ extern "C" {
 struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 
 void BootStateStruct_RefreshIfDue(); /* defined below */
-extern "C" {
-unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsigned char, and with it the code changes */
-void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
+extern "C" unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsigned char, and with it the code changes */
+extern "C" void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 
 unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h form) the caller changes */
 extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */
 
-}
 static const char *g_bootNoticeLines[10] = {
     "             NOTICE", "", " THIS GAME IS FOR USE EXCLUSIVELY", "IN JAPAN.",
     " THE SALE,EXPORT,USE OR OPERATION", "OF THIS GAME OUTSIDE OF JAPAN MAY", "BE  A VIOLATION OF INTERNATIONAL", "COPYRIGHT, TRADEMARK AND/OR OTHER",
@@ -92,7 +90,9 @@ unsigned char g_cameraOff;
 BootTimer *g_bootTimer;
 /* 0 when the boot skips the device check ("no device check"). */
 unsigned char g_bootDeviceCheck;
+}
 unsigned char g_memoryManagerReady;
+extern "C" {
 /* Called at the start and at the end of every frame. */
 enum { FRAME_HOOK_BEGIN, FRAME_HOOK_END, FRAME_HOOK_COUNT };
 clCallback *g_frameHooks[FRAME_HOOK_COUNT] = { 0, 0 };

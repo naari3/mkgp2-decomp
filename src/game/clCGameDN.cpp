@@ -364,8 +364,8 @@ void JumpGauge::Update(clCarObject *car) {
             if (!running && !landed) {
                 running = 1;
                 car->GetDriver()->SetAnimStep(step);
-                car->GetDriver()->SetTimeStep(step);
-                car->GetDriver()->SetSpeed(step * car->GetDriver()->GetSpeed());
+                car->GetDriver()->SetAnimSpeed(step);
+                car->GetDriver()->SetOutBlendStep(step * car->GetDriver()->GetOutBlendStep());
                 lift = -(98.67f * (1.0f - step));
             }
         }
@@ -375,8 +375,8 @@ void JumpGauge::Update(clCarObject *car) {
             landed = 0;
             car->physicsOn = 1;
             car->GetDriver()->SetAnimStep(1.0f);
-            car->GetDriver()->SetTimeStep(1.0f);
-            car->GetDriver()->SetSpeed(div * car->GetDriver()->GetSpeed());
+            car->GetDriver()->SetAnimSpeed(1.0f);
+            car->GetDriver()->SetOutBlendStep(div * car->GetDriver()->GetOutBlendStep());
             if (car->GetDriver()->ponytail != 0) {
                 car->GetDriver()->ponytail->SetAnimSpeed(1.0f);
             }

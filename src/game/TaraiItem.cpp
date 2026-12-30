@@ -1,4 +1,5 @@
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
@@ -74,8 +75,7 @@ static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
     item->FallUnlessTimeout(-0.1f);
     float height;
     if (ItemObject_GetGroundTypeAt(item->position, &height)) {
-        item->position.y += height - state->groundY;
-        state->groundY = height;
+        item->RideGround(height, state->groundY);
     }
     if (item->mode != ITEM_REACT_TIMEOUT) Angle_TurnBy(item->rotation.x, 3.0f);
     item->EaseScale(3.0f);

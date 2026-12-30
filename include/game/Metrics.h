@@ -1,13 +1,9 @@
 #ifndef GAME_METRICS_H
 #define GAME_METRICS_H
 
-extern "C" {
-
 float MetricsTable_Get(int index);
 float Profiler_DrawBar(int x, int y, int index);
 
 void MetricsTable_ResetAll();
-
-}
 
 #endif /* GAME_METRICS_H */

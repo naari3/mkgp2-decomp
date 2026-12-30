@@ -242,7 +242,6 @@ struct BlackShell {
     HSD_JObj *joint;
     ZoneVolume *ground;
     unsigned char landed;
-    unsigned char pad4D[3];
     Vec aim;
     Vec vel;
     float speed;

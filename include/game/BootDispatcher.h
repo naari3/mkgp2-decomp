@@ -16,7 +16,6 @@ void Frame_PostDraw_BackupBuffer(void);
 void Game_Shutdown(void);
 unsigned char ServiceButton_Handler(void);
 int isEnglishVersion(void);
-extern "C" {
 
 void Frame_SetClearColor(int r, int g, int b, int a);
 unsigned char CameraAvailable_Get(void);
@@ -31,8 +30,6 @@ void CameraOff_Set(int);
 extern unsigned char g_memoryManagerReady;
 void *BootStateStruct_Get(void);
 unsigned char ServiceMenuOpen_Get(void);
-void CameraAvailable_Set(unsigned char enable);
-
-}
+extern "C" void CameraAvailable_Set(unsigned char enable);
 
 #endif /* GAME_BOOTDISPATCHER_H */

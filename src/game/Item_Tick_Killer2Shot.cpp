@@ -102,9 +102,7 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        if (sub->directHit != 0) {
-            self->DispatchHit(0, &self->position, sub->target);
-        }
+        self->HitIfDirect(sub);
         Item_Killer2Shot_Shatter(self, sub);
     } else {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);

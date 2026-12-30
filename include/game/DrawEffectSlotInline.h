@@ -1,6 +1,8 @@
 #ifndef GAME_DRAWEFFECTSLOTINLINE_H
 #define GAME_DRAWEFFECTSLOTINLINE_H
 
+#include "game/GameIds.h"
+#include "game/DegToRad.h"
 #include "game/Item.h"
 
 /* Updates of a draw effect's VFX slot that the effect ticks repeat. In
@@ -59,6 +61,29 @@ inline void DrawEffect::MoveOffset()
     Vec3_Add_DestFirst(&work.offset, &work.offset, &vel);
 }
 
+/* Notes how far the effect is from `anchor`, so that StayByAnchor can carry
+ * it along when the anchor moves. */
+inline void DrawEffect::KeepOffsetFrom(Vec &anchor)
+{
+    Vec3_Subtract_DestFirst(&work.offset, &pos, &anchor);
+}
+
+inline void DrawEffect::StayByAnchor(Vec &anchor)
+{
+    Vec3_Add_DestFirst(&pos, &anchor, &work.offset);
+}
+
+inline void DrawEffect::UpdateGrownScale()
+{
+    scale = work.scaled.base * work.scaled.grow;
+}
+
+/* Turns the sprite by up to `range` degrees to either side. */
+inline void DrawEffect::TiltAtRandom(float range)
+{
+    rot.z = DEG_TO_RAD(Rand_RangeFloat(-range, range));
+}
+
 /* Hide the slot while the race is seen from `kart`'s driver seat (the
  * first-person view), show it otherwise. */
 inline void DrawEffect::HideInFirstPerson(struct KartDriver *kart)
@@ -103,6 +128,22 @@ inline void DrawEffect::BindEither(int a, int b)
         slot.BindResourceEx(a);
     } else {
         slot.BindResourceEx(b);
+    }
+}
+
+/* One of the three musical notes, at random. */
+inline void DrawEffect::BindNote()
+{
+    switch (Rand_RangeIntMax(15) % 3) {
+    case 0:
+        slot.BindResourceEx(FXMODEL_KLAXON_NOTE1);
+        break;
+    case 1:
+        slot.BindResourceEx(FXMODEL_KLAXON_NOTE2);
+        break;
+    case 2:
+        slot.BindResourceEx(FXMODEL_KLAXON_NOTE3);
+        break;
     }
 }
 

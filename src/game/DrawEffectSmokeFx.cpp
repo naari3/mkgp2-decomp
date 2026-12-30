@@ -402,7 +402,7 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
                 if (puff != 0) {
                     puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
                     Vec3_Copy(&puff->pos, &self->pos);
-                    puff->rot.z = Rand_Angle(-180.0f, 180.0f);
+                    puff->TiltAtRandom(180.0f);
                     puff->slot.SetRotationZ(puff->rot.z);
                     puff->scale = Rand_RangeFloat(0.6f, 0.8f);
                     Vec3_Scale(0.15f, &puff->vel, &self->vel);
@@ -514,7 +514,7 @@ void Effect_Kira2_Update(DrawEffect *self) {
         case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 1;
             self->work.pulseFan.t = 0.0f;
-            self->rot.z = Rand_Angle(-180.0f, 180.0f);
+            self->TiltAtRandom(180.0f);
             if (Rand_RangeIntMax(15) % 2) {
                 self->work.pulseFan.spinDir = 1.0f;
             } else {
@@ -619,8 +619,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
     }
 
     if (dirty) {
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_FromScale(m, self->scale);
         self->LayOnGround(m);
     }
     self->TickTimers();

@@ -65,10 +65,10 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
         self->DispatchHit(0, &self->position, sub->target);
         switch (sub->contents) {
         case EGG_EMPTY:
-            self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("item_mystery_egg_top_joint");
             break;
         case EGG_TERESA:
-            self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
+            self->sprite.HideJoint("item_mystery_egg_top_joint");
             e = ItemObject_SpawnWithAlias(ITEM_TERESA);
             if (e != 0) {
                 e->variant = ITEMORIGIN_LOOSE;
@@ -82,7 +82,7 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
     } else {
-        self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
+        self->sprite.HideJoint("item_mystery_egg_top_joint");
     }
     self->Finish();
 }
@@ -96,8 +96,8 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
         self->sprite.Init(ITEMMODEL_IT_P_03_MYSTERY_EGG);
-        self->sprite.SetJointVisibilityByName("item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
+        self->sprite.ShowJoint("item_mystery_egg_top_joint");
+        self->sprite.HideJoint("item_hahen_joint");
         self->hitPriority = ITEMPRI_MEDIUM;
         self->hitState = ITEMHIT_OFF;
         {

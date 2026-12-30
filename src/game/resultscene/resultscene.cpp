@@ -562,9 +562,8 @@ clStaffrollTask::clStaffrollTask(int cup) {
     clSound::playBgm(BGM_SYS_END);
 }
 
-extern "C" {
-unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(const PlayerData *,int);
-}
+unsigned char IsCardPlayAvailable();
+extern "C" bool PlayerData_IsUraUnlocked(const PlayerData *, int);
 /* The ending message over its plate animation: the URA cups opening on even
  * endings, the 4000-coin hint on odd ones, each with its sound. */
 inline clMessageTask::clMessageTask(int i) :

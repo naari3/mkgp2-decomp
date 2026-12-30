@@ -58,7 +58,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_W_04_BIKKURI);
         self->sprite.SetAnim(3);
         self->sprite.SetSpeed(-1.0f);
-        self->sprite.SetJointVisibilityByName("item_hahen_null_joint", JOBJ_HIDDEN, 1);
+        self->sprite.HideJoint("item_hahen_null_joint");
         self->StartActiveWithPriority(ITEMPRI_LIGHT);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

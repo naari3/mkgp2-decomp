@@ -24,9 +24,9 @@ int AmJvs_GetCoinSlotCount(int node, unsigned char *counters);
 int AmJvs_GetSwitchByte(int node, unsigned char player, unsigned char byte);
 int AmJvs_GetAnalog(int node, unsigned char channel);
 int AmJvs_GetCoin(int node, unsigned char counter);
+}
 JvsOperatorInput g_jvsOperatorInput;
 volatile JvsButtons g_jvsPlayerButtons[4];
-}
 
 void JvsInput_ClearBuffers() {
     memset((void *)g_jvsPlayerButtons, 0, sizeof(g_jvsPlayerButtons));

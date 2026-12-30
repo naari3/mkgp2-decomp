@@ -32,14 +32,10 @@ struct JvsOperatorInput {
     unsigned short coins[4];
 };
 
-extern "C" {
-
 extern JvsOperatorInput g_jvsOperatorInput;
 extern volatile JvsButtons g_jvsPlayerButtons[4];
 
 int JvsInput_Poll();
 void JvsInput_ClearBuffers();
-
-}
 
 #endif /* GAME_JVSINPUT_H */

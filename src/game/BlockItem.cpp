@@ -55,11 +55,11 @@ void Item_Tick_Block(ItemObject *item) {
         item->sprite.SetMatrixSourceEnabled(1);
         context->matrixEnabled = 1;
         if (item->kind == ITEM_BLOCK_L) {
-            item->sprite.SetJointVisibilityByName("item2_l_block_joint", JOBJ_HIDDEN, 0);
-            item->sprite.SetJointVisibilityByName("item2_hahen_joint", JOBJ_HIDDEN, 1);
+            item->sprite.ShowJoint("item2_l_block_joint");
+            item->sprite.HideJoint("item2_hahen_joint");
         } else {
-            item->sprite.SetJointVisibilityByName("item_m_block_joint", JOBJ_HIDDEN, 0);
-            item->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
+            item->sprite.ShowJoint("item_m_block_joint");
+            item->sprite.HideJoint("item_hahen_joint");
         }
         item->StartActiveWithPriority(ITEMPRI_HEAVY);
         /* fall through */
@@ -91,8 +91,7 @@ void Item_Tick_Block(ItemObject *item) {
     }
     item->Move();
     if (context->matrixEnabled != 0) {
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(item->scale, matrix, matrix);
+        Matrix4_FromScale(matrix, item->scale);
         Matrix4_RotateZXY(matrix, item->rotation);
         Mtx44_Translate(matrix, matrix, item->position);
         item->sprite.SetMatrix(matrix);
@@ -144,8 +143,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->HitOnWithShadow();
-            context->timers[0] = 900;
-            context->timers[1] = 0;
+            Timers_Start(context->timers, 900);
             ++item->subStep;
             item->AddHitEntry();
         case ITEM_TOSS_FLY:

@@ -39,6 +39,12 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 
+/* The animations of the rabbit ears' model that the item uses. */
+enum UsaMimiAnim {
+    USAMIMIANIM_HELD = 0,
+    USAMIMIANIM_HOP = 1
+};
+
 /* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears.
  * Held in the hand until used, then thrown (speed 10) and flying for 300
  * frames, steering by ItemObject::HomingScanAndSteer (Item_UsaMimi_Homing).
@@ -67,7 +73,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
         case ITEM_STEP_IN_HAND:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(0);
+                self->sprite.SetAnim(USAMIMIANIM_HELD);
                 self->ShowFadingIn();
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -126,12 +132,11 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnim(1);
+        self->sprite.SetAnim(USAMIMIANIM_HOP);
         self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
-        sub->timers[0] = 300;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 300);
         self->subStep++;
     case ITEM_STEP_RUN:
         break;

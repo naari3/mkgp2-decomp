@@ -3,8 +3,6 @@
 
 /* The yes/no popup service (clMnYesNoWindow.cpp), in the definitions' form. */
 
-extern "C" {
-
 int YesNo_SetChoice(int choice);
 unsigned char YesNo_GetPromptActive(void);
 int YesNo_SetPromptActive(unsigned char v);
@@ -13,8 +11,6 @@ int YesNo_Close(void);
 int YesNo_Finish(void);
 unsigned char YesNo_IsOpen(void);
 void YesNo_ShowButtonText(bool show);
-
-}
 
 /* The yes/no service's task list; the log names load and free
  * ("clMnYesNoManager::load()"). */

@@ -436,8 +436,7 @@ void DrawEffect::RefreshStandby_FollowItem(Vec position, float scale, float alph
         slot.visible = 1;
         Angle_TurnBy(work.turn.yaw, 6.0f);
         float yaw = Angle_Wrap(DEG_TO_RAD(-30.0f) + Vec3_HorizontalYawTo(&pos, camera));
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(this->scale, matrix, matrix);
+        Matrix4_FromScale(matrix, this->scale);
         Matrix4_PreMultiplyRotY(work.turn.yaw, matrix, matrix);
         Matrix4_PreMultiplyRotX(DEG_TO_RAD(30.0f), matrix, matrix);
         Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
@@ -446,8 +445,8 @@ void DrawEffect::RefreshStandby_FollowItem(Vec position, float scale, float alph
     }
 }
 
-/* The Boss Galaga item's effect (Item_BossGaraga.cpp): keeps sound effect
- * 0xC2 playing at its position until it is finished. The item calls
+/* The Boss Galaga item's effect (Item_BossGaraga.cpp): keeps
+ * SE_BOSS_GARAGA playing at its position until it is finished. The item calls
  * DrawEffect::BossGaraga_FollowItem each frame: FXMODEL_TRACTORBEAM_UPDOWN held
  * at a frame of the phase while it is below 1, then FXMODEL_TRACTORBEAM_LOOP
  * playing, on the item's matrix. */
@@ -676,13 +675,13 @@ void Effect_ShellShard_Update(DrawEffect *self) {
             self->slot.BindResourceEx(g_goldShellShardResIds[Rand_RangeIntMax(4)]);
             break;
         }
-        self->rot.z = Rand_Angle(-180.0f, 180.0f);
+        self->TiltAtRandom(180.0f);
         self->work.roll.step = Rand_Angle(-20.0f, 20.0f);
         self->work.timers[0] = Rand_RangeInt(0, 15);
         if (self->work.driver) {
             Vec root;
             self->work.driver->GetRootPosition(&root);
-            Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
+            self->KeepOffsetFrom(root);
         }
         self->GoTo(DRAWEFFECT_STATE_RUN);
         break;
@@ -780,7 +779,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     Mtx44_TransformVec3(&worldDelta, g_drawEffectCamera.world, self->work.origin);
     Vec3_Subtract_DestFirst(&worldDelta, &worldDelta, &g_drawEffectCamera.eye);
     Vec3_Add_DestFirst(&self->pos, &self->work.offset, &worldDelta);
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->UpdateGrownScale();
     self->PlaceSlot();
     self->TickTimers();
     self->HideInFirstPerson();

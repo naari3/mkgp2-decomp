@@ -3,8 +3,6 @@
 
 #include "game/types/Vec.h"
 
-extern "C" {
-
 float AngleStepForward_OrSnap(float cur, float target, float step);
 float AngleStepTowards_Shortest(float cur, float target, float step);
 float Angle_Wrap(float angle);
@@ -35,9 +33,9 @@ void Mtx_Copy(float dst[3][4], const float src[3][4]);
 float Mtx_GetPitchOfNegX(float src[3][4]);
 void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t);
 void Vec3_NormalizeOrForward(Vec *dst, Vec *src);
-float Rand_RangeFloat(float min, float max);
+extern "C" float Rand_RangeFloat(float min, float max);
 float Rand_RangeFloatMax(float max);
-int Rand_RangeInt(int min, int max);
+extern "C" int Rand_RangeInt(int min, int max);
 int Rand_RangeIntMax(int max);
 void Vec2_RotateX(Vec *out, const Vec *in, float angle);
 void Vec2_RotateY(Vec *out, const Vec *in, float angle);
@@ -60,8 +58,6 @@ void Vec3_ReflectKeepLength(Vec *out, Vec dir, Vec normal);
 void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw);
 void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles);
 
-}
-
 #ifdef __cplusplus
 /* `src` scaled to the given length; it must not be the zero vector. */
 inline void Vec3_SetLength(Vec *dst, const Vec *src, float length) {
@@ -71,6 +67,12 @@ inline void Vec3_SetLength(Vec *dst, const Vec *src, float length) {
 /* The same, for something drawn at `scale`: to length * scale. */
 inline void Vec3_SetLength(Vec *dst, const Vec *src, float length, const float &scale) {
     Vec3_Scale(length * (1.0f / Vec3_Magnitude(src)) * scale, dst, src);
+}
+
+/* The matrix that only scales. */
+inline void Matrix4_FromScale(float (*matrix)[4], const float &scale) {
+    Matrix4_Identity(matrix);
+    Mtx44_Scale_Uniform(scale, matrix, matrix);
 }
 #endif
 
@@ -83,12 +85,8 @@ static inline void Matrix4_RotateZXY(float matrix[4][4], const Vec &rotation) {
 }
 #endif
 
-extern "C" {
-
 float Mtx44_GetPitchOfNegX(float m[4][4]);
 void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw);
 void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t);
-
-}
 
 #endif /* GAME_MATHLIB_H */

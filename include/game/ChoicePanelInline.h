@@ -56,10 +56,10 @@ extern const PopupAnim g_titlePopupAnims[];
 class clMenuInput;
 }
 #include "game/BootDispatcher.h"
-extern "C" {
 #include "game/CreditMgr.h"
-
 #include "game/PopupInline.h"
+extern "C" {
+
 #include "game/types/clMenuInput.h"
 }
 #endif

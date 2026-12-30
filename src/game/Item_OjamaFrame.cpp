@@ -3,6 +3,7 @@
  * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the
  * item always faces the camera and copies its matrix and alpha to the board. */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -78,8 +79,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
                 case ITEM_LAUNCH_RELEASE:
                     self->BeginFadeIn();
                     sub->launch = 0;
-                    Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                    self->NextStep();
+                    self->Launch(5.0f, 0.0f, sub->anchor);
                     break;
                 case ITEM_LAUNCH_DISCARD:
                     self->Discard(&sub->launch);
@@ -152,8 +152,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
-        sub->timers[0] = 300;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 300);
         self->subStep++;
     case ITEM_STEP_RUN:
         break;

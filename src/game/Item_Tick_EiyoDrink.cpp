@@ -1,6 +1,7 @@
 /* 0x801172D8..0x80117494: the energy drink (ITEM_EIYO_DRINK,
  * it_u_04_drink.dat) while held. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
 #include "game/types/DrawEffect.h"
@@ -45,7 +46,7 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
     self->HoldOnHandJoint(w->driver, g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_eiyoDrinkFxHeight, 0.0f);
-        Mtx_TransposeToMtx44(m, self->sprite.matrix);
+        self->GetMatrix44(m);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
             w->fx->RefreshStandby_FollowItem(pos, self->scale * g_eiyoDrinkFxScale, self->sprite.alpha);
