@@ -1714,7 +1714,7 @@ void KartFx_Mud_Update(DrawEffect *self)
     Angle_TurnBy(self->work.orbit.angle, 8.0f);
     Vec3_Set(&self->pos, 0.0f, -2.5f, 0.0f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
-    Vec3_Scale(self->work.driver->GetBoostFxSizeFactor(), &self->pos, &self->pos);
+    Vec3_Scale(self->work.driver->GetKartSizeFactor(), &self->pos, &self->pos);
     Vec2_RotateX(&self->pos, &self->pos, self->work.orbit.angle);
     self->work.driver->GetRootMatrix44(root);
     Mtx44_TransformVec3(&self->pos, root, self->pos);
@@ -1868,7 +1868,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
         return;
     }
 
-    self->scale = 0.4f * self->work.driver->GetBoostFxSizeFactor();
+    self->scale = 0.4f * self->work.driver->GetKartSizeFactor();
     float sx = self->scale;
     float swing = sinf(DEG_TO_RAD(180.0f) * self->work.streak.t);
     float sy = 4.0f * (self->scale * ((1.0f + swing) / 2.0f)) * self->work.streak.height;
@@ -1880,7 +1880,7 @@ void KartFx_DriftSpark_Update(DrawEffect *self)
     if (self->work.driftSide.right) {
         yaw *= -1.0f;
     }
-    float size = 2.2f * self->work.driver->GetBoostFxSizeFactor();
+    float size = 2.2f * self->work.driver->GetKartSizeFactor();
     Mtx44_GetTranslation_ColMajor(&trans, root);
     if (!self->work.driftSide.right) {
         self->work.driver->GetJointTranslation(KARTJOINT_GROUND_RL, &joint);
@@ -3039,7 +3039,7 @@ void KartFx_TireCrash_Update(DrawEffect *self) {
     Vec3_SetLength(&direction, &direction, -6.0f);
     Vec3_Add_DestFirst(&position, &position, &direction);
     Vec3_Copy(&self->pos, &position);
-    self->scale = self->work.ramp.t * self->work.driver->GetBoostFxSizeFactor();
+    self->scale = self->work.ramp.t * self->work.driver->GetKartSizeFactor();
     self->slot.alpha = 2.0f * (1.0f - self->work.ramp.t);
     KeepAtMost(self->slot.alpha, 1.0f);
     self->PlaceSlot();
@@ -3083,7 +3083,7 @@ void KartFx_Star_Update(DrawEffect *self) {
     if (self->slot.alpha) {
         self->HideInFirstPerson(payload->driver);
     } else self->slot.visible = 0;
-    self->scale = payload->driver->GetBoostFxSizeFactor();
+    self->scale = payload->driver->GetKartSizeFactor();
     self->rot.y = Mtx_GetYawOfPosZ(payload->driver->GetKartRootMtx());
     Angle_TurnBy(payload->turn.yaw, 8.0f);
     for (i = 0; i < 3; ++i) {
