@@ -82,6 +82,8 @@ void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
  * second board's chute on port 1. Returns 0, or AmSys_Init's error. */
 int AcLib_Init(int service, int netArg, AmOptions *opts) {
     g_acLibCoinInputDisabled = 0;
+    /* Bug: only the first 8 of the 32 pulse timers are cleared
+     * (docs/notes/original_bugs.md). */
     for (int i = 0; i < 8; i++) {
         g_coinHistory[i] = 0;
         g_coinPulseTimers[i] = 0;

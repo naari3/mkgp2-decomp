@@ -191,10 +191,10 @@ struct clCSSceneAccoladeTA : clSceneInterface {
     int state;
     float timer;
     /* x10 and x14 are read (both in DrawResult, x10 for a discarded value) but nothing
-     * writes them; x18 is only cleared by the constructor. */
+     * writes them; unused18 is only cleared by the constructor. */
     float x10;
     float x14;
-    unsigned char x18;
+    unsigned char unused18;
     unsigned char noRecord;
     int rank;
     unsigned char showBanner;
