@@ -359,6 +359,14 @@ inline void clEzTopForText::StepItem(int &item) {
     }
 }
 
+/* On decide, the setting moves to its next value, wrapping after last. */
+static inline void StepSetting(unsigned char pressed, int &value, int last) {
+    if (pressed == 1) {
+        value++;
+        value = WrapInRange(value, 0, last);
+    }
+}
+
 /* Decide changes the setting of the row under the cursor (each wraps around;
  * the round row also takes the course of that round of the cup in grand
  * prix); up and down, or service, move the cursor while decide is not held;
@@ -368,52 +376,28 @@ void clEzTopForText::Update() {
     unsigned char pressed = input->IsPressed(INPUT_DECIDE);
     switch (row) {
     case ROW_STAGE:
-        if (pressed == 1) {
-            cup++;
-            cup = WrapInRange(cup, 0, 16);
-        }
+        StepSetting(pressed, cup, 16);
         break;
     case ROW_STAGE_TYPE:
-        if (pressed == 1) {
-            longRound++;
-            longRound = WrapInRange(longRound, 0, 1);
-        }
+        StepSetting(pressed, longRound, 1);
         break;
     case ROW_DIRECTION:
-        if (pressed == 1) {
-            reverse++;
-            reverse = WrapInRange(reverse, 0, 1);
-        }
+        StepSetting(pressed, reverse, 1);
         break;
     case ROW_TIME_ZONE:
-        if (pressed == 1) {
-            variant++;
-            variant = WrapInRange(variant, 0, 3);
-        }
+        StepSetting(pressed, variant, 3);
         break;
     case ROW_PLAY_CHARA:
-        if (pressed == 1) {
-            character++;
-            character = WrapInRange(character, 0, 12);
-        }
+        StepSetting(pressed, character, 12);
         break;
     case ROW_KART_TYPE:
-        if (pressed == 1) {
-            kart++;
-            kart = WrapInRange(kart, 0, 3);
-        }
+        StepSetting(pressed, kart, 3);
         break;
     case ROW_GAME_MODE:
-        if (pressed == 1) {
-            mode++;
-            mode = WrapInRange(mode, 0, 2);
-        }
+        StepSetting(pressed, mode, 2);
         break;
     case ROW_ENEMY_MAX:
-        if (pressed == 1) {
-            enemyMax++;
-            enemyMax = WrapInRange(enemyMax, 0, 7);
-        }
+        StepSetting(pressed, enemyMax, 7);
         break;
     case ROW_TIME_COUNT:
         if (pressed == 1) {
@@ -438,10 +422,7 @@ void clEzTopForText::Update() {
         }
         break;
     case ROW_CLASS:
-        if (pressed == 1) {
-            cc++;
-            cc = WrapInRange(cc, 0, 2);
-        }
+        StepSetting(pressed, cc, 2);
         break;
     case ROW_JUMP_TYPE:
         if (pressed == 1) {
