@@ -71,7 +71,8 @@ enum UsoAlarmAnim {
     USOALARMANIM_RING = 2
 };
 
-/* ItemObject::variant of the swung items (Item_Tick_Hammer): the row of g_hammerPoses. */
+/* ItemObject::variant of the swung items (Item_Tick_Hammer): the row of
+ * g_hammerPoses. */
 enum HammerKind {
     HAMMERKIND_HAMMER_L = 0,
     HAMMERKIND_HAMMER_M = 1,

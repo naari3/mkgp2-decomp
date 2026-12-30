@@ -120,9 +120,9 @@ void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float size, float alpha) 
     }
 }
 
-/* A music note (one of FXMODEL_KLAXON_NOTE1..3) thrown toward the
- * head of the kart's driver (KARTJOINT_HEAD), with +-15 degree jitter. It grows and fades over 20
- * frames. */
+/* A music note (one of FXMODEL_KLAXON_NOTE1..3) thrown toward the head of the
+ * kart's driver (KARTJOINT_HEAD), with +-15 degree jitter. It grows and fades
+ * over 20 frames. */
 void Effect_KlaxonNote_Update(DrawEffect *self) {
     float posToKart[4][4];
     float headToKart[4][4];

@@ -5620,3 +5620,14 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `g_twinOverlayAnimA/B...` -> `g_inkDripAnimA/B...` (track 8/9/11 are scale X, scale Y, alpha), `celeb...` ->
   `kToonSmoke...`. Members: `MagnetRingWork` `slotA/slotB/phaseSin/phases` -> `glow/arms/wave/armScales`;
   `DrawEffectParams_sparkle` -> `DrawEffectParams_courseSmoke`.
+- 2026-12-30 (fable thread), `DrawEffectKartFx.cpp` re-read: `KartFx_KartTint_Update` -> `KartFx_ScreenTint_Update` (it
+  colours the screen, not the kart), `Effect_MutekiStarVfxA/B_Update` -> `Effect_MutekiStarTrail/Orbit_Update`. Data:
+  `g_starAuraCharScales` -> `g_tipFireCharScales`, `g_kartTrailCharScales/Scale` -> `g_driftGlowCharScales/Scale`,
+  `g_boostRayCharScales` -> `g_driftBlurCharScales`, `g_boostRayBaseColors` -> `g_driftBlurKartColors`,
+  `g_subFlameCurves` -> `g_sideWaterCurves`, `g_smokeSparkOffset` -> `g_kartSmokeOffset`, `g_flashOrbitParams` ->
+  `g_kartFireSideOffsets`, `g_driftSparkColors` -> `g_dashLineColors`, `g_boostChargePlacements` ->
+  `g_swingPlacements`, `g_itemStatusScales` -> `g_freezeKartScales`. Type `ChargePlacement` (and its header) ->
+  `SwingPlacement`. Members: `KartDriver::chargeIconPending` -> `swingPending`; `KartFxState` `flashDelay` ->
+  `flameDelay`, `flashIndex` -> `flamePlace`, `landDelay` -> `smolderTime`, `boostPrevious` -> `flatPrevious`,
+  `auxDelay` -> `curseDelay`, `wheelPrevious` -> `tiyaPrevious`, `wheelDelay` -> `oilDelay`, `hitCooldown` ->
+  `ringCooldown`, `starCooldown` -> `grassCooldown`, `exhaustGrowth` -> `blurGrowth`, `sparkAccum` -> `dashLineAccum`.

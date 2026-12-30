@@ -1,7 +1,8 @@
 /* DrawEffect callbacks, mostly effects that follow an item or a kart: the
- * absorbing swirl and rings (ef_9syu_*), the klaxon wave, the pooka's burst, the star
- * rings, the refresh standby glow, the boss garaga beam, the guru swirl, the
- * shield spheres, the uso alarm lights, the shell shards and the ink splats. */
+ * absorbing swirl and rings (ef_9syu_*), the klaxon wave, the pooka's burst,
+ * the star rings, the refresh standby glow, the boss garaga beam, the guru
+ * swirl, the shield spheres, the uso alarm lights, the shell shards and the ink
+ * splats. */
 #include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -42,9 +43,10 @@ unsigned char g_goldShellShardResIds[6] = {
 enum { KYUUSYUU_WIND = 4, MUTEKI_SPRAY = 2 };
 
 /* The absorbing swirl and rings (9syu: kyuusyuu, to absorb;
- * KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU),
- * two rings (FXMODEL_9SYU_RING) and the wind (FXMODEL_9SYU_WIND) that
- * DrawEffect::Kyuusyuu_FollowItem places each frame; frees them when finished. */
+ * KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU), two rings
+ * (FXMODEL_9SYU_RING) and the wind (FXMODEL_9SYU_WIND) that
+ * DrawEffect::Kyuusyuu_FollowItem places each frame; frees them when
+ * finished. */
 void Effect_Kyuusyuu_Init(DrawEffect *self) {
     int i, j;
     DrawEffectWork *group = &self->work;

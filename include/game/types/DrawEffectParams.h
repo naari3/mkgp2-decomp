@@ -23,7 +23,7 @@ struct DrawEffectParams_scaledFade {
 struct DrawEffectParams_flash {
     float t;     /* 0 to 1 over the effect's life */
     float size;  /* base scale, applied as a function of t */
-};  /* Effect_KlaxonNote_Update, Effect_MutekiStarVfxB_Update, Effect_ShellHit_Update */
+};  /* Effect_KlaxonNote_Update, Effect_MutekiStarOrbit_Update, Effect_ShellHit_Update */
 struct DrawEffectParams_spin {
     float x, y;  /* added to rot.x / rot.y each frame */
 };  /* Effect_Feather_Update */
@@ -123,14 +123,14 @@ struct DrawEffectParams_shrink {
 struct DrawEffectParams_wave {
     float phase;  /* angle of the scale's sine pulse */
 };  /* DrawEffect::KillerFire_FollowItem, Effect_KillerFire_Init */
-struct DrawEffectParams_aura {
+struct DrawEffectParams_tipFlame {
     float size;
     float charScale;  /* per-character scale; drops 0.15 a frame when ending */
 };  /* KartFx_TipFire_Update */
 struct DrawEffectParams_settle {
     float factor;  /* 3 or 1, eases down to 1; never read */
 };  /* KartFx_Tubu_Update */
-struct DrawEffectParams_driftRing {
+struct DrawEffectParams_landPuff {
     float yaw;       /* direction around the kart */
     float strength;  /* alpha = 3 * strength */
     float size;
@@ -143,15 +143,15 @@ struct DrawEffectParams_swell {
     float grow;  /* scale = base * grow; adds rate each frame */
     float rate;
 };  /* KartFx_WaterRing_Update, KartFx_WaterRingWake_Update */
-struct DrawEffectParams_smokeSpark {
+struct DrawEffectParams_kartSmoke {
     float grow;   /* scale factor, grows slowly */
     float size;
     float alpha;  /* rises to 1, then fades out */
     float reach;  /* how far it may trail behind; grows by 1 a frame */
 };  /* KartFx_Smoke_Update */
-struct DrawEffectParams_flame {
-    float frame;   /* 0 to 60; time on the flame height curve */
-    float height;  /* height factor, drops 0.3 a frame when the flame stops */
+struct DrawEffectParams_sideWater {
+    float frame;   /* 0 to 60; time on the water's height curve */
+    float height;  /* height factor, drops 0.3 a frame all the time, so 0.7 at most */
 };  /* KartFx_SideWater_Update */
 struct DrawEffectParams_spark {
     float size;
@@ -167,13 +167,13 @@ struct DrawEffectParams_streak {
     float t;       /* 0 to 1 */
     float height;  /* y stretch */
 };  /* KartFx_DriftSpark_Update */
-struct DrawEffectParams_trail {
+struct DrawEffectParams_driftGlow {
     float alpha;
     float scroll;     /* -1 to 1; texture scroll speed */
     float charScale;  /* per-character scale */
 };  /* KartFx_DriftGlow_Update */
-struct DrawEffectParams_ray {
-    float strength;   /* alpha factor, from the kart's exhaust growth */
+struct DrawEffectParams_blur {
+    float strength;   /* alpha factor, KartFxState::blurGrowth */
     float t;          /* 0 to 1; speed, colour and fade follow it */
     float charScale;  /* per-character scale */
 };  /* DrawEffect::DispatchTerrainFx, KartFx_DriftBlur_Update */
@@ -194,8 +194,8 @@ struct DrawEffectParams_streamer {
 };  /* KartFx_Cream_Update */
 struct DrawEffectParams_tint {
     float alpha;
-    float red, green, blue;  /* 0 to 1 weights of the three tint colours */
-};  /* KartFx_KartTint_Update */
+    float pink, yellow, white;  /* 0 to 1 weights of the three tint colours */
+};  /* KartFx_ScreenTint_Update */
 struct DrawEffectParams_fadeOut {
     float level;  /* 1 down to 0; scale = level * size */
     float size;
@@ -204,7 +204,7 @@ struct DrawEffectParams_starTrail {
     float t;      /* 0 to 1 */
     float size;
     float reach;  /* how far it may trail behind; grows by 2 a frame */
-};  /* Effect_MutekiStarVfxA_Update */
+};  /* Effect_MutekiStarTrail_Update */
 struct DrawEffectParams_kakukaku {
     float angle;  /* wobble phase, turned by speed each frame */
     float speed;  /* picked again every 30 to 60 frames */

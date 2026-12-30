@@ -466,7 +466,7 @@ void KartDriver::Init()
     velocity.x = 0.0f;
     velocity.y = 0.0f;
     velocity.z = 0.0f;
-    chargeIconPending = 0;
+    swingPending = 0;
     itemBus = 0;
     hitReaction = 0;
     shadow = 0;
@@ -1945,7 +1945,7 @@ unsigned char KartDriver::EquipItem(int item) {
         targetPicker->Init((signed char)effect);
     }
     a2BC = -1.0f;
-    chargeIconPending = 0;
+    swingPending = 0;
     seSlots[slot]->Init(this, this->slot, contextSlot, item);
     SetAnimState(KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn,
                  g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
@@ -1959,7 +1959,7 @@ unsigned char KartDriver::EquipItem(int item) {
             mslDisp->flag = 1;
         }
     }
-    chargeIconPending = 0;
+    swingPending = 0;
     return 1;
 }
 
@@ -2131,7 +2131,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         equipTimer = 44;
     }
     if (itemClass->category == ITEMCAT_THROW) {
-        chargeIconPending = 1;
+        swingPending = 1;
     }
     if (throwBack == 1) {
         this->throwBack = 1;

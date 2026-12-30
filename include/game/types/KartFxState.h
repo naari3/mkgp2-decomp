@@ -24,25 +24,25 @@ struct KartFxState {
     /* 0x038 */ signed char drawSpecial;  /* SetDrawSpecialEffect */
     /* 0x03C */ float tireStrength;  /* average of both wheels (SetAverageTireStrength) */
     /* 0x040 */ signed char dashFx;  /* SetDashFx: flames, dash lines (DrawEffect::DispatchDashFx) */
-    /* 0x044 */ float pendingTireStrength;  /* SetPendingTireStrength; the ring burst reads and clears it */
-    /* 0x048 */ float sparkAccum;  /* drift spark spawn accumulator */
+    /* 0x044 */ float pendingTireStrength;  /* SetPendingTireStrength: a landing, read and cleared by DispatchLandingFx */
+    /* 0x048 */ float dashLineAccum;  /* dash lines due (KartFx_DashLine_Update) */
     /* 0x04C */ DrawEffect *spin;
     /* 0x050 */ DrawEffect *elec;   /* KartFx_ElecAura_Update: dengeki stick or thunder strike */
-    /* 0x054 */ unsigned char flashDelay;
-    /* 0x055 */ unsigned char flashIndex;
-    /* 0x056 */ unsigned char landDelay;
-    /* 0x057 */ unsigned char boostPrevious[2];
+    /* 0x054 */ unsigned char flameDelay;     /* until the next flame of ITEMFX_FIRE */
+    /* 0x055 */ unsigned char flamePlace;     /* 0..3: that flame's variant */
+    /* 0x056 */ unsigned char smolderTime;    /* smoke for 30 frames after the fire */
+    /* 0x057 */ unsigned char flatPrevious[2]; /* rear tyres flat last frame */
     /* 0x05C */ DrawEffect *dizzyStars;
-    /* 0x060 */ DrawEffect *tint;  /* KartFx_KartTint_Update: red, green or blue kart tint */
-    /* 0x064 */ unsigned char auxDelay;
+    /* 0x060 */ DrawEffect *tint;  /* KartFx_ScreenTint_Update */
+    /* 0x064 */ unsigned char curseDelay;     /* until the next wisp of drawSpecial */
     /* 0x068 */ DrawEffect *kakukaku;
-    /* 0x06C */ unsigned char wheelPrevious;
-    /* 0x06D */ unsigned char wheelDelay;
+    /* 0x06C */ unsigned char tiyaPrevious;   /* bad tyres (ITEMFX_*_TIYA) last frame */
+    /* 0x06D */ unsigned char oilDelay;       /* Effect_OilSplash_Update */
     /* 0x070 */ DrawEffect *guruSwirl;
     /* 0x074 */ DrawEffect *freeze;
     /* 0x078 */ DrawEffect *itemSeal;
     /* 0x07C */ DrawEffect *onchiSound;
-    /* 0x080 */ unsigned char timer;
+    /* 0x080 */ unsigned char timer;          /* strong muffler flames while it runs; nothing starts it */
     /* 0x081 */ unsigned char previousDashFx;
     /* 0x082 */ unsigned char mutekiCooldown;
     /* 0x084 */ DrawEffect *kyuusyuu;
@@ -52,15 +52,15 @@ struct KartFxState {
     /* 0x094 */ unsigned char smokeCooldown;
     /* 0x098 */ DrawEffect *tireMark[3][2];  /* KartFx_TireMark_Update per mark kind (terrain 1, 3, 2) and wheel */
     /* 0x0B0 */ DrawEffect *sideWater;
-    /* 0x0B4 */ unsigned char hitCooldown;
+    /* 0x0B4 */ unsigned char ringCooldown;   /* KartFx_WaterRingWake_Update */
     /* 0x0B5 */ unsigned char mudCooldown;  /* KartFx_Mud_Update on TERRAIN_MUD_SPLASH */
     /* 0x0B8 */ DrawEffect *grassAhead;
-    /* 0x0BC */ unsigned char starCooldown;
+    /* 0x0BC */ unsigned char grassCooldown;  /* KartFx_GrassBehind_Update */
     /* 0x0BD */ unsigned char driftCooldown;
     /* 0x0BE */ unsigned char driftSide;
     /* 0x0C0 */ float driftGrowth;
     /* 0x0C4 */ DrawEffect *driftGlow;  /* KartFx_DriftGlow_Update while charged */
-    /* 0x0C8 */ float exhaustGrowth;  /* KartFx_DriftBlur_Update strength */
+    /* 0x0C8 */ float blurGrowth;  /* KartFx_DriftBlur_Update strength */
     /* 0x0CC */ unsigned char pad_0CC[0x34];
     void ReleaseTrailGroup();
 };

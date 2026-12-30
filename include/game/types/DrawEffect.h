@@ -100,26 +100,26 @@ struct DrawEffectWork {
         } landSmoke;
         struct {
             signed char kartColors; /* KartFx_DriftBlur_Update: row of s_rayColors */
-        } boostRay;
+        } driftBlur;
         struct {               /* KartFx_Shield_Update */
-            signed char opened;    /* 0: held in the hand */
+            signed char opened;    /* 1: it has had its opening turn */
             signed char seChannel; /* of SE_SHIELD_LOOP; -1: not playing */
         } shield;
         struct {
-            signed char placement; /* KartFx_Swing_Update: row of g_boostChargePlacements */
+            signed char placement; /* KartFx_Swing_Update: row of g_swingPlacements */
         } swing;
         struct {
             signed char count; /* smoke piece spawners: bursts so far */
         } spawner;
-        struct {               /* KartFx_KartTint_Update */
-            signed char color;    /* KartTintColor */
+        struct {               /* KartFx_ScreenTint_Update */
+            signed char color;    /* ScreenTintColor */
             signed char covering; /* the screen quad is coloured */
-        } kartTint;
+        } screenTint;
         struct {
             signed char wide;  /* KartFx_Curse_Update: a larger wisp, off to any side */
         } curse;
         struct {
-            signed char reverse; /* Effect_MutekiStarVfxB_Update: turns the other way */
+            signed char reverse; /* Effect_MutekiStarOrbit_Update: turns the other way */
         } orbitStar;
         struct {               /* Effect_ItemSmoke4Phase_Update */
             signed char period;   /* which of the four first periods */
@@ -238,7 +238,7 @@ struct DrawEffect {
     void MoveWithKart(Vec &now, Vec &delta);
     void StandByKart(Vec &kart);
     void ReleaseSprayChildren(DrawEffectWork *group);
-    void ResetShadow();
+    void ResetScreenTint();
     void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const GrowFadeCurve *curve, const Vec *eye);
     void PlaceAtNozzle(ItemObject *self);
     void GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z);

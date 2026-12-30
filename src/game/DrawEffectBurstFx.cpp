@@ -307,8 +307,8 @@ static inline void PickSmokeSize(DrawEffect *self) {
     }
 }
 
-/* Course smoke puff (FXMODEL_SMOKE_NORMAL_W) with a random roll that rises
- * and drifts to -z. Variant 0 is a small long-lived puff; other variants are large,
+/* Course smoke puff (FXMODEL_SMOKE_NORMAL_W) with a random roll that rises and
+ * drifts to -z. Variant 0 is a small long-lived puff; other variants are large,
  * grow slowly and fade in to half opacity. */
 void Effect_Smoke_Update(DrawEffect *self) {
     switch (self->state) {

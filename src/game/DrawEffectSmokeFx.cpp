@@ -54,9 +54,9 @@ static void ApplySurpriseBallStage(DrawEffect **slot, const float *row, float ph
     }
 }
 
-/* Child i of the surprise ball's burst: inside its curve's time range its size and
- * alpha follow the curve's two segments, outside it is hidden; child 3
- * also sits 1 unit from the parent towards the camera's eye. */
+/* Child i of the surprise ball's burst: inside its curve's time range its size
+ * and alpha follow the curve's two segments, outside it is hidden; child 3 also
+ * sits 1 unit from the parent towards the camera's eye. */
 inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                                const GrowFadeCurve *curve, const Vec *eye) {
     if (group->children[i]) {
@@ -372,7 +372,8 @@ void Effect_Heart_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
-/* A new puff of the cloud: near the cloud's place and drifting along with it. */
+/* A new puff of the cloud: near the cloud's place and drifting along with
+ * it. */
 static inline void StartPuff(DrawEffect *self, DrawEffect *puff) {
     puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
     Vec3_Copy(&puff->pos, &self->pos);
@@ -638,8 +639,9 @@ void Effect_OilPool_Update(DrawEffect *self) {
 /* Effect_RakugakiInk_Update's states once it has grown. */
 enum { RAKUGAKIINK_HOLD = 2, RAKUGAKIINK_FADE = 3 };
 
-/* FXMODEL_IT_J_00_RAKUGAKI_PEN_INK blot, thrown by the rakugaki pen and the pump
- * shot. Grows to 2x while falling, holds for 120 frames, then fades out. */
+/* FXMODEL_IT_J_00_RAKUGAKI_PEN_INK blot, thrown by the rakugaki pen and
+ * the pump shot. Grows to 2x while falling, holds for 120 frames, then
+ * fades out. */
 void Effect_RakugakiInk_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

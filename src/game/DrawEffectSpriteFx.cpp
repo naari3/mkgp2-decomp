@@ -1431,10 +1431,10 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* One of the twelve parts of the character "pop" model (ITEMMODEL_AT_DEMO_CUT10, joints
- * g_charaPopJointNames) flying off: the other joints are hidden, the part
- * keeps its offset from the model origin and is flung outward with a spin for
- * 55 frames. */
+/* One of the twelve parts of the character "pop" model
+ * (ITEMMODEL_AT_DEMO_CUT10, joints g_charaPopJointNames) flying off: the other
+ * joints are hidden, the part keeps its offset from the model origin and is
+ * flung outward with a spin for 55 frames. */
 void Item_CharaPop_Part_Update(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     switch (self->state) {
