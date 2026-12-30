@@ -3684,7 +3684,12 @@ void clCSPartsSales2::LoadModeModel(int mode) {
     }
 }
 clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
-    int ids[4] = { 316, 314, 218, 217 };
+    int ids[4] = {
+    SPR_JP_AT_ANIM_CO_LOGO_NIN,
+    SPR_JP_AT_ANIM_CO_LOGO_BNGNAME,
+    SPR_AT_ANIM_CO_LOGO_NAM,
+    SPR_AT_ANIM_CO_LOGO_BNGMARK
+};
 
     SpriteHandle_ResetAll();
     done = 0;

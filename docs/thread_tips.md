@@ -16250,3 +16250,28 @@ the pump shot's `it` and the Bowser fight's local `ShellUpdate` both went away
 like that. When several helpers match one by one but not together, the inlining
 budget of the caller is spent: keep the outer ones and leave the innermost
 written out (`KartDriver::ItemStateMachine`).
+
+## Tables whose shape is wrong (12-30)
+
+`python3 -I tools/helpers/table_shapes.py` lists the tables of src/game with
+their dimensions and every index expression, and
+`python3 -I tools/helpers/table_padding.py` drops trailing zeros and compares
+the sections. What the pass over all tables found:
+
+- **Padding counted as entries.** A symbol's size reaches the next 4-byte
+  boundary, so a `short` or `char` table can seem to have one to three more
+  entries, all zero. Fifteen tables did. Cut the table and set the size in
+  symbols.txt; if dtk then fails with "Non-terminated UTF-16 string", give the
+  symbol `data:2byte` or `data:byte`.
+- **A flat table is not always a mistake.** The game often multiplies the index
+  itself (`(cup - 1) * 16 + long * 8 + reverse * 4`, `player * 13 + character`).
+  Two dimensions change that code, so keep one, write the length as a product
+  and lay the rows out by the outer index.
+- **A cast of a table names its real type.** `(const Vec *)colour`,
+  `(const ClBgmFiles *)names` and `(Vec *)finishLine` all went away once the
+  table was declared as `Vec` or as an array of the pair.
+- **Numbers that look like item ids.** Tables of the card and the item grid hold
+  unlock slots, which `PlayerData::ResolveUnlockedIdByIndex` turns into an id,
+  and the effect tables of car.cpp use 278 to 289 for effects of their own.
+  Look at who reads the table before putting `ITEM_` names in.
+- **Voice numbers** are `SE_VOICE_<character> + line`.

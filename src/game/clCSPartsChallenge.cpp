@@ -34,14 +34,14 @@
 extern "C" {
 /* This unit's .rodata. */
 extern const int g_resultCupModelRes[8][2] = {
-    { 2720, 2721 }, /* CUP_MR */
-    { 2692, 2693 }, /* CUP_DK */
-    { 2678, 2679 }, /* CUP_WC */
-    { 2734, 2735 }, /* CUP_PC */
-    { 2706, 2707 }, /* CUP_KP */
-    { 2752, 2753 }, /* CUP_RB */
-    { 2772, 2773 }, /* CUP_YI */
-    { 2762, 2763 } /* CUP_DN */
+    { RES_BG_MR_CHALLENGE_A, RES_BG_MR_CHALLENGE_B }, /* CUP_MR */
+    { RES_BG_DK_CHALLENGE_A, RES_BG_DK_CHALLENGE_B }, /* CUP_DK */
+    { RES_BG_WC_CHALLENGE_A, RES_BG_WC_CHALLENGE_B }, /* CUP_WC */
+    { RES_BG_PC_CHALLENGE_A, RES_BG_PC_CHALLENGE_B }, /* CUP_PC */
+    { RES_BG_KP_CHALLENGE_A, RES_BG_KP_CHALLENGE_B }, /* CUP_KP */
+    { RES_BG_RB_CHALLENGE_A, RES_BG_RB_CHALLENGE_B }, /* CUP_RB */
+    { RES_BG_YI_CHALLENGE_A, RES_BG_YI_CHALLENGE_B }, /* CUP_YI */
+    { RES_BG_DN_CHALLENGE_A, RES_BG_DN_CHALLENGE_B } /* CUP_DN */
 };
 extern const int g_resultCupSpriteRes[8] = {
     RES_CHALLENGE_RULES_MR, /* CUP_MR */

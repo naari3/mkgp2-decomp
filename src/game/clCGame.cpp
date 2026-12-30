@@ -6,6 +6,7 @@
  * -inline deferred (base list and vtable come before the factory's jump table
  * in .data), so the functions are written from the last address to the first.
  */
+#include "game/SoundIds.h"
 #include "game/MiniGame.h"
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
@@ -646,19 +647,19 @@ int clCGame::RecordResult(unsigned char goal, int text) {
 
 /* Win and lose voice per character. */
 const int g_miniGameResultSounds[CHARA_COUNT][2] = {
-    { 234, 219 }, /* CHARA_MARIO */
-    { 255, 249 }, /* CHARA_LUIGI */
-    { 268, 270 }, /* CHARA_WARIO */
-    { 297, 293 }, /* CHARA_PEACH */
-    { 318, 303 }, /* CHARA_BOWSER */
-    { 340, 338 }, /* CHARA_TOAD */
-    { 361, 345 }, /* CHARA_DK */
-    { 382, 367 }, /* CHARA_YOSHI */
-    { 403, 397 }, /* CHARA_PACMAN */
-    { 424, 420 }, /* CHARA_MSPACMAN */
-    { 445, 441 }, /* CHARA_BLINKY */
-    { 467, 452 }, /* CHARA_WALUIGI */
-    { 488, 473 } /* CHARA_MAMETCH */
+    { SE_VOICE_MARIO + 19, SE_VOICE_MARIO + 4 },
+    { SE_VOICE_LUIGI + 19, SE_VOICE_LUIGI + 13 },
+    { SE_VOICE_WARIO + 11, SE_VOICE_WARIO + 13 },
+    { SE_VOICE_PEACH + 19, SE_VOICE_PEACH + 15 },
+    { SE_VOICE_BOWSER + 19, SE_VOICE_BOWSER + 4 },
+    { SE_VOICE_TOAD + 19, SE_VOICE_TOAD + 17 },
+    { SE_VOICE_DK + 19, SE_VOICE_DK + 3 },
+    { SE_VOICE_YOSHI + 19, SE_VOICE_YOSHI + 4 },
+    { SE_VOICE_PACMAN + 19, SE_VOICE_PACMAN + 13 },
+    { SE_VOICE_MSPACMAN + 19, SE_VOICE_MSPACMAN + 15 },
+    { SE_VOICE_BLINKY + 19, SE_VOICE_BLINKY + 15 },
+    { SE_VOICE_WALUIGI + 19, SE_VOICE_WALUIGI + 4 },
+    { SE_VOICE_MAMETCH + 19, SE_VOICE_MAMETCH + 4 }
 };
 
 static void PlayFinishSounds(int character, int won) {

@@ -2,6 +2,7 @@
  * Deferred generation uses reverse source order.
  * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
  */
+#include "game/SoundIds.h"
 #include "game/types/SceneLightSlot.h"
 #include "game/clsound/ClSound.h"
 #include "game/DegToRad.h"
@@ -561,7 +562,21 @@ const char *g_miyazakiFileFilters[37] = {
     "8*.dat",
     "9*.dat",
 };
-static const unsigned int consoleData_57C[13] = {215, 236, 257, 278, 299, 321, 342, 363, 384, 405, 426, 448, 469};
+static const unsigned int consoleData_57C[13] = {
+    SE_VOICE_MARIO,
+    SE_VOICE_LUIGI,
+    SE_VOICE_WARIO,
+    SE_VOICE_PEACH,
+    SE_VOICE_BOWSER,
+    SE_VOICE_TOAD,
+    SE_VOICE_DK,
+    SE_VOICE_YOSHI,
+    SE_VOICE_PACMAN,
+    SE_VOICE_MSPACMAN,
+    SE_VOICE_BLINKY,
+    SE_VOICE_WALUIGI,
+    SE_VOICE_MAMETCH
+};
 static inline int MenuBottom(Menu *m) {
     if (m == 0) return 0;
     if (m->count < 9) return m->count + 3;

@@ -80,7 +80,18 @@ extern const int g_coinMilestoneCharas[CHARA_COUNT] = {
     CHARA_MAMETCH, CHARA_PACMAN, CHARA_BLINKY, CHARA_WARIO, CHARA_TOAD, CHARA_LUIGI
 };
 extern const int g_coinMilestoneTickets[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-extern const int g_coinTicketAnimIds[10] = { 0xC44, 0xC40, 0xC3F, 0xC41, 0xC42, 0xC45, 0xC47, 0xC43, 0xC48, 0xC46 };
+extern const int g_coinTicketAnimIds[10] = {
+    RES_CP_WIG_PROFESSOR,
+    RES_CP_WIG_COWBOY,
+    RES_CP_WIG_COLOURFUL,
+    RES_CP_WIG_CLEOPATRA,
+    RES_CP_WIG_PIRATE,
+    RES_CP_WIG_SAMURAI,
+    RES_CP_WIG_BEAR,
+    RES_CP_WIG_CAT,
+    RES_CP_WIG_HATTER,
+    RES_CP_WIG_DINOSAUR
+};
 /* Ticket label per kind, [i][isEnglishVersion()]. */
 const char *g_coinTicketTexts[10][2] = {
     { "ちょんまげ", "Special" },
