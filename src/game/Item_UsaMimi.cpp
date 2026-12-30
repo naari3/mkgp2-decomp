@@ -53,45 +53,45 @@ enum UsaMimiAnim {
  * struck directly, puffs smoke at the head and fades
  * (Item_UsaMimi_HitRebound). A blocking kart, an item, a wall or its time
  * running out make it drop and fade; pushed, it circles the pusher. */
-static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
-void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub);
-void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub);
-void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub);
+static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *work);
+void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *work);
+void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *work);
 
 /* In the hand, until it is thrown or taken away. */
-static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.SetAnim(USAMIMIANIM_HELD);
         self->ShowFadingIn();
         self->subStep++;
     case ITEM_STEP_RUN:
-        self->HoldOnHandJoint(sub->driver, 3.0f, DEG_TO_RAD(160.0f), 1.5f);
-        self->ThrowOrDiscard(&sub->launch, 10.0f, 0.0f);
+        self->HoldOnHandJoint(work->driver, 3.0f, DEG_TO_RAD(160.0f), 1.5f);
+        self->ThrowOrDiscard(&work->launch, 10.0f, 0.0f);
         break;
     }
 }
 
 /* What the end of the flight looks like, by its cause (self->mode). */
-static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:
-        Item_UsaMimi_HitRebound(self, sub);
+        Item_UsaMimi_HitRebound(self, work);
         break;
     case ITEM_REACT_BLOCKED:
-        Item_UsaMimi_DropAndFade(self, sub);
+        Item_UsaMimi_DropAndFade(self, work);
         break;
     case ITEM_REACT_ITEM_HIT:
-        Item_UsaMimi_DropAndFade(self, sub);
+        Item_UsaMimi_DropAndFade(self, work);
         break;
     case ITEM_REACT_PUSHED:
-        Item_UsaMimi_OrbitBack(self, sub);
+        Item_UsaMimi_OrbitBack(self, work);
         break;
     case ITEM_REACT_WALL:
-        Item_UsaMimi_DropAndFade(self, sub);
+        Item_UsaMimi_DropAndFade(self, work);
         break;
     case ITEM_REACT_TIMEOUT:
-        Item_UsaMimi_DropAndFade(self, sub);
+        Item_UsaMimi_DropAndFade(self, work);
         break;
     }
 }
@@ -99,7 +99,7 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
 /* The rabbit ears' states: held, then thrown (speed 10) and homing; by the
  * reaction its flight ends in. */
 void Item_Tick_UsaMimi(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -109,15 +109,15 @@ void Item_Tick_UsaMimi(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            TickHeld(self, sub);
+            TickHeld(self, work);
             break;
         case ITEM_STEP_LET_GO:
-            Item_UsaMimi_Homing(self, sub);
+            Item_UsaMimi_Homing(self, work);
             break;
         }
         break;
     case ITEM_STATE_REACT:
-        TickReact(self, sub);
+        TickReact(self, work);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();
@@ -125,21 +125,21 @@ void Item_Tick_UsaMimi(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Timers_Tick(sub->timers);
+    Timers_Tick(work->timers);
 }
 
 /* Hops at its target, bouncing off walls (SE_ITEM_HIT), and turns into the
  * reaction its collision gives. */
-void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
+void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *work) {
     Vec wallResult;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.SetAnim(USAMIMIANIM_HOP);
         self->HitOnWithShadow();
-        ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
-        sub->groundY = self->position.y - sub->groundY;
-        Timers_Start(sub->timers, 300);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+        work->groundY = self->position.y - work->groundY;
+        Timers_Start(work->timers, 300);
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
@@ -149,29 +149,29 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     int collision = self->CheckCollision();
     switch (collision) {
     case ITEMCOLL_HIT:
-        self->SayHit(sub->driver);
-        self->EndHit(&sub->target, &sub->directHit, collision);
+        self->SayHit(work->driver);
+        self->EndHit(&work->target, &work->directHit, collision);
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
-        self->SayBlocked(sub->driver);
+        self->SayBlocked(work->driver);
         self->HitOff();
         self->SlowAndThrowUp(0.6f, 2.0f);
         SoundMgr_PlaySE_Positional(SE_ITEM_HIT, self->position);
         self->React(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        self->SayDeflected(sub->driver);
-        sub->homing = 0;
+        self->SayDeflected(work->driver);
+        work->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
-        self->FlyFreeFor(&sub->timers[1], 5);
+        self->FlyFreeFor(&work->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(sub->timers[1]);
+    self->BackOnTrackAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOff();
         if (self->hitSource == ITEMHIT_SRC_ITEM) {
@@ -190,12 +190,12 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->React(ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->groundY) == 0) {
+    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOff();
         self->Finish();
         return;
     }
-    if (sub->timers[0] != 0) {
+    if (work->timers[0] != 0) {
         return;
     }
     self->HitOff();
@@ -209,23 +209,23 @@ static void SetForward(Vec *p, float z) {
 
 /* After a kart hit: rides along with that kart for the rebound, then hits
  * it (SE_ITEM_BURST, a puff of smoke) and fades. */
-void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
+void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *work) {
     Vec root;
     Vec head;
 
-    sub->target->GetRootPosition(&root);
+    work->target->GetRootPosition(&root);
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->PrepareHitRebound(&sub->vel, &sub->anchor, &sub->timers[0]);
+        self->PrepareHitRebound(&work->vel, &work->anchor, &work->timers[0]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
-        if (sub->timers[0] == 0) {
-            if (sub->directHit) {
-                self->DispatchHit(0, &self->position, sub->target);
+        if (work->timers[0] == 0) {
+            if (work->directHit) {
+                self->DispatchHit(0, &self->position, work->target);
                 ItemObject *ears = ItemObject_AllocFromPool(Item_UsaMimiEars_Update);
-                ears->common.target = sub->target;
+                ears->common.target = work->target;
             }
-            sub->target->GetJointTranslation(KARTJOINT_HEAD, &head);
+            work->target->GetJointTranslation(KARTJOINT_HEAD, &head);
             for (int i = 0; i < 5; i++) {
                 DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (smoke) {
@@ -234,7 +234,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
                     smoke->Scatter(-60.0f, 0.0f);
                     smoke->work.smoke.grows = 0;
                     smoke->work.smoke.size = SMOKE_SMALL;
-                    smoke->work.driver = sub->target;
+                    smoke->work.driver = work->target;
                     smoke->work.smoke.kind = SMOKE_SIRATAMA;
                     Vec3_Set(&smoke->work.offset, 1.0f, 1.0f, 1.0f);
                     smoke->work.smoke.shade = SMOKE_FULL;
@@ -251,8 +251,8 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     }
-    Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-    Vec3_Add_DestFirst(&self->position, &root, &sub->vel);
+    Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+    Vec3_Add_DestFirst(&self->position, &root, &work->vel);
     self->EaseScale(2.0f);
 }
 
@@ -266,7 +266,7 @@ enum UsaMimiDropStep {
 /* Blocked, hit by an item, against a wall or out of time: drops to the
  * ground, spins there and fades after 10 frames; with no ground under it it
  * fades as it falls. */
-void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
+void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *work) {
     float groundY;
 
     switch (self->step) {
@@ -278,7 +278,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
             if (self->position.y - 3.0f * self->scale < groundY) {
                 self->position.y = groundY + 3.0f * self->scale;
                 self->Stop();
-                sub->timers[0] = 10;
+                work->timers[0] = 10;
                 self->step++;
             }
         } else {
@@ -287,7 +287,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
         break;
     case USAMIMI_DROP_SPIN:
         Angle_TurnBy(self->rotation.y, 20.0f);
-        if (sub->timers[0] == 0) {
+        if (work->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
@@ -312,6 +312,6 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    self->OrbitHitter(&sub->anchor, &sub->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

@@ -13,63 +13,63 @@
 #include "game/ItemObjectAccess.h"
 
 /* Sets the item's launch request (ITEM_LAUNCH_*), which its tick acts on. */
-void ItemObject_SetLaunch(ItemObject *item, int value) {
-    if (item == 0) {
+void ItemObject_SetLaunch(ItemObject *self, int value) {
+    if (self == 0) {
         return;
     }
-    item->common.launch = value;
+    self->common.launch = value;
 }
 
-void ItemObject_SetDirection(ItemObject *item, Vec direction) {
-    if (item != 0) {
-        Vec3_Copy(&item->common.dir, &direction);
+void ItemObject_SetDirection(ItemObject *self, Vec direction) {
+    if (self != 0) {
+        Vec3_Copy(&self->common.dir, &direction);
     }
 }
 
-void ItemObject_WritePositionTo(ItemObject *item, Vec position) {
-    if (item != 0) {
-        Vec3_Copy(&item->position, &position);
+void ItemObject_WritePositionTo(ItemObject *self, Vec position) {
+    if (self != 0) {
+        Vec3_Copy(&self->position, &position);
     }
 }
 
-Vec *ItemObject_GetPositionPtr(ItemObject *item) {
-    if (item != 0) {
-        return &item->position;
+Vec *ItemObject_GetPositionPtr(ItemObject *self) {
+    if (self != 0) {
+        return &self->position;
     }
     return 0;
 }
 
-void ItemObject_SetOwner(ItemObject *item, int ownerSlot, KartDriver *owner) {
-    if (item != 0) {
-        item->common.ownerSlot = ownerSlot;
-        item->common.driver = owner;
+void ItemObject_SetOwner(ItemObject *self, int ownerSlot, KartDriver *owner) {
+    if (self != 0) {
+        self->common.ownerSlot = ownerSlot;
+        self->common.driver = owner;
     }
 }
 
-void ItemObject_SetHomingTarget(ItemObject *item, KartDriver *target) {
-    if (item != 0) {
-        item->common.homing = target;
+void ItemObject_SetHomingTarget(ItemObject *self, KartDriver *target) {
+    if (self != 0) {
+        self->common.homing = target;
     }
 }
 
-void ItemObject_SetWorkByte(ItemObject *item, int index, unsigned char value) {
-    if (item == 0) {
+void ItemObject_SetWorkByte(ItemObject *self, int index, unsigned char value) {
+    if (self == 0) {
         return;
     }
     if (index < 0 || index > 3) {
         return;
     }
-    item->work[index] = value;
+    self->work[index] = value;
 }
 
-unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
-    if (item == 0) {
+unsigned char ItemObject_GetWorkByte(ItemObject *self, int index) {
+    if (self == 0) {
         return 0;
     }
     if (index < 0 || index > 3) {
         return 0;
     }
-    return item->work[index];
+    return self->work[index];
 }
 
 /* Takes a race slot for the item (RACESLOT_ID_TERESA for the Boo,

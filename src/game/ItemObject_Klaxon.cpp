@@ -63,7 +63,7 @@ inline void ScaleKey::Eval(float x, float *out) {
  * SE_KLAXON, and plays the horn's blow animation, its two bell joints scaled
  * from the key table. */
 void Item_Tick_Klaxon(ItemObject *self) {
-    HornWork *w = (HornWork *)self->work;
+    HornWork *work = (HornWork *)self->work;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -76,7 +76,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
         break;
     }
 
-    switch (w->launch) {
+    switch (work->launch) {
     case ITEM_LAUNCH_NONE:
         self->FadeIn(0.1f);
         break;
@@ -94,7 +94,7 @@ void Item_Tick_Klaxon(ItemObject *self) {
     Vec offset = { 0.0f, 0.0f, 0.0f };
     Vec rotation = { DEG_TO_RAD(180.0f), DEG_TO_RAD(180.0f), 0.0f };
     self->HoldInHandEuler(offset, rotation, ITEMHOLD_AS_IS, 1.3f);
-    if (w->blast != 0) {
+    if (work->blast != 0) {
         ItemObject hit;
         Vec pos;
         Vec3_Copy(&pos, &self->position);
@@ -102,18 +102,18 @@ void Item_Tick_Klaxon(ItemObject *self) {
         memset(&hit, 0, sizeof(ItemObject));
         hit.kind = ITEM_KLAXON;
         hit.sprite.modelIndex = ITEMMODEL_NONE_9B;
-        ((HornWork *)hit.work)->driver = w->driver;
+        ((HornWork *)hit.work)->driver = work->driver;
         Vec3_Copy(&hit.position, &pos);
         hit.scale = 200.0f;
-        hit.PropagateHitToDriversInRadius(w->driver);
+        hit.PropagateHitToDriversInRadius(work->driver);
         DrawEffect *wave = DrawEffect_SpawnDirect(Effect_KlaxonWave_Update);
         if (wave != 0) {
             Vec3_Copy(&wave->pos, &pos);
-            wave->work.driver = w->driver;
+            wave->work.driver = work->driver;
             Effect_KlaxonWave_Update(wave);
         }
         SoundMgr_PlaySE_Positional(SE_KLAXON, self->position);
-        w->blast = 0;
+        work->blast = 0;
     }
     if (self->sprite.anim == KLAXONANIM_HONK && self->sprite.state == SPRITE_ANIM_DONE) {
         self->StartSpriteAnim(KLAXONANIM_IDLE);
@@ -130,5 +130,5 @@ void Item_Tick_Klaxon(ItemObject *self) {
         self->sprite.SetJointScaleByName("horn_chn5_joint", scale[0][0], scale[0][1], scale[0][2]);
         self->sprite.SetJointScaleByName("horn_chn6_joint", scale[1][0], scale[1][1], scale[1][2]);
     }
-    self->HideInFirstPerson(w->driver);
+    self->HideInFirstPerson(work->driver);
 }

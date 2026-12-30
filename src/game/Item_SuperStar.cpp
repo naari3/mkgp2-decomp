@@ -40,26 +40,26 @@ SparkOffsets g_superStarHandOffsets = {
 };
 
 /* Defined below. */
-void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *work);
 
 /* In the hand until used (then it circles the kart, kept at its offset) or
  * discarded. */
-static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets) {
+static void HeldTick(ItemObject *self, ItemWorkCommon *work, SparkOffsets *offsets) {
     self->HoldInHand(offsets->hand, offsets->handRot, ITEMHOLD_FADE_IN, g_superStarHandScale);
-    switch (sub->launch) {
+    switch (work->launch) {
     case ITEM_LAUNCH_RELEASE:
-        sub->launch = 0;
+        work->launch = 0;
         self->sprite.SetMatrixSourceEnabled(0);
         self->sprite.alpha = 1.0f;
-        if (sub->driver) {
+        if (work->driver) {
             float m[4][4];
-            sub->driver->GetRootMatrix44(m, m);
-            Mtx44_TransformVec3(&sub->anchor, m, self->position);
+            work->driver->GetRootMatrix44(m, m);
+            Mtx44_TransformVec3(&work->anchor, m, self->position);
         }
         self->SetState(ITEM_STATE_REACT);
         break;
     case ITEM_LAUNCH_DISCARD:
-        sub->launch = 0;
+        work->launch = 0;
         self->SetState(ITEM_STATE_DONE);
         break;
     }
@@ -69,39 +69,39 @@ static void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offset
  * spray on it. */
 void Item_Tick_SuperStar(ItemObject *self) {
     SparkOffsets *offsets = &g_superStarHandOffsets;
-    ItemWorkCommon *sub = &self->common;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(g_superStarModelIndex);
         self->sprite.alpha = 0.0f;
-        sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
+        work->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         self->sprite.SetMatrixSourceEnabled(1);
         self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        HeldTick(self, sub, offsets);
+        HeldTick(self, work, offsets);
         break;
     case ITEM_STATE_REACT:
-        Item_SuperStar_OrbitKart(self, sub);
+        Item_SuperStar_OrbitKart(self, work);
         break;
     case ITEM_STATE_DONE:
-        DrawEffect_FinishAndClear(&sub->fx);
+        DrawEffect_FinishAndClear(&work->fx);
         self->FreeToPool();
         return;
     }
-    self->HideInFirstPerson(sub->driver);
+    self->HideInFirstPerson(work->driver);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    if (sub->fx) {
+    if (work->fx) {
         Vec pos;
         Vec3_Add_DestFirst(&pos, &self->position, &offsets->spark);
         if (self->sprite.animated) {
-            sub->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale,
+            work->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale,
                                             self->sprite.alpha);
         } else {
-            sub->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale, 0.0f);
+            work->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale, 0.0f);
         }
     }
-    Timers_Tick(sub->timers);
+    Timers_Tick(work->timers);
 }
 
 /* The steps of the used super star (0 is ITEM_STEP_SETUP). */
@@ -117,26 +117,26 @@ enum SuperStarStep {
  * easing to g_superStarOrbitScale. The fade test of the rise compares
  * g_superStarFadeHeight with phase, which the spin left at 0.
  * ITEM_LAUNCH_DISCARD removes it at once. */
-void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
+void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        sub->height = 0.0f;
-        sub->phase = 0.0f;
-        sub->timers[0] = 0;
+        work->height = 0.0f;
+        work->phase = 0.0f;
+        work->timers[0] = 0;
         self->step++;
     case SUPERSTAR_SPIN:
-        sub->phase += DEG_TO_RAD(40.0f);
-        if (DEG_TO_RAD(730.0f) < sub->phase) {
-            sub->phase = 0.0f;
-            sub->speed = 0.0f;
+        work->phase += DEG_TO_RAD(40.0f);
+        if (DEG_TO_RAD(730.0f) < work->phase) {
+            work->phase = 0.0f;
+            work->speed = 0.0f;
             self->step++;
         }
         break;
     case SUPERSTAR_RISE:
-        sub->speed += g_superStarRiseAccel;
-        sub->height += sub->speed;
-        if (g_superStarFadeHeight < sub->phase) {
+        work->speed += g_superStarRiseAccel;
+        work->height += work->speed;
+        if (g_superStarFadeHeight < work->phase) {
             if (self->FadeStep(0.1f)) {
                 self->Finish();
                 return;
@@ -144,22 +144,22 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     }
-    if (sub->timers[0] == 0) {
+    if (work->timers[0] == 0) {
         DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (spark) {
             Vec3_Copy(&spark->pos, &self->position);
-            spark->work.driver = sub->driver;
+            spark->work.driver = work->driver;
         }
-        sub->timers[0] = 5;
+        work->timers[0] = 5;
     }
     self->EaseScale(g_superStarOrbitScale);
-    if (sub->driver) {
+    if (work->driver) {
         float m[4][4];
         Vec place;
-        Vec3_Copy(&place, &sub->anchor);
-        place.y += sub->height;
-        sub->driver->GetRootMatrix44(m);
+        Vec3_Copy(&place, &work->anchor);
+        place.y += work->height;
+        work->driver->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, place);
-        self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m) + sub->phase);
+        self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m) + work->phase);
     }
 }

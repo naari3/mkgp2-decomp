@@ -711,7 +711,7 @@ static inline void MoveRootTo(float m[4][4], float root[4][4], Vec & from, Vec &
  * animation comes round); dst gets its "gabyou_motion_EX_center_joint"
  * matrix, where the held item sits. Without an item, dst is the raised,
  * scaled joint transform itself. */
-void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
+void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *self, KartDriver *kart)
 {
     float m[4][4];
     float root[4][4];
@@ -730,7 +730,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     if (kart != 0) {
         scale = kart->GetHeldItemScale();
     }
-    if (item == 0) {
+    if (self == 0) {
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(scale, m, m);
         Matrix4_PreMultiplyRotY(rot.y, m, m);
@@ -738,24 +738,24 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         Matrix4_Copy(dst, m);
         return;
     }
-    item->scale = scale;
-    pos.y += -1.5f * item->scale;
-    Vec3_Copy(&item->position, &pos);
-    Vec3_Copy(&item->rotation, &rot);
+    self->scale = scale;
+    pos.y += -1.5f * self->scale;
+    Vec3_Copy(&self->position, &pos);
+    Vec3_Copy(&self->rotation, &rot);
     kart->GetRootMatrix44(root);
     Vec rootPos;
     Mtx44_GetTranslation_ColMajor(&rootPos, root);
     Vec handPos;
     kart->GetJointTranslation(KARTJOINT_HAND, &handPos);
     MoveRootTo(mtx, root, rootPos, handPos);
-    Matrix4_FromScale(sm, item->scale);
+    Matrix4_FromScale(sm, self->scale);
     Matrix4_PreMultiplyTranslation(0.0f, kart->GetVfxBindHeightOffset(), 0.0f, sm, sm);
     Matrix4_Multiply(mtx, sm, mtx);
-    item->sprite.SetMatrix(mtx);
+    self->sprite.SetMatrix(mtx);
     if (kart != 0) {
         float frame = kart->animFrame;
         float a = 78.0f * (frame / 60.0f);
-        float x = item->sprite.frame;
+        float x = self->sprite.frame;
         float b = a;
         float t = x;
         if (39.0f < a) {
@@ -766,21 +766,21 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         }
         if (Math_FAbs(10.0f - t) < 78.0f * (1.0f / 60.0f)) {
             if (Math_FAbs(b - (78.0f * (1.0f / 60.0f) + t)) < 78.0f * (1.0f / 60.0f)) {
-                item->sprite.SetAnim(item->sprite.anim, a);
-                item->sprite.SetSpeed(0.0f);
+                self->sprite.SetAnim(self->sprite.anim, a);
+                self->sprite.SetSpeed(0.0f);
             } else {
-                item->sprite.SetAnim(item->sprite.anim, 10.0f);
-                item->sprite.SetSpeed(0.0f);
+                self->sprite.SetAnim(self->sprite.anim, 10.0f);
+                self->sprite.SetSpeed(0.0f);
             }
         } else {
-            item->sprite.SetSpeed(78.0f * (1.0f / 60.0f));
+            self->sprite.SetSpeed(78.0f * (1.0f / 60.0f));
         }
-        item->common.frame = frame;
+        self->common.frame = frame;
     }
-    item->sprite.animated = 1;
-    item->sprite.TickAnim();
-    item->sprite.animated = 0;
-    JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_joint");
+    self->sprite.animated = 1;
+    self->sprite.TickAnim();
+    self->sprite.animated = 0;
+    JointByName_GetMatrix4x4Transposed(dst, &self->sprite, "gabyou_motion_EX_center_joint");
 }
 
 /* Tilts vel by pitch about its own heading (returned in *yaw). */
@@ -1120,32 +1120,32 @@ void ItemObject::DecrementCategoryBudget() {
 /* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)):
  * scaled by scale and the character's hand scale, raised by height (scaled)
  * plus the character's hand height, turned by yaw. mode is an ItemHoldMode. */
-void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
+void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int mode)
 {
-    if (item) {
+    if (self) {
         float root[4][4];
         float local[4][4];
         float adjust[4][4];
         switch (mode) {
         case ITEMHOLD_AS_IS: break;
         case ITEMHOLD_FADE_IN:
-            item->FadeIn(0.1f);
+            self->FadeIn(0.1f);
             break;
         }
-        float factor = item->common.driver->GetHeldItemScale();
-        item->scale = scale * factor;
-        item->common.driver->GetRootMatrix44(root);
+        float factor = self->common.driver->GetHeldItemScale();
+        self->scale = scale * factor;
+        self->common.driver->GetRootMatrix44(root);
         Vec rootPos;
         Mtx44_GetTranslation_ColMajor(&rootPos, root);
         Vec handPos;
-        item->common.driver->GetJointTranslation(KARTJOINT_HAND, &handPos);
+        self->common.driver->GetJointTranslation(KARTJOINT_HAND, &handPos);
         MoveRootTo(local, root, rootPos, handPos);
         Matrix4_Identity(adjust);
-        float offset = item->common.driver->GetVfxBindHeightOffset();
-        Matrix4_PreMultiplyTranslation(0.0f, height * item->scale + offset, 0.0f, adjust, adjust);
+        float offset = self->common.driver->GetVfxBindHeightOffset();
+        Matrix4_PreMultiplyTranslation(0.0f, height * self->scale + offset, 0.0f, adjust, adjust);
         Matrix4_PreMultiplyRotY(yaw, adjust, adjust);
         Matrix4_Multiply(local, adjust, local);
-        item->PlaceScaled(local, adjust);
+        self->PlaceScaled(local, adjust);
     }
 }
 
@@ -1390,25 +1390,25 @@ int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
  * the horizontal part by horizontalScale, sets the vertical one to
  * verticalVelocity, and turns it back by what its heading is more than 60
  * degrees off the normal's reverse yaw. */
-void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect)
+void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *self, Vec normal, unsigned int sound, signed char effect)
 {
-    if (item == 0) {
+    if (self == 0) {
         return;
     }
-    SoundMgr_PlaySE_Positional(sound, item->position);
-    DrawEffect_WallHitFlash_Spawn(item->position, item->velocity, effect,
+    SoundMgr_PlaySE_Positional(sound, self->position);
+    DrawEffect_WallHitFlash_Spawn(self->position, self->velocity, effect,
         normal);
-    Vec3_ReflectKeepLength(&item->velocity, item->velocity, normal);
-    item->Bounce(verticalVelocity, horizontalScale);
+    Vec3_ReflectKeepLength(&self->velocity, self->velocity, normal);
+    self->Bounce(verticalVelocity, horizontalScale);
     float wallYaw = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&normal));
-    float yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
+    float yawDifference = Angle_Wrap(Vec3_ToYaw(&self->velocity) - wallYaw);
     if (DEG_TO_RAD(60.0f) < Math_FAbs(yawDifference)) {
         if (0.0f < yawDifference) {
             Angle_TurnBackBy(yawDifference, 60.0f);
         } else {
             Angle_TurnBy(yawDifference, 60.0f);
         }
-        Vec2_RotateY(&item->velocity, &item->velocity, -yawDifference);
+        Vec2_RotateY(&self->velocity, &self->velocity, -yawDifference);
     }
 }
 
@@ -1416,30 +1416,30 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
  * speed, at the point *height above the ground under its next position,
  * with *height easing towards targetHeight by heightStep a frame. 0 (the
  * velocity unchanged) in a warp zone or with no ground ahead. */
-int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height)
+int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *self, float *height)
 {
     Vec nextPosition;
     float groundY;
-    if (item == 0) {
+    if (self == 0) {
         return 0;
     }
     WarpDashMgr *manager = WarpDashMgr_GetInstance(0);
-    if (manager->FindWarpZone(item->position.x, item->position.y,
-        item->position.z) != -1) {
+    if (manager->FindWarpZone(self->position.x, self->position.y,
+        self->position.z) != -1) {
         return 0;
     }
-    if (manager->FindDashZone(item->position.x, item->position.y,
-        item->position.z) != -1) {
+    if (manager->FindDashZone(self->position.x, self->position.y,
+        self->position.z) != -1) {
         return 0;
     }
-    Vec3_Add_DestFirst(&nextPosition, &item->position, &item->velocity);
+    Vec3_Add_DestFirst(&nextPosition, &self->position, &self->velocity);
     if (ItemObject_GetGroundTypeAt(nextPosition, &groundY) != 0) {
         Float_StepTo(height, targetHeight, heightStep);
         nextPosition.y = groundY + *height;
-        Vec3_Subtract_DestFirst(&nextPosition, &nextPosition, &item->position);
-        float speed = Vec3_Magnitude(&item->velocity);
+        Vec3_Subtract_DestFirst(&nextPosition, &nextPosition, &self->position);
+        float speed = Vec3_Magnitude(&self->velocity);
         float inverseLength = 1.0f / Vec3_Magnitude(&nextPosition);
-        Vec3_Scale(inverseLength * speed, &item->velocity, &nextPosition);
+        Vec3_Scale(inverseLength * speed, &self->velocity, &nextPosition);
         return 1;
     }
     return 0;
@@ -1554,10 +1554,10 @@ int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float 
  * way, shrinks from tetherScale and spins by spinX / spinY. At the end the
  * kart is given the item (its hit alias) and the result is 1, as it is with
  * no item. */
-int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, ItemObject *item, float *progress)
+int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, ItemObject *self, float *progress)
 {
     Vec jointPosition;
-    if (item == 0) {
+    if (self == 0) {
         return 1;
     }
     if (*progress == 1.0f) {
@@ -1566,16 +1566,16 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
     *progress += 0.02f;
     if (1.0f < *progress) {
         *progress = 1.0f;
-        item->scale = 0.0f;
-        item->common.target->GrantItemIfBounded(ItemAlias_HitRemapLookup(item->kind), 0);
+        self->scale = 0.0f;
+        self->common.target->GrantItemIfBounded(ItemAlias_HitRemapLookup(self->kind), 0);
         return 1;
     }
-    KartDriver_GetJoint13_WorldPos(&jointPosition, item->common.target);
-    Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
-    Vec3_Scale(*progress, &item->velocity, &item->velocity);
-    item->scale = tetherScale * (1.0f - *progress);
-    Angle_Turn(item->rotation.x, spinX);
-    Angle_Turn(item->rotation.y, spinY);
+    KartDriver_GetJoint13_WorldPos(&jointPosition, self->common.target);
+    Vec3_Subtract_DestFirst(&self->velocity, &jointPosition, &self->position);
+    Vec3_Scale(*progress, &self->velocity, &self->velocity);
+    self->scale = tetherScale * (1.0f - *progress);
+    Angle_Turn(self->rotation.x, spinX);
+    Angle_Turn(self->rotation.y, spinY);
     return 0;
 }
 /* The item hit its target kart and rebounds: steps it back two frames, stops

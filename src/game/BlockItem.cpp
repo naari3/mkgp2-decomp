@@ -34,96 +34,96 @@
 
 /* This unit's .rodata, 0x8032F598..0x8032F994. */
 
-static void TetherToKart(ItemObject *item, ItemWorkCommon *context);
-static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode);
-void Item_Block_Active(ItemObject *item, ItemWorkCommon *context);
-static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
+static void TetherToKart(ItemObject *self, ItemWorkCommon *work);
+static void TickExpiry(ItemObject *self, ItemWorkCommon *work, int reactMode);
+void Item_Block_Active(ItemObject *self, ItemWorkCommon *work);
+static void BlockItem_Shatter(ItemObject *self, ItemWorkCommon *work);
 
 /* The block's tick: held and thrown, then its reaction (shatter on a kart
  * or item, else fade). */
-void Item_Tick_Block(ItemObject *item) {
-    ItemWorkCommon *context = &item->common;
-    switch (item->state) {
+void Item_Tick_Block(ItemObject *self) {
+    ItemWorkCommon *work = &self->common;
+    switch (self->state) {
     case ITEM_STATE_SPAWN:
-        context->active = 1;
-        if (item->kind == ITEM_BLOCK_L) {
-            item->sprite.Init(ITEMMODEL_IT_L_03_L_BLOCK);
+        work->active = 1;
+        if (self->kind == ITEM_BLOCK_L) {
+            self->sprite.Init(ITEMMODEL_IT_L_03_L_BLOCK);
         } else {
-            item->sprite.Init(ITEMMODEL_IT_L_03_M_BLOCK);
+            self->sprite.Init(ITEMMODEL_IT_L_03_M_BLOCK);
         }
-        item->sprite.SetMatrixSourceEnabled(1);
-        context->matrixEnabled = 1;
-        if (item->kind == ITEM_BLOCK_L) {
-            item->sprite.ShowJoint("item2_l_block_joint");
-            item->sprite.HideJoint("item2_hahen_joint");
+        self->sprite.SetMatrixSourceEnabled(1);
+        work->matrixEnabled = 1;
+        if (self->kind == ITEM_BLOCK_L) {
+            self->sprite.ShowJoint("item2_l_block_joint");
+            self->sprite.HideJoint("item2_hahen_joint");
         } else {
-            item->sprite.ShowJoint("item_m_block_joint");
-            item->sprite.HideJoint("item_hahen_joint");
+            self->sprite.ShowJoint("item_m_block_joint");
+            self->sprite.HideJoint("item_hahen_joint");
         }
-        item->StartActiveWithPriority(ITEMPRI_HEAVY);
+        self->StartActiveWithPriority(ITEMPRI_HEAVY);
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        Item_Block_Active(item, context);
+        Item_Block_Active(self, work);
         break;
     case ITEM_STATE_REACT:
-        switch ((signed char)item->mode) {
+        switch ((signed char)self->mode) {
         case ITEM_REACT_HIT_KART:
-            BlockItem_Shatter(item, context);
+            BlockItem_Shatter(self, work);
             break;
         case ITEM_REACT_TETHER:
-            TetherToKart(item, context);
+            TetherToKart(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            BlockItem_Shatter(item, context);
+            BlockItem_Shatter(self, work);
             break;
         case ITEM_REACT_FELL:
-            TickExpiry(item, context, item->mode);
+            TickExpiry(self, work, self->mode);
             break;
         case ITEM_REACT_TIMEOUT:
-            TickExpiry(item, context, item->mode);
+            TickExpiry(self, work, self->mode);
             break;
         }
         break;
     case ITEM_STATE_DONE:
-        item->Dispose();
+        self->Dispose();
         return;
     }
-    item->Move();
-    if (context->matrixEnabled != 0) {
+    self->Move();
+    if (work->matrixEnabled != 0) {
         float matrix[4][4];
-        Matrix4_FromScale(matrix, item->scale);
-        Matrix4_RotateZXY(matrix, item->rotation);
-        Mtx44_Translate(matrix, matrix, item->position);
-        item->sprite.SetMatrix(matrix);
+        Matrix4_FromScale(matrix, self->scale);
+        Matrix4_RotateZXY(matrix, self->rotation);
+        Mtx44_Translate(matrix, matrix, self->position);
+        self->sprite.SetMatrix(matrix);
     }
-    Timers_Tick(context->timers);
+    Timers_Tick(work->timers);
 }
 
-static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
-    Item_ShellPile_Spawn(item, context);
-    SoundMgr_PlaySE_Positional(SE_BLOCK_SHATTER, item->position);
-    item->Finish();
+static void BlockItem_Shatter(ItemObject *self, ItemWorkCommon *work) {
+    Item_ShellPile_Spawn(self, work);
+    SoundMgr_PlaySE_Positional(SE_BLOCK_SHATTER, self->position);
+    self->Finish();
 }
 
 /* In the hand, until it is thrown or taken away. */
-static inline void TickHeld(ItemObject *item, ItemWorkCommon *context) {
-    switch (item->subStep) {
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
+    switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        context->launched = 0;
-        item->BeginFadeIn();
-        ++item->subStep;
+        work->launched = 0;
+        self->BeginFadeIn();
+        ++self->subStep;
     case ITEM_STEP_RUN:
-        item->HoldOnHandJoint(context->driver, 0.0f, DEG_TO_RAD(-15.0f), 1.0f);
-        switch (context->launch) {
+        self->HoldOnHandJoint(work->driver, 0.0f, DEG_TO_RAD(-15.0f), 1.0f);
+        switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            item->sprite.animated = 1;
-            context->launch = 0;
-            context->launched = 1;
-            Item_InitLaunchFromKart(1.0f, 0.0f, item, 0);
-            item->NextStep();
+            self->sprite.animated = 1;
+            work->launch = 0;
+            work->launched = 1;
+            Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+            self->NextStep();
             break;
         case ITEM_LAUNCH_DISCARD:
-            item->Discard(&context->launch);
+            self->Discard(&work->launch);
             break;
         }
         break;
@@ -132,144 +132,144 @@ static inline void TickHeld(ItemObject *item, ItemWorkCommon *context) {
 
 /* In the hand until thrown or discarded; then it homes and reacts to karts,
  * items, walls and falls, until the item-hit registry drops it. */
-void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
+void Item_Block_Active(ItemObject *self, ItemWorkCommon *work) {
     Vec jointPosition;
     Vec wallNormal;
     int landed;
     float groundHeight;
-    switch (item->step) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
-        item->NextStep();
+        self->NextStep();
         /* Initialization continues through the holding state. */
     case ITEM_STEP_HELD:
-        TickHeld(item, context);
+        TickHeld(self, work);
         break;
     case ITEM_STEP_THROWN:
-        switch (item->subStep) {
+        switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            item->HitOnWithShadow();
-            Timers_Start(context->timers, 900);
-            ++item->subStep;
-            item->AddHitEntry();
+            self->HitOnWithShadow();
+            Timers_Start(work->timers, 900);
+            ++self->subStep;
+            self->AddHitEntry();
         case ITEM_TOSS_FLY:
-            item->HomingScanAndSteer(&item->rotation.y, 1);
+            self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
         case ITEM_TOSS_LANDED:
             break;
         }
-        if (item->kind == ITEM_BLOCK_L) {
-            JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item2_l_center_joint");
+        if (self->kind == ITEM_BLOCK_L) {
+            JointByName_GetWorldPosition(&jointPosition, &self->sprite, "item2_l_center_joint");
         } else {
-            JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item_m_center_joint");
+            JointByName_GetWorldPosition(&jointPosition, &self->sprite, "item_m_center_joint");
         }
-        item->velocity.y += -0.1f;
-        item->EaseScale(3.0f);
-        int collision = item->CheckCollision();
+        self->velocity.y += -0.1f;
+        self->EaseScale(3.0f);
+        int collision = self->CheckCollision();
         switch (collision) {
         case ITEMCOLL_HIT: {
-            item->SayHit(context->driver);
+            self->SayHit(work->driver);
         }
         case ITEMCOLL_BLOCKED:
-            item->SayIfBlocked(context, collision);
+            self->SayIfBlocked(work, collision);
         case ITEMCOLL_DEFLECTED:
             if (collision == ITEMCOLL_DEFLECTED) {
-                item->SayDeflected(context->driver);
+                self->SayDeflected(work->driver);
             }
-            if (item->subStep == ITEM_TOSS_FLY && collision == ITEMCOLL_DEFLECTED) {
-                context->counter = 0;
-                Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item),
-                                                item->position, item->velocity);
-                item->FlyFreeFor(&context->timers[1], 5);
+            if (self->subStep == ITEM_TOSS_FLY && collision == ITEMCOLL_DEFLECTED) {
+                work->counter = 0;
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                                self->position, self->velocity);
+                self->FlyFreeFor(&work->timers[1], 5);
                 break;
             } else {
-                item->StrikeAndEnd(collision, &context->target);
-                item->React(ITEM_REACT_HIT_KART);
+                self->StrikeAndEnd(collision, &work->target);
+                self->React(ITEM_REACT_HIT_KART);
                 return;
             }
         case ITEMCOLL_HELD:
-            item->TetherToKart(context);
+            self->TetherToKart(work);
             return;
         case ITEMCOLL_NO_HIT:
-            ItemTracker_SetTrackPhase(item, 1);
+            ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        item->BackOnTrackAfter(context->timers[1]);
-        if (item->hitState == ITEMHIT_HIT) {
-            item->HitOff();
-            item->KnockUp(0.2f);
-            item->React(ITEM_REACT_ITEM_HIT);
+        self->BackOnTrackAfter(work->timers[1]);
+        if (self->hitState == ITEMHIT_HIT) {
+            self->HitOff();
+            self->KnockUp(0.2f);
+            self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (item->CheckWallCollision(&wallNormal)) {
-            Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, SE_ITEM_LAND, HITFX_LARGE);
+        if (self->CheckWallCollision(&wallNormal)) {
+            Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, SE_ITEM_LAND, HITFX_LARGE);
         }
-        if (item->AdvanceFallingDrop(0.0f, &landed, &groundHeight)) {
+        if (self->AdvanceFallingDrop(0.0f, &landed, &groundHeight)) {
             if (landed) {
-                if (item->subStep == ITEM_TOSS_FLY) {
-                    DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, HITFX_LARGE);
-                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, item->position);
-                    item->subStep = ITEM_TOSS_LANDED;
+                if (self->subStep == ITEM_TOSS_FLY) {
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
+                    SoundMgr_PlaySE_Positional(SE_ITEM_LAND, self->position);
+                    self->subStep = ITEM_TOSS_LANDED;
                 }
-                item->Stop();
-                float groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
-                item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, groundPitch, DEG_TO_RAD(5.0f));
-                float lateralPitch = Item_ProbeLateralGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
-                item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, DEG_TO_RAD(5.0f));
+                self->Stop();
+                float groundPitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+                self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, groundPitch, DEG_TO_RAD(5.0f));
+                float lateralPitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+                self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, lateralPitch, DEG_TO_RAD(5.0f));
             }
         } else {
-            item->HitOffAndReact(ITEM_REACT_FELL);
+            self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        if (item->RemoveHitEntry(context->timers[0])) {
-            item->HitOff();
-            item->Dispose();
+        if (self->RemoveHitEntry(work->timers[0])) {
+            self->HitOff();
+            self->Dispose();
         }
         break;
     }
 }
 
-static bool DecayLifetime(ItemObject *item, float decay)
+static bool DecayLifetime(ItemObject *self, float decay)
 {
-    item->sprite.alpha -= decay;
-    if (item->sprite.alpha < 0.0f)
+    self->sprite.alpha -= decay;
+    if (self->sprite.alpha < 0.0f)
         return true;
     return false;
 }
 
-static void ApplyGravityAndTurn(ItemObject *item, float turn) {
-    item->velocity.y += -0.1f;
-    item->rotation.x = Angle_Wrap(turn + item->rotation.x);
+static void ApplyGravityAndTurn(ItemObject *self, float turn) {
+    self->velocity.y += -0.1f;
+    self->rotation.x = Angle_Wrap(turn + self->rotation.x);
 }
 
 /* Fades out (after 10 frames unless it timed out) at three times its size,
  * tumbling down when it fell off the course. */
-static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode) {
-    switch (item->step) {
+static void TickExpiry(ItemObject *self, ItemWorkCommon *work, int reactMode) {
+    switch (self->step) {
     case ITEM_STEP_SETUP:
         if (reactMode != ITEM_REACT_TIMEOUT) {
-            context->timers[0] = 10;
+            work->timers[0] = 10;
         } else {
-            context->timers[0] = 0;
+            work->timers[0] = 0;
         }
-        ++item->step;
+        ++self->step;
         break;
     case ITEM_STEP_RUN:
         break;
     }
-    if (context->timers[0] == 0) {
-        if (DecayLifetime(item, 0.05f)) {
-            item->Finish();
+    if (work->timers[0] == 0) {
+        if (DecayLifetime(self, 0.05f)) {
+            self->Finish();
             return;
         }
     }
-    item->EaseScale(3.0f);
-    if (item->mode == ITEM_REACT_FELL) {
-        ApplyGravityAndTurn(item, DEG_TO_RAD(5.0f));
+    self->EaseScale(3.0f);
+    if (self->mode == ITEM_REACT_FELL) {
+        ApplyGravityAndTurn(self, DEG_TO_RAD(5.0f));
     }
 }
 
 /* Plain static helpers of Item_Tick_Block, inlined there: defined here,
  * in front of Item_Block_Active, their constants open the unit's pool. */
-static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
-    item->ReturnToOwner(&context->tether, &context->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+static void TetherToKart(ItemObject *self, ItemWorkCommon *work) {
+    self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }

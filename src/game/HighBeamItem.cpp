@@ -221,7 +221,7 @@ static inline void SetGlow(DrawEffect *effect, ItemObject *self, float dist, flo
  * the reach short, and two ground shockwave rings, each tilted to the ground
  * and faded with the distance. */
 void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
-    BombWork *w = (BombWork *)self->work;
+    BombWork *work = (BombWork *)self->work;
     float m[4][4];
     Vec center;
     Vec hit;
@@ -242,19 +242,19 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->scale = 10.0f * (1.5f * ((BombWork *)self->work)->driver->GetItemSizeFactor());
-    self->PropagateHitToDriversInRadius(w->driver);
+    self->PropagateHitToDriversInRadius(work->driver);
     Vec3_Set(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->scale = 15.0f * HighBeam_Scale(self);
-    self->PropagateHitToDriversInRadius(w->driver);
+    self->PropagateHitToDriversInRadius(work->driver);
 
-    DrawEffect *beam = w->fx[0];
+    DrawEffect *beam = work->fx[0];
     if (beam != 0) {
         Mtx_Copy(beam->slot.mtx, mtx);
         Mtx44_GetTranslation_RowMajor(&beam->pos, beam->slot.mtx);
         beam->scale = HighBeam_Scale(self);
         beam->slot.visible = 1;
-        beam->HideInFirstPerson(w->driver);
+        beam->HideInFirstPerson(work->driver);
         beam->slot.TickAnim(1);
     }
 
@@ -273,7 +273,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         reach = Vec3_HorizontalDistance(&center, &hit);
     }
 
-    beam = w->fx[1];
+    beam = work->fx[1];
     if (beam != 0) {
         if (blocked) {
             float splashMtx[4][4];
@@ -301,7 +301,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         }
     }
 
-    beam = w->fx[2];
+    beam = work->fx[2];
     if (beam != 0) {
         float groundY;
         if (ItemObject_GetGroundTypeAt(hit, &groundY)) {
@@ -338,7 +338,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         }
     }
 
-    beam = w->fx[3];
+    beam = work->fx[3];
     if (beam != 0) {
         float ring2Reach = reach - 5.0f;
         if (0.0f < ring2Reach) {

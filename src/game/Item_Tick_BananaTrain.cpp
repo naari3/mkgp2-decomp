@@ -33,13 +33,13 @@ char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_
  * scatter. */
 
 /* Defined below. */
-void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub);
-void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub);
+void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work);
+void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *work);
 
 /* The banana train's tick: spawns its three cars (ITEM_BANANA_TRAIN_CAR,
  * linked to it as parent), held, then trailing; frees the cars at the end. */
 void Item_Tick_BananaTrain(ItemObject *self) {
-    GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
+    GabyouTripleWork *work = (GabyouTripleWork *)self->work;
     int i;
 
     switch (self->state) {
@@ -50,15 +50,15 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         self->sprite.flags = SPRITE_OWN_ANIM;
         self->sprite.animated = 0;
         for (i = 0; i < TRIPLE_ITEMS; i++) {
-            sub->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR);
-            if (sub->items[i] != 0) {
-                sub->items[i]->common.ownerSlot = sub->ownerSlot;
-                sub->items[i]->common.driver = sub->driver;
-                sub->items[i]->parent = self;
-                sub->items[i]->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
-                sub->items[i]->sprite.flags = SPRITE_OWN_ANIM;
-                sub->items[i]->hitPriority = ITEMPRI_MEDIUM;
-                sub->items[i]->hitState = ITEMHIT_OFF;
+            work->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR);
+            if (work->items[i] != 0) {
+                work->items[i]->common.ownerSlot = work->ownerSlot;
+                work->items[i]->common.driver = work->driver;
+                work->items[i]->parent = self;
+                work->items[i]->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
+                work->items[i]->sprite.flags = SPRITE_OWN_ANIM;
+                work->items[i]->hitPriority = ITEMPRI_MEDIUM;
+                work->items[i]->hitState = ITEMHIT_OFF;
             }
         }
         self->SetState(ITEM_STATE_ACTIVE);
@@ -66,10 +66,10 @@ void Item_Tick_BananaTrain(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
-            Item_BananaTrain_Held(self, sub);
+            Item_BananaTrain_Held(self, work);
             break;
         case ITEM_STEP_RUN:
-            Item_BananaTrain_Trail(self, sub);
+            Item_BananaTrain_Trail(self, work);
             break;
         }
         break;
@@ -77,26 +77,26 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         for (i = 0; i < TRIPLE_ITEMS; i++) {
-            if (sub->items[i] != 0) {
-                sub->items[i]->FreeToPool();
+            if (work->items[i] != 0) {
+                work->items[i]->FreeToPool();
             }
-            sub->items[i] = 0;
+            work->items[i] = 0;
         }
         self->FreeToPool();
         return;
     }
 
     for (i = 0; i < TRIPLE_ITEMS; i++) {
-        if (sub->items[i] != 0) {
-            sub->items[i]->sprite.TickAnim();
+        if (work->items[i] != 0) {
+            work->items[i]->sprite.TickAnim();
         }
     }
-    Timers_Tick(sub->timers);
+    Timers_Tick(work->timers);
 }
 
 /* In the hand: each car rides its sway joint of the train model (only the
  * first shows the head); on release the cars go free. */
-void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
+void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *work) {
     Mtx44 m;
     int i;
 
@@ -104,10 +104,10 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
     case ITEM_STEP_SETUP:
         self->sprite.alpha = 0.0f;
         for (i = 0; i < TRIPLE_ITEMS; i++) {
-            if (sub->items[i] != 0) {
-                sub->items[i]->sprite.SetMatrixSourceEnabled(1);
+            if (work->items[i] != 0) {
+                work->items[i]->sprite.SetMatrixSourceEnabled(1);
                 if (i != 0) {
-                    sub->items[i]->sprite.HideJoint("item_banana_head_joint");
+                    work->items[i]->sprite.HideJoint("item_banana_head_joint");
                 }
             }
         }
@@ -117,36 +117,36 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         self->sprite.animated = 1;
         self->sprite.TickAnim();
         self->sprite.animated = 0;
-        self->HideInFirstPerson(sub->driver);
+        self->HideInFirstPerson(work->driver);
         for (i = 0; i < TRIPLE_ITEMS; i++) {
-            if (sub->items[i] != 0) {
-                JointByName_GetMatrix(sub->items[i]->sprite.matrix, &self->sprite,
+            if (work->items[i] != 0) {
+                JointByName_GetMatrix(work->items[i]->sprite.matrix, &self->sprite,
                                               g_bananaTrainJointNames[i]);
-                Mtx44_GetTranslation_RowMajor(&sub->items[i]->position, sub->items[i]->sprite.matrix);
-                sub->items[i]->sprite.alpha = self->sprite.alpha;
-                sub->items[i]->sprite.animated = self->sprite.animated;
+                Mtx44_GetTranslation_RowMajor(&work->items[i]->position, work->items[i]->sprite.matrix);
+                work->items[i]->sprite.alpha = self->sprite.alpha;
+                work->items[i]->sprite.animated = self->sprite.animated;
             }
         }
-        switch (sub->launch) {
+        switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            sub->launch = 0;
-            self->rotation.y = Vec3_ToYaw(&sub->launchDir);
+            work->launch = 0;
+            self->rotation.y = Vec3_ToYaw(&work->launchDir);
             for (i = 0; i < TRIPLE_ITEMS; i++) {
-                if (sub->items[i] != 0) {
-                    sub->items[i]->sprite.SetMatrixSourceEnabled(0);
-                    sub->items[i]->sprite.ShowJoint("item_banana_head_joint");
-                    sub->items[i]->sprite.alpha = 1.0f;
-                    sub->items[i]->GetMatrix44(m);
-                    sub->items[i]->rotation.y = Mtx44_GetYawOfPosZ(m);
-                    sub->items[i]->scale = Mtx44_GetZAxisScale(m);
-                    Item_BendVelocityByGroundProbe(&sub->items[i]->velocity, sub->items[i]->position,
+                if (work->items[i] != 0) {
+                    work->items[i]->sprite.SetMatrixSourceEnabled(0);
+                    work->items[i]->sprite.ShowJoint("item_banana_head_joint");
+                    work->items[i]->sprite.alpha = 1.0f;
+                    work->items[i]->GetMatrix44(m);
+                    work->items[i]->rotation.y = Mtx44_GetYawOfPosZ(m);
+                    work->items[i]->scale = Mtx44_GetZAxisScale(m);
+                    Item_BendVelocityByGroundProbe(&work->items[i]->velocity, work->items[i]->position,
                                                    self->rotation.y, 5.0f, DEG_TO_RAD(-30.0f));
                 }
             }
             self->NextStep();
             break;
         case ITEM_LAUNCH_DISCARD:
-            sub->launch = 0;
+            work->launch = 0;
             self->SetState(ITEM_STATE_DONE);
             break;
         }
@@ -172,8 +172,8 @@ static inline void DropBanana(ItemObject *&banana) {
     banana->sprite.animated = 0;
 }
 
-static inline void EndTrain(ItemObject *self, GabyouTripleWork *sub) {
-    sub->driver->itemBus->OrMask(ITEMFX_BANANA_TRAIN_DONE);
+static inline void EndTrain(ItemObject *self, GabyouTripleWork *work) {
+    work->driver->itemBus->OrMask(ITEMFX_BANANA_TRAIN_DONE);
     self->state = ITEM_STATE_DONE;
 }
 
@@ -182,143 +182,143 @@ static inline void EndTrain(ItemObject *self, GabyouTripleWork *sub) {
  * ahead, for up to 600 frames or until the kart loses ITEMFX_BANANA_TRAIN;
  * then (or when a car hits) they scatter and the kart gets
  * ITEMFX_BANANA_TRAIN_DONE. */
-void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
+void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work) {
     ItemObject *n;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         for (int i = 0; i < TRIPLE_ITEMS; i++) {
-            if (sub->items[i] != 0) {
-                ItemTracker_AcquireLock(sub->items[i]);
-                ItemTracker_SetTrackPhase(sub->items[i], 1);
-                sub->items[i]->hitState = ITEMHIT_ACTIVE;
-                sub->items[i]->sprite.castShadow = 1;
-                sub->items[i]->common.timers[0] = 0;
+            if (work->items[i] != 0) {
+                ItemTracker_AcquireLock(work->items[i]);
+                ItemTracker_SetTrackPhase(work->items[i], 1);
+                work->items[i]->hitState = ITEMHIT_ACTIVE;
+                work->items[i]->sprite.castShadow = 1;
+                work->items[i]->common.timers[0] = 0;
             }
         }
-        sub->timers[0] = 600;
-        sub->timers[1] = 60;
+        work->timers[0] = 600;
+        work->timers[1] = 60;
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
     }
 
-    self->HideInFirstPerson(sub->driver);
+    self->HideInFirstPerson(work->driver);
 
     for (int i = 0; i < TRIPLE_ITEMS; i++) {
         int landed;
         Vec tgt;
         Vec diff;
-        if (sub->items[i] == 0) {
+        if (work->items[i] == 0) {
             continue;
         }
-        sub->items[i]->sprite.animated = self->sprite.animated;
-        int hit = sub->items[i]->CheckCollision();
+        work->items[i]->sprite.animated = self->sprite.animated;
+        int hit = work->items[i]->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            self->SayHit(sub->driver);
+            self->SayHit(work->driver);
         case ITEMCOLL_BLOCKED:
-            self->SayIfBlocked(sub, hit);
-            sub->hitKart = ItemTracker_GetTargetKart(sub->items[i]);
-            sub->items[i]->DispatchHit(0, 0, 0);
+            self->SayIfBlocked(work, hit);
+            work->hitKart = ItemTracker_GetTargetKart(work->items[i]);
+            work->items[i]->DispatchHit(0, 0, 0);
             for (int j = 0; j < TRIPLE_ITEMS; j++) {
-                if (sub->items[j] != 0) {
+                if (work->items[j] != 0) {
                     n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                     if (n != 0) {
-                        PlaceAt(n, sub->items[j]);
-                        n->common.target = sub->hitKart;
+                        PlaceAt(n, work->items[j]);
+                        n->common.target = work->hitKart;
                     }
-                    DropBanana(sub->items[j]);
+                    DropBanana(work->items[j]);
                 }
             }
-            EndTrain(self, sub);
+            EndTrain(self, work);
             return;
         case ITEMCOLL_DEFLECTED:
-            self->SayDeflected(sub->driver);
-            ItemTracker_SetTrackPhase(sub->items[i], 0);
-            sub->items[i]->common.timers[0] = 5;
+            self->SayDeflected(work->driver);
+            ItemTracker_SetTrackPhase(work->items[i], 0);
+            work->items[i]->common.timers[0] = 5;
             break;
         case ITEMCOLL_NO_HIT:
-            ItemTracker_SetTrackPhase(sub->items[i], 1);
+            ItemTracker_SetTrackPhase(work->items[i], 1);
             break;
         }
 
-        sub->items[i]->BackOnTrackAfter(sub->items[i]->common.timers[0]);
-        Timer_Tick(&sub->items[i]->common.timers[0]);
+        work->items[i]->BackOnTrackAfter(work->items[i]->common.timers[0]);
+        Timer_Tick(&work->items[i]->common.timers[0]);
 
-        if (sub->items[i]->hitState == ITEMHIT_HIT) {
+        if (work->items[i]->hitState == ITEMHIT_HIT) {
             for (int j = 0; j < TRIPLE_ITEMS; j++) {
-                if (sub->items[j] != 0) {
-                    if (sub->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
+                if (work->items[j] != 0) {
+                    if (work->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
                         n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                         if (n != 0) {
-                            PlaceAt(n, sub->items[j]);
+                            PlaceAt(n, work->items[j]);
                         }
                     } else {
                         n = ItemObject_AllocFromPool(Item_BananaTrainOrbit_Update);
                         if (n != 0) {
-                            PlaceAt(n, sub->items[j]);
-                            n->hitBy = sub->items[i]->hitBy;
+                            PlaceAt(n, work->items[j]);
+                            n->hitBy = work->items[i]->hitBy;
                         }
                     }
-                    DropBanana(sub->items[j]);
+                    DropBanana(work->items[j]);
                 }
             }
-            EndTrain(self, sub);
+            EndTrain(self, work);
             return;
         }
 
-        sub->items[i]->EaseScale(2.5f);
-        sub->items[i]->velocity.x *= 0.95f;
-        sub->items[i]->velocity.z *= 0.95f;
-        sub->items[i]->velocity.y += -0.1f;
-        if (sub->items[i]->AdvanceFallingDrop(0.0f, &landed, 0) && landed) {
-            sub->items[i]->velocity.y = 0.0f;
+        work->items[i]->EaseScale(2.5f);
+        work->items[i]->velocity.x *= 0.95f;
+        work->items[i]->velocity.z *= 0.95f;
+        work->items[i]->velocity.y += -0.1f;
+        if (work->items[i]->AdvanceFallingDrop(0.0f, &landed, 0) && landed) {
+            work->items[i]->velocity.y = 0.0f;
         }
-        Vec3_Add_DestFirst(&sub->items[i]->position, &sub->items[i]->position, &sub->items[i]->velocity);
+        Vec3_Add_DestFirst(&work->items[i]->position, &work->items[i]->position, &work->items[i]->velocity);
 
-        if (i != 0 && sub->items[i - 1] != 0) {
-            Vec3_Copy(&tgt, &sub->items[i - 1]->position);
+        if (i != 0 && work->items[i - 1] != 0) {
+            Vec3_Copy(&tgt, &work->items[i - 1]->position);
         } else {
             Mtx44 m;
-            sub->driver->GetRootMatrix44(m);
+            work->driver->GetRootMatrix44(m);
             Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
             Mtx44_TransformVec3(&tgt, m, tgt);
         }
 
-        Vec3_Subtract_DestFirst(&diff, &sub->items[i]->position, &tgt);
+        Vec3_Subtract_DestFirst(&diff, &work->items[i]->position, &tgt);
         float dist = Vec3_Magnitude(&diff);
         if (25.0f < dist) {
             Vec save;
-            Vec3_Copy(&save, &sub->items[i]->position);
+            Vec3_Copy(&save, &work->items[i]->position);
 
-            BananaTrain_SetLength(&sub->items[i]->position, &diff, dist, 25.0f);
-            Vec3_Add_DestFirst(&sub->items[i]->position, &sub->items[i]->position, &tgt);
+            BananaTrain_SetLength(&work->items[i]->position, &diff, dist, 25.0f);
+            Vec3_Add_DestFirst(&work->items[i]->position, &work->items[i]->position, &tgt);
             if (26.0f < dist) {
-                sub->items[i]->rotation.y = Vec3_HorizontalYawTo(&save, &sub->items[i]->position);
+                work->items[i]->rotation.y = Vec3_HorizontalYawTo(&save, &work->items[i]->position);
             }
-            sub->items[i]->velocity.y *= 0.8f;
+            work->items[i]->velocity.y *= 0.8f;
         }
 
-        sub->items[i]->sprite.SetTransform(sub->items[i]->position, sub->items[i]->rotation,
-                                           sub->items[i]->scale);
+        work->items[i]->sprite.SetTransform(work->items[i]->position, work->items[i]->rotation,
+                                           work->items[i]->scale);
     }
 
-    if (sub->timers[1] == 0 && !sub->driver->itemBus->HasFlag(ITEMFX_BANANA_TRAIN)) {
-        sub->timers[0] = 0;
+    if (work->timers[1] == 0 && !work->driver->itemBus->HasFlag(ITEMFX_BANANA_TRAIN)) {
+        work->timers[0] = 0;
     }
 
-    if (sub->timers[0] == 0) {
+    if (work->timers[0] == 0) {
         for (int j = 0; j < TRIPLE_ITEMS; j++) {
-            if (sub->items[j] != 0) {
-                if (!sub->driver->IsFirstPersonViewer()) {
+            if (work->items[j] != 0) {
+                if (!work->driver->IsFirstPersonViewer()) {
                     n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                     if (n != 0) {
-                        PlaceAt(n, sub->items[j]);
-                        n->common.target = sub->driver;
+                        PlaceAt(n, work->items[j]);
+                        n->common.target = work->driver;
                     }
                 }
-                DropBanana(sub->items[j]);
+                DropBanana(work->items[j]);
             }
         }
         self->state = ITEM_STATE_DONE;

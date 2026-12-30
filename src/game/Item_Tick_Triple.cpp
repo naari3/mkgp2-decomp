@@ -13,76 +13,76 @@
  * ITEM_LAUNCH_RELEASE throws it and ends, ITEM_LAUNCH_DISCARD takes it away
  * unused and ends. */
 void Item_Tick_Triple(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *work = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->state++;
     case ITEM_STATE_ACTIVE:
-        w->used = 0;
-        w->child = 0;
+        work->used = 0;
+        work->child = 0;
         switch (self->kind) {
         case ITEM_TRIPLE_SHELL:
-            w->child = ItemObject_SpawnWithAlias(ITEM_MIDORI_KOURA);
+            work->child = ItemObject_SpawnWithAlias(ITEM_MIDORI_KOURA);
             break;
         case ITEM_TRIPLE_BANANA:
-            w->child = ItemObject_SpawnWithAlias(ITEM_BANANA);
+            work->child = ItemObject_SpawnWithAlias(ITEM_BANANA);
             break;
         case ITEM_TRIPLE_KINOKO:
-            w->child = ItemObject_SpawnWithAlias(ITEM_DASH_KINOKO);
+            work->child = ItemObject_SpawnWithAlias(ITEM_DASH_KINOKO);
             break;
         case ITEM_TRIPLE_PIE:
-            w->child = ItemObject_SpawnWithAlias(ITEM_PIE);
+            work->child = ItemObject_SpawnWithAlias(ITEM_PIE);
             break;
         case ITEM_TRIPLE_TARAI:
-            w->child = ItemObject_SpawnWithAlias(ITEM_TARAI);
+            work->child = ItemObject_SpawnWithAlias(ITEM_TARAI);
             break;
         case ITEM_TRIPLE_ENMAKU:
-            w->child = ItemObject_SpawnWithAlias(ITEM_ENRAKU);
+            work->child = ItemObject_SpawnWithAlias(ITEM_ENRAKU);
             break;
         case ITEM_TRIPLE_TERESA:
-            w->child = ItemObject_SpawnWithAlias(ITEM_TERESA);
+            work->child = ItemObject_SpawnWithAlias(ITEM_TERESA);
             break;
         case ITEM_TRIPLE_GABYOU:
-            w->child = ItemObject_SpawnWithAlias(ITEM_GABYOU);
+            work->child = ItemObject_SpawnWithAlias(ITEM_GABYOU);
             break;
         case ITEM_TRIPLE_KAKUKAKU_TIYA:
-            w->child = ItemObject_SpawnWithAlias(ITEM_KAKUKAKU_TIYA);
+            work->child = ItemObject_SpawnWithAlias(ITEM_KAKUKAKU_TIYA);
             break;
         case ITEM_TRIPLE_HARISENBON:
-            w->child = ItemObject_SpawnWithAlias(ITEM_HARISENBON);
+            work->child = ItemObject_SpawnWithAlias(ITEM_HARISENBON);
             break;
         case ITEM_TRIPLE_RAKUGAKI_PEN:
-            w->child = ItemObject_SpawnWithAlias(ITEM_RAKUGAKI_PEN);
+            work->child = ItemObject_SpawnWithAlias(ITEM_RAKUGAKI_PEN);
             break;
         case ITEM_TRIPLE_TATUMAKI:
-            w->child = ItemObject_SpawnWithAlias(ITEM_TATUMAKI);
+            work->child = ItemObject_SpawnWithAlias(ITEM_TATUMAKI);
             break;
         case ITEM_TRIPLE_KURO_KOURA:
-            w->child = ItemObject_SpawnWithAlias(ITEM_BLACK_KOURA);
+            work->child = ItemObject_SpawnWithAlias(ITEM_BLACK_KOURA);
             break;
         }
-        if (w->child) {
-            w->child->common.ownerSlot = w->ownerSlot;
-            w->child->common.driver = w->driver;
+        if (work->child) {
+            work->child->common.ownerSlot = work->ownerSlot;
+            work->child->common.driver = work->driver;
         }
         self->state++;
     case ITEM_STATE_REACT:
-        if (w->used || w->launch == ITEM_LAUNCH_RELEASE) {
-            if (w->child) {
-                ItemObject_SetLaunch(w->child, ITEM_LAUNCH_RELEASE);
-                ItemObject_SetDirection(w->child, w->dir);
-                ItemObject_SetHomingTarget(w->child, w->homing);
-                w->child = 0;
+        if (work->used || work->launch == ITEM_LAUNCH_RELEASE) {
+            if (work->child) {
+                ItemObject_SetLaunch(work->child, ITEM_LAUNCH_RELEASE);
+                ItemObject_SetDirection(work->child, work->dir);
+                ItemObject_SetHomingTarget(work->child, work->homing);
+                work->child = 0;
             }
-            if (!w->launch) {
+            if (!work->launch) {
                 self->state = ITEM_STATE_ACTIVE;
                 break;
             }
         }
-        if (w->launch) {
-            if (w->child) {
-                ItemObject_SetLaunch(w->child, ITEM_LAUNCH_DISCARD);
-                w->child = 0;
+        if (work->launch) {
+            if (work->child) {
+                ItemObject_SetLaunch(work->child, ITEM_LAUNCH_DISCARD);
+                work->child = 0;
             }
             self->FreeToPool();
         }

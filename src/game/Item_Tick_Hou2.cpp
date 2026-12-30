@@ -13,8 +13,8 @@
  * and does nothing until it is used or dropped (launch), then goes; the
  * shot is its hit form (g_itemAliasTable; Item_Tick_Killer2Shot.cpp). */
 void Item_Tick_Hou2(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
-    if (w->launch) {
+    ItemWorkCommon *work = &self->common;
+    if (work->launch) {
         self->Dispose();
     }
 }

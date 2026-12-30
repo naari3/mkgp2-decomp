@@ -41,21 +41,21 @@
  * box's shards. A blocking kart or an item shatters it; pushed, it circles
  * the kart that pushed it and goes; it also goes when the hit registry
  * drops it. */
-static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub);
-static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub);
-void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
-static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub);
-static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub);
+static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *work);
+static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *work);
+void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *work);
+static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *work);
+static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *work);
 
 /* In the hand, until it is thrown or taken away. */
-static inline void TickHeld(ItemObject *self, BobItemWork *sub) {
+static inline void TickHeld(ItemObject *self, BobItemWork *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->ShowFadingIn();
         self->subStep++;
     case ITEM_STEP_RUN:
-        self->HoldOnHandJoint(sub->driver, 8.0f, 0.0f, 0.5f);
-        self->ThrowOrDiscard(&sub->launch, 1.0f, 0.0f);
+        self->HoldOnHandJoint(work->driver, 8.0f, 0.0f, 0.5f);
+        self->ThrowOrDiscard(&work->launch, 1.0f, 0.0f);
         break;
     }
 }
@@ -64,7 +64,7 @@ static inline void TickHeld(ItemObject *self, BobItemWork *sub) {
  * reaction to a kart opens it, to a block or an item shatters it, a push
  * makes it circle back, its time-out fades it. */
 void Item_Tick_BikuriHako(ItemObject *self) {
-    BobItemWork *sub = (BobItemWork *)self->work;
+    BobItemWork *work = (BobItemWork *)self->work;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -77,29 +77,29 @@ void Item_Tick_BikuriHako(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            TickHeld(self, sub);
+            TickHeld(self, work);
             break;
         case ITEM_STEP_LET_GO:
-            Item_BikuriHako_Fly(self, sub);
+            Item_BikuriHako_Fly(self, work);
             break;
         }
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item_BikuriHako_HitKart(self, sub);
+            Item_BikuriHako_HitKart(self, work);
             break;
         case ITEM_REACT_BLOCKED:
-            Item_BikuriHako_Shatter(self, sub);
+            Item_BikuriHako_Shatter(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item_BikuriHako_Shatter(self, sub);
+            Item_BikuriHako_Shatter(self, work);
             break;
         case ITEM_REACT_PUSHED:
-            Item_BikuriHako_OrbitBack(self, sub);
+            Item_BikuriHako_OrbitBack(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_BikuriHako_Fade(self, sub);
+            Item_BikuriHako_Fade(self, work);
             break;
         }
         break;
@@ -109,7 +109,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Timers_Tick(sub->timers);
+    Timers_Tick(work->timers);
 }
 
 static void SpawnDebris(ItemObject *self) {
@@ -118,7 +118,7 @@ static void SpawnDebris(ItemObject *self) {
     Vec3_Copy(&debris->vel, &self->velocity);
 }
 
-static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
+static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *work) {
     SpawnDebris(self);
     SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position);
     self->Finish();
@@ -126,20 +126,20 @@ static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
 
 /* Hits the kart, bursts (text and burst, or just debris for a kart with
  * effects off) with SE_BIKURI_HAKO_OPEN, and ends. */
-static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
+static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *work) {
     Mtx44 m;
     Mtx44 inv;
 
-    sub->target->GetRootMatrix44(m);
+    work->target->GetRootMatrix44(m);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Mtx44_Inverse_GaussJordan(inv, m);
-        Mtx44_TransformVec3(&sub->anchor, inv, self->position);
-        sub->phase = 0.0f;
+        Mtx44_TransformVec3(&work->anchor, inv, self->position);
+        work->phase = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:
-        self->DispatchHit(0, &self->position, sub->target);
-        if (sub->target->effectsEnabled != 0) {
+        self->DispatchHit(0, &self->position, work->target);
+        if (work->target->effectsEnabled != 0) {
             Vec3_Copy(&DrawEffect_SpawnDirect(Effect_RisingTextAndBurst_Spawn)->pos, &self->position);
         } else {
             SpawnDebris(self);
@@ -157,16 +157,16 @@ static inline double Bob(float phase) {
 
 /* On the course, sliding to a stop after 10 frames and reacting to karts,
  * blocks and items, until the item-hit registry drops it. */
-void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
+void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *work) {
     float groundY;
     Vec wallN;
     Vec wallPos;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->BeginSlide(sub);
+        self->BeginSlide(work);
     case ITEM_DROPPED_SLIDE:
-        if (sub->timers[2] == 0) {
+        if (work->timers[2] == 0) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
             self->subStep++;
@@ -179,25 +179,25 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     self->EaseScale(1.0f);
     switch (self->CheckCollision()) {
     case ITEMCOLL_HIT:
-        self->SayHit(sub->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
-        self->HitOffKeepTarget(&sub->target);
+        self->SayHit(work->driver, self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
+        self->HitOffKeepTarget(&work->target);
         self->Stop();
         self->React(ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_BLOCKED:
-        self->SayBlocked(sub->driver);
+        self->SayBlocked(work->driver);
         self->StopAndReact(ITEM_REACT_BLOCKED);
         return;
     case ITEMCOLL_DEFLECTED:
-        self->SayDeflected(sub->driver);
+        self->SayDeflected(work->driver);
         ItemTracker_SetTrackPhase(self, 0);
-        sub->timers[1] = 5;
+        work->timers[1] = 5;
         break;
     case ITEMCOLL_NO_HIT:
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    self->BackOnTrackAfter(sub->timers[1]);
+    self->BackOnTrackAfter(work->timers[1]);
     if (self->hitState == ITEMHIT_HIT) {
         self->HitOffAndStop();
         self->ReactToHit();
@@ -208,28 +208,28 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         self->position.z = wallPos.z;
     }
     self->AdvanceFallingDrop(0.0f, 0, &groundY);
-    self->position.y -= Bob(sub->phase);
+    self->position.y -= Bob(work->phase);
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
         self->position.y = 8.0f + groundY;
         self->velocity.y = 0.0f;
     }
-    sub->phase += 0.01f;
-    if (1.0f <= sub->phase) {
-        sub->phase = 0.0f;
+    work->phase += 0.01f;
+    if (1.0f <= work->phase) {
+        work->phase = 0.0f;
     }
-    self->position.y += Bob(sub->phase);
-    if (self->RemoveHitEntry(sub->timers[0])) {
+    self->position.y += Bob(work->phase);
+    if (self->RemoveHitEntry(work->timers[0])) {
         self->HitOffAndStop();
         self->Dispose();
     }
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
-    self->OrbitHitter(&sub->anchor, &sub->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *work) {
+    self->OrbitHitter(&work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
-static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
+static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *work) {
     self->EaseScale(1.0f);
     self->FadeOut(0.1f);
 }

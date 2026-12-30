@@ -22,10 +22,11 @@ def blank(s):
 
 def scope(code, start):
     """The offsets the name declared at `start` lives in."""
-    depth = paren = 0
-    head = code.rfind('\n', 0, start) + 1
+    depth = 0
+    head = max(code.rfind(c, 0, start) for c in ';{}') + 1
     pre = code[head:start]
-    in_paren = pre.count('(') > pre.count(')') or not re.match(r'\s', code[head:])
+    in_for = re.search(r'\bfor\s*\($', pre[:pre.rfind('(') + 1])
+    in_paren = pre.count('(') > pre.count(')')
     for i in range(start, len(code)):
         c = code[i]
         if c == '{':
@@ -34,7 +35,7 @@ def scope(code, start):
             depth -= 1
             if depth < 0 or in_paren and depth == 0:
                 return start, i
-        elif in_paren and depth == 0 and c == ';' and not re.search(r'\bfor \(', pre):
+        elif in_paren and depth == 0 and c == ';' and not in_for:
             return start, i
     return start, len(code)
 

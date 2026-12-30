@@ -28,20 +28,20 @@ static inline ItemObject *ItemPool_Alloc(void)
     return 0;
 }
 
-static inline ItemObject *ItemPool_SetTick(ItemObject *item, void (*tick)(ItemObject *))
+static inline ItemObject *ItemPool_SetTick(ItemObject *self, void (*tick)(ItemObject *))
 {
-    if (item == 0) {
+    if (self == 0) {
         return 0;
     }
-    item->tick = tick;
-    return item;
+    self->tick = tick;
+    return self;
 }
 
-static inline void ItemPool_Release(ItemObject *item)
+static inline void ItemPool_Release(ItemObject *self)
 {
-    if (item != 0) {
-        item->sprite.Destroy();
-        item->inUse = 0;
+    if (self != 0) {
+        self->sprite.Destroy();
+        self->inUse = 0;
     }
 }
 

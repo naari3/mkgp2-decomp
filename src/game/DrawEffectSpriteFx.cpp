@@ -357,7 +357,7 @@ void Effect_RisingTextAndBurst_Spawn(DrawEffect *self) {
  * Screen coords are unprojected through the course scene's cached projection
  * matrix. */
 void Item_RisingTextSprite_Update(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *work = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitBillboard(ITEMMODEL_IT_W_04_EFFECT);
@@ -366,16 +366,16 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
         self->velocity.y = g_risingTextVelocityY;
         self->scale = 0.0f;
-        (w->timers[0]) = g_risingTextDuration;
+        (work->timers[0]) = g_risingTextDuration;
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
-        if ((w->timers[0]) != 0) {
+        if ((work->timers[0]) != 0) {
             self->velocity.y += g_risingTextBoostAccel;
         } else {
             self->velocity.y += g_risingTextAccel;
         }
         self->position.y += self->velocity.y;
-        if ((w->timers[0]) != 0) {
+        if ((work->timers[0]) != 0) {
             self->scale += g_risingTextBoostGrowth;
         } else {
             self->scale += g_risingTextGrowth;
@@ -392,7 +392,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     ScreenToWorld(&pos, self->position);
     float sc = 0.02f * self->scale;
     self->sprite.SetTransform(pos, self->rotation, sc);
-    Timers_Tick(w->timers);
+    Timers_Tick(work->timers);
 }
 
 /* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out
@@ -1354,23 +1354,23 @@ void PompInkDrip_Render(void *arg) {
  * random direction from the kart. It follows the kart's movement, spins,
  * sinks slowly and fades out after 10 frames. */
 void Item_BananaTrainScatter_Update(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *work = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
         Vec3_Set(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
         Vec2_RotateX(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat(-90.0f, -45.0f)));
         Vec2_RotateY(&self->velocity, &self->velocity, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        if (w->target != 0) {
-            w->target->GetRootPosition(&w->anchor);
+        if (work->target != 0) {
+            work->target->GetRootPosition(&work->anchor);
         }
-        (w->timers[0]) = 10;
+        (work->timers[0]) = 10;
         self->state++;
     case ITEM_STATE_ACTIVE:
         break;
     }
 
-    if ((w->timers[0]) == 0) {
+    if ((work->timers[0]) == 0) {
         if (self->FadeStep(0.1f)) {
             self->FreeToPool();
             return;
@@ -1378,41 +1378,41 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     }
     self->rotation.x = Angle_Wrap((DEG_TO_RAD(-10.0f)) + self->rotation.x);
     self->velocity.y += -0.1f;
-    if (w->target != 0) {
+    if (work->target != 0) {
         Vec kartPos;
         Vec delta;
-        w->target->GetRootPosition(&kartPos);
-        Vec3_Subtract_DestFirst(&delta, &kartPos, &w->anchor);
+        work->target->GetRootPosition(&kartPos);
+        Vec3_Subtract_DestFirst(&delta, &kartPos, &work->anchor);
         Vec3_Add_DestFirst(&self->position, &self->position, &delta);
-        Vec3_Copy(&w->anchor, &kartPos);
+        Vec3_Copy(&work->anchor, &kartPos);
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Timers_Tick(w->timers);
+    Timers_Tick(work->timers);
 }
 
 /* A car of the banana train that stays with the kart the train hit
  * (Item_Tick_BananaTrain): it circles that kart around the offset it had when
  * it was hit, and is freed when the orbit ends. */
 void Item_BananaTrainOrbit_Update(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_K_03_TRIPLE_BANANA_MODEL_96);
-        Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+        Vec3_Subtract_DestFirst(&work->anchor, &self->position, &self->hitBy->position);
         self->state++;
         break;
     case ITEM_STATE_ACTIVE:
         break;
     }
-    if (self->OrbitAnchorKart(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
+    if (self->OrbitAnchorKart(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         self->FreeToPool();
         return;
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Timers_Tick(w->timers);
+    Timers_Tick(work->timers);
 }
 
 const char *g_charaPopJointNames[15] = {
@@ -1438,7 +1438,7 @@ const char *g_charaPopJointNames[15] = {
  * keeps its offset from the model origin and is flung outward with a spin for
  * 55 frames. */
 void Item_CharaPop_Part_Update(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *work = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
         self->sprite.Init(ITEMMODEL_AT_DEMO_CUT10);
@@ -1456,34 +1456,34 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         self->velocity.y = 0.05f * self->position.y;
         self->velocity.z = 0.1f;
         KeepAtLeast(self->velocity.y, 0.0f);
-        w->vel.x = -0.01f * self->position.y;
-        w->vel.y = 0.02f * self->position.x;
-        w->vel.z = 0.0f;
-        Vec3_Scale(-1.0f, &w->anchor, &self->position);
-        (w->timers[0]) = 55;
+        work->vel.x = -0.01f * self->position.y;
+        work->vel.y = 0.02f * self->position.x;
+        work->vel.z = 0.0f;
+        Vec3_Scale(-1.0f, &work->anchor, &self->position);
+        (work->timers[0]) = 55;
         self->state++;
     }
     case ITEM_STATE_ACTIVE:
         break;
     }
 
-    if ((w->timers[0]) == 0) {
+    if ((work->timers[0]) == 0) {
         self->FreeToPool();
         return;
     }
     self->velocity.y += -0.1f;
     self->Move();
-    Angle_Turn(self->rotation.x, w->vel.x);
-    Angle_Turn(self->rotation.y, w->vel.y);
-    Angle_Turn(self->rotation.z, w->vel.z);
+    Angle_Turn(self->rotation.x, work->vel.x);
+    Angle_Turn(self->rotation.y, work->vel.y);
+    Angle_Turn(self->rotation.z, work->vel.z);
     float m[4][4];
     Matrix4_Identity(m);
-    Mtx44_Translate(m, m, w->anchor);
+    Mtx44_Translate(m, m, work->anchor);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
     self->sprite.SetMatrix(m);
-    Timers_Tick(w->timers);
+    Timers_Tick(work->timers);
 }
 
 /* DRAWFX_CHARA_POP: breaks the pop model into its twelve parts. */

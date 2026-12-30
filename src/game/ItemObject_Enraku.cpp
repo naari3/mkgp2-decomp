@@ -32,11 +32,11 @@
 #include "game/DrawEffectFreeInline.h"
 
 /* Defined below. */
-static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w);
-static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w);
-static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w);
-static void Enraku_Fall(ItemObject *self, EnrakuWork *w);
-void Item_Enraku_Held(ItemObject *self, EnrakuWork *w);
+static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *work);
+static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *work);
+static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *work);
+static void Enraku_Fall(ItemObject *self, EnrakuWork *work);
+void Item_Enraku_Held(ItemObject *self, EnrakuWork *work);
 
 inline void EnrakuWork::KillSmoke() {
     DrawEffect_FinishAndClear(&eff);
@@ -48,7 +48,7 @@ inline void EnrakuWork::KillSmoke() {
  * to the kart or orbit the hit kart. Its smoke cloud effect follows the
  * item's "enraku_smoke" joint. */
 void Item_Tick_Enraku(ItemObject *self) {
-    EnrakuWork *w = (EnrakuWork *)(self->work);
+    EnrakuWork *work = (EnrakuWork *)(self->work);
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -56,64 +56,64 @@ void Item_Tick_Enraku(ItemObject *self) {
         self->sprite.flags = SPRITE_OWN_ANIM;
         self->StartActiveWithPriority(ITEMPRI_LIGHT);
     case ITEM_STATE_ACTIVE:
-        Item_Enraku_Held(self, w);
+        Item_Enraku_Held(self, work);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Enraku_SpawnAndFade(self, w);
+            Enraku_SpawnAndFade(self, work);
             break;
         case ITEM_REACT_TETHER:
-            Enraku_TetherToKart(self, w);
+            Enraku_TetherToKart(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Enraku_SpawnAndFade(self, w);
+            Enraku_SpawnAndFade(self, work);
             break;
         case ITEM_REACT_PUSHED:
-            Enraku_OrbitBack(self, w);
+            Enraku_OrbitBack(self, work);
             break;
         case ITEM_REACT_WALL:
-            Enraku_SpawnAndFade(self, w);
+            Enraku_SpawnAndFade(self, work);
             break;
         case ITEM_REACT_LANDED:
-            Enraku_SpawnAndFade(self, w);
+            Enraku_SpawnAndFade(self, work);
             break;
         case ITEM_REACT_FELL:
-            Enraku_Fall(self, w);
+            Enraku_Fall(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
-            Enraku_SpawnAndFade(self, w);
+            Enraku_SpawnAndFade(self, work);
             break;
         }
         break;
     case ITEM_STATE_DONE:
-        w->KillSmoke();
+        work->KillSmoke();
         self->Dispose();
         return;
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
-    if (w->eff != 0) {
+    if (work->eff != 0) {
         Vec jp;
         Vec drift;
         JointByName_GetWorldPosition(&jp, &self->sprite, "enmaku_effect_joint");
         Vec3_Subtract_DestFirst(&drift, &jp, &self->position);
         Vec3_Scale(1.0f / Vec3_Magnitude(&drift), &drift, &drift);
         if (self->sprite.animated) {
-            w->eff->SmokeCloud_DriveSubslots(jp, drift, self->sprite.alpha);
+            work->eff->SmokeCloud_DriveSubslots(jp, drift, self->sprite.alpha);
         } else {
-            w->eff->SmokeCloud_DriveSubslots(jp, drift, 0.0f);
+            work->eff->SmokeCloud_DriveSubslots(jp, drift, 0.0f);
         }
     }
-    Timers_Tick(w->timers);
+    Timers_Tick(work->timers);
 }
 
 /* The Enraku item held and flying. ITEM_STEP_HELD keeps it on the kart's
  * hand joint (KARTJOINT_HAND) with a smoke cloud until it is thrown;
  * ITEM_STEP_THROWN flies it forward, homing and spinning, until a kart hit,
  * a wall, a landing or a timeout. */
-void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
+void Item_Enraku_Held(ItemObject *self, EnrakuWork *work) {
     int hit;
     int landed;
 
@@ -124,9 +124,9 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            w->eff = DrawEffect_SpawnDirect(Effect_SmokeCloud_Update);
-            if (w->eff != 0) {
-                Vec3_Copy(&w->eff->pos, &self->position);
+            work->eff = DrawEffect_SpawnDirect(Effect_SmokeCloud_Update);
+            if (work->eff != 0) {
+                Vec3_Copy(&work->eff->pos, &self->position);
             }
             self->BeginFadeIn();
             self->subStep++;
@@ -135,15 +135,15 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             Vec rotation = { 0.0f, 0.0f, DEG_TO_RAD(-90.0f) };
             self->HoldInHandEuler(offset, rotation, ITEMHOLD_FADE_IN, 1.2f);
         }
-            self->HideInFirstPerson(w->driver);
-            switch (w->launch) {
+            self->HideInFirstPerson(work->driver);
+            switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->Throw(&w->launch, 1.0f, 0.0f, 0);
+                self->Throw(&work->launch, 1.0f, 0.0f, 0);
                 break;
             case ITEM_LAUNCH_DISCARD:
-                w->launch = 0;
+                work->launch = 0;
                 self->sprite.animated = 0;
-                w->KillSmoke();
+                work->KillSmoke();
                 self->SetState(ITEM_STATE_DONE);
                 break;
             }
@@ -154,7 +154,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            Timers_Start(w->timers, 10);
+            Timers_Start(work->timers, 10);
             self->subStep++;
         case ITEM_STEP_RUN:
             break;
@@ -165,26 +165,26 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            self->SayHit(w->driver);
+            self->SayHit(work->driver);
         case ITEMCOLL_BLOCKED:
-            self->HitOrBlockedHere(w->driver, hit);
+            self->HitOrBlockedHere(work->driver, hit);
             self->HitOffAndReact(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            self->SayDeflected(w->driver);
-            w->homing = 0;
+            self->SayDeflected(work->driver);
+            work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            self->FlyFreeFor(&w->timers[1], 5);
+            self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            self->TetherToKart(w);
+            self->TetherToKart(work);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(w->timers[1]);
+        self->BackOnTrackAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHit();
@@ -203,17 +203,17 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        self->TimeOut(w->timers[0]);
+        self->TimeOut(work->timers[0]);
         break;
     }
 }
 
 /* Drops its smoke, falls tumbling, and fades out after 10 frames. */
-static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
+static void Enraku_Fall(ItemObject *self, EnrakuWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        w->timers[0] = 10;
-        w->KillSmoke();
+        work->timers[0] = 10;
+        work->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -221,19 +221,19 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
     self->velocity.y += -0.1f;
     Angle_TurnBy(self->rotation.x, 20.0f);
     self->EaseScale(2.0f);
-    if (w->timers[0] == 0) {
+    if (work->timers[0] == 0) {
         self->FadeOut(0.05f);
     }
 }
 
 /* Leaves the swarm cloud (ITEM_ENRAKU_HIT) in its place, drops its smoke,
  * slows and fades out. */
-static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
+static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->LeaveMovingHit(ITEM_ENRAKU_HIT, *w);
-        w->KillSmoke();
+        self->LeaveMovingHit(ITEM_ENRAKU_HIT, *work);
+        work->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -244,30 +244,30 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
-static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
+static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StopNoShadow();
-        w->tether = 0.0f;
-        w->tetherScale = self->scale;
-        w->KillSmoke();
+        work->tether = 0.0f;
+        work->tetherScale = self->scale;
+        work->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    self->PullBackThenFinish(&w->tether, w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+    self->PullBackThenFinish(&work->tether, work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
+static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->BeginOrbitHitterFor(&w->anchor, &w->timers[0], 30);
-        w->KillSmoke();
+        self->BeginOrbitHitterFor(&work->anchor, &work->timers[0], 30);
+        work->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(2.0f);
-    self->OrbitThenFinish(&w->anchor, w->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

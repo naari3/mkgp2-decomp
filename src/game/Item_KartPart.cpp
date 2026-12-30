@@ -52,7 +52,7 @@ struct KartPartScaleKeys {
 };
 
 /* Defined below. */
-extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
+extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work);
 
 KartPartScaleKeys g_kartPartScaleKeys[3] = {
     { { 0.0f, 8.0f, 17.0f, 25.0f, 33.0f, 41.0f, 70.0f, 78.0f, 88.0f, 97.0f, 110.0f, 140.0f }, { 1.0f, 2.6036f, 1.5072f, 1.8807f, 1.6317f, 1.706f, 1.706f, 0.6193f, 1.0977f, 0.8751f, 0.999f, 1.0f } },
@@ -60,13 +60,13 @@ KartPartScaleKeys g_kartPartScaleKeys[3] = {
     { { 0.0f, 10.0f, 19.0f, 27.0f, 35.0f, 41.0f, 70.0f, 85.0f, 96.0f, 103.0f, 110.0f, 140.0f }, { 1.0f, 2.6036f, 1.381f, 1.8801f, 1.6317f, 1.7006f, 1.7006f, 0.5498f, 1.1018f, 0.8584f, 1.0002f, 1.0f } }
 };
 
-static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *w);
-static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w);
-static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w);
-static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w);
-static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w);
+static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *work);
+static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *work);
+static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *work);
+static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work);
+static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work);
 
-static inline void Spawn(ItemObject *self, ThrownItemWork *w) {
+static inline void Spawn(ItemObject *self, ThrownItemWork *work) {
     switch (self->kind) {
     case ITEM_ONBORO_HANDLE:
         self->sprite.Init(ITEMMODEL_IT_C_03_OLD_HANDLE);
@@ -79,14 +79,14 @@ static inline void Spawn(ItemObject *self, ThrownItemWork *w) {
         break;
     }
     self->sprite.SetMatrixSourceEnabled(1);
-    w->applyTransform = 1;
+    work->applyTransform = 1;
     self->sprite.flags = SPRITE_OWN_ANIM;
     self->hitPriority = ITEMPRI_LIGHT;
     self->hitState = ITEMHIT_OFF;
-    w->frame = 0.0f;
-    w->fx = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
-    if (w->fx != 0) {
-        w->fx->variant = self->kind;
+    work->frame = 0.0f;
+    work->fx = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
+    if (work->fx != 0) {
+        work->fx->variant = self->kind;
     }
     self->SetState(ITEM_STATE_ACTIVE);
 }
@@ -96,47 +96,47 @@ static inline void Spawn(ItemObject *self, ThrownItemWork *w) {
  * it, or falls and fades. The kakukaku tyre carries its smoke and glow
  * (Effect_Kakukaku_SpawnChildren), placed at the part's joint. */
 void Item_Tick_KartPart(ItemObject *self) {
-    ThrownItemWork *w = (ThrownItemWork *)self->work;
+    ThrownItemWork *work = (ThrownItemWork *)self->work;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        Spawn(self, w);
+        Spawn(self, work);
     case ITEM_STATE_ACTIVE:
-        Item_KartPart_HeldThrown(self, w);
+        Item_KartPart_HeldThrown(self, work);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item_KartPart_Rebound(self, w);
+            Item_KartPart_Rebound(self, work);
             break;
         case ITEM_REACT_TETHER:
-            Item_KartPart_TetherToKart(self, w);
+            Item_KartPart_TetherToKart(self, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item_KartPart_Explode(self, w);
+            Item_KartPart_Explode(self, work);
             break;
         case ITEM_REACT_PUSHED:
-            Item_KartPart_OrbitBack(self, w);
+            Item_KartPart_OrbitBack(self, work);
             break;
         case ITEM_REACT_WALL:
-            Item_KartPart_Explode(self, w);
+            Item_KartPart_Explode(self, work);
             break;
         case ITEM_REACT_FELL:
-            Item_KartPart_GroundFade(self, w);
+            Item_KartPart_GroundFade(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_KartPart_GroundFade(self, w);
+            Item_KartPart_GroundFade(self, work);
             break;
         }
         break;
     case ITEM_STATE_DONE:
-        DrawEffect_FinishAndClear(&w->fx);
-        DrawEffect_FinishAndClear(&w->fx2);
+        DrawEffect_FinishAndClear(&work->fx);
+        DrawEffect_FinishAndClear(&work->fx2);
         self->Dispose();
         return;
     }
     self->Move();
-    if (w->applyTransform) {
+    if (work->applyTransform) {
         float m[4][4];
         Matrix4_FromScale(m, self->scale);
         Matrix4_RotateZXY(m, self->rotation);
@@ -147,21 +147,21 @@ void Item_Tick_KartPart(ItemObject *self) {
         float mA[4][4];
         float mB[4][4];
         if (self->sprite.anim != PARTANIM_WIND_UP) {
-            w->frame += 2.0f;
-            if (140.0f <= w->frame) {
-                w->frame -= 140.0f;
+            work->frame += 2.0f;
+            if (140.0f <= work->frame) {
+                work->frame -= 140.0f;
             }
         } else {
-            w->frame = 0.0f;
+            work->frame = 0.0f;
         }
         float scale[3] = { 1.0f, 1.0f, 1.0f };
         for (int j = 0; j < 3; j++) {
             KartPartScaleKeys *key = &g_kartPartScaleKeys[j];
             float *out = &scale[j];
             for (int k = 0; k < 11; k++) {
-                if (key->t[k] <= w->frame && w->frame <= key->t[k + 1]) {
+                if (key->t[k] <= work->frame && work->frame <= key->t[k + 1]) {
                     *out =
-                        (w->frame - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) +
+                        (work->frame - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) +
                         key->v[k];
                     *out *= 0.7f;
                 }
@@ -182,30 +182,30 @@ void Item_Tick_KartPart(ItemObject *self) {
         JointByName_GetWorldPosition(&jp, &self->sprite, "kaku_taiya_motion_motion_joint");
         break;
     }
-    if (w->fx != 0) {
+    if (work->fx != 0) {
         if (self->kind == ITEM_DEKATIBI_TIYA) {
-            w->fx->work.ramp.t = w->frame / 140.0f;
+            work->fx->work.ramp.t = work->frame / 140.0f;
         } else {
-            w->fx->work.ramp.t += 1.0f / 140.0f;
-            if (1.0f < w->fx->work.ramp.t) {
-                w->fx->work.ramp.t -= 1.0f;
+            work->fx->work.ramp.t += 1.0f / 140.0f;
+            if (1.0f < work->fx->work.ramp.t) {
+                work->fx->work.ramp.t -= 1.0f;
             }
         }
         if (self->sprite.animated) {
-            w->fx->Kakukaku_FollowItem(jp, self->scale, self->sprite.alpha);
+            work->fx->Kakukaku_FollowItem(jp, self->scale, self->sprite.alpha);
         } else {
-            w->fx->Kakukaku_FollowItem(jp, self->scale, 0.0f);
+            work->fx->Kakukaku_FollowItem(jp, self->scale, 0.0f);
         }
     }
-    w->fx2->GlowTrail_FollowItem(jp, self->scale, self->sprite.alpha);
-    Timers_Tick(w->timers);
+    work->fx2->GlowTrail_FollowItem(jp, self->scale, self->sprite.alpha);
+    Timers_Tick(work->timers);
 }
 
 /* In the hand, until it is thrown or taken away. */
-static inline void TickHeld(ItemObject *self, ThrownItemWork *w) {
+static inline void TickHeld(ItemObject *self, ThrownItemWork *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        w->applyTransform = 0;
+        work->applyTransform = 0;
         self->sprite.SetAnim(PARTANIM_HELD);
         self->BeginFadeIn();
         self->subStep++;
@@ -215,21 +215,21 @@ static inline void TickHeld(ItemObject *self, ThrownItemWork *w) {
         } else {
             Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-15.0f), 1.2f, self, ITEMHOLD_FADE_IN);
         }
-        self->HideInFirstPerson(w->driver);
-        switch (w->launch) {
+        self->HideInFirstPerson(work->driver);
+        switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
             self->sprite.animated = 1;
-            w->launch = 0;
-            w->applyTransform = 1;
-            self->Launch(5.0f, 0.0f, w->anchor);
+            work->launch = 0;
+            work->applyTransform = 1;
+            self->Launch(5.0f, 0.0f, work->anchor);
             break;
         case ITEM_LAUNCH_DISCARD:
-            w->launch = 0;
+            work->launch = 0;
             self->sprite.alpha = 0.0f;
             self->SetState(ITEM_STATE_DONE);
             break;
         default:
-            w->driver->GetJointTranslation(KARTJOINT_HAND, &w->anchor);
+            work->driver->GetJointTranslation(KARTJOINT_HAND, &work->anchor);
             break;
         }
         break;
@@ -238,25 +238,25 @@ static inline void TickHeld(ItemObject *self, ThrownItemWork *w) {
 
 /* In the hand until thrown or dropped, then rolls at its target and turns
  * into the reaction its collision gives. */
-void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
+void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work) {
     int hit;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        TickHeld(self, w);
+        TickHeld(self, work);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            ItemObject_GetGroundTypeAt(self->position, &w->groundY);
-            w->groundY = self->position.y - w->groundY;
-            Timers_Start(w->timers, 300);
+            ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+            work->groundY = self->position.y - work->groundY;
+            Timers_Start(work->timers, 300);
             self->sprite.SetAnim(PARTANIM_WIND_UP);
-            w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
-            w->fx2->GlowTrail_SetVariantAndColor(GLOWTRAIL_BLUR, 0.5f, 0.0f, 0.8f);
+            work->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
+            work->fx2->GlowTrail_SetVariantAndColor(GLOWTRAIL_BLUR, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -273,27 +273,27 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         hit = self->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:
-            self->SayHit(w->driver);
+            self->SayHit(work->driver);
         case ITEMCOLL_BLOCKED:
-            self->SayIfBlocked(w, hit);
-            self->EndHit(&w->target, &w->bounces, hit);
+            self->SayIfBlocked(work, hit);
+            self->EndHit(&work->target, &work->bounces, hit);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
-            self->SayDeflected(w->driver);
-            w->homing = 0;
+            self->SayDeflected(work->driver);
+            work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                             self->velocity);
-            self->FlyFreeFor(&w->timers[1], 5);
+            self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
-            self->TetherToKart(w);
+            self->TetherToKart(work);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        self->BackOnTrackAfter(w->timers[1]);
+        self->BackOnTrackAfter(work->timers[1]);
         if (self->hitState == ITEMHIT_HIT) {
             self->HitOff();
             self->ReactToHit();
@@ -303,28 +303,28 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->groundY) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        self->TimeOutChase(w->timers[0]);
+        self->TimeOutChase(work->timers[0]);
         break;
     }
 }
 
 /* Off the course or out of time: falls (not on a time-out) and fades. */
-static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
+static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work) {
     float gy;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &w->groundY);
-        self->BeginFallFade(&w->timers[0]);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+        self->BeginFallFade(&work->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (w->timers[0] == 0) {
+    if (work->timers[0] == 0) {
         if (self->FadeStep(0.05f)) {
             self->sprite.alpha = 0.0f;
             self->SetState(ITEM_STATE_DONE);
@@ -333,14 +333,14 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->RideGround(gy, w->groundY);
+        self->RideGround(gy, work->groundY);
     }
     self->EaseScale(2.0f);
 }
 
 /* The part breaks into six pieces: which piece model each one uses, by part
  * kind, and the pieces' scales. */
-static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w) {
+static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *work) {
     unsigned char idx[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
     Vec pos[6] = { { 1.5f, 1.5f, 1.5f },
                        { 0.3f, 0.2f, 0.3f },
@@ -356,7 +356,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
             smoke->ThrowFrom(&self->position, 0.6f, -180.0f, 180.0f);
             smoke->work.smoke.grows = 1;
             smoke->work.smoke.size = SMOKE_NORMAL;
-            smoke->work.driver = w->target;
+            smoke->work.driver = work->target;
             switch (self->kind) {
             case ITEM_ONBORO_HANDLE:
                 part = idx[0][i];
@@ -381,57 +381,57 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
     self->SetState(ITEM_STATE_DONE);
 }
 
-static void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *w) {
+static void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *work) {
     self->sprite.animated = 0;
-    Item_KartPart_SpawnPieces(self, w);
+    Item_KartPart_SpawnPieces(self, work);
 }
 
 /* After a kart hit: bounces off that kart, hits it and fades. */
-static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
+static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work) {
     Vec kartPos;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->PrepareHitRebound(&w->offset, &w->anchor, &w->timers[0]);
+        self->PrepareHitRebound(&work->offset, &work->anchor, &work->timers[0]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
-        Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
-        if (w->timers[0] == 0) {
-            if (w->bounces) {
-                self->DispatchHit(0, &self->position, w->target);
+        Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
+        if (work->timers[0] == 0) {
+            if (work->bounces) {
+                self->DispatchHit(0, &self->position, work->target);
             }
-            if (w->bounces) {
+            if (work->bounces) {
                 self->step++;
             } else {
-                Item_KartPart_Burst(self, w);
+                Item_KartPart_Burst(self, work);
                 return;
             }
         }
         break;
     case ITEM_REBOUND_FADE:
-        Vec3_Scale(0.9f, &w->offset, &w->offset);
+        Vec3_Scale(0.9f, &work->offset, &work->offset);
         if (self->FadeStep(0.05f)) {
             self->Finish();
             return;
         }
         break;
     }
-    w->target->GetRootPosition(&kartPos);
-    Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
+    work->target->GetRootPosition(&kartPos);
+    Vec3_Add_DestFirst(&self->position, &kartPos, &work->offset);
     self->EaseScale(2.0f);
 }
 
 /* ITEMCOLL_HELD (ItemObject::CheckCollision never returns it): shrinks into
  * the target's teresa joint (KARTJOINT_TERESA); the target gets the item. */
-static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w) {
-    self->ReturnToOwner(&w->groundY, &w->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *work) {
+    self->ReturnToOwner(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w) {
-    self->OrbitHitter(&w->anchor, &w->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *work) {
+    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
-static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *w) {
-    Item_KartPart_Burst(self, w);
+static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *work) {
+    Item_KartPart_Burst(self, work);
 }

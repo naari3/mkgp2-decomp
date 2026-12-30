@@ -22,22 +22,22 @@
  * (KartDriver::CancelItem) as a hit, which sets the user's itemResult. The
  * launch flag frees it. */
 void Item_Tick_Bero(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_YOSHI_BERO);
         self->sprite.animated = 0;
         self->sprite.SetMatrixSourceEnabled(1);
-        w->used = 0;
+        work->used = 0;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
-        if (w->used) {
+        if (work->used) {
             self->StartSpriteAnim(2);
             self->sprite.animated = 1;
-            w->used = 0;
+            work->used = 0;
         }
         if (self->sprite.animated) {
             if (self->sprite.frame == 10.0f) {
@@ -47,10 +47,10 @@ void Item_Tick_Bero(ItemObject *self) {
                 self->sprite.animated = 0;
             }
         }
-        if (self->CheckCollision() == ITEMCOLL_HIT && w->driver != ItemTracker_GetTargetKart(self)) {
+        if (self->CheckCollision() == ITEMCOLL_HIT && work->driver != ItemTracker_GetTargetKart(self)) {
             self->DispatchHit(0, 0, 0);
             ItemTracker_GetTargetKart(self)->CancelItem();
-            w->driver->usesLeft = 1;
+            work->driver->usesLeft = 1;
         }
         if (self->sprite.animated) {
             ItemTracker_SetTrackPhase(self, 1);
@@ -58,16 +58,16 @@ void Item_Tick_Bero(ItemObject *self) {
             ItemTracker_SetTrackPhase(self, 0);
         }
         if (self->sprite.animated) {
-            Mtx_Copy(self->sprite.matrix, w->driver->GetJointByIdx(KARTJOINT_HEAD));
+            Mtx_Copy(self->sprite.matrix, work->driver->GetJointByIdx(KARTJOINT_HEAD));
             self->PositionFromMatrix();
             self->scale = 1.0f;
         }
-        if (w->launch) {
+        if (work->launch) {
             ItemTracker_ReleaseLock(self);
             self->Dispose();
             return;
         }
         break;
     }
-    Timers_Tick(w->timers);
+    Timers_Tick(work->timers);
 }

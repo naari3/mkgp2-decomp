@@ -87,7 +87,7 @@ struct ItemObject {
             float radiusScale;  /* scales both ends of the kart collision cone */
         } kartCollision;
     };
-    void CheckKartCollision(ItemObject *item);
+    void CheckKartCollision(ItemObject *self);
     void CheckPairCollision(ItemObject *b);
     float HomingSteerAngle(const Vec *origin, float currentYaw, int scanEnabled);
     void LogHit(int ownerSlot);

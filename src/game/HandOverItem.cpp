@@ -42,28 +42,28 @@ enum HandOverAnim {
  * its own kart (GrantItemIfBounded). With nobody found it fades out. */
 
 /* Defined below. */
-void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub);
+void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work);
 
 /* The magic hand's tick (g_itemClassTable). */
 void Item_Tick_HandOver(ItemObject *self) {
-    HandOverWork *sub = (HandOverWork *)self->work;
+    HandOverWork *work = (HandOverWork *)self->work;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_E_01_MAGIC_HAND);
         self->SetState(ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        Item_HandOver_HandToHand(self, sub);
+        Item_HandOver_HandToHand(self, work);
         break;
     case ITEM_STATE_REACT:
     case ITEM_STATE_DONE:
         self->DecrementCategoryBudget();
-        sub->driver->noItems = 0;
+        work->driver->noItems = 0;
         self->FreeToPool();
         return;
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    Timers_Tick(sub->timers);
+    Timers_Tick(work->timers);
 }
 
 /* The magic hand's step after ITEM_STEP_THROWN, and the sub steps of both
@@ -90,22 +90,22 @@ static inline void GetPlaceAboveHand(KartDriver *&kart, Vec &at) {
 }
 
 /* In the hand, until it is thrown or taken away. */
-static inline void TickHeld(ItemObject *self, HandOverWork *sub) {
+static inline void TickHeld(ItemObject *self, HandOverWork *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->ShowOnHand(HANDANIM_HELD);
         self->subStep++;
     case ITEM_STEP_RUN:
-        self->HoldOnHandJoint(sub->driver, 1.0f, DEG_TO_RAD(-15.0f), 1.5f);
-        switch (sub->launch) {
+        self->HoldOnHandJoint(work->driver, 1.0f, DEG_TO_RAD(-15.0f), 1.5f);
+        switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
             self->sprite.SetMatrixSourceEnabled(0);
-            sub->launch = 0;
+            work->launch = 0;
             self->sprite.alpha = 1.0f;
             self->NextStep();
             break;
         case ITEM_LAUNCH_DISCARD:
-            self->Discard(&sub->launch);
+            self->Discard(&work->launch);
             break;
         }
         break;
@@ -116,7 +116,7 @@ static inline void TickHeld(ItemObject *self, HandOverWork *sub) {
  * the long one; an older hand of the same kart gives up) looking for a kart
  * within 70 and 45 degrees ahead. Found, it reaches out, takes that kart's
  * item (SE_HAND_OVER, a hit), and brings it back to the user's hand. */
-void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
+void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
     float m[4][4];
     float inv[4][4];
     Vec pos;
@@ -126,27 +126,27 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        TickHeld(self, sub);
+        TickHeld(self, work);
         break;
     case ITEM_STEP_THROWN: {
-        sub->driver->GetRootMatrix44(m, &pos);
+        work->driver->GetRootMatrix44(m, &pos);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->StartSpriteAnim(HANDANIM_THROWN);
             Mtx44_Inverse_GaussJordan(inv, m);
-            Mtx44_TransformVec3(&sub->offset, inv, self->position);
-            if (sub->longLife) {
-                sub->timers[0] = 780;
+            Mtx44_TransformVec3(&work->offset, inv, self->position);
+            if (work->longLife) {
+                work->timers[0] = 780;
             } else {
-                sub->timers[0] = 600;
+                work->timers[0] = 600;
             }
-            sub->angle = DEG_TO_RAD(-90.0f);
-            sub->blend = 0.0f;
+            work->angle = DEG_TO_RAD(-90.0f);
+            work->blend = 0.0f;
             for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
                 ItemObject *it = &g_itemObjectManager.slots[i];
                 if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)it->work;
-                    if (sub->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == ITEM_STEP_THROWN &&
+                    if (work->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == ITEM_STEP_THROWN &&
                         it->subStep == HANDOVER_SEARCH) {
                         isub->timers[0] = 0;
                     }
@@ -154,11 +154,11 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             }
             self->subStep++;
         case HANDOVER_SEARCH:
-            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, Mtx44_GetYawOfPosZ(m),
+            work->target = FindNearestDriverWithinConeAndRadius(pos, work->driver, 1, Mtx44_GetYawOfPosZ(m),
                                                                DEG_TO_RAD(45.0f), 70.0f);
-            if (sub->target != 0) {
+            if (work->target != 0) {
                 self->NextStep();
-            } else if (sub->timers[0] == 0) {
+            } else if (work->timers[0] == 0) {
                 self->subStep++;
             }
             break;
@@ -172,41 +172,41 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             self->StartSpriteAnim(HANDANIM_RETURN);
         }
-        Float_StepUp(&sub->blend, 1.0f / 15.0f, 1.0f);
-        Angle_TurnBy(sub->angle, 2.0f);
+        Float_StepUp(&work->blend, 1.0f / 15.0f, 1.0f);
+        Angle_TurnBy(work->angle, 2.0f);
         Vec dir = { 0.0f, 7.0f, 10.0f };
-        Vec2_RotateY(&dir, &dir, DEG_TO_RAD(45.0f) * sinf(sub->angle));
-        Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
-        Mtx44_TransformVec3(&self->position, m, sub->offset);
-        y = Angle_Wrap(DEG_TO_RAD(45.0f) * sinf(sub->angle) + Mtx44_GetYawOfPosZ(m) + DEG_TO_RAD(180.0f));
-        self->rotation.y = Angle_Wrap(Blend(self->rotation.y, y, sub->blend));
-        self->scale = 1.5f * sub->driver->GetItemSizeFactor();
-        self->HideInFirstPerson(sub->driver);
+        Vec2_RotateY(&dir, &dir, DEG_TO_RAD(45.0f) * sinf(work->angle));
+        Vec3_Lerp(&work->offset, dir, work->offset, work->blend);
+        Mtx44_TransformVec3(&self->position, m, work->offset);
+        y = Angle_Wrap(DEG_TO_RAD(45.0f) * sinf(work->angle) + Mtx44_GetYawOfPosZ(m) + DEG_TO_RAD(180.0f));
+        self->rotation.y = Angle_Wrap(Blend(self->rotation.y, y, work->blend));
+        self->scale = 1.5f * work->driver->GetItemSizeFactor();
+        self->HideInFirstPerson(work->driver);
         break;
     }
     case HANDOVER_STEAL: {
         Vec pa;
-        GetPlaceAboveHand(sub->target, pa);
+        GetPlaceAboveHand(work->target, pa);
         Vec pb;
-        GetPlaceAboveHand(sub->driver, pb);
+        GetPlaceAboveHand(work->driver, pb);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
-            sub->blend = 0.0f;
+            work->blend = 0.0f;
             self->NextSubStep();
         case HANDOVER_REACH:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
                 self->StartSpriteAnim(HANDANIM_RETURN);
-                sub->angle = 0.0f;
+                work->angle = 0.0f;
                 self->mode++;
             case ITEM_STEP_RUN:
-                Vec3_Lerp(&self->position, pa, self->position, sub->angle);
-                sub->angle += 0.05f;
-                if (1.0f < sub->angle) {
-                    sub->angle = 1.0f;
-                    sub->takerState = sub->target->CancelItem();
-                    self->DispatchHit(0, &self->position, sub->target);
+                Vec3_Lerp(&self->position, pa, self->position, work->angle);
+                work->angle += 0.05f;
+                if (1.0f < work->angle) {
+                    work->angle = 1.0f;
+                    work->takerState = work->target->CancelItem();
+                    self->DispatchHit(0, &self->position, work->target);
                     SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position);
                     self->NextSubStep();
                 }
@@ -229,21 +229,21 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
         case HANDOVER_BRING_BACK:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                sub->angle = 0.0f;
+                work->angle = 0.0f;
                 self->mode++;
             case ITEM_STEP_RUN:
-                Vec3_Lerp(&self->position, pb, self->position, sub->angle);
-                sub->angle += 0.05f;
-                if (1.0f < sub->angle) {
-                    sub->driver->GrantItemIfBounded(sub->takerState, 0);
-                    sub->angle = 1.0f;
+                Vec3_Lerp(&self->position, pb, self->position, work->angle);
+                work->angle += 0.05f;
+                if (1.0f < work->angle) {
+                    work->driver->GrantItemIfBounded(work->takerState, 0);
+                    work->angle = 1.0f;
                     self->NextSubStep();
                 }
                 break;
             }
             break;
         case HANDOVER_FADE_OUT:
-            self->HideInFirstPerson(sub->driver);
+            self->HideInFirstPerson(work->driver);
             Vec3_Copy(&self->position, &pb);
             if (self->FadeStep(0.1f)) {
                 self->Finish();
@@ -252,12 +252,12 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             break;
         }
         if (self->subStep != HANDOVER_FADE_OUT) {
-            Float_StepUp(&sub->blend, 0.1f, 1.0f);
+            Float_StepUp(&work->blend, 0.1f, 1.0f);
             y = Vec3_HorizontalYawTo(&pa, &pb);
             self->rotation.y =
-                Angle_Wrap(Blend(self->rotation.y, y, sub->blend));
+                Angle_Wrap(Blend(self->rotation.y, y, work->blend));
         }
-        self->scale = 1.5f * sub->driver->GetItemSizeFactor();
+        self->scale = 1.5f * work->driver->GetItemSizeFactor();
         break;
     }
     }

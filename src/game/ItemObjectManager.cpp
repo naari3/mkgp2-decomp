@@ -49,33 +49,33 @@ ItemObjectManager g_itemObjectManager;
 int g_itemPoolCursor;
 
 /* The centre and radius of the item for the collision test. */
-inline void ItemObjectManager::PlaceCenter(ItemObject *item) {
-    if (item->inUse) {
-        const ItemModelRow *desc = &g_itemDescriptorTable[item->sprite.modelIndex];
+inline void ItemObjectManager::PlaceCenter(ItemObject *self) {
+    if (self->inUse) {
+        const ItemModelRow *desc = &g_itemDescriptorTable[self->sprite.modelIndex];
         if (desc->hasJoint) {
-            if (JointByName_GetWorldPosition(&item->center, &item->sprite, desc->joint) == 0) {
-                Vec3_Copy(&item->center, &item->position);
+            if (JointByName_GetWorldPosition(&self->center, &self->sprite, desc->joint) == 0) {
+                Vec3_Copy(&self->center, &self->position);
             }
         } else {
-            Vec3_Copy(&item->center, &item->position);
+            Vec3_Copy(&self->center, &self->position);
         }
-        item->radius = item->scale * g_itemDescriptorTable[item->sprite.modelIndex].radius;
-        if (item->radius < 0.0f) {
-            item->radius = 1.0f;
+        self->radius = self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius;
+        if (self->radius < 0.0f) {
+            self->radius = 1.0f;
         }
     }
 }
 
-inline void ItemObjectManager::TickItem(ItemObject *item) {
-    if (item->inUse) {
-        if (item->tick) {
-            item->tick(item);
+inline void ItemObjectManager::TickItem(ItemObject *self) {
+    if (self->inUse) {
+        if (self->tick) {
+            self->tick(self);
         }
-        if (!(item->sprite.flags & SPRITE_OWN_ANIM)) {
-            item->sprite.TickAnim();
+        if (!(self->sprite.flags & SPRITE_OWN_ANIM)) {
+            self->sprite.TickAnim();
         }
-        if (item->postTick) {
-            item->postTick(item);
+        if (self->postTick) {
+            self->postTick(self);
         }
     }
 }
@@ -389,7 +389,7 @@ void ItemObject::CheckPairCollision(ItemObject *other) {
  * is a vertical cone of height 60*scale whose radius blends from 10*scale*k
  * at the base to 40*scale*k at the top. On contact, items of ITEMPRI_FRAGILE
  * to _MEDIUM are knocked upward and remember the kart; _HEAVY stops the kart. */
-void ItemObject::CheckKartCollision(ItemObject *item) {
+void ItemObject::CheckKartCollision(ItemObject *self) {
     Vec kartPos;
     Vec itemPos;
     float kartY;
@@ -399,7 +399,7 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     float itemR;
     float y;
 
-    if (this == 0 || item == 0) {
+    if (this == 0 || self == 0) {
         return;
     }
 
@@ -409,10 +409,10 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     height = 60.0f * scale;
     baseR = (10.0f * scale) * radiusScale;
     topR = (40.0f * scale) * radiusScale;
-    Vec3_Copy(&itemPos, &item->center);
+    Vec3_Copy(&itemPos, &self->center);
 
     kartY = kartPos.y;
-    itemR = item->radius;
+    itemR = self->radius;
     float itemY = itemPos.y;
     float top = kartY + height;
     if (top < itemY - itemR) {
@@ -434,12 +434,12 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
         return;
     }
 
-    if (item->hitPriority == ITEMPRI_FRAGILE || item->hitPriority == ITEMPRI_LIGHT || item->hitPriority == ITEMPRI_MEDIUM) {
-        item->hitState = ITEMHIT_HIT;
-        item->hitSource = ITEMHIT_SRC_KART;
-        Vec3_Set(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
-        item->hitBy = this;
-    } else if (item->hitPriority == ITEMPRI_HEAVY) {
+    if (self->hitPriority == ITEMPRI_FRAGILE || self->hitPriority == ITEMPRI_LIGHT || self->hitPriority == ITEMPRI_MEDIUM) {
+        self->hitState = ITEMHIT_HIT;
+        self->hitSource = ITEMHIT_SRC_KART;
+        Vec3_Set(&self->hitImpulse, 0.0f, 1.0f, 0.0f);
+        self->hitBy = this;
+    } else if (self->hitPriority == ITEMPRI_HEAVY) {
         hitState = ITEMHIT_HIT;
         hitSource = ITEMHIT_SRC_ITEM;
         Vec3_Set(&hitImpulse, 0.0f, 0.0f, 0.0f);

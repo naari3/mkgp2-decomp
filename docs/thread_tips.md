@@ -16193,6 +16193,9 @@ local or parameter inside its own scope only, leaving members, strings and
 comments alone. It refuses a name that is already used there. Local names never
 change the code, so a run needs only one build to check for typing errors.
 
+In the item files the item is `self` and its work area `work` everywhere (it was
+`self`/`item` and `w`/`sub`/`context`/`state`, by file).
+
 ## Splitting a long update function (12-30)
 
 `python3 -I tools/helpers/extract_blocks.py find FILE FUNCTION 7` tries every

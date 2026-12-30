@@ -40,70 +40,70 @@ float g_heartCarryRollAmp = DEG_TO_RAD(10.0f);
 float g_heartCarryBobAmp = 1.0f;
 
 /* Defined below. */
-void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub);
-void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub);
+void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *work);
+void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *work);
 
 /* The heart's tick: carried, then released; keeps its heart effect at
  * the centre joint. When done, the holder may get items again. */
 void Item_Tick_HeartCompound(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
+    ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(g_heartCompoundModelIndex);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        sub->fx = DrawEffect_SpawnDirect(Effect_HeartCompound_Update);
+        work->fx = DrawEffect_SpawnDirect(Effect_HeartCompound_Update);
         self->SetState(ITEM_STATE_ACTIVE);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
-            Item_HeartCompound_CarryPhase(self, sub);
+            Item_HeartCompound_CarryPhase(self, work);
             break;
         case ITEM_STEP_RUN:
-            Item_HeartCompound_ReleasePhase(self, sub);
+            Item_HeartCompound_ReleasePhase(self, work);
             break;
         }
         break;
     case ITEM_STATE_REACT:
         break;
     case ITEM_STATE_DONE:
-        if (sub->fx != 0) {
-            sub->fx->finished = HEARTS_END_FREE;
+        if (work->fx != 0) {
+            work->fx->finished = HEARTS_END_FREE;
         }
-        sub->fx = 0;
-        sub->driver->noItems = 0;
+        work->fx = 0;
+        work->driver->noItems = 0;
         self->FreeToPool();
         return;
     }
 
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
-    if (sub->fx != 0) {
+    if (work->fx != 0) {
         Mtx jm;
         JointByName_GetMatrix(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {
-            sub->fx->HeartCompound_PlaceChildren(jm, self->rotation.y, self->scale, self->sprite.alpha);
+            work->fx->HeartCompound_PlaceChildren(jm, self->rotation.y, self->scale, self->sprite.alpha);
         } else {
-            sub->fx->HeartCompound_PlaceChildren(jm, self->rotation.y, self->scale, 0.0f);
+            work->fx->HeartCompound_PlaceChildren(jm, self->rotation.y, self->scale, 0.0f);
         }
     }
-    if (sub->timers[0] != 0) {
-        (sub->timers[0])--;
+    if (work->timers[0] != 0) {
+        (work->timers[0])--;
     }
-    if (sub->timers[1] != 0) {
-        (sub->timers[1])--;
+    if (work->timers[1] != 0) {
+        (work->timers[1])--;
     }
-    if (sub->timers[2] != 0) {
-        (sub->timers[2])--;
+    if (work->timers[2] != 0) {
+        (work->timers[2])--;
     }
-    if (sub->timers[3] != 0) {
-        (sub->timers[3])--;
+    if (work->timers[3] != 0) {
+        (work->timers[3])--;
     }
 }
 
 /* Bobs and rolls above the holder's hand until used (or discarded). */
-void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
+void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *work) {
     Mtx44 m;
     Vec rot;
     Vec ofs;
@@ -113,35 +113,35 @@ void Item_HeartCompound_CarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->sprite.SetMatrixSourceEnabled(1);
         self->BeginFadeIn();
-        sub->angle = 0.0f;
+        work->angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        Angle_Turn(sub->angle, g_heartCarryPhaseStep);
+        Angle_Turn(work->angle, g_heartCarryPhaseStep);
         rot.x = g_heartCarryRot.x;
         rot.y = g_heartCarryRot.y;
-        rot.z = g_heartCarryRollAmp * sinf(sub->angle) + g_heartCarryRot.z;
+        rot.z = g_heartCarryRollAmp * sinf(work->angle) + g_heartCarryRot.z;
         ofs.x = g_heartCarryOffset.x;
-        s = sinf(2.0f * sub->angle);
+        s = sinf(2.0f * work->angle);
         ofs.y = g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp + g_heartCarryOffset.y;
         ofs.z = g_heartCarryOffset.z;
         self->HoldInHand(ofs, rot, ITEMHOLD_FADE_IN, g_heartCarryScale);
         self->rotation.y = Mtx_GetYawOfPosZ(self->sprite.matrix);
-        self->HideInFirstPerson(sub->driver);
+        self->HideInFirstPerson(work->driver);
 
-        switch (sub->launch) {
+        switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            sub->launch = 0;
+            work->launch = 0;
             self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.alpha = 1.0f;
-            if (sub->driver != 0) {
-                sub->driver->GetRootMatrix44(m);
+            if (work->driver != 0) {
+                work->driver->GetRootMatrix44(m);
                 Mtx44_Inverse_GaussJordan(m, m);
-                Mtx44_TransformVec3(&sub->anchor, m, self->position);
+                Mtx44_TransformVec3(&work->anchor, m, self->position);
             }
             self->NextStep();
             break;
         case ITEM_LAUNCH_DISCARD:
-            sub->launch = 0;
+            work->launch = 0;
             self->Finish();
             break;
         }
@@ -157,25 +157,25 @@ enum HeartCompoundSubStep {
 
 /* Used: six hearts circle every other kart that holds an item, and 20
  * frames later those karts lose their items; the heart then rises away. */
-void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
+void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *work) {
     int i;
     RaceContextSlot *slot;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->velocity.y = 0.0f;
-        sub->height = 0.0f;
-        sub->phase = 0.0f;
-        sub->timers[0] = 10;
-        sub->timers[1] = 20;
-        if (sub->fx != 0) {
-            sub->fx->work.heartRing.used = 1;
+        work->height = 0.0f;
+        work->phase = 0.0f;
+        work->timers[0] = 10;
+        work->timers[1] = 20;
+        if (work->fx != 0) {
+            work->fx->work.heartRing.used = 1;
         }
         for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);
             if (slot != 0 && (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART)) {
                 KartDriver *kart = slot->ownerKart;
-                if (sub->driver != kart && kart->GetCurrentItemId() != -1) {
+                if (work->driver != kart && kart->GetCurrentItemId() != -1) {
                     for (int j = 0; j < 6; j++) {
                         DrawEffect *eff = DrawEffect_SpawnDirect(Effect_Heart_Update);
                         eff->work.turn.yaw = DEG_TO_RAD(60.0f) * j;
@@ -187,13 +187,13 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         }
         self->subStep++;
     case HEART_CIRCLE:
-        if (sub->timers[1] == 0) {
+        if (work->timers[1] == 0) {
             for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
                 slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 && (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART)) {
                     KartDriver *other = slot->ownerKart;
 
-                    if (sub->driver != other && other->GetCurrentItemId() != -1) {
+                    if (work->driver != other && other->GetCurrentItemId() != -1) {
                         other->CancelItem();
                     }
                 }
@@ -205,24 +205,24 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
 
-    self->HideInFirstPerson(sub->driver);
-    if (sub->timers[0] == 0) {
+    self->HideInFirstPerson(work->driver);
+    if (work->timers[0] == 0) {
         self->velocity.y += 0.08f;
     }
-    sub->height += self->velocity.y;
-    sub->phase += DEG_TO_RAD(40.0f);
-    if (sub->timers[1] == 0) {
+    work->height += self->velocity.y;
+    work->phase += DEG_TO_RAD(40.0f);
+    if (work->timers[1] == 0) {
         if (self->FadeStep(0.1f)) {
             self->Finish();
             return;
         }
     }
     self->EaseScale(0.8f);
-    if (sub->driver != 0) {
+    if (work->driver != 0) {
         Mtx44 m;
-        sub->driver->GetRootMatrix44(m);
-        Mtx44_TransformVec3(&self->position, m, sub->anchor);
-        self->position.y += sub->height;
-        self->rotation.y = Angle_Wrap(sub->phase + Mtx44_GetYawOfPosZ(m));
+        work->driver->GetRootMatrix44(m);
+        Mtx44_TransformVec3(&self->position, m, work->anchor);
+        self->position.y += work->height;
+        self->rotation.y = Angle_Wrap(work->phase + Mtx44_GetYawOfPosZ(m));
     }
 }
