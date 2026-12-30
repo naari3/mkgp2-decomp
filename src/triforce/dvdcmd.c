@@ -1,6 +1,7 @@
 /* Triforce extra DVD commands (0x65-0x67), issued through dvd.c's queue. */
 #include <dolphin.h>
 #include <dolphin/dvd.h>
+#include "triforce/dvdlow_private.h"
 
 typedef BOOL (*IssueCommand)(s32 prio, DVDCommandBlock* block);
 
@@ -12,7 +13,7 @@ extern OSThreadQueue __DVDThreadQueue;
  * at offset (amnet's DevWrite). */
 BOOL DVDCmd66AsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback,
                  s32 prio) {
-    block->command = 0x66;
+    block->command = DVDCMD_MB_WRITE;
     block->addr = addr;
     block->length = length;
     block->offset = offset;
@@ -23,7 +24,7 @@ BOOL DVDCmd66AsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s32 offse
 
 /* Queues command 0x65, which asks the media board for its id. */
 static inline BOOL Cmd65Async(DVDCommandBlock* block, DVDCBCallback callback) {
-    block->command = 0x65;
+    block->command = DVDCMD_MB_ID;
     block->callback = callback;
     return ((IssueCommand)__DVDGetIssueCommandAddr())(2, block);
 }

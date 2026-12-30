@@ -65,10 +65,10 @@ static BOOL DI_ContinueKeyExchange(void);
 void DI_InitMediaBoardCommands(u32 seed) {
     AmRand_Seed(seed);
     __DVDSetOptionalCommandChecker(CommandChecker);
-    __DVDSetImmCommand(0x65);
+    __DVDSetImmCommand(DVDCMD_MB_ID);
     __DVDSetImmCommand(0x67);
-    __DVDSetImmCommand(0x68);
-    __DVDSetDmaCommand(0x66);
+    __DVDSetImmCommand(DVDCMD_MB_KEY_EXCHANGE);
+    __DVDSetDmaCommand(DVDCMD_MB_WRITE);
     DIKey_Save();
 }
 
@@ -77,7 +77,7 @@ static void CommandChecker(DVDCommandBlock* block, DVDLowCallback cb) {
 
     __DIRegs[1] = __DIRegs[1];
     switch (block->command) {
-    case 0x66:
+    case DVDCMD_MB_WRITE:
         len = block->length - block->transferredSize;
         block->currTransferSize = len > 0x80000 ? 0x80000 : len;
         DI_DMA_Write_LowLevel((u8*)block->addr + block->transferredSize, block->currTransferSize,
@@ -86,10 +86,10 @@ static void CommandChecker(DVDCommandBlock* block, DVDLowCallback cb) {
     case 0x67:
         DI_SendCommandAB(block->length, cb);
         break;
-    case 0x65:
+    case DVDCMD_MB_ID:
         DI_SendInquiry(cb);
         break;
-    case 0x68:
+    case DVDCMD_MB_KEY_EXCHANGE:
         DI_StartKeyExchange(block->offset, block->length, block->currTransferSize, cb);
         break;
     }
