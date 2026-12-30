@@ -298,7 +298,7 @@ inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
     return 0;
 }
 
-/* One frame: drives the kart (slowed to half speed after the end), counts
+/* One frame: drives the kart (it coasts at half speed after the end), counts
  * the time down, zaps the kart as by ITEM_DENGEKI_STICK when it touches a
  * bar, and at the goal or when time runs out pays the coins for the time
  * taken and shows the result. */
@@ -325,8 +325,7 @@ int clCGamePC::Update() {
             memset(&info, 0, sizeof(info));
             info.position = pos;
             info.kind = ITEM_DENGEKI_STICK;
-            car->HandleObstacleHit(
-                &info);
+            car->HandleObstacleHit(&info);
         }
         if (goal->IsPassed(&pos)) {
             success = true;

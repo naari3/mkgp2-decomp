@@ -1,5 +1,6 @@
-/* clCGameDK, the challenge game of the DK STAGE (CUP_DK_CHALLENGE): the Noko
- * Noko challenge and time trial scene. */
+/* clCGameDK, the challenge game of the DK STAGE (CUP_DK_CHALLENGE): knock out
+ * enough Koopa Troopas (NokoNoko) with the 10 t hammer before the time runs
+ * out. */
 
 #include "game/ChallengeDrive.h"
 #include "game/Clamp.h"
@@ -89,18 +90,17 @@ struct clCGameDKCoin;
 
 struct IconPos { float x, y; };
 
-/* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no
- * code in this file reads the array. */
+/* The sprites of the digits 0 to 9; no code in this file reads the array. */
 static const int sUnusedIds[10] = {
     RES_COIN_DIGIT_0, RES_COIN_DIGIT_0 + 1, RES_COIN_DIGIT_0 + 2, RES_COIN_DIGIT_0 + 3, RES_COIN_DIGIT_0 + 4,
     RES_COIN_DIGIT_0 + 5, RES_COIN_DIGIT_0 + 6, RES_COIN_DIGIT_0 + 7, RES_COIN_DIGIT_0 + 8, RES_COIN_DIGIT_0 + 9
 };
 
-/* The counter of shells kicked: the plate, a shell, "x", the count, "/" and
- * the number to reach. */
+/* The counter of Koopa Troopas knocked out: the plate, a Koopa Troopa, "x",
+ * the count, "/" and the number to reach. */
 enum CounterIcon {
     ICON_PLATE,
-    ICON_SHELL,
+    ICON_NOKONOKO,
     ICON_TIMES,
     ICON_TENS,
     ICON_ONES,
@@ -124,7 +124,7 @@ struct IconSet {
         PreloadResource(RES_CH_COUNTER_SLASH);
         PreloadResource(RES_COIN_DIGIT_0);
         icons[ICON_PLATE].resId = RES_CH_COUNTER_PLATE;
-        icons[ICON_SHELL].resId = RES_CH_COUNTER_NOKONOKO;
+        icons[ICON_NOKONOKO].resId = RES_CH_COUNTER_NOKONOKO;
         icons[ICON_TIMES].resId = RES_CH_COUNTER_TIMES;
         icons[ICON_TENS].resId = RES_BLANK;
         icons[ICON_ONES].resId = RES_COIN_DIGIT_0;
@@ -147,7 +147,7 @@ struct IconSet {
 
 Vec g_nokoNokoCamEye, g_nokoNokoCamInterest;
 
-inline KartDriver *clCGameDK::GetRender() {
+inline KartDriver *clCGameDK::Driver() {
     return car->GetDriver();
 }
 
@@ -206,8 +206,9 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
     }
 }
 
-/* Constructor of the Noko Noko challenge mode, the same minigame-ctor shape
- * as clCGameDN::clCGameDN. */
+/* Builds the challenge: course, light and shadow, the kart at the start with
+ * the 10 t hammer in hand, Lakitu, cameras, water, HUD, the timer, the Koopa
+ * Troopas, their counter and the coins. */
 clCGameDK::clCGameDK() {
     float x, z;
 
@@ -265,13 +266,13 @@ inline void clCGameDK::CountTimeDown() {
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             NokoNoko_StopAllAlive();
-            GetRender()->usesLeft = 0;
+            Driver()->usesLeft = 0;
             g_raceEnded = 1;
         }
     }
 }
 
-/* The result with the number of NokoNoko beaten. */
+/* Shows the result with the number of Koopa Troopas knocked out. */
 inline void clCGameDK::ShowResult() {
     if (won) {
         hud->ShowChallengeResult(1, RecordResult(1, 0),
@@ -286,7 +287,8 @@ inline void clCGameDK::ShowResult() {
     }
 }
 
-/* A coin for every few of the Koopa Troopas hit. */
+/* Pays a coin for every `divisor` Koopa Troopas knocked out and shows the
+ * result; the camera circles the kart. */
 inline void clCGameDK::EndGame() {
     int coins = 0;
     CoinTable *divisor = MiniGame_GetCoinTable();
@@ -304,10 +306,10 @@ inline void clCGameDK::EndGame() {
     g_lakituStartAnimDone = 0;
 }
 
-/* Per-frame update of the Noko Noko challenge. Same frame shape as
- * clCGameYI::Update; adds the DK-coin shots fired at hit shells
- * (CGameCoin.hpp inline), the defeated counter icons and the nearest-shell
- * arrow. */
+/* One frame: drives the kart, swings the hammer without end once the race has
+ * started, knocks out the Koopa Troopas near the kart (12) and the hammer's
+ * head (8), counts them, turns the hammer to the side of the nearest one,
+ * counts the time down and, 30 frames after a win, shows the result. */
 int clCGameDK::Update() {
     float(*mtx)[4];
     Vec pos;
@@ -338,7 +340,7 @@ int clCGameDK::Update() {
     }
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && car->GetDriver()->CanReceiveItem(1)) {
         car->GetDriver()->UseItem(0, 0);
-        GetRender()->usesLeft = -1;
+        Driver()->usesLeft = -1;
     }
     Challenge_UpdateSurroundings(lakitu, environment);
     water->Update();
@@ -367,7 +369,7 @@ int clCGameDK::Update() {
             NokoNoko_StopAllAlive();
             won = true;
             endDelay = 30;
-            GetRender()->usesLeft = 0;
+            Driver()->usesLeft = 0;
             g_raceEnded = 1;
         } else {
             Vec target;
@@ -380,17 +382,17 @@ int clCGameDK::Update() {
                 PSVECNormalize(&pos, &pos);
                 float dot = PSVECDotProduct(&target, &pos);
                 if (dot > 0.5f) {
-                    GetRender()->attackSide = 0.0f;
+                    Driver()->attackSide = 0.0f; /* ahead */
                 } else if (dot > -0.4f) {
                     Mtx_GetAxisX(&pos, mtx);
                     PSVECNormalize(&pos, &pos);
                     if (PSVECDotProduct(&target, &pos) > 0.0f) {
-                        GetRender()->attackSide = 1.0f;
+                        Driver()->attackSide = 1.0f;
                     } else {
-                        GetRender()->attackSide = 2.0f;
+                        Driver()->attackSide = 2.0f;
                     }
                 } else {
-                    GetRender()->attackSide = 0.0f;
+                    Driver()->attackSide = 0.0f; /* behind: no side */
                 }
             }
         }

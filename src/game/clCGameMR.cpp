@@ -99,7 +99,10 @@ struct FigureSet {
     int count;
 };
 
-extern const Vec g_suikaBallCheckpoints[4][2];
+/* The checkpoint lines on the way to the goal, and the groups of figures. */
+enum { SUIKA_CHECKPOINTS = 4, FIGURE_GROUPS = 3 };
+
+extern const Vec g_suikaBallCheckpoints[SUIKA_CHECKPOINTS][2];
 Vec g_suikaCamEye;
 Vec g_suikaCamInterest;
 
@@ -146,14 +149,14 @@ extern const JointPair g_poihanaJointNames[8] = {
     { "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d3_joint" },
 };
 
-static const JointSetDesc s_jointSets[3] = {
+static const JointSetDesc s_jointSets[FIGURE_GROUPS] = {
     { "MH_challenge_kinopio.dat", "MH_challenge_kinopio_set.dat", g_kinopioJointNames, 10 },
     { "MH_challenge_monte.dat", "MH_challenge_monte_set.dat", g_monteJointNames, 6 },
     { "MH_challenge_poihana.dat", "MH_challenge_poihana_set.dat", g_poihanaJointNames, 8 },
 };
 
 /* The four checkpoint lines the ball has to cross in order (end points). */
-extern const Vec g_suikaBallCheckpoints[4][2] = {
+extern const Vec g_suikaBallCheckpoints[SUIKA_CHECKPOINTS][2] = {
     { { 1603.87f, 0.0f, 875.05f }, { 1659.19f, 0.0f, 958.76f } },
     { { 1166.56f, 0.0f, 949.29f }, { 1142.48f, 0.0f, 1045.98f } },
     { { 648.89f, 0.0f, 991.32f }, { 684.98f, 0.0f, 1083.0f } },
@@ -184,7 +187,7 @@ static inline void DrawCheckpointBands() {
     }
     float top = -180.0f;
     float bottom = -200.0f;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < SUIKA_CHECKPOINTS; i++) {
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32(g_suikaBallCheckpoints[i][1].x, top, g_suikaBallCheckpoints[i][1].z);
         GXColor1u32(0xE0202000);
@@ -227,17 +230,17 @@ struct GoalSegment {
 };
 
 struct GoalLineSet {
-    GoalSegment *lines[4];
+    GoalSegment *lines[SUIKA_CHECKPOINTS];
     int next;
     GoalLineSet(const Vec (*tbl)[2]) {
         next = 0;
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < SUIKA_CHECKPOINTS; i++) {
             lines[i] = new GoalSegment(tbl[i][0], tbl[i][1]);
         }
     }
     bool UpdateGates(Vec *pos);
     ~GoalLineSet() {
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < SUIKA_CHECKPOINTS; i++) {
             if (lines[i] != 0) {
                 delete lines[i];
             }
@@ -260,7 +263,7 @@ inline bool GoalSegment::IsPassed(Vec *pos) {
 
 /* The four lines count only in order. True when pos passes the next one. */
 inline bool GoalLineSet::UpdateGates(Vec *pos) {
-    if (next >= 4) {
+    if (next >= SUIKA_CHECKPOINTS) {
         return false;
     }
     if (lines[next]->IsPassed(pos) == true) {
@@ -276,7 +279,7 @@ inline void clCGameMR::AddBallToShadow(clShadow *shadow) {
     }
 }
 
-/* The melon that rolls over the course. */
+/* The watermelon ball at its start, with its course data. */
 inline void clCGameMR::CreateSuikaBall() {
     if ((suikaBall = new SuikaBallObj("MRO_suikaball.dat")) != 0) {
         suikaBall->SetPos(1950.6f, -195.0f, 539.1f);
@@ -290,7 +293,7 @@ inline void clCGameMR::CreateSuikaBall() {
 
 /* Builds the challenge: course, light and shadow, the kart at the start,
  * Lakitu, camera, HUD, the ball, sea and ripples, the goal line and
- * checkpoints, the Toad, Monty and Poihana figures and the coin
+ * checkpoints, the Toad, Monty Mole and Poihana figures and the coin
  * bursts. The goal line is built from its six coordinates: GoalSegment's
  * constructor fills two local points and hands them to Set() by value (two
  * points on the stack, then their copies). */
@@ -318,8 +321,8 @@ clCGameMR::clCGameMR() {
     sea = new clSea;
     ripple = new clRipple;
     goalLine = new GoalSegment(-150.37912f, -195.0f, 752.06f, -184.21106f, -195.0f, 842.5418f);
-    figures = new FigureSet[3];
-    for (unsigned int i = 0; i < 3; i++) {
+    figures = new FigureSet[FIGURE_GROUPS];
+    for (unsigned int i = 0; i < FIGURE_GROUPS; i++) {
         FigureSet *slot = &figures[i];
         slot->model = new clNormal3D(s_jointSets[i].model, 0);
         slot->model->SetAnimLoop();
@@ -358,7 +361,7 @@ clCGameMR::~clCGameMR() {
     delete sea;
     delete ripple;
     if (figures != 0) {
-        for (unsigned int i = 0; i < 3; i++) {
+        for (unsigned int i = 0; i < FIGURE_GROUPS; i++) {
             if (figures[i].joints != 0) {
                 delete[] figures[i].joints;
             }
@@ -392,7 +395,7 @@ inline void clCGameMR::PlayAmbience() {
     }
 }
 
-/* Cleared or out of time; the camera circles the kart. */
+/* Shows the result, cleared or out of time; the camera circles the kart. */
 inline void clCGameMR::ShowResult() {
     if (goalReached) {
         car->GetDriver()->ShowWinPose();
@@ -405,8 +408,9 @@ inline void clCGameMR::ShowResult() {
     }
 }
 
-/* A melon slows the kart down; it gets back to speed. */
-inline void clCGameMR::ReactToMelon() {
+/* The kart bumping into the ball drops to 0.3 of its speed and gets back to
+ * it by 0.01 a frame. */
+inline void clCGameMR::ReactToBump() {
     if (suikaBall->hit) {
         car->GetDriver()->ReactRear();
         SoundMgr_PlaySE(SE_MR_WATERMELON_HIT);
@@ -456,7 +460,7 @@ int clCGameMR::Update() {
     PSVECSubtract(&pos, &prevPos, &delta);
     prevPos = pos;
     suikaBall->UpdatePhysics(mtx, &delta, 12.0f);
-    ReactToMelon();
+    ReactToBump();
     car->SetSpeedScale(speedScale);
     sea->Update();
     ripple->Update();
@@ -479,7 +483,7 @@ int clCGameMR::Update() {
             coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-90.0f));
         }
         if (checkpoints->UpdateGates(&pos) == true) {
-            if (checkpoints->next <= 3) {
+            if (checkpoints->next <= SUIKA_CHECKPOINTS - 1) {
                 coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(30.0f));
                 coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-30.0f));
                 coins += 2;
@@ -493,7 +497,7 @@ int clCGameMR::Update() {
         }
     }
 
-    for (unsigned int i = 0; i < 3; i++) {
+    for (unsigned int i = 0; i < FIGURE_GROUPS; i++) {
         FigureSet *slot = &figures[i];
         slot->model->Exec();
         slot->setModel->Exec();
@@ -537,7 +541,7 @@ void clCGameMR::Draw() {
         suikaBall->Render();
         sea->Draw();
         ripple->Draw();
-        for (unsigned int i = 0; i < 3; i++) {
+        for (unsigned int i = 0; i < FIGURE_GROUPS; i++) {
             FigureSet *slot = &figures[i];
             for (int j = 0; j < slot->count; j++) {
                 if (slot->setJoints[j] != 0 && slot->joints[j] != 0) {

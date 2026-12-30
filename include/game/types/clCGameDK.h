@@ -5,7 +5,7 @@
 
 struct ChallengeGoalCamera; struct clMap; struct HSD_LObj; struct HudManager; struct IconSet; struct LakituStart; struct clCGameDKCoin; struct clCamera; struct clShadow; struct clWater;
 
-/* The DK coin challenge (src/game/clCGameDK.cpp). */
+/* The DK STAGE's challenge, Koopa Troopas and a hammer (src/game/clCGameDK.cpp). */
 struct KartDriver;
 struct Vec3c;
 struct Vec;
@@ -30,10 +30,10 @@ struct clCGameDK : clCGame {
     bool won;               /* every NokoNoko defeated */
     int endDelay;           /* frames left after the race ends before the result */
     int resultFrames;       /* frames since the result was shown */
-    int targetCount;        /* shells to defeat, from the course data (15 without) */
-    clCGameDKCoin *shots;
+    int targetCount;        /* Koopa Troopas to knock out, from the course data (15 without) */
+    clCGameDKCoin *shots;   /* the coins that fly out of them */
     clCGameDK();
-    KartDriver *GetRender();
+    KartDriver *Driver();
     void CountTimeDown();
     void ShowResult();
     void CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3c &vel);
