@@ -534,6 +534,16 @@ an inline whose parameter becomes the user variable, does not help these:
   helper that takes the timer or the scene, every register is right and only
   the reload is missing (5 lines); with the reload it is 45.
 - DrawEffectKartFx shield loop: see the comment there (2 lines, order only).
+- KartMovement::CollisionUpdate (`fabsf(vx / vz)`): formclimb.py over the
+  velocity turned by TransformCorner or Matrix44::TransformPoint, 12 unused
+  values from the old velocity, their place and type, a copy of the old
+  velocity and the angle's form, 1054 forms: 16 (formclimb's count, two for a
+  changed line) at best, registers only, and still with the fabsf quotient.
+- The four goto marks: the paid block written in place ends up in the middle
+  of the function, the original has it behind the return. No choice of
+  wording moves it, so there is nothing for formclimb to search. The same
+  goes for the unrolled calls (a loop with a call is never unrolled) and the
+  stand-in classes.
 - clFlowBtPlease `rankingMirrorX`: the [8][2] form is still 8 lines off at
   best (row and entry getters: 10 and 26), so the mark stays. The flat index
   is now `CourseIndex` (CourseUiTables.h), shared with

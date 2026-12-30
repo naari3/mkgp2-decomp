@@ -697,6 +697,7 @@ static void SpriteHandle_End2D(void) {
     HSD_StateInvalidate(HSD_STATE_ALL);
 }
 
+/* A layer out of range draws layer 0. */
 void SpriteHandle_DrawSingleLayer(int type) {
     int t = type;
     if (type < 0 || type >= SPRITE_LAYERS) {
@@ -865,6 +866,7 @@ void SpriteHandle_SetActiveFlag(int handle, unsigned char on) {
     }
 }
 
+/* Works out the corners and the culling again after a change. */
 void SpriteHandle_RecomputeCull(int handle) {
     if (handle != 0) {
         SpriteHandle *sprite = GetHandle(handle);

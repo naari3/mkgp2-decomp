@@ -48,6 +48,7 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *work);
 static void GreenShell_Rebound(ItemObject *self, GreenShellWork *work);
 static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *work);
 
+/* Picks the green, black or gold shell's model; the gold one gets sparks. */
 static inline void Spawn(ItemObject *self, GreenShellWork *work) {
     switch (self->kind) {
     case ITEM_MIDORI_KOURA:

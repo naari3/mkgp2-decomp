@@ -224,6 +224,8 @@ inline void ItemSelectState::ApplyFade(float fade) {
     prompt->color = 0xffffff00 | alpha;
 }
 
+/* A pale blue sprite at 0.6 of its size, one screen width (640) to the left
+ * of the screen's edge, at height *y. */
 static unsigned int MakeCell(unsigned int resource, const float *y) {
     ResCtrl cell;
     cell.resId = resource;
@@ -249,6 +251,7 @@ inline void ItemGridState::PresentationParams() {
     }
 }
 
+/* The first text of each row is red, the other three white. */
 inline void ItemGridState::SetTextAlpha(int alpha) {
     unsigned char bits = alpha;
     unsigned int color = 0xffffff00 | bits;
@@ -334,6 +337,7 @@ int RefillChoice::AdvanceRow() {
 /* clFlowItem: the item-award flow scene that owns the selection.      */
 /* ------------------------------------------------------------------ */
 
+/* Not drawn any more from count 3 on. */
 inline void RefillChoice::Draw() {
     if (count < 3) {
         for (int i = 0; i < 4; i++) {
@@ -884,6 +888,8 @@ static void StoreSelection(PlayerData *player, const ItemSelectState::Slot *slot
     for (int i = 0; i < 3; i++) player->selected[i] = slot[i].item;
 }
 
+/* Stores the three chosen items in the player data and as the round's
+ * choices, then deletes the groups, icons and sprites. */
 ItemSelectState::~ItemSelectState() {
     PlayerData *player = &g_playerData;
     StoreSelection(player, slots);

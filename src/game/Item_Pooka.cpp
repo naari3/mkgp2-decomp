@@ -159,6 +159,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *work) {
     Item_GrowScale(self, work, &work->growRatio);
 }
 
+/* Leaves the burst balloon effect in the item's place and ends the item. */
 static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *work) {
     DrawEffect *balloon = DrawEffect_SpawnDirect(Effect_PookaBalloon_Update);
     if (balloon != 0) {

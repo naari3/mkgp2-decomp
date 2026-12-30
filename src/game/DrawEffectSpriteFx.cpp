@@ -213,6 +213,7 @@ struct Carrots {
 
 /* What a ribbon's front sprite shows. */
 enum { RIBBON_FACE = 0, RIBBON_CAP = 1, RIBBON_OTHER = 2 };
+/* What the plate image shows: a character's face, a cap or anything else. */
 static int Ribbon_GetKind(int id) {
     switch (id) {
     case RES_CP_FACE_MARIO:
@@ -1572,6 +1573,7 @@ void Effect_ToonSmoke_Update(DrawEffect *self) {
     }
 }
 
+/* Replaces itself with 17 smoke effects, one of each variant. */
 void Effect_ToonSmoke_SpawnAll(DrawEffect *parent) {
     for (int i = 0; i < 17; ++i) {
         DrawEffect *child = DrawEffect_SpawnDirect(Effect_ToonSmoke_Update);

@@ -443,6 +443,7 @@ inline void CoinIcons::SetIcons(int shown) {
     SpriteLayer_SetResource(icons[4], tensResource);
 }
 
+/* On the way out the nine icons slide 640 to the right in ten frames. */
 inline void CoinIcons::UpdateIcons() {
     if (exiting != 0) {
         if (slide >= 1.0f) return;

@@ -1583,6 +1583,7 @@ void KartDriver::GetJointMatrixTransposed(int idx, float out[4][4]) {
     }
 }
 
+/* idx -1 is the kart's root. */
 void KartDriver::GetJointPosition(int idx, Vec *out) {
     float(*mtx)[4];
     if (idx == -1) {
@@ -2206,6 +2207,7 @@ void KartDriver::SetRemainingLaps(int laps) {
     lap = (laps < 0) ? 0 : laps;
 }
 
+/* Adds the driver to the ranking once; later calls return the same rank. */
 int KartDriver::RecordFinishRank(unsigned char finished) {
     if (rankFixed == 1) {
         return rank;

@@ -270,6 +270,8 @@ static ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
 
+/* The fire starter's hit as an alias is made as the plain hit object with
+ * common.aliased set; every other id gives 0. */
 static ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
 

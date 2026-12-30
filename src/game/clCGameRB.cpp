@@ -1171,6 +1171,7 @@ void RIRival::Update() {
     }
 }
 
+/* The coins are only given for a win. */
 inline void clCGameRB::ShowResult() {
     if (won) {
         SetChallengeCoins(MiniGame_GetCoinTable()->divisor);

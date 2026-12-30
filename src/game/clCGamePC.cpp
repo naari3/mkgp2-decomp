@@ -176,6 +176,8 @@ Vec g_biribiriCamInterest;
 
 extern const char *g_biribiriObjFiles[];
 
+/* Loads the seven models and works out each obstacle's centre (5.8 above the
+ * middle of its two end points) and the level direction across it. */
 inline BiribiriObstacles::BiribiriObstacles() {
     for (int i = 0; i < 7; i++) {
         model[i] = new clNormal3D(g_biribiriObjFiles[i], 0);

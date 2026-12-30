@@ -161,6 +161,7 @@ int Item_GetCategory(int idx) {
     return ItemClass_GetCategory(idx);
 }
 
+/* Starts without an item: both sprites are the "unknown item" tile, hidden. */
 ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     style = style_;
     layer = layer_;

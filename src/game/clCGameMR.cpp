@@ -264,6 +264,7 @@ inline bool GoalSegment::IsPassed(Vec *pos) {
     return false;
 }
 
+/* The four lines count only in order. True when pos passes the next one. */
 inline bool GoalLineSet::UpdateGates(Vec *pos) {
     if (next >= 4) {
         return false;

@@ -66,6 +66,8 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *work);
 static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work);
 static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work);
 
+/* Sets up the old steering wheel, the big and small tyre or the angular tyre,
+ * with an effect that is told which one it is. */
 static inline void Spawn(ItemObject *self, ThrownItemWork *work) {
     switch (self->kind) {
     case ITEM_ONBORO_HANDLE:

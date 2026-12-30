@@ -406,6 +406,8 @@ void clPlayCamera::BeginFadeCleanup() {
     fadeMode = CAMFADE_TO_NEAR;
 }
 
+/* Starts the spin, with the iris effect on the active camera. Returns 0 when
+ * it is spinning already. */
 int clPlayCamera::TriggerSpinFlash() {
     if (spin.on == 1) {
         return 0;
@@ -718,6 +720,7 @@ float PlayCam_YawFlipped(float yaw) {
     return 180.0f + yaw;
 }
 
+/* Remembers where the camera is and the level part of its viewing axis. */
 void clPlayCamera::SetHoldMode(int value) {
     Vec camera;
 
@@ -803,6 +806,7 @@ void PlayCamShake::Step() {
     }
 }
 
+/* Half of dir along the view's right axis. */
 void PlayCamShake::SetFromView(float dir) {
     clCamera *scene = GetCourseScene3D();
     if (scene != 0) {

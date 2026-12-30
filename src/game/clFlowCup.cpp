@@ -250,6 +250,9 @@ inline void clFlowCup::ResetSlots() {
     }
 }
 
+/* Opens the cup select screen. The first page's last cup is open once
+ * all cups are complete, the second page's once the last round (index 7) of
+ * seven cups is cleared; without a card both are. */
 clFlowCup::clFlowCup() {
     int count;
     SpriteSystem_EnsureInit();

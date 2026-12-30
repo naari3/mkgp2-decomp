@@ -957,6 +957,7 @@ inline void KoopaFireball::Update() {
     MoveFlames();
 }
 
+/* The fire is on from frame 60 to 150 of the flame animation. */
 inline void BossKoopa::BlowFire() {
     if (state == BossKoopa::KOOPA_FLAME && frame >= 60.0f && frame <= 150.0f) {
         fireball->SetActive(1);

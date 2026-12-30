@@ -738,6 +738,7 @@ void clCGameDN::Draw() {
 
 /* Per-frame physics, gameplay state machine and landing prediction. */
 
+/* To 0 up to 360 degrees. */
 static float WrapAngle(float a) {
     while (a >= 360.0f) {
         a -= 360.0f;

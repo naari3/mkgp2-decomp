@@ -74,6 +74,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *work);
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *work);
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *work);
 
+/* Picks the model of the thunder, snow or rain cloud. */
 static inline void Spawn(ItemObject *self) {
     switch (self->kind) {
     case ITEM_RAI_UN:

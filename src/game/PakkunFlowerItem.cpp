@@ -80,6 +80,9 @@ static inline void TickTether(ItemObject *self, PakkunFlowerWork *work) {
     self->PullBackThenFinish(&work->tether, work->tetherScale, 0.0f, 0.0f);
 }
 
+/* Sets up the flower as two objects with one half of the model each: this
+ * one shows the hati joint, a second one in work->hand the flower joint.
+ * Neither can hit yet. */
 static inline void Spawn(ItemObject *self, PakkunFlowerWork *work) {
     work->spawned = 1;
     self->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN);

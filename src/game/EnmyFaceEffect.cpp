@@ -863,6 +863,8 @@ static void RiseStart(Vec3c &v) {
     v.y = -30.0f;
 }
 
+/* Loads the pen and pencil models and the name and photo images. When the
+ * name is an emblem, its palette index is kept too. */
 clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
     hasPal = 0;
     nameRes = name;
@@ -887,6 +889,7 @@ clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
     }
 }
 
+/* Also gives back the palette slot of the emblem. */
 clEFacePoly::~clEFacePoly() {
     for (int i = 0; i < 2; i++) {
         SAFE_DELETE(models[i]);
