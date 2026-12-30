@@ -732,7 +732,7 @@ int clGameBattle::Update()
         int n = 0;
         for (int i = 0; i < 8; i++) {
             if (RaceSlot_GetDriverId(i) == RACESLOT_CPU_KART) {
-                CommCpuSlot *cpu = RingBuffer_GetRankSlot(n++);
+                CommCpuSlot *cpu = RingBuffer_GetCpuSlot(n++);
                 AIItemSlot *e = &g_aiItemSlots[i];
                 AIItemSlot_SetPosition(i, cpu);
                 e->yaw = cpu->yaw;
@@ -751,7 +751,7 @@ int clGameBattle::Update()
         int n = 0;
         for (int i = 0; i < 8; i++) {
             if (RaceSlot_GetDriverId(i) == RACESLOT_CPU_KART) {
-                CommCpuSlot *cpu = RingBuffer_GetRankSlot(n++);
+                CommCpuSlot *cpu = RingBuffer_GetCpuSlot(n++);
                 AIItemSlot *e = &g_aiItemSlots[i];
                 float *pos = AIItemSlot_GetEntry(i)->pos;
                 for (int k = 0; k < 3; k++) {
