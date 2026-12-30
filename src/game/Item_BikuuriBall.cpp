@@ -153,8 +153,8 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[1] = 5;
             break;

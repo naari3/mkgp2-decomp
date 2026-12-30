@@ -214,7 +214,7 @@ static void SpinUp_Tick(ItemObject *self, HandheldItemWork *work);
 void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work);
 
 /* A placeholder item: it waits for the launch request, then frees itself. */
-void Item_Tick_AwaitInitThenFree(ItemObject *self) {
+void Item_Tick_FreeOnLaunch(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->state = ITEM_STATE_ACTIVE;
@@ -370,7 +370,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     rot.x = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.x);
     rot.y = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.y);
     rot.z = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.z);
-    self->sprite.BuildJoint12EulerTransform(work->driver, jointPos, rot, self->scale);
+    self->sprite.PlaceInHand(work->driver, jointPos, rot, self->scale);
     self->PositionFromMatrix();
     if (self->kind == ITEM_BIYOYON_PUNCH) {
         self->sprite.SetAnim(1, 20.0f * work->swing);
@@ -514,7 +514,7 @@ void Item_Tick_Food(ItemObject *self) {
         rot.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
         rot.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
         rot.z = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.z);
-        self->sprite.BuildJoint12EulerTransform(work->driver, offset, rot, self->scale);
+        self->sprite.PlaceInHand(work->driver, offset, rot, self->scale);
     } else {
         rot2.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
         rot2.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);

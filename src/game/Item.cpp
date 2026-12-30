@@ -391,7 +391,7 @@ inline void ItemObject::MoveToKartFront(KartDriver *target, Vec &out) {
         float scale = 10.0f * target->GetKartSizeFactor();
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
-        KartDriver_GetJoint13_WorldPos(&kartCenter, target);
+        KartDriver_GetTeresaJointPos(&kartCenter, target);
         Vec3_Subtract_DestFirst(&fromKart, &g_drawEffectCamera.eye, &kartCenter);
         dist = Vec3_Magnitude(&fromKart);
         Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
@@ -630,7 +630,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
     Mtx44_TransformVec3(out, m, local);
 }
 
-void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
+void KartDriver_GetTeresaJointPos(Vec *out, KartDriver *driver)
 {
     driver->GetJointTranslation(KARTJOINT_TERESA, out);
 }
@@ -918,7 +918,10 @@ int ItemObject::AdvanceWhirl(Vec *offset, float step)
     return 0;
 }
 
-void Item_ComputeYawRelativeApproach(Vec *out, KartDriver *kart,
+/* The velocity of an item the kart turned away (ITEMCOLL_DEFLECTED): half
+ * the speed it had, straight away from the kart as seen from where the item
+ * was a frame ago. */
+void Item_DeflectFromKart(Vec *out, KartDriver *kart,
     Vec position, Vec direction)
 {
     Vec approach;
@@ -1194,7 +1197,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     PlaceScaled(work, local);
 }
 
-/* ItemObject::HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
+/* ItemObject::HoldInHand through SpriteSlot::PlaceInHand; mode 1
  * fades the item in. */
 void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
 {
@@ -1209,7 +1212,7 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
         break;
     }
     this->scale = scale * common.driver->GetHeldItemScale();
-    sprite.BuildJoint12EulerTransform(common.driver, offset, euler, this->scale);
+    sprite.PlaceInHand(common.driver, offset, euler, this->scale);
     PositionFromMatrix();
 }
 
@@ -1434,7 +1437,7 @@ static inline void TurnAlong(Vec &velocity, Vec &direction) {
  * speed, at the point *height above the ground under its next position,
  * with *height easing towards targetHeight by heightStep a frame. 0 (the
  * velocity unchanged) in a warp zone or with no ground ahead. */
-int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *self, float *height)
+int Item_FollowGround(float targetHeight, float heightStep, ItemObject *self, float *height)
 {
     Vec nextPosition;
     float groundY;
@@ -1566,7 +1569,7 @@ int ItemObject::WhirlInTornado(Vec *off, unsigned int keep, float spinX, float s
  * way, shrinks from tetherScale and spins by spinX / spinY. At the end the
  * kart is given the item (its hit alias) and the result is 1, as it is with
  * no item. */
-int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, ItemObject *self, float *progress)
+int Item_PullIntoTeresaJoint(float tetherScale, float spinX, float spinY, ItemObject *self, float *progress)
 {
     Vec jointPosition;
     if (self == 0) {
@@ -1582,7 +1585,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
         self->common.target->GrantItemIfBounded(ItemAlias_HitRemapLookup(self->kind), 0);
         return 1;
     }
-    KartDriver_GetJoint13_WorldPos(&jointPosition, self->common.target);
+    KartDriver_GetTeresaJointPos(&jointPosition, self->common.target);
     Vec3_Subtract_DestFirst(&self->velocity, &jointPosition, &self->position);
     Vec3_Scale(*progress, &self->velocity, &self->velocity);
     self->scale = tetherScale * (1.0f - *progress);
@@ -1618,7 +1621,7 @@ void ItemObject::PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *
 }
 
 /* Moves pos half a unit along dir, on the ground plane. */
-void Vec3_AddNormalizedXZ(ItemObject *owner, Vec *pos, Vec dir)
+void Item_NudgeAlongXZ(ItemObject *owner, Vec *pos, Vec dir)
 {
     Vec step;
     if (owner == 0) {
@@ -1636,7 +1639,7 @@ void Vec3_AddNormalizedXZ(ItemObject *owner, Vec *pos, Vec dir)
 /* The point 15 units (Wario x1.1, Bowser and DK x1.2) from the driver's
  * kart towards target on the ground plane, at target's height; straight
  * along world z when target is right above or below. */
-void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
+void Item_PointTowardFromKart(Vec *out, Vec target, KartDriver *driver)
 {
     Vec kartPos;
     Vec toTarget;

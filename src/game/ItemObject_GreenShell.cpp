@@ -269,8 +269,8 @@ void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[1] = 5;
             break;
@@ -406,7 +406,7 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *work) {
         GreenShell_Shatter(self, work, 1);
         return;
     }
-    Vec3_AddNormalizedXZ(self, &work->rebound, work->launchPos);
+    Item_NudgeAlongXZ(self, &work->rebound, work->launchPos);
     Item_StayBesideKart(self, work->target, work->rebound, root);
     GreenShell_Spin(self, work);
 }

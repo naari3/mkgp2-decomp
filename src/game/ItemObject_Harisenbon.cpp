@@ -357,8 +357,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             if ((work->phase == HARISENBON_PHASE_THROWN ||
                  work->phase == HARISENBON_PHASE_LUNGING) && result == ITEMCOLL_DEFLECTED) {
                 work->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&work->timers[1], 5);
                 break;
             }
@@ -404,7 +404,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         }
         if (work->phase != HARISENBON_PHASE_PLANTED) {
             if (work->phase == HARISENBON_PHASE_THROWN || work->phase == HARISENBON_PHASE_LUNGING) {
-                result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->height);
+                result = Item_FollowGround(7.0f, 7.0f, self, &work->height);
             } else {
                 result = self->AdvanceFallingDrop(0.0f, &landed, 0);
                 if (landed != 0) {
@@ -456,7 +456,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         }
         break;
     case HARISENBON_BOUND_REBOUND: {
-        Vec3_AddNormalizedXZ(self, &work->offset, work->vel);
+        Item_NudgeAlongXZ(self, &work->offset, work->vel);
         if (work->timers[0] == 0) {
             self->SetStep(HARISENBON_BOUND_FALL_OFF);
         }

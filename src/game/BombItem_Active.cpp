@@ -157,8 +157,8 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == ITEM_TOSS_FLY) {
                 w->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&w->timers[1], 5);
                 break;
             }

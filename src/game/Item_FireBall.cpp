@@ -101,7 +101,7 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *work) {
         Item_FireBall_SpawnHitSplash(self, work, SPLASH_BLOCKED, 0.0f);
         self->Finish();
     }
-    Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
+    Item_NudgeAlongXZ(self, &work->offset, work->anchor);
     Item_StayBesideKart(self, work->target, work->offset, tip);
     self->EaseScale(1.2f);
 }
@@ -305,8 +305,8 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[3] = 5;
             break;

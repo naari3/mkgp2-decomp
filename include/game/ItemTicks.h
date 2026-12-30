@@ -63,7 +63,7 @@ void Item_Tick_Unibo(struct ItemObject *self);
 void Item_Tick_UniboAttached(struct ItemObject *self);
 void Item_Tick_UsaMimi(struct ItemObject *self);
 void Item_Tick_WaraiBukuro(struct ItemObject *self);
-void Item_Tick_AwaitInitThenFree(struct ItemObject *self);
+void Item_Tick_FreeOnLaunch(struct ItemObject *self);
 void Item_Tick_Mushroom(struct ItemObject *self);
 void Item_Tick_KartGear(struct ItemObject *self);
 void Item_Tick_Powerup(struct ItemObject *self);

@@ -323,8 +323,8 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             self->SayHeld(w->driver);
             if (self->subStep != BANANA_ON_GROUND && result == ITEMCOLL_DEFLECTED) {
                 w->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&w->timers[2], 5);
                 break;
             }
@@ -375,7 +375,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             }
         }
         if (self->subStep == ITEM_STEP_SETUP || self->subStep == BANANA_SHOT_FLY) {
-            result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->groundY);
+            result = Item_FollowGround(7.0f, 7.0f, self, &w->groundY);
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
                 self->rotation.x = Angle_Wrap(DEG_TO_RAD(90.0f) + Vec3_ToPitch(&self->velocity));
             } else {
@@ -491,7 +491,7 @@ void Item_Banana_ReboundOffKart(ItemObject *item, BananaWork *state) {
         }
         break;
     case ITEM_REBOUND_SLIDE:
-        Vec3_AddNormalizedXZ(item, &state->offset, state->delta);
+        Item_NudgeAlongXZ(item, &state->offset, state->delta);
         if (state->timers[0] == 0) {
             item->SetStep(ITEM_REBOUND_FADE);
         }

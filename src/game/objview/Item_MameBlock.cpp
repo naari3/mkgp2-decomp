@@ -185,7 +185,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         self->React(ITEM_REACT_WALL);
         return;
     }
-    if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->groundY)) {
+    if (!Item_FollowGround(7.0f, 1.0f, self, &state->groundY)) {
         self->HitOff();
         self->sprite.shown = 0;
         self->SetState(ITEM_STATE_DONE);
@@ -363,7 +363,7 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
         self->step++;
     case ITEM_STEP_RUN:
         self->EaseScale(2.0f);
-        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->groundY);
+        Item_FollowGround(7.0f, 1.0f, self, &state->groundY);
         if (self->FadeStep(0.1f)) {
             self->sprite.shown = 0;
             self->SetState(ITEM_STATE_DONE);

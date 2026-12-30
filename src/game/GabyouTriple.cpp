@@ -268,8 +268,8 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
         case ITEMCOLL_DEFLECTED:
             if (self->subStep != GABYOU_STUCK && hit == ITEMCOLL_DEFLECTED) {
                 sub->counter = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&sub->timers[2], 5);
                 break;
             }

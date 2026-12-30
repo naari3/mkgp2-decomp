@@ -71,7 +71,7 @@ struct SpriteSlot {
     void StartFirstAnim();
     void Init(unsigned char modelIndex);
 
-    void BuildJoint12EulerTransform(struct KartDriver *driver, Vec offset, Vec euler, float scale);
+    void PlaceInHand(struct KartDriver *driver, Vec offset, Vec euler, float scale);
     SpriteAnimEntry *GetAnim();
     float GetFrame();
 };

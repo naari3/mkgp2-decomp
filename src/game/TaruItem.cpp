@@ -195,8 +195,8 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[2], 5);
             break;
         case ITEMCOLL_HELD:
@@ -333,7 +333,7 @@ static void TaruItem_ReboundHit(ItemObject *self, ItemWorkCommon *work) {
         }
         TaruItem_Shatter(self, work);
     } else {
-        Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+        Item_NudgeAlongXZ(self, &work->vel, work->anchor);
         Vec3_Add_DestFirst(&self->position, &base, &work->vel);
         self->EaseScale(5.0f);
         Angle_TurnBy(self->rotation.x, 15.0f);

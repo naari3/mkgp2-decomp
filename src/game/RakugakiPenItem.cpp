@@ -222,8 +222,8 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -265,7 +265,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_FollowGround(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }

@@ -155,7 +155,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *work) {
         return;
     }
     Item_CheckOpenAnim(self);
-    Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+    Item_NudgeAlongXZ(self, &work->vel, work->anchor);
     Item_StayBesideKart(self, work->target, work->vel, t);
     Item_GrowScale(self, work, &work->growRatio);
 }
@@ -243,8 +243,8 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
@@ -261,7 +261,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(2.0f * self->scale + 7.0f, 1.0f, self, &work->flown) &&
+        if (!Item_FollowGround(2.0f * self->scale + 7.0f, 1.0f, self, &work->flown) &&
             self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
@@ -310,7 +310,7 @@ static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(work->scaleRatio, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
+    if (Item_PullIntoTeresaJoint(work->scaleRatio, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
                                     &work->pull)) {
         self->Finish();
         return;

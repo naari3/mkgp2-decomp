@@ -241,14 +241,14 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *work) {
             }
             if (self->subStep == ITEM_TOSS_FLY && hit == ITEMCOLL_DEFLECTED) {
                 work->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 ItemTracker_SetTrackPhase(self, 0);
                 work->timers[1] = 5;
                 break;
             }
             self->StrikeAndEnd(hit, &work->target);
-            Item_ComputeBiasedTargetPos(&self->position, self->position, work->target);
+            Item_PointTowardFromKart(&self->position, self->position, work->target);
             self->Stop();
             self->React(ITEM_REACT_HIT_KART);
             return;

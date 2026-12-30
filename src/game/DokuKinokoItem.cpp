@@ -209,8 +209,8 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -240,7 +240,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
+        if (Item_FollowGround(7.0f, 1.0f, self, &work->groundY) == 0) {
             self->HitOff();
             self->sprite.castShadow = 0;
             self->React(ITEM_REACT_FELL);
@@ -320,7 +320,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *work) {
         self->step++;
         /* fallthrough */
     case ITEM_REBOUND_SLIDE:
-        Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+        Item_NudgeAlongXZ(self, &work->vel, work->anchor);
         if (work->timers[0] == 0) {
             self->SetStep(ITEM_REBOUND_FADE);
         }

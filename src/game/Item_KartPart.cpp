@@ -292,8 +292,8 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -313,7 +313,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work) {
             self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_FollowGround(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
@@ -405,7 +405,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work) {
         self->PrepareHitRebound(&work->offset, &work->anchor, &work->timers[0]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
-        Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
+        Item_NudgeAlongXZ(self, &work->offset, work->anchor);
         if (work->timers[0] == 0) {
             if (work->directHit) {
                 self->DispatchHit(0, &self->position, work->target);

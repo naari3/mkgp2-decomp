@@ -61,7 +61,7 @@ struct ItemWorkCommon {
         float animSpeed;  /* speed passed to the effect's animation, 0..1 */
         /* Pooka, which keeps its size in 0x14 */
         float floorY;      /* height of the ground below it */
-        float flown;       /* Item_AdvanceProjectileSimple: current height */
+        float flown;       /* Item_FollowGround: current height */
         float pull;        /* returning to the owner: progress */
         float growRatio;   /* scale relative to size */
     };

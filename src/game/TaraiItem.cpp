@@ -218,7 +218,7 @@ void Item_Tarai_Active(ItemObject *self, ItemWorkCommon *work)
             self->React(ITEM_REACT_WALL);
             break;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY)) {
+        if (!Item_FollowGround(7.0f, 7.0f, self, &work->groundY)) {
             self->hitState = ITEMHIT_OFF;
             self->React(ITEM_REACT_FELL);
             break;

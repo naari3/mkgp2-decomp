@@ -234,7 +234,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
     case ITEMCOLL_DEFLECTED:
         self->SayDeflected(work->driver);
         work->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+        Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
@@ -262,7 +262,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
         self->SetStep(GUNYA_BOUNCE);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
+    if (Item_FollowGround(7.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOffAndReact(ITEM_REACT_FELL);
         return;
     }
@@ -306,7 +306,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *work) {
         return;
     case ITEMCOLL_DEFLECTED:
         work->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+        Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
@@ -370,7 +370,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *work) {
         }
         break;
     }
-    Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
+    Item_NudgeAlongXZ(self, &work->offset, work->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &work->offset);
     self->EaseScale(2.0f);
     self->HideInFirstPerson(work->target);

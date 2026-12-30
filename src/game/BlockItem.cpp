@@ -178,8 +178,8 @@ void Item_Block_Active(ItemObject *self, ItemWorkCommon *work) {
             }
             if (self->subStep == ITEM_TOSS_FLY && collision == ITEMCOLL_DEFLECTED) {
                 work->counter = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&work->timers[1], 5);
                 break;
             } else {

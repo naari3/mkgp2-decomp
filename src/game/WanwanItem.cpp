@@ -306,8 +306,8 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FaceVelocity();
             work->angle = self->rotation.y;
             work->timers[1] = 30;
@@ -397,7 +397,7 @@ static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
+    if (Item_PullIntoTeresaJoint(work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
                                     &work->tether) != 0) {
         self->Finish();
     }

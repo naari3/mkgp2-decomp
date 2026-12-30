@@ -238,8 +238,8 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            self->position, self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                 self->position, self->velocity);
             self->FaceVelocityUntracked();
             work->timers[2] = 5;
             break;
@@ -278,7 +278,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             }
         }
         if (self->subStep == PIE_FLY) {
-            alive = Item_AdvanceProjectileSimple(15.0f, 15.0f, self, &work->groundY);
+            alive = Item_FollowGround(15.0f, 15.0f, self, &work->groundY);
             PointAlongPath(self);
         } else {
             if (self->subStep != PIE_SLIDE)

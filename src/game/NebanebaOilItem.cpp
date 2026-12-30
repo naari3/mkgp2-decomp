@@ -262,8 +262,8 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
             }
             if (self->subStep != NEBANEBA_POOL && hit == ITEMCOLL_DEFLECTED) {
                 work->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&work->timers[2], 5);
                 break;
             }

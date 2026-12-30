@@ -232,7 +232,7 @@ void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
  * (KARTJOINT_HAND): rotate by an Euler triple (Y, Z, X), translate by an
  * offset scaled by 1/KartDriver::GetItemSizeFactor, compose with the joint
  * matrix, then apply a uniform scale. */
-void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec euler, float scale)
+void SpriteSlot::PlaceInHand(KartDriver *driver, Vec offset, Vec euler, float scale)
 {
     float joint[4][4];
     float m[4][4];
