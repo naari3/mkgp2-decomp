@@ -22,7 +22,7 @@ struct VfxSlot {
     /* 0x00A */ unsigned char state;  /* enum SpriteAnimState, for g_effectModelTable rows of mode 1 */
     /* 0x00C */ float animFrame;
     /* 0x010 */ float speed;  /* frames per tick (SetAnimSpeed) */
-    /* 0x014 */ signed char visible;
+    /* 0x014 */ signed char visible;  /* 0: neither animated nor drawn (SpriteSlot::shown) */
     /* 0x018 */ float alpha;
     /* 0x01C */ Vec color;
     /* 0x028 */ unsigned char pad_028[0x4];

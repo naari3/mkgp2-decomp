@@ -21,3 +21,18 @@ DriveBehavior, clEnemyRunInterface (jump members).
 - clCamera: flag9 never read; radius is used by both modes.
 - clMenuInput: `held`/`edge` -> `command`/`prevCommand` (the filtered command
   and the one before); flag5 never read.
+- clInputInterface, ResCtrl, clShadow, RoundResult, LakituStart, ItemSelect,
+  Coin: names and comments agree with their users; no change.
+- clCarObject: `boostBlend` -> `catchUpFrames` (the VS catch-up's counter,
+  KartMovement_UpdateBoostVisualBlend, which is a catch-up, not a visual).
+- RaceContextSlot: `modeTimer` -> `phaseTimer`; driverIndex and targetDist
+  are never read.
+- KartVisual: `renderFrames` -> `tornadoFadeFrames`; matrixRow, localMatrix
+  never read.
+- TextManager: mode 1 draws at z, depth-tested (EName3D).
+- VfxSlot: visible stops the animation too (same as SpriteSlot::shown).
+
+Still to check: DrawEffect (and its work views), HSD_* (SDK shapes),
+FlowPanel, ISESlot, ChoicePanel, clEnemyThink, clCSAnim, PathEntry,
+NamCamCapture, clACamera, SceneLightSlot, RankSlot, KartAudioChannel,
+FinalLapBanner, CharacterData, CameraFrustum and the rest used by 2-4 files.

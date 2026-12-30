@@ -25,7 +25,7 @@ struct TextManager {
     unsigned int color;         /* 0x020 */
     unsigned short glyphs[256]; /* 0x024 0xFFFF-terminated */
     float z;                    /* 0x224 TextManager::SetPosZ, used when mode == 1 */
-    int mode;                   /* 0x228 0 or 1 */
+    int mode;                   /* 0x228 0 or 1: 1 draws at z, depth-tested (ResCtrl::depthTest; EName3D's name tags) */
     float advance;              /* 0x22C extra advance per glyph */
     TextManager() { Init(); }
 #ifdef TEXTMANAGER_STRINGNODE_DTOR
