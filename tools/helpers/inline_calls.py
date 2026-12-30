@@ -88,7 +88,7 @@ def pattern(cls, par, body, members, bare=False):
     for i, t in enumerate(tokens):
         prev = tokens[i - 1] if i else ''
         if t in par and prev not in ('.', '->'):
-            out.append('(?P=P_%s)' % t if t in seen else '(?P<P_%s>[^;{}]+?)' % t)
+            out.append('(?P=P_%s)' % t if t in seen else r'(?P<P_%s>(?!\s)[^;{}]+?)' % t)
             seen.add(t)
         elif cls and t == 'this':
             out.append(self_ref())
