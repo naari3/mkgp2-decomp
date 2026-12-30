@@ -13,8 +13,6 @@ struct InputCmdSample {
     unsigned char live;
 };
 
-extern "C"
-
 /* The input command reader of a kart (cmd.cpp; owned by clCarObject and
  * clCGameKP). */
 struct InputCmd {
