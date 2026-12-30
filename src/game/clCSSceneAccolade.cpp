@@ -2,8 +2,9 @@
  * 0x8014ADB4..0x8014D4B8: clCSSceneAccolade, the cup / race result screen
  * after a grand prix or versus race (result stage and platform, the prize
  * or reward item, a new title through clCSSceneGetTitle, the cup-clear
- * coins), with the pump models it stands on (ObjTrio / ObjPair and their
- * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
+ * coins), with the item models made of several parts (ObjTrio, the three
+ * bananas of ITEM_BANANA_TRAIN, and ObjPair, ITEM_PUMP and its stand, and
+ * their holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
 #include "game/SpriteAnimIds.h"
 #include "game/DegToRad.h"
@@ -183,7 +184,7 @@ extern "C" const RankVec2 sRankNameOnlyPos[13][6] = {
     {{296.0f, 124.0f}, {184.0f, 148.0f}, {399.0f, 164.0f}, {40.0f, 213.0f}, {484.0f, 212.0f}, {566.0f, 236.0f}},
 };
 
-/* the three pump models' placement (ObjTrio) */
+/* the three banana models' placement (ObjTrio, ITEM_BANANA_TRAIN) */
 static const Vec sBananaTrioPos[3] = {
     {2.28f, -2.6f, -8.0f},
     {0.71f, -3.3f, 0.0f},
@@ -228,8 +229,8 @@ inline void GtSetScale(clCSModel *o, float s, float k) {
     o->SetScale(v, v, v);
 }
 
-/* Three banana models for the item panel, placed by the trio tables and
- * starting invisible. */
+/* The three bananas of ITEM_BANANA_TRAIN for the item panel, placed by the
+ * trio tables and starting invisible. */
 inline ObjTrio::ObjTrio() {
     layer = 1;
     for (int i = 0; i < 3; i++) {
@@ -246,7 +247,7 @@ inline ObjTrio::ObjTrio() {
     }
 }
 
-/* pump + stand (item 0x9D) */
+/* ITEM_PUMP and its stand, for the item panel. */
 inline ObjPair::ObjPair() {
     layer = 1;
     objs[0] = new clCSModel("it_w_09_pump.dat", 1);
