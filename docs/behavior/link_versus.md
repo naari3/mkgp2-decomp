@@ -41,7 +41,7 @@ A cabinet's role (`g_localPcbRole`, `PCBROLE_*` in include/game/clGame.h)
 says which group it plays with. `PCBComm_UpdateSync` builds
 `g_pcbSyncTable` (message 5) from the headers: each cabinet's scene and
 role, and a countdown (15 s before the race exit scene, 20 s after); the
-flow screens show it (`PcbSyncTable_GetMyValue`,
+flow screens show it (`PcbSyncTable_GetMyTimeLeft`,
 `PcbSyncTable_LookupValueByState`).
 
 ## Votes and the snapshot
