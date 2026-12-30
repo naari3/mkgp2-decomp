@@ -26,6 +26,7 @@
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
 #include "game/InputMgr.h"
+#include "game/KeepWithin.h"
 
 struct SprFlag {
     Sprite *spr;
@@ -410,9 +411,7 @@ inline void clFlowRound::MoveSelection() {
         if (this->round > unlocked - 1) {
             this->round = unlocked - 1;
         }
-        if (this->round < 0) {
-            this->round = 0;
-        }
+        KeepAtLeast(this->round, 0);
     }
 }
 

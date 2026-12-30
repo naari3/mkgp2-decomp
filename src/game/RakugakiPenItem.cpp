@@ -42,6 +42,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
 #include "game/Lerp.h"
+#include "game/KeepWithin.h"
 
 /* The animations of the scribbling pen's model. */
 enum RakugakiAnim {
@@ -358,9 +359,7 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
             Vec3_Copy(&work->vel, &work->anchor);
             work->t = 0.0f;
             work->step = 1.0f / (Math_FAbs(Vec3_ToYaw(&work->anchor)) / DEG_TO_RAD(10.0f));
-            if (0.03f < work->step) {
-                work->step = 0.03f;
-            }
+            KeepAtMost(work->step, 0.03f);
             item->sprite.SetAnim(PENANIM_MOVE_ON);
             item->sprite.SetSpeed(60.0f / (1.0f / work->step));
             work->timers[1] = 0;

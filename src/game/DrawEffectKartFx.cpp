@@ -51,6 +51,7 @@
 #include "game/DrawEffectScatter.h"
 #include "game/AngleTurnInline.h"
 #include "game/BazookaBlastCurves.h"
+#include "game/KeepWithin.h"
 
 /* The effect callbacks of this file, in the order they are first named. */
 void KartFx_Shield_Update(DrawEffect *self);
@@ -835,9 +836,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
                       ? 0.4f
                       : 0.45f;
         self->slot.alpha = 3.0f * self->work.driftRing.strength;
-        if (1.0f < self->slot.alpha) {
-            self->slot.alpha = 1.0f;
-        }
+        KeepAtMost(self->slot.alpha, 1.0f);
         self->work.driftRing.fadeStep = Rand_RangeFloat(0.05f, 0.07f);
         Vec3_Set(&side, 0.0f, 0.0f, 1.0f);
         Mtx44_TransformVec3(&side, root, side);
@@ -1752,12 +1751,7 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
             self->slot.visible = 0;
         }
         float speed = Vec3_Magnitude(&self->work.children[0]->kartFx.travel) / 3.0f;
-        if (speed < 0.0f) {
-            speed = 0.0f;
-        }
-        if (3.0f < speed) {
-            speed = 3.0f;
-        }
+        KeepWithin(speed, 0.0f, 3.0f);
         self->slot.SetAnimSpeed(speed);
     }
 
@@ -2049,7 +2043,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     Vec3_Copy(&self->pos, &self->work.offset);
     self->scale = self->work.ray.charScale;
     float opacity = 2.0f * (1.0f - self->work.ray.t);
-    if (1.0f < opacity) opacity = 1.0f;
+    KeepAtMost(opacity, 1.0f);
     if (self->variant == DRIFTBLUR_FRONT) self->slot.alpha = opacity;
     else self->slot.alpha = opacity;
     self->slot.alpha *= self->work.ray.strength;
@@ -2087,12 +2081,12 @@ enum ShieldPart { SHIELD_CONTROLLER, SHIELD_ARROW, SHIELD_GLOW, SHIELD_REFLECT_A
 /* Fades a part of the shield by step, up to 1 or down to 0. */
 static inline void Shield_FadeIn(DrawEffect *&part, float step) {
     part->slot.alpha += step;
-    if (1.0f < part->slot.alpha) part->slot.alpha = 1.0f;
+    KeepAtMost(part->slot.alpha, 1.0f);
 }
 
 static inline void Shield_FadeOut(DrawEffect *&part, float step) {
     part->slot.alpha -= step;
-    if (part->slot.alpha < 0.0f) part->slot.alpha = 0.0f;
+    KeepAtLeast(part->slot.alpha, 0.0f);
 }
 
 /* A part of its own model, hidden at first. */
@@ -2161,8 +2155,7 @@ static inline void Shield_Open(DrawEffect *self, int ending) {
     }
     if (self->variant == SHIELDFX_PLAIN) {
         float open = 3.0f * self->work.charge.t - 1.0f;
-        if (open < 0.0f) open = 0.0f;
-        if (1.0f < open) open = 1.0f;
+        KeepWithin(open, 0.0f, 1.0f);
         self->rot.z = Angle_Wrap(DEG_TO_RAD(360.0f) * -open);
     }
     Shield_TurnArrow(self->work.children[SHIELD_ARROW], self->work.charge.t);
@@ -2268,8 +2261,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
             if (0.5f <= owner->tireStrength) {
                 Vec2_RotateY(&rotated, &owner->travel, -Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
                 float lean = rotated.x / 10.0f;
-                if (lean < -1.0f) lean = -1.0f;
-                if (1.0f < lean) lean = 1.0f;
+                KeepWithin(lean, -1.0f, 1.0f);
                 self->rot.z = DEG_TO_RAD(90.0f) * lean;
                 if (self->work.children[SHIELD_WAVE]) {
                     float yaw;
@@ -2294,7 +2286,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
                 Shield_FadeIn(self->work.children[SHIELD_WAVE], 0.1f);
             } else {
                 self->work.children[SHIELD_WAVE]->slot.alpha -= 0.05f;
-                if (self->work.children[SHIELD_WAVE]->slot.alpha < 0.0f) self->work.children[SHIELD_WAVE]->slot.alpha = 0.0f;
+                KeepAtLeast(self->work.children[SHIELD_WAVE]->slot.alpha, 0.0f);
             }
         }
         if (self->work.shield.opened && ending) {
@@ -2366,7 +2358,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     if (self->variant != SHIELDFX_PLAIN) {
         float scroll = Vec3_Magnitude(&owner->travel) / 100.0f;
         if ((1.0f / 30.0f) < scroll) scroll = 1.0f / 30.0f;
-        if (scroll < 0.001f) scroll = 0.001f;
+        KeepAtLeast(scroll, 0.001f);
         self->slot.SetUVScroll(scroll, 0.0f);
     }
     self->slot.SetPositionFromVec(self->pos);
@@ -2991,7 +2983,7 @@ void KartFx_TireCrash_Update(DrawEffect *self) {
     Vec3_Copy(&self->pos, &position);
     self->scale = self->work.ramp.t * self->work.driver->GetBoostFxSizeFactor();
     self->slot.alpha = 2.0f * (1.0f - self->work.ramp.t);
-    if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
+    KeepAtMost(self->slot.alpha, 1.0f);
     self->PlaceSlot();
     self->HideInFirstPerson();
 }
@@ -3468,12 +3460,12 @@ void KartFx_KartTint_Update(DrawEffect *self) {
         case KARTTINT_GREEN: self->work.tint.red -= 0.05f; self->work.tint.green += 0.05f; self->work.tint.blue -= 0.05f; break;
         case KARTTINT_BLUE: self->work.tint.red -= 0.05f; self->work.tint.green -= 0.05f; self->work.tint.blue += 0.05f; break;
         }
-        if (self->work.tint.red < 0.0f) self->work.tint.red = 0.0f;
-        if (self->work.tint.green < 0.0f) self->work.tint.green = 0.0f;
-        if (self->work.tint.blue < 0.0f) self->work.tint.blue = 0.0f;
-        if (1.0f < self->work.tint.red) self->work.tint.red = 1.0f;
-        if (1.0f < self->work.tint.green) self->work.tint.green = 1.0f;
-        if (1.0f < self->work.tint.blue) self->work.tint.blue = 1.0f;
+        KeepAtLeast(self->work.tint.red, 0.0f);
+        KeepAtLeast(self->work.tint.green, 0.0f);
+        KeepAtLeast(self->work.tint.blue, 0.0f);
+        KeepAtMost(self->work.tint.red, 1.0f);
+        KeepAtMost(self->work.tint.green, 1.0f);
+        KeepAtMost(self->work.tint.blue, 1.0f);
         {
             Vec red = { 1.0f, 0.3f, 0.5f }, yellow = { 1.0f, 0.8f, 0.0f }, white = { 1.0f, 1.0f, 1.0f };
             Vec3_Set(&self->slot.color, 0.0f, 0.0f, 0.0f);
@@ -3548,7 +3540,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
     } else {
         if (self->work.curse.wide == 0) self->slot.alpha += 0.02f;
         else self->slot.alpha += 0.05f;
-        if (1.0f < self->slot.alpha) self->slot.alpha = 1.0f;
+        KeepAtMost(self->slot.alpha, 1.0f);
     }
     Angle_TurnBackBy(self->rot.z, 5.0f);
     Float_StepUp(&self->work.scaled.grow, 0.05f, 1.0f);
@@ -4563,9 +4555,7 @@ void KartFx_Master_Update(DrawEffect *self)
         fx->viewDist = Vec3_Magnitude(&fx->viewPos);
         Vec3_Subtract_DestFirst(&fx->travel, &self->pos, &fx->prevRoot);
         fx->speed = Vec3_Magnitude(&fx->travel);
-        if (15.0f < fx->speed) {
-            fx->speed = 15.0f;
-        }
+        KeepAtMost(fx->speed, 15.0f);
         Vec3_Copy(&fx->prevRoot, &self->pos);
         if (fx->terrain[0] == TERRAIN_NONE || fx->terrain[1] == TERRAIN_NONE) {
             fx->tireStrength = 0.0f;

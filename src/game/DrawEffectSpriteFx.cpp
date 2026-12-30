@@ -62,6 +62,7 @@
 #include "game/FloatStep.h"
 #include "game/SpriteShowInline.h"
 #include "game/AngleTurnInline.h"
+#include "game/KeepWithin.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
@@ -1456,9 +1457,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         self->velocity.x = 0.1f * self->position.x;
         self->velocity.y = 0.05f * self->position.y;
         self->velocity.z = 0.1f;
-        if (self->velocity.y < 0.0f) {
-            self->velocity.y = 0.0f;
-        }
+        KeepAtLeast(self->velocity.y, 0.0f);
         w->vel.x = -0.01f * self->position.y;
         w->vel.y = 0.02f * self->position.x;
         w->vel.z = 0.0f;

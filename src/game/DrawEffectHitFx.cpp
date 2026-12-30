@@ -15,6 +15,7 @@
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
+#include "game/KeepWithin.h"
 
 inline void DrawEffect::ReleaseSprayChildren(DrawEffectWork *group) {
     for (int index = 0; index < 8; ++index) {
@@ -85,9 +86,7 @@ void Effect_GlowTrail_Update(DrawEffect *self) {
                     group->children[i]->slot.SetRotationZ(Rand_Angle(-180.0f, 180.0f));
                 }
                 float scale = 0.9f * ((16.0f - (ordinal - 8.0f)) / 16.0f) + 0.1f;
-                if (1.0f < scale) {
-                    scale = 1.0f;
-                }
+                KeepAtMost(scale, 1.0f);
                 switch (self->variant) {
                 case GLOWTRAIL_BLUR:
                     break;

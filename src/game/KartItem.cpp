@@ -56,6 +56,7 @@
 #include "game/types/operator_new.h"
 #include "game/JObjInline.h"
 #include "game/SoundOnceInline.h"
+#include "game/KeepWithin.h"
 
 inline void KartDriver::StopItemSound() {
     seSlots[currentISESlot]->StopEffect(0, 1);
@@ -182,13 +183,6 @@ static const char *sHandleFiles[CHARA_COUNT][4] = {
     "mametch_b_tamb_l.dat",
     "mametch_b_tamb_r.dat"
 };
-
-/* A count that went below 0 starts from 0 again. */
-static inline void KeepPositive(int &count) {
-    if (count < 0) {
-        count = 0;
-    }
-}
 
 /* The robot driver's motion models (s_specialCharacterEntries). */
 static const char *sRoboMarioMotionFiles[49] = {
@@ -367,10 +361,10 @@ void ItemUseStats::Decrement(int category)
         dropped--;
         break;
     }
-    KeepPositive(selfUse);
-    KeepPositive(hammer);
-    KeepPositive(thrown);
-    KeepPositive(dropped);
+    KeepAtLeast(selfUse, 0);
+    KeepAtLeast(hammer, 0);
+    KeepAtLeast(thrown, 0);
+    KeepAtLeast(dropped, 0);
 }
 
 ItemClassRow *GetItemDataEntry_Bounded(int id)
@@ -1216,7 +1210,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             PSVECNormalize(&camera, &camera);
             float dot = PSVECDotProduct(&camera, &forward);
             if (dot > 0.25f) dot = 0.25f;
-            if (dot < -0.25f) dot = -0.25f;
+            KeepAtLeast(dot, -0.25f);
             clMslDisp *overlay = mslDisp;
             overlay->x = (int)(560.0f * dot) + 310;
             overlay->y = (int)(120.0f * (float)__fabs(dot)) + 180;

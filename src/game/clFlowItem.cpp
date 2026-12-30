@@ -29,6 +29,7 @@
 #include "game/MenuInputReset.h"
 #include "game/SafeDelete.h"
 #include "game/FloatStep.h"
+#include "game/KeepWithin.h"
 #include <dolphin/gx/GXEnum.h>
 /* clFlowItem: the item-award flow scene (a clFlowProcess) and the item-select
    screen it owns: item grid choice cursor, three-item selection and the result
@@ -151,7 +152,7 @@ inline ItemGridState::~ItemGridState() {
 
 static int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
-    if (character < 0) character = 0;
+    KeepAtLeast(character, 0);
     if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return items[row][column];
@@ -414,7 +415,7 @@ inline void ItemSelectState::Ready() {
  * the two texts of every item the player has unlocked. */
 static int ChoiceCharacter() {
     int character = g_characterId;
-    if (character < 0) character = 0;
+    KeepAtLeast(character, 0);
     if (character >= CHARA_COUNT) character = 0;
     return character;
 }
@@ -634,7 +635,7 @@ inline void ItemGridState::TickOpen() {
     }
     if (timer < 6) {
         float alpha = (float)((timer - 2) / 3);
-        if (alpha < 0.0f) alpha = 0.0f;
+        KeepAtLeast(alpha, 0.0f);
         groups[GRID_NEW]->sprite->alpha = alpha;
         groups[GRID_LAST]->sprite->alpha = alpha;
     }
@@ -675,8 +676,8 @@ void ItemGridState::Update() {
         if (direction) {
             int previous = selected;
             selected += direction;
-            if (selected < 0) selected = 0;
-            if (selected > 1) selected = 1;
+            KeepAtLeast(selected, 0);
+            KeepAtMost(selected, 1);
             if (previous != selected) UiSE_SelectChange();
             int other = (~selected) & 1;
             groups[GRID_NEW + selected]->Reload(SPR_TAB_ITEMSEL_PACKSEL_SEL);
@@ -939,7 +940,7 @@ void ItemSelectState::Update() {
     case ItemSelectState::PHASE_SLIDE_IN:
         if (phaseFrames >= 8 && phaseFrames <= 15) {
             float fade = (phaseFrames - 8) / 7.0f;
-            if (fade < 0.0f) fade = 0.0f;
+            KeepAtLeast(fade, 0.0f);
             ApplyFade(fade);
         }
         if (phaseFrames < 25) {
@@ -947,8 +948,8 @@ void ItemSelectState::Update() {
                 float y = choiceY[row];
                 for (i = 0; i < 11; ++i) {
                     int offset = 8 - (phaseFrames - (row + i));
-                    if (offset > 8) offset = 8;
-                    if (offset < 0) offset = 0;
+                    KeepAtMost(offset, 8);
+                    KeepAtLeast(offset, 0);
                     SpriteHandle_SetPos(itemSprites[row * 11 + i],
                         SlideX(offset, choiceX[i]), y);
                 }

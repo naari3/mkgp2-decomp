@@ -37,6 +37,7 @@
 #include "game/DrawEffectPool.h"
 #include <dolphin/mtx.h>
 #include "game/DrawEffectSlotInline.h"
+#include "game/KeepWithin.h"
 const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
 /* Defined below. */
@@ -208,17 +209,10 @@ static float HighBeam_Scale(ItemObject *self) {
 /* Scales the light on the wall, where the beam reaches it at reach of dist,
  * and fades it with the distance. */
 static inline void SetGlow(DrawEffect *effect, ItemObject *self, float dist, float reach) {
-    if (effect->scale < 0.2f) {
-        effect->scale = 0.2f;
-    }
-    if (1.0f < effect->scale) {
-        effect->scale = 1.0f;
-    }
+    KeepWithin(effect->scale, 0.2f, 1.0f);
     effect->scale *= 0.2f * self->scale;
     effect->slot.alpha = (dist - reach) / dist;
-    if (1.0f < effect->slot.alpha) {
-        effect->slot.alpha = 1.0f;
-    }
+    KeepAtMost(effect->slot.alpha, 1.0f);
 }
 
 /* Places the high beam's light (ITEM_HIGH_BEAM_HIT). It hits drivers in two
@@ -328,9 +322,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                              Math_FAbs(Angle_Wrap(self->rotation.x - beam->rot.x))) /
                             DEG_TO_RAD(15.0f)) +
                      1.0;
-                if (4.0f < stretchZ) {
-                    stretchZ = 4.0f;
-                }
+                KeepAtMost(stretchZ, 4.0f);
                 Matrix4_Identity(ringMtx);
                 Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), ringMtx, ringMtx);
                 Mtx44_Scale_PerAxis(ringMtx, ringMtx, beam->scale, beam->scale, beam->scale * stretchZ);
@@ -371,21 +363,15 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                     beam->rot.z = Item_ProbeLateralGroundPitch(beam->pos, beam->rot.y, 5.0f, 0.0f);
                     beam->pos.y += 2.0f;
                     beam->scale = reachRatio;
-                    if (beam->scale < 0.2f) {
-                        beam->scale = 0.2f;
-                    }
+                    KeepAtLeast(beam->scale, 0.2f);
                     beam->scale *= 0.1f * self->scale;
                     beam->slot.alpha = (heightLimit - height) / heightLimit;
-                    if (1.0f < beam->slot.alpha) {
-                        beam->slot.alpha = 1.0f;
-                    }
+                    KeepAtMost(beam->slot.alpha, 1.0f);
                     float stretchZ = 3.0 * ((DEG_TO_RAD(15.0) -
                                        Math_FAbs(Angle_Wrap(self->rotation.x - beam->rot.x))) /
                                       DEG_TO_RAD(15.0f)) +
                                1.0;
-                    if (4.0f < stretchZ) {
-                        stretchZ = 4.0f;
-                    }
+                    KeepAtMost(stretchZ, 4.0f);
                     Matrix4_Identity(ring2Mtx);
                     Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), ring2Mtx, ring2Mtx);
                     Mtx44_Scale_PerAxis(ring2Mtx, ring2Mtx, beam->scale, beam->scale, beam->scale * stretchZ);

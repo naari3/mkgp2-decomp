@@ -26,6 +26,7 @@
 #include "game/types/clCSScenePlayDemo.h"
 #include "game/RaceSoundInline.h"
 #include "game/types/RaceParams.h"
+#include "game/KeepWithin.h"
 
 static const DemoEntry demoEntries[4] = {
     {12, 7, 0, 0, 0, "playlog7_short.bin"},
@@ -161,7 +162,7 @@ DemoRace::DemoRace(int demo, int record) {
                     int count = DVDReadPrio(&file, buffer, size, 0, 2);
                     DVDLoad_RecordOpStart(end);
                     DebugPrintf("PLAYDEMO    readsize:%d\n", count);
-                    if (count > 43200) count = 43200;
+                    KeepAtMost(count, 43200);
                     count -= (unsigned int)count % 16;
                     if (count > 0) memcpy(inputs, buffer, count);
                     OSFreeToHeap(__OSCurrHeap, buffer);

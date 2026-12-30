@@ -54,6 +54,7 @@
 #include "game/FloatStep.h"
 #include "game/DrawEffectScatter.h"
 #include "game/AngleTurnInline.h"
+#include "game/KeepWithin.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 struct ItemHitEntry {
@@ -190,9 +191,7 @@ int ItemObject::IsContactActive()
         return 0;
     }
     float radius = 0.05f * (scale * g_itemDescriptorTable[sprite.modelIndex].radius);
-    if (radius < 1.0f) {
-        radius = 1.0f;
-    }
+    KeepAtLeast(radius, 1.0f);
     GetRaceContextPtr()->GetIfAlive(slot)->scale = radius;
     if (GetRaceContextPtr()->GetIfAlive(common.raceSlot)->phase == RACESLOT_PHASE_LOCKED) {
         if (common.trackState == ITEMTRACK_OPEN) {

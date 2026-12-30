@@ -67,6 +67,7 @@
 #include "game/RaceGameTeardown.h"
 #include "game/ChallengeDrive.h"
 #include "game/SceneDrawInline.h"
+#include "game/KeepWithin.h"
 SpawnRow g_coinChallengeCoinsClass0[76] = {
     {-541.5566f, 0.0f, -4344.612f, 1},
     {-534.7105f, 0.0f, -4582.087f, 1},
@@ -435,7 +436,7 @@ clCGameYI::~clCGameYI() {
 }
 
 inline void CoinIcons::SetIcons(int shown) {
-    if (shown > 99) shown = 99;
+    KeepAtMost(shown, 99);
     int tens = shown / 10;
     SpriteLayer_SetResource(icons[5], shown % 10 + RES_COIN_DIGIT_0);
     short tensResource = RES_BLANK;

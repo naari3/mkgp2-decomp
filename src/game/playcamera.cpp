@@ -30,6 +30,7 @@
 #include "game/Lerp.h"
 #include "game/FloatStep.h"
 #include "game/GameIds.h"
+#include "game/KeepWithin.h"
 
 /* .rodata 0x802EE320..0x802EE50B. The chase camera per character and kart
  * type row: two offsets, the near distance and how much farther the far
@@ -557,12 +558,8 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             Float_StepDown(&introFade, 1.0f / 360.0f, 0.0f);
             int t = (int)(360.0f - 360.0f * introFade);
             int idx = (int)((float)t / 120.0f);
-            if (idx < 0) {
-                idx = 0;
-            }
-            if (idx > 2) {
-                idx = 2;
-            }
+            KeepAtLeast(idx, 0);
+            KeepAtMost(idx, 2);
             int rem = (int)((float)t - 120.0f * (float)idx);
             Vec out;
             Vec at;

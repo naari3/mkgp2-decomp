@@ -37,6 +37,7 @@
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
+#include "game/KeepWithin.h"
 
 /* The animations of the seal's model. */
 enum SealMissileAnim {
@@ -57,9 +58,7 @@ static inline void SealMissile_SwayPitch(ItemObject *self, SealMissileWork *w) {
     if (w->pitchVel < -DEG_TO_RAD(5.0f)) {
         w->pitchVel = DEG_TO_RAD(-5.0f);
     }
-    if (DEG_TO_RAD(5.0f) < w->pitchVel) {
-        w->pitchVel = DEG_TO_RAD(5.0f);
-    }
+    KeepAtMost(w->pitchVel, DEG_TO_RAD(5.0f));
     Angle_Turn(self->rotation.x, w->pitchVel);
     if (DEG_TO_RAD(60.0f) < self->rotation.x) {
         self->rotation.x = DEG_TO_RAD(60.0f);
@@ -112,9 +111,7 @@ static inline void SealMissile_PlacePoint(ItemObject *self, Vec &point, float x,
 /* How far it was carried since the last frame, 2 at most. */
 static inline float SealMissile_DistanceMoved(ItemObject *self, SealMissileWork *w) {
     float dist = Vec3_Distance(&w->anchor, &self->position);
-    if (2.0f < dist) {
-        dist = 2.0f;
-    }
+    KeepAtMost(dist, 2.0f);
     Vec3_Copy(&w->anchor, &self->position);
     return dist;
 }
@@ -634,9 +631,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             if (w->rollVel < -DEG_TO_RAD(5.0f)) {
                 w->rollVel = DEG_TO_RAD(-5.0f);
             }
-            if (DEG_TO_RAD(5.0f) < w->rollVel) {
-                w->rollVel = DEG_TO_RAD(5.0f);
-            }
+            KeepAtMost(w->rollVel, DEG_TO_RAD(5.0f));
             Angle_Turn(self->rotation.z, w->rollVel);
             if (DEG_TO_RAD(45.0f) < Math_FAbs(self->rotation.z)) {
                 if (0.0f < self->rotation.z) {

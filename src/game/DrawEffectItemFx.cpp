@@ -31,6 +31,7 @@
 #include "game/RandAngleInline.h"
 #include "game/Lerp.h"
 #include "game/DrawEffectFreeInline.h"
+#include "game/KeepWithin.h"
 
 /* These four and the five callbacks below are defined further down. */
 extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *self);
@@ -167,9 +168,7 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
     self->scale = self->work.flash.t * self->work.flash.size;
     self->PlaceSlotUnturned();
     self->slot.alpha = 2.0f * (1.0f - self->work.flash.t);
-    if (1.0f < self->slot.alpha) {
-        self->slot.alpha = 1.0f;
-    }
+    KeepAtMost(self->slot.alpha, 1.0f);
     self->HideInFirstPerson();
 }
 
@@ -443,12 +442,8 @@ enum { ITEMSMOKE_TO_KART = 3, ITEMSMOKE_WITH_ITEM = 4 };
 /* Clear at 40 from the camera, full at 60. */
 static inline void FadeNearCamera(DrawEffect *self) {
     float alpha = (Vec3_Distance(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
-    if (1.0f < alpha) {
-        alpha = 1.0f;
-    }
-    if (alpha < 0.0f) {
-        alpha = 0.0f;
-    }
+    KeepAtMost(alpha, 1.0f);
+    KeepAtLeast(alpha, 0.0f);
     self->slot.alpha = self->work.orb.alpha * alpha;
 }
 

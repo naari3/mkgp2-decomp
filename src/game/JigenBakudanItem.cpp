@@ -43,6 +43,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/DrawEffectFreeInline.h"
+#include "game/KeepWithin.h"
 
 /* The animations of the models of the time bombs and the viruses. */
 enum JigenAnim {
@@ -454,7 +455,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             }
             if (item->sprite.anim == JIGENANIM_ON_KART) context->t += 1.0f / 60.0f;
             else context->t += 1.0f / 30.0f;
-            if (1.0f < context->t) context->t = 1.0f;
+            KeepAtMost(context->t, 1.0f);
             Vec targetPosition;
             GetPlaceOnHead(context, radii, &targetPosition);
             Vec scaledOffset;

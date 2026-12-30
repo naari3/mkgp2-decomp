@@ -52,6 +52,7 @@
 #include "game/AngleTurnInline.h"
 #include "game/Lerp.h"
 #include "game/DrawEffectFreeInline.h"
+#include "game/KeepWithin.h"
 
 struct PulseKey {
     float t[9];
@@ -350,9 +351,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     } else {
         w->grow += 1.0f / 22.0f;
     }
-    if (1.0f < w->grow) {
-        w->grow = 1.0f;
-    }
+    KeepAtMost(w->grow, 1.0f);
     if (w->grow < 1.0f) {
         self->sprite.animated = 1;
     } else self->HideInFirstPerson(w->driver);
@@ -1304,14 +1303,10 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         return;
     }
     self->sprite.alpha = w->angle / DEG_TO_RAD(180.0f);
-    if (self->sprite.alpha < 0.0f) {
-        self->sprite.alpha = 0.0f;
-    }
+    KeepAtLeast(self->sprite.alpha, 0.0f);
     float span = w->angleStart - DEG_TO_RAD(180.0f);
     float t = (span - (w->angle - DEG_TO_RAD(180.0f))) / span;
-    if (1.0f < t) {
-        t = 1.0f;
-    }
+    KeepAtMost(t, 1.0f);
     float radius = 5.0f * w->driver->GetItemSizeFactor();
     float len = Vec3_HorizontalMagnitude(&w->offset);
     Vec3_ScaleXZ(&w->offset, &w->offset, 1.0f / len);
@@ -1454,9 +1449,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     }
 
     sub->angle = 0.05f;
-    if (1.0f < sub->angle) {
-        sub->angle = 1.0f;
-    }
+    KeepAtMost(sub->angle, 1.0f);
     Vec restOffset = { 0.0f, 15.0f, 10.0f };
     Vec3_Lerp(&sub->offset, restOffset, sub->offset, sub->angle);
     float t = sub->angle;

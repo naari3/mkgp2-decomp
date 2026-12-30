@@ -25,6 +25,7 @@
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
+#include "game/KeepWithin.h"
 
 /* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
  * first four at random (.sdata 0x806CF310..0x806CF320). */
@@ -590,9 +591,7 @@ void DrawEffect::ShieldSphere_FollowItem(Vec position, float scale, float alpha)
         if ((1.0f / 30.0f) < uv) {
             uv = 1.0f / 30.0f;
         }
-        if (uv < 0.001f) {
-            uv = 0.001f;
-        }
+        KeepAtLeast(uv, 0.001f);
         slot.SetUVScroll(uv, 0.0f);
         Vec3_Copy(&work.offset, &position);
     }

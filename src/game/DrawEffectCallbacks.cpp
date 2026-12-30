@@ -17,6 +17,7 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/AngleTurnInline.h"
 #include "game/RandAngleInline.h"
+#include "game/KeepWithin.h"
 
 /* The dust colours of road, sand and mud ground (TerrainType 1..3); they
  * share the TU's data-section base register. */
@@ -86,12 +87,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotZ(roll, m, m);
     speed = Math_FAbs(vel.y);
-    if (speed < 3.0f) {
-        speed = 3.0f;
-    }
-    if (5.0f < speed) {
-        speed = 5.0f;
-    }
+    KeepWithin(speed, 3.0f, 5.0f);
     switch (ground) {
     case TERRAIN_ROAD:
     case TERRAIN_SAND:

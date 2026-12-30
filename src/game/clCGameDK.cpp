@@ -77,6 +77,7 @@
 #include "game/ChallengeFrame.h"
 #include "game/CGameCoin.hpp"
 #include "game/RaceBeginInline.h"
+#include "game/KeepWithin.h"
 struct LakituStart;
 struct clMap;
 struct clCamera;
@@ -159,9 +160,7 @@ inline KartDriver *clCGameDK::GetRender() {
 /* Shows `shown` (at most 99) in the counter's two digit icons, the tens
  * blank below 10. */
 inline void IconSet::SetCounter(int shown) {
-    if (shown > 99) {
-        shown = 99;
-    }
+    KeepAtMost(shown, 99);
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
     icons[ICON_TENS].Clear();

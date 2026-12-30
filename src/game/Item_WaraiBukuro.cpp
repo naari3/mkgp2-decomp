@@ -40,6 +40,7 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 #include "game/Lerp.h"
+#include "game/KeepWithin.h"
 
 /* The animations of the laughing bag's model. */
 enum WaraiAnim {
@@ -454,9 +455,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             w->t = 0.0f;
             startYaw = Vec3_ToYaw(&w->offset);
             w->rate = (1.0f / Math_FAbs(Vec3_ToYaw(&home) - startYaw)) / DEG_TO_RAD(10.0f);
-            if (0.03f < w->rate) {
-                w->rate = 0.03f;
-            }
+            KeepAtMost(w->rate, 0.03f);
             if (w->longLife) {
                 w->timers[0] = 660;
             } else {

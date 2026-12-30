@@ -52,6 +52,7 @@
 #include <dolphin/gx/GXManage.h>
 #include "game/clJobRunner.h"
 #include "game/types/clFlowProcess.h"
+#include "game/KeepWithin.h"
 /* .bss: the countdown's sprites and their digits' anim params. */
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
@@ -142,12 +143,8 @@ CupCourseEntry *CupCourse_GetRoundEntry(int round) {
 }
 
 CourseSelectEntry *GetCourseSelectEntry(int idx) {
-    if (idx < 0) {
-        idx = 0;
-    }
-    if (idx > 15) {
-        idx = 15;
-    }
+    KeepAtLeast(idx, 0);
+    KeepAtMost(idx, 15);
     return &g_courseSelectEntries[idx];
 }
 

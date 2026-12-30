@@ -88,6 +88,7 @@
 #include "game/SceneDrawInline.h"
 #include "game/InputMgr.h"
 #include "game/MtxTranslationInline.h"
+#include "game/KeepWithin.h"
 /* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
@@ -608,9 +609,7 @@ inline void clCGameDN::CountTimeDown() {
 
 inline void clCGameDN::ShowResult() {
 
-    if (coinCount > 15) {
-        coinCount = 15;
-    }
+    KeepAtMost(coinCount, 15);
     grid->pending = coinCount - grid->next;
     SetChallengeCoins(coinCount);
     int ok = MiniGame_GetTargetDistance();
