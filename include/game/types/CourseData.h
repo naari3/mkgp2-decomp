@@ -15,16 +15,16 @@ struct CourseDir {
     const char *modelTimer[4];        /* 0x20 */
     struct CourseObject *objectTable[4];        /* 0x30 */
     struct SpawnRow *itemBoxes[4];     /* 0x40: clItemBoxManager placement table */
-    void *coins[4];             /* 0x50: coin placement (GetCoinSpawnTable) */
+    void *coins[4];             /* 0x50: coin placement; nothing reads it (GetCoinSpawnTable reads g_courseCoinTables) */
     const char *collision[4];         /* 0x60 */
 };
 
 struct CourseData {
-    const char *pad_0;                 /* 0x000 */
+    const char *name;                  /* 0x000: "MR_highway : short" and so on; nothing reads it */
     const char **jointNames[4];       /* 0x004 */
-    const char *collisionBin[4];      /* 0x014 */
+    const char *lightArchive[4];      /* 0x014: the lights .dat by variant (clMap::Load, GetCollisionBinFilename) */
     CourseDir dir[2];           /* 0x024 */
-    const char *variantTable[4];      /* 0x104 */
+    const char *variantTable[4];      /* 0x104: the shade .dat (ShadowAreaMgr) by variant */
 };
 
 #endif /* GAME_TYPES_COURSEDATA_H */

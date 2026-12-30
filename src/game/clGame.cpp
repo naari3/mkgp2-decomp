@@ -6129,7 +6129,7 @@ const char *GetCollisionBinFilename(void)
     if (g_courseVariantIdx < 0) {
         return 0;
     }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].collisionBin[g_courseVariantIdx];
+    return g_courseParamTable[g_cupId][g_longRoundFlag].lightArchive[g_courseVariantIdx];
 }
 
 const char **GetJointNameTable(void)

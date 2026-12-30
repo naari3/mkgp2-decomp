@@ -1,9 +1,12 @@
 #ifndef GAME_TYPES_STREAMINFO_H
 #define GAME_TYPES_STREAMINFO_H
 
-/* The 0x60-byte header at the start of a streamed track's file: ClStream
- * reads it in the first block and copies it to its own buffer. Lengths and
- * loop points are in bytes; ClStream halves them before use. */
+/* The 0x60-byte header at the start of a streamed track's file (.dsp): the
+ * standard DSP-ADPCM header. ClStream reads it in the first block and copies
+ * it to its own buffer. byteLength and the loop points count 4-bit nibbles
+ * (two per byte), so ClStream halves them; pad_000 is the sample count and
+ * pad_018 the current nibble address, which ClStream does not read.
+ * docs/formats/containers.md. */
 typedef struct StreamInfo StreamInfo;
 struct StreamInfo {
     /* 0x000 */ unsigned char pad_000[0x4];

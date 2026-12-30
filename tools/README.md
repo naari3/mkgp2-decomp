@@ -46,6 +46,9 @@ Rough order to try; each one writes nothing to the repo unless `--apply`.
 
 ## Other
 
+- `disc_files.py`: list or extract the files of the disc image (keep the
+  extracted files out of the repository); `check_disc_formats.py`: checks
+  the disc's data files against docs/formats/.
 - `grind_stop_hook.py`: opt-in Claude Code Stop hook (`.claude/settings.json`).
 - `ghidra_symbol_dump.json`, `mkgp2_types.gdt`, `ghidra_export_gdt.java`:
   symbols and types for your own Ghidra project (see CONTRIBUTING.md).
