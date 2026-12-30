@@ -144,6 +144,7 @@ void clRsContinueTaskBT::Finish() { delete this; }
  * credit continues and waits for the others (SYNC_NEXT_RACE); no, or the end
  * of the countdown with autoQuit, leaves the link (SYNC_PLAY_END). */
 void clRsContinueTaskBT::Select() {
+    bool ready; /* before the gotos that jump past its first value */
     if (confirmed == 1) {
         return;
     }
@@ -165,7 +166,7 @@ void clRsContinueTaskBT::Select() {
         }
     }
     coins = CreditMgr_GetCoinCount(0);
-    bool ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
+    ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     UiSE_CountdownTick((int)timeLeft);
     TimerDisp_GetOrCreate()->SetTime(timeLeft);
