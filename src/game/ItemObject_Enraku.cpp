@@ -95,15 +95,15 @@ void Item_Tick_Enraku(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (work->eff != 0) {
-        Vec jp;
+        Vec jointPos;
         Vec drift;
-        JointByName_GetWorldPosition(&jp, &self->sprite, "enmaku_effect_joint");
-        Vec3_Subtract_DestFirst(&drift, &jp, &self->position);
+        JointByName_GetWorldPosition(&jointPos, &self->sprite, "enmaku_effect_joint");
+        Vec3_Subtract_DestFirst(&drift, &jointPos, &self->position);
         Vec3_Scale(1.0f / Vec3_Magnitude(&drift), &drift, &drift);
         if (self->sprite.animated) {
-            work->eff->SmokeCloud_DriveSubslots(jp, drift, self->sprite.alpha);
+            work->eff->SmokeCloud_DriveSubslots(jointPos, drift, self->sprite.alpha);
         } else {
-            work->eff->SmokeCloud_DriveSubslots(jp, drift, 0.0f);
+            work->eff->SmokeCloud_DriveSubslots(jointPos, drift, 0.0f);
         }
     }
     Timers_Tick(work->timers);

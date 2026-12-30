@@ -877,12 +877,12 @@ void clCGameDN::HandlePhysics() {
 /* Whether the airborne kart has left the start zone or is going backward:
  * then it is not a jump. */
 inline unsigned char clCGameDN::IsLeaving() {
-    KartDriver *ro = car->GetDriver();
+    KartDriver *driver = car->GetDriver();
     GoalLine *goal = lines[0];
 
-    return InStartZone(ro->GetKartRootMtx()) == 0
+    return InStartZone(driver->GetKartRootMtx()) == 0
                ? 1
-               : (PSVECDotProduct(ro->GetVelocityPtr(), &goal->normal) < 0.0f ? 1 : 0);
+               : (PSVECDotProduct(driver->GetVelocityPtr(), &goal->normal) < 0.0f ? 1 : 0);
 }
 
 /* Starts the gauge, with the wind's sound. */
@@ -1035,7 +1035,7 @@ void clCGameDN::PredictLanding() {
     Vec land;
     Vec root;
     Vec dir;
-    Vec tgt;
+    Vec target;
     Vec hitPos;
     Vec hitN;
     float (*m)[4];
@@ -1067,24 +1067,24 @@ void clCGameDN::PredictLanding() {
     PSVECSubtract(&land, &root, &dir);
     dir.y = 0.0f;
     PSVECNormalize(&dir, &dir);
-    tgt.x = off * dir.z + land.x;
-    tgt.z = off * dir.x + land.z;
-    tgt.y = 5.0f + land.y;
+    target.x = off * dir.z + land.x;
+    target.z = off * dir.x + land.z;
+    target.y = 5.0f + land.y;
     if (grounded == 1) {
-        tgt.z = off * -dir.x + land.z;
+        target.z = off * -dir.x + land.z;
     }
-    if (Terrain_RaycastWall(&root, &tgt, &hitPos, &hitN) == 1 ||
-        Terrain_RaycastWall(&land, &tgt, &hitPos, &hitN) == 1) {
-        tgt.x = off * -dir.z + land.x;
+    if (Terrain_RaycastWall(&root, &target, &hitPos, &hitN) == 1 ||
+        Terrain_RaycastWall(&land, &target, &hitPos, &hitN) == 1) {
+        target.x = off * -dir.z + land.x;
     }
     if (!grounded) {
-        camX = 0.1f * (land.x - tgt.x);
+        camX = 0.1f * (land.x - target.x);
         camY = 0.5f;
-        camZ = 0.1f * (land.z - tgt.z);
+        camZ = 0.1f * (land.z - target.z);
     } else {
-        camX = 0.1f * (land.x - tgt.x);
+        camX = 0.1f * (land.x - target.x);
         camY = 0.5f;
-        camZ = 0.1f * (land.z - tgt.z);
+        camZ = 0.1f * (land.z - target.z);
     }
-    jumpCam->Place(tgt, camX, camY, camZ);
+    jumpCam->Place(target, camX, camY, camZ);
 }

@@ -255,7 +255,7 @@ static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
 
 /* Out of time: stops, follows the ground and fades. */
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *work) {
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -269,8 +269,8 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *work) {
         self->Finish();
         return;
     }
-    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->RideGround(gy, work->groundY);
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
+        self->RideGround(groundY, work->groundY);
     }
     self->EaseScale(2.0f);
 }

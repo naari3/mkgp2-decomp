@@ -636,67 +636,67 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
 {
     int i;
 
-    DrawEffectWork *ext = &self->work;
+    DrawEffectWork *group = &self->work;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; i++) {
-            ext->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
-            if (ext->children[i] != 0) {
+            if (group->children[i] != 0) {
                 switch (i) {
                 case 0:
-                    ext->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_FLASH);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_FLASH);
                     break;
                 case 1:
-                    ext->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_EXP_S);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_EXP_S);
                     break;
                 case 2:
-                    ext->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_EXP_L);
+                    group->children[i]->slot.BindResourceEx(FXMODEL_BAZOOKA_EXP_L);
                     break;
                 }
-                Vec3_Set(&ext->children[i]->slot.color, 1.0f, 0.5f, 0.0f);
+                Vec3_Set(&group->children[i]->slot.color, 1.0f, 0.5f, 0.0f);
             }
         }
-        ext->clock.time = 0.0f;
+        group->clock.time = 0.0f;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
 
-    ext->clock.time += 0.5f;
-    if (7.0f < ext->clock.time) {
-        DrawEffect_FreeThreeChildren(ext);
+    group->clock.time += 0.5f;
+    if (7.0f < group->clock.time) {
+        DrawEffect_FreeThreeChildren(group);
         self->Free();
         return;
     }
 
     if (self->variant == DRAWFXSIDE_LEFT) {
-        ext->driver->GetJointTranslation(KARTJOINT_MUFFLER_L, &self->pos);
+        group->driver->GetJointTranslation(KARTJOINT_MUFFLER_L, &self->pos);
     } else {
-        ext->driver->GetJointTranslation(KARTJOINT_MUFFLER_R, &self->pos);
+        group->driver->GetJointTranslation(KARTJOINT_MUFFLER_R, &self->pos);
     }
-    self->HideInFirstPerson(ext->driver);
+    self->HideInFirstPerson(group->driver);
 
     for (i = 0; i < 3; i++) {
-        if (ext->children[i] != 0) {
-            Vec3_Copy(&ext->children[i]->pos, &self->pos);
+        if (group->children[i] != 0) {
+            Vec3_Copy(&group->children[i]->pos, &self->pos);
             BazookaBlastCurve *curve = &kBazookaBlastCurves[i];
-            if (curve->keys[0] <= ext->clock.time && ext->clock.time < curve->keys[2]) {
+            if (curve->keys[0] <= group->clock.time && group->clock.time < curve->keys[2]) {
                 for (int j = 0; j < 2; j++) {
-                    if (curve->keys[j] <= ext->clock.time && ext->clock.time < curve->keys[j + 1]) {
-                        float blend = (ext->clock.time - curve->keys[j]) * (1.0f / (curve->keys[j + 1] - curve->keys[j]));
-                        ext->children[i]->scale =
+                    if (curve->keys[j] <= group->clock.time && group->clock.time < curve->keys[j + 1]) {
+                        float blend = (group->clock.time - curve->keys[j]) * (1.0f / (curve->keys[j + 1] - curve->keys[j]));
+                        group->children[i]->scale =
                             blend * (curve->scale[j + 1] - curve->scale[j]) + curve->scale[j];
-                        ext->children[i]->slot.alpha =
+                        group->children[i]->slot.alpha =
                             blend * (curve->alpha[j + 1] - curve->alpha[j]) + curve->alpha[j];
                     }
                 }
             } else {
-                ext->children[i]->scale = 0.0f;
-                ext->children[i]->slot.alpha = 0.0f;
+                group->children[i]->scale = 0.0f;
+                group->children[i]->slot.alpha = 0.0f;
             }
-            ext->children[i]->slot.visible = self->slot.visible;
-            DrawEffect_PlaceChildUnturned(ext->children[i]);
+            group->children[i]->slot.visible = self->slot.visible;
+            DrawEffect_PlaceChildUnturned(group->children[i]);
         }
     }
 }
@@ -3582,12 +3582,12 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
         self->Free();
         return;
     }
-    ItemEffectBus *st = group->driver->itemBus;
+    ItemEffectBus *items = group->driver->itemBus;
     int active = 0;
-    if (st->HasFlag(ITEMFX_DEKATIBI_TIYA)) {
+    if (items->HasFlag(ITEMFX_DEKATIBI_TIYA)) {
         active = 1;
     }
-    if (st->HasFlag(ITEMFX_KAKUKAKU_TIYA)) {
+    if (items->HasFlag(ITEMFX_KAKUKAKU_TIYA)) {
         active = 1;
     }
     if (active != 0) {
@@ -4509,9 +4509,9 @@ static inline void Master_SpawnDashLines(KartFxState *fx) {
             fx->sparkAccum += 0.2f * fx->speed;
             while (1.0f <= fx->sparkAccum) {
                 fx->sparkAccum -= 1.0f;
-                DrawEffect *eff = DrawEffect_SpawnDirect(KartFx_DashLine_Update);
-                if (eff != 0) {
-                    eff->work.driver = fx->kart;
+                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DashLine_Update);
+                if (effect != 0) {
+                    effect->work.driver = fx->kart;
                 }
             }
         }
@@ -4529,7 +4529,7 @@ void KartFx_Master_Update(DrawEffect *self)
     float mtx[4][4];
     KartFxState *fx;
     ItemEffectBus *bus;
-    DrawEffect *eff;
+    DrawEffect *effect;
 
     fx = &self->kartFx;
     switch (self->state) {
@@ -4564,9 +4564,9 @@ void KartFx_Master_Update(DrawEffect *self)
         }
         if (enabled && fx->kart->chargeIconPending != 0) {
             fx->kart->chargeIconPending = 0;
-            eff = DrawEffect_SpawnDirect(KartFx_Swing_Update);
-            if (eff != 0) {
-                eff->work.driver = fx->kart;
+            effect = DrawEffect_SpawnDirect(KartFx_Swing_Update);
+            if (effect != 0) {
+                effect->work.driver = fx->kart;
             }
         }
         Master_SpawnDashLines(fx);

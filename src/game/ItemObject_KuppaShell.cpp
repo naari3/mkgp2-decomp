@@ -120,7 +120,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *work) {
     Vec normal;
     int hit;
     int landed;
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -188,7 +188,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *work) {
                 return;
             }
         }
-        if (self->AdvanceFallingDrop(2.5f, &landed, &gy)) {
+        if (self->AdvanceFallingDrop(2.5f, &landed, &groundY)) {
             if (landed != 0) {
                 if (work->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_LARGE);
@@ -196,7 +196,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *work) {
                 }
                 self->velocity.y *= -0.1f;
                 Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f,
-                                             self->position.y - gy);
+                                             self->position.y - groundY);
                 self->TurnWithLean();
             }
         } else {
@@ -217,7 +217,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *work) {
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *work) {
     Vec normal;
     int landed;
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -239,10 +239,10 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *work) {
     if (self->CheckWallCollision(&normal)) {
         Item_BounceOffWall(0.5f, 0.0f, self, normal, 0, HITFX_NONE);
     }
-    if (self->AdvanceFallingDrop(2.5f, &landed, &gy) && landed != 0) {
+    if (self->AdvanceFallingDrop(2.5f, &landed, &groundY) && landed != 0) {
         self->velocity.y *= 0.1f;
         self->rotation.z =
-            Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
+            Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
         self->TurnWithLean();
     }
 }

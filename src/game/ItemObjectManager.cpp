@@ -342,7 +342,7 @@ unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNorm
 void ItemObject::CheckPairCollision(ItemObject *other) {
     ItemObject *obj[2];
     Vec pos[2];
-    float rad[2];
+    float radius[2];
     int i;
 
     if (this == 0 || other == 0) {
@@ -356,10 +356,10 @@ void ItemObject::CheckPairCollision(ItemObject *other) {
 
     for (i = 0; i < 2; i++) {
         Vec3_Copy(&pos[i], &obj[i]->center);
-        rad[i] = obj[i]->radius;
+        radius[i] = obj[i]->radius;
     }
 
-    if (Vec3_Distance(&pos[0], &pos[1]) - rad[0] - rad[1] < 0.0f) {
+    if (Vec3_Distance(&pos[0], &pos[1]) - radius[0] - radius[1] < 0.0f) {
         int hit[2];
         if (obj[0]->hitPriority < obj[1]->hitPriority) {
             hit[0] = 1;
@@ -378,7 +378,7 @@ void ItemObject::CheckPairCollision(ItemObject *other) {
                 obj[i]->hitState = ITEMHIT_HIT;
                 obj[i]->hitSource = ITEMHIT_SRC_ITEM;
                 Vec3_Subtract_DestFirst(&push, &pos[i], &pos[1 - i]);
-                Vec3_SetLength(&push, &push, rad[1 - i]);
+                Vec3_SetLength(&push, &push, radius[1 - i]);
                 Vec3_Add_DestFirst(&obj[i]->hitImpulse, &push, &obj[1 - i]->velocity);
             }
         }

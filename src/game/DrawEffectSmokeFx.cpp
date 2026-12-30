@@ -374,30 +374,30 @@ void Effect_Heart_Update(DrawEffect *self) {
 /* Frees finished sub-puffs, spawns a new one every ten frames, and ticks
  * the timers. */
 void Effect_SmokeCloud_Update(DrawEffect *self) {
-    DrawEffectWork *set = &self->work;
+    DrawEffectWork *group = &self->work;
     DrawEffect *puff;
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        set->timers[0] = 0;
+        group->timers[0] = 0;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
     for (i = 0; i < 8; i++) {
-        puff = set->children[i];
+        puff = group->children[i];
         if (puff != 0 && puff->finished) {
             puff->Free();
-            set->children[i] = 0;
+            group->children[i] = 0;
         }
     }
-    if (set->timers[0] == 0) {
+    if (group->timers[0] == 0) {
         for (i = 0; i < 8; i++) {
-            if (set->children[i] == 0) {
-                set->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-                puff = set->children[i];
+            if (group->children[i] == 0) {
+                group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+                puff = group->children[i];
                 if (puff != 0) {
                     puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
                     Vec3_Copy(&puff->pos, &self->pos);
@@ -419,18 +419,18 @@ void Effect_SmokeCloud_Update(DrawEffect *self) {
                     puff->work.puffState.active = 1;
                     puff->work.puff.fade = 1.0f;
                 }
-                set->timers[0] = 10;
+                group->timers[0] = 10;
                 break;
             }
         }
     }
     if (self->finished) {
         for (i = 0; i < 8; i++) {
-            DrawEffect_FreeAndClear(&set->children[i]);
+            DrawEffect_FreeAndClear(&group->children[i]);
         }
         self->Free();
     } else {
-        Timers_Tick(set->timers);
+        Timers_Tick(group->timers);
     }
 }
 
@@ -444,11 +444,11 @@ void DrawEffect::SmokeCloud_DriveSubslots(Vec pos, Vec dir, float alpha) {
     }
     Vec3_Copy(&this->pos, &pos);
     Vec3_Copy(&vel, &dir);
-    DrawEffectWork *set = &work;
+    DrawEffectWork *group = &work;
     for (int i = 0; i < 8; i++) {
         Vec anchor;
         Vec offset;
-        puff = set->children[i];
+        puff = group->children[i];
         if (puff == 0 || !puff->work.puffState.active) {
             continue;
         }

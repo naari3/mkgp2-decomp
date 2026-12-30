@@ -324,7 +324,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *work) {
 /* Spins on the ground (falling unless it timed out) and fades out once its
  * fade delay is up. */
 static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *work) {
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -341,8 +341,8 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *work) {
         }
     }
     self->FallUnlessTimeout(-0.2f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->RideGround(gy, work->groundY);
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
+        self->RideGround(groundY, work->groundY);
     }
     GreenShell_Spin(self, work);
 }

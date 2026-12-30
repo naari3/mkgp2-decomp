@@ -406,7 +406,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
     Vec probe;
     Vec fwd;
     Vec ground;
-    float gy;
+    float groundY;
     float dist;
 
     work->target->GetRootMatrix44(m, &rootPos);
@@ -456,13 +456,13 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
                 TurnWithMotion(self, work, fwd, DEG_TO_RAD(1.0f));
             }
             SealMissile_LimitTurn(self, m);
-            if (ItemObject_GetGroundTypeAt(probe, &gy)) {
-                if (probe.y < gy) {
+            if (ItemObject_GetGroundTypeAt(probe, &groundY)) {
+                if (probe.y < groundY) {
                     if (work->pitchVel < 0.0f) {
                         work->pitchVel = -1.0f * work->pitchVel;
                     }
                     Vec3_Copy(&ground, &probe);
-                    ground.y = gy;
+                    ground.y = groundY;
                     float groundPitch = Vec3_PitchTo(&self->position, &ground);
                     self->rotation.x += Vec3_PitchTo(&self->position, &probe) - groundPitch;
                     if (0.1f < dist && work->timers[1] == 0) {
@@ -531,8 +531,8 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
     Vec fwd;
     Vec ground;
     Vec diff;
-    float gy;
-    float gy2;
+    float groundY;
+    float groundY2;
     float dist;
 
     work->target->GetRootMatrix44(m, &rootPos);
@@ -592,11 +592,11 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
                 TurnWithMotion(self, work, fwd, DEG_TO_RAD(3.0f));
             }
             SealMissile_LimitTurn(self, m);
-            if (ItemObject_GetGroundTypeAt(pts[1], &gy)) {
-                if (pts[1].y < gy) {
+            if (ItemObject_GetGroundTypeAt(pts[1], &groundY)) {
+                if (pts[1].y < groundY) {
                     SwingUp(work);
                     Vec3_Copy(&ground, &pts[1]);
-                    ground.y = gy;
+                    ground.y = groundY;
                     float groundPitch = Vec3_PitchTo(&self->position, &ground);
                     self->rotation.x += Vec3_PitchTo(&self->position, &pts[1]) - groundPitch;
                     if (0.1f < dist && work->timers[1] == 0) {
@@ -608,8 +608,8 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
                 }
             }
             SealMissile_SwayPitch(self, work);
-            if (ItemObject_GetGroundTypeAt(pts[0], &gy2)) {
-                if (pts[0].y < gy2) {
+            if (ItemObject_GetGroundTypeAt(pts[0], &groundY2)) {
+                if (pts[0].y < groundY2) {
                     SwingUp(work);
                     if (work->rollVel < 0.0f) {
                         work->rollVel *= -1.0f;
@@ -618,8 +618,8 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
                     }
                 }
             }
-            if (ItemObject_GetGroundTypeAt(pts[2], &gy2)) {
-                if (pts[2].y < gy2) {
+            if (ItemObject_GetGroundTypeAt(pts[2], &groundY2)) {
+                if (pts[2].y < groundY2) {
                     SwingUp(work);
                     if (0.0f < work->rollVel) {
                         work->rollVel *= -1.0f;

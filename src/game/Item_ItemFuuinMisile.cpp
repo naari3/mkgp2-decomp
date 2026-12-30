@@ -48,7 +48,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *work);
 /* Hit by an item, against a wall, off the course or out of time: falls
  * (not on a time-out) and fades. */
 static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -65,8 +65,8 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
         }
     }
     self->FallUnlessTimeout(-0.1f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->RideGround(gy, work->tetherScale);
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
+        self->RideGround(groundY, work->tetherScale);
     }
     self->EaseScale(0.6f);
 }

@@ -169,7 +169,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
         if (work->children[i] != 0) {
             work->children[i]->sprite.animated = self->sprite.animated;
             if (work->children[i]->sprite.animated) {
-                float s44[4][4];
+                float scaled[4][4];
                 HarisenbonScaleKey *k = &g_harisenbonScaleKeys[i];
                 float size = 1.0f;
                 switch (self->sprite.anim) {
@@ -197,10 +197,10 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                     break;
                 }
                 size *= 1.2f;
-                Matrix4_Identity(s44);
-                Mtx44_Scale_Uniform(size, s44, s44);
-                Matrix4_Multiply(s44, s44, m);
-                work->children[i]->sprite.SetMatrix(s44);
+                Matrix4_Identity(scaled);
+                Mtx44_Scale_Uniform(size, scaled, scaled);
+                Matrix4_Multiply(scaled, scaled, m);
+                work->children[i]->sprite.SetMatrix(scaled);
                 Vec3_Copy(&work->children[i]->position, &self->position);
                 work->children[i]->scale = self->scale;
                 work->children[i]->sprite.alpha = self->sprite.alpha;

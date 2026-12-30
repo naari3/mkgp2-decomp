@@ -465,8 +465,8 @@ int clCGameMR::Update() {
 
     if (finished == 0) {
         mtx = car->GetDriver()->GetKartRootMtx();
-        float kx = mtx[0][3];
-        float kz = mtx[2][3];
+        float kartX = mtx[0][3];
+        float kartZ = mtx[2][3];
         pos = suikaBall->pos;
         if (goalLine->Side(&pos) > 0.0f) {
             suikaBall->goal = 1;
@@ -474,22 +474,22 @@ int clCGameMR::Update() {
             finished = 1;
             state = -50;
             coins += 5;
-            coinBurst->Launch(&pos, kx, kz, 0.0f);
-            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
-            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
-            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(90.0f));
-            coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-90.0f));
+            coinBurst->Launch(&pos, kartX, kartZ, 0.0f);
+            coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(30.0f));
+            coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-30.0f));
+            coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(90.0f));
+            coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-90.0f));
         }
         if (checkpoints->UpdateGates(&pos) == true) {
             if (checkpoints->next <= 3) {
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(30.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-30.0f));
                 coins += 2;
             } else {
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(30.0f));
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-30.0f));
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(90.0f));
-                coinBurst->Launch(&pos, kx, kz, DEG_TO_RAD(-90.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(30.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-30.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(90.0f));
+                coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(-90.0f));
                 coins += 4;
             }
         }

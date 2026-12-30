@@ -207,7 +207,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work) {
 
     for (int i = 0; i < TRIPLE_ITEMS; i++) {
         int landed;
-        Vec tgt;
+        Vec target;
         Vec diff;
         if (work->items[i] == 0) {
             continue;
@@ -278,22 +278,22 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work) {
         Vec3_Add_DestFirst(&work->items[i]->position, &work->items[i]->position, &work->items[i]->velocity);
 
         if (i != 0 && work->items[i - 1] != 0) {
-            Vec3_Copy(&tgt, &work->items[i - 1]->position);
+            Vec3_Copy(&target, &work->items[i - 1]->position);
         } else {
             Mtx44 m;
             work->driver->GetRootMatrix44(m);
-            Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
-            Mtx44_TransformVec3(&tgt, m, tgt);
+            Vec3_Set(&target, 0.0f, 0.0f, -3.0f);
+            Mtx44_TransformVec3(&target, m, target);
         }
 
-        Vec3_Subtract_DestFirst(&diff, &work->items[i]->position, &tgt);
+        Vec3_Subtract_DestFirst(&diff, &work->items[i]->position, &target);
         float dist = Vec3_Magnitude(&diff);
         if (25.0f < dist) {
             Vec save;
             Vec3_Copy(&save, &work->items[i]->position);
 
             BananaTrain_SetLength(&work->items[i]->position, &diff, dist, 25.0f);
-            Vec3_Add_DestFirst(&work->items[i]->position, &work->items[i]->position, &tgt);
+            Vec3_Add_DestFirst(&work->items[i]->position, &work->items[i]->position, &target);
             if (26.0f < dist) {
                 work->items[i]->rotation.y = Vec3_HorizontalYawTo(&save, &work->items[i]->position);
             }

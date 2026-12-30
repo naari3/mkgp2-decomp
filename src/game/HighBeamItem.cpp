@@ -225,7 +225,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     float m[4][4];
     Vec center;
     Vec hit;
-    Vec nrm;
+    Vec normal;
     float stretchX;
     float reachRatio;
     float heightLimit;
@@ -261,14 +261,14 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     float dist = Vec3_HorizontalDistance(&center, &self->position);
     float reach = dist;
     Vec3_Copy(&hit, &self->position);
-    int blocked = ItemObject_RaycastWall(center, self->position, &hit, &nrm);
+    int blocked = ItemObject_RaycastWall(center, self->position, &hit, &normal);
     if (blocked) {
         Vec step;
         Vec3_Subtract_DestFirst(&step, &self->position, &center);
         Vec3_Scale((1.0f / dist) * Vec3_HorizontalDistance(&center, &hit), &step, &step);
         Vec3_Add_DestFirst(&hit, &center, &step);
         Vec3_Set(&step, 0.0f, 0.0f, -1.0f);
-        Vec2_RotateY(&step, &step, Vec3_ToYaw(&nrm));
+        Vec2_RotateY(&step, &step, Vec3_ToYaw(&normal));
         Vec3_Add_DestFirst(&hit, &hit, &step);
         reach = Vec3_HorizontalDistance(&center, &hit);
     }
@@ -279,10 +279,10 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             float splashMtx[4][4];
             Vec rel;
             Vec3_Copy(&beam->pos, &hit);
-            beam->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&nrm));
+            beam->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&normal));
             beam->scale = reach / dist;
             SetGlow(beam, self, dist, reach);
-            stretchX = 3.0f * (Math_FAbs(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
+            stretchX = 3.0f * (Math_FAbs(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&normal))) /
                          DEG_TO_RAD(90.0f)) +
                  1.0f;
             Vec3_Subtract_DestFirst(&rel, &center, &beam->pos);

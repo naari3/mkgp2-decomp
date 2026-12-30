@@ -233,7 +233,7 @@ void Item_Tick_AwaitInitThenFree(ItemObject *self) {
  * a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
 void Item_Tick_Hammer(ItemObject *self) {
     ShellHoldWork *work = (ShellHoldWork *)self->work;
-    Vec lp;
+    Vec jointPos;
     Vec rot;
     int done = 0;
 
@@ -359,15 +359,15 @@ void Item_Tick_Hammer(ItemObject *self) {
     if (work->grow < 1.0f) {
         self->scale *= 1.0f + sinf(DEG_TO_RAD(180.0f) * work->grow);
     }
-    Vec3_Lerp(&lp, g_hammerPoses[self->variant][1].pos, g_hammerPoses[self->variant][0].pos,
+    Vec3_Lerp(&jointPos, g_hammerPoses[self->variant][1].pos, g_hammerPoses[self->variant][0].pos,
               sinf(DEG_TO_RAD(180.0f) * work->grow));
     if (work->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
-        Vec3_Lerp(&lp, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(DEG_TO_RAD(180.0f) * work->grow));
+        Vec3_Lerp(&jointPos, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(DEG_TO_RAD(180.0f) * work->grow));
     }
     rot.x = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.x);
     rot.y = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.y);
     rot.z = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.z);
-    self->sprite.BuildJoint12EulerTransform(work->driver, lp, rot, self->scale);
+    self->sprite.BuildJoint12EulerTransform(work->driver, jointPos, rot, self->scale);
     self->PositionFromMatrix();
     if (self->kind == ITEM_BIYOYON_PUNCH) {
         self->sprite.SetAnim(1, 20.0f * work->grow);
@@ -394,7 +394,7 @@ void Item_Tick_Hammer(ItemObject *self) {
 void Item_Tick_Food(ItemObject *self) {
     HeldPropWork *work = (HeldPropWork *)self->work;
     float m[4][4];
-    Vec ofs;
+    Vec offset;
     Vec rot;
     Vec rot2;
     Vec v;
@@ -507,11 +507,11 @@ void Item_Tick_Food(ItemObject *self) {
         g_handheldItemPoses[self->variant].scale * work->driver->GetItemSizeFactor() * work->driver->GetHeldItemScale();
     if (g_handheldItemPoses[self->variant].onKart) {
         work->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
-        Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
+        Vec3_Copy(&offset, &g_handheldItemPoses[self->variant].ofs);
         rot.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
         rot.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
         rot.z = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.z);
-        self->sprite.BuildJoint12EulerTransform(work->driver, ofs, rot, self->scale);
+        self->sprite.BuildJoint12EulerTransform(work->driver, offset, rot, self->scale);
     } else {
         rot2.x = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.x);
         rot2.y = DEG_TO_RAD(g_handheldItemPoses[self->variant].rot.y);
@@ -636,8 +636,8 @@ static inline void Mushroom_Spawn(ItemObject *self, HeldPropWork *work) {
 void Item_Tick_Mushroom(ItemObject *self) {
     HeldPropWork *work = (HeldPropWork *)self->work;
     float m[4][4];
-    float sm[4][4];
-    float tm[4][4];
+    float scaled[4][4];
+    float translation[4][4];
     float stretch[3];
     Vec v;
     Vec itemCenter;
@@ -688,7 +688,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             }
             *out = 0.5f * *out + 0.5f;
         }
-        self->Stretch(m, sm, stretch);
+        self->Stretch(m, scaled, stretch);
         Float_GrowTo(&work->phase, 1.0f, 101.0f);
     }
     self->sprite.TickAnim();
@@ -739,9 +739,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
             }
             Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &work->child->position);
             Vec3_SetLength(&d, &d, 0.1f);
-            work->child->GetMatrix44(tm);
-            Mtx44_Translate(tm, tm, d);
-            work->child->sprite.SetMatrix(tm);
+            work->child->GetMatrix44(translation);
+            Mtx44_Translate(translation, translation, d);
+            work->child->sprite.SetMatrix(translation);
         }
         if (work->timers[0] == 0) {
             work->timers[0] = 60;
@@ -991,7 +991,7 @@ static inline void Powerup_Spawn(ItemObject *self, HandheldItemWork *work) {
 void Item_Tick_Powerup(ItemObject *self) {
     float inv[4][4];
     float m[4][4];
-    Vec ofs;
+    Vec offset;
     Vec rot;
     HandheldItemWork *work = (HandheldItemWork *)self->work;
 
@@ -1000,7 +1000,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         Powerup_Spawn(self, work);
     case ITEM_STATE_ACTIVE:
         self->FadeIn(0.1f);
-        Vec3_Copy(&ofs, &g_powerupPoses[self->variant].ofs);
+        Vec3_Copy(&offset, &g_powerupPoses[self->variant].ofs);
         rot.x = DEG_TO_RAD(g_powerupPoses[self->variant].rot.x);
         rot.y = DEG_TO_RAD(g_powerupPoses[self->variant].rot.y);
         rot.z = DEG_TO_RAD(g_powerupPoses[self->variant].rot.z);
@@ -1008,9 +1008,9 @@ void Item_Tick_Powerup(ItemObject *self) {
             self->kind == ITEM_SPECIAL_COIN_M) {
             Angle_TurnBy(work->angle, 5.0f);
             Angle_Turn(rot.y, work->angle);
-            ofs.y += (1.0f + sinf(work->angle)) / 2.0f;
+            offset.y += (1.0f + sinf(work->angle)) / 2.0f;
         }
-        self->HoldInHand(ofs, rot, ITEMHOLD_AS_IS, g_powerupPoses[self->variant].scale);
+        self->HoldInHand(offset, rot, ITEMHOLD_AS_IS, g_powerupPoses[self->variant].scale);
         self->HideInFirstPerson(work->driver);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
@@ -1045,7 +1045,7 @@ void Item_Tick_Powerup(ItemObject *self) {
     self->sprite.TickAnim();
     self->GetMatrix44(m);
     if (work->fx != 0) {
-        float jm[4][4];
+        float joint[4][4];
         Vec v;
         switch (self->kind) {
         case ITEM_STAR:
@@ -1086,11 +1086,11 @@ void Item_Tick_Powerup(ItemObject *self) {
             }
             break;
         case ITEM_USO_ALARM:
-            JointByName_GetMatrix4x4Transposed(jm, &self->sprite, "item_light_joint");
+            JointByName_GetMatrix4x4Transposed(joint, &self->sprite, "item_light_joint");
             if (self->sprite.animated) {
-                work->fx->UsoAlarmLights_FollowItem(jm, self->sprite.alpha);
+                work->fx->UsoAlarmLights_FollowItem(joint, self->sprite.alpha);
             } else {
-                work->fx->UsoAlarmLights_FollowItem(jm, 0.0f);
+                work->fx->UsoAlarmLights_FollowItem(joint, 0.0f);
             }
             break;
         }
@@ -1463,19 +1463,19 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *work) {
         self->sprite.SetPositionFromVec(self->position);
         self->sprite.SetRotationQuatFromVec(self->rotation);
         t = 80.0f + self->sprite.frame;
-        Vec *sp = &scale;
-        Vec_SetUniform(sp, self->scale);
+        Vec *size = &scale;
+        Vec_SetUniform(size, self->scale);
         ScaleCurve *curve = &g_lightAttachmentScaleCurve;
         for (int i = 0; i < 4; i++) {
             if (curve->t[i] <= t && t <= curve->t[i + 1]) {
                 const ScaleCurve *key = curve;
                 float blend = (1.0f / (curve->t[i + 1] - curve->t[i])) * (t - curve->t[i]);
-                sp->x *= blend * (key->x[i + 1] - key->x[i]) + key->x[i];
-                sp->y *= blend * (key->y[i + 1] - key->y[i]) + key->y[i];
-                sp->z *= blend * (key->z[i + 1] - key->z[i]) + key->z[i];
+                size->x *= blend * (key->x[i + 1] - key->x[i]) + key->x[i];
+                size->y *= blend * (key->y[i + 1] - key->y[i]) + key->y[i];
+                size->z *= blend * (key->z[i + 1] - key->z[i]) + key->z[i];
             }
         }
-        self->sprite.SetScaleXYZ(sp->x, sp->y, sp->z);
+        self->sprite.SetScaleXYZ(size->x, size->y, size->z);
     }
     self->HideInFirstPerson(work->driver);
 }

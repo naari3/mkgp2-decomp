@@ -165,7 +165,7 @@ static inline void LiftOff(ItemObject *self, DossunWork *work) {
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *work) {
     Vec normal;
     Vec next;
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -209,9 +209,9 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *work) {
             Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_LAND, HITFX_LARGE);
         }
         Vec3_Add_DestFirst(&next, &self->position, &self->velocity);
-        if (ItemObject_GetGroundTypeAt(next, &gy)) {
-            self->RideGround(gy, work->groundY);
-            if (next.y < gy && self->velocity.y < 0.0f) {
+        if (ItemObject_GetGroundTypeAt(next, &groundY)) {
+            self->RideGround(groundY, work->groundY);
+            if (next.y < groundY && self->velocity.y < 0.0f) {
                 self->velocity.y = 0.0f;
             }
         }

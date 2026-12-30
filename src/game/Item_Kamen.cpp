@@ -153,9 +153,9 @@ void Item_Tick_Kamen(ItemObject *self) {
         return;
     }
     self->Move();
-    Vec *cam = &g_drawEffectCamera.eye;
-    float pitch = Vec3_PitchTo(&self->position, cam);
-    float yaw = Vec3_HorizontalYawTo(&self->position, cam);
+    Vec *camera = &g_drawEffectCamera.eye;
+    float pitch = Vec3_PitchTo(&self->position, camera);
+    float yaw = Vec3_HorizontalYawTo(&self->position, camera);
     self->PlaceTurned(m, pitch, yaw);
     Timers_Tick(work->timers);
 }

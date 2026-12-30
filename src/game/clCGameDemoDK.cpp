@@ -96,10 +96,10 @@ int clCGameDemoDK::Update() {
         if (time == sShellHitFrames[i]) {
             char name[0x100];
             sprintf(name, "challenge_demo_hit_%d_joint", i + 1);
-            HSD_JObj *hj = shells->ResolveJointByName(name);
-            if (hj != 0) {
-                HSD_JObjSetupMatrix(hj);
-                Mtx_GetTranslation(&t, hj->mtx);
+            HSD_JObj *joint = shells->ResolveJointByName(name);
+            if (joint != 0) {
+                HSD_JObjSetupMatrix(joint);
+                Mtx_GetTranslation(&t, joint->mtx);
                 t.y += 5.0f;
                 DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, t);
             }

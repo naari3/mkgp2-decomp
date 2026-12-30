@@ -373,11 +373,11 @@ inline void ItemGridState::DrawGrid() {
             }
         }
     }
-    TextRenderer *ctx = TextRenderer::GetInstance();
+    TextRenderer *text = TextRenderer::GetInstance();
     for (j = 0; j < 3; j++) {
         for (int k = 0; k < 4; k++) {
             if (texts[j][k]) {
-                ctx->Draw(texts[j][k], 6);
+                text->Draw(texts[j][k], 6);
             }
         }
     }
@@ -1206,7 +1206,7 @@ inline void clFlowItem::TickDone() {
  * advance, and the display/message window updates. Returns the next scene id
  * (-1 = stay). */
 int clFlowItem::Update() {
-    PlayerData *pd = &g_playerData;
+    PlayerData *player = &g_playerData;
     int alpha;
     int decided;
     unsigned char ok;
@@ -1235,8 +1235,8 @@ int clFlowItem::Update() {
         }
         if (itemSelection->shownFlag == 1) {
             for (int i = 0; i < 3; i++) {
-                id = pd->ResolveUnlockedIdByIndex(pd->selected[0]);
-                ok = pd->HasItem(id);
+                id = player->ResolveUnlockedIdByIndex(player->selected[0]);
+                ok = player->HasItem(id);
                 if (ok == 0) {
                     break;
                 }

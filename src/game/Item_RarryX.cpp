@@ -39,12 +39,12 @@
 void Item_Tick_RarryXSmoke(ItemObject *self);
 
 /* The Rally-X car's tick: held, then on use it lays three smoke screens
- * (Item_Tick_RarryXSmoke), one every 30 frames between the kart's joints 10
- * and 11, and ends. screens counts the smoke screens here. */
+ * (Item_Tick_RarryXSmoke), one every 30 frames between the kart's
+ * mufflers, and ends. screens counts the smoke screens here. */
 void Item_Tick_RarryX(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
-    Vec j10;
-    Vec j11;
+    Vec mufflerLeft;
+    Vec mufflerRight;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -85,9 +85,9 @@ void Item_Tick_RarryX(ItemObject *self) {
                     ItemObject *smoke = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
                     if (smoke) {
                         smoke->common.SetAliasFrom(*work);
-                        work->driver->GetJointTranslation(KARTJOINT_MUFFLER_L, &j10);
-                        work->driver->GetJointTranslation(KARTJOINT_MUFFLER_R, &j11);
-                        Vec3_Lerp(&smoke->position, j10, j11, 0.5f);
+                        work->driver->GetJointTranslation(KARTJOINT_MUFFLER_L, &mufflerLeft);
+                        work->driver->GetJointTranslation(KARTJOINT_MUFFLER_R, &mufflerRight);
+                        Vec3_Lerp(&smoke->position, mufflerLeft, mufflerRight, 0.5f);
                         smoke->position.y += 4.0f;
                         smoke->rotation.y = Mtx_GetYawOfPosZ(work->driver->GetKartRootMtx());
                         smoke->common.SetUserFrom(*work);

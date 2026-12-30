@@ -172,11 +172,11 @@ ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     active = 1;
     item = 0;
     resource = Item_GetIconSprite(0, (unsigned char *)&alias);
-    ResCtrl rc;
-    rc.Clear();
-    rc.resId = RES_ITEM_TILE_UNKNOWN;
+    ResCtrl sheet;
+    sheet.Clear();
+    sheet.resId = RES_ITEM_TILE_UNKNOWN;
     for (int i = 0; i < 2; ++i) {
-        handles[i] = rc.CreateHandle(layer);
+        handles[i] = sheet.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(handles[i], 0);
     }
 }

@@ -87,7 +87,7 @@ static void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *work) {
 /* After a kart hit: bounces off that kart, hits it (when it had bounces
  * left) and bursts. */
 static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *work) {
-    Vec tp;
+    Vec tip;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -104,8 +104,8 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *work) {
         self->Finish();
     }
     Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
-    work->target->GetRootPosition(&tp);
-    Vec3_Add_DestFirst(&self->position, &tp, &work->offset);
+    work->target->GetRootPosition(&tip);
+    Vec3_Add_DestFirst(&self->position, &tip, &work->offset);
     self->EaseScale(1.2f);
 }
 
@@ -177,13 +177,13 @@ void Item_Tick_FireBall(ItemObject *self) {
         self->sprite.SetRotationQuat(0.0f, 0.0f, 0.0f);
         self->sprite.SetScaleUniform(self->scale * pulse);
     } else {
-        float mA[4][4];
-        float mB[4][4];
-        self->GetMatrix44(mA);
-        Matrix4_Identity(mB);
-        Mtx44_Scale_Uniform(pulse, mB, mB);
-        Matrix4_Multiply(mA, mB, mA);
-        self->sprite.SetMatrix(mA);
+        float base[4][4];
+        float scaled[4][4];
+        self->GetMatrix44(base);
+        Matrix4_Identity(scaled);
+        Mtx44_Scale_Uniform(pulse, scaled, scaled);
+        Matrix4_Multiply(base, scaled, base);
+        self->sprite.SetMatrix(base);
     }
     if (work->fx != 0) {
         Vec3_Copy(&work->fx->pos, &self->position);
@@ -260,7 +260,7 @@ static inline void TickHeld(ItemObject *self, ThrownItemWork *work) {
 void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *work) {
     Vec normal;
     int landed;
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -351,11 +351,11 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *work) {
                 }
             }
             self->position.y -= self->velocity.y;
-            if (self->AdvanceFallingDrop(0.6f, &landed, &gy)) {
+            if (self->AdvanceFallingDrop(0.6f, &landed, &groundY)) {
                 self->position.y += self->velocity.y;
-                self->RideGround(gy, work->groundY);
-                if (self->position.y < 0.6f * self->scale + gy) {
-                    self->position.y = 0.6f * self->scale + gy;
+                self->RideGround(groundY, work->groundY);
+                if (self->position.y < 0.6f * self->scale + groundY) {
+                    self->position.y = 0.6f * self->scale + groundY;
                     self->velocity.y = 4.0f;
                     if (work->timers[2] == 0) {
                         Item_FireBall_SpawnHitSplash(self, work, SPLASH_GROUND_BOUNCE, 0.0f);
@@ -379,7 +379,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *work) {
 /* Off the course or out of time: keeps bouncing and fades. */
 static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *work) {
     int landed;
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -396,11 +396,11 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *work) {
         }
     }
     self->position.y -= self->velocity.y;
-    if (self->AdvanceFallingDrop(0.6f, &landed, &gy)) {
+    if (self->AdvanceFallingDrop(0.6f, &landed, &groundY)) {
         self->position.y += self->velocity.y;
-        self->RideGround(gy, work->groundY);
-        if (self->position.y < 0.6f * self->scale + gy) {
-            self->position.y = 0.6f * self->scale + gy;
+        self->RideGround(groundY, work->groundY);
+        if (self->position.y < 0.6f * self->scale + groundY) {
+            self->position.y = 0.6f * self->scale + groundY;
             self->velocity.y = 4.0f;
         }
     } else {

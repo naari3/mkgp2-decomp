@@ -207,10 +207,10 @@ void clItemViewer::Update() {
 /* Fills the screen with the background color, draws the model and, when
  * shown, the field list with a marker at the selected field. */
 void clItemViewer::Draw() {
-    ResCtrl rc;
-    rc.FillScreen();
-    rc.SetColor(Color_PackRGBA((int)(255.0f * color[0]), (int)(255.0f * color[1]), (int)(255.0f * color[2]), 0xFF));
-    rc.DrawOnce(0);
+    ResCtrl sheet;
+    sheet.FillScreen();
+    sheet.SetColor(Color_PackRGBA((int)(255.0f * color[0]), (int)(255.0f * color[1]), (int)(255.0f * color[2]), 0xFF));
+    sheet.DrawOnce(0);
     SpriteHandle_DrawSingleLayer(0);
     if (model) {
         model->Draw();
@@ -265,21 +265,21 @@ void clItemViewer::LoadModel() {
     float size;
     SAFE_DELETE(model);
     if (item < ITEM_NO_EQUIP) {
-        stCSItemData *xf = Item_GetDisplayXform(item);
-        size = 0.02f * xf->scale;
+        stCSItemData *xform = Item_GetDisplayXform(item);
+        size = 0.02f * xform->scale;
         model = new clCSModel(ItemRes_GetModelPathByKey(item), 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
-        model->SetPos(0.02f * xf->pos.x, 0.02f * xf->pos.y, 0.02f * xf->pos.z);
-        model->SetRotation(MTXDegToRad(xf->rot.x), MTXDegToRad(xf->rot.y), MTXDegToRad(xf->rot.z));
+        model->SetPos(0.02f * xform->pos.x, 0.02f * xform->pos.y, 0.02f * xform->pos.z);
+        model->SetRotation(MTXDegToRad(xform->rot.x), MTXDegToRad(xform->rot.y), MTXDegToRad(xform->rot.z));
         model->SetScale(size, size, size);
-        pos[0] = xf->pos.x;
-        pos[1] = xf->pos.y;
-        pos[2] = xf->pos.z;
-        rot[0] = xf->rot.x;
-        rot[1] = xf->rot.y;
-        rot[2] = xf->rot.z;
-        scale = xf->scale;
+        pos[0] = xform->pos.x;
+        pos[1] = xform->pos.y;
+        pos[2] = xform->pos.z;
+        rot[0] = xform->rot.x;
+        rot[1] = xform->rot.y;
+        rot[2] = xform->rot.z;
+        scale = xform->scale;
     } else {
         const ViewerEntry *entry = &g_itemViewerEntries[item - ITEM_NO_EQUIP];
         size = 0.02f * entry->xf.scale;

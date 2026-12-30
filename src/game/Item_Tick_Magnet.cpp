@@ -22,7 +22,7 @@
 void Item_Tick_Magnet(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     float m[4][4];
-    Vec *cam;
+    Vec *camera;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -32,9 +32,9 @@ void Item_Tick_Magnet(ItemObject *self) {
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         Item_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, ITEMHOLD_FADE_IN);
-        cam = &g_drawEffectCamera.eye;
-        self->rotation.x = Vec3_PitchTo(cam, &self->position);
-        self->rotation.y = Vec3_HorizontalYawTo(cam, &self->position);
+        camera = &g_drawEffectCamera.eye;
+        self->rotation.x = Vec3_PitchTo(camera, &self->position);
+        self->rotation.y = Vec3_HorizontalYawTo(camera, &self->position);
         Matrix4_FromScale(m, self->scale);
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);

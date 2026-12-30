@@ -194,7 +194,7 @@ static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *work) {
  * the reaction its collision gives. */
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *work) {
     Vec normal;
-    float gy;
+    float groundY;
     int hit;
 
     switch (self->step) {
@@ -268,9 +268,9 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *work) {
                 Item_BounceOffWall(0.2f, 0.0f, self, normal, 0, HITFX_NONE);
                 self->FaceVelocity();
             }
-            if (ItemObject_GetGroundTypeAt(self->position, &gy, &normal)) {
-                if (self->position.y < 1.5f * self->scale + gy) {
-                    self->position.y = 1.5f * self->scale + gy;
+            if (ItemObject_GetGroundTypeAt(self->position, &groundY, &normal)) {
+                if (self->position.y < 1.5f * self->scale + groundY) {
+                    self->position.y = 1.5f * self->scale + groundY;
                     float pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 1.0f,
                                                                1.5f * self->scale);
                     Vec3_Set(&normal, 0.0f, 1.0f, 0.0f);

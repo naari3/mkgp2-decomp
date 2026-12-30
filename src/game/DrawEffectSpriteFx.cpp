@@ -390,8 +390,8 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
 
     Vec pos;
     ScreenToWorld(&pos, self->position);
-    float sc = 0.02f * self->scale;
-    self->sprite.SetTransform(pos, self->rotation, sc);
+    float scale = 0.02f * self->scale;
+    self->sprite.SetTransform(pos, self->rotation, scale);
     Timers_Tick(work->timers);
 }
 
@@ -500,7 +500,7 @@ void Effect_ParticleBurst_Draw(void *arg) {
         BurstParticle *p = &self->work.particles[i];
         if (p->dead == 0 && p->delay == 0) {
             float m[4][4];
-            float m34[3][4];
+            float rowMajor[3][4];
             x = 0.0021f * (p->x - 320.0f);
             y = -0.0021f * (p->y - 240.0f);
             z = p->z - 1.0f;
@@ -511,8 +511,8 @@ void Effect_ParticleBurst_Draw(void *arg) {
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotZ(self->work.particles[i].rot, m, m);
             Matrix4_PreMultiplyTranslation(x, y, z, m, m);
-            Mtx_TransposeFromMtx44(m34, m);
-            GXLoadPosMtxImm(m34, GX_PNMTX0);
+            Mtx_TransposeFromMtx44(rowMajor, m);
+            GXLoadPosMtxImm(rowMajor, GX_PNMTX0);
             GXSetCurrentMtx(GX_PNMTX0);
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             float zero = 0.0f;
@@ -624,15 +624,15 @@ void Effect_MagnetRing_Draw(void *arg) {
         slot->SetColor(1.0f, 1.0f, 1.0f, self->slot.alpha);
         for (i = 0; i < 3; i++) {
                       float m[4][4];
-                      float xf[3][4];
+                      float rowMajor[3][4];
   float scale = 0.4f * fx->phases[i];
             Matrix4_Identity(m);
             Matrix4_PreMultiplyTranslation(-3.0f, 0.0f, 0.0f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(1.2f, 5.5f, -0.5f, m, m);
             Matrix4_Multiply(m, m, fx->mtx);
-            Mtx_TransposeFromMtx44(xf, m);
-            slot->SetMatrixSource(xf);
+            Mtx_TransposeFromMtx44(rowMajor, m);
+            slot->SetMatrixSource(rowMajor);
             slot->Render();
 
             Matrix4_Identity(m);
@@ -641,8 +641,8 @@ void Effect_MagnetRing_Draw(void *arg) {
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(-1.2f, 5.5f, -0.5f, m, m);
             Matrix4_Multiply(m, m, fx->mtx);
-            Mtx_TransposeFromMtx44(xf, m);
-            slot->SetMatrixSource(xf);
+            Mtx_TransposeFromMtx44(rowMajor, m);
+            slot->SetMatrixSource(rowMajor);
             slot->Render();
         }
     }
@@ -747,11 +747,11 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
         dims[0].y = Math_FAbs(pts[1].y - pts[2].y);
         dims[1].x = Math_FAbs(pts[4].x - pts[5].x);
         dims[1].y = Math_FAbs(pts[5].y - pts[6].y);
-        Vec2 ctr[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
-        ctr[0].x = (pts[0].x + pts[1].x) / 2.0f;
-        ctr[0].y = (pts[1].y + pts[2].y) / 2.0f;
-        ctr[1].x = (pts[4].x + pts[5].x) / 2.0f;
-        ctr[1].y = (pts[5].y + pts[6].y) / 2.0f;
+        Vec2 centre[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
+        centre[0].x = (pts[0].x + pts[1].x) / 2.0f;
+        centre[0].y = (pts[1].y + pts[2].y) / 2.0f;
+        centre[1].x = (pts[4].x + pts[5].x) / 2.0f;
+        centre[1].y = (pts[5].y + pts[6].y) / 2.0f;
         float uv0[2][2];
         int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
         Vec corner;
@@ -782,7 +782,7 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
                 float sx;
                 float sy;
                 float height;
-                float cy;
+                float centreY;
                 float scale = 1.0f / (1.4f * g_faceIconScaleX);
                 float off = 0.0f;
 
@@ -791,14 +791,14 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
                 }
                 ResourceTable_GetSizeXY(id, &sx, &sy);
                 height = dims[0].y;
-                cy = ctr[0].y;
+                centreY = centre[0].y;
                 for (int i = 0; i < 4; i++) {
                     corner = pts[i];
                     corner.x = scale * (dims[0].x / 2.0f / 64.0f * (sx / 2.0f));
                     if (signs[i][0] == 1) {
-                        corner.x = ctr[0].x + corner.x;
+                        corner.x = centre[0].x + corner.x;
                     } else {
-                        corner.x = ctr[0].x - corner.x;
+                        corner.x = centre[0].x - corner.x;
                     }
                     if (signs[i][1] == 1) {
                         corner.y = scale * (height / 2.0f / 64.0f * (sy / 2.0f + off));
@@ -806,9 +806,9 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
                         corner.y = scale * (height / 2.0f / 64.0f * (sy / 2.0f - off));
                     }
                     if (signs[i][1] == 1) {
-                        corner.y = cy + corner.y;
+                        corner.y = centreY + corner.y;
                     } else {
-                        corner.y = cy - corner.y;
+                        corner.y = centreY - corner.y;
                     }
                     Mtx44_TransformVec3(&out[i], m, corner);
                 }
@@ -1016,7 +1016,7 @@ void Item_OjamaScreen_Render(void *arg) {
     ItemObject *self = (ItemObject *)arg;
     int i;
     Carrots *carrots = (Carrots *)self->work;
-    float m34[3][3][4];
+    float rowMajor[3][3][4];
     float m[3][4][4];
 
     for (i = 0; i < 3; i++) {
@@ -1026,10 +1026,10 @@ void Item_OjamaScreen_Render(void *arg) {
         ScreenToWorld(&pos, pos);
         Carrot_Billboard(m[i]);
         Mtx44_Translate(m[i], m[i], pos);
-        Mtx_TransposeFromMtx44(m34[i], m[i]);
+        Mtx_TransposeFromMtx44(rowMajor[i], m[i]);
     }
     for (i = 0; i < 3; i++) {
-        self->sprite.object->BindMatrixSource(m34[i]);
+        self->sprite.object->BindMatrixSource(rowMajor[i]);
         self->sprite.object->DriveAnimMatrix();
         self->sprite.object->RenderJObjTree(7);
     }
@@ -1330,7 +1330,7 @@ void PompInkDrip_Render(void *arg) {
         wrap->SetColor(1.0f, 1.0f, 1.0f, alpha);
         for (int i = 0; i < 2; i++) {
             float m[4][4];
-            float m34[3][4];
+            float rowMajor[3][4];
             Vec pos;
             float pitch;
             float yaw;
@@ -1342,8 +1342,8 @@ void PompInkDrip_Render(void *arg) {
             Matrix4_PreMultiplyRotX(pitch, m, m);
             Matrix4_PreMultiplyRotY(yaw, m, m);
             Mtx44_Translate(m, m, pos);
-            Mtx_TransposeFromMtx44(m34, m);
-            wrap->SetMatrixSource(m34);
+            Mtx_TransposeFromMtx44(rowMajor, m);
+            wrap->SetMatrixSource(rowMajor);
             wrap->Render();
         }
     }

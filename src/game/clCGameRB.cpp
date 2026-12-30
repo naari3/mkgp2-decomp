@@ -899,7 +899,7 @@ inline void RIRival::ItemDone() {
  * info->nearWeight / farWeight). */
 void RIRival::Tactics() {
     Vec other;
-    Vec me;
+    Vec own;
     Vec side;
     Vec dir;
     Vec n;
@@ -926,10 +926,10 @@ void RIRival::Tactics() {
     }
     mtx = car->GetDriver()->GetKartRootMtx();
     float (*o)[4] = player->GetKartRootMtx();
-    Mtx_GetTranslation(&me, mtx);
+    Mtx_GetTranslation(&own, mtx);
     Mtx_GetTranslation(&other, o);
-    float dist = follower->CalcDistance(&other, &me);
-    PSVECSubtract(&other, &me, &dir);
+    float dist = follower->CalcDistance(&other, &own);
+    PSVECSubtract(&other, &own, &dir);
     PSVECNormalize(&dir, &n);
     float dot = PSVECDotProduct(&dir, &side);
 
@@ -996,8 +996,8 @@ void RIRival::Tactics() {
             aimFrames = 0;
         } else if (item != ITEM_BANANA && dist > 50.0f) {
             Vec hit;
-            Vec nrm;
-            if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
+            Vec normal;
+            if (!Terrain_RaycastWall(&other, &own, &hit, &normal)) {
                 aim = other;
             }
         }

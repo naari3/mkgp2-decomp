@@ -362,11 +362,11 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *work) {
                            faceWeight * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
         self->EaseScale(work->target->GetItemSizeFactor());
         if (work->target && work->timers[1] == 0) {
-            ItemEffectBus *fl = work->target->itemBus;
-            if (!fl->HasFlag(ITEMFX_BOSS_GARAGA)) {
+            ItemEffectBus *items = work->target->itemBus;
+            if (!items->HasFlag(ITEMFX_BOSS_GARAGA)) {
                 work->timers[0] = 0;
             }
-            if (fl->HasFlag(ITEMFX_ITEM_STRUCK)) {
+            if (items->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 DrawEffect_FinishAndClear(&work->fx);
                 work->target->GetRootPosition(&kartPos);
                 Vec3_Subtract_DestFirst(&work->anchor, &self->position, &kartPos);

@@ -118,11 +118,11 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (work->fx) {
-        Vec wp;
-        JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
-        work->fx->TipSparkPair_FollowItem(wp, self->scale, self->sprite.alpha);
+        Vec jointPos;
+        JointByName_GetWorldPosition(&jointPos, &self->sprite, "item_spark_joint");
+        work->fx->TipSparkPair_FollowItem(jointPos, self->scale, self->sprite.alpha);
         DrawEffect *fx = DrawEffect_SpawnDirect(Effect_TipSparkBurst_Update);
-        Vec3_Copy(&fx->pos, &wp);
+        Vec3_Copy(&fx->pos, &jointPos);
         Effect_TipSparkBurst_Update(fx);
     }
     Timers_Tick(work->timers);

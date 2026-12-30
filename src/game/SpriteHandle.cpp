@@ -237,7 +237,7 @@ static void SortPair(float &a, float &b) {
 /* Whether the sprite's rotated box (in resource 0x1B8C's size for a mode-2
  * rectangle) touches the 640x480 screen. */
 unsigned char ResCtrl::IsOnScreen() {
-    float hh;
+    float halfH;
 
     int id = RES_PLAIN_QUAD;
     if (mode != RESCTRL_TEV_COLOR) {
@@ -258,20 +258,20 @@ unsigned char ResCtrl::IsOnScreen() {
     float maxY = y;
     float sn = LUTTrig_SinRad(rotation);
     float cs = LUTTrig_CosRad(rotation);
-    float hw = drawW * sx;
-    hh = drawH * sy;
-    float ex = 0.5f * (cs * hw - sn * hh);
-    float ey = 0.5f * (sn * hw + cs * hh);
+    float halfW = drawW * sx;
+    halfH = drawH * sy;
+    float extentX = 0.5f * (cs * halfW - sn * halfH);
+    float extentY = 0.5f * (sn * halfW + cs * halfH);
     if (!centered) {
-        minX += 0.5f * hw;
-        minY += 0.5f * hh;
-        maxX += 0.5f * hw;
-        maxY += 0.5f * hh;
+        minX += 0.5f * halfW;
+        minY += 0.5f * halfH;
+        maxX += 0.5f * halfW;
+        maxY += 0.5f * halfH;
     }
-    minX -= ex;
-    maxX += ex;
-    minY -= ey;
-    maxY += ey;
+    minX -= extentX;
+    maxX += extentX;
+    minY -= extentY;
+    maxY += extentY;
     SortPair(minX, maxX);
     SortPair(minY, maxY);
     if (minX >= 640.0f || maxX < 0.0f) {
@@ -598,13 +598,13 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     if (sprite->tevMode != RESCTRL_TEV_COLOR) {
         int slot0 = ResourceTable_GetSlotIndex(baseId);
         TEXDescriptor *desc = TEXGetPaletteEntry(res->palette, slot0);
-        float tw = desc->tex->width;
-        float th = desc->tex->height;
+        float texW = desc->tex->width;
+        float texH = desc->tex->height;
         ResourceTable_GetOffsetXY(baseId, &sprite->texUV[0][0], &sprite->texUV[0][1]);
         sprite->texUV[0][0] += 0.5f;
         sprite->texUV[0][1] += 0.5f;
-        float iw = 1.0f / tw;
-        float ih = 1.0f / th;
+        float iw = 1.0f / texW;
+        float ih = 1.0f / texH;
         ScaleTexUV(sprite->texUV[0], iw, ih, sprite->texW, sprite->texH);
         FlipTexUV(sprite->texUV[0], sprite->flip);
     }
@@ -834,13 +834,13 @@ void SpriteLayer_SetResource(int handle, int id) {
                     desc = TEXGetPaletteEntry(maskRes->palette, maskSlot);
                     GetTexture(maskRes, desc, maskSlot, sprite->texObj2, sprite->tlut2);
                     ResourceTable_GetSizeXY(id, &maskW, &maskH);
-                    float tw = desc->tex->width;
-                    float th = desc->tex->height;
+                    float texW = desc->tex->width;
+                    float texH = desc->tex->height;
                     ResourceTable_GetOffsetXY(id, &uv[0], &uv[1]);
                     uv[0] += 0.5f;
                     uv[1] += 0.5f;
-                    float maskInvW = 1.0f / tw;
-                    float maskInvH = 1.0f / th;
+                    float maskInvW = 1.0f / texW;
+                    float maskInvH = 1.0f / texH;
                     ScaleTexUV(uv, maskInvW, maskInvH, maskW, maskH);
                     FlipTexUV(uv, sprite->flip);
                     sprite->uv2[0][0] = uv[0];
@@ -1239,35 +1239,35 @@ unsigned char ResourceSlot::Load(int id) {
  * TLUT bound to `tlut`, mipmapped when the entry has a LOD range. */
 static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut,
                                         unsigned int id) {
-    TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
+    TEXDescriptor *desc = TEXGetPaletteEntry(pal, id);
     unsigned char mipMap;
 
-    if (tdp->tex->minLOD == tdp->tex->maxLOD) {
+    if (desc->tex->minLOD == desc->tex->maxLOD) {
         mipMap = 0;
     } else {
         mipMap = 1;
     }
-    GXInitTlutObj(tlo, tdp->clut->data, tdp->clut->format, tdp->clut->numEntries);
-    GXInitTexObjCI(to, tdp->tex->data, tdp->tex->width, tdp->tex->height, (GXCITexFmt)tdp->tex->format, tdp->tex->wrapS,
-                   tdp->tex->wrapT, mipMap, tlut);
-    GXInitTexObjLOD(to, tdp->tex->minFilter, tdp->tex->magFilter, tdp->tex->minLOD, tdp->tex->maxLOD,
-                    tdp->tex->lodBias, GX_FALSE, tdp->tex->edgeLODEnable, GX_ANISO_1);
+    GXInitTlutObj(tlo, desc->clut->data, desc->clut->format, desc->clut->numEntries);
+    GXInitTexObjCI(to, desc->tex->data, desc->tex->width, desc->tex->height, (GXCITexFmt)desc->tex->format, desc->tex->wrapS,
+                   desc->tex->wrapT, mipMap, tlut);
+    GXInitTexObjLOD(to, desc->tex->minFilter, desc->tex->magFilter, desc->tex->minLOD, desc->tex->maxLOD,
+                    desc->tex->lodBias, GX_FALSE, desc->tex->edgeLODEnable, GX_ANISO_1);
 }
 
 /* As TEXGetGXTexObjFromPaletteCI, for a texture without a palette. */
 static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id) {
-    TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
+    TEXDescriptor *desc = TEXGetPaletteEntry(pal, id);
     unsigned char mipMap;
 
-    if (tdp->tex->minLOD == tdp->tex->maxLOD) {
+    if (desc->tex->minLOD == desc->tex->maxLOD) {
         mipMap = 0;
     } else {
         mipMap = 1;
     }
-    GXInitTexObj(to, tdp->tex->data, tdp->tex->width, tdp->tex->height, (GXTexFmt)tdp->tex->format, tdp->tex->wrapS,
-                 tdp->tex->wrapT, mipMap);
-    GXInitTexObjLOD(to, tdp->tex->minFilter, tdp->tex->magFilter, tdp->tex->minLOD, tdp->tex->maxLOD,
-                    tdp->tex->lodBias, GX_FALSE, tdp->tex->edgeLODEnable, GX_ANISO_1);
+    GXInitTexObj(to, desc->tex->data, desc->tex->width, desc->tex->height, (GXTexFmt)desc->tex->format, desc->tex->wrapS,
+                 desc->tex->wrapT, mipMap);
+    GXInitTexObjLOD(to, desc->tex->minFilter, desc->tex->magFilter, desc->tex->minLOD, desc->tex->maxLOD,
+                    desc->tex->lodBias, GX_FALSE, desc->tex->edgeLODEnable, GX_ANISO_1);
 }
 
 /* Releases the slot's palette (not a display buffer's) and its texture

@@ -122,18 +122,18 @@ static void TurnArrow(Sprite *&arrow, float deg);
 inline void clFlowCup::UpdateSides() {
     RefreshUnlocks(cursor);
     showArrowLeft = 0;
-    Sprite *spr = arrowLeft;
-    if (spr != 0) {
-        spr->SetPos(g_cupArrowPositions[cursor].x0, g_cupArrowPositions[cursor].y0);
+    Sprite *arrow = arrowLeft;
+    if (arrow != 0) {
+        arrow->SetPos(g_cupArrowPositions[cursor].x0, g_cupArrowPositions[cursor].y0);
         TurnArrow(arrowLeft, g_cupArrowPositions[cursor].rot0);
         if (cursor != 0 || mode == PAGE_SECOND) {
             showArrowLeft = 1;
         }
     }
     showArrowRight = 0;
-    spr = arrowRight;
-    if (spr != 0) {
-        spr->SetPos(g_cupArrowPositions[cursor].x1, g_cupArrowPositions[cursor].y1);
+    arrow = arrowRight;
+    if (arrow != 0) {
+        arrow->SetPos(g_cupArrowPositions[cursor].x1, g_cupArrowPositions[cursor].y1);
         TurnArrow(arrowRight, g_cupArrowPositions[cursor].rot1);
         if (cursor != 7) {
             showArrowRight = 1;
@@ -218,10 +218,10 @@ clFlowCup::clFlowCup() {
         lastCupOpen = 1;
     }
     {
-        PlayerData *pd = &g_playerData;
+        PlayerData *player = &g_playerData;
         int n = 0;
         for (int k = 1; k < 9; k++) {
-            if (pd->HasReachedRound(g_ccClass, k, 7) == 1) {
+            if (player->HasReachedRound(g_ccClass, k, 7) == 1) {
                 n++;
             }
         }

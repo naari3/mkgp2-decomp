@@ -290,9 +290,9 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (work->directHit != 0) {
-        float gy;
-        if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-            self->RideGround(gy, work->floorY);
+        float groundY;
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
+            self->RideGround(groundY, work->floorY);
         }
     }
     Item_GrowScale(self, work, &work->scaleRatio);

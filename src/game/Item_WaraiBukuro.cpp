@@ -152,14 +152,14 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     self->sprite.TickAnim();
     if (work->fx != 0) {
         unsigned char vis;
-        Vec jp;
-        JointByName_GetWorldPosition(&jp, &self->sprite, "item_warai_effect_joint");
+        Vec jointPos;
+        JointByName_GetWorldPosition(&jointPos, &self->sprite, "item_warai_effect_joint");
         if (self->sprite.anim == WARAIANIM_LAUGH || self->sprite.anim == WARAIANIM_LAUGH_LOUD) {
             vis = self->sprite.animated;
         } else {
             vis = 0;
         }
-        work->fx->WaraiLine_FollowItem(jp, vis, self->scale, self->sprite.alpha);
+        work->fx->WaraiLine_FollowItem(jointPos, vis, self->scale, self->sprite.alpha);
     }
     Timers_Tick(work->timers);
 }
@@ -418,7 +418,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *work) {
     float inv[4][4];
     Vec root;
     Vec rot;
-    Vec fw;
+    Vec forward;
     unsigned long long flags;
     float startYaw;
 
@@ -489,9 +489,9 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *work) {
         Vec2_RotateY(&rot, &work->offset, work->amplitude * sinf(work->angle));
         rot.y += 4.0f * Math_FAbs(cosf(work->angle)) + -4.0f;
         Mtx44_TransformVec3(&self->position, m, rot);
-        Vec3_Set(&fw, 0.0f, 0.0f, -10.0f);
-        Mtx44_TransformVec3(&fw, m, fw);
-        self->rotation.y = Vec3_HorizontalYawTo(&self->position, &fw);
+        Vec3_Set(&forward, 0.0f, 0.0f, -10.0f);
+        Mtx44_TransformVec3(&forward, m, forward);
+        self->rotation.y = Vec3_HorizontalYawTo(&self->position, &forward);
         if (boost && work->timers[1] == 0) {
             Vec3_Subtract_DestFirst(&work->offset, &self->position, &root);
             self->NextStep();

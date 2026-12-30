@@ -250,16 +250,16 @@ int ItemObject::CheckCollision()
         return ITEMCOLL_NO_HIT;
     }
     int result = kart->GetItemCollision();
-    ItemEffectBus *st = kart->itemBus;
+    ItemEffectBus *items = kart->itemBus;
     if (this != 0 && kart != 0) {
         switch (result) {
         case ITEMCOLL_BLOCKED:
-            if (st->HasFlag(ITEMFX_SHIELD)) {
+            if (items->HasFlag(ITEMFX_SHIELD)) {
                 SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position);
             }
         case ITEMCOLL_DEFLECTED:
-            if (st != 0) {
-                st->OrMask(ITEMFX_HIT_BLOCKED);
+            if (items != 0) {
+                items->OrMask(ITEMFX_HIT_BLOCKED);
             }
             break;
         case ITEMCOLL_HIT:
@@ -716,7 +716,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *self, KartDr
     float m[4][4];
     float root[4][4];
     float mtx[4][4];
-    float sm[4][4];
+    float scaled[4][4];
     Vec pos = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
         kart->GetJointTranslation(KARTJOINT_HAND, &pos);
@@ -748,9 +748,9 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *self, KartDr
     Vec handPos;
     kart->GetJointTranslation(KARTJOINT_HAND, &handPos);
     MoveRootTo(mtx, root, rootPos, handPos);
-    Matrix4_FromScale(sm, self->scale);
-    Matrix4_PreMultiplyTranslation(0.0f, kart->GetVfxBindHeightOffset(), 0.0f, sm, sm);
-    Matrix4_Multiply(mtx, sm, mtx);
+    Matrix4_FromScale(scaled, self->scale);
+    Matrix4_PreMultiplyTranslation(0.0f, kart->GetVfxBindHeightOffset(), 0.0f, scaled, scaled);
+    Matrix4_Multiply(mtx, scaled, mtx);
     self->sprite.SetMatrix(mtx);
     if (kart != 0) {
         float frame = kart->animFrame;
@@ -1675,24 +1675,24 @@ static inline void UncountHit(int &count, int group) {
  * count as one. */
 void ItemHitRegistry_PruneStale(void) {
     for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
-        ItemObject *it = g_itemHitRegistry[i].item;
+        ItemObject *other = g_itemHitRegistry[i].item;
 
-        if (it == 0) {
+        if (other == 0) {
             continue;
         }
         unsigned char stale = 1;
-        if (it->inUse != 0) {
-            if (it->kind == g_itemHitRegistry[i].kind) {
+        if (other->inUse != 0) {
+            if (other->kind == g_itemHitRegistry[i].kind) {
                 stale = 0;
             }
         }
         if (g_itemHitTotal > 3 || stale == 1) {
             g_itemHitRegistry[i].flag = 1;
-            if (it->kind == ITEM_GABYOU || it->kind == ITEM_TRIPLE_GABYOU) {
+            if (other->kind == ITEM_GABYOU || other->kind == ITEM_TRIPLE_GABYOU) {
                 UncountHit(g_registeredGabyouCount, 3);
-            } else if (it->kind == ITEM_RARRY_X_HIT) {
+            } else if (other->kind == ITEM_RARRY_X_HIT) {
                 UncountHit(g_registeredRallyXHitCount, 3);
-            } else if (it->kind == ITEM_KANNSYAKU_DAMA) {
+            } else if (other->kind == ITEM_KANNSYAKU_DAMA) {
                 UncountHit(g_registeredKannsyakuDamaCount, 5);
             } else {
                 g_itemHitTotal--;

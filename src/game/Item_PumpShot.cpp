@@ -225,13 +225,13 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *work) {
  * joint. */
 inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
     float m[4][4];
-    Vec jp;
+    Vec jointPos;
     Vec tr;
 
-    JointByName_GetWorldPosition(&jp, &self->sprite, sNozzleJoint);
+    JointByName_GetWorldPosition(&jointPos, &self->sprite, sNozzleJoint);
     self->GetMatrix44(m);
     Mtx44_GetTranslation_ColMajor(&tr, m);
-    Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
+    Matrix4_PreMultiplyTranslation(-tr.x + jointPos.x, -tr.y + jointPos.y, -tr.z + jointPos.z, m, m);
     slot.SetMatrix(m);
 }
 
@@ -252,13 +252,13 @@ static void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
 
 /* Fires a shot at the target from the pump's nozzle. */
 static inline void FireShot(ItemObject *self, LauncherItemWork *work) {
-    ItemObject *it = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT);
-    if (it != 0) {
-        JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
-        it->rotation.y = Mtx_GetYawOfPosZ(work->driver->GetKartRootMtx());
-        Angle_Turn(it->rotation.y, work->swing);
-        it->common.SetUserFrom(*work);
-        it->common.homing = work->target;
+    ItemObject *other = ItemObject_SpawnWithAlias(ITEM_PUMP_HIT);
+    if (other != 0) {
+        JointByName_GetWorldPosition(&other->position, &self->sprite, sNozzleJoint);
+        other->rotation.y = Mtx_GetYawOfPosZ(work->driver->GetKartRootMtx());
+        Angle_Turn(other->rotation.y, work->swing);
+        other->common.SetUserFrom(*work);
+        other->common.homing = work->target;
     }
 }
 

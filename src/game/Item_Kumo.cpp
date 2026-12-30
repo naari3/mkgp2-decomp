@@ -142,33 +142,33 @@ void Item_Tick_Kumo(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (work->fx) {
-        Vec jp;
+        Vec jointPos;
         switch (self->kind) {
         case ITEM_RAI_UN:
-            JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");
-            jp.y -= 2.0f;
+            JointByName_GetWorldPosition(&jointPos, &self->sprite, "item_raiun_center1_joint");
+            jointPos.y -= 2.0f;
             if (self->sprite.animated != 0) {
-                work->fx->ThunderUp_FollowItem(jp, self->scale, self->sprite.alpha);
+                work->fx->ThunderUp_FollowItem(jointPos, self->scale, self->sprite.alpha);
             } else {
-                work->fx->ThunderUp_FollowItem(jp, self->scale, 0.0f);
+                work->fx->ThunderUp_FollowItem(jointPos, self->scale, 0.0f);
             }
             break;
         case ITEM_YUKI_GUMO:
-            JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
-            jp.y -= 6.0f;
+            JointByName_GetWorldPosition(&jointPos, &self->sprite, "item_yukigumo_center1_joint");
+            jointPos.y -= 6.0f;
             if (self->sprite.animated != 0) {
-                work->fx->RainOrSnow_FollowItem(jp, self->scale, self->sprite.alpha);
+                work->fx->RainOrSnow_FollowItem(jointPos, self->scale, self->sprite.alpha);
             } else {
-                work->fx->RainOrSnow_FollowItem(jp, self->scale, 0.0f);
+                work->fx->RainOrSnow_FollowItem(jointPos, self->scale, 0.0f);
             }
             break;
         case ITEM_AMA_GUMO:
-            JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
-            jp.y -= 5.0f;
+            JointByName_GetWorldPosition(&jointPos, &self->sprite, "item_amagumo_center1_joint");
+            jointPos.y -= 5.0f;
             if (self->sprite.animated != 0) {
-                work->fx->RainOrSnow_FollowItem(jp, self->scale, self->sprite.alpha);
+                work->fx->RainOrSnow_FollowItem(jointPos, self->scale, self->sprite.alpha);
             } else {
-                work->fx->RainOrSnow_FollowItem(jp, self->scale, 0.0f);
+                work->fx->RainOrSnow_FollowItem(jointPos, self->scale, 0.0f);
             }
             break;
         }
@@ -280,7 +280,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *work) {
 
 /* Off the course or out of time: falls (not on a time-out) and fades. */
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *work) {
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -297,8 +297,8 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *work) {
         }
     }
     self->FallUnlessTimeout(-0.1f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->RideGround(gy, work->grow);
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
+        self->RideGround(groundY, work->grow);
     }
     self->EaseScale(3.0f);
 }

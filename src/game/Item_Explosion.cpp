@@ -115,9 +115,9 @@ static inline void PassOnSmoke(ItemObject *self, ItemWorkCommon *work) {
 
 /* Ten above the ground. */
 static inline void Hover(ItemObject *self) {
-    float gy;
-    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        if (self->position.y - gy < 10.0f) {
+    float groundY;
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
+        if (self->position.y - groundY < 10.0f) {
             self->velocity.y += 0.05f;
         } else {
             self->velocity.y -= 0.05f;

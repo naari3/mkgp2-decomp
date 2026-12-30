@@ -143,11 +143,11 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
             work->angle = DEG_TO_RAD(-90.0f);
             work->blend = 0.0f;
             for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
-                ItemObject *it = &g_itemObjectManager.slots[i];
-                if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
-                    HandOverWork *isub = (HandOverWork *)it->work;
-                    if (work->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == ITEM_STEP_THROWN &&
-                        it->subStep == HANDOVER_SEARCH) {
+                ItemObject *other = &g_itemObjectManager.slots[i];
+                if (other->inUse && other->released == 0 && other != self && other->kind == ITEM_MAGIC_HAND) {
+                    HandOverWork *isub = (HandOverWork *)other->work;
+                    if (work->driver == isub->driver && other->state == ITEM_STATE_ACTIVE && other->step == ITEM_STEP_THROWN &&
+                        other->subStep == HANDOVER_SEARCH) {
                         isub->timers[0] = 0;
                     }
                 }

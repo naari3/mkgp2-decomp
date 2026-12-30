@@ -513,8 +513,8 @@ inline void clFlowCourse::ShowCupName() {
  * locked. */
 inline void clFlowCourse::MoveSelection() {
     if (teSingleton<clMenuInput>::GetInstance()) {
-        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-        selection += in->dir;
+        clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
+        selection += input->dir;
         if (selection > 15) {
             selection = 15;
         }

@@ -447,14 +447,14 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
         float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
         src = this->src;
         if (holdMode == CAMHOLD_FOLLOW) {
-            Vec sh = shake.GetOffset();
-            view.m->SetTranslation( sh.x + src->cameraOrientation.v[12], sh.y + src->cameraOrientation.v[13], sh.z + src->cameraOrientation.v[14]);
+            Vec shaken = shake.GetOffset();
+            view.m->SetTranslation( shaken.x + src->cameraOrientation.v[12], shaken.y + src->cameraOrientation.v[13], shaken.z + src->cameraOrientation.v[14]);
             hi = FadedDistance(lo, hi);
             float out[3][4];
             Mtx4x4_TransposeTo4x3(view.m, out);
             lineCam->LinePath_Step(out[0], y, x, hi);
         } else {
-            Vec sh = shake.GetOffset();
+            Vec shaken = shake.GetOffset();
             Vec pos;
             if (holdMode == CAMHOLD_KART) {
                 pos.x = src->cameraOrientation.v[12];
@@ -477,9 +477,9 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
                 pos.y = y + src->cameraOrientation.v[13];
                 pos.z = fixedPosition.z;
             }
-            pos.x += sh.x;
-            pos.y += sh.y;
-            pos.z += sh.z;
+            pos.x += shaken.x;
+            pos.y += shaken.y;
+            pos.z += shaken.z;
             lineCam->SetInterest(&pos);
         }
     }
@@ -591,10 +591,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             m.RotateX(PlayCam_Radians(70.0f * -spin.angle));
             LerpView(m.v, src->response);
             Mtx4x4_TransposeTo4x3(view.m, out);
-            Vec sh = shake.GetOffset();
-            out[0][3] += sh.x;
-            out[1][3] += sh.y;
-            out[2][3] += sh.z;
+            Vec shaken = shake.GetOffset();
+            out[0][3] += shaken.x;
+            out[1][3] += shaken.y;
+            out[2][3] += shaken.z;
         float ground = 0.0f;
         Vec p = {0.0f, 0.0f, 0.0f};
         p.y = y + groundBump;
@@ -635,10 +635,10 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             }
             mtx.Set(m2);
             Mtx4x4_TransposeTo4x3(&m2, out);
-            Vec sh = shake.GetOffset();
-            out[0][0] += sh.x;
-            out[1][0] += sh.y;
-            out[2][0] += sh.z;
+            Vec shaken = shake.GetOffset();
+            out[0][0] += shaken.x;
+            out[1][0] += shaken.y;
+            out[2][0] += shaken.z;
             float x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             float y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
             float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
@@ -704,11 +704,11 @@ float PlayCam_YawFlipped(float yaw) {
 }
 
 void clPlayCamera::SetHoldMode(int value) {
-    Vec cam;
+    Vec camera;
 
     holdMode = value;
-    GetCourseScene3D()->GetEyePosition(&cam);
-    SetVec(&camPos, cam.x, cam.y, cam.z);
+    GetCourseScene3D()->GetEyePosition(&camera);
+    SetVec(&camPos, camera.x, camera.y, camera.z);
     SetVec(&axis, src->cameraOrientation.v[8], 0.0f, src->cameraOrientation.v[10]);
     axis.Normalize();
     unused94 = 0.0f;

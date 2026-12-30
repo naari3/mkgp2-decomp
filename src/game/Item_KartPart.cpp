@@ -144,8 +144,8 @@ void Item_Tick_KartPart(ItemObject *self) {
         self->sprite.SetMatrix(m);
     }
     if (self->kind == ITEM_DEKATIBI_TIYA) {
-        float mA[4][4];
-        float mB[4][4];
+        float base[4][4];
+        float scaled[4][4];
         if (self->sprite.anim != PARTANIM_WIND_UP) {
             work->frame += 2.0f;
             if (140.0f <= work->frame) {
@@ -167,19 +167,19 @@ void Item_Tick_KartPart(ItemObject *self) {
                 }
             }
         }
-        self->Stretch(mA, mB, scale);
+        self->Stretch(base, scaled, scale);
     }
     self->sprite.TickAnim();
-    Vec jp;
+    Vec jointPos;
     switch (self->kind) {
     case ITEM_ONBORO_HANDLE:
-        JointByName_GetWorldPosition(&jp, &self->sprite, "handle_motion_4_motion_joint");
+        JointByName_GetWorldPosition(&jointPos, &self->sprite, "handle_motion_4_motion_joint");
         break;
     case ITEM_DEKATIBI_TIYA:
-        JointByName_GetWorldPosition(&jp, &self->sprite, "taiya_5_center_joint");
+        JointByName_GetWorldPosition(&jointPos, &self->sprite, "taiya_5_center_joint");
         break;
     case ITEM_KAKUKAKU_TIYA:
-        JointByName_GetWorldPosition(&jp, &self->sprite, "kaku_taiya_motion_motion_joint");
+        JointByName_GetWorldPosition(&jointPos, &self->sprite, "kaku_taiya_motion_motion_joint");
         break;
     }
     if (work->fx != 0) {
@@ -192,12 +192,12 @@ void Item_Tick_KartPart(ItemObject *self) {
             }
         }
         if (self->sprite.animated) {
-            work->fx->Kakukaku_FollowItem(jp, self->scale, self->sprite.alpha);
+            work->fx->Kakukaku_FollowItem(jointPos, self->scale, self->sprite.alpha);
         } else {
-            work->fx->Kakukaku_FollowItem(jp, self->scale, 0.0f);
+            work->fx->Kakukaku_FollowItem(jointPos, self->scale, 0.0f);
         }
     }
-    work->fx2->GlowTrail_FollowItem(jp, self->scale, self->sprite.alpha);
+    work->fx2->GlowTrail_FollowItem(jointPos, self->scale, self->sprite.alpha);
     Timers_Tick(work->timers);
 }
 
@@ -314,7 +314,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work) {
 
 /* Off the course or out of time: falls (not on a time-out) and fades. */
 static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work) {
-    float gy;
+    float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -332,8 +332,8 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work) {
         }
     }
     self->FallUnlessTimeout(-0.1f);
-    if (ItemObject_GetGroundTypeAt(self->position, &gy)) {
-        self->RideGround(gy, work->groundY);
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
+        self->RideGround(groundY, work->groundY);
     }
     self->EaseScale(2.0f);
 }

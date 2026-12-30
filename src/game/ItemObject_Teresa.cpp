@@ -287,11 +287,11 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *work) {
         self->sprite.flags &= ~SPRITE_HIDDEN;
     }
     if (work->target != 0 && work->timers[2] == 0) {
-        ItemEffectBus *st = work->target->itemBus;
-        if (st->HasFlag(ITEMFX_ITEM_STRUCK)) {
+        ItemEffectBus *items = work->target->itemBus;
+        if (items->HasFlag(ITEMFX_ITEM_STRUCK)) {
             Teresa_Burst(self, work);
             return;
-        } else if (!st->HasFlag(ITEMFX_TERESA)) {
+        } else if (!items->HasFlag(ITEMFX_TERESA)) {
             work->timers[0] = 0;
         }
     }
