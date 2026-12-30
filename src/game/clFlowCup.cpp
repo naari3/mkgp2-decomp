@@ -22,6 +22,10 @@
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 
+/* The eight cup icons of a page, left to right; the last one stays closed
+ * (lastCupOpen / lastCupOpenSecond) until earned. */
+enum { CUPSLOT_LAST = 7 };
+
 /* clFlowCup: the cup select page of the flow. Built with -inline deferred: the
  * functions are in reverse address order. */
 
@@ -135,16 +139,16 @@ inline void clFlowCup::UpdateSides() {
     if (arrow != 0) {
         arrow->SetPos(g_cupArrowPositions[cursor].x1, g_cupArrowPositions[cursor].y1);
         TurnArrow(arrowRight, g_cupArrowPositions[cursor].rot1);
-        if (cursor != 7) {
+        if (cursor != CUPSLOT_LAST) {
             showArrowRight = 1;
         }
         if (mode == PAGE_FIRST && PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
             showArrowRight = 1;
         }
-        if (mode == PAGE_FIRST && cursor == 6 && lastCupOpen == 0) {
+        if (mode == PAGE_FIRST && cursor == CUPSLOT_LAST - 1 && lastCupOpen == 0) {
             showArrowRight = 0;
         }
-        if (mode == PAGE_SECOND && cursor == 6 && lastCupOpenSecond == 0) {
+        if (mode == PAGE_SECOND && cursor == CUPSLOT_LAST - 1 && lastCupOpenSecond == 0) {
             showArrowRight = 0;
         }
     }
@@ -442,16 +446,16 @@ inline void clFlowCup::MoveCursor() {
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
         cursor += input->dir;
-        if (cursor > 6) {
+        if (cursor > CUPSLOT_LAST - 1) {
             if (mode == PAGE_FIRST && lastCupOpen == 0) {
-                cursor = 6;
+                cursor = CUPSLOT_LAST - 1;
             }
             if (mode == PAGE_SECOND && lastCupOpenSecond == 0) {
-                cursor = 6;
+                cursor = CUPSLOT_LAST - 1;
             }
         }
-        if (cursor > 7) {
-            cursor = 7;
+        if (cursor > CUPSLOT_LAST) {
+            cursor = CUPSLOT_LAST;
             if (mode == PAGE_FIRST &&
                 PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
                 SetSecondPage(switchBack, switchTitle, switchCaption);
@@ -499,7 +503,7 @@ inline void clFlowCup::FinishPageTurn() {
     state = STATE_SELECT;
     timer = 0;
     if (mode == PAGE_FIRST) {
-        cursor = 7;
+        cursor = CUPSLOT_LAST;
         pageBack->SetupAnim(SPR_TAB_CUPSEL_O_LINE, 1, 0);
         pageTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
         pageCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
@@ -793,9 +797,9 @@ inline void clFlowCup::ShowTile(CupSlot *slot, int index, int anim, float dy) {
     } else {
         slot->sprite->SetupAnim(anim, 0, 0);
     }
-    if (mode == PAGE_FIRST && index == 7 && lastCupOpen == 0) {
+    if (mode == PAGE_FIRST && index == CUPSLOT_LAST && lastCupOpen == 0) {
         slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index + 1].label);
-    } else if (mode == PAGE_SECOND && index == 7 && lastCupOpenSecond == 0) {
+    } else if (mode == PAGE_SECOND && index == CUPSLOT_LAST && lastCupOpenSecond == 0) {
         slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index + 1].label);
     } else {
         slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YI, g_cupIconIds[index].label);
