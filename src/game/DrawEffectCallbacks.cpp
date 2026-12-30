@@ -69,6 +69,42 @@ static inline void SetSlope(float (*m)[4], float pitch, float roll) {
     Matrix4_PreMultiplyRotZ(roll, m, m);
 }
 
+/* One puff of dust in the colour of the ground, outwards along the slope m. */
+static inline void ThrowDust(DrawEffect *self, Vec &place, float (*m)[4], signed char strength, signed char ground,
+                             float yaw, float speed) {
+    if (self != 0) {
+        Vec3_Copy(&self->pos, &place);
+        self->pos.y += 1.5f;
+        Vec3_Set(&self->vel, 0.0f, 0.0f, speed * Rand_RangeFloat(0.8f, 1.2f));
+        Vec2_RotateY(&self->vel, &self->vel,
+                     Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw));
+        TransformVelocity(&self->vel, m);
+        switch (strength) {
+        case HITFX_SMALL:
+            self->work.smoke.size = SMOKE_SMALL;
+            break;
+        case HITFX_MEDIUM:
+            self->work.smoke.size = SMOKE_SMALL;
+            break;
+        case HITFX_LARGE:
+            self->work.smoke.size = SMOKE_NORMAL;
+            break;
+        }
+        self->work.smoke.shade = SMOKE_THIN;
+        switch (ground) {
+        case TERRAIN_ROAD:
+            Vec3_Copy(&self->work.offset, &g_groundTintRoad);
+            break;
+        case TERRAIN_SAND:
+            Vec3_Copy(&self->work.offset, &g_groundTintSand);
+            break;
+        case TERRAIN_MUD:
+            Vec3_Copy(&self->work.offset, &g_groundTintMud);
+            break;
+        }
+    }
+}
+
 /* One splash of water or mud, outwards along the slope m. */
 static inline void ThrowWater(DrawEffect *self, Vec &place, float (*m)[4], signed char strength, signed char ground,
                               float yaw, float speed) {
@@ -134,37 +170,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         spread = 0.5f * speed;
         for (int i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-            if (self != 0) {
-                Vec3_Copy(&self->pos, &place);
-                self->pos.y += 1.5f;
-                Vec3_Set(&self->vel, 0.0f, 0.0f, spread * Rand_RangeFloat(0.8f, 1.2f));
-                Vec2_RotateY(&self->vel, &self->vel,
-                             Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw));
-                TransformVelocity(&self->vel, m);
-                switch (strength) {
-                case HITFX_SMALL:
-                    self->work.smoke.size = SMOKE_SMALL;
-                    break;
-                case HITFX_MEDIUM:
-                    self->work.smoke.size = SMOKE_SMALL;
-                    break;
-                case HITFX_LARGE:
-                    self->work.smoke.size = SMOKE_NORMAL;
-                    break;
-                }
-                self->work.smoke.shade = SMOKE_THIN;
-                switch (ground) {
-                case TERRAIN_ROAD:
-                    Vec3_Copy(&self->work.offset, &g_groundTintRoad);
-                    break;
-                case TERRAIN_SAND:
-                    Vec3_Copy(&self->work.offset, &g_groundTintSand);
-                    break;
-                case TERRAIN_MUD:
-                    Vec3_Copy(&self->work.offset, &g_groundTintMud);
-                    break;
-                }
-            }
+            ThrowDust(self, place, m, strength, ground, yaw, spread);
             switch (strength) {
             case HITFX_SMALL:
                 Angle_TurnBy(yaw, 180.0f);

@@ -546,6 +546,20 @@ inline void clPlayCamera::EaseView(Matrix44 &m2) {
     }
 }
 
+/* Fades in over the first 20 frames of a shot of the course and out over its
+ * last 20. */
+inline void clPlayCamera::FadeAtCut(int rem) {
+    if (rem < 20) {
+        Float_StepDown(&courseCamWeight, 0.05f, 0.0f);
+        teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f,
+            0.0f, courseCamWeight);
+    } else if (100.0f < (float)rem) {
+        Float_StepUp(&courseCamWeight, 0.05f, 1.0f);
+        teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f,
+            0.0f, courseCamWeight);
+    }
+}
+
 /* The normal camera step: the spin and shake, the speed-effect saturation
  * eased towards its target, then the chase camera (the course camera blend
  * during the intro, the first-person view, ground bumps, the spin's tilt)
@@ -571,15 +585,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             lineCam->SetEyePosition(&out);
             Vec3_Copy(&at, &g_pcCourseCams[courseCam].seg[idx].c);
             lineCam->SetInterest(&at);
-            if (rem < 20) {
-                Float_StepDown(&courseCamWeight, 0.05f, 0.0f);
-                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f,
-                    0.0f, courseCamWeight);
-            } else if (100.0f < (float)rem) {
-                Float_StepUp(&courseCamWeight, 0.05f, 1.0f);
-                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f,
-                    0.0f, courseCamWeight);
-            }
+            FadeAtCut(rem);
         } else if (firstPersonView == 0) {
             ClearFade(courseCamWeight);
             HSD_CObj *cobj = lineCam->cobj;
