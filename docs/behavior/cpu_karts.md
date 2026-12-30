@@ -64,11 +64,14 @@ phase, `g_aiStartPhaseFrames`):
 The linked host (`clEnemyThinkBoxVSsvr::CalcTargetSpeed`) uses only the
 rank, lap and group bonuses.
 
-The human karts in a linked race get a catch-up of their own:
-`KartMovement_UpdateBoostVisualBlend` (src/game/car_BoostVisualBlend.inc)
-raises boostSpeed/Accel/Grip while `KartDriver::gapToLeader` > 0
-(path nodes behind the leading human), and keeps it 120 frames after
-(`clCarObject::catchUpFrames`).
+The human karts in a versus race get a catch-up of their own
+(`KartMovement_UpdateCatchUp`, src/game/car_CatchUp.inc, from
+`clCarObject::UpdateCoinBonus`): while `KartDriver::gapToLeader` > 0 (path
+nodes behind the leading human) it raises boostSpeed/Accel/Grip and adds
+0.625 to the kart's speed bonus at a gap of 1, growing to 1.25 at a gap of 3
+(`sCatchUpSteps`, car.cpp); the first step holds 120 frames after the kart
+has caught up (`clCarObject::catchUpFrames`); after that the kart gets
+-0.05 (kart_driving.md).
 
 ## Items
 

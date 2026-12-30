@@ -80,7 +80,10 @@ when it ends (`TickLanes`, `ItemEffectLane::Resume`).
 - Any other item with a row in `sItemEffectDescs` (58 rows) starts it in the
   row's lane (`OnHit`, `ItemEffectLane::Start`). A row gives: frames the kart
   is guarded against further hits (`hitGuardFrames`, mostly 30), the length
-  (`defaultDuration`: 300 to 1800 frames, e.g. 1800 for the face covers),
+  (`defaultDuration`, in frames: 300, 480 or 600 for most rows, up to 840,
+  1800 for five (the graffiti pen, big pencil, mask, frame and mustache
+  missile), short ones of 6
+  to 180 for 17 rows, and 0 for the two that only call their function),
   whether the kart is slowed to 0.35 of its speed and hops (`slowsKart`), a
   steering effect (`steerKind`: locked, shaking, sticky, split, delayed …),
   a speed or grip scale, a screen effect (fade, flash, spin), whether the

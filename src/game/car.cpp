@@ -2017,7 +2017,8 @@ void clCarObject::PlayHitSE(KartDriver *victim, int channel) {
 }
 
 /* This kart touching `victim` once the race has started (not while either
- * has fallen off, until the goal voice has played): the driver flinches
+ * is under ITEMFX_REIKONKA, which a kart past the goal also holds, until
+ * this kart's goal voice has played): the driver flinches
  * away from the other kart, the bump sound and voice and a lost coin come
  * at most once in 60 frames (none under ITEMFX_HEAVY_KINOKO or
  * ITEMFX_INVINCIBLE), and the karts push apart. Before the goal an

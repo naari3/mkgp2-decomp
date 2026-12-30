@@ -32,9 +32,11 @@ kart, then runs `CollisionUpdate` (walls), `UpdateGroundContact`,
   `Tick` puts it back.
 - Terrain scales traction and slip (`UpdateGroundContact`: `mueScale`,
   `spdScale`).
-- Rocket start (`clCarObject::ApplyInput`, car.cpp): counting from
-  Lakitu's drop, the accelerator must be rising within a 15-frame window
-  between frames 240 and 330; that gives `SPEEDCLASS_ROCKET_START`.
+- Rocket start (`clCarObject::ApplyInput`, car.cpp): frames are counted
+  from Lakitu's drop; the mark is cleared every 15 frames and set when the
+  kart's speed curve rises (the accelerator is pressed more) in frames 241 to
+  329. If the mark is set when the race starts, the kart gets
+  `SPEEDCLASS_ROCKET_START` for 1 second, with its voice and sound.
 - The movement each frame is scaled by `10 + coinBonus`
   (`ApplyDisplacement` in `PhysicsStep`), see Coins.
 
@@ -67,7 +69,8 @@ frames before the next one counts (`wallHitCooldown`).
 ## Other karts
 
 `clCarObject::Collide` (car.cpp): once the race has started, touching karts
-push apart; the bump sound, voice and a lost coin come at most once in 60
+push apart, except a kart under `ITEMFX_REIKONKA` (the reikonka item, and
+every kart past the goal) before this kart's goal voice; the bump sound, voice and a lost coin come at most once in 60
 frames (`kartHitCooldown`; none under the heavy mushroom or invincibility).
 An invincible or heavy kart hits a plain one as an item (a hammer hit on a
 kart, a green shell on anything else).
@@ -75,10 +78,13 @@ kart, a green shell on anything else).
 ## Coins
 
 - `coinCount` is the kart's coins. `UpdateCoinBonus` turns them into a
-  bonus of 0.4 / 15 per coin, at most 0.4 at 15 coins (plus the versus
-  catch-up), eased 0.1 a frame (`coinBonusSmoothed` → `KartMovement::coinBonus`).
-  The movement scale is `10 + coinBonus`, so 15 coins move the kart 4 %
-  further each frame. `clCarObject::GetCurrentSpeed`
+  bonus of 0.4 / 15 per coin, at most 0.4 at 15 coins, eased 0.1 a frame
+  (`coinBonusSmoothed` → `KartMovement::coinBonus`). The movement scale is
+  `10 + coinBonus`, so 15 coins move the kart 4 % further each frame.
+- In versus the catch-up is added to the same bonus
+  (`KartMovement_UpdateCatchUp`, car_CatchUp.inc): +0.625 for a kart one
+  path node behind the leading human, up to +1.25 at three, held 120 frames
+  after it catches up, and -0.05 for the leader and once the hold is over. `clCarObject::GetCurrentSpeed`
   (`KartMovement::CalcSpeedWithCoinBonus`) includes it.
 - The chase camera pulls back further with more coins (full at 15).
 - A coin is lost on a wall bump, a kart bump and an item or course-object hit

@@ -36,12 +36,12 @@ lights the button lamp. `FLOW_FINISHED` ends the menus and starts the race.
 
 | Step | Class (file) | Goes to |
 | --- | --- | --- |
-| title | `clFlowTitle` | paid with Cancel held or alone: card (GP); else entry. Timer out: the figure screens, when another cabinet waits |
+| title | `clFlowTitle` | paid with Cancel held, or when `PcbSync_CountJoinedPcbsAdvancedKarts()` is 1: card (GP); else entry. Timer out: the figure screens, when another cabinet waits |
 | entry | `clFlowEntry` | card, once every linked cabinet has joined or time is up; versus when the cabinet has a role (`g_localPcbRole`), else GP |
 | figure, figure BT | `clFlowFigure`, `clFlowFigureBT` | the attract screens while another cabinet is in its entry; title when time is up, card or entry when paid |
 | card | `clFlowCard`, `clFlowCardCheck` | reads or creates the card, then class |
 | class | `clFlowClass` | sets the class (`g_ccClass`) and, alone, GP or time attack; then character |
-| character | `clFlowChara` | kart when the character has another kart unlocked; else the camera, or straight to cup (GP) or course (time attack) when the card says no photo |
+| character | `clFlowChara` | kart when the character has another kart unlocked; else the camera (always in versus and without a card), or, with a card whose photo setting is off, straight to cup (GP) or course (time attack) |
 | kart | `clFlowKart` | the camera, cup or course in the same way |
 | camera | `clFlowNamcam` | cup (GP), course (time attack), the versus course select (VS) |
 | cup | `clFlowCup` | round |
