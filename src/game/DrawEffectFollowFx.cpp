@@ -588,9 +588,7 @@ void DrawEffect::ShieldSphere_FollowItem(Vec position, float scale, float alpha)
     }
     if (variant) {
         float uv = Vec3_Distance(&work.offset, &position) / 100.0f;
-        if ((1.0f / 30.0f) < uv) {
-            uv = 1.0f / 30.0f;
-        }
+        KeepAtMost(uv, 1.0f / 30.0f);
         KeepAtLeast(uv, 0.001f);
         slot.SetUVScroll(uv, 0.0f);
         Vec3_Copy(&work.offset, &position);

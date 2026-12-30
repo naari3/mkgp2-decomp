@@ -1310,9 +1310,7 @@ void ItemObject::AccelClampVelocity(float maxSpeed, float increment)
     }
     float speed = Vec3_Magnitude(&velocity);
     float nextSpeed = speed + increment;
-    if (maxSpeed < nextSpeed) {
-        nextSpeed = maxSpeed;
-    }
+    KeepAtMost(nextSpeed, maxSpeed);
     if (0.0f < nextSpeed) {
         if (0.0f < speed) {
             Vec3_Scale((1.0f / speed) * nextSpeed, &velocity, &velocity);

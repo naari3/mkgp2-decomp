@@ -143,8 +143,7 @@ CupCourseEntry *CupCourse_GetRoundEntry(int round) {
 }
 
 CourseSelectEntry *GetCourseSelectEntry(int idx) {
-    KeepAtLeast(idx, 0);
-    KeepAtMost(idx, 15);
+    KeepWithin(idx, 0, 15);
     return &g_courseSelectEntries[idx];
 }
 

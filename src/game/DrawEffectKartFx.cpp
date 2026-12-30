@@ -2357,7 +2357,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     self->scale = scale;
     if (self->variant != SHIELDFX_PLAIN) {
         float scroll = Vec3_Magnitude(&owner->travel) / 100.0f;
-        if ((1.0f / 30.0f) < scroll) scroll = 1.0f / 30.0f;
+        KeepAtMost(scroll, 1.0f / 30.0f);
         KeepAtLeast(scroll, 0.001f);
         self->slot.SetUVScroll(scroll, 0.0f);
     }

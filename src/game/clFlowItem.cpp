@@ -676,8 +676,7 @@ void ItemGridState::Update() {
         if (direction) {
             int previous = selected;
             selected += direction;
-            KeepAtLeast(selected, 0);
-            KeepAtMost(selected, 1);
+            KeepWithin(selected, 0, 1);
             if (previous != selected) UiSE_SelectChange();
             int other = (~selected) & 1;
             groups[GRID_NEW + selected]->Reload(SPR_TAB_ITEMSEL_PACKSEL_SEL);

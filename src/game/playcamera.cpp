@@ -530,9 +530,7 @@ inline void clPlayCamera::EaseSaturation() {
     float step = 0.05f * (float)PlayCam_fabsd(targetSaturation - saturation);
     if (targetSaturation > saturation) {
         saturation += step;
-        if (targetSaturation < saturation) {
-            saturation = targetSaturation;
-        }
+        KeepAtMost(saturation, targetSaturation);
     } else {
         saturation -= step;
         if (targetSaturation > saturation) {
@@ -558,8 +556,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             Float_StepDown(&introFade, 1.0f / 360.0f, 0.0f);
             int t = (int)(360.0f - 360.0f * introFade);
             int idx = (int)((float)t / 120.0f);
-            KeepAtLeast(idx, 0);
-            KeepAtMost(idx, 2);
+            KeepWithin(idx, 0, 2);
             int rem = (int)((float)t - 120.0f * (float)idx);
             Vec out;
             Vec at;

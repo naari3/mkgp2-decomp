@@ -14,6 +14,7 @@
 #include "game/types/math_fns.h"
 #include "game/DrawEffectBurstFx.h"
 #include "game/RandAngleInline.h"
+#include "game/KeepWithin.h"
 
 /* Defined below. */
 void Effect_Smoke_Update(DrawEffect *self);
@@ -327,9 +328,7 @@ void Effect_Smoke_Update(DrawEffect *self) {
         }
         if (self->work.timers[0] != 0) {
             self->slot.alpha += self->work.sparkle.peakAlpha / 20.0f;
-            if (self->work.sparkle.peakAlpha < self->slot.alpha) {
-                self->slot.alpha = self->work.sparkle.peakAlpha;
-            }
+            KeepAtMost(self->slot.alpha, self->work.sparkle.peakAlpha);
         } else if (self->FadeStepToZero(self->work.sparkle.fadeStep)) {
             self->Free();
             return;

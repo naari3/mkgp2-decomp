@@ -23,6 +23,7 @@
 #include "game/types/SpriteAnchor.h"
 #include <dolphin/mtx.h>
 #include "game/LUT_Trig.h"
+#include "game/KeepWithin.h"
 #include <dolphin/gx/GXGet.h>
 
 /*
@@ -872,12 +873,8 @@ void SpriteHandle_RecomputeCull(int handle) {
 
 /* Widens the range min to max so that it holds v. */
 static inline void Extend(float &min, float &max, float v) {
-    if (v < min) {
-        min = v;
-    }
-    if (max < v) {
-        max = v;
-    }
+    KeepAtMost(min, v);
+    KeepAtLeast(max, v);
 }
 
 /* Draws nothing (callbackOn 0) when all four corners lie off one side of the

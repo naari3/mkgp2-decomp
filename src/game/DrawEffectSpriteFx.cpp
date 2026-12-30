@@ -380,9 +380,7 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
         } else {
             self->scale += g_risingTextGrowth;
         }
-        if (g_risingTextMaxScale < self->scale) {
-            self->scale = g_risingTextMaxScale;
-        }
+        KeepAtMost(self->scale, g_risingTextMaxScale);
         if (720.0f < self->position.y) {
             self->FreeToPool();
             return;
