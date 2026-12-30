@@ -247,6 +247,21 @@ enum JigenStep {
     JIGEN_ON_KART = 3
 };
 
+/* Where the item sits on the target's head. `heights`: per character, in y. */
+static inline void GetPlaceOnHead(ItemWorkCommon *context, const Vec *heights, Vec *at)
+{
+    context->target->GetJointTranslation(KARTJOINT_HEAD, at);
+    at->y += context->driver->GetItemSizeFactor() * heights[context->target->GetCharaIndex()].y;
+}
+
+/* Turns red faster and faster as the time runs out. */
+static inline void Blink(ItemObject *item, ItemWorkCommon *context)
+{
+    unsigned int interval = (context->timers[0] / 60) * 3 + 3;
+    if (context->timers[0] % interval < 2) Vec3_Set(&item->sprite.color, 2.0f, 1.0f, 1.0f);
+    else Vec3_Set(&item->sprite.color, 1.0f, 1.0f, 1.0f);
+}
+
 /* Held at the hand until used; thrown, it homes in on karts for 300
  * frames. The kart it hits carries it on its head for 900 frames: the
  * viruses set ITEMFX_HANDLE_KIN or ITEMFX_MEMAI_KIN and ITEMFX_KIN_STUCK on
@@ -384,10 +399,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             context->t = 0.0f;
             context->attached = 0;
             Vec initialPosition;
-            context->target->GetJointTranslation(KARTJOINT_HEAD, &initialPosition);
-            float radius = radii[context->target->GetCharaIndex()].y;
-            float ownerScale = context->driver->GetItemSizeFactor();
-            initialPosition.y += ownerScale * radius;
+            GetPlaceOnHead(context, radii, &initialPosition);
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialPosition);
             switch (item->kind) {
             case ITEM_JIGEN_BAKUDAN_SMALL: context->timers[0] = 900; break;
@@ -413,10 +425,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             else context->t += 1.0f / 30.0f;
             if (1.0f < context->t) context->t = 1.0f;
             Vec targetPosition;
-            context->target->GetJointTranslation(KARTJOINT_HEAD, &targetPosition);
-            float radius = radii[context->target->GetCharaIndex()].y;
-            float ownerScale = context->driver->GetItemSizeFactor();
-            targetPosition.y += ownerScale * radius;
+            GetPlaceOnHead(context, radii, &targetPosition);
             Vec scaledOffset;
             Vec3_Scale(1.0f - context->t, &scaledOffset, &context->anchor);
             Vec3_Add_DestFirst(&item->position, &targetPosition, &scaledOffset);
@@ -482,10 +491,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                     context->t = 0.0f;
                     context->attached = 0;
                     Vec newPosition;
-                    context->target->GetJointTranslation(KARTJOINT_HEAD, &newPosition);
-                    targetValue = radii[context->target->GetCharaIndex()].y;
-                    float nextScale = context->driver->GetItemSizeFactor();
-                    newPosition.y += nextScale * targetValue;
+                    GetPlaceOnHead(context, radii, &newPosition);
                     Vec3_Subtract_DestFirst(&context->anchor, &item->position, &newPosition);
                     context->target->GetRootPosition(&newPosition);
                     float difference = Angle_Wrap(Vec3_HorizontalYawTo(&item->position, &newPosition) - item->rotation.y);
@@ -501,10 +507,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 }
             }
             if ((item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) && context->timers[0] < 300) {
-                unsigned int interval = (context->timers[0] / 60) * 3 + 3;
-                if (context->timers[0] % interval < 2)
-                    Vec3_Set(&item->sprite.color, 2.0f, 1.0f, 1.0f);
-                else Vec3_Set(&item->sprite.color, 1.0f, 1.0f, 1.0f);
+                Blink(item, context);
             }
             break;
         }
