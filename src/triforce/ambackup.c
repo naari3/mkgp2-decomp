@@ -65,7 +65,7 @@ s32 BackupReadBytes(s32 chan, u32 mode, u32 addr, u8* bufIn, u32 lenIn) {
     return 0;
 }
 
-/* Saves the second record (the game's, Backup.cpp). 5 if the backup is busy. */
+/* Saves the second record (the game's, Backup.cpp). AMBACKUP_BUSY if the backup is busy. */
 s32 BackupWriteSlot1(u32 chan, void* data) {
     s32 ret;
     OSSemaphore* sem;
@@ -75,7 +75,7 @@ s32 BackupWriteSlot1(u32 chan, void* data) {
     }
     sem = &g_amBackupState.sem;
     if (OSTryWaitSemaphore(sem) <= 0) {
-        return 5;
+        return AMBACKUP_BUSY;
     }
     ret = BackupWriteRecord(chan, data, &g_amBackupState.entry[chan][1]);
     OSSignalSemaphore(sem);
@@ -92,7 +92,7 @@ s32 BackupWriteSlot0(u32 chan, void* data) {
     }
     sem = &g_amBackupState.sem;
     if (OSTryWaitSemaphore(sem) <= 0) {
-        return 5;
+        return AMBACKUP_BUSY;
     }
     ret = BackupWriteRecord(chan, data, &g_amBackupState.entry[chan][0]);
     OSSignalSemaphore(sem);
@@ -169,7 +169,7 @@ s32 BackupReadConfigured(u32 chan, void* data, BackupConfig* cfg) {
     }
     sem = &g_amBackupState.sem;
     if (OSTryWaitSemaphore(sem) <= 0) {
-        return 5;
+        return AMBACKUP_BUSY;
     }
     e = &g_amBackupState.entry[chan][1];
     e->cfg = *cfg;
@@ -189,7 +189,7 @@ s32 BackupRead(u32 chan, void* data) {
     }
     sem = &g_amBackupState.sem;
     if (OSTryWaitSemaphore(sem) <= 0) {
-        return 5;
+        return AMBACKUP_BUSY;
     }
     ret = BackupReadRecord(chan, data, &g_amBackupState.entry[chan][0]);
     OSSignalSemaphore(sem);
