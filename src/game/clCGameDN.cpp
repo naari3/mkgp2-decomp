@@ -120,10 +120,6 @@ struct GoalZone {
 };
 extern const GoalZone g_jumpDistanceGoalZone = { { 1900.0f, -7800.0f, 2100.0f, -7400.0f }, { 0.0f, 0.0f, 0.0f } };
 
-struct clCamera;
-
-/* PredictLanding steps a copy of the kart movement. */
-struct SpriteHandle;
 inline TimerDisplay::~TimerDisplay() {
     for (int i = 0; i < 7; i++) {
         SpriteHandle_Destroy(digits[i]);
@@ -195,8 +191,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
         for (int k = 0; k < 5; k++) rising[i].sparks[k].age = settled[i].sparks[k].age = -1;
     }
 }
-
-/* int alpha and colour, as ItemAliasSprite.h and SpritePairOwner.h above */
 
 /* The descriptor is reset through a null-checking helper. The check folds
  * away, but it splits the block, so the tens digit stays computed before
@@ -511,8 +505,6 @@ void LandingGrid::Update() {
     }
 }
 
-class clScreenEffect;
-
 inline float JDCamera::Wave() const { return LUTTrig_CosRad(MTXDegToRad(t)); }
 
 /* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
@@ -522,19 +514,19 @@ static float Square(const float &a) { return a * a; }
  * point PredictLanding chose; LANDED: it drifts on for 30 frames (easing out)
  * unless a wall is in the way. */
 inline void JDCamera::UpdateJumpCamera() {
-    Vec eye, at, pos, d;
+    Vec interest, eye, pos, d;
     Vec save, hit, normal;
     switch (state) {
     case JDCAM_FOLLOW:
         break;
     case JDCAM_HOP: {
-        cobj->GetInterest(&eye);
-        cobj->GetEyePosition(&at);
-        PSVECSubtract(&eye, &at, &d);
+        cobj->GetInterest(&interest);
+        cobj->GetEyePosition(&eye);
+        PSVECSubtract(&interest, &eye, &d);
         float distance = 1.4f * sqrtf(Square(d.x) + Square(d.z));
-        pos.x = distance * LUTTrig_SinRad(DEG_TO_RAD(90.0f)) + eye.x;
-        pos.z = distance * LUTTrig_CosRad(DEG_TO_RAD(90.0f)) + eye.z;
-        pos.y = eye.y;
+        pos.x = distance * LUTTrig_SinRad(DEG_TO_RAD(90.0f)) + interest.x;
+        pos.z = distance * LUTTrig_CosRad(DEG_TO_RAD(90.0f)) + interest.z;
+        pos.y = interest.y;
         cobj->SetEyePosition(&pos);
         break;
     }
@@ -622,13 +614,12 @@ inline void clCGameDN::ShowResult() {
     KeepAtMost(coinCount, 15);
     grid->pending = coinCount - grid->next;
     SetChallengeCoins(coinCount);
-    int ok = MiniGame_GetTargetDistance();
-    ok = distance >= (float)ok;
+    int beaten = distance >= (float)MiniGame_GetTargetDistance();
     if (reached) {
-        hud->ShowChallengeResult(1, RecordResult(1, ok), (int)distance);
+        hud->ShowChallengeResult(1, RecordResult(1, beaten), (int)distance);
         car->GetDriver()->ShowWinPose();
     } else {
-        hud->ShowChallengeResult(0, RecordResult(0, ok), (int)distance);
+        hud->ShowChallengeResult(0, RecordResult(0, beaten), (int)distance);
         car->GetDriver()->ShowLosePose();
     }
     PlayResultSounds(coinCount, reached);
@@ -639,8 +630,8 @@ inline void clCGameDN::ShowResult() {
 
 /* The mode's frame. The time limit runs only until the flight and runs slow
  * during a hop. After the end: the result and coins are shown and saved, and
- * the mode returns the next scene once the result overlay is done (-2 until
- * then). */
+ * the mode returns the next scene once the result overlay is done
+ * (FLOWJUMP_STAY until then). */
 int clCGameDN::Update() {
     Vec eye, interest;
 
@@ -684,20 +675,14 @@ int clCGameDN::Update() {
     return FLOWJUMP_STAY;
 }
 
-struct TransitionEffect;
-
-class clItemBoxManager;
-class clDrawManager;
-
 /* Draws a coin and its sparks, which fade over their 10 frames. */
 inline void LandingGrid::DrawCoin(GridCoin *coin) {
-    GridCoin *part = coin;
-    models[0]->SetScreenPos(part->x, coin->y);
-    models[0]->SetRotationY(MTXDegToRad(part->rot));
-    models[0]->SetAlpha(part->alpha);
+    models[0]->SetScreenPos(coin->x, coin->y);
+    models[0]->SetRotationY(MTXDegToRad(coin->rot));
+    models[0]->SetAlpha(coin->alpha);
     models[0]->Draw();
     for (int i = 0; i < 5; i++) {
-        CoinSpark *t = &part->sparks[i];
+        CoinSpark *t = &coin->sparks[i];
         if (t->age >= 0) {
             models[1]->SetScreenPos(t->x, t->y);
             models[1]->SetAlpha(1.0f - (float)t->age / 10.0f);
