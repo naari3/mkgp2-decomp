@@ -4491,7 +4491,7 @@ clGame::~clGame()
  * The TU sits in `game` lib (CW 1.3.2).
  */
 
-extern "C" void ProcessSystemTick(const char *msg) {
+void ProcessSystemTick(const char *msg) {
     Frame_Begin();
     SpriteHandlePool_GC();
     Frame_PostDraw_BackupBuffer();
@@ -6253,7 +6253,7 @@ const char *GetCourseAutoDrivePath(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].autoDrivePath;
 }
 
-extern "C" unsigned char IsRaceStarted(void)
+unsigned char IsRaceStarted(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6290,7 +6290,7 @@ clCarObject *GetPlayerCarObject(void)
     return g_playerCarObj;
 }
 
-extern "C" void SetPlayerCarObject(clCarObject *p)
+void SetPlayerCarObject(clCarObject *p)
 {
     g_playerCarObj = p;
 }

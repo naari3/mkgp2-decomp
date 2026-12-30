@@ -30,6 +30,6 @@ void CameraOff_Set(int);
 extern unsigned char g_memoryManagerReady;
 void *BootStateStruct_Get(void);
 unsigned char ServiceMenuOpen_Get(void);
-extern "C" void CameraAvailable_Set(unsigned char enable);
+void CameraAvailable_Set(unsigned char enable);
 
 #endif /* GAME_BOOTDISPATCHER_H */
