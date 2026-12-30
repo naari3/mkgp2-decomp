@@ -385,6 +385,33 @@ inline void KPPlayerKart::Lean() {
     }
 }
 
+/* The item-handle pose: the steering frame from the lean, blended back out
+ * over outBlend. */
+inline void KPPlayerKart::PlayItemHandle(float leanFrame) {
+    hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[animBase]);
+    effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[0]);
+    body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(), outBlend,
+                                 body->GetRootJObj());
+    if ((outBlend += outBlendStep) >= 1.0f) {
+        animNext = 0;
+    }
+}
+
+/* The win or lose pose of the results, looped up to the character's end frame. */
+inline void KPPlayerKart::PlayResultPose() {
+    float end;
+    hand->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
+    body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
+    if (animNext == KARTANIM_WIN) {
+        end = GetCharacterDataEntry(characterId)->winAnimEnd;
+    } else {
+        end = GetCharacterDataEntry(characterId)->placedAnimEnd;
+    }
+    if ((frame += speed) >= end) {
+        frame = 0.0f;
+    }
+}
+
 /* Per frame: eases steer to target and lean after it, plays the current
  * request (the win / result pose loops, the others blend in and out of
  * the steering poses), shows the hand joint of pose, bobs the engine and
@@ -402,25 +429,9 @@ int KPPlayerKart::Update(float target) {
 
     float leanFrame = 30.0f * (2.0f - (1.0f + lean));
     if (animNext == KARTANIM_WIN || animNext == KARTANIM_LOSES) {
-        float end;
-        hand->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
-        body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
-        if (animNext == KARTANIM_WIN) {
-            end = GetCharacterDataEntry(characterId)->winAnimEnd;
-        } else {
-            end = GetCharacterDataEntry(characterId)->placedAnimEnd;
-        }
-        if ((frame += speed) >= end) {
-            frame = 0.0f;
-        }
+        PlayResultPose();
     } else if (animNext == KARTANIM_ITEM_HANDLE) {
-        hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[animBase]);
-        effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[0]);
-        body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(), outBlend,
-                                     body->GetRootJObj());
-        if ((outBlend += outBlendStep) >= 1.0f) {
-            animNext = 0;
-        }
+        PlayItemHandle(leanFrame);
     } else if (animNext != 0) {
         BlendAnim(leanFrame);
     } else if (-0.26f < lean && lean < 0.26f) {
