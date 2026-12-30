@@ -526,6 +526,18 @@ inline void clFaceEffect::AnimatePen() {
     }
 }
 
+/* The burst behind the mark while it glows in, scaled and faded with the glow. */
+inline void clFaceEffect::DrawGlow(ResCtrl &r) {
+    if (state == STATE_GLOW_IN) {
+        r.Clear();
+        r.resId = RES_CUTIN_POP_BURST;
+        r.Show(x + kGlowOffset[0], y + kGlowOffset[1]);
+        r.SetScale(0.4f * glow + 0.8f);
+        r.SetColor((unsigned int)(255.0f * glow) | 0xFFFFFF00);
+        r.DrawOnce(4);
+    }
+}
+
 /* The animated item effects on this cabinet's own face panel: the pencil
  * draws, the pie and pump show at once, the others glow in; then they stay
  * and fade out. */
@@ -608,14 +620,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     }
     if (draw) {
         ResCtrl r;
-        if (state == STATE_GLOW_IN) {
-            r.Clear();
-            r.resId = RES_CUTIN_POP_BURST;
-            r.Show(x + kGlowOffset[0], y + kGlowOffset[1]);
-            r.SetScale(0.4f * glow + 0.8f);
-            r.SetColor((unsigned int)(255.0f * glow) | 0xFFFFFF00);
-            r.DrawOnce(4);
-        }
+        DrawGlow(r);
         if (state == STATE_PEN) {
             Mtx m, s;
             PSMTXIdentity(m);
