@@ -739,7 +739,7 @@ inline RIRival::~RIRival() {
 
 /* Frees everything the constructor made and the race managers. */
 clCGameRB::~clCGameRB() {
-    SAFE_DELETE(g_raceSound);
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     g_objCollChecker = 0;
     delete collision;

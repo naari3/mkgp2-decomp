@@ -259,7 +259,7 @@ inline BiribiriObstacles::~BiribiriObstacles() {
 /* Frees all of it again (the car through its virtual destructor) and purges
  * the ROM cache. */
 clCGamePC::~clCGamePC() {
-    SAFE_DELETE(g_raceSound);
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCamera);
     ChallengeGame_DeleteKart(car);

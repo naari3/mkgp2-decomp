@@ -286,7 +286,7 @@ void clCGameWC::Draw() {
 
 /* Frees all of it again and purges the ROM cache. */
 clCGameWC::~clCGameWC() {
-    SAFE_DELETE(g_raceSound);
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     ChallengeGame_DeleteCameras(lakitu, scene, goalCam);
     ChallengeGame_DeleteKart(car);

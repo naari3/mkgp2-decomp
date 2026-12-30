@@ -418,7 +418,7 @@ clCGameYI::clCGameYI() {
     int highRound = (g_roundIndex >= ROUND_INDEX_URA_FIRST) ? 1 : 0;
     CoinSystem_Init(g_coinChallengeCoinSets[g_ccClass][highRound], COIN_KIND_ITEM);
     CoinSystem_RespawnWaitingCoins();
-    if (!g_raceSound) g_raceSound = new RaceSound(1);
+    RaceSound_Create();
     SetResourceLoadingFlag(1);
 }
 
