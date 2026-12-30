@@ -305,6 +305,48 @@ clFlowCup::~clFlowCup() {
     SpriteSystem_ReleaseResources();
 }
 
+/* How the first and the second page of cups look: line, title and caption. */
+static inline void SetFirstPage(Sprite *&back, Sprite *&title, Sprite *&caption) {
+    back->SetupAnim(SPR_TAB_CUPSEL_O_LINE, 1, 0);
+    title->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
+    caption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 1, 0);
+    caption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
+}
+
+static inline void SetSecondPage(Sprite *&back, Sprite *&title, Sprite *&caption) {
+    back->SetupAnim(SPR_TAB_CUPSEL_U_LINE, 1, 0);
+    title->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
+    caption->SetupAnim(SPR_TAB_TITLE_FONT016_2, 1, 0);
+}
+
+/* The same without the line. */
+static inline void SetFirstTitle(Sprite *&title, Sprite *&caption) {
+    title->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
+    caption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 1, 0);
+    caption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
+}
+
+static inline void SetSecondTitle(Sprite *&title, Sprite *&caption) {
+    title->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
+    caption->SetupAnim(SPR_TAB_TITLE_FONT016_2, 1, 0);
+}
+
+/* Slides the other page in, with the cursor on `cursor`. */
+inline void clFlowCup::TurnPage(int mode, int cursor) {
+    this->mode = mode;
+    this->cursor = cursor;
+    state = STATE_PAGE_TURN;
+    timer = 0;
+}
+
+/* A sprite that moves with the page. */
+static inline void TickSliding(Sprite *&sprite, float x, const float &slide) {
+    if (sprite != 0) {
+        sprite->SetX(x + slide);
+        sprite->AdvanceAnim(0.0165f);
+    }
+}
+
 /* One frame of the cup select: STATE_OPEN brings the eight cup tiles in one
  * after another and at frame 60 starts the timer, arrows and lamp;
  * STATE_SELECT moves the choice with the wheel (the eighth cup only once it
@@ -352,12 +394,9 @@ int clFlowCup::Update() {
         }
         if (timer == 30) {
             if (mode == PAGE_SECOND) {
-                pageTitle->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
-                pageCaption->SetupAnim(SPR_TAB_TITLE_FONT016_2, 1, 0);
+                SetSecondTitle(pageTitle, pageCaption);
             } else {
-                pageTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
-                pageCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 1, 0);
-                pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
+                SetFirstTitle(pageTitle, pageCaption);
             }
         }
         if (timer == 40) {
@@ -404,26 +443,15 @@ int clFlowCup::Update() {
                 cursor = 7;
                 if (mode == PAGE_FIRST &&
                     PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
-                    switchBack->SetupAnim(SPR_TAB_CUPSEL_U_LINE, 1, 0);
-                    switchTitle->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
-                    switchCaption->SetupAnim(SPR_TAB_TITLE_FONT016_2, 1, 0);
-                    mode = PAGE_SECOND;
-                    cursor = 0;
-                    state = STATE_PAGE_TURN;
-                    timer = 0;
+                    SetSecondPage(switchBack, switchTitle, switchCaption);
+                    TurnPage(PAGE_SECOND, 0);
                 }
             }
             if (cursor < 0) {
                 cursor = 0;
                 if (mode == PAGE_SECOND) {
-                    switchBack->SetupAnim(SPR_TAB_CUPSEL_O_LINE, 1, 0);
-                    switchTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
-                    switchCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 1, 0);
-                    switchCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
-                    mode = PAGE_FIRST;
-                    cursor = 7;
-                    state = STATE_PAGE_TURN;
-                    timer = 0;
+                    SetFirstPage(switchBack, switchTitle, switchCaption);
+                    TurnPage(PAGE_FIRST, 7);
                 }
             }
         }
@@ -544,9 +572,7 @@ int clFlowCup::Update() {
                 pageCaption->Preload();
             } else {
                 cursor = 0;
-                pageBack->SetupAnim(SPR_TAB_CUPSEL_U_LINE, 1, 0);
-                pageTitle->SetupAnim(SPR_TAB_CUPSEL_UBG, 1, 0);
-                pageCaption->SetupAnim(SPR_TAB_TITLE_FONT016_2, 1, 0);
+                SetSecondPage(pageBack, pageTitle, pageCaption);
             }
         }
         base = 640.0f + cupSlideX;
@@ -571,14 +597,8 @@ int clFlowCup::Update() {
         break;
     }
     }
-    if (pageCaption != 0) {
-        pageCaption->SetX(-26.0f + frameSlideX);
-        pageCaption->AdvanceAnim(0.0165f);
-    }
-    if (pageTitle != 0) {
-        pageTitle->SetX(320.0f + cupSlideX);
-        pageTitle->AdvanceAnim(0.0165f);
-    }
+    TickSliding(pageCaption, -26.0f, frameSlideX);
+    TickSliding(pageTitle, 320.0f, cupSlideX);
     if (pageBack != 0) {
         pageBack->SetPos(322.0f + cupSlideX, 225.0f);
         pageBack->AdvanceAnim(0.0165f);
