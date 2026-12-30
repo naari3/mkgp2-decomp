@@ -15,7 +15,7 @@ struct clMrrFace {
     int layer;
     unsigned char active;
     float x, y, scale;
-    unsigned char isWig; /* face is a wig (FaceEffect_IsEmblemId) */
+    unsigned char isWig; /* face is a wig (FaceEffect_IsWigRes) */
     int face, photo, slot, frame; /* pictures: the driver's face or headgear, the NamCam photo, the frame round it (-1: none) */
     struct clMrrCaution *caution; /* pulsing warning over the face (DrawCaution) */
     VObject *unusedObject;
@@ -44,6 +44,6 @@ inline clMrrFace::clMrrFace(KartDriver *kart_, int layer_) :
             face = FaceEffect_GetNameRes(6, kart_->chara, 0);
         }
     }
-    isWig = FaceEffect_IsEmblemId(face);
+    isWig = FaceEffect_IsWigRes(face);
 }
 #endif

@@ -1,6 +1,6 @@
 /*
  * clCGameDemoDN, the demo scene of the jump-distance minigame (clCGameDN) in
- * the Dino Dino Jungle stadium (challenge_demo_dn.dat): the player's kart, the
+ * the Waluigi Stadium (challenge_demo_dn.dat): the player's kart, the
  * stadium's flashes, lens flare and start camera, and the first three of the
  * stadium props. */
 

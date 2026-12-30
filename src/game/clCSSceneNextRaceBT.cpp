@@ -49,8 +49,9 @@
 struct SpriteBox;
 
 extern "C" {
-/* The unit's static initializer (__sinit_clCSSceneNextRaceBT_cpp) sets this timeout to 1200 at startup. MWCC sees the
- * original const object here; the host declaration follows the C initializer. */
+/* The unit's static initializer (__sinit_clCSSceneNextRaceBT_cpp) sets this
+ * timeout to 1200 at startup. MWCC sees the original const object here; the
+ * host declaration follows the C initializer. */
 extern const int g_nextRaceCountdownFrames;
 }
 
@@ -367,7 +368,7 @@ void clCSSceneNextRaceBT::Update() {
             }
             break;
         }
-        if (waiter->CountFlagged() == 0 && timing == 0) {
+        if (waiter->CountPreparing() == 0 && timing == 0) {
             timing = 1;
             t0 = OSGetTime();
             waiter->BeginClose();
@@ -386,7 +387,7 @@ void clCSSceneNextRaceBT::Update() {
         }
         break;
     case STATE_JOIN_POPUP:
-        if (waiter->CountFlagged() == 0 && timing == 0) {
+        if (waiter->CountPreparing() == 0 && timing == 0) {
             timing = 1;
             t0 = OSGetTime();
             time = 0.0f;

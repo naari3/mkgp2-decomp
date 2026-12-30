@@ -37,10 +37,10 @@ clFaceRank::clFaceRank(KartDriver *kart_, int layer_)
         if (!special) {
             frame = RES_CP_FACE_FRAME_RED;
         }
-        isWig = FaceEffect_IsEmblemId(face);
+        isWig = FaceEffect_IsWigRes(face);
     } else {
         face = FaceEffect_GetNameRes(6, kart_->chara, 0);
-        frame = FaceEffect_GetEmblemRes(kart_->slot);
+        frame = FaceEffect_GetSlotFrameRes(kart_->slot);
         if (!special) {
             frame = RES_CP_FACE_FRAME_RED;
         }

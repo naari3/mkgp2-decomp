@@ -5,7 +5,7 @@
 
 struct clLensFlare;
 
-/* The DN course's lens flares (DNLensflare.cpp). */
+/* Waluigi Stadium's lens flares (DNLensflare.cpp). */
 struct clDNLensflare : clMapEffectParts {
     clLensFlare *flares[4];
 

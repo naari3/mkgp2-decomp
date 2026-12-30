@@ -1,5 +1,5 @@
 /*
- * clDNBress (dnBress.cpp), the dinosaur's fire breath on Dino Dino Jungle (its
+ * clDNBress (dnBress.cpp), the dinosaur's fire breath on Waluigi Stadium (its
  * joint is named DNA_ef_ice_joint). When the race leader (or the player) comes
  * close, the dinosaur animation plays and breath particles are spawned through
  * pointer-to-member tables: white puffs that turn red, with one of two motions
@@ -162,8 +162,8 @@ Vec g_dnBressSmokeSpread[2] = {
 };
 }
 
-/* The fire-breathing dinosaur of the long Dino course (none on the short
- * one); the reverse course has its own model and breath (SpawnFire1, the
+/* The fire-breathing dinosaur of Waluigi Stadium's long course (none on the
+ * short one); the reverse course has its own model and breath (SpawnFire1, the
  * forward course SpawnFire2). Both branches look up the same breath joint. */
 clDNBress::clDNBress(HSD_JObj *) {
     type = 0;
@@ -500,9 +500,9 @@ static KartDriver *FindLeaderKart() {
     return kart;
 }
 
-/* STATE_WAIT_KART until the leader (or the player) is within the trigger distance,
- * then WINDUP (roar at its sound frame), BREATHE, RECOVER, REST, and again
- * from WINDUP. */
+/* STATE_WAIT_KART until the leader (or the player) is within the trigger
+ * distance, then WINDUP (roar at its sound frame), BREATHE, RECOVER, REST, and
+ * again from WINDUP. */
 void clDNBress::Update() {
     if (model == 0 || fx == 0) {
         return;
@@ -583,7 +583,7 @@ void clDNBress::Update() {
 
 /* Draws the dinosaur, then its 20 breath puffs and, outside versus, its 4
  * smoke puffs as copies of the effect model in their own colour and alpha.
- * pos is read and never used. */
+  * Its position is read and never used. */
 void clDNBress::Draw() {
     Mtx m;
 

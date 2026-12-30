@@ -34,7 +34,7 @@ struct clCSOrgKartModel : clCSModelInterface {
     float (*kartMtx)[4];    /* the matrix the kart is bound to, 0 for its own (clFlowChara sets it) */
     float viewX;            /* frustum shift (clCSOrgKartModel::SetViewOffset) */
     float viewY;
-    clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag);
+    clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char useSkinModel);
     virtual ~clCSOrgKartModel();
     void PlaceTire(HSD_JObj *&tire, const char *name);
     void HideTire(const char *joint);

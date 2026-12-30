@@ -5679,3 +5679,6 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `lastSecondsDigit`; `clMslDisp::flag` -> `visible`; `clMrrFace` / `clFaceRank` `render` -> `kart`, `resource` -> `face`,
   `texture` -> `frame`, `variant` -> `slot`, `flip` / `value` -> `isWig`; `clFRnkDisp::render` -> `kart`;
   `clEName3D::big` -> `battle`, `tex` -> `text`, `list` -> `renderer`; `DigitPanel::variant` -> `isTotal`.
+  `CountFlagged__21clCSPartsContPlayerBTFv` -> `CountPreparing`; `clFlowEntryBT::active` -> `asking`, `finished` -> `askDone`.
+  `FaceEffect_IsEmblemId` -> `FaceEffect_IsWigRes`, `FaceEffect_EmblemIndex` -> `FaceEffect_WigIndex`, `FaceEffect_GetEmblemId` -> `FaceEffect_GetWigRes`, `FaceEffect_GetEmblemRes` -> `FaceEffect_GetSlotFrameRes` (it is the coloured frame of the slot, and the "emblems" are wigs).
+  `clRsContinueTask` and `clRsContinueTaskBT`: `Cancel` -> `ChooseYes`, `Confirm` -> `ChooseNo` (they move the choice to yes and to no, as in clMnCardRenew); members `detail` -> `choice`, `started` -> `readyShown`, `retries` -> `timerRestarts`.

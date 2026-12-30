@@ -321,7 +321,7 @@ kDinoMotionFiles
 kDinoMotionFilesDNA
 kDummyOnePointPath
 kEmberScaleBase
-kEmblemRes
+kSlotFrameRes
 kTireSpriteUVs
 kEnemyItemVariants
 kEnemyKartExtent

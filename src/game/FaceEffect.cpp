@@ -54,6 +54,9 @@ static const int kCpuNameRes[30] = {
     RES_CP_FACE_MSPACMAN, RES_CP_FACE_BLINKY, RES_CP_FACE_WALUIGI_HIT, RES_CP_FACE_MAMETCH_HIT,
     RES_CP_FACE_ROBO_BLACK, RES_CP_FACE_ROBO_WHITE
 };
+/* kCpuNameRes behind the characters. */
+enum { CPUFACE_ROBO_BLACK = CHARA_COUNT, CPUFACE_ROBO_WHITE };
+
 static const int kNameRes[13] = {
     RES_CP_MARIO_CAP, /* CHARA_MARIO */
     RES_CP_CAP_LUIGI, /* CHARA_LUIGI */
@@ -72,7 +75,7 @@ static const int kNameRes[13] = {
 static const int kPhotoRes[4] = {
     RES_NAMCAM_PHOTO_0, RES_NAMCAM_PHOTO_0 + 1, RES_NAMCAM_PHOTO_0 + 2, RES_NAMCAM_PHOTO_0 + 3
 };
-static const int kEmblemRes[4] = {
+static const int kSlotFrameRes[4] = {
     RES_CP_FACE_FRAME_RED, RES_CP_FACE_FRAME_YELLOW, RES_CP_FACE_FRAME_GREEN, RES_CP_FACE_FRAME_BLUE
 };
 static const int kModeRes[10] = {
@@ -228,10 +231,11 @@ static int ClampSlot(int slot) {
     return slot;
 }
 
-/* The name plate of a kart: for a player slot the character's name, or the
- * wig of the NamCam frame it picked, if not the character's own (frame 0), as
- * the slot sent it or as this cabinet picked it; for a computer kart its CPU name, with the special names 13 and
- * 14 in the Rainbow challenge. */
+/* The name plate of a kart. For a player slot the character's name, or the
+ * wig of the NamCam frame the slot sent (useSlotFrame) or this cabinet picked,
+ * if it is not the character's own (frame 0). For a computer kart its CPU
+ * face, in the Rainbow challenge that of the black robot (ura rounds: the
+ * white one). */
 int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotFrame) {
     int who = chara;
     if ((slot < 0 || slot > 3) && slot != RACESLOT_CPU_KART) {
@@ -255,24 +259,25 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotFrame) {
     }
     if (g_cupId == CUP_RB_CHALLENGE) {
         if (g_roundIndex < ROUND_INDEX_URA_FIRST) {
-            who = 13;
+            who = CPUFACE_ROBO_BLACK;
         } else {
-            who = 14;
+            who = CPUFACE_ROBO_WHITE;
         }
     }
     return kCpuNameRes[who];
 }
 
-int FaceEffect_GetEmblemRes(int slot) {
+/* The coloured face frame of a player slot; a computer kart has none (-1). */
+int FaceEffect_GetSlotFrameRes(int slot) {
     slot = ClampSlot(slot);
     if (slot == RACESLOT_CPU_KART) {
         return -1;
     }
-    return kEmblemRes[slot];
+    return kSlotFrameRes[slot];
 }
 
-/* Whether id is one of the wig emblems (RES_CP_WIG_COLOURFUL..HATTER). */
-unsigned char FaceEffect_IsEmblemId(int id) {
+/* Whether id is one of the wig name plates (RES_CP_WIG_COLOURFUL..HATTER). */
+unsigned char FaceEffect_IsWigRes(int id) {
     unsigned char r;
     if (id >= RES_CP_WIG_COLOURFUL && id <= RES_CP_WIG_HATTER) {
         r = 1;
@@ -283,8 +288,8 @@ unsigned char FaceEffect_IsEmblemId(int id) {
 }
 
 /* The wig (0-9) of a wig name plate, -1 if the picture is not one. */
-int FaceEffect_EmblemIndex(int id) {
-    if (FaceEffect_IsEmblemId(id) == 0) {
+int FaceEffect_WigIndex(int id) {
+    if (FaceEffect_IsWigRes(id) == 0) {
         return -1;
     }
     for (int i = 0; i < 10; i++) {
@@ -295,7 +300,8 @@ int FaceEffect_EmblemIndex(int id) {
     return 0;
 }
 
-short FaceEffect_GetEmblemId(int idx) {
+/* The name plate of wig idx (0-9), -1 for another number. */
+short FaceEffect_GetWigRes(int idx) {
     if (idx < 0 || (unsigned int)idx >= 10) {
         return -1;
     }
@@ -331,7 +337,7 @@ unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, in
     if (ok == 1 && slot != RACESLOT_CPU_KART) {
         *photo = kPhotoRes[slot];
         *name = FaceEffect_GetNameRes(slot, chara, useSlotFrame);
-        *emblem = FaceEffect_GetEmblemRes(slot);
+        *emblem = FaceEffect_GetSlotFrameRes(slot);
         return 1;
     }
     *emblem = -1;
@@ -345,7 +351,7 @@ unsigned char FaceEffect_GetSlotRes(int *photo, int *name, int *emblem, int slot
     if (IsSlotActive(slot) == 1) {
         *photo = kPhotoRes[slot];
         *name = FaceEffect_GetNameRes(slot, chara, 1);
-        *emblem = FaceEffect_GetEmblemRes(slot);
+        *emblem = FaceEffect_GetSlotFrameRes(slot);
         return 1;
     }
     *emblem = -1;
@@ -404,7 +410,8 @@ clFaceEffect::~clFaceEffect() {
 }
 
 /* The mark of an item effect on another kart's face (scribble, nose, beard,
- * pencil, pie, pump, mask), shown 600 frames from when it starts or is hit again. */
+ * pencil, pie, pump, mask), shown 600 frames from when it starts or is hit
+ * again. */
 void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     ItemEffectBus *st = kart->itemBus;
     int prev = mode;
@@ -528,7 +535,8 @@ inline void clFaceEffect::AnimatePen() {
     }
 }
 
-/* The burst behind the mark while it glows in, scaled and faded with the glow. */
+/* The burst behind the mark while it glows in, scaled and faded with the
+ * glow. */
 inline void clFaceEffect::DrawGlow(ResCtrl &r) {
     if (state == STATE_GLOW_IN) {
         r.Clear();

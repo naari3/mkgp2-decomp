@@ -165,7 +165,7 @@ static const WaterModelParams sJungle[1] = {
     { "DKA_waterfall.dat", sJungleJoints, 10 },
 };
 
-/* Dino Dino Jungle ripples */
+/* Waluigi Stadium ripples */
 static const WaterJointParams sDinoJoints[1] = {
     { 0, 0.0f, -0.004f },
 };
@@ -182,7 +182,8 @@ struct WaterHideBounds {
 };
 static const WaterHideBounds sBounds = { 2000.0f, 5000.0f, -8000.0f, -2000.0f };
 
-/* Definitions in reverse address order: -inline deferred emits them backwards. */
+/* Definitions in reverse address order: -inline deferred emits them
+ * backwards. */
 
 /* The water surfaces of the course: the model table of the cup and round
  * (none on MR, WC and PC). */
@@ -279,7 +280,7 @@ void clWater::Update() {
     }
 }
 
-/* Dino stadium's water as one, unless the camera is inside it; elsewhere
+/* Waluigi Stadium's water as one, unless the camera is inside it; elsewhere
  * every water item. */
 void clWater::Draw() {
     if (type == CUP_DN) {

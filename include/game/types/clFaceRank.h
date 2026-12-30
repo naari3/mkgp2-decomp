@@ -22,7 +22,7 @@ public:
     float x, y;
     int slot;
     int face;    /* the driver's face or headgear */
-    int isWig;   /* face is a wig (FaceEffect_IsEmblemId); set with a photo only */
+    int isWig;   /* face is a wig (FaceEffect_IsWigRes); set with a photo only */
     int frame, photo;  /* pictures; photo -1: none */
     float scale;
     clFaceRank(KartDriver *, int);

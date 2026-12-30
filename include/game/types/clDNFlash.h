@@ -7,7 +7,7 @@
 struct HSD_JObj;
 struct clNormal3D;
 
-/* The DN course's camera flashes (clDNFlash.cpp). */
+/* Waluigi Stadium's camera flashes (clDNFlash.cpp). */
 class clDNFlash : public clMapEffectParts {
 public:
     clNormal3D *fx;

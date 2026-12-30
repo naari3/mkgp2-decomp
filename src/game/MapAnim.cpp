@@ -521,7 +521,8 @@ clMapAnim::~clMapAnim() {
 
 static float StepTrack(const TrackKey *keys, TrackState *state);
 
-/* Steps the joint's nine key tracks (translation, rotation in degrees, scale). */
+/* Steps the joint's nine key tracks (translation, rotation in degrees,
+ * scale). */
 void clMapAnim::Update() {
     if (tracks->translateX) {
         HSD_JObjSetTranslateX(joint, StepTrack(tracks->translateX, &translateX));
@@ -558,11 +559,10 @@ void clMapAnim::Update() {
     }
 }
 
-/* An ordinary function after Update: compiled before it (deferred order), so the
- * conversion constant precedes Update's 0.017453292; expanded into Update, and
- * the linker drops the copy.
- * The value of a key track this frame, linear between keys; at the end (a key
- * with frame -1) it loops back to frame 1. */
+/* An ordinary function after Update: compiled before it (deferred order), so
+ * the conversion constant precedes Update's 0.017453292; expanded into Update,
+ * and the linker drops the copy. The value of a key track this frame, linear
+ * between keys; at the end (a key with frame -1) it loops back to frame 1. */
 static float StepTrack(const TrackKey *keys, TrackState *state) {
     int start;
     if (state->frame > keys[state->key].frame) {
@@ -589,7 +589,8 @@ static float StepTrack(const TrackKey *keys, TrackState *state) {
     return (float)elapsed / (float)(next->frame - start) * (next->value - previous->value) + previous->value;
 }
 
-/* Draws the copies of a shared model at each child joint (the original stays hidden). */
+/* Draws the copies of a shared model at each child joint (the original stays
+ * hidden). */
 void clMapAnim::Draw() {
     if (!children.empty()) {
         HSD_JObjClearFlagsAll(joint, JOBJ_HIDDEN);
@@ -662,7 +663,7 @@ clMapAnimManager::~clMapAnimManager() {
     }
 }
 
-/* The course animations of Yoshi Island and Dino Dino Jungle (and their
+/* The course animations of Yoshi Park and Waluigi Stadium (and their
  * challenges); 0 elsewhere. */
 int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *model) {
     const TrackGroup *groups;
@@ -732,7 +733,8 @@ void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D 
     }
 }
 
-/* A task per instanced joint, drawing that joint's model at each named child. */
+/* A task per instanced joint, drawing that joint's model at each named
+ * child. */
 void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNormal3D *model) {
     const char *const *name;
     const ChildBinding *cursor;

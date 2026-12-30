@@ -168,7 +168,7 @@ static void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &
 }
 
 /* A computer kart's frame: the posture and drive step set the speed range,
- * yaw bias and whether it may turn; warp zones are taken (on Yoshi Island
+ * yaw bias and whether it may turn; warp zones are taken (on Yoshi Park
  * any, elsewhere only the one of the kart's lap segment); then movement,
  * collisions, the model matrix (posture rotation, drive scale, ground
  * orientation, posture lift, all 1.2 times larger) and the collision box.
@@ -395,7 +395,8 @@ void clEnemyThink::SetItemTarget(KartDriver *target) {
     }
 }
 
-/* Places the kart (the client side of a linked game copies the host's position). */
+/* Places the kart (the client side of a linked game copies the host's
+ * position). */
 void clEnemyThink::SetPosition(float *pos) {
     position.x = pos[0];
     position.y = pos[1];

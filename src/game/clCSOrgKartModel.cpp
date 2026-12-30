@@ -58,7 +58,7 @@ inline void clCSOrgKartModel::DrawPony() {
  * special tyre shape in the file (big, square, oil, punk, snow) is hidden.
  * The driver starts in the pose at frame 30 of anims[0], with only the
  * "pa" and "fin" hands hidden. */
-clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag) {
+clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char useSkinModel) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
     SetViewOffset(0.0f, 0.0f);
@@ -81,16 +81,16 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     }
     KartModelFiles *ent = GetKartModelNameEntry(character, variant);
     CharacterData *cd = GetCharacterDataEntry(character);
-    kart = new clNormal3D(ent->full, flag);
+    kart = new clNormal3D(ent->full, useSkinModel);
     char buf[0x20];
     if (withDriver == 1) {
-        driver = new clNormal3D(cd->driver_model, flag);
+        driver = new clNormal3D(cd->driver_model, useSkinModel);
         driverAnim = new clNormal3D(cd->bone_model, 0);
         driver->SetAnimLoop();
         switch (character) {
         case CHARA_PEACH:
             ponyJoint = driver->ResolveJointByName("chara_peach_pony_null_joint");
-            pony = new clNormal3D("pony.dat", flag);
+            pony = new clNormal3D("pony.dat", useSkinModel);
             pony->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
             break;
         }
@@ -104,9 +104,9 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         HSD_JObjSetFlags(handFinJoint, JOBJ_HIDDEN);
     }
     if (variant >= 2) {
-        tires = new clNormal3D(tireFiles[character_], flag);
+        tires = new clNormal3D(tireFiles[character_], useSkinModel);
     } else {
-        tires = new clNormal3D("cart_tire.dat", flag);
+        tires = new clNormal3D("cart_tire.dat", useSkinModel);
     }
     tireJointFL = tires->ResolveJointByName("cart_tireset_fl_joint");
     tireJointFR = tires->ResolveJointByName("cart_tireset_fr_joint");
@@ -154,7 +154,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         }
         driverAnim->SetAnimLoop(30.0f, anims[0], 0.0f);
         driver->BlendOrCopyTimed(driverAnim->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
-        if (flag) {
+        if (useSkinModel) {
             kart->SetFlags(RENDER_XLU, 0);
             driver->SetFlags(RENDER_XLU, 0);
         }

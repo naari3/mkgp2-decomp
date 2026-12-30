@@ -11,7 +11,7 @@
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/SafeDelete.h"
-extern "C" const unsigned int kMnLabelResIds[22] = {
+extern "C" const unsigned int kMnLabelResIds[MNLABEL_COUNT] = {
     RES_SEL_NEXT_ROUND_QUESTION, RES_SEL_NEXT_ROUND_QUESTION, RES_SEL_SAVE_WHERE, RES_SEL_SAVE_TIME,
     RES_SEL_ALLOW_JOIN, RES_SEL_CONTINUE, RES_TITLE_ENTER_NAME, RES_SEL_CHOOSE_CHARACTER, RES_SEL_CHOOSE_MODE,
     RES_SEL_DECIDE_ITEMS, RES_SEL_CHOOSE_ROUND, RES_SEL_CHOOSE_COURSE, RES_SEL_WHICH_CUP, RES_SEL_WHICH_STAGE,
@@ -29,11 +29,11 @@ struct clMnLabel : clMnTaskInterface {
     int cur;
     int prev;
     int layer;
-    std::auto_ptr<clFloatCounter> fade;
+    std::auto_ptr<clFloatCounter> fade; /* set once, never read */
     std::auto_ptr<clFloatCounter> slideOut;
     std::auto_ptr<clFloatCounter> slideIn;
     std::auto_ptr<clFloatCounter> scale;
-    clFloatCounter *bg;
+    clFloatCounter *bg; /* [2], set once, never read */
     clMnLabel(int cur_, int layer_, int id);
     ~clMnLabel();
     virtual void Finish();
@@ -43,7 +43,7 @@ struct clMnLabel : clMnTaskInterface {
 
 static void HoldOne(clFloatCounter *c);
 static void HoldZero(clFloatCounter *c);
-static void DimBackground(clFloatCounter *c);
+static void StartFade(clFloatCounter *c);
 
 void clMnLabelManager_Load(int layer) {
     if (g_labelTasks == 0) {
@@ -84,7 +84,7 @@ int clMnLabel_Select(int sel) {
         clMnLabel *c = dynamic_cast<clMnLabel *>(t);
         int next = 0;
         int old = c->cur;
-        if (old > -1 && old < 22) {
+        if (old > -1 && old < MNLABEL_COUNT) {
             next = sel;
         }
         c->prev = old;
@@ -121,7 +121,7 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
     bg = new clFloatCounter[2];
     bg->Set(320.0f, -320.0f, 480);
     bg[1].Set(960.0f, 320.0f, 480);
-    DimBackground(fade.get());
+    StartFade(fade.get());
     HoldZero(slideOut.get());
     HoldZero(slideIn.get());
     HoldOne(scale.get());
@@ -137,19 +137,20 @@ clMnLabel::~clMnLabel() {
 
 void clMnLabel::Finish() { delete this; }
 
-/* Dim the background over a second; plain static, generated before the
- * ctor that inlines it. */
-static void DimBackground(clFloatCounter *c) { c->Set(1.0f, 0.6f, 60); }
+/* 1 to 0.6 over a second, for `fade`, which nothing reads; plain static,
+ * generated before the ctor that inlines it. */
+static void StartFade(clFloatCounter *c) { c->Set(1.0f, 0.6f, 60); }
 
-/* The menu heading at the top. When the label changes, the old one slides
- * out to the left (in steps, with a squash) while the new one slides in
- * from the right; the first label (kMnLabelResIds[0]) is drawn yellow.
- * Note: the slide in jumps from -20 straight to -2 for its last step. */
+/* The menu heading at the top. When the label changes, the old one swings 50 to
+ * the right and slides out to the left (with a squash) while the new one slides
+ * in from the right; the first label (kMnLabelResIds[0], the menu's starting
+ * one) is drawn with alpha 0, so not seen. Note: the slide in jumps from -20
+ * straight to -2 for its last step. */
 void clMnLabel::run() {
     ResCtrl ctrl;
-    int col = -1; /* white; the first label is drawn yellow */
+    int col = 0xFFFFFFFF; /* the first label is drawn with alpha 0 */
     if (cur == 0) {
-        col = -0x100;
+        col = 0xFFFFFF00;
     }
     if (prev != cur) {
         int res = kMnLabelResIds[prev];
@@ -160,9 +161,9 @@ void clMnLabel::run() {
         ctrl.Show(px, 60.0f);
         ctrl.SetScaleXY(s, 1.0f);
         if (prev == 0) {
-            ctrl.SetColor(-0x100);
+            ctrl.SetColor(0xFFFFFF00);
         } else {
-            ctrl.SetColor(-1);
+            ctrl.SetColor(0xFFFFFFFF);
         }
         ctrl.DrawOnce(layer);
         res = kMnLabelResIds[cur];
@@ -216,6 +217,6 @@ void clMnLabel::Draw() { list->Draw(); }
 
 static void HoldZero(clFloatCounter *c) { c->Set(0.0f, 0.0f, 1); }
 
-/* Hold a counter at 1 or 0. Plain static: generated here, so 1.0 and 0.0
- * open the pool, then inlined into Update and the ctor. */
+/* Hold a counter at 1, or (HoldZero) at 0. Plain static: generated here, so 1.0
+ * and 0.0 open the pool, then inlined into Update and the ctor. */
 static void HoldOne(clFloatCounter *c) { c->Set(1.0f, 1.0f, 1); }

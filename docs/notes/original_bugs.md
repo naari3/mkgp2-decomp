@@ -49,7 +49,7 @@ last section.
 | `clFRnkDisp::Update` | clFRnkDisp.cpp | The slide-out hides the face at once; the slide set up for it is never shown. | asm |
 | `clCSSceneGetRace::Update` | clCSSceneGetRace.cpp | The fade-out clears the dark layer at once instead of fading it. | asm |
 | `clRubStar::Refresh` | clRubStar.cpp | `wcsncpy(name, ..., 12)` into a 6-character buffer at r1+8; the frame's saved registers start at r1+0x1C, so a card name (or wcsncpy's zero padding) runs over them. | asm |
-| `clRsContinueTaskBT::Update` | RsContinueTaskBT.cpp | CoinCounter::Update is called twice a frame during the coin count (two calls in the target), so its window animates at double speed. | asm |
+| `clRsContinueTaskBT::run` | RsContinueTaskBT.cpp | CoinCounter::Update is called twice a frame during the coin count (two calls in the target), so its window animates at double speed. | asm |
 | `DisplayContext::DisplayContext` | DisplayContext.cpp | Sets `current` up (colour 0xFF, scale 1) and then clears it to zero again. | asm |
 | `ItemGround_QueryType` | ItemGroundProbe.h | Writes the ground normal through the address of the parameter, so the caller's Vec is never filled and the stack next to it is overwritten. | asm |
 | `IsLocalSlot` | RankLog.cpp | The range test uses `&&` where `\|\|` was meant, so it is never true. | asm |
@@ -139,7 +139,7 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | `HitMessageOverlay_Show` | HitMessageOverlay.cpp | `g_hitCharaSE` has 11 entries. For Waluigi (11) and Mametchi (12) it reads the next table, `g_hitMessageScales` at 0x80328BC4: 0x3FA66666 and 0x3F800000 (1.3f and 1.0f). `SoundMgr_Play` masks them to 0x07A66666 and 0x07800000, both above its 0x1EA sounds, so those two have no hit voice. | asm |
 | `clDNFlash::clDNFlash` | clDNFlash.cpp | Clears 20 entries of `counts[9]`, the other 11 words are the first words of `points`, which are filled afterwards. | asm |
 | `sRankKeys` | FaceEffect.cpp | The static initializer copies `sRankKeys[26].value` (one past the end) into entry 25. That word is 0x804EE36C, `__vt__12clFaceEffect` + 4, which is 0. | asm |
-| `clFaceEffect::UpdateSpecial` | FaceEffect.cpp | For mode -1 (`FACEMARK_NONE`) it draws `kModeRes[-1]`, the word in front of the table: `kEmblemRes[3]`, resource 0xC27, drawn with the alpha of the faded mark (0). | asm |
+| `clFaceEffect::UpdateSpecial` | FaceEffect.cpp | For mode -1 (`FACEMARK_NONE`) it draws `kModeRes[-1]`, the word in front of the table: `kSlotFrameRes[3]`, resource 0xC27, drawn with the alpha of the faded mark (0). | asm |
 | `TextManager::ApplyAlign` | TextRenderer_Draw.cpp | For an empty text it tests `glyphs[-1]`, the low half of `color` (+0x22). Only the empty text's start x depends on it. | asm |
 | `Item_OjamaScreen_Render` | DrawEffectSpriteFx.cpp | Binds its local `m34` to the sprite's model (`BindMatrixSource`); the next frame's `SpriteSlot::TickAnim` reads the dead stack frame through it before Render binds again for drawing. What it reads is whatever the stack holds then. | asm |
 | `ChoicePanel::PlaceTexts` | ChoicePanelInline.h | `Sprite::Sample` leaves the sample untouched when the animation has no joint 0x23E5 / 0x1ECD (the card read panel and the continue panel), so the label alpha comes from an uninitialised stack value. The PC's stack holds other values, and float to int of such values differs from 2^31 on (the PowerPC saturates, x86 gives 0x80000000). | asm |
@@ -149,6 +149,7 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | `ItemObject_GetGroundTypeAt` | ItemObjectManager.cpp | Passes the address of its pointer parameter `normal` instead of the pointer: the three floats of the ground's normal go to the stack, over the parameter, the terrain flags beside it and the caller's back chain, and the caller's Vec is never filled. | asm |
 | `Item_Tick_NezumiBakudan`, `Item_HeartCompound_ReleasePhase`, `Item_Tick_SmokeCloud` | Item_NezumiBakudan.cpp, HeartCompoundItem.cpp, Item_Explosion.cpp | Write to a new effect (the mouse's sparks every frame, the hearts round the karts, the smoke at its end) without asking whether DrawEffect_SpawnDirect gave one; with all effect slots in use it returns 0 and they write near address 0. | reading |
 | `clEName3D::clEName3D` | EName3D.cpp | As clRubStar: `wcsncpy(wname, ..., 12)` into a 6-character buffer. | reading |
+| `clMnCardRenew::Eject` | MnCardRenew.cpp | On a link or device error it calls `choice->Close()` without a test (`Create` tests it). When the dispenser is empty the eject starts before the yes/no panel exists, so an error then writes through a null pointer. | reading |
 
 ## Odd but harmless
 
@@ -225,3 +226,6 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | `clMrrDisp2::Update` | clMrrDisp2.cpp | STATE_RELEASE does not move on, so the pictures and items are released again on every later frame. | reading |
 | `clLapDisp::Update` | LapDispControls.cpp | The last frame of the slide-out hides the three sprites and then shows them again; they stay active off the right edge. | reading |
 | `CollisionObject::Support` | clObjCollChecker.cpp | A box's support point is in the box's own axes but is added to its world position, so `contact` is wrong for a turned box; nothing reads it. | reading |
+| `clDNFlash::clDNFlash` | clDNFlash.cpp | A flash point outside the 3 x 3 grid is skipped before `next` is advanced, so the loop would read the same joint forever. The course loads, so every point of DNA_cameraF_trans.dat must lie inside. | asm |
+| `g_popupTextEn` | clMnPopupText.cpp | Typing slips in the English texts: "GStart game with out ", "Game start with out"; `g_charNameTextEn` has "DONKY KONG". | asm |
+| `clDNStartDino::clDNStartDino` | clDNStartDino.cpp | The loop over the two fire mouths clears `freePuffs[0]` both times, never `freePuffs[1]`; `Update` fills both before the first use. | asm |

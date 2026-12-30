@@ -46,7 +46,8 @@
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
 
-/* Sprite ids: [0..8] item faces, [9] the crown (rank 1), [10] RES_CP_FACE_MARIO, [11] RES_CP_MARIO_CAP. */
+/* Sprite ids: [0..8] item faces, [9] the crown (rank 1), [10]
+ * RES_CP_FACE_MARIO, [11] RES_CP_MARIO_CAP. */
 static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN,
     RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI,
     RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, RES_CP_MARIO_CAP, 0x0, 0x0, 0x0, 0x0, 0x0,
@@ -186,7 +187,8 @@ static void ReleaseFacePalettes() {
     }
 }
 
-/* Built with -inline deferred: functions are emitted in reverse source order. */
+/* Built with -inline deferred: functions are emitted in reverse source
+ * order. */
 clEFacePolyEffect::~clEFacePolyEffect() {}
 
 /* Picks the face animation for an item hit: by the item's posture, then a
@@ -404,7 +406,8 @@ inline void clEFacePolyEffect::UpdPie() {
     }
 }
 
-/* One frame of the face animation. The pictures fade in, stay 600 frames and go. */
+/* One frame of the face animation. The pictures fade in, stay 600 frames and
+ * go. */
 void clEFacePolyEffect::Update() {
     switch (type) {
     case TYPE_DROP_SMALL:
@@ -503,7 +506,8 @@ enum FaceDropStep {
     FACEDROP_SETTLE
 };
 
-/* The face tips forward 60 degrees, shakes 40 frames (medium: 60) and tips back. */
+/* The face tips forward 60 degrees, shakes 40 frames (medium: 60) and tips
+ * back. */
 void clEFacePolyEffect::UpdDrop() {
     switch (state) {
     case FACEDROP_TIP:
@@ -883,9 +887,9 @@ clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
     PreloadResource(RES_CP_MARIO_CAP);
     PreloadResource(nameRes);
     PreloadResource(photoRes);
-    hasPal = FaceEffect_IsEmblemId(nameRes);
+    hasPal = FaceEffect_IsWigRes(nameRes);
     if (hasPal) {
-        palIdx = FaceEffect_EmblemIndex(nameRes);
+        palIdx = FaceEffect_WigIndex(nameRes);
     }
 }
 

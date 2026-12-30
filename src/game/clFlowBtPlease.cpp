@@ -56,7 +56,8 @@ struct Sprite;
 
 class clRankLog;
 
-/* KartItem.cpp functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
+/* KartItem.cpp functions; KartItem.h declares `struct Vec`, which this unit has
+ * as a typedef from mtx.h */
 
 namespace nsFlowBtPlease {
 /* One player's name plate with the driver model. */
@@ -87,7 +88,8 @@ public:
 };
 }
 
-/* Ranking curve samples, character names, panel placements and animation IDs. */
+/* Ranking curve samples, character names, panel placements and animation
+ * IDs. */
 /* Character names for the ranking board, katakana and full-width roman, by
  * character; RankingCharacterName shows the katakana row when
  * isEnglishVersion() returns 0. */
@@ -136,13 +138,13 @@ static const short rankingResources[15] = {
     RES_CP_FACE_ROBO_WHITE
 };
 
-/* By cup and round length: one entry per course (CourseIndex).
- * fakematch (flat index): natural: `rankingMirrorX[g_cupId - 1][g_longRoundFlag]`
- * on a [8][2] table, which changes the code (24 lines; 8 at best through an
- * inline that takes the row first; about 110 forms, 12-29; 10 and 26 with
- * row and entry getters, 12-30). The target adds the round to twice the cup
- * before it scales by the entry's size, as Course_GetRecordCursorX does with
- * its flat table of 17. */
+/* By cup and round length: one entry per course (CourseIndex). fakematch (flat
+ * index): natural: `rankingMirrorX[g_cupId - 1][g_longRoundFlag]` on a [8][2]
+ * table, which changes the code (24 lines; 8 at best through an inline that
+ * takes the row first; about 110 forms, 12-29; 10 and 26 with row and entry
+ * getters, 12-30). The target adds the round to twice the cup before it scales
+ * by the entry's size, as Course_GetRecordCursorX does with its flat table of
+ * 17. */
 static const float rankingMirrorX[16] = {
     450.0f, 440.0f, /* cup 1 */
     445.0f, 440.0f, /* cup 2 */
@@ -325,18 +327,18 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
         labelA = rankingHeadwear[character];
     } else {
         front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
-        labelA = FaceEffect_GetEmblemId(label - 1);
+        labelA = FaceEffect_GetWigRes(label - 1);
         emblemLabel = 1;
     }
     if (label >= 0) {
         resource = screen + RES_NAMCAM_PHOTO_0;
         front->SetAnimParam(RES_CP_FACE_FRAME_RED, RES_BLANK);
-        labelB = FaceEffect_GetEmblemRes(screen);
+        labelB = FaceEffect_GetSlotFrameRes(screen);
     } else {
         noPhoto = 1;
         resource = rankingResources[character];
         Sprite *sprite = front.get();
-        short anim = FaceEffect_GetEmblemRes(screen);
+        short anim = FaceEffect_GetSlotFrameRes(screen);
         sprite->SetAnimParam(RES_CP_FACE_FRAME_RED, anim);
         labelB = -1;
     }

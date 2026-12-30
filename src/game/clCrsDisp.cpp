@@ -217,7 +217,7 @@ static void SetMarkerVisible(int sprite, int showAll, bool sameSegment) {
 
 /* Places a marker per kart: this screen's own (with the blinking halo in
  * sprites[1]), other players smaller, CPUs plain; the time-attack ghost is
- * hidden once it has finished. Outside Yoshi Island only karts on the same map
+ * hidden once it has finished. Outside Yoshi Park only karts on the same map
  * part are shown. Note: SetPath packs kart indices into order[], but this tests
  * order[i] and then reads entry i itself. */
 void clCrsDisp::UpdateMarkers() {

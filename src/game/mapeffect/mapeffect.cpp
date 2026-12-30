@@ -86,7 +86,7 @@ struct clNormal3D;
 
 struct DrawEffect;
 
-/* x, z corners of the quads whose crossing plays or stops the Yoshi Island
+/* x, z corners of the quads whose crossing plays or stops the Yoshi Park
  * ambient sounds (YIState.h). */
 extern const float kYIShortRoundSoundQuad[8] = {
     -3192.7f, -4877.9f, 1499.1f, -7294.8f,
@@ -346,7 +346,7 @@ inline int PartsList::Add(int kind, int prio, clMapEffectParts *parts) {
     return 1;
 }
 
-/* Dino stadium: scrolling textures, the flashes, the starting dinosaur,
+/* Waluigi Stadium: scrolling textures, the flashes, the starting dinosaur,
  * outside versus the lens flare and start camera, on the long round the
  * dinosaur's breath and water, the reverb, and a light blue fog. */
 inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int zones) {
@@ -763,9 +763,9 @@ static inline void DK_TickRandomCall(int &delay, int &volIdx, int &panIdx) {
     }
 }
 
-/* DK jungle: DK_TickRandomCall plays sound 0x27 at a random volume (64-127)
- * and pan after a random 60-1059 frame pause; the pause and the volume read the same
- * random entry, so a long pause always comes with a loud call. Sound 0x2C
+/* DK jungle: DK_TickRandomCall plays sound 0x27 at a random volume (64-127) and
+ * pan after a random 60-1059 frame pause; the pause and the volume read the
+ * same random entry, so a long pause always comes with a loud call. Sound 0x2C
  * plays before the race starts and fades out after. */
 inline void clMapEffectDK::Update() {
     if (parts) {
@@ -1220,7 +1220,8 @@ inline void clMapEffectDKC::Update() {
     }
 }
 
-/* zones: the course's ZoneVisibility (clMap), passed as an int; the RB and PC effects keep it (zoneVis). */
+/* zones: the course's ZoneVisibility (clMap), passed as an int; the RB and PC
+ * effects keep it (zoneVis). */
 clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones) {
     if (!root) {
         return 0;

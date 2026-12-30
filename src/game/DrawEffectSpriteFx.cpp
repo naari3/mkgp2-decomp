@@ -1031,7 +1031,7 @@ void Item_OjamaScreen_Render(void *arg) {
                        { 1.58029f, 5.03625f, 0.087359995f }, { -1.61452f, 5.03625f, 0.087359995f } };
         int uvIdx[4][2] = { { 0, 1 }, { 1, 1 }, { 1, 0 }, { 0, 0 } };
         if (screen->pictures[1] != -1) {
-            if (!FaceEffect_IsEmblemId(screen->pictures[0])) {
+            if (!FaceEffect_IsWigRes(screen->pictures[0])) {
                 for (corner = 0; corner < 4; corner++) {
                     pts[corner].y += 0.47f;
                 }
