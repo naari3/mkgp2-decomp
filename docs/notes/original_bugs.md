@@ -34,7 +34,7 @@ last section.
 | `clEnemyThink::UpdateItemEffects` | clEnemyThink.cpp | Wario's nose bomb starts the pen's timer; hanakusoTimer is never started. | asm |
 | `clEnemyFace::Sort` | clEnemyFace.cpp | Swaps `order[]` but compares `dist[]` by position, so after the first swap it compares the wrong karts' distances. | asm |
 | `clEFacePoly::~clEFacePoly` | EnmyFaceEffect.cpp | Releases `sFaceSprites[12]` (an empty entry) 12 times instead of entry i, so the face sprites stay loaded. | asm |
-| `clEFacePolyEffect::UpdSlide` | EnmyFaceEffect.cpp | The pen's tilt, 210 or 150 (degrees), is passed to PSMTXRotRad, which takes radians: the target loads the floats 210 and 150 straight into f1. The pen ends up turned by about 152 or 314 degrees. | asm |
+| `clEFacePolyEffect::UpdDrawing` | EnmyFaceEffect.cpp | The pen's tilt, 210 or 150 (degrees), is passed to PSMTXRotRad, which takes radians: the target loads the floats 210 and 150 straight into f1. The pen ends up turned by about 152 or 314 degrees. | asm |
 | `clCGameDN::HandlePhysics` | clCGameDN.cpp | Every branch that sets goalSteer gives 0, so the kart is not steered after landing. | asm |
 | `clDNStartDino::UpdateVisible` | clDNStartDino.cpp | `jointSet` is never written, so the joints are looked up by name every frame. | asm |
 | `FlowPanel::Open` | FlowPanel.cpp | A busy panel copies the entry to pending but leaves queued at 0, and nothing sets it, so the queued message is never shown. | asm |

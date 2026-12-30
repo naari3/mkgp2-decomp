@@ -1596,7 +1596,10 @@ static inline void FillScreenBlack(ResCtrl &sheet) {
 
 /* Sprite resource ids of the fire movie, one per frame
  * (tpl2_c26_fire_mov_00.tpl .. _67.tpl, 320x240 each). */
-const int g_fireMovieFrames[68] = {
+/* Frames of Effect_FireMovie_Update; the fade to black starts in mid-movie. */
+enum { FIRE_MOVIE_FRAMES = 68, FIRE_MOVIE_START = 82, FIRE_MOVIE_FADE = 110, FIRE_MOVIE_END = 190 };
+
+const int g_fireMovieFrames[FIRE_MOVIE_FRAMES] = {
     2774, 2775, 2776, 2777, 2778, 2779, 2780, 2781,
     2782, 2783, 2784, 2785, 2786, 2787, 2788, 2789,
     2790, 2791, 2792, 2793, 2794, 2795, 2796, 2797,
@@ -1640,28 +1643,28 @@ void Effect_FireMovie_Update(DrawEffect *self)
     }
     case DRAWEFFECT_STATE_RUN: {
         self->work.timers[0]++;
-        int frame = self->work.timers[0] - 82;
+        int frame = self->work.timers[0] - FIRE_MOVIE_START;
         int ahead = frame + 2;
         int behind = frame - 1;
-        if (frame >= 0 && frame < 68) {
+        if (frame >= 0 && frame < FIRE_MOVIE_FRAMES) {
             SpriteLayer_SetResource(self->work.handle[0], g_fireMovieFrames[frame]);
             SpriteHandle_Show(self->work.handle[0]);
         } else {
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
-        if (ahead >= 0 && ahead < 68) {
+        if (ahead >= 0 && ahead < FIRE_MOVIE_FRAMES) {
             PreloadResource(g_fireMovieFrames[ahead]);
         }
-        if (behind >= 0 && behind < 68) {
+        if (behind >= 0 && behind < FIRE_MOVIE_FRAMES) {
             ReleaseResource(g_fireMovieFrames[behind]);
         }
-        if (self->work.timers[0] > 110) {
+        if (self->work.timers[0] > FIRE_MOVIE_FADE) {
             Float_StepUp(&self->work.fade.level, 0.1f, 1.0f);
             SpriteHandle_SetCornerAlpha(self->work.handle[1],
                                         (int)(255.0f * self->work.fade.level));
             SpriteHandle_Show(self->work.handle[1]);
         }
-        if (self->work.timers[0] > 190) {
+        if (self->work.timers[0] > FIRE_MOVIE_END) {
             SpriteHandle_Destroy(self->work.handle[0]);
             SpriteHandle_Destroy(self->work.handle[1]);
             self->Free();

@@ -10,7 +10,8 @@
 /* One cup icon: its animation state machine (TickSlot). */
 struct CupSlot {
     int state;
-    int phase;
+    int phase; /* of TILE_CHOSEN */
+    enum ChosenPhase { CHOSEN_RAISE, CHOSEN_MOVE, CHOSEN_DONE };
     int ticks;
     Sprite *sprite;
     void Free();

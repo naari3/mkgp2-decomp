@@ -5583,3 +5583,9 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `clFlowCup`, `clCGameKP/DK/MR/WC`, `RIRival`, `clPlayCamera`.
 - 2026-12-30 lane 2: `PlayerData_ResolveUnlockedIdByIndex(pd, idx)` -> `PlayerData::ResolveUnlockedIdByIndex(idx)` (ResolveUnlockedIdByIndex__10PlayerDataFi), `PlayerData_HasReachedRound(pd, cc, cup, round)` -> `PlayerData::HasReachedRound(cc, cup, round)` (HasReachedRound__10PlayerDataFiii); callers in 12 files write `pd->...`. mkgp2-pc: port/patches/src/game/clFlowItem.cpp.patch has `PlayerData_ResolveUnlockedIdByIndex(&g_playerData, slots[n].item)` as context (now `g_playerData.ResolveUnlockedIdByIndex(slots[n].item)`).
 - 2026-12-30 lane 2: `Sci2Card_bss_805AC5F0` -> `g_cardRwUnused` (Sci2CardRW.cpp, 16 bytes of .bss nothing uses). New header include/game/clAttract.h declares clAttract_Create; g_flowTitleActive is declared in PCBCheck.h, clCSPartsGoal_Load and clCSPartsResultRank_Preload in their class headers.
+- 2026-12-30 fakematch thread: `clEFacePolyEffect::UpdBounce` -> `UpdFlip` (0x8022EB30, a somersault) and `UpdSlide` ->
+  `UpdDrawing` (0x8022D210, the pen or pencil draws on the face); members `mode` -> `pen`, `anim` -> `picture` with
+  `enum FacePicture`. `KartDriver::stageLength` -> `attackSide` (which side the hammer, punch and tongue strike to).
+  `ItemSelectChildSprite`: `phase` -> `blink`, `fade` -> `grow` (added to the scale, not an alpha), `countdown` ->
+  `growStep`. `LandingGrid` (clCGameDN): `cells`/`cells2` -> `rising`/`settled`, `markers` -> `models`, `GridCell` ->
+  `GridCoin`, `GridSlot` -> `CoinSpark`, `DrawDigit` -> `DrawCoin`.

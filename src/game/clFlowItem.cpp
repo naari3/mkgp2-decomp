@@ -454,9 +454,12 @@ static inline void PlaceText(SpriteAnimHandle *&group, int id, TextManager *&tex
     text->SetPos(pos.x, pos.y);
 }
 
+/* Frames without a move before the info panel shows, and of its fade. */
+enum { INFO_DELAY = 40, INFO_FADE = 5 };
+
 /* The item's name and description fade in over 5 frames. */
 inline void RefillChoice::FadeInfo() {
-    if (phase >= 45) phase = 45;
+    if (phase >= INFO_DELAY + INFO_FADE) phase = INFO_DELAY + INFO_FADE;
     float fade = (phase - 40.0f) / 5.0f;
     groups[CHOICE_INFO]->sprite->alpha = fade;
     int alpha = 255.0f * fade;
@@ -507,8 +510,8 @@ void RefillChoice::Update() {
     }
     MoveCursor(horizontal);
     if (done == 1) {
-        if (++phase >= 40) {
-            if (phase == 40) {
+        if (++phase >= INFO_DELAY) {
+            if (phase == INFO_DELAY) {
                 PlayerData *player = ChoicePlayerData();
                 SpriteAnimSample pos;
                 PlaceText(groups[CHOICE_INFO], RES_BLANK, text[0], pos);

@@ -192,10 +192,10 @@ ItemAliasSprite::~ItemAliasSprite() {
  * sprites, other ids out of range show item 0. */
 void ItemAliasSprite::SetItem(int item) {
     this->item = item;
-    if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < 0x137))) {
+    if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < ITEM_ID_END))) {
         this->item = 0;
     }
-    if (item > ITEM_COUNT && item < 0x137) {
+    if (item > ITEM_COUNT && item < ITEM_ID_END) {
         resource = sAliasSpriteIds[item - ITEM_COUNT];
         alias = 0;
     } else {

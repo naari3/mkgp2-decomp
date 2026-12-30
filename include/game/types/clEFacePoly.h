@@ -19,7 +19,7 @@ public:
         TYPE_NONE = 0,
         TYPE_DROP_SMALL = 1,      /* UpdDrop, POSTURE_SMALL */
         TYPE_DROP_MEDIUM = 2,     /* UpdDrop, POSTURE_MEDIUM */
-        TYPE_BOUNCE = 3,
+        TYPE_FLIP = 3,
         TYPE_SPIN = 4,
         TYPE_SQUASH = 5,
         TYPE_STAR = 6,
@@ -44,14 +44,26 @@ public:
     };
     enum BananaFaceStep { BANANAFACE_TIP, BANANAFACE_SHAKE, BANANAFACE_REAR, BANANAFACE_SETTLE };
     enum WobbleFaceStep { WOBBLEFACE_SHAKE, WOBBLEFACE_REAR, WOBBLEFACE_SETTLE };
-    /* UpdSlide: the pen moves over the face, then what it drew stays. */
-    enum SlideFaceStep { SLIDEFACE_PEN, SLIDEFACE_DRAWN };
+    /* UpdDrawing: the pen moves over the face, then what it drew stays. */
+    enum DrawingFaceStep { DRAWFACE_PEN, DRAWFACE_DRAWN };
     enum KamenFaceStep { KAMENFACE_START, KAMENFACE_RISE, KAMENFACE_HOLD };
-    /* UpdSlide's `sub`: the rakugaki pen draws until clEFacePoly says done,
+    /* UpdDrawing's `sub`: the rakugaki pen draws until clEFacePoly says done,
      * the pencil swings, then shrinks away. */
     enum PenFaceStep { PENFACE_START, PENFACE_DRAW, PENFACE_SWING, PENFACE_LEAVE };
+    /* Below this UpdSquash drops the face as UpdDrop does. */
+    enum SquashFaceStep { SQUASHFACE_ROLL = 10 };
     /* Below these the face still drops as the UpdDrop types do. */
     enum HigeFaceStep { HIGEFACE_START = 10, HIGEFACE_RISE, HIGEFACE_HOLD, HIGEFACE_END };
+    /* The picture over the face, an index into sFaceSprites. */
+    enum FacePicture {
+        PICTURE_PIE = 0,
+        PICTURE_PUMP = 1,
+        PICTURE_PEN = 2,
+        PICTURE_PENCIL = 3,
+        PICTURE_MASK = 4, /* 4 to 6, one for each mask */
+        PICTURE_HIGE = 7,
+        PICTURE_HANAKUSO = 8
+    };
     /* clEFacePoly::models, the one drawn over the face */
     enum Pen {
         PEN_NONE = -1,
@@ -75,10 +87,10 @@ public:
     Vec3c pos2;      /* the pen's position, or the missile's rise */
     float penScale;
     Mtx penMtx;
-    Pen mode;
+    Pen pen;
     unsigned char done;
     float alpha;
-    int anim;
+    int picture; /* enum FacePicture, -1 none */
     Vec3c riseOffset; /* moved by RiseStart / RiseStep (TYPE_KAMEN), added to the overlay matrices */
     KartDriver *owner;
 
@@ -86,10 +98,10 @@ public:
         speed = 0.0f;
         scale = 1.0f;
         penScale = 1.0f;
-        mode = PEN_NONE;
+        pen = PEN_NONE;
         done = 0;
         alpha = 1.0f;
-        anim = -1;
+        picture = -1;
         owner = o;
         pos.x = pos.y = pos.z = 0.0f;
         rot.x = rot.y = rot.z = 0.0f;
@@ -110,8 +122,8 @@ public:
         scale = 1.0f;
         penScale = 1.0f;
         alpha = 1.0f;
-        mode = PEN_NONE;
-        anim = -1;
+        pen = PEN_NONE;
+        picture = -1;
         type = 0;
         done = 0;
         pos.x = pos.y = pos.z = 0.0f;
@@ -130,12 +142,12 @@ public:
 
     void UpdSpin();
     void UpdDrop();
-    void UpdBounce();
+    void UpdFlip();
     void UpdSquash();
     void UpdStar();
     void UpdBanana();
     void UpdWobble();
-    void UpdSlide();
+    void UpdDrawing();
     void Update();
     void UpdPie();
     void UpdPump();

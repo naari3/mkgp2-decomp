@@ -386,17 +386,17 @@ int clCGameDK::Update() {
                 PSVECNormalize(&pos, &pos);
                 float dot = PSVECDotProduct(&target, &pos);
                 if (dot > 0.5f) {
-                    GetRender()->stageLength = 0.0f;
+                    GetRender()->attackSide = 0.0f;
                 } else if (dot > -0.4f) {
                     Mtx_GetAxisX(&pos, mtx);
                     PSVECNormalize(&pos, &pos);
                     if (PSVECDotProduct(&target, &pos) > 0.0f) {
-                        GetRender()->stageLength = 1.0f;
+                        GetRender()->attackSide = 1.0f;
                     } else {
-                        GetRender()->stageLength = 2.0f;
+                        GetRender()->attackSide = 2.0f;
                     }
                 } else {
-                    GetRender()->stageLength = 0.0f;
+                    GetRender()->attackSide = 0.0f;
                 }
             }
         }

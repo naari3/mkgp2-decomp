@@ -58,13 +58,16 @@ struct ItemSelectChildSprite {
     ItemSelectChildOverlay *overlay;
     std::auto_ptr<clFloatCounter> slide;
     std::auto_ptr<clIntCounter> timer;
-    int state, phase;
+    int state;
+    int blink; /* 1 to 3: which blink of a new item runs, 0 none */
     float y, scale;
     int color;
     unsigned char mode;
     int handle, place; /* place: g_gameMode or CHILD_PLACE_DN_CHALLENGE */
-    clFloatCounter *fade;
-    int countdown;
+    clFloatCounter *grow; /* added to the scale */
+    /* Counts up: 10 to 19 after the roulette starts (the panel grows), 30 to
+     * 39 after an item is decided (it shrinks back); else 0 or 1. */
+    int growStep;
     float x, baseY;
     ItemSelectChildSprite(int mode);
     ~ItemSelectChildSprite();
@@ -76,7 +79,7 @@ struct ItemSelectChildSprite {
     void Draw();
     void Update(unsigned char active);
     void TickGlow();
-    void TickFade();
+    void TickGrow();
     void SetWidgetPosition(float x, float y);
 };
 extern "C" {
