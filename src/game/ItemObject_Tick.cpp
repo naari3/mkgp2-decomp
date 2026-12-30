@@ -59,6 +59,19 @@ struct PulseKey {
 };
 
 
+/* The animations of the fairy's model. */
+enum FairyAnim {
+    FAIRYANIM_HELD = 0,
+    FAIRYANIM_USED = 1
+};
+
+/* The animations of the false alarm's model. */
+enum UsoAlarmAnim {
+    USOALARMANIM_HELD = 0,
+    USOALARMANIM_START = 1,
+    USOALARMANIM_RING = 2
+};
+
 /* ItemObject::variant of the swung items (Item_Tick_Hammer): the row of g_hammerPoses. */
 enum HammerKind {
     HAMMERKIND_HAMMER_L = 0,
@@ -946,7 +959,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_FAIRY:
-            self->sprite.SetAnim(0);
+            self->sprite.SetAnim(FAIRYANIM_HELD);
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_MONSTER_SHIELD:
@@ -956,7 +969,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_USO_ALARM:
-            self->sprite.SetAnim(0);
+            self->sprite.SetAnim(USOALARMANIM_HELD);
             break;
         }
         self->sprite.SetMatrixSourceEnabled(1);
@@ -1175,7 +1188,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->StartSpriteAnim(1);
+        self->StartSpriteAnim(FAIRYANIM_USED);
         sub->angle = 0.0f;
         sub->timers[0] = 0;
         self->step++;
@@ -1404,7 +1417,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->angle = 0.0f;
-        self->sprite.SetAnim(1);
+        self->sprite.SetAnim(USOALARMANIM_START);
         self->sprite.SetSpeed(2.0f);
         sub->applyTransform = 0;
         self->PropagateHitToAllDrivers(sub->driver);
@@ -1412,7 +1425,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     case USOALARM_RING:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             sub->timers[0] = 180;
-            self->StartSpriteAnim(2);
+            self->StartSpriteAnim(USOALARMANIM_RING);
             sub->applyTransform = 1;
             sub->fx = DrawEffect_SpawnDirect(Effect_UsoAlarmLights_Init);
             self->step++;
