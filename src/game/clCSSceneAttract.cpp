@@ -1559,8 +1559,9 @@ public:
     float alpha;
 };
 
-/* the characters of the two demo karts */
-static const int kDemoKartCharas[2] = {6, 0};
+/* The characters of the explain page's two karts: Donkey Kong, whose
+ * marker locks on, and Mario. */
+static const int kDemoKartCharas[2] = {CHARA_DK, CHARA_MARIO};
 /* the logo quad's width and height */
 static const float kLogoSize[2] = {269.0f, 16.0f};
 
