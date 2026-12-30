@@ -27,7 +27,7 @@
 
 /* How each shell-type item breaks into pieces. */
 /* ITEM_TARU */
-static ShellPilePieceDef sPieces37[18] = {
+static ShellPilePieceDef sPiecesTaru[18] = {
     { "item_hahen_taru_futa_joint", { -1.85f, 0.0f, 0.0f }, 0.0f },
     { "item_hahen_taru_futa_joint", { 1.85f, 0.0f, 0.0f }, 0.0f },
     { "item_hahen_taru1_joint", { 0.0722f, 1.412f, 0.3451f }, 0.0f },
@@ -47,9 +47,9 @@ static ShellPilePieceDef sPieces37[18] = {
     { "item_hahen_taru4_joint", { -0.5562f, -1.0339f, -0.9682f }, -180.0f },
     { "item_hahen_taru4_joint", { -0.5562f, 0.9682f, -1.0339f }, -90.0f }
 };
-static ShellPileConfig sPile37 = { 59 /* it_r_01_taru.dat */, "item_center_taru_joint", "item_taru_joint", 18, 1, sPieces37, 1.0f };
+static ShellPileConfig sPileTaru = { 59 /* it_r_01_taru.dat */, "item_center_taru_joint", "item_taru_joint", 18, 1, sPiecesTaru, 1.0f };
 /* ITEM_GOROGOR_TAMAGO */
-static ShellPilePieceDef sPieces38[8] = {
+static ShellPilePieceDef sPiecesGorogorTamago[8] = {
     { "item_hahen_1_joint", { -0.8641f, 2.4943f, 0.349f }, 0.0f },
     { "item_hahen_2_joint", { -0.3348f, -2.3975f, -1.5395f }, 0.0f },
     { "item_hahen_3_joint", { 1.2224f, 1.9378f, 0.7083f }, 0.0f },
@@ -59,9 +59,9 @@ static ShellPilePieceDef sPieces38[8] = {
     { "item_hahen_7_joint", { 1.1099f, 0.0561f, -1.8731f }, 0.0f },
     { "item_hahen_8_joint", { -1.5214f, 1.1684f, -0.9563f }, 0.0f }
 };
-static ShellPileConfig sPile38 = { 60 /* it_p_01_goro_egg.dat */, "item_center_joint", "item_goro_egg_joint", 8, 1, sPieces38, 1.0f };
+static ShellPileConfig sPileGorogorTamago = { 60 /* it_p_01_goro_egg.dat */, "item_center_joint", "item_goro_egg_joint", 8, 1, sPiecesGorogorTamago, 1.0f };
 /* ITEM_NAZO_NO_TAMAGO */
-static ShellPilePieceDef sPieces77[8] = {
+static ShellPilePieceDef sPiecesNazoNoTamago[8] = {
     { "item_hahen_1_joint", { -0.8641f, 2.4943f, 0.349f }, 0.0f },
     { "item_hahen_2_joint", { -0.3348f, -2.3975f, -1.5395f }, 0.0f },
     { "item_hahen_3_joint", { 1.2224f, 1.9378f, 0.7083f }, 0.0f },
@@ -71,9 +71,9 @@ static ShellPilePieceDef sPieces77[8] = {
     { "item_hahen_7_joint", { 1.1099f, 0.0561f, -1.8731f }, 0.0f },
     { "item_hahen_8_joint", { 1.5214f, 1.1684f, -0.9563f }, 0.0f }
 };
-static ShellPileConfig sPile77 = { 114 /* it_p_03_mystery_egg.dat */, "item_center_joint", "item_mystery_egg_joint", 8, 1, sPieces77, 1.0f };
+static ShellPileConfig sPileNazoNoTamago = { 114 /* it_p_03_mystery_egg.dat */, "item_center_joint", "item_mystery_egg_joint", 8, 1, sPiecesNazoNoTamago, 1.0f };
 /* ITEM_KUPPA_NO_KOURA */
-static ShellPilePieceDef sPieces41[8] = {
+static ShellPilePieceDef sPiecesKuppaNoKoura[8] = {
     { "it_n_01_model1_joint", { 0.3961f, -0.0363f, 2.7422f }, 0.0f },
     { "it_n_01_model2_joint", { -0.6787f, -1.2048f, 0.1429f }, 0.0f },
     { "it_n_01_model3_joint", { 2.1774f, -0.2606f, 0.3582f }, 0.0f },
@@ -83,9 +83,9 @@ static ShellPilePieceDef sPieces41[8] = {
     { "it_n_01_model7_joint", { 1.5395f, 1.5687f, 1.4008f }, 0.0f },
     { "it_n_01_model8_joint", { 0.0417f, 2.2928f, 0.9503f }, 0.0f }
 };
-static ShellPileConfig sPile41 = { 69 /* it_n_01_koopa_shell.dat */, "it_n_01_center_joint", "it_n_01_model_joint", 8, 1, sPieces41, 1.0f };
+static ShellPileConfig sPileKuppaNoKoura = { 69 /* it_n_01_koopa_shell.dat */, "it_n_01_center_joint", "it_n_01_model_joint", 8, 1, sPiecesKuppaNoKoura, 1.0f };
 /* ITEM_BLOCK_L */
-static ShellPilePieceDef sPieces43[11] = {
+static ShellPilePieceDef sPiecesBlockL[11] = {
     { "item2_block_hahen1_joint", { 1.02f, 0.55f, -1.5637f }, 0.0f },
     { "item2_block_hahen2_joint", { -1.775f, 0.55f, -0.5313f }, 0.0f },
     { "item2_block_hahen3_joint", { 0.3f, 1.7f, 1.785f }, 0.0f },
@@ -98,9 +98,9 @@ static ShellPilePieceDef sPieces43[11] = {
     { "item2_block_hahen10_joint", { -1.53f, 4.0f, -0.0139f }, 0.0f },
     { "item2_block_hahen11_joint", { -1.2763f, 0.55f, 1.78f }, 0.0f }
 };
-static ShellPileConfig sPile43 = { 71 /* it_l_03_l_block.dat */, "item2_l_center_joint", "item2_l_block_joint", 11, 0, sPieces43, 1.0f };
+static ShellPileConfig sPileBlockL = { 71 /* it_l_03_l_block.dat */, "item2_l_center_joint", "item2_l_block_joint", 11, 0, sPiecesBlockL, 1.0f };
 /* ITEM_BLOCK_M */
-static ShellPilePieceDef sPieces44[11] = {
+static ShellPilePieceDef sPiecesBlockM[11] = {
     { "item_block_hahen1_joint", { 1.02f, 0.55f, -1.5637f }, 0.0f },
     { "item_block_hahen2_joint", { -1.775f, 0.55f, -0.5313f }, 0.0f },
     { "item_block_hahen3_joint", { 0.3f, 1.7f, 1.785f }, 0.0f },
@@ -113,7 +113,7 @@ static ShellPilePieceDef sPieces44[11] = {
     { "item_block_hahen10_joint", { -1.53f, 4.0f, -0.0139f }, 0.0f },
     { "item_block_hahen11_joint", { -1.2763f, 0.55f, 1.78f }, 0.0f }
 };
-static ShellPileConfig sPile44 = { 72 /* it_l_03_m_block.dat */, "item_m_center_joint", "item_m_block_joint", 11, 0, sPieces44, 1.0f };
+static ShellPileConfig sPileBlockM = { 72 /* it_l_03_m_block.dat */, "item_m_center_joint", "item_m_block_joint", 11, 0, sPiecesBlockM, 1.0f };
 
 /* Defined below. */
 void Item_ShellPilePiece_Tick(ItemObject *self);
@@ -146,22 +146,22 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     }
     switch (item->kind) {
     case ITEM_TARU:
-        cfg = &sPile37;
+        cfg = &sPileTaru;
         break;
     case ITEM_GOROGOR_TAMAGO:
-        cfg = &sPile38;
+        cfg = &sPileGorogorTamago;
         break;
     case ITEM_NAZO_NO_TAMAGO:
-        cfg = &sPile77;
+        cfg = &sPileNazoNoTamago;
         break;
     case ITEM_KUPPA_NO_KOURA:
-        cfg = &sPile41;
+        cfg = &sPileKuppaNoKoura;
         break;
     case ITEM_BLOCK_L:
-        cfg = &sPile43;
+        cfg = &sPileBlockL;
         break;
     case ITEM_BLOCK_M:
-        cfg = &sPile44;
+        cfg = &sPileBlockM;
         break;
     case ITEM_HEART:
         break;
@@ -225,22 +225,22 @@ void Item_ShellPilePiece_Tick(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (w->kind) {
         case ITEM_TARU:
-            cfg = &sPile37;
+            cfg = &sPileTaru;
             break;
         case ITEM_GOROGOR_TAMAGO:
-            cfg = &sPile38;
+            cfg = &sPileGorogorTamago;
             break;
         case ITEM_NAZO_NO_TAMAGO:
-            cfg = &sPile77;
+            cfg = &sPileNazoNoTamago;
             break;
         case ITEM_KUPPA_NO_KOURA:
-            cfg = &sPile41;
+            cfg = &sPileKuppaNoKoura;
             break;
         case ITEM_BLOCK_L:
-            cfg = &sPile43;
+            cfg = &sPileBlockL;
             break;
         case ITEM_BLOCK_M:
-            cfg = &sPile44;
+            cfg = &sPileBlockM;
             break;
         case ITEM_HEART:
             break;
