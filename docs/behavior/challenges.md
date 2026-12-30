@@ -72,8 +72,8 @@ Details:
   0.34) and its ground drag lower (0.9 against 0.98).
 - DK: the Troopas' speed is 0.5 on the front course and 1.0 on the URA one
   (`DKCourseData::nokoSpeed`).
-- KP: Bowser waits 70–120 frames at 50cc, 50–120 or 40–120 above
-  (`KPCourseData`), then breathes fire in one of three ways. At 150cc his
+- KP: Bowser waits 70–120 frames at 50cc (60–120 on URA) and 50–120
+  above (40–120 on URA) (`KPCourseData`), then breathes fire in one of three ways. At 150cc his
   fire also knocks the shell out of the kart's hands
   (`loseShellOnHit`, `clCGameKP::HitByFlame`). A new shell drops in from
   above each time.

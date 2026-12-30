@@ -34,8 +34,10 @@ over 20 frames (`FadeAtCut`). Without one there is no intro.
   distance over 60 frames once the boost ends (`BeginReturn`).
 - The view turns towards the kart's heading a share each frame
   (`LerpView`, 0.075 a row, scaled by the kart's response).
-- When the eye would go under the ground, it is lifted (`groundBump`, up to
-  2, easing back by 0.8 a frame).
+- When the eye would go under the ground, it is lifted (`groundBump`: set
+  to 2 when the eye is 2 or more below the ground, else raised by 1.2 times
+  the depth) and brought closer by the same amount; the lift shrinks to 0.8
+  of itself each frame.
 - A spin hit tips the camera over the kart by up to 70 degrees and back
   (`TriggerSpinFlash`, `StepSpin`), with an iris effect on screen
   (item_hits.md, `ITEMCAM_SPIN`).

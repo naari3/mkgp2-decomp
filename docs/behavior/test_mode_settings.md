@@ -13,8 +13,12 @@ in the source on 2026-12-30. The settings live in `g_backupData`
 each (`OptionLine`, `OptionLineEngA`, `OptionLineEng`).
 
 - Card play (`IsCardPlayAvailable`, src/game/SpriteAnimHandle.cpp): never in
-  ENG; in ENG(A) only with CARD R/W on and the reader present, and, linked,
-  when the first cabinet's reader is on too; always in JPN.
+  ENG; in ENG(A) only with GAME MODE (`cardRwAvailable`) and CARD R/W both
+  on, and, linked, when cabinet 1's CARD R/W is on too (cabinets 2–4 copy
+  cabinet 1's setting into `cardRwAvailable` in the test mode); always in
+  JPN. It does not ask whether a reader answered at boot: that is
+  `CardRwAvailable_Get` / `CardRwOff_Get` (BootDispatcher.cpp), which the
+  attract loop, the menus and the HUD check.
 - Titles (`DetermineTitle`, RankLog.cpp) and the ending rule
   (`PlayerData::RecordRoundClear`, card2.cpp): ENG, and ENG(A) with CARD R/W
   off, give no titles and allow an ending on any cup's round 3 or 7

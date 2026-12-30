@@ -17,7 +17,8 @@ include/game/TerrainFlags.h). `KartMovement::UpdateGroundContact`
 - Traction (`Terrain_GetTractionFactor`): 0.56 on `TERRAINF_SLOWDOWN`, else
   0.42 on `TERRAINF_SLOWDOWN2`, else 1.
 - In the DK cup a mud-splash surface counts as a water splash, and then of
-  the four handling bits only `SLIP2` stays, with `SLOWDOWN` added
+  the four handling bits only `SLIP2` stays; `SLOWDOWN` is added only when
+  `SLIP2` was set, so such a surface without it neither slips nor slows
   (`Terrain_PatchHi`).
 - The surface type for the effects (dust, tyre marks, splashes, grass;
   `Terrain_FlagsToTypeId`, `g_terrainTypeTable`): road (road, run-off, wire
