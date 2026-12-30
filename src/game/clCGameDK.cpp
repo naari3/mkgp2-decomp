@@ -218,7 +218,7 @@ clCGameDK::clCGameDK() {
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
     GetStartPosition(0, &x, 0, &z);
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0);
+    car = new clCarObject(GetMyCabinetIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0);
     ChallengeGame_MakeLocalKart(car);
     SetPlayerCarObject(car);
     car->GetDriver()->EquipItem(ITEM_10T_HAMMER);

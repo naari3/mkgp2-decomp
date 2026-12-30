@@ -115,7 +115,7 @@ clCGameWC::clCGameWC() {
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(environment, lights, shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
+    car = new clCarObject(GetMyCabinetIndex(), GetChara(), pos.x, pos.z,
                           Angle_Wrap(GetCourseStartYaw() + DEG_TO_RAD(180.0f)), 0, 0, 1, 0, 0, 0);
     car->SetPosition(&pos);
     car->GetDriver()->EnableEffects();

@@ -107,7 +107,7 @@ static inline void ChallengeGame_FinishView(clCamera **scene, HudManager **hud)
  * the clCarObject constructor's pathId. */
 static inline void ChallengeGame_CreateKart(clCarObject *&car, Vec &pos, int path)
 {
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, path, 0, 0);
+    car = new clCarObject(GetMyCabinetIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, path, 0, 0);
     car->SetPosition(&pos);
     car->GetDriver()->EnableEffects();
     SetPlayerCarObject(car);

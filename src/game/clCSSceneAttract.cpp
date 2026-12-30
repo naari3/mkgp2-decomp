@@ -1362,7 +1362,7 @@ public:
             TEXLoadPalette_Retry(&palette, "at_sp_nintendo_j.tpl");
         }
         TEXBindPaletteEntry_RGB(palette, &texObj, 0);
-        if (g_currentSceneState != SYNC_NAMCAM_END) {
+        if (g_syncTarget != SYNC_NAMCAM_END) {
             SetSyncTarget(SYNC_ATTRACT);
         }
         Frame_SetClearColor(0xFF, 0xFF, 0xFF, 0xFF);
@@ -3213,7 +3213,7 @@ void clCSPartsSales2::Update() {
         }
     }
     int st = PcbSyncTable_Ptr()->ready;
-    if (mode == SALES_CUT1 && g_currentSceneState == SYNC_MOVIE_START) {
+    if (mode == SALES_CUT1 && g_syncTarget == SYNC_MOVIE_START) {
         if (g_pcbSyncReady && st == 2) {
             SetSyncTarget(SYNC_ATTRACT);
         } else if (st == 1) {
@@ -3975,7 +3975,7 @@ clCSSceneAttract::clCSSceneAttract() {
     }
     InitRumbleController(1);
     SetRumbleOutput(0, rumble);
-    if (g_currentSceneState != SYNC_NAMCAM_END) {
+    if (g_syncTarget != SYNC_NAMCAM_END) {
         SetSyncTarget(SYNC_ATTRACT);
     }
     SetLocalPcbRole(PCBROLE_NONE);

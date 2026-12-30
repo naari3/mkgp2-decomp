@@ -116,7 +116,7 @@ int clCGameDemoYI::Update() {
     }
     float speed = 4.0f * 3.1415f / 180.0f * dist;
     driver->ItemStateMachine_Timed(0, 0.0f, speed);
-    visual->Tick(GetDisplayBufferIndex());
+    visual->Tick(GetMyCabinetIndex());
     CoinSystem_TimedUpdate();
     Vec eye;
     Vec target;

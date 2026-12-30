@@ -530,7 +530,7 @@ inline void clEzNamCam2::CopyCapture() {
         float top = 38.0f;
         float right = 243.25f;
         float bottom = 202.0f;
-        void *context = GetDisplayContext(GetDisplayBufferIndex());
+        void *context = GetDisplayContext(GetMyCabinetIndex());
         DrawNamCamImage(context,
             capture->buffers->pixels, 320, 240, GX_TF_RGBA8,
             (int)left - offsetX,
@@ -715,7 +715,7 @@ void clEzNamCam2::Destroy() { delete this; }
  * label, the player label, the character's banner and the message text. */
 void clEzNamCam2::DrawLabels() {
     ResCtrl rc;
-    int player = GetDisplayBufferIndex();
+    int player = GetMyCabinetIndex();
     int role = player;
     if (g_localPcbRole >= PCBROLE_GROUP)
         role = SyncSlot_GetRecv()->unwritten[player];

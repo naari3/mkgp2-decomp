@@ -4464,7 +4464,7 @@ clGame::clGame() {
     g_itemChoiceMode = ITEMCHOICE_THREE;
     g_gameMode = GAMEMODE_GP;
     g_isCommHost = 0;
-    g_currentSceneState = FLOW_TITLE;
+    g_syncTarget = FLOW_TITLE;
     g_pcbWaitingInEntry = 0;
     g_localPcbRole = PCBROLE_NONE;
     g_playConfirmed = 0;
@@ -4554,7 +4554,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_namCamPhotoTaken = 0;
     g_raceCounter = 0;
     g_isCommHost = 0;
-    g_currentSceneState = FLOW_TITLE;
+    g_syncTarget = FLOW_TITLE;
     g_pcbWaitingInEntry = 0;
     g_localPcbRole = PCBROLE_NONE;
     g_namCamFrameChoice = 0;
@@ -5799,7 +5799,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 int g_cupId = CUP_MR;
 int g_courseParamsState = -1; /* -1 until the first SetCourseParams, which sets 0 (the cold init too); nothing reads it */
 int g_itemChoiceMode = ITEMCHOICE_THREE;
-int g_currentSceneState = FLOW_TITLE;
+int g_syncTarget = FLOW_TITLE;
 int g_kartVariant = -1;
 int g_kartStartSlot = -1;
 int g_spawnedKartCount = 8;
@@ -6363,7 +6363,9 @@ void SetRaceResultLatest(int result)
     g_raceResultLatest = result;
 }
 
-int GetDisplayBufferIndex(void)
+/* This cabinet's place in the link (0..3): the operator setting's cabinet
+ * number minus 1. */
+int GetMyCabinetIndex(void)
 {
     return g_backupData.options.cabinet - 1;
 }
@@ -6471,7 +6473,7 @@ void RankSlot_ResetAll(void)
 
 void SetSyncTarget(int v)
 {
-    g_currentSceneState = v;
+    g_syncTarget = v;
 }
 
 void SetLocalPcbRole(int role)
@@ -6512,7 +6514,7 @@ int ItemRoulette_TickAndGetCounter(void)
  * also the plain ITEM bit. */
 unsigned char Input_IsItemButtonPressed(int buttons)
 {
-    if ((g_currentSceneState == SYNC_ATTRACT || g_currentSceneState == SYNC_NAMCAM_END) && (buttons & INPUT_ITEM)) {
+    if ((g_syncTarget == SYNC_ATTRACT || g_syncTarget == SYNC_NAMCAM_END) && (buttons & INPUT_ITEM)) {
         return 1;
     }
     if (buttons & (INPUT_ITEM_BLUE | INPUT_ITEM_RED)) {

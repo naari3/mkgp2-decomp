@@ -447,7 +447,7 @@ static unsigned char IsLocalSlot(int slot) {
     if (g_gameMode != GAMEMODE_VS) {
         return 1;
     }
-    if (slot == GetDisplayBufferIndex()) {
+    if (slot == GetMyCabinetIndex()) {
         return 1;
     }
     return 0;

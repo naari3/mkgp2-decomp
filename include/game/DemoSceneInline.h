@@ -29,7 +29,7 @@ static inline void DemoScene_PlaceOnJoint(HSD_JObj *&anchor, float (&matrix)[3][
 static inline void DemoScene_DriveKart(KartDriver *&driver, KartVisual *&visual, const float &angle, const float &dist)
 {
     driver->ItemStateMachine_Timed(0, angle, 4.0f * 3.1415f / 180.0f * dist);
-    visual->Tick(GetDisplayBufferIndex());
+    visual->Tick(GetMyCabinetIndex());
 }
 
 #endif /* GAME_DEMOSCENEINLINE_H */

@@ -503,7 +503,7 @@ clCallback *Frame_SetHook(int idx, clCallback *hook) {
  * the frame functions, so what it shares with them are the inline bodies
  * above. */
 unsigned char ServiceButton_Handler() {
-    if (g_currentSceneState == SYNC_SERVICE_MENU) return 0;
+    if (g_syncTarget == SYNC_SERVICE_MENU) return 0;
     if (g_serviceMenuOpen == 1) return 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (card && !card->IsIdleOrExhausted()) return 0;

@@ -789,7 +789,7 @@ g_playStatsFinishRank
 g_debugLongRoundLabels
 g_cupId
 g_itemChoiceMode
-g_currentSceneState
+g_syncTarget
 g_kartVariant
 g_kartStartSlot
 g_spawnedKartCount

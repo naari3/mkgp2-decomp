@@ -66,7 +66,7 @@ clNoDisp::clNoDisp(int layer_)
     slide->Set(220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);
     int resource = RES_CP_RANK_BADGE_1;
-    int idx = GetDisplayBufferIndex();
+    int idx = GetMyCabinetIndex();
     if (idx >= 0 && idx <= 3) {
         resource = idx + RES_CP_RANK_BADGE_1;
     } else {

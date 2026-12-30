@@ -398,7 +398,7 @@ int clFlowNamcam::Confirm() {
             GXTexModeSync();
             int cfgX = g_backupData.panel.namCamOffsetX;
             cfgY = g_backupData.panel.namCamOffsetY;
-            void *ctx = GetDisplayContext(GetDisplayBufferIndex());
+            void *ctx = GetDisplayContext(GetMyCabinetIndex());
             DrawNamCamFrame(ctx, namcam->tex, cfgX, cfgY);
             G2D_Begin(0);
             captured = 1;

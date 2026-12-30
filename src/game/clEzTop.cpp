@@ -124,7 +124,7 @@ clEzTop::~clEzTop() {
     int slot = RaceSlot_FillRandomCpus(0, character, enemyMax);
     g_lakituStartAnimDone = startAnim != 0;
     g_autoAccelerate = role == 0 ? autoAccelerate != 0 : false;
-    RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
+    RaceSlot_InitSlot(slot, GetMyCabinetIndex(), character, 1, 0);
     g_characterId = (CharacterId)character;
     signed char firstItem = g_ezTopDefaultItems[0];
     g_itemChoiceMode = itemChoiceMode;

@@ -41,7 +41,7 @@ clFlowEntryBT::clFlowEntryBT() {
     asking = 0;
     askDone = 0;
     dialog = 0;
-    sync = PcbSyncTable_GetMyValue();
+    sync = PcbSyncTable_GetMyTimeLeft();
     peerCount = CountPeersInBattleWithRole(g_localPcbRole);
     icon = new Sprite(SPR_TAB_VSWAIT_STD, 1, 0.0f, 0.0f);
     fade = new Sprite(SPR_ANI_NAMCAMSHOT_COUNT, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -94,7 +94,7 @@ int clFlowEntryBT::Update() {
         }
         peerCount = n;
     }
-    sync = PcbSyncTable_GetMyValue();
+    sync = PcbSyncTable_GetMyTimeLeft();
     FlowTimer_Set(sync);
     if (sync < 6.0f && fade != 0) {
         fade->SetAnimTime(6.0f - sync);

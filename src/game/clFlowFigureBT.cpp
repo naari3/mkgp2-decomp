@@ -43,7 +43,7 @@ clFlowFigureBT::clFlowFigureBT() {
     skipButton = new Sprite(SPR_ANI_CANSEL_BUTTON, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     peerCount = CountPeersInBattleWithRole(role);
-    sync = PcbSyncTable_GetMyValue();
+    sync = PcbSyncTable_GetMyTimeLeft();
     coins = CreditMgr_GetCoinCount(0);
     wait = 2;
     InitRumbleController(1);
@@ -90,7 +90,7 @@ int clFlowFigureBT::Update() {
         }
         peerCount = n;
     }
-    sync = PcbSyncTable_GetMyValue();
+    sync = PcbSyncTable_GetMyTimeLeft();
     FlowTimer_Set(sync);
     if (sync < 6.0f && fade != 0) {
         fade->SetAnimTime(6.0f - sync);

@@ -87,7 +87,7 @@ int clCGameDemoWC::Update() {
     float distance = -1.0f * PSVECMag(&delta);
     PlayEvent();
     driver->ItemStateMachine_Timed(0, 0.0f, 4.0f * 3.1415f / 180.0f * distance);
-    visual->Tick(GetDisplayBufferIndex());
+    visual->Tick(GetMyCabinetIndex());
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);
     ItemObjectManager_Update();

@@ -317,25 +317,14 @@ radius, the setters of alpha, angle and scale, and others; members
 `BackupData::w08` -> `invalid` (boot reinitialises a backup where it is not
 0), and comments on the unread `x4` / `x0` / `m_b0` / `x38` / `x134`.
 
-## Names to change after the 12-30 mkgp2-pc sync (lane 1, 12-30)
+## Names changed after the 12-30 mkgp2-pc sync (lane 1, 12-30)
 
-Globals and functions that more than one file uses were read against every
-writer, reader and caller. Names the port uses wait for the sync of 12-30 20:17Z, so that it
-has no extra changes to make:
-
-- `g_currentSceneState` -> `g_syncTarget`: `SetSyncTarget` writes it, and it
-  holds the SYNC_* / FLOW_* point the cabinet reports to the others
-  (PCB_HDR_SET_SCENE), not a scene's state. The port's netlink.c reads it.
-- `PcbSyncTable_GetMyValue` -> `PcbSyncTable_GetMyTimeLeft`: it returns this
-  cabinet's entry of the sync table's timers, the seconds left that
-  clFlowEntry and clFlowFigureBT count down. clFlowEntry's port patch calls it.
-- `GetDisplayBufferIndex` -> `GetMyCabinetIndex`: it returns the operator
-  setting's cabinet number minus 1 (0..3), this cabinet's place in the link,
-  and has nothing to do with display buffers. FlowDispatcher's port patch
-  calls it.
-- `ItemSelect::ProcessPickup` -> `ItemSelect::Update`: it is the item
-  roulette's step each frame (give a queued item, stop the spin, use the
-  item on the button), not a pickup. clGameBattle's port patch calls it.
+Done on 12-30 11:05Z, once the sync of 12-30 (mkgp2-pc PR 162) was in:
+`g_currentSceneState` -> `g_syncTarget`, `PcbSyncTable_GetMyValue` ->
+`PcbSyncTable_GetMyTimeLeft`, `GetDisplayBufferIndex` -> `GetMyCabinetIndex`,
+`ItemSelect::ProcessPickup` -> `ItemSelect::Update` (reasons in
+docs/notes/function_renames.md). The port's patches and netlink.c take them
+at the next sync.
 
 ## Kinds of odd code left (lane 1, 12-29)
 

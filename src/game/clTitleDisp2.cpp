@@ -73,7 +73,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
         ResCtrl rc;
         rc.resId = RES_CP_TITLE_BAR;
         if (g_gameMode == GAMEMODE_VS) {
-            int buf = GetDisplayBufferIndex();
+            int buf = GetMyCabinetIndex();
             if (buf >= 0 && buf <= 3) {
                 rc.resId = buf + RES_CP_TITLE_BAR;
             }

@@ -1001,7 +1001,7 @@ void clFlowCourse::SetCourse(int index) {
  * Update's call is inlined and the linker drops this copy. ASSUMED name. */
 void clFlowCourse::UpdateRemoteIcons(float &pageX) {
     for (int i = 0; i < 4; ++i) {
-        if (i != GetDisplayBufferIndex()) {
+        if (i != GetMyCabinetIndex()) {
             int role = g_localPcbRole;
             if (HasRole(PcbSlot_GetByIndex(i), role)) {
                 int selected;

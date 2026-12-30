@@ -189,17 +189,17 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("itembox", heap);
     CoinSystem_Init(0, COIN_KIND_MARIO);
     heap = HeapStats_DumpForTag("coin", heap);
-    g_playerKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
+    g_playerKartSlot = GetKartStartSlot(GetMyCabinetIndex());
     g_kartStartSlot = g_playerKartSlot;
     GetStartPosition(g_playerKartSlot, &startX, 0, &startY);
     g_carObjects[0] =
-        new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_playerKartSlot), startX, startY,
+        new clCarObject(GetMyCabinetIndex(), GetKartSlotCharId(g_playerKartSlot), startX, startY,
                         GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 1, 0);
     g_carObjects[0]->GetDriver()->EnableEffects();
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
     if (g_namCamPhotoTaken) {
-        g_carObjects[0]->GetDriver()->SetRankIcon(GetDisplayBufferIndex());
+        g_carObjects[0]->GetDriver()->SetRankIcon(GetMyCabinetIndex());
     }
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     heap = HeapStats_DumpForTag("player car", heap);
@@ -414,7 +414,7 @@ inline void clGameSingle::StepLapOrGoal() {
             Race_StartLapCounters();
             g_lapChangePending = 0;
         }
-    } else if (g_raceEndExitTimer != 0 && g_currentSceneState != SYNC_RACE_EXIT) {
+    } else if (g_raceEndExitTimer != 0 && g_syncTarget != SYNC_RACE_EXIT) {
         if (++g_raceEndExitTimer >= 60) {
             g_sceneTransitionTimer = 180;
             SetSyncTarget(SYNC_RACE_EXIT);
@@ -463,7 +463,7 @@ int clGameSingle::Update() {
     }
 
     g_itemRouletteCounter = rand() % 100;
-    if (g_currentSceneState == SYNC_RACE_EXIT) {
+    if (g_syncTarget == SYNC_RACE_EXIT) {
         if (RaceVoice_IsSilent()) {
             if (--g_sceneTransitionTimer <= 0) {
                 g_pathManager->RefreshFinishPositions();
@@ -477,7 +477,7 @@ int clGameSingle::Update() {
             g_sceneTransitionTimer = 180;
         }
     }
-    if (g_currentSceneState != SYNC_RACE_EXIT && g_sceneTransitionTimer > 0) {
+    if (g_syncTarget != SYNC_RACE_EXIT && g_sceneTransitionTimer > 0) {
         if (--g_sceneTransitionTimer <= 0) {
             g_sceneTransitionTimer = 180;
             SetSyncTarget(SYNC_RACE_EXIT);
@@ -525,7 +525,7 @@ int clGameSingle::Update() {
     }
     g_carObjects[0]->ApplyInput(steer, accel, brake, started);
     g_carObjects[0]->FrameUpdate(held);
-    g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, accel);
+    g_itemSelects[0]->Update(g_carObjects[0], 0, held, 1, accel);
     if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= COINS_VIEW_UNLOCK) {
         g_carObjects[0]->ToggleFirstPersonView();
     }
@@ -545,14 +545,14 @@ int clGameSingle::Update() {
             RaceVoice_TickOvertakeTimer(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
-                stats->TickWrongWay(GetDisplayBufferIndex(), 1);
+                stats->TickWrongWay(GetMyCabinetIndex(), 1);
             }
         } else {
             jyugemuReverse->SetReversing(0);
             RaceVoice_ResetOvertakeCountdown(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
-                stats->TickWrongWay(GetDisplayBufferIndex(), 0);
+                stats->TickWrongWay(GetMyCabinetIndex(), 0);
             }
         }
     }
@@ -571,7 +571,7 @@ int clGameSingle::Update() {
     ItemObjectManager_Update();
     DrawEffectPool_Update(g_raceCamEye, g_raceCamInterest);
 
-    if (g_currentSceneState != SYNC_RACE_EXIT && g_raceTimerOn == 1 && IsRaceStarted() == 1 &&
+    if (g_syncTarget != SYNC_RACE_EXIT && g_raceTimerOn == 1 && IsRaceStarted() == 1 &&
         g_raceTimeRemaining > 0.0f) {
         g_raceTimeRemaining -= 1.0f / 60.0f;
         CheckTimeUp();

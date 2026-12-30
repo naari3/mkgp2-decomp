@@ -289,10 +289,10 @@ clCGameDN::clCGameDN() {
     pastGoal = 0;
     RaceGame_InitManagers();
     ChallengeGame_CreateCourse(env, lights, shadow);
-    g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
+    g_kartStartSlot = GetKartStartSlot(GetMyCabinetIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car =
-        new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(),
+        new clCarObject(GetMyCabinetIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(),
                         GetCcClass(), 0, 1, 7, 0, 0);
     car->SetPosition(&pos);
     ChallengeGame_MakeLocalKart(car);

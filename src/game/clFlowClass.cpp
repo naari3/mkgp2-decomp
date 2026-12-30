@@ -345,7 +345,7 @@ int clFlowClass::Update() {
             }
         }
         AdvanceSprite(extra);
-        if (g_currentSceneState == FLOW_CLASS + 1) {
+        if (g_syncTarget == FLOW_CLASS + 1) {
             SetSyncTarget(FLOW_CLASS + 1);
             if (IsSyncReached()) {
                 g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.cc;

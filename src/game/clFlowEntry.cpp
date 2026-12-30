@@ -39,7 +39,7 @@ clFlowEntry::clFlowEntry() {
     cardMode = 0;
     cardDone = 0;
     choice = 0;
-    timeLeft = PcbSyncTable_GetMyValue();
+    timeLeft = PcbSyncTable_GetMyTimeLeft();
     peers = CountPeersWithRole(1);
     sprite = new Sprite(SPR_TAB_VSWAIT_STD, 1, 0.0f, 0.0f);
     fade = new Sprite(SPR_ANI_NAMCAMSHOT_COUNT, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -87,7 +87,7 @@ int clFlowEntry::Update() {
         if (sprite) sprite->SetAnimParam(kPeerDigitAnims[this->peers], kPeerDigitAnims[peers]);
         this->peers = peers;
     }
-    timeLeft = PcbSyncTable_GetMyValue();
+    timeLeft = PcbSyncTable_GetMyTimeLeft();
     FlowTimer_Set(timeLeft);
     float timeLeft = this->timeLeft;
     if (timeLeft < 6.0f && fade) fade->SetAnimTime(6.0f - timeLeft);
@@ -163,7 +163,7 @@ int clFlowEntry::Poll() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     if (PcbSync_CountJoinedPcbsAdvancedKarts() <= CountPeersWithRole(1)) {
         done = 1;
-    } else if (PcbSyncTable_GetMyValue() <= 0.0f) {
+    } else if (PcbSyncTable_GetMyTimeLeft() <= 0.0f) {
         done = 1;
     } else if (cardMode && !cardDone) {
         if (choice->Choice() == 1) {

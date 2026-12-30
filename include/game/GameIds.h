@@ -140,7 +140,7 @@ enum FlowStep {
     FLOW_ENTRY_BT = 49
 };
 
-/* The sync targets of a race scene (SetSyncTarget / g_currentSceneState),
+/* The sync targets of a race scene (SetSyncTarget / g_syncTarget),
  * after the flow's own steps: the race scene was entered (VS: the peers
  * then apply the course choice), the course is loaded and the peers wait
  * for each other ("RACE WAIT"), the race runs (VS: seeded and counted in

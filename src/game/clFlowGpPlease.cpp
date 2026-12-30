@@ -140,7 +140,7 @@ int clFlowGpPlease::Poll() {
         g_lakituStartAnimDone = 0;
         g_autoAccelerate = 0;
         character = g_characterId;
-        RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
+        RaceSlot_InitSlot(slot, GetMyCabinetIndex(), character, 1, 0);
         g_itemChoiceMode = 1;
         RaceSlot_SetItemSlotByte(slot, 0, g_roundItemChoices[0]);
         RaceSlot_SetItemSlotByte(slot, 1, g_roundItemChoices[1]);

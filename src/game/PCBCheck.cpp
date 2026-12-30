@@ -405,7 +405,7 @@ unsigned char PcbSync_AlwaysZero_Stub(void)
 
 bool IsSyncReached(void)
 {
-    return (signed char)g_pcbHostSnapshots[0].scene == g_currentSceneState;
+    return (signed char)g_pcbHostSnapshots[0].scene == g_syncTarget;
 }
 
 /* Without a role: 1 unless some cabinet without a role is in a scene
@@ -567,7 +567,7 @@ static void ApplyRole(unsigned char role)
 unsigned char PCBComm_ConfirmHostLobby(void)
 {
     unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
-    if (g_currentSceneState != FLOW_ENTRY + 1) return 0;
+    if (g_syncTarget != FLOW_ENTRY + 1) return 0;
     if (role == PCBROLE_ENTRY) return 0;
     if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != FLOW_ENTRY + 1) return 0;
     ApplyRole(role);
@@ -579,7 +579,7 @@ unsigned char PCBComm_ConfirmHostLobby(void)
 unsigned char PCBComm_ConfirmHostBattle(void)
 {
     unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
-    if (g_currentSceneState != FLOW_ENTRY_BT + 1) return 0;
+    if (g_syncTarget != FLOW_ENTRY_BT + 1) return 0;
     if (role == PCBROLE_ENTRY_BT) return 0;
     if (g_pcbSyncReady == 0 && g_pcbSyncTable.scenes[g_myPcbId - 1] != FLOW_ENTRY_BT + 1) return 0;
     ApplyRole(role);
@@ -591,7 +591,9 @@ bool PcbSyncTable_MyFlagIsSet(void)
     return g_pcbSyncTable.roles[g_myPcbId - 1] != PCBROLE_NONE;
 }
 
-float PcbSyncTable_GetMyValue(void)
+/* This cabinet's entry of the sync table's timers: the seconds left that
+ * clFlowEntry and clFlowFigureBT count down. */
+float PcbSyncTable_GetMyTimeLeft(void)
 {
     return g_pcbSyncTable.timers[g_myPcbId - 1];
 }
@@ -1028,7 +1030,7 @@ int PCBComm_UpdateSyncPhase5(void)
 static void PCBComm_PeersReady(int role, unsigned char *ready)
 {
     if (role != PCBROLE_NONE) {
-        unsigned int scene = g_currentSceneState;
+        unsigned int scene = g_syncTarget;
         PcbLinkSlot *peer = g_pcbLinkSlots;
         for (int i = 0; i < LINK_PCBS; ++i, ++peer)
             if (peer->hdr.bytes.head.role == role &&
@@ -1095,7 +1097,7 @@ int PCBComm_ComputeSyncState(void)
     }
     unsigned char ready = 1;
     PCBComm_PeersReady(g_localPcbRole, &ready);
-    if (ready == 1) out->scene = g_currentSceneState;
+    if (ready == 1) out->scene = g_syncTarget;
 
     if ((int)out->scene == FLOW_CLASS + 1) {
         int classVotes[3];
@@ -1173,7 +1175,7 @@ int PCBComm_SendToAllPeers(void)
 {
     if (g_pcbCommEnabled == 0) return 0;
     PCBComm_BuildBroadcastSlot();
-    int scene = g_currentSceneState;
+    int scene = g_syncTarget;
     for (int i = 0; i < LINK_PCBS; i++) {
         PcbLinkSlot *peer = &g_pcbLinkSlots[i];
         if (peer->primary == 0) continue;
@@ -1412,7 +1414,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.head.flag2 = g_pcbSendHeadFlag2;
     slot->hdr.bytes.state.active = 1;
     slot->hdr.bytes.state.flag5 = g_battleLoadDone;
-    PCB_HDR_SET_SCENE(slot->hdr, g_currentSceneState);
+    PCB_HDR_SET_SCENE(slot->hdr, g_syncTarget);
     slot->hdr.bytes.state.raceEnded = g_raceEnded;
     slot->hdr.bytes.state.entryPressed = g_pcbEntryPressed;
     slot->hdr.bytes.state.creditChanged = g_pcbCreditChanged;
@@ -1424,7 +1426,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.status.flag2 = g_pcbSendStatusFlag2;
     slot->hdr.bytes.status.inEntry = g_pcbWaitingInEntry;
     slot->hdr.bytes.status.vsBonus = g_backupData.options.vsBonus;
-    slot->info.display.screen = GetDisplayBufferIndex();
+    slot->info.display.screen = GetMyCabinetIndex();
     slot->info.display.character = (unsigned char)g_characterId;
     slot->info.course.track = g_courseSelection;
     slot->info.course.reverse = (unsigned char)g_reverseRoundFlag;

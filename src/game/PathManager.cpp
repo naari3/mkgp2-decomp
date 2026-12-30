@@ -226,7 +226,7 @@ int PathManager::UpdateAll()
         for (count = 0; count < PATH_KARTS; count++) {
             own = &entries[count];
             if (own->kart) {
-                if (own->kart->GetSlot() == GetDisplayBufferIndex()) break;
+                if (own->kart->GetSlot() == GetMyCabinetIndex()) break;
             }
         }
     } else own = &entries[0];

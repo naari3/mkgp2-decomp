@@ -396,7 +396,7 @@ void VSMode_Init(void* self_)
 clGameBattle::~clGameBattle() {
     VoiceSystem_Shutdown();
     g_battleLoadDone = 0;
-    if (g_currentSceneState != SYNC_RACE_ENTER) {
+    if (g_syncTarget != SYNC_RACE_ENTER) {
         SAFE_DELETE(g_raceSound);
         Frame_SetHook(0, 0);
         SAFE_DELETE(finalObject);
@@ -566,7 +566,7 @@ int clGameBattle::Update()
     long long now;
     clRankLog *stats;
 
-    if (g_currentSceneState == SYNC_RACE_ENTER) {
+    if (g_syncTarget == SYNC_RACE_ENTER) {
         if (IsSyncReached()) {
             SyncSlot_ApplyCourseChoice();
             VSMode_Init(this);
@@ -575,7 +575,7 @@ int clGameBattle::Update()
         }
         return FLOWJUMP_STAY;
     }
-    if (g_currentSceneState == SYNC_RACE_WAIT) {
+    if (g_syncTarget == SYNC_RACE_WAIT) {
         if (IsSyncReached()) {
             VsSeedRandom();
             PcbSlot_ResetScratchAreas();
@@ -674,7 +674,7 @@ int clGameBattle::Update()
         finalObject = 0;
     }
 
-    if (g_currentSceneState == SYNC_RACE_EXIT) {
+    if (g_syncTarget == SYNC_RACE_EXIT) {
         if (IsSyncReached()) {
             DebugPrintf("---RANKING -------------------------------------\n");
             stats = teSingleton<clRankLog>::GetInstance();
@@ -845,9 +845,9 @@ int clGameBattle::Update()
         }
         g_carObjects[i]->FrameUpdate(h);
         if (i == g_vsMyPcb) {
-            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 1, pedal);
+            g_itemSelects[i]->Update(g_carObjects[i], 0, h, 1, pedal);
         } else {
-            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 0, pedal);
+            g_itemSelects[i]->Update(g_carObjects[i], 0, h, 0, pedal);
         }
         if (g_isCommHost == 1) {
             slot->rouletteResult = g_itemSelects[i]->result;
@@ -879,13 +879,13 @@ int clGameBattle::Update()
             reverseFlag->SetReversing(1);
             stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
-                stats->TickWrongWay(GetDisplayBufferIndex(), 1);
+                stats->TickWrongWay(GetMyCabinetIndex(), 1);
             }
         } else {
             reverseFlag->SetReversing(0);
             stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
-                stats->TickWrongWay(GetDisplayBufferIndex(), 0);
+                stats->TickWrongWay(GetMyCabinetIndex(), 0);
             }
         }
         if (g_isCommHost == 1) {
@@ -1017,7 +1017,7 @@ unsigned char g_vsIdleAutoSteer[CAR_SLOTS];
  * scene is running, and draws the other karts before the local one. */
 void clGameBattle::Draw()
 {
-    if (g_currentSceneState >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
+    if (g_syncTarget >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
         if (scene->Ready() == 1) {
             Scene_BeginDraw(scene);
             if (g_cupId == CUP_TEST) {

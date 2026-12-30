@@ -43,10 +43,10 @@ void DisplayBuffers_Reset(void) {
     }
 }
 
-/* Out of range [0, 3]: the current display buffer. */
+/* Out of range [0, 3]: this cabinet's own (GetMyCabinetIndex). */
 TEXPalette *DisplayBuffer_GetByIndex(int idx) {
     if (idx < 0 || idx > 3) {
-        idx = GetDisplayBufferIndex();
+        idx = GetMyCabinetIndex();
     }
     return &g_displayBufferEntries[idx];
 }

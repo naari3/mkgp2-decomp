@@ -527,7 +527,7 @@ void clMrrDisp2::SetPath(PathManager *path) {
                 continue;
             }
             int slot = kart->slot;
-            if (slot == GetDisplayBufferIndex()) {
+            if (slot == GetMyCabinetIndex()) {
                 continue;
             }
             karts[i] = kart;

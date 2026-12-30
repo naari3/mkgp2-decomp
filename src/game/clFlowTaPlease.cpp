@@ -131,7 +131,7 @@ clFlowTaPlease::~clFlowTaPlease() {
 
 /* The player's kart slot for the time trial. */
 static void InitPlayerSlot(int seed, int character) {
-    RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
+    RaceSlot_InitSlot(seed, GetMyCabinetIndex(), character, 1, 0);
 }
 
 /* Sets up the time trial race: the timer on, the player's kart slot, and the

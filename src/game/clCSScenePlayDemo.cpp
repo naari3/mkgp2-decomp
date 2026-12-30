@@ -378,7 +378,7 @@ unsigned char DemoRace::Tick() {
     }
     g_carObjects[0]->ApplyInput(steer, pedal, brake, IsRaceStarted());
     g_carObjects[0]->FrameUpdate(0);
-    g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
+    g_itemSelects[0]->Update(g_carObjects[0], 0, buttons, 0, brake);
     ai->Update();
     if (IsRaceStarted() == 1) {
         Waypoint *start = paths->LookupCheckpointOffset(0, 0);

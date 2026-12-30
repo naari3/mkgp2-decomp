@@ -406,7 +406,7 @@ clCGameYI::clCGameYI() {
     ChallengeGame_CreateCourse(env, lights, shadow);
     float x, z;
     GetStartPosition(0, &x, 0, &z);
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 6, 0, 0);
+    car = new clCarObject(GetMyCabinetIndex(), GetChara(), x, z, GetCourseStartYaw(), 0, 0, 1, 6, 0, 0);
     car->losesCoins = 0;
     car->coinBonusEnabled = 0;
     ChallengeGame_MakeLocalKart(car);

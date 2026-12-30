@@ -46,7 +46,7 @@ struct SlotIcon {
     unsigned char isMe;
     unsigned char locked;
     SlotIcon(int s) : anim(0), state(1), slot(s), isMe(0), locked(0) {
-        if (s == GetDisplayBufferIndex()) {
+        if (s == GetMyCabinetIndex()) {
             isMe = 1;
         }
         anim = new SpriteAnimHandle(SPR_ANI_VSID_PLATE_STANDBY);

@@ -29,7 +29,7 @@ int PCBComm_ResendDisplayContext(void);
 struct PcbLinkSlot *PcbSlot_GetByIndex(int index);
 int PcbSlot_GetSceneByIndex(int index);
 void PcbSlot_ResetScratchAreas(void);
-float PcbSyncTable_GetMyValue(void);
+float PcbSyncTable_GetMyTimeLeft(void);
 struct PcbSyncTable *PcbSyncTable_Ptr(void);
 int PcbSync_AnyPeerConfirmed(void);
 int PcbSync_CountJoinedPcbsAdvancedKarts(void);

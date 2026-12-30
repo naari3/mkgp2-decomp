@@ -40,7 +40,7 @@ typedef char CardBackup_size_check[sizeof(CardBackup) == 0x210 ? 1 : -1];
  * g_backupShadowCopy = g_backupData copies each group as one block. */
 struct BackupGameOptions {
     /* 0x020 */ signed char region; /* enum Region; REGION_ENG skips play time and card cups */
-    /* 0x021 */ signed char cabinet; /* PCB ID 1..4 (GetDisplayBufferIndex is cabinet - 1) */
+    /* 0x021 */ signed char cabinet; /* PCB ID 1..4 (GetMyCabinetIndex is cabinet - 1) */
     /* 0x022 */ signed char steeringPower; /* STEERING POWER 0..2 (StrPcb::SetIntensityMode) */
     /* 0x023 */ unsigned char cardRwAvailable; /* PCB flag bit 4: the CARD R/W option can be set */
     /* 0x024 */ unsigned char cardRw; /* CARD R/W on */

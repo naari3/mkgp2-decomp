@@ -40,7 +40,7 @@ struct ItemSelect {
     void GiveItem(struct clCarObject *car, int item);
     void RollSlot();
     void DrawHud();
-    void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value);
+    void Update(struct clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value);
     void TickBlink();
     void StopSpin(unsigned int buttons);
     void PutGivenItem(int item);

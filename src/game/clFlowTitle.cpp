@@ -72,7 +72,7 @@ int clFlowTitle::PollEntry() {
         return next;
     }
     unsigned char ready = 0;
-    if (PcbSync_AnyJoinedInEntry() && PcbSyncTable_GetMyValue() > 1.5f) {
+    if (PcbSync_AnyJoinedInEntry() && PcbSyncTable_GetMyTimeLeft() > 1.5f) {
         ready = 1;
     }
     clInputInterface *player = GetInputManager()->GetPlayer(0);

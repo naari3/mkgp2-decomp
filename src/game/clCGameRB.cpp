@@ -695,7 +695,7 @@ clCGameRB::clCGameRB() {
     RaceGame_StartWithCamera(&shadow);
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(),
+    car = new clCarObject(GetMyCabinetIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(),
                           0, 1, -1, 0, 0);
     car->SetPosition(&pos);
     car->GetDriver()->EnableEffects();

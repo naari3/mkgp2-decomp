@@ -311,7 +311,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     labelPos[3][1] = pos.y;
     back->SetAnimParam(RES_VS_INFO_PANEL, PlateFrameRes(screen, 0));
     front->SetAnimParam(RES_VS_INFO_BAR_1, PlateFrameRes(screen, 1));
-    if (screen == GetDisplayBufferIndex()) {
+    if (screen == GetMyCabinetIndex()) {
         front->SetAnimParam(RES_VS_INFO_YOU_1, (short)(screen + RES_VS_INFO_YOU_1));
     } else {
         front->SetAnimParam(RES_VS_INFO_YOU_1, RES_BLANK);

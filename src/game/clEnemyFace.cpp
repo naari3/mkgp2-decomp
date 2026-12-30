@@ -48,7 +48,7 @@ clEnemyFace::clEnemyFace(PathManager *path, int p) : state(STATE_RUNNING), prio(
         karts[i] = 0;
         if (e && e->node != -1) {
             int slot = e->kart->slot;
-            if (slot != GetDisplayBufferIndex() && slot != 6) {
+            if (slot != GetMyCabinetIndex() && slot != 6) {
                 karts[i] = e->kart;
                 faces[i] = new clEFace3D(e->kart, prio);
                 names[i] = new clEName3D(e->kart, prio);

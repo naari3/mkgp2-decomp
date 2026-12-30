@@ -133,7 +133,7 @@ clCrsDisp::~clCrsDisp() {
 
 clCrsDisp *clCrsDisp_Create(int unused, int layer) { return new clCrsDisp(unused, layer); }
 
-static bool IsDisplayPlayer(int playerId) { return playerId == GetDisplayBufferIndex(); }
+static bool IsDisplayPlayer(int playerId) { return playerId == GetMyCabinetIndex(); }
 
 /* Collects the karts the course map shows (up to 8, playable characters
  * only) and remembers the one on this screen. */
@@ -228,7 +228,7 @@ void clCrsDisp::UpdateMarkers() {
         int showAll;
         int playerId;
     } marker;
-    int me = GetDisplayBufferIndex();
+    int me = GetMyCabinetIndex();
     marker.mySegment = self->lapSegment;
     if (g_cupId == CUP_YI) {
         marker.showAll = 1;

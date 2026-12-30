@@ -36,7 +36,7 @@
 
 /* The demo's kart: a KartDriver built at the display buffer in use. */
 struct DemoDriver : KartDriver {
-    DemoDriver(int character, Mtx matrix) : KartDriver(GetDisplayBufferIndex(), character, matrix, 0, 0, 0) {}
+    DemoDriver(int character, Mtx matrix) : KartDriver(GetMyCabinetIndex(), character, matrix, 0, 0, 0) {}
 };
 
 class clDrawManager;
