@@ -52,6 +52,7 @@ struct Coin {
     void Rise();
     void WaitRespawn();
     void WaitDrop();
+    void CountForOwner();
 };
 
 #endif /* GAME_TYPES_COIN_H */

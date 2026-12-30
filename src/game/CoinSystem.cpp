@@ -262,6 +262,32 @@ inline void Coin::Rise() {
     }
 }
 
+/* The collected coin counts for its kart (a Mario coin also for the round
+ * result of a local player, and a pending challenge bonus turns it into
+ * one), with the coin sound for a local player. */
+inline void Coin::CountForOwner() {
+    if (mode == COIN_KIND_MARIO) {
+        g_coinsCollectedBySlot[owner->slot]++;
+        if (owner->localPlayer == 1 && !g_raceEnded) {
+            RoundResult_GetInstance()->coins++;
+        }
+    }
+    count = owner->coins;
+    owner->coins++;
+    VoiceSystem_CountCoinStreak();
+    if (g_coinChallengeBonusPending[0] == 1) {
+        g_coinChallengeBonusPending[0] = 0;
+        mode = COIN_KIND_MARIO;
+    }
+    if (owner->localPlayer == 1) {
+        if (mode == COIN_KIND_MARIO) {
+            SoundMgr_Restart(SE_MARIO_COIN);
+        } else {
+            SoundMgr_Restart(SE_COIN);
+        }
+    }
+}
+
 /* One frame of the course coins. Each race kart with fewer than 99 coins
  * picks up the idle coins within 24 units (240 with the magnet, which makes
  * them home in); then every coin takes its state's step: the respawn wait,
@@ -346,26 +372,7 @@ void CoinSystem_UpdateAll() {
             break;
         case COIN_COLLECT:
             if (c->timer == 0.0f) {
-                if (c->mode == COIN_KIND_MARIO) {
-                    g_coinsCollectedBySlot[c->owner->slot]++;
-                    if (c->owner->localPlayer == 1 && !g_raceEnded) {
-                        RoundResult_GetInstance()->coins++;
-                    }
-                }
-                c->count = c->owner->coins;
-                c->owner->coins++;
-                VoiceSystem_CountCoinStreak();
-                if (g_coinChallengeBonusPending[0] == 1) {
-                    g_coinChallengeBonusPending[0] = 0;
-                    c->mode = COIN_KIND_MARIO;
-                }
-                if (c->owner->localPlayer == 1) {
-                    if (c->mode == COIN_KIND_MARIO) {
-                        SoundMgr_Restart(SE_MARIO_COIN);
-                    } else {
-                        SoundMgr_Restart(SE_COIN);
-                    }
-                }
+                c->CountForOwner();
             }
             b = c->timer / 20.0f;
             c->cur.x = c->owner->GetKartRootMtx()[0][3];
