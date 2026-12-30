@@ -473,6 +473,78 @@ inline void clFlowCup::StartSelection() {
     SetRumbleOutput(0, 1);
 }
 
+/* The line behind the cups of this page. */
+inline void clFlowCup::CreatePageBack() {
+    if (mode == PAGE_SECOND) {
+        pageBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    } else {
+        pageBack = new Sprite(SPR_TAB_CUPSEL_O_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    }
+}
+
+/* The new page is in place: back to the choice, on the cup next to the turn. */
+inline void clFlowCup::FinishPageTurn() {
+    cupSlideX = 0.0f;
+    frameSlideX = 0.0f;
+    state = STATE_SELECT;
+    timer = 0;
+    if (mode == PAGE_FIRST) {
+        cursor = 7;
+        pageBack->SetupAnim(SPR_TAB_CUPSEL_O_LINE, 1, 0);
+        pageTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
+        pageCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
+        pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
+        pageCaption->Preload();
+    } else {
+        cursor = 0;
+        SetSecondPage(pageBack, pageTitle, pageCaption);
+    }
+}
+
+/* Places the cups of the old page and, one screen beside them, the new page. */
+inline void clFlowCup::PlaceIcons() {
+    float base = 640.0f + cupSlideX;
+    if (mode == PAGE_FIRST) {
+        base = -640.0f + cupSlideX;
+    }
+    for (int i = 0; i < 8; i++) {
+        slots[i].sprite->SetX(cupSlideX + g_cupIconIds[i].x);
+        icons[i]->SetX(base + g_cupIconIds[i].x);
+    }
+    {
+        float x = 322.0f + base;
+
+        switchBack->SetX(x);
+        switchTitle->SetX(x);
+    }
+}
+
+/* The new caption comes in during the second half. */
+inline void clFlowCup::SlideCaption() {
+    if (timer >= 10) {
+        switchCaption->SetX(640.0f * ((float)(timer - 10) / 10.0f) + (-666.0f));
+    } else {
+        switchCaption->SetX(-666.0f);
+    }
+}
+
+/* The page turns in 20 frames. */
+inline void clFlowCup::TickPageTurn() {
+    if (mode == PAGE_SECOND) {
+        cupSlideX = -640.0f * ((float)timer / 20.0f);
+    } else {
+        cupSlideX = 640.0f * ((float)timer / 20.0f);
+    }
+    if (timer <= 10) {
+        frameSlideX = -640.0f * ((float)timer / 10.0f);
+    }
+    if (timer >= 20) {
+        FinishPageTurn();
+    }
+    PlaceIcons();
+    SlideCaption();
+}
+
 /* One frame of the cup select: STATE_OPEN brings the eight cup tiles in one
  * after another and at frame 60 starts the timer, arrows and lamp;
  * STATE_SELECT moves the choice with the wheel (the eighth cup only once it
@@ -523,11 +595,7 @@ int clFlowCup::Update() {
             }
         }
         if (timer == 40) {
-            if (mode == PAGE_SECOND) {
-                pageBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            } else {
-                pageBack = new Sprite(SPR_TAB_CUPSEL_O_LINE, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-            }
+            CreatePageBack();
             showPageBack = 1;
         }
         if (timer == 60) {
@@ -592,50 +660,7 @@ int clFlowCup::Update() {
         }
         break;
     case STATE_PAGE_TURN: {
-        if (mode == PAGE_SECOND) {
-            cupSlideX = -640.0f * ((float)timer / 20.0f);
-        } else {
-            cupSlideX = 640.0f * ((float)timer / 20.0f);
-        }
-        if (timer <= 10) {
-            frameSlideX = -640.0f * ((float)timer / 10.0f);
-        }
-        if (timer >= 20) {
-            cupSlideX = 0.0f;
-            frameSlideX = 0.0f;
-            state = STATE_SELECT;
-            timer = 0;
-            if (mode == PAGE_FIRST) {
-                cursor = 7;
-                pageBack->SetupAnim(SPR_TAB_CUPSEL_O_LINE, 1, 0);
-                pageTitle->SetupAnim(SPR_TAB_CUPSEL_OBG, 1, 0);
-                pageCaption->SetupAnim(SPR_TAB_TITLE_FONT_LOOP, 0, 0);
-                pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
-                pageCaption->Preload();
-            } else {
-                cursor = 0;
-                SetSecondPage(pageBack, pageTitle, pageCaption);
-            }
-        }
-        float base = 640.0f + cupSlideX;
-        if (mode == PAGE_FIRST) {
-            base = -640.0f + cupSlideX;
-        }
-        for (int i = 0; i < 8; i++) {
-            slots[i].sprite->SetX(cupSlideX + g_cupIconIds[i].x);
-            icons[i]->SetX(base + g_cupIconIds[i].x);
-        }
-        {
-            float x = 322.0f + base;
-
-            switchBack->SetX(x);
-            switchTitle->SetX(x);
-        }
-        if (timer >= 10) {
-            switchCaption->SetX(640.0f * ((float)(timer - 10) / 10.0f) + (-666.0f));
-        } else {
-            switchCaption->SetX(-666.0f);
-        }
+        TickPageTurn();
         break;
     }
     }

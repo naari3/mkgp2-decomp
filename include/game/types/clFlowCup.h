@@ -91,6 +91,11 @@ public:
     void ResetState();
     void CreateRoundMarks();
     void CreatePage();
+    void TickPageTurn();
+    void CreatePageBack();
+    void FinishPageTurn();
+    void PlaceIcons();
+    void SlideCaption();
     void StartSelection();
     void MoveCursor();
     void CheckDecide();

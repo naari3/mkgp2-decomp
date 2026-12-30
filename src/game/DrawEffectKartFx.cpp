@@ -2234,6 +2234,46 @@ static inline void Shield_StartHold(DrawEffect *self, int active) {
     ++self->step;
 }
 
+/* Frees the parts with the shield. */
+static inline void Shield_FreeParts(DrawEffect *self) {
+    self->work.children[SHIELD_ARROW]->Free();
+    self->work.children[SHIELD_GLOW]->Free();
+    self->work.children[SHIELD_REFLECT_ARROW]->Free();
+    self->work.children[SHIELD_WAVE]->Free();
+    self->work.children[SHIELD_ARROW] = 0;
+    self->work.children[SHIELD_GLOW] = 0;
+    self->work.children[SHIELD_REFLECT_ARROW] = 0;
+    self->work.children[SHIELD_WAVE] = 0;
+}
+
+/* The reflecting shield's pattern runs with the kart's speed. */
+static inline void Shield_Scroll(DrawEffect *self, KartFxState *owner) {
+    float scroll = Vec3_Magnitude(&owner->travel) / 100.0f;
+    KeepAtMost(scroll, 1.0f / 30.0f);
+    KeepAtLeast(scroll, 0.001f);
+    self->slot.SetUVScroll(scroll, 0.0f);
+}
+
+/* The size goes by the character and the size of the kart. */
+static inline void Shield_Resize(DrawEffect *self) {
+    int character = KartFx_GetCharacter(self->work.driver);
+    float factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
+    float scale = 1.3f * self->work.driver->GetFxSizeFactor();
+    scale = self->work.charge.scale * scale;
+    scale *= factor;
+    self->scale = scale;
+}
+
+/* The wave shows while the tires slip hard. */
+static inline void Shield_FadeWave(DrawEffect *self, KartFxState *owner, int active) {
+    if (active && 0.5f <= owner->tireStrength) {
+        Shield_FadeIn(self->work.children[SHIELD_WAVE], 0.1f);
+    } else {
+        self->work.children[SHIELD_WAVE]->slot.alpha -= 0.05f;
+        KeepAtLeast(self->work.children[SHIELD_WAVE]->slot.alpha, 0.0f);
+    }
+}
+
 /* The shield around the kart while ITEMFX_SHIELD is set (variant 0:
  * FXMODEL_SIELD_ARROW.._SIELD_WAVE) or the reflect shield while
  * ITEMFX_HANSYA_SHIELD is set (variant 1: FXMODEL_IT_G_01_REFLECT_SHIELD and
@@ -2306,12 +2346,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
             Shield_FadeOut(self->work.children[SHIELD_REFLECT_ARROW], 0.1f);
         }
         if (self->work.children[SHIELD_WAVE]) {
-            if (active && 0.5f <= owner->tireStrength) {
-                Shield_FadeIn(self->work.children[SHIELD_WAVE], 0.1f);
-            } else {
-                self->work.children[SHIELD_WAVE]->slot.alpha -= 0.05f;
-                KeepAtLeast(self->work.children[SHIELD_WAVE]->slot.alpha, 0.0f);
-            }
+            Shield_FadeWave(self, owner, active);
         }
         if (self->work.shield.opened && ending) {
             self->GoTo(SHIELD_BLOCKING);
@@ -2355,14 +2390,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
         break;
     }
     if (self->finished) {
-        self->work.children[SHIELD_ARROW]->Free();
-        self->work.children[SHIELD_GLOW]->Free();
-        self->work.children[SHIELD_REFLECT_ARROW]->Free();
-        self->work.children[SHIELD_WAVE]->Free();
-        self->work.children[SHIELD_ARROW] = 0;
-        self->work.children[SHIELD_GLOW] = 0;
-        self->work.children[SHIELD_REFLECT_ARROW] = 0;
-        self->work.children[SHIELD_WAVE] = 0;
+        Shield_FreeParts(self);
         if (self->work.shield.seChannel >= 0) self->work.shield.seChannel = -1;
         self->Free();
         return;
@@ -2375,17 +2403,9 @@ void KartFx_Shield_Update(DrawEffect *self) {
     Vec3_Subtract_DestFirst(&offset, &world, camera);
     Vec3_SetLength(&offset, &offset, -8.0f, self->scale);
     Vec3_Add_DestFirst(&self->pos, &world, &offset);
-    int character = KartFx_GetCharacter(self->work.driver);
-    float factor = character < 0 ? 1.0f : g_shieldCharacterScales[character];
-    float scale = 1.3f * self->work.driver->GetFxSizeFactor();
-    scale = self->work.charge.scale * scale;
-    scale *= factor;
-    self->scale = scale;
+    Shield_Resize(self);
     if (self->variant != SHIELDFX_PLAIN) {
-        float scroll = Vec3_Magnitude(&owner->travel) / 100.0f;
-        KeepAtMost(scroll, 1.0f / 30.0f);
-        KeepAtLeast(scroll, 0.001f);
-        self->slot.SetUVScroll(scroll, 0.0f);
+        Shield_Scroll(self, owner);
     }
     self->slot.SetPositionFromVec(self->pos);
     self->UpdateSlotRotScale();
