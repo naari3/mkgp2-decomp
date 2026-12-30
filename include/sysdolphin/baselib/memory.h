@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-void HSD_Free(void *p);
+void HSD_Free(void *ptr);
 void *HSD_MemAlloc(unsigned long size);
 
 #ifdef __cplusplus

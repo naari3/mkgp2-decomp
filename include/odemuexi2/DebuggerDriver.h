@@ -5,7 +5,7 @@
 
 typedef void (*MTRCallbackType)(int);
 
-void DBInitComm(u8** a, MTRCallbackType b);
+void DBInitComm(u8** inputFlagPtr, MTRCallbackType mtrCallback);
 
 void DBInitInterrupts(void);
 

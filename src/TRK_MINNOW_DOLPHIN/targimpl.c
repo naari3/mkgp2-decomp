@@ -544,9 +544,9 @@ void TRKTargetAddExceptionInfo(MessageBuffer* b)
  * @note Address: N/A
  * @note Size: 0x3C
  */
-inline DSError TRKTargetEnableTrace(BOOL val)
+inline DSError TRKTargetEnableTrace(BOOL enable)
 {
-	if (val) {
+	if (enable) {
 		gTRKCPUState.Extended1.MSR = (gTRKCPUState.Extended1.MSR | 0x400);
 	} else {
 		gTRKCPUState.Extended1.MSR = (gTRKCPUState.Extended1.MSR & ~0x400);
@@ -1005,9 +1005,9 @@ asm u32 __TRK_get_MSR(void)
  * @note Size: 0x8
  */
 #ifdef __MWERKS__ // clang-format off
-asm void __TRK_set_MSR(register u32 v)
+asm void __TRK_set_MSR(register u32 val)
 {
-	mtmsr v
+	mtmsr val
 	blr
 }
 #endif // clang-format on

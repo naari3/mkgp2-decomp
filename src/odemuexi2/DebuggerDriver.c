@@ -191,29 +191,29 @@ static BOOL DBGReadStatus(u32* status) {
 }
 #pragma dont_inline reset
 
-static void MWCallback(u32 a, OSContext* b) {
+static void MWCallback(u32 interrupt, OSContext* context) {
     EXIInputFlag = TRUE;
     if (MTRCallback) {
         MTRCallback(0);
     }
 }
 
-static void DBGHandler(s16 a, OSContext* b) {
+static void DBGHandler(s16 interrupt, OSContext* context) {
     *__PIRegs = 0x1000;
     if (DBGCallback) {
-        DBGCallback(a, b);
+        DBGCallback(interrupt, context);
     }
 }
 
-void DBInitComm(u8** a, MTRCallbackType b) {
+void DBInitComm(u8** inputFlagPtr, MTRCallbackType mtrCallback) {
     BOOL interrupts = OSDisableInterrupts();
     {
         pEXIInputFlag = (u8*)EXIInputFlag;
         pEXIInputFlag = &EXIInputFlag;
 
-        *a = pEXIInputFlag;
+        *inputFlagPtr = pEXIInputFlag;
 
-        MTRCallback = b;
+        MTRCallback = mtrCallback;
 
         DBGEXIInit();
     }

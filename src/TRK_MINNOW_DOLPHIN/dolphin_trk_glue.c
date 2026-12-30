@@ -12,7 +12,7 @@ DBCommTable gDBCommTable = { nullptr, nullptr, nullptr, nullptr, nullptr, nullpt
  * @note Address: 0x800C0984
  * @note Size: 0x38
  */
-void TRKEXICallBack(s16 r3, OSContext* ctx)
+void TRKEXICallBack(s16 interrupt, OSContext* ctx)
 {
 	OSEnableScheduler();
 	TRKLoadContext(ctx, 0x500);

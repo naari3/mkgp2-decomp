@@ -42,18 +42,18 @@ void EnableMetroTRKInterrupts(void)
  * @note Address: 0x800C0394
  * @note Size: 0x58
  */
-u32 TRKTargetTranslate(u32 val)
+u32 TRKTargetTranslate(u32 addr)
 {
-	if (val >= lc_base && val < lc_base + 0x4000) {
+	if (addr >= lc_base && addr < lc_base + 0x4000) {
 		if (((u32*)(&gTRKCPUState.Extended1))[36] & 3)
-			return val;
+			return addr;
 	}
 
-	if (val >= 0x7E000000 && val <= 0x80000000) {
-		return val;
+	if (addr >= 0x7E000000 && addr <= 0x80000000) {
+		return addr;
 	}
 
-	return (val & 0x3FFFFFFF) | 0x80000000;
+	return (addr & 0x3FFFFFFF) | 0x80000000;
 }
 
 /**

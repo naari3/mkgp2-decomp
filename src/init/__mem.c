@@ -1,20 +1,20 @@
 typedef unsigned char u8;
 typedef unsigned long u32;
 
-__declspec(section ".init") void __fill_mem(void *dst, int c, unsigned long n);
+__declspec(section ".init") void __fill_mem(void *dst, int val, unsigned long n);
 
 __declspec(section ".init") void *memset(void *dst, int c, unsigned long n) {
     __fill_mem(dst, c, n);
     return dst;
 }
 
-__declspec(section ".init") void __fill_mem(void *dst, int c, unsigned long n) {
+__declspec(section ".init") void __fill_mem(void *dst, int val, unsigned long n) {
     u8 *cdest;
     u32 *idest;
     u32 i;
     u32 cval;
 
-    cval = (u8)c;
+    cval = (u8)val;
     cdest = (u8 *)dst - 1;
 
     if (n >= 32) {

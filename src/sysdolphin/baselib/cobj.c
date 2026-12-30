@@ -4,9 +4,9 @@
 #define fabs msl_inline_fabs
 #include <math.h>
 #undef fabs
-inline double fabs(double f)
+inline double fabs(double x)
 {
-    return __fabs(f);
+    return __fabs(x);
 }
 #include "cobj.h"
 

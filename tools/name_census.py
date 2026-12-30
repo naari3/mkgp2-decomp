@@ -14,11 +14,17 @@ Each hit gets a reason when it is not a name still to give:
 
   members:   unread    a comment on the line says nothing reads it, or that
                        what it holds is not known
+             sdk       a library member a public decompilation names the same
+                       (tools/sdk_names_checked.txt)
              lib       outside src/game and include/game, no such comment
              check     no such comment
-  arguments: lib       outside src/game and include/game (the SDK and the
-                       middleware keep the names of their own headers, where
-                       those are known)
+  arguments: sdk       a library argument named as the same function's in a
+                       public decompilation (dolsdk2004, melee), so the SDK's
+                       own name: tools/sdk_names_checked.txt, written by
+                       tools/sdk_names_compare.py. Not counted as a placeholder.
+             lib       outside src/game and include/game, no such decompilation
+                       to compare with (the Triforce libraries, most of THP,
+                       MusyX, parts of TRK)
              colour    r, g, b, a together; w, h; u, v (size and texture
                        coordinates, counted with the colours)
              matrix    m for a matrix
@@ -73,6 +79,18 @@ def _files(root):
     return [f for f in out if f.endswith(SRC_EXT) and '/autodata/' not in f and not f.startswith('include/MSL')]
 
 
+def _sdk_checked(root):
+    out = set()
+    try:
+        for ln in open(os.path.join(root, 'tools', 'sdk_names_checked.txt'), encoding='utf-8'):
+            if ln.strip() and not ln.startswith('#'):
+                path, fn, name = ln.split()[:3]
+                out.add((path, fn, name))
+    except OSError:
+        pass
+    return out
+
+
 def _param_reason(area, fn, plist, names, name):
     if area == 'libs':
         return 'lib'
@@ -111,6 +129,7 @@ def scan(root=ROOT):
     stems = {}
     for u, a in starts.items():
         stems.setdefault(os.path.splitext(os.path.basename(u))[0], a)
+    sdk = _sdk_checked(root)
     hits = []      # (kind, reason, area, file, line, text)
     for f in _files(root):
         try:
@@ -137,7 +156,10 @@ def scan(root=ROOT):
             for n in names:
                 if PLACE.match(n):
                     ln = lineof(pos)
-                    hits.append(('param_decl' if decl else 'param_def', _param_reason(area, m.group(1), plist, names, n),
+                    why = _param_reason(area, m.group(1), plist, names, n)
+                    if why == 'lib' and (f, m.group(1).split('::')[-1], n) in sdk:
+                        why = 'sdk'
+                    hits.append(('param_decl' if decl else 'param_def', why,
                                  area, f, ln, '%s(%s) %s' % (m.group(1), ' '.join(plist.split())[:100], n)))
         stack = []
         last = 0
@@ -176,6 +198,8 @@ def scan(root=ROOT):
                                 ln = lineof(i)
                                 near = ' '.join(lines[max(0, ln - 5):ln])
                                 why = 'unread' if UNREAD.search(near) else 'lib' if area == 'libs' else 'check'
+                                if why == 'lib' and (f, '-', nm) in sdk:
+                                    why = 'sdk'
                                 hits.append(('offset_member', why, area, f, ln, nm))
                 last = i + 1
     return hits
@@ -187,6 +211,7 @@ def numbers(root=ROOT):
     for kind in ('offset_member', 'param_def', 'param_decl'):
         hk = [h for h in hits if h[0] == kind]
         by = collections.Counter(h[1] for h in hk)
+        hk = [h for h in hk if h[1] != 'sdk']     # the SDK's own names are not placeholders
         areas = collections.Counter(h[2] for h in hk if h[1] == 'check')
         out[kind] = {'count': len(hk), 'reasons': dict(by), 'check_by_area': dict(areas)}
     return out

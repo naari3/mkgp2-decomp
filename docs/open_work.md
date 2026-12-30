@@ -301,8 +301,8 @@ tracked source, the SDK and middleware included. List one reason with
 | Units named by address | 0 | 0 | |
 | `unk_` / `field_` members | 14 | 0 | all 14 carry a comment (layout known, use not: KartTuningEntry 4, autodata 3, amsys 2, ...) |
 | Decompiler names (`param_1`, `var_r31`) | 0 | 0 | |
-| Members named by offset (`x10`, `flag18`, `word88`) | 46 | 0 | 30 in game code with a comment that nothing reads them or that what they hold is not known (clMnCardInfo's a1..f4 and x134, RankSlot's flag18..value24, the clCGame* `x24`/`x38`, ...); 16 in the SDK and middleware (`be1..be4` of vi are the SDK's names; THPDec `x40C..x41D`, musyx `value7`/`off1`, TRK `_0C`/`_1C`, triforce `word20..28` have no source to check against) |
-| Placeholder arguments (`a`, `b`, `v`, `arg`, `p1`) | 2,071 | 211 | 912 in the SDK and middleware (dolphin/mtx 156, sysdolphin 98, triforce 89, TRK 43, MSL 34, musyx 24, ...: the SDK's own names where known); 948 explained by a rule: colour / size / texture coordinates 222, a type's initial 233, setters 192, two equal things 144, constructors' members 50, matrices 38, callbacks 41, math helpers 28 |
+| Members named by offset (`x10`, `flag18`, `word88`) | 42 | 0 | 30 in game code with a comment that nothing reads them or that what they hold is not known (clMnCardInfo's a1..f4 and x134, RankSlot's flag18..value24, the clCGame* `x24`/`x38`, ...); 12 in the middleware with no public source to check against (THPDec `x40C..x41D`, musyx `value7`/`off1`, TRK `_0C`/`_1C`, triforce `word20..28`). `be1..be4` of vi are the SDK's own names (dolsdk2004 vi.c) and no longer counted |
+| Placeholder arguments (`a`, `b`, `v`, `arg`, `p1`) | 1,458 | 137 | 375 in the middleware with no public decompilation of the same functions to compare with (triforce 185, MSL 25, TRK 31, THP 23, musyx 45, sysdolphin 24, gx/gd 29); 946 explained by a rule: colour / size / texture coordinates 222, a type's initial 233, setters 192, two equal things 144, constructors' members 50, matrices 38, callbacks 40, math helpers 27. Not counted any more: 521 SDK arguments whose names are the SDK's own (`Mtx a, Mtx b, Mtx ab`, `Quaternion *p, *q, *r`), checked against public decompilations |
 
 The 211 left (149 in definitions, 62 in declarations): below 0x80140000
 72, 0x80140000-0x801D0000 48, 0x801D0000 and up 51, shared headers 40.
@@ -316,6 +316,34 @@ frames), clEnemyThink::Respond outputs, clFaceEffect modes, NokoNoko hit
 radius, the setters of alpha, angle and scale, and others; members
 `BackupData::w08` -> `invalid` (boot reinitialises a backup where it is not
 0), and comments on the unread `x4` / `x0` / `m_b0` / `x38` / `x134`.
+
+Second pass, 12-30 12:00Z: 74 more of the 211 named from what the
+function does (`Cull_SphereInFrustum(center, radius)`,
+`SpriteListHolder_Remove(which, item)`, `clTimDisp::PickDigitMode(seconds)`,
+the AIItemSlot setters, the SceneFog holders, the items' `Fall(speed,
+gravity)`, `LookupSin(angle)`, `TerrainTri::EdgeSide(edge)`, ...). The 137
+left are mostly two equal things the rule does not catch (`CollisionObject
+*a, *b`, the QuadFrame corners `a..d`), copies (`const G2DSprite &o`),
+arguments every caller passes 0 and nothing reads (`int arg`), and short
+helpers where the letter is plain from one line of body.
+
+SDK and middleware (12-30 12:30Z): `python3 tools/sdk_names_compare.py
+dolsdk2004=<clone> melee=<clone>` compares each library argument with the
+same function in the public decompilations doldecomp/dolsdk2004 and
+doldecomp/melee, by name only (no code is taken from them), and writes the
+ones that agree to `tools/sdk_names_checked.txt`; name_census.py counts
+those as `sdk`, not as placeholders. 521 agree. Where ours differed and
+the reference's name is the SDK's or the library's own, ours now follows
+it: GXInitTexObjWrapMode (`sm`, `tm`), DBInitComm (`inputFlagPtr`,
+`mtrCallback`), the odemuexi2 handlers (`interrupt`, `context`),
+TRKTargetTranslate (`addr`), TRKTargetEnableTrace (`enable`),
+__TRK_set_MSR (`val`), TRKEXICallBack (`interrupt`), OSLoadFont (`tmp`),
+HSD_Free (`ptr`), PPCMtmmcr0/1 (`newMmcr0/1`), __fill_mem (`val`), the
+cobj.c fabs (`x`). Left as they are: memset / wcstombs (`c`, `s` are the
+C standard's names; dolsdk2004's libc headers differ), the asm functions'
+register names (`r2`, `r3`, `r4`: TRKLoadContext, TRKExceptionHandler,
+__register_fragment), and MusyX's DoCrossTalk (`a`, `b`: only the AX
+effects library's function of the same name is public, not MusyX's).
 
 ## Names changed after the 12-30 mkgp2-pc sync (lane 1, 12-30)
 

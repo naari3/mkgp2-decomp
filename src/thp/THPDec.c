@@ -112,8 +112,8 @@ static const f64 __THPAANScaleFactor[8] = {
 
 
 /* as above */
-void PPCMtmmcr0(u32 val);
-void PPCMtmmcr1(u32 val);
+void PPCMtmmcr0(u32 newMmcr0);
+void PPCMtmmcr1(u32 newMmcr1);
 u32 PPCMfpmc1(void);
 u32 PPCMfpmc2(void);
 u32 PPCMfpmc3(void);
