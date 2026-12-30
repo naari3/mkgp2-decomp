@@ -1,0 +1,120 @@
+# What the card keeps, and what unlocks what
+
+The player record on the magnetic card and the conditions that unlock
+items, karts, the reverse (URA) cups and the rest. Read from the code; names
+are those in the source on 2026-12-30. The record is `PlayerData`
+(include/game/PlayerData.h, src/game/card2.cpp); the field comments in the
+header give each member's card tag. The card reader's commands are outside
+this document.
+
+## The record
+
+`PlayerData` is 0x1DC bytes in memory and is packed into a 0x45-byte card
+track (`card_pack`, `card_unpack`, with the field table `g_cardFieldLayout`,
+73 fields). `PlayerData_ReadCardVersion` checks the byte-sum checksum and the
+APP-CODE bytes; `PlayerData_LoadFromCard` unpacks a version 2 card, or
+converts a version 0/1 card (`PlayerData::FromLegacyCard`, from the first
+Mario Kart Arcade GP's card) and refuses a card of the other language
+(COUNTRY).
+
+What it holds:
+
+- the name (six characters), volume, NamCam photo on/off (`camera`), live
+  voice on/off (`live`), country;
+- the last character and kart played (`lastCharacter`, `lastKart`);
+- items: 0x79 unlock flags and 0x69 extra flags (the stronger forms), the
+  three items picked for item select (`selected`), the last item got;
+- GP progress: `cupRank[class][cup]` for 50, 100 and 150cc, the last class
+  and side cleared, and `missGp`;
+- time attack: the record (`raceTime` with cup, course, direction, class,
+  character, kart), and per course in 100 and 150cc `completed` and
+  `visited` flags;
+- versus: `wins` and `losses` (each up to 999, `clRankLog::HandleRaceResult`
+  in RankLog.cpp);
+- the coin mileage (`coinMilage`, up to 99999, `AddCoinMilage`);
+- the title (`title`, `titleParam`, `titleName`), the play count, the streak
+  (`IncStreak`, up to 31);
+- `playsLeft` (REMAIN): 50 on a new card, one less each game
+  (`PlayerData_UsePlay`, src/game/clGameMain.cpp). A card at 0 is not played
+  and the result asks for a renewal (`clRsCard`, src/game/clRsCard.cpp).
+
+A new card (`PlayerData::Reset`) has the first 14 items, volume 2, the
+photo and live voice on and nothing else.
+
+## Unlocks
+
+### Rounds and cups
+
+Winning a GP round in 1st (`clGameSingle::StepLapOrGoal`) records it:
+`PlayerData::RecordRoundClear` raises the cup's rank to round + 1 (an URA
+round to round + 2), so a cup is cleared at 5 (`CUPRANK_CLEARED`) and its URA
+side at 10. Any other place calls it with no update and sets `missGp`. The
+round select offers the cleared rounds and the one after
+(`PlayerData::IsRoundCleared`). A challenge game cleared raises the cup to
+`CUPRANK_CLEARED`, or the URA mark (`PlayerData_RecordCupClear`, called from
+`clCGame::RecordResult`).
+
+### URA cups
+
+`PlayerData_IsUraUnlocked(cc)` (card2.cpp): the reverse cups of a class open
+once round 3 (the last front round) of all eight cups is cleared in that
+class (cup rank 4 or more each).
+
+### Endings
+
+`RecordRoundClear` picks an ending when the rank rose: 0, 2 or 4 for 50, 100
+or 150cc, one more after round 7, for round 3 or 7 of any cup in region 2 (or
+region 1 without the card reader) and otherwise only for Rainbow Road. The
+result shows it (`RESULT_ENDING`, screen_flow.md).
+
+### Items
+
+- A GP round won (`clCSSceneAccolade`): `CardReward_GetItem` (CardReward.cpp).
+  `CardReward_Pick` gives, in 50 and 100cc front rounds, the round's own
+  item, or a random roll when that round was reached before or the item is
+  owned; 150cc front rounds always roll; URA rounds roll only on a first
+  clear of round 7. The roll (`CardReward_RollRandomItem`) takes an item not
+  yet owned from the URA list, the round items (150cc) or the four special
+  items whose round was reached in both 50 and 100cc; empty places of that
+  list are drawn too, so it often gives nothing.
+- A versus win: the item the linked cabinets agreed on
+  (`SyncSlot_GetRecv()->commonItem`; `CardSnapshot_ResolveCommonItems` picks
+  the round item the fewest of the players' cards own).
+- The coin mileage (below).
+- `PlayerData::GrantItem` sets the item's unlock and extra flags
+  (`kItemUnlockGrants`), keeps it as the last item got and sets `allItems`
+  when the last missing item came in. An unlock slot stands for its
+  `kItemBaseIdTable` item, or the stronger one when its extra flag is set
+  (`kItemUnlockRemap`, `ResolveUnlockedIdByIndex`). The M and L forms of the
+  hammer, block, special coin and fire ball, and the two pikopiko hammers,
+  have two slots and count once (`ExcludePairs`).
+
+### Coin mileage
+
+After each race the coins earned (`CalcEarnedCoins`, src/game/CoinMilage.cpp:
+coins picked up, 5 for reaching the coin goal, a place bonus of 10/8/6/5 in
+GP or 20/15/12/10 in versus, and in time attack a bonus against par time:
+20–10 at 100cc, 25–10 at 150cc, plus 10 for 1st at 150cc on a course already
+cleared) are added to the card's mileage (`csSceneCoinMilage`).
+`CheckCoinMilestones` walks the 93 milestones of `g_coinMilestones`, one every
+40 coins from 30 to 3670, then 4000:
+
+| Kind | Mileage | What |
+| --- | --- | --- |
+| `MILESTONE_ORIGINAL_KART` | 30 to 1470, every 120 | a character's original kart, in the order of `g_coinMilestoneCharas` (Mario first) |
+| `MILESTONE_KART_TUNE` | 1590 to 3030, every 120 | that kart tuned, same order |
+| `MILESTONE_TICKET` | 70 to 2230, every 240 | a NamCam wig (ten kinds) |
+| `MILESTONE_ITEM` | the others up to 3670 (56) | an item for the character played (`CardReward_PickForCharacter`: the star while missing, else one of the character's five items, else any character's item not owned) |
+| `MILESTONE_VIEW_UNLOCK` | 4000 | the first-person view (Cancel during a race; clGameSingle, clGameTimeAttack, clGameBattle) |
+
+The kart select reads the karts from the mileage itself
+(`sKartFirstLevelMileage`, `sKartSecondLevelMileage`, kart_class_tables.h;
+`clFlowChara`, `clFlowKart`); a cabinet that does not play with cards
+(`IsCardPlayAvailable`, by the operator's region and card-reader settings)
+offers every original kart.
+
+### Time attack
+
+At 150cc a course is marked completed for a new best time against the
+course's record (`clGameTimeAttack::RecordCourseResult`), or visited for a
+1st place with the ghost on; at 100cc a top-three time extends the streak.
