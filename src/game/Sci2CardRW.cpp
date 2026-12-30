@@ -254,13 +254,14 @@ static unsigned char CardFace_Advance(void)
 static const char *CardFace_WinLabel(void) { if (isEnglishVersion() == 0) return "対戦レース"; return "VERSUS"; }
 static const char *CardFace_String(int i) { return Sci2Card_GetCardFaceStringEntry(i); }
 
-/* The printer glyph of one cup round: blank until it is cleared. */
-static const char *CardFace_RankText(unsigned char flag, unsigned char mode, int rank)
+/* The printer glyph of cup (0..7; the URA set with ura), blank unless the
+ * cup is cleared (Sci2Card_PopulateRankRowByMode). */
+static const char *CardFace_RankText(unsigned char cleared, unsigned char ura, int cup)
 {
     int offset = 8;
-    if (mode == 0) offset = 0;
-    if (flag == 0) return "    ";
-    return Sci2Card_GetCardFaceStringEntry(offset + rank);
+    if (ura == 0) offset = 0;
+    if (cleared == 0) return "    ";
+    return Sci2Card_GetCardFaceStringEntry(offset + cup);
 }
 
 /* A count of at most 999 in the printer's wide digits. */
