@@ -51,8 +51,9 @@ lights the button lamp. `FLOW_FINISHED` ends the menus and starts the race.
 | item | `clFlowItem` | VS or GP "please wait" |
 | please wait | `clFlowGpPlease`, `clFlowTaPlease`, `clFlowBtPlease` | finished |
 
-Without a card the round's three items come from `g_roundItemTable`
-(`IsItemSelectAllowed`, src/game/ItemSelectAllowed.cpp); see
+Without a card, and on a round that is not an item-select round, the
+round's three items come from `g_roundItemTable` (`IsItemSelectAllowed`,
+src/game/ItemSelectAllowed.cpp); see
 item_roulette.md.
 
 ## The result

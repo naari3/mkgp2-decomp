@@ -45,8 +45,12 @@ HUD, the sounds) only reads these bits.
 4. Every other item goes to `ItemEffectTable::Apply`, which starts a timed
    effect from the table and also costs a coin.
 
-`clCarObject::HandleObstacleHit` (car.cpp) is the same for course objects;
-only the banana and the electric stick count.
+`clCarObject::HandleObstacleHit` (car.cpp) is the version for course
+objects, and it differs: only the banana and the electric stick count (the
+stick as item 0x11C, a 60-frame spin in `sTrapItems`), only the body-damage
+path is tried (never the effect table), the 45-frame `itemHitCooldown` is
+neither checked nor started, and the kart is not stopped; it still loses a
+coin.
 
 ## Body damage (ItemStateBlock)
 
@@ -74,12 +78,14 @@ when it ends (`TickLanes`, `ItemEffectLane::Resume`).
 
 - `SelectAndDispatch` first turns some items into others (`sItemRemapTable`):
   the mystery egg (by the item's work byte), the poison mushroom (at random,
-  a hit or a dash) and the mushroom hammers and mushroom powder (at random).
+  a hit or a dash) and the mushroom hammer, the monster hammer and the mushroom powder (at
+random).
   A black shell coming out of the remap is sent back as a body-damage hit.
 - The dash mushroom just boosts (`ApplyBoost(SPEEDCLASS_DASH, 3 s)`).
 - Any other item with a row in `sItemEffectDescs` (58 rows) starts it in the
   row's lane (`OnHit`, `ItemEffectLane::Start`). A row gives: frames the kart
-  is guarded against further hits (`hitGuardFrames`, mostly 30), the length
+  is guarded against further hits (`hitGuardFrames`: 30 in 53 rows, 10 for the washtubs and the bean
+  block, 24 and 1 in one row each), the length
   (`defaultDuration`, in frames: 300, 480 or 600 for most rows, up to 840,
   1800 for five (the graffiti pen, big pencil, mask, frame and mustache
   missile), short ones of 6

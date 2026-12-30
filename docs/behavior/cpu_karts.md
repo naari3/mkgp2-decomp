@@ -45,10 +45,15 @@ phase, `g_aiStartPhaseFrames`):
 
 - near-player bonus (`NearPlayerBonus`): the kart nearest the last player
   kart gets the tuning's "ahead" or "behind" bonus while its timer runs;
-- pacing against the computer kart one place ahead (`CatchUpBonus`,
-  `HoldBackBonus`, `AIPairRecord::paceState`): +4.2 per waypoint past
-  `followDistance` for 240 frames, or -2.4 per waypoint for 120 frames; the
-  bonus is added only on the frame the pace state starts;
+- pacing (`CatchUpBonus`, `HoldBackBonus`, `AIPairRecord::paceState`):
+  the kart looks up the ranks ahead of it, skipping human karts, for the
+  nearest computer kart. If only human karts are ahead up to first place it
+  catches up. Otherwise, while it is free and the kart ahead has had no item
+  effect flag, it holds back when closer than `followDistance` (a tenth of
+  the course's path points) and catches up when further. Catching up gives
+  +4.2 per waypoint past `followDistance` (written 2.4 × 1.75) for 240
+  frames, holding back -2.4 per waypoint for 120 frames; the bonus is added
+  only on the frame the pace state starts;
 - lap bonus (`AI_CalcLapSpeedBonus`, clEnemyParam.cpp): by laps done,
   waypoint range and rank, from the course's table or the fallbacks;
 - player-state bonus (`CalcItemSpeedBonus`): + boost bonus while the last
@@ -67,7 +72,8 @@ rank, lap and group bonuses.
 The human karts in a versus race get a catch-up of their own
 (`KartMovement_UpdateCatchUp`, src/game/car_CatchUp.inc, from
 `clCarObject::UpdateCoinBonus`): while `KartDriver::gapToLeader` > 0 (path
-nodes behind the leading human) it raises boostSpeed/Accel/Grip and adds
+nodes behind the leading human) it raises boostSpeed/Accel/Grip, turns off the wall slowdown
+(`wallDamping` 1.0) and adds
 0.625 to the kart's speed bonus at a gap of 1, growing to 1.25 at a gap of 3
 (`sCatchUpSteps`, car.cpp); the first step holds 120 frames after the kart
 has caught up (`clCarObject::catchUpFrames`); after that the kart gets

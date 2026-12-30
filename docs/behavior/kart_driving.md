@@ -63,15 +63,21 @@ path from last frame's position, then each corner of its box (scaled by
 the velocity by `wallDamping` (0.7; 1.0 while the versus catch-up is on)
 unless `hitTimer` still runs (15 frames after the last front hit).
 In `PerFrameStep` a wall bump costs a coin and ends the drift, with a voice
-and `SE_WALL_HIT`, unless `ITEMFX_HEAVY_KINOKO` or `ITEMFX_INVINCIBLE`; 30
-frames before the next one counts (`wallHitCooldown`).
+and `SE_WALL_HIT`, unless `ITEMFX_HEAVY_KINOKO` or `ITEMFX_INVINCIBLE`.
+`wallHitCooldown` goes back to 30 on every frame the kart touches a wall,
+so a kart scraping along a wall pays once, and the next bump counts only
+30 frames after it left the wall (60 at the start of the race).
 
 ## Other karts
 
 `clCarObject::Collide` (car.cpp): once the race has started, touching karts
 push apart, except a kart under `ITEMFX_REIKONKA` (the reikonka item, and
-every kart past the goal) before this kart's goal voice; the bump sound, voice and a lost coin come at most once in 60
-frames (`kartHitCooldown`; none under the heavy mushroom or invincibility).
+every kart past the goal) before this kart's goal voice. On the first
+contact of a frame (`ItemEffectBus::nextTarget`, cleared each frame) the
+bump sound and voice play and `kartHitCooldown` goes back to 60; a coin is
+lost, and the bump counted for the titles, only when that cooldown had run
+out, so staying in contact costs one coin. No sound, voice or coin loss
+under the heavy mushroom or invincibility.
 An invincible or heavy kart hits a plain one as an item (a hammer hit on a
 kart, a green shell on anything else).
 
@@ -86,7 +92,9 @@ kart, a green shell on anything else).
   path node behind the leading human, up to +1.25 at three, held 120 frames
   after it catches up, and -0.05 for the leader and once the hold is over. `clCarObject::GetCurrentSpeed`
   (`KartMovement::CalcSpeedWithCoinBonus`) includes it.
-- The chase camera pulls back further with more coins (full at 15).
+- The chase camera pulls back further with more coins (coins / 15), but
+  never further than the kart's speed ratio allows; the banana train adds
+  1.5 (car.cpp, `SetTargetSpeedPull`).
 - A coin is lost on a wall bump, a kart bump and an item or course-object hit
   (`clCarObject::LoseHitCoin`, `CoinSystem_RemoveCoins`, while `losesCoins`
   is set: from the start until the goal voice). The coin challenge mini game

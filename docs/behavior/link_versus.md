@@ -85,6 +85,8 @@ The host runs the race and sends a `CommRingEntry` per frame
   laps (`CommBroadcast_SetKartLap`, PathManager.cpp).
 
 `clGameBattle::Update`: the host waits (up to 4 frames) while a cabinet is
-2 or more inputs behind; a client waits for the host's frame
-(`CommBroadcast_PendingCount`). Every cabinet then steps all karts from the
+2 or more inputs behind (the largest `lag`); a client with no host frame
+queued waits until two have arrived (`CommBroadcast_PendingCount`), which
+keeps it a frame behind the host. A link error during either wait leaves
+the race (`g_pcbLinkError`). Every cabinet then steps all karts from the
 same inputs.

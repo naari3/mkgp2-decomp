@@ -47,8 +47,9 @@ photo and live voice on and nothing else.
 
 Winning a GP round in 1st (`clGameSingle::StepLapOrGoal`) records it:
 `PlayerData::RecordRoundClear` raises the cup's rank to round + 1 (an URA
-round to round + 2), so a cup is cleared at 5 (`CUPRANK_CLEARED`) and its URA
-side at 10. Any other place calls it with no update and sets `missGp`. The
+round to round + 2): the front rounds 0..3 give 1..4 and the URA rounds 4..7
+give 6..9. The ranks 5 (`CUPRANK_CLEARED`) and 10 (`CUPRANK_URA_CLEARED`)
+come only from the cup's challenge game (below). Any other place calls it with no update and sets `missGp`. The
 round select offers the cleared rounds and the one after
 (`PlayerData::IsRoundCleared`). A challenge game cleared raises the cup to
 `CUPRANK_CLEARED`, or the URA mark (`PlayerData_RecordCupClear`, called from
@@ -71,8 +72,8 @@ result shows it (`RESULT_ENDING`, screen_flow.md).
 
 - A GP round won (`clCSSceneAccolade`): `CardReward_GetItem` (CardReward.cpp).
   `CardReward_Pick` gives, in 50 and 100cc front rounds, the round's own
-  item, or a random roll when that round was reached before or the item is
-  owned; 150cc front rounds always roll; URA rounds roll only on a first
+  item, or a random roll when that round was already cleared (in that
+  class) or the item is owned; 150cc front rounds always roll; URA rounds roll only on a first
   clear of round 7. The roll (`CardReward_RollRandomItem`) takes an item not
   yet owned from the URA list, the round items (150cc) or the four special
   items whose round was reached in both 50 and 100cc; empty places of that
@@ -115,6 +116,6 @@ offers every original kart.
 
 ### Time attack
 
-At 150cc a course is marked completed for a new best time against the
-course's record (`clGameTimeAttack::RecordCourseResult`), or visited for a
-1st place with the ghost on; at 100cc a top-three time extends the streak.
+At 150cc a course is marked completed for a time under the course's record
+with the ghost off (`clGameTimeAttack::RecordCourseResult`), or visited for
+a 1st place with the ghost on; at 100cc a top-three time extends the streak.
