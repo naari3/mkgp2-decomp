@@ -262,9 +262,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->sprite.SetMatrixSourceEnabled(1);
-            item->StartSpriteAnim(JIGENANIM_HELD);
-            item->BeginFadeIn();
+            item->ShowOnHand(JIGENANIM_HELD);
             if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.gate.on = 1;
             context->timers[0] = 0;
             ++item->subStep;

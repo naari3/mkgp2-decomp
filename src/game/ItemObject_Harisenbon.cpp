@@ -241,9 +241,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(HARISENANIM_HELD);
-            self->BeginFadeIn();
+            self->ShowOnHand(HARISENANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(-30.0f), 0.7f);

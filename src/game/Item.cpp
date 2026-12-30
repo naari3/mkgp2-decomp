@@ -615,8 +615,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
     float inv[4][4];
     Vec v;
     Vec3_Copy(&v, &world);
-    kart->GetRootMatrix44(m);
-    Mtx44_Inverse_GaussJordan(inv, m);
+    kart->GetRootMatrix44(m, inv);
     Mtx44_TransformVec3(&v, inv, v);
     v.x = 0.0f;
     Mtx44_TransformVec3(out, m, v);
@@ -995,8 +994,7 @@ void ItemObject::SpawnGroundExplosionAndFX()
         }
         effect = DrawEffect_SpawnDirect(Effect_BazookaBlast_Update);
         if (effect != 0) {
-            common.driver->GetRootMatrix44(inverseMatrix);
-            Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
+            common.driver->GetRootMatrix44(inverseMatrix, inverseMatrix);
             Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, position);
             effect->work.driver = common.driver;
         }
@@ -1271,8 +1269,7 @@ inline void ItemObject::ClampLaunchPosition(KartDriver *kart, Vec position,
     float matrix[4][4], float inverse[4][4]) {
     Vec localPosition;
     Vec3_Copy(&localPosition, &position);
-    kart->GetRootMatrix44(matrix);
-    Mtx44_Inverse_GaussJordan(inverse, matrix);
+    kart->GetRootMatrix44(matrix, inverse);
     Mtx44_TransformVec3(&localPosition, inverse, localPosition);
     localPosition.x = 0.0f;
     Mtx44_TransformVec3(&this->position, matrix, localPosition);

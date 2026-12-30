@@ -204,9 +204,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(SEALANIM_HELD);
-            self->BeginFadeIn();
+            self->ShowOnHand(SEALANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
@@ -390,8 +388,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     float gy;
     float dist;
 
-    w->target->GetRootMatrix44(m);
-    Mtx44_GetTranslation_ColMajor(&rootPos, m);
+    w->target->GetRootMatrix44(m, &rootPos);
     Vec clampOffset = { 0.0f, 1.0f, -6.0f };
     Mtx44_TransformVec3(&target, m, clampOffset);
     switch (self->step) {
@@ -519,8 +516,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     float gy2;
     float dist;
 
-    w->target->GetRootMatrix44(m);
-    Mtx44_GetTranslation_ColMajor(&rootPos, m);
+    w->target->GetRootMatrix44(m, &rootPos);
     Vec clampOffset = { 0.0f, 3.0f, -9.0f };
     Mtx44_TransformVec3(&target, m, clampOffset);
     switch (self->step) {

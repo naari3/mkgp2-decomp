@@ -217,6 +217,7 @@ struct ItemObject {
     void DropAndFade(float *height, float scale, float targetHeight);
     /* game/ItemSpriteAnim.h */
     void StartSpriteAnim(int anim);
+    void ShowOnHand(int anim);
     void StartAnimAfter(int anim);
     /* game/ItemSpriteInline.h */
     void BeginFadeIn();

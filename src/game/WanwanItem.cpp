@@ -172,9 +172,7 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(WANWANANIM_HELD);
-            self->BeginFadeIn();
+            self->ShowOnHand(WANWANANIM_HELD);
             self->subStep++;
             /* fall through */
         case ITEM_STEP_RUN:

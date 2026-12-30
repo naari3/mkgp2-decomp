@@ -148,12 +148,10 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
             self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE3);
             break;
         }
-        self->work.driver->GetRootMatrix44(inv);
-        Mtx44_Inverse_GaussJordan(inv, inv);
+        self->work.driver->GetRootMatrix44(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);
-        self->work.driver->GetRootMatrix44(inv2);
-        Mtx44_Inverse_GaussJordan(inv2, inv2);
+        self->work.driver->GetRootMatrix44(inv2, inv2);
         Mtx44_TransformVec3(&joint, inv2, joint);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->work.offset);
         pitch =

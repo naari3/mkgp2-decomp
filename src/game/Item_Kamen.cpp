@@ -258,8 +258,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->Stop();
         sub->t = 0.0f;
-        sub->target->GetRootMatrix44(kartMtx);
-        Mtx44_Inverse_GaussJordan(kartMtx, kartMtx);
+        sub->target->GetRootMatrix44(kartMtx, kartMtx);
         Mtx44_TransformVec3(&sub->anchor, kartMtx, self->position);
         self->step++;
     case KAMEN_MOVE_IN:

@@ -269,6 +269,16 @@ struct KartDriver {
     void GetRootPosition(struct Vec *out) { Mtx44_GetTranslation_RowMajor(out, GetKartRootMtx()); }
     /* The root matrix in the row order of the item and effect code. */
     void GetRootMatrix44(float (*out)[4]) { Mtx_TransposeToMtx44(out, GetKartRootMtx()); }
+    /* The same with the position in it, */
+    void GetRootMatrix44(float (*out)[4], struct Vec *position) {
+        GetRootMatrix44(out);
+        Mtx44_GetTranslation_ColMajor(position, out);
+    }
+    /* or with its inverse, which takes a world position into the kart's space. */
+    void GetRootMatrix44(float (*out)[4], float (*inverse)[4]) {
+        GetRootMatrix44(out);
+        Mtx44_Inverse_GaussJordan(inverse, out);
+    }
     /* The same two for a joint of the kart or its driver (KARTJOINT_*). */
     void GetJointTranslation(int joint, struct Vec *out) { Mtx44_GetTranslation_RowMajor(out, GetJointByIdx(joint)); }
     void GetJointMatrix44(int joint, float (*out)[4]) { Mtx_TransposeToMtx44(out, GetJointByIdx(joint)); }

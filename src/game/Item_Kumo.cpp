@@ -183,9 +183,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(KUMOANIM_HELD);
-            self->BeginFadeIn();
+            self->ShowOnHand(KUMOANIM_HELD);
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(-15.0f), 1.7f);

@@ -982,8 +982,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             DrawEffect_FinishAndClear(&sub->fx);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                sub->driver->GetRootMatrix44(inv);
-                Mtx44_Inverse_GaussJordan(inv, inv);
+                sub->driver->GetRootMatrix44(inv, inv);
                 Mtx44_TransformVec3(&sub->offset, inv, self->position);
             }
             self->SetState(ITEM_STATE_REACT);

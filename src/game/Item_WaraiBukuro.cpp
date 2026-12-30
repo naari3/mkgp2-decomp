@@ -173,9 +173,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->StartSpriteAnim(WARAIANIM_IDLE);
-            self->BeginFadeIn();
+            self->ShowOnHand(WARAIANIM_IDLE);
             self->subStep++;
         case ITEM_STEP_RUN:
             self->HoldOnHandJoint(w->driver, 0.0f, DEG_TO_RAD(165.0f), 0.56f);
@@ -351,8 +349,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     float startMag;
     float mag;
 
-    w->target->GetRootMatrix44(m);
-    Mtx44_GetTranslation_ColMajor(&root, m);
+    w->target->GetRootMatrix44(m, &root);
     int boost = 0;
     ItemEffectBus *bus = w->target->itemBus;
     if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {

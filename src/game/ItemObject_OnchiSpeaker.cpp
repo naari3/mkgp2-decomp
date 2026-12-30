@@ -135,9 +135,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->sprite.SetMatrixSourceEnabled(1);
-            item->StartSpriteAnim(ONCHIANIM_IDLE);
-            item->BeginFadeIn();
+            item->ShowOnHand(ONCHIANIM_IDLE);
             item->subStep++;
         case ITEM_STEP_RUN:
             item->HoldOnHandJoint(state->driver, 3.0f, DEG_TO_RAD(165.0f), 1.2f);
@@ -324,8 +322,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         item->EaseScale(1.5f * state->target->GetItemSizeFactor());
         Float_StepUp(&state->t, 0.05f, 1.0f);
         Angle_TurnBy(state->phase, 2.0f);
-        state->target->GetRootMatrix44(m);
-        Mtx44_GetTranslation_ColMajor(&root, m);
+        state->target->GetRootMatrix44(m, &root);
         Vec local = { 0.0f, 20.0f, 15.0f };
         Vec2_RotateY(&local, &local, DEG_TO_RAD(60.0f) * sinf(state->phase));
         Mtx44_TransformVec3(&local, m, local);

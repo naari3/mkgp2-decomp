@@ -723,8 +723,7 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (strength < 0.1f) return;
     signed char kind = 0;
     if (fx->terrain[0] == fx->terrain[1]) kind = fx->terrain[0];
-    fx->kart->GetRootMatrix44(base);
-    Mtx44_GetTranslation_ColMajor(&position, base);
+    fx->kart->GetRootMatrix44(base, &position);
     switch (kind) {
     case TERRAIN_ROAD: case TERRAIN_SAND: case TERRAIN_MUD:
         if (active) {
@@ -796,8 +795,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
     Vec side;
     Vec pos;
 
-    self->work.driver->GetRootMatrix44(root);
-    Mtx44_GetTranslation_ColMajor(&trans, root);
+    self->work.driver->GetRootMatrix44(root, &trans);
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -892,8 +890,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     Vec origin;
     float yaw;
 
-    self->work.driver->GetRootMatrix44(kart);
-    Mtx44_GetTranslation_ColMajor(&origin, kart);
+    self->work.driver->GetRootMatrix44(kart, &origin);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->BindEither(FXMODEL_TIP_WATER1, FXMODEL_TIP_WATER2);
@@ -1484,8 +1481,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
     float kart[4][4];
     Vec origin;
 
-    self->work.driver->GetRootMatrix44(kart);
-    Mtx44_GetTranslation_ColMajor(&origin, kart);
+    self->work.driver->GetRootMatrix44(kart, &origin);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_PLATE_WATERRING);
@@ -1573,8 +1569,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
             self->work.spark.size *= 0.1f;
             break;
         }
-        self->work.driver->GetRootMatrix44(root);
-        Mtx44_GetTranslation_ColMajor(&trans, root);
+        self->work.driver->GetRootMatrix44(root, &trans);
         float yaw = Mtx44_GetYawOfPosZ(root);
         if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             if (!self->work.spray.fromTire) {
@@ -1973,8 +1968,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     Vec3_Lerp(&center, first, second, 0.5f);
     center.y -= 2.0f;
     if (self->variant != DRIFTBLUR_FRONT) {
-        self->work.driver->GetRootMatrix44(offsetMatrix);
-        Mtx44_GetTranslation_ColMajor(&translation, offsetMatrix);
+        self->work.driver->GetRootMatrix44(offsetMatrix, &translation);
         Vec offset = { 0.0f, 0.0f, -7.0f };
         Mtx44_TransformVec3(&offset, offsetMatrix, offset);
         Vec3_Subtract_DestFirst(&offset, &offset, &translation);
@@ -3657,10 +3651,8 @@ void Effect_CurseSmoke_Update(DrawEffect *self)
         if (self->variant != DRAWFXSIDE_LEFT) {
             self->vel.x *= -1.0f;
         }
-        self->work.driver->GetRootMatrix44(root);
-        Mtx44_GetTranslation_ColMajor(&trans, root);
-        self->work.driver->GetRootMatrix44(inv);
-        Mtx44_Inverse_GaussJordan(inv, inv);
+        self->work.driver->GetRootMatrix44(root, &trans);
+        self->work.driver->GetRootMatrix44(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         self->work.offset.z -= 3.0f;
         self->state++;
@@ -4208,8 +4200,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
         return;
     }
     self->work.offset.y += 1.0f;
-    self->work.driver->GetRootMatrix44(root);
-    Mtx44_GetTranslation_ColMajor(&trans, root);
+    self->work.driver->GetRootMatrix44(root, &trans);
     if (self->work.starTrail.reach == 0.0f) {
         Vec3_Copy(&follow, &trans);
     } else {
