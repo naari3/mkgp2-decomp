@@ -229,13 +229,9 @@ static inline void SetGlow(DrawEffect *effect, ItemObject *self, float dist, flo
 void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     BombWork *w = (BombWork *)self->work;
     float m[4][4];
-    float splashMtx[4][4];
-    float ringMtx[4][4];
-    float ring2Mtx[4][4];
     Vec center;
     Vec hit;
     Vec nrm;
-    Vec step;
     float stretchX;
     float reachRatio;
     float heightLimit;
@@ -273,6 +269,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     Vec3_Copy(&hit, &self->position);
     int blocked = ItemObject_RaycastWall(center, self->position, &hit, &nrm);
     if (blocked) {
+        Vec step;
         Vec3_Subtract_DestFirst(&step, &self->position, &center);
         Vec3_Scale((1.0f / dist) * Vec3_HorizontalDistance(&center, &hit), &step, &step);
         Vec3_Add_DestFirst(&hit, &center, &step);
@@ -285,6 +282,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     beam = w->fx[1];
     if (beam != 0) {
         if (blocked) {
+            float splashMtx[4][4];
             Vec rel;
             Vec3_Copy(&beam->pos, &hit);
             beam->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&nrm));
@@ -317,6 +315,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             heightLimit = 5.0f * reachRatio;
             height = hit.y - groundY;
             if (height < heightLimit) {
+                float ringMtx[4][4];
                 Vec3_Copy(&beam->pos, &hit);
                 beam->pos.y = groundY;
                 beam->rot.y = self->rotation.y;
@@ -364,6 +363,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 heightLimit = 5.0f * reachRatio;
                 height = place.y - ring2GroundY;
                 if (height < heightLimit) {
+                    float ring2Mtx[4][4];
                     Vec3_Copy(&beam->pos, &place);
                     beam->pos.y = ring2GroundY;
                     beam->rot.y = self->rotation.y;

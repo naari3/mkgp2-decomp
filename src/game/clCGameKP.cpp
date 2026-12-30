@@ -1313,18 +1313,12 @@ inline void clCGameKP::TickFogSound() {
  * after a win. Returns TransitionToResult() once the overlay is done, else
  * FLOWJUMP_STAY. */
 int clCGameKP::Update() {
-    ItemEffectBus *bus;
     Vec pos;
     Vec side;
     Vec fwd;
     Vec eye;
     Vec at;
     float stepMtx[3][4];
-    float steer;
-    float accel;
-    float brake;
-    float steer2;
-    unsigned char busy;
 
     if (!active) {
         active = 1;
@@ -1338,19 +1332,19 @@ int clCGameKP::Update() {
     pos.z = 370.0f;
 
     if (demoMode == 0) {
-        steer = pad->GetSteering();
-        bus = driver->itemBus;
+        float steer = pad->GetSteering();
+        ItemEffectBus *bus = driver->itemBus;
         bus->SnapshotAndFullReset();
         if (IsRaceStarted()) {
-            busy = 0;
+            unsigned char busy = 0;
               int hit;
                   Vec shellPos;
     if (jumpT >= 0.0f || hitT >= 0.0f || lane != laneTarget) {
                 busy = 1;
             }
-            brake = pad->GetBrake();
-            accel = pad->GetAccelerator();
-            steer2 = pad->GetSteering();
+            float brake = pad->GetBrake();
+            float accel = pad->GetAccelerator();
+            float steer2 = pad->GetSteering();
             cmd->PushSample(0, QuantizeInput(steer2), QuantizeInput(accel), QuantizeInput(brake));
             cmd->TickAndDetectAndClear();
             blackShell->Update();

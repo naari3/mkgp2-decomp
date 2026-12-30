@@ -16166,7 +16166,19 @@ runs written out more than once. What decided whether a helper fits:
   reference (`KartDriver *&driver`, `const float &scale`), often matches where
   all-by-value and all-by-reference both differ.
 
-### Naming locals (12-30)
+### Locals declared at the top (12-30)
+
+`python3 -I tools/helpers/narrow_locals.py --write FILE.cpp ...` moves a local
+that is declared without a value to its first assignment, into the only block
+that uses it, or into the `for` that counts with it, and keeps each move whose
+object stays the same. On the item, effect, challenge and flow files 230 of
+about 480 moved; for the rest the place of the declaration changes registers or
+stack slots, so it stays. The script refuses to take a value that is carried
+from one round of a loop to the next into the loop body (`bestAngle` in
+Item.cpp): the compiler gives the same code for that, but the C would be wrong
+elsewhere.
+
+## Naming locals (12-30)
 
 `tools/helpers/rename_local.py` reads lines `FILE LINE OLD NEW` and renames a
 local or parameter inside its own scope only, leaving members, strings and

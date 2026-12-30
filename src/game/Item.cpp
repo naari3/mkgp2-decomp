@@ -415,7 +415,6 @@ inline void ItemObject::GetCenter(Vec &itemPos) {
  * point and spawn the hit effect there. */
 void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
 {
-    ItemObject copy;
     Vec out;
     int hit;
 
@@ -434,6 +433,7 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
     if (common.aliased == 0) {
         hit = target->hitReaction->ApplyIncomingItem(this, -1);
     } else {
+        ItemObject copy;
         unsigned char alias = ItemAlias_SourceToDest((unsigned char)ItemAlias_HitRemapLookup(this->kind));
         if (this->kind == ITEM_BOMB_EXPLOSION) {
             alias = ITEM_BOMB_EXPLOSION_ALIAS;
