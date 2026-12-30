@@ -440,12 +440,7 @@ int clCGameMR::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && state >= 0) {
-        float accel;
-        if (g_autoAccelerate == 0) {
-            accel = pad->GetAccelerator();
-        } else {
-            accel = 0.8f;
-        }
+        float accel = Challenge_Accelerator(pad);
         float brake = pad->GetBrake();
         if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
             accel = 1.0f;

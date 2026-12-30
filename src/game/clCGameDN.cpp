@@ -809,14 +809,9 @@ void clCGameDN::HandlePhysics() {
 
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && state < STATE_HOP) {
-        float accel;
         steer = pad->GetSteering();
         brake = pad->GetBrake();
-        if (g_autoAccelerate == 0) {
-            accel = pad->GetAccelerator();
-        } else {
-            accel = 0.8f;
-        }
+        float accel = Challenge_Accelerator(pad);
         if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
             accel = 1.0f;
         }

@@ -175,12 +175,7 @@ int clCGameWC::Update() {
     GetRaceContextPtr()->PerFrameUpdate();
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
-        float pedal;
-        if (g_autoAccelerate == 0) {
-            pedal = input->GetAccelerator();
-        } else {
-            pedal = 0.8f;
-        }
+        float pedal = Challenge_Accelerator(input);
         float accel = pedal;
         float brake = input->GetBrake();
         float steer = input->GetSteering();
