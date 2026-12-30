@@ -288,7 +288,7 @@ DemoRace::DemoRace(int demo, int record) {
     SetRaceLimits();
     AutoDrivePath_Load();
     SetResourceLoadingFlag(1);
-    g_battleRouletteCounter = 0;
+    g_itemRouletteCounter = 0;
     Race_LoadCourseEffects();
     ProcessSystemTick(0);
     PreloadRaceEffects();
@@ -350,7 +350,7 @@ unsigned char DemoRace::Tick() {
         done = 1;
         return 1;
     }
-    g_battleRouletteCounter = (BattleRoulette_TickAndGetCounter() * 3 + 1) % 100;
+    g_itemRouletteCounter = (ItemRoulette_TickAndGetCounter() * 3 + 1) % 100;
     GetRaceContextPtr()->PerFrameUpdate();
     float pedal;
     AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), paths, &pedal, 0);

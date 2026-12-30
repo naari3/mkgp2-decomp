@@ -58,9 +58,10 @@ enum CCBattleResource { RES_WINS_DIGIT_0 = 0x159B };
 static int kBattleGrp1[] = {0x154};
 static int kBattleGrp2[] = {0x18};
 
-/* Where each page draws its title text. */
+/* Where each page draws its page number ("1/8" ...) in the English version. */
 extern "C" const Vec2 g_cardCheckTitlePos = { 430.0f, 100.0f };
-/* Text resource of each card check page kind (the first .data of the file). */
+/* The class names the GP page shows for its cc (the first .data of the
+ * file). */
 extern "C" const char *g_cardCheckCcNames[3] = {
     "50cc", "100cc", "150cc"
 };

@@ -379,7 +379,7 @@ clGameTimeAttack::clGameTimeAttack() {
     StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
     ProcessSystemTick("OK ENEMY Item Model load!");
     SetResourceLoadingFlag(1);
-    g_battleRouletteCounter = 0;
+    g_itemRouletteCounter = 0;
     Race_LoadCourseEffects();
     PreloadRaceEffects();
     ProcessSystemTick("OK effect load");

@@ -623,3 +623,8 @@ because a helper changes the object:
 
 Comments: the 19 functions of 40 lines or more without one (all
 constructors) have one now.
+
+Names left for another lane: `PlayerData::RoundIsUnlocked` and
+`PlayerData::HasReachedRound` tell whether a round is cleared (card2.cpp
+says so); renaming them touches clFlowCup.cpp and clFlowRound.cpp, which
+are the fable thread's.

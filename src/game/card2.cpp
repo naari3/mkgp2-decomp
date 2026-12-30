@@ -1027,13 +1027,9 @@ static const char *const sCupRankTags[3][8] = {
 }
 
 /* ---- 0x801D5C88..0x801D5D68 (was PlayerData_IsUraUnlocked.cpp) ---- */
-/* 1 when every cup of one cc class has cupRank 4 or more, that is, its fourth
- * round (round 3) cleared, which opens the class's reverse (URA) rounds:
- * FlowCardCheck then counts the URA stars and shows RES_CARDINFO_URA_STAR,
- * clRsInfomation passes it on as the ura flag. */
-
 /* The URA (reverse) cups of class cc open once round 3 of all eight cups is
- * cleared (cupRank 4 or more). */
+ * cleared (cupRank 4 or more): FlowCardCheck then counts the URA stars and
+ * shows RES_CARDINFO_URA_STAR, clRsInfomation passes it on as the ura flag. */
 bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
     if (cc < 0 || cc > 2) {
         return 0;
@@ -1093,9 +1089,10 @@ unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
     return 0;
 }
 
-/* Whether the cup's rank in class cc opens round (0..3, the ura rounds
- * 4..7): the rank must be above the round, the ura ones counting one more
- * for the cleared cup between them (CUPRANK_CLEARED). */
+/* Whether round (0..3, the ura rounds 4..7) of the cup is cleared in class
+ * cc: RecordRoundClear raises the rank to round + 1 (round + 2 for the ura
+ * ones, past CUPRANK_CLEARED). The name says "reached", but it is the
+ * cleared round; the round screens offer the one after it. */
 unsigned char PlayerData::HasReachedRound(int cc, int cup, int round) {
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
@@ -1114,6 +1111,8 @@ unsigned char PlayerData::HasReachedRound(int cc, int cup, int round) {
     return 0;
 }
 
+/* HasReachedRound for the current cup and class: round is cleared (the name
+ * says unlocked; the round screens open the round after it). */
 unsigned char PlayerData::RoundIsUnlocked(int round) {
     return HasReachedRound(g_ccClass, g_cupId, round);
 }
@@ -1122,7 +1121,7 @@ unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
     return p->RoundIsUnlocked(g_roundIndex >= ROUND_INDEX_URA_FIRST ? 7 : 3);
 }
 
-/* Whether the cup's last round (the ura one with ura) is open in 150cc:
+/* Whether the cup's last round (the ura one with ura) is cleared in 150cc:
  * PlayerData::HasReachedRound for round 3 or 7 written out. */
 unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     int round = 7;

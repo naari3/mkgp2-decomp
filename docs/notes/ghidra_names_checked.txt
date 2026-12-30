@@ -492,7 +492,7 @@ ItemEffectBus_SnapshotAndFullReset
 NameCheck_ScanBannedWords
 TaMode_GetDemoCameraBookend
 Input_IsItemButtonPressed
-BattleRoulette_TickAndGetCounter
+ItemRoulette_TickAndGetCounter
 SetKartVariant
 PcbRole_PromoteToClientConfirmed
 SetLocalPcbRole

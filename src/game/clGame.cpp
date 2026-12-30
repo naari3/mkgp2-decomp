@@ -4367,7 +4367,7 @@ unsigned char g_pcbSendStateFlag0; /* 806D12AE: the same; only the cold init cle
 unsigned char g_cardHasUra; /* 806D12AF */
 unsigned char g_playConfirmed; /* 806D12B0 */
 KartDriver *g_playerRenderObj; /* 806D12B4 */
-int g_battleRouletteCounter; /* 806D12B8 */
+int g_itemRouletteCounter; /* 806D12B8 */
 int g_pcbSlotMode; /* 806D12BC */
 int g_raceCounter; /* 806D12C0 */
 unsigned char g_pcbSendStatusFlag2; /* 806D12C4: the same, nothing sets it */
@@ -4411,7 +4411,7 @@ static inline int ApplyCourse(int cup, int longRound, int variant, int reverse);
  * docs/notes/rtti_classes.md (clGame). */
 template <> clGame *teSingleton<clGame>::ms_instance; /* 806D12DC, strong: this unit owns it */
 unsigned char g_lakituDropStarted; /* 806D12E0 */
-unsigned char g_attractKind13Seen; /* 806D12E1 */
+unsigned char g_attractBngLogoShown; /* 806D12E1 */
 unsigned char g_gameOverReturned; /* 806D12E2 */
 unsigned char g_allCupsComplete[3]; /* 806D12E4 */
 
@@ -4471,12 +4471,12 @@ clGame::clGame() {
     g_kartVariant = -1;
     g_raceRewardItem = -1;
     g_namCamFrameChoice = 0;
-    g_syncCupId = -1;
+    g_courseSelection = -1;
     PlayerData_ResetForFlow();
     TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
     bool creditReady = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME) <= 0;
-    g_attractKind13Seen = 0;
+    g_attractBngLogoShown = 0;
     g_creditReadyAtTitle = creditReady;
     g_gameOverReturned = 0;
     for (int i = 0; i < 3; i++) {
@@ -5806,7 +5806,7 @@ int g_spawnedKartCount = 8;
 unsigned char g_raceTimerOn = 1;
 unsigned char g_namCamPhotoTaken = 1;
 int g_courseObjectLap = -1;
-int g_syncCupId = -1;
+int g_courseSelection = -1;
 /* Left behind by code the original link dropped. */
 char g_errNoStageNumber[24] = "ERROR! No stage number.";
 char g_errNoStageType[24] = "ERROR! No stage type.";
@@ -6499,12 +6499,12 @@ void SetCardUse(unsigned char v)
     g_cardUse = v;
 }
 
-int BattleRoulette_TickAndGetCounter(void)
+int ItemRoulette_TickAndGetCounter(void)
 {
     if (g_gameMode == GAMEMODE_VS) {
-        g_battleRouletteCounter++;
+        g_itemRouletteCounter++;
     }
-    return g_battleRouletteCounter;
+    return g_itemRouletteCounter;
 }
 
 /* An item button in a button mask: either gated item button, or in scene

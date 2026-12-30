@@ -795,7 +795,7 @@ g_kartStartSlot
 g_spawnedKartCount
 g_namCamPhotoTaken
 g_courseObjectLap
-g_syncCupId
+g_courseSelection
 g_vsMyPcb
 g_vsMasterPcb
 g_vsFirstFinishPending
@@ -1058,7 +1058,7 @@ g_nonFirstFinishFlag
 g_rankSlotCount
 g_clGameInstance
 g_lakituDropStarted
-g_attractKind13Seen
+g_attractBngLogoShown
 g_gameOverReturned
 g_allCupsComplete
 g_vsFirstFrameDone
@@ -1202,7 +1202,7 @@ g_autoDrivePathCopy
 g_autoDrivePathEmptyEntries
 g_autoDriveTarget
 g_raceRandSeed
-g_battleRouletteCounter
+g_itemRouletteCounter
 g_bootNoticeLines
 kRawGameMap_Raw0
 g_mjobjClassInfo

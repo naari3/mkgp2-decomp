@@ -366,7 +366,7 @@ void ItemSelect::DrawHud() {
 }
 
 inline void ItemSelect::RollSlot() {
-    slot = BattleRoulette_TickAndGetCounter() % 3;
+    slot = ItemRoulette_TickAndGetCounter() % 3;
     if (slot == lastSlot) {
         slot = (slot + 1) % 3;
     }

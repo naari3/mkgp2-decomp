@@ -254,13 +254,14 @@ static unsigned char CardFace_Advance(void)
 static const char *CardFace_WinLabel(void) { if (isEnglishVersion() == 0) return "対戦レース"; return "VERSUS"; }
 static const char *CardFace_String(int i) { return Sci2Card_GetCardFaceStringEntry(i); }
 
-/* The printer glyph of one cup round: blank until it is cleared. */
-static const char *CardFace_RankText(unsigned char flag, unsigned char mode, int rank)
+/* The printer glyph of cup (0..7; the URA set with ura), blank unless the
+ * cup is cleared (Sci2Card_PopulateRankRowByMode). */
+static const char *CardFace_RankText(unsigned char cleared, unsigned char ura, int cup)
 {
     int offset = 8;
-    if (mode == 0) offset = 0;
-    if (flag == 0) return "    ";
-    return Sci2Card_GetCardFaceStringEntry(offset + rank);
+    if (ura == 0) offset = 0;
+    if (cleared == 0) return "    ";
+    return Sci2Card_GetCardFaceStringEntry(offset + cup);
 }
 
 /* A count of at most 999 in the printer's wide digits. */
@@ -365,7 +366,10 @@ static unsigned char CardFace_IsSpecialItem(int item)
     return 0;
 }
 
-/* The rounds of the last cup that the player has cleared. */
+/* For the class (and URA side) of the last cup cleared: *key gets the
+ * class, *mode the URA flag, ranks[cup - 1] 1 for each of the eight cups
+ * whose last round (3, or 7 on the URA side) is cleared. Outside a GP it
+ * reads g_playerDataBackup. */
 void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned char *mode)
 {
     PlayerData *alt = &g_playerDataBackup;
@@ -376,7 +380,7 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
         int k = alt->lastClearCupClass;
         unsigned char m = alt->lastClearCupUra;
         *key = k;
-        for (int r = 1; r <= 8; r++) {
+        for (int r = CUP_MR; r <= CUP_DN; r++) {
             if (alt->HasReachedRound(k, r, m == 0 ? 3 : 7) == 1) {
                 ranks[r - 1] = 1;
             }
@@ -386,7 +390,7 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
         int k = data->lastClearCupClass;
         unsigned char m = data->lastClearCupUra;
         *key = k;
-        for (int r = 1; r <= 8; r++) {
+        for (int r = CUP_MR; r <= CUP_DN; r++) {
             if (data->HasReachedRound(k, r, m == 0 ? 3 : 7) == 1) {
                 ranks[r - 1] = 1;
             }
