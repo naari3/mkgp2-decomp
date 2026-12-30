@@ -78,9 +78,8 @@ struct KartPose {
     float scale;
 };
 
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-
-/* Coin mileage display poses and diagnostic resource pool. */
+/* The coin model's rotation, the y of each breakdown line, and each
+ * character's kart pose. */
 static const float kOrigin[3] = {
     0.0f, 0.0f, 0.0f,
 };
