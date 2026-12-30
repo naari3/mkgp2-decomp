@@ -2336,7 +2336,7 @@ inline void clTestMode::ApplySoundSettings() {
  * stops it. */
 int clTestMode::SpeakerTest_Page(int phase, int startCursor)
 {
-    int streams[2] = {5, 0};
+    int streams[2] = {BGM_STG1, BGM_DEMO}; /* REQUEST 2 (game) and 3 (attract) */
     if (phase == TESTPHASE_ENTER) {
         cursor = SOUNDLINE_EXIT;
         sub = 0;
