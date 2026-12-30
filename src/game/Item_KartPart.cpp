@@ -221,9 +221,9 @@ static inline void TickHeld(ItemObject *self, ThrownItemWork *work) {
         self->subStep++;
     case ITEM_STEP_RUN:
         if (self->kind != ITEM_ONBORO_HANDLE) {
-            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-45.0f), 1.2f, self, ITEMHOLD_FADE_IN);
+            Item_PlaceAtHand(3.0f, DEG_TO_RAD(-45.0f), 1.2f, self, ITEMHOLD_FADE_IN);
         } else {
-            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-15.0f), 1.2f, self, ITEMHOLD_FADE_IN);
+            Item_PlaceAtHand(3.0f, DEG_TO_RAD(-15.0f), 1.2f, self, ITEMHOLD_FADE_IN);
         }
         self->HideInFirstPerson(work->driver);
         switch (work->launch) {

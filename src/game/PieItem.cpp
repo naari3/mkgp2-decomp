@@ -167,7 +167,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
     case ITEM_STEP_SETUP:
         if (self->variant != ITEMORIGIN_HAND) {
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, 10.0f, 0.0f);
-            KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
+            KartDriver_MoveToCentrePlane(&self->position, self->position, work->driver);
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
             self->sprite.shown = 1;

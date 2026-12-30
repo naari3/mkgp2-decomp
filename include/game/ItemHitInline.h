@@ -35,7 +35,7 @@ inline void ItemObject::HitOnWithShadow()
 }
 
 /* A dropped item starts to slide, for 10 frames, and hits from now on until
- * the hit registry drops it (the 900 it sets is never tested). */
+ * the laid item registry drops it (the 900 it sets is never tested). */
 template <class Work>
 inline void ItemObject::BeginSlide(Work *&work)
 {
@@ -45,7 +45,7 @@ inline void ItemObject::BeginSlide(Work *&work)
     work->timers[2] = 10;
     work->phase = 0.0f;
     subStep++;
-    AddHitEntry();
+    RegisterLaid();
 }
 
 /* Stop hitting and stop moving. */

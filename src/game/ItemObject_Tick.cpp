@@ -662,9 +662,9 @@ void Item_Tick_Mushroom(ItemObject *self) {
         return;
     }
     if (self->kind == ITEM_MIRACLE_KINOKO) {
-        Item_BuildLocalTransformFromHandJoint(1.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_AS_IS);
+        Item_PlaceAtHand(1.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_AS_IS);
     } else {
-        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_AS_IS);
+        Item_PlaceAtHand(0.0f, DEG_TO_RAD(165.0f), 1.0f, self, ITEMHOLD_AS_IS);
     }
     if (self->kind == ITEM_KYODAIKA_KINOKO) {
         PulseKey keys[3] = {

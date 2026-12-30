@@ -113,7 +113,7 @@ static inline void TickHeld(ItemObject *self, TeresaWork *work) {
         self->ShowOnHand(TERESAANIM_HELD);
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, ITEMHOLD_FADE_IN);
+        Item_PlaceAtHand(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, ITEMHOLD_FADE_IN);
         if (work->driver->IsFirstPersonViewer()) {
             self->sprite.flags |= SPRITE_HIDDEN;
         } else {

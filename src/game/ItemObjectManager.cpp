@@ -130,7 +130,7 @@ void ItemObjectManager::TickActiveItems() {
     }
 
     frame++;
-    ItemHitRegistry_PruneStale();
+    LaidItems_PruneStale();
 }
 
 /* The ground type and height under pos, for the shadow. */
@@ -224,7 +224,7 @@ void ItemObjectManager_Init() {
     g_itemObjectManager.shadowObj = new clNormal3D(g_effectModelTable[FXMODEL_TIP_AURA_W].archive, 1);
     AnimStatePool_ZeroInit();
     g_itemObjectManager.frame = 0;
-    ItemHitRegistry_Reset();
+    LaidItems_Reset();
 }
 
 void ItemObjectManager_Update() {

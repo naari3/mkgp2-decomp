@@ -138,7 +138,7 @@ void Item_Tarai_Active(ItemObject *self, ItemWorkCommon *work)
             float speed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y,
                 speed, 0.0f);
-            KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
+            KartDriver_MoveToCentrePlane(&self->position, self->position, work->driver);
             self->scale = 3.0f;
             self->sprite.alpha = 1.0f;
             self->sprite.shown = 1;
@@ -154,7 +154,7 @@ void Item_Tarai_Active(ItemObject *self, ItemWorkCommon *work)
         case ITEM_STEP_RUN: {
             self->HideInFirstPerson(work->driver);
             Vec bind = { 0.0f, 0.0f, -0.8f };
-            bind.x = 1.8f + work->driver->GetVfxBindHeightOffset();
+            bind.x = 1.8f + work->driver->GetHeldItemLift();
             Vec rotation = { DEG_TO_RAD(110.0f), 0.0f, 0.0f };
             self->HoldInHandEuler(bind, rotation, ITEMHOLD_FADE_IN, 3.0f);
             switch (work->launch) {

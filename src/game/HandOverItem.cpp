@@ -84,7 +84,7 @@ enum HandOverStealSubStep {
 /* The item floats a little above a kart's hand. */
 static inline void GetPlaceAboveHand(KartDriver *&kart, Vec &at) {
     kart->GetJointTranslation(KARTJOINT_HAND, &at);
-    at.y += kart->GetVfxBindHeightOffset();
+    at.y += kart->GetHeldItemLift();
     at.y += 3.0f;
 }
 

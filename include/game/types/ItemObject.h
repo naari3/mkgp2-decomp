@@ -117,8 +117,8 @@ struct ItemObject {
     void GetCenter(Vec &itemPos);
     void MoveToKartFront(KartDriver *target, Vec &out);
     KartDriver *GetContactKart();
-    int AddHitEntry();
-    unsigned char RemoveHitEntry(int unused, int *outTotal = 0);
+    int RegisterLaid();
+    unsigned char MustLeaveCourse(int unused, int *outTotal = 0);
     void ApplyEffectToTarget(KartDriver *target, int collision);
     void FreeToPool();
 

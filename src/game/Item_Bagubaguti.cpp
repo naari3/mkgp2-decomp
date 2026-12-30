@@ -38,7 +38,7 @@ enum BaguAnim {
  * On the ground it wanders in a slow circle around the spot it landed on,
  * never more than 100 units from it, turning off walls and karts that deflect
  * it. A kart it bites loses its item (KartDriver::CancelItem) as a hit. It
- * goes when the hit registry drops it (ItemObject::RemoveHitEntry; the
+ * goes when the laid item registry drops it (ItemObject::MustLeaveCourse; the
  * 900-frame timer passed there is not used): the oldest dropped items go
  * while more than three are on the course. */
 static void Item_Bagubaguti_Fade(ItemObject *self);
@@ -122,7 +122,7 @@ static inline void Wander(ItemObject *self, ItemWorkCommon *work) {
 
 /* On the ground: after 10 frames it walks in a turning circle, turned back
  * when it strays 100 from where it stopped, and reacts to karts and walls.
- * It goes once the item-hit registry marks it. */
+ * It goes once the laid item registry marks it. */
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *work) {
     Vec wallN;
     Vec wallPos;
@@ -137,7 +137,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *work) {
         work->timers[2] = 10;
         work->seCh = -1;
         self->subStep++;
-        self->AddHitEntry();
+        self->RegisterLaid();
     case ITEM_DROPPED_SLIDE:
         if (work->timers[2] == 0) {
             work->angle = 0.0f;
@@ -187,7 +187,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *work) {
     if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed) {
         self->velocity.y = 0.0f;
     }
-    if (self->RemoveHitEntry(work->timers[0])) {
+    if (self->MustLeaveCourse(work->timers[0])) {
         SoundMgr_EndSE(SE_BAGUBAGUTI, work->seCh);
         self->HitOff();
         self->Dispose();

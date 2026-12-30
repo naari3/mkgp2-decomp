@@ -41,7 +41,7 @@
  * (g_kannsyakuDamaPieceBends), falling and steering by
  * ItemObject::HomingScanAndSteer. A piece that hits a kart or an item bursts
  * (Effect_Kansyakudama_Update); caught by a tornado, it whirls round it; a fall
- * makes it fall and fade; when the hit registry drops it, it is just gone. */
+ * makes it fall and fade; when the laid item registry drops it, it is just gone. */
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { DEG_TO_RAD(-7.0f), DEG_TO_RAD(12.0f), 0.0f },
     { DEG_TO_RAD(-8.5f), DEG_TO_RAD(8.0f), 0.0f },
@@ -211,14 +211,14 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *work) {
             self->sprite.alpha = 1.0f;
             self->scale = 0.8f * work->driver->GetItemSizeFactor();
             work->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
-            KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
+            KartDriver_MoveToCentrePlane(&self->position, self->position, work->driver);
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&work->dir), 5.0f,
                                            g_kannsyakuDamaPieceBends[self->variant].pitch);
             Vec2_RotateY(&self->velocity, &self->velocity, g_kannsyakuDamaPieceBends[self->variant].yaw);
             self->FaceVelocity();
             self->HitOnWithShadow();
             work->timers[0] = 900;
-            self->AddHitEntry();
+            self->RegisterLaid();
             work->timers[1] = 0;
             self->subStep++;
         case ITEM_TOSS_FLY:
@@ -291,7 +291,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *work) {
                 return;
             }
         }
-        if (self->RemoveHitEntry(work->timers[0])) {
+        if (self->MustLeaveCourse(work->timers[0])) {
             self->HitOff();
             Vanish(self);
         }

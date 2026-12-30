@@ -192,7 +192,7 @@ static void Banana_SetIdleAnim(ItemObject *self) {
 enum BananaThrownSubStep {
     BANANA_SHOT_FLY = 1, /* from the banana cannon's second hit: homes for 300 frames */
     BANANA_FALL = 2,
-    BANANA_ON_GROUND = 3 /* lies there until the item-hit registry drops it */
+    BANANA_ON_GROUND = 3 /* lies there until the laid item registry drops it */
 };
 
 /* The banana in the hand (ITEM_STEP_HELD), then thrown: it flies, falls and
@@ -211,7 +211,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
                 self->SpawnGroundExplosionAndFX();
             } else {
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, 1.0f, 0.0f);
-                KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
+                KartDriver_MoveToCentrePlane(&self->position, self->position, w->driver);
             }
             self->scale = 2.5f;
             self->sprite.alpha = 1.0f;
@@ -396,7 +396,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
                     }
                     w->timers[0] = 900;
                     self->subStep = BANANA_ON_GROUND;
-                    self->AddHitEntry();
+                    self->RegisterLaid();
                 }
                 Banana_SetIdleAnim(self);
                 self->Stop();
@@ -414,7 +414,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             self->React(ITEM_REACT_FELL);
             return;
         }
-        if (self->subStep == BANANA_ON_GROUND && self->RemoveHitEntry(w->timers[0])) {
+        if (self->subStep == BANANA_ON_GROUND && self->MustLeaveCourse(w->timers[0])) {
             self->HitOff();
             DrawEffect_FinishAndClear(&w->chained);
             if (self->kind != ITEM_BANANA_HOU_2_HIT && self->kind != ITEM_DOKU_BANANA_HOU_2_HIT) {

@@ -49,7 +49,7 @@ void Item_Tick_Unibo(ItemObject *self) {
         }
         self->FreeToPool();
     } else {
-        Item_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, ITEMHOLD_FADE_IN);
+        Item_PlaceAtHand(5.0f, 0.0f, 0.5f, self, ITEMHOLD_FADE_IN);
     }
 }
 

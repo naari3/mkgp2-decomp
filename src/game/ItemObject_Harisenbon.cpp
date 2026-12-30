@@ -249,14 +249,14 @@ static inline void TickHeld(ItemObject *self, HarisenbonWork *work) {
     }
 }
 
-/* Stuck in the ground under a ring of stars, until the hit registry drops
+/* Stuck in the ground under a ring of stars, until the laid item registry drops
  * it. */
 static inline void TickPlanted(ItemObject *self, HarisenbonWork *work) {
     switch (self->mode) {
     case ITEM_STEP_SETUP:
         work->timers[0] = 900;
         work->phase = HARISENBON_PHASE_PLANTED;
-        self->AddHitEntry();
+        self->RegisterLaid();
         work->starRing = DrawEffect_SpawnDirect(Effect_StarRing_Update);
         if (work->starRing != 0) {
             Vec3_Copy(&work->starRing->pos, &self->position);
@@ -424,7 +424,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 return;
             }
         }
-        if (work->phase == HARISENBON_PHASE_PLANTED && self->RemoveHitEntry(work->timers[0])) {
+        if (work->phase == HARISENBON_PHASE_PLANTED && self->MustLeaveCourse(work->timers[0])) {
             self->HitOff();
             DrawEffect_FinishAndClear(&work->starRing);
             self->SetState(ITEM_STATE_DONE);

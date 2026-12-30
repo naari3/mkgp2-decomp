@@ -207,7 +207,7 @@ enum PakkunStep {
 };
 enum PakkunPlantedSubStep {
     PAKKUN_GROW = 1, /* the head's growing animation, up to 120 frames */
-    PAKKUN_SNAP = 2  /* snaps at karts until its hit registry entry goes */
+    PAKKUN_SNAP = 2  /* snaps at karts until its laid item entry goes */
 };
 
 /* In the hand, until it is thrown or taken away. */
@@ -221,7 +221,7 @@ static inline void TickHeld(ItemObject *self, PakkunFlowerWork *work) {
         self->BeginFadeIn();
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.5f, self, ITEMHOLD_FADE_IN);
+        Item_PlaceAtHand(0.0f, DEG_TO_RAD(165.0f), 1.5f, self, ITEMHOLD_FADE_IN);
         self->rotation.y =
             Angle_Wrap(DEG_TO_RAD(165.0f) + Mtx_GetYawOfPosZ(work->driver->GetKartRootMtx()));
         if (work->head != 0) {
@@ -288,7 +288,7 @@ static inline void StartHunting(ItemObject *self, PakkunFlowerWork *work) {
 
 /* In the hand until used, then thrown until it lands (ITEM_STEP_THROWN), then
  * planted: the head grows, its size following a curve, and hunts karts until
- * the hit registry drops it or for three bites. Karts that touch the pot lose
+ * the laid item registry drops it or for three bites. Karts that touch the pot lose
  * their item too; an item that hits either part knocks the plant away. */
 void Item_PakkunFlower_HeldThrownPlanted(ItemObject *self, PakkunFlowerWork *work) {
     Vec normal;
@@ -312,7 +312,7 @@ void Item_PakkunFlower_HeldThrownPlanted(ItemObject *self, PakkunFlowerWork *wor
             }
             self->sprite.castShadow = 1;
             self->subStep++;
-            self->AddHitEntry();
+            self->RegisterLaid();
         case ITEM_STEP_RUN:
             self->FallAndSteer();
             self->EaseScale(4.5f);
@@ -416,7 +416,7 @@ void Item_PakkunFlower_HeldThrownPlanted(ItemObject *self, PakkunFlowerWork *wor
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->subStep == PAKKUN_SNAP && self->RemoveHitEntry(work->timers[0])) {
+        if (self->subStep == PAKKUN_SNAP && self->MustLeaveCourse(work->timers[0])) {
             self->HitOff();
             ReleaseHead(work);
             Item_FreeAndClear(&work->head);

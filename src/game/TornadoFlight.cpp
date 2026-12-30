@@ -143,7 +143,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
     }
 
     sub->common.driver->GetJointTranslation(KARTJOINT_HAND, &sub->common.anchor);
-    Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
+    Item_PlaceAtHand(0.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
     for (; i < TORNADO_CHILDREN; i++) {

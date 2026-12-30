@@ -249,7 +249,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             Timers_Start(sub->timers, 900);
             sub->timers[2] = 0;
             self->subStep++;
-            self->AddHitEntry();
+            self->RegisterLaid();
             /* fall through */
         case GABYOU_FALL:
             self->FallAndSteer();
@@ -355,7 +355,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_FELL);
             return;
         }
-        if (self->RemoveHitEntry(sub->timers[0]) != 0) {
+        if (self->MustLeaveCourse(sub->timers[0]) != 0) {
             self->HitOff();
             DrawEffect_FreeAndClear(&sub->fx);
             DrawEffect_FreeAndClear(&sub->fx);

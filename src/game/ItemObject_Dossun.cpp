@@ -106,7 +106,7 @@ static float Dossun_ClampPitch(float pitch) {
  * (0 is ITEM_STEP_SETUP). */
 enum DossunStep {
     DOSSUN_RISE = 2,  /* thrown: homes in while it rises 60 above the ground */
-    DOSSUN_STOMP = 3  /* stomps on the spot until its hit registry entry goes */
+    DOSSUN_STOMP = 3  /* stomps on the spot until its laid item entry goes */
 };
 enum DossunRiseSubStep {
     DOSSUN_RISE_DIP = 1, /* sinks for 10 frames */
@@ -232,7 +232,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *work) {
             self->BeginTracking();
             work->yaw = Vec3_ToYaw(&work->dir);
             work->timers[0] = 900;
-            self->AddHitEntry();
+            self->RegisterLaid();
             self->SetSubStep(DOSSUN_STOMP_FALL);
         case DOSSUN_STOMP_FALL:
             switch (self->mode) {
@@ -280,7 +280,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *work) {
                 break;
             }
             if (work->timers[1] == 0) {
-                if (!self->RemoveHitEntry(work->timers[0])) {
+                if (!self->MustLeaveCourse(work->timers[0])) {
                     self->SetSubStep(DOSSUN_STOMP_LIFT);
                 } else {
                     self->HitOff();

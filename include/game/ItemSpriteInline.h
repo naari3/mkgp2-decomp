@@ -45,7 +45,7 @@ inline void ItemObject::HideInFirstPerson(struct KartDriver *kart)
  * from the driver's own seat. */
 inline void ItemObject::HoldOnHandJoint(struct KartDriver *&kart, float height, float yaw, float scale)
 {
-    Item_BuildLocalTransformFromHandJoint(height, yaw, scale, this, ITEMHOLD_FADE_IN);
+    Item_PlaceAtHand(height, yaw, scale, this, ITEMHOLD_FADE_IN);
     HideInFirstPerson(kart);
 }
 

@@ -222,7 +222,7 @@ void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work) {
         if (self->variant != ITEMORIGIN_HAND) {
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y,
                                            g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
-            KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
+            KartDriver_MoveToCentrePlane(&self->position, self->position, work->driver);
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
             self->sprite.shown = 1;

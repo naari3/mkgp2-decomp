@@ -2,7 +2,7 @@
  * it_l_03_m_block.dat): held in the hand, thrown ahead, they home on a kart and
  * bounce off walls; a kart or item hit breaks them into pieces
  * (Item_ShellPile_Spawn). One that drops off the course falls on while it
- * fades; one that lands stays until the hit registry drops it (RemoveHitEntry;
+ * fades; one that lands stays until the laid item registry drops it (MustLeaveCourse;
  * the 900-frame timer passed there is not used). ITEM_REACT_TIMEOUT is never
  * set for a block. */
 #include "game/DegToRad.h"
@@ -132,7 +132,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* In the hand until thrown or discarded; then it homes and reacts to karts,
- * items, walls and falls, until the item-hit registry drops it. */
+ * items, walls and falls, until the laid item registry drops it. */
 void Item_Block_Active(ItemObject *self, ItemWorkCommon *work) {
     Vec jointPosition;
     Vec wallNormal;
@@ -151,7 +151,7 @@ void Item_Block_Active(ItemObject *self, ItemWorkCommon *work) {
             self->HitOnWithShadow();
             Timers_Start(work->timers, 900);
             ++self->subStep;
-            self->AddHitEntry();
+            self->RegisterLaid();
         case ITEM_TOSS_FLY:
             self->HomingScanAndSteer(&self->rotation.y, 1);
             break;
@@ -221,7 +221,7 @@ void Item_Block_Active(ItemObject *self, ItemWorkCommon *work) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
-        if (self->RemoveHitEntry(work->timers[0])) {
+        if (self->MustLeaveCourse(work->timers[0])) {
             self->HitOff();
             self->Dispose();
         }

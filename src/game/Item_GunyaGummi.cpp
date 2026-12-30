@@ -173,7 +173,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *work) {
         self->BeginFadeIn();
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(160.0f), 1.5f, self, ITEMHOLD_FADE_IN);
+        Item_PlaceAtHand(0.0f, DEG_TO_RAD(160.0f), 1.5f, self, ITEMHOLD_FADE_IN);
         if (work->anim) {
             float y;
             AnimState *const anim = work->anim;

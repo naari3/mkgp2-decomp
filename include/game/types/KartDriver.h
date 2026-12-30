@@ -312,7 +312,7 @@ struct KartDriver {
     float GetKartSizeFactor() const;
     float GetItemSizeFactor();
     float GetFxSizeFactor() const;
-    float GetVfxBindHeightOffset() const;
+    float GetHeldItemLift() const;
     float GetHeldItemScale() const;
     int GetCharaIndex() const;
     int GetItemCollision() const;
@@ -338,7 +338,7 @@ struct KartDriver {
     void FollowShadow();
     void SwingPonytail();
     void StepTransition();
-    int IsRacer();
+    int IsRaceKart();
     inline void StopItemSound(); /* KartItem.cpp */
     int EffectsEnabled();
     unsigned char InFirstPersonView();

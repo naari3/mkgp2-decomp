@@ -30,7 +30,7 @@ void Item_Tick_Magnet(ItemObject *self) {
         work->fx = DrawEffect_SpawnDirect(Effect_MagnetRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
-        Item_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, ITEMHOLD_FADE_IN);
+        Item_PlaceAtHand(1.0f, 0.0f, 1.0f, self, ITEMHOLD_FADE_IN);
         camera = &g_drawEffectCamera.eye;
         self->rotation.x = Vec3_PitchTo(camera, &self->position);
         self->rotation.y = Vec3_HorizontalYawTo(camera, &self->position);

@@ -331,16 +331,16 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
         case ITEM_STEP_RUN:
             switch (self->kind) {
             case ITEM_JIGEN_BAKUDAN_SMALL:
-                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, self, ITEMHOLD_FADE_IN);
+                Item_PlaceAtHand(0.0f, DEG_TO_RAD(-15.0f), 1.0f, self, ITEMHOLD_FADE_IN);
                 break;
             case ITEM_JIGEN_BAKUDAN_BIG:
-                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(-15.0f), 1.0f, self, ITEMHOLD_FADE_IN);
+                Item_PlaceAtHand(0.0f, DEG_TO_RAD(-15.0f), 1.0f, self, ITEMHOLD_FADE_IN);
                 break;
             case ITEM_HANDLE_KIN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.6f, self, ITEMHOLD_FADE_IN);
+                Item_PlaceAtHand(0.0f, DEG_TO_RAD(165.0f), 0.6f, self, ITEMHOLD_FADE_IN);
                 break;
             case ITEM_MEMAI_KIN:
-                Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 0.6f, self, ITEMHOLD_FADE_IN);
+                Item_PlaceAtHand(0.0f, DEG_TO_RAD(165.0f), 0.6f, self, ITEMHOLD_FADE_IN);
                 break;
             }
             self->HideInFirstPerson(work->driver);
