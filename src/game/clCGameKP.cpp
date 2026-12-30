@@ -657,7 +657,6 @@ void clCGameKP::InitFields() {
  * fire animation's flame joint, and random table positions from the clock
  * for the wait and the attack choice. */
 inline BossKoopa::BossKoopa(int waitMin, int waitMax) {
-
     for (int i = 0; i < 4; i++) {
         anims[i] = 0;
     }
@@ -702,7 +701,6 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) {
  * Bowser), the koopadead effect and the camera, and finds the lava, sky dome,
  * cloud and lava-flow joints it animates. */
 inline DefeatDemo::DefeatDemo() {
-
     body = 0;
     hand = 0;
     effect = 0;
@@ -1096,7 +1094,6 @@ static inline void AnimateScenery(HSD_JObj *&lavaA, HSD_JObj *&lavaB, HSD_JObj *
  * animations at the frame, the lava scrolling and the sky turning as in
  * the race, and the flash from frame 192 to 230. */
 inline void DefeatDemo::Update() {
-
     if (first == 1) {
         first = 0;
     } else {

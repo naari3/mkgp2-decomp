@@ -249,7 +249,6 @@ struct ShieldChildCursor {
  * outside the challenge cups, and only for characters 0-14. */
 static inline int KartFx_GetCharacter(KartDriver *driver)
 {
-
     if (driver == 0) {
         return -1;
     }
@@ -317,7 +316,6 @@ inline void DrawEffect::ChainBuildMatrix(float m[4][4])
  * 2 and 3. */
 inline void DrawEffect::ChainUpdateEnds()
 {
-
     if (this != 0) {
         Vec edge;
         Vec ends[2];
@@ -681,7 +679,6 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
 
     for (i = 0; i < 3; i++) {
         if (ext->children[i] != 0) {
-
             Vec3_Copy(&ext->children[i]->pos, &self->pos);
             BazookaBlastCurve *curve = &kBazookaBlastCurves[i];
             if (curve->keys[0] <= ext->clock.time && ext->clock.time < curve->keys[2]) {
@@ -1723,7 +1720,6 @@ void KartFx_Mud_Update(DrawEffect *self)
  * the kart's speed. */
 void KartFx_GrassAhead_Update(DrawEffect *self)
 {
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_GRASS_AHEAD);
@@ -1775,7 +1771,6 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
  * animation is done. */
 void KartFx_GrassBehind_Update(DrawEffect *self)
 {
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_GRASS_BEHIND);
@@ -3554,7 +3549,6 @@ void KartFx_Curse_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
-
 /* Parent of two wheel children (Effect_Kakukaku_SpawnChildren), one per rear
  * wheel. It fades in while the driver has ITEMFX_DEKATIBI_TIYA or
  * ITEMFX_KAKUKAKU_TIYA, spins at a random rate and drives both children each
@@ -3727,7 +3721,6 @@ void Effect_OilSplash_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-
         self->slot.BindResourceEx(FXMODEL_OIL_HANE);
         self->work.fadeOut.level = 1.0f;
         self->work.fadeOut.size = 0.25f * Rand_RangeFloat(0.5f, 1.5f);
@@ -3913,7 +3906,6 @@ void Effect_FreezeKart_Update(DrawEffect *self)
  * kart's effect state frees it with `finished`. */
 void Effect_ItemSeal_Update(DrawEffect *self)
 {
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_IT_E_00_ITEM_SEAL);

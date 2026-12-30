@@ -23,7 +23,6 @@
 /* The course's placed models. The classes live in this unit's unnamed
  * namespace: their RTTI names read "@unnamed@mapobject_cpp@::clModel". */
 namespace {
-
 class clModel {
 public:
     clModel *next;
@@ -259,7 +258,6 @@ public:
         param = (const Vec *)d->param;
     }
 };
-
 } /* namespace */
 inline void clModelGroup::UpdateGroup() {
     for (clModel *o = models; o != 0; o = o->next) {

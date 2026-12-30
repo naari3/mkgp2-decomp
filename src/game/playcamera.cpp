@@ -522,7 +522,6 @@ inline void clPlayCamera::StepSpin() {
             spin.angle = 0.0f;
         }
     }
-
 }
 
 /* A twentieth of the way to targetSaturation in each frame. */
@@ -537,7 +536,6 @@ inline void clPlayCamera::EaseSaturation() {
             saturation = targetSaturation;
         }
     }
-
 }
 
 /* The normal camera step: the spin and shake, the speed-effect saturation

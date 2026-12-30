@@ -777,7 +777,6 @@ void ItemGridState::InitSprites() {
 /* Makes the panel, the table of 6 x 11 item tiles (unknown until owned), the
  * character's head and the dimming sprite, all hidden. */
 ItemSelectState::ItemSelectState() {
-
     refill = 0;
     prompt = 0;
     fadeAlpha = 0;

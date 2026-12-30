@@ -556,7 +556,6 @@ inline void JDCamera::UpdateJumpCamera() {
  * panel off to the left once exiting. */
 inline void TimerDisplay::UpdateDigits() {
     if (exiting == 1) {
-
         if (slide >= 1.0f) {
             return;
         }
@@ -608,7 +607,6 @@ inline void clCGameDN::CountTimeDown() {
 }
 
 inline void clCGameDN::ShowResult() {
-
     KeepAtMost(coinCount, 15);
     grid->pending = coinCount - grid->next;
     SetChallengeCoins(coinCount);

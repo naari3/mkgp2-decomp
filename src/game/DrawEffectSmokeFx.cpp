@@ -707,7 +707,6 @@ void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
  * handle and the two tyre items; 0 for a wheel). Children 1 and 2 also cycle
  * a flicker phase. */
 void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
-
     if (this != 0) {
         Vec diff;
         DrawEffectWork *group = &work;

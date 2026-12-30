@@ -2293,7 +2293,6 @@ int KartDriver::ReleaseHeldItem(int releaseMode) {
  * steps the held item effect and keeps
  * its trailing sound effect following the kart until the item is cleared. */
 int KartDriver::TickHonooNoMoto() {
-
     if (currentISESlot == -1) {
         return 0;
     }
@@ -2325,7 +2324,6 @@ int KartDriver::TickHonooNoMoto() {
 /* The conga drum (ITEM_CONGA): steps the beat of the held item effect and
  * clears the item once the stun has run its course. */
 int KartDriver::TickConga() {
-
     if (currentISESlot == -1) {
         return 0;
     }

@@ -104,7 +104,6 @@ void VfxSlotMgr_Shutdown() {
 /* Frustum-cull each live entry, advance its VfxSlot animation and run its
  * draw hook. */
 static void TickDrawEffectPool() {
-
     for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         if (g_drawEffectSlots[i].active) {
             if (g_drawEffectSlots[i].slot.flags & SPRITE_ALWAYS_VISIBLE) {

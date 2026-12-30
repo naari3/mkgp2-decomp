@@ -120,7 +120,6 @@ static void TurnArrow(Sprite *&arrow, float deg);
  * the last cup unless the ura page is open, and on cup 6 while the last
  * cup is still locked. */
 inline void clFlowCup::UpdateSides() {
-
     RefreshUnlocks(cursor);
     showArrowLeft = 0;
     Sprite *spr = arrowLeft;
@@ -273,7 +272,6 @@ clFlowCup::clFlowCup() {
 }
 
 clFlowCup::~clFlowCup() {
-
     DestroyRumbleController();
     g_roundIndex = GetRound();
     MenuInput_Disable();
@@ -464,7 +462,6 @@ inline void clFlowCup::StartSelection() {
  * frame out and returns the next scene once the banner has played out;
  * STATE_PAGE_TURN slides the pages over 20 frames. Returns -1 until then. */
 int clFlowCup::Update() {
-
     RumbleUpdate();
     if (advance != 0) {
         state++;
@@ -574,7 +571,6 @@ int clFlowCup::Update() {
         }
         break;
     case STATE_PAGE_TURN: {
-
         if (mode == PAGE_SECOND) {
             cupSlideX = -640.0f * ((float)timer / 20.0f);
         } else {
@@ -664,7 +660,6 @@ inline void clFlowCup::DrawChosenCup() {
  * page its star), the cup name, the round marks and the message; during a
  * page turn also the other page and its icons. */
 void clFlowCup::Draw() {
-
     DrawSprite(pageTitle);
     DrawSprite(pageBack);
     DrawSprite(banner);

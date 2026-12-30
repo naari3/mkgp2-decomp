@@ -51,7 +51,6 @@ enum WaraiAnim {
     WARAIANIM_CLING = 4
 };
 
-
 /* The laughing bag (ITEM_WARAI_BUKURO, it_j_01_waraibukuro.dat). Held until
  * used, then thrown and flying for 300 frames (Item_WaraiBukuro_HeldThrown).
  * A kart it hits gets it stuck above it, swinging and laughing

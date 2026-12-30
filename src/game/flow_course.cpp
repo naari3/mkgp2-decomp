@@ -827,7 +827,6 @@ inline void CourseBanner::Draw() {
  * last, on top) and the arrows; in versus also the players' icons and the
  * banner of the course they picked. */
 void clFlowCourse::Draw() {
-
     DrawSprite(left);
     DrawSprite(right);
     DrawSprite(cupName);

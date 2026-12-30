@@ -204,7 +204,6 @@ inline void SprFlag::Hide() {
 
 /* Runs the fade, then the sprite. */
 inline void SprFlag::Update() {
-
     if (visible == 0) {
         return;
     }
@@ -232,7 +231,6 @@ inline SprFlag::SprFlag() {
 }
 
 clFlowRound::clFlowRound() {
-
     SpriteSystem_EnsureInit();
     short cup = g_cupRoundResRow[g_cupId];
     SetSyncTarget(FLOW_ROUND);
@@ -350,7 +348,6 @@ clFlowRound::clFlowRound() {
 }
 
 clFlowRound::~clFlowRound() {
-
     DestroyRumbleController();
     MenuInput_Disable();
     FlowTimer_Set(-1.0f);
@@ -569,7 +566,6 @@ int clFlowRound::Update() {
  * the course name, then the four tiles with the selected one over the
  * others: on top for the lower tiles (1, 3), first for the upper ones. */
 void clFlowRound::Draw() {
-
     DrawSprite(guide);
     DrawSprite(roundLine);
     DrawSprite(title);

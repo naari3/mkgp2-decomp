@@ -334,7 +334,6 @@ void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
  * reflecting shield, no hit as a ghost (ITEMFX_REIKONKA). */
 int KartDriver::GetItemCollision() const
 {
-
     if (itemBus->HasFlag(ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
     }

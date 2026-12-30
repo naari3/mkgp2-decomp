@@ -59,7 +59,6 @@ struct PulseKey {
     float v[9];
 };
 
-
 /* The animations of the fairy's model. */
 enum FairyAnim {
     FAIRYANIM_HELD = 0,

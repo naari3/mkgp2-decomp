@@ -417,7 +417,6 @@ inline void KPPlayerKart::PlayResultPose() {
  * the steering poses), shows the hand joint of pose, bobs the engine and
  * body joints and swings the attachment faster with a higher vel. */
 int KPPlayerKart::Update(float target) {
-
     if (kart == 0 || body == 0) {
         return 0;
     }
