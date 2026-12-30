@@ -142,6 +142,13 @@ inline void ItemSelectChildSprite::TickGlow() {
     }
 }
 
+/* One frame of a slide or a pop: the counter's value goes to `out`. */
+static inline unsigned char StepTo(std::auto_ptr<clFloatCounter> &slide, float &out) {
+    out = slide->Value();
+    slide->Step();
+    return slide->Done();
+}
+
 /* The held-item frame: slides in during the countdown, pops at "GO", slides
  * out at the end of the race. A new item blinks three times (25-frame
  * phases, darker for the first 5 frames of each); the roulette dims the
@@ -155,9 +162,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
         }
         break;
     case STATE_SLIDE_IN:
-        y = slide->Value();
-        slide->Step();
-        if (slide->Done()) {
+        if (StepTo(slide, y)) {
             state = STATE_READY;
             y = 0.0f;
         }
@@ -169,18 +174,14 @@ void ItemSelectChildSprite::Update(unsigned char active) {
         }
         break;
     case STATE_POP_GROW:
-        scale = slide->Value();
-        slide->Step();
-        if (slide->Done()) {
+        if (StepTo(slide, scale)) {
             state = STATE_POP_SHRINK;
             slide->Set(1.2f, 1.0f, 4);
             scale = 1.2f;
         }
         break;
     case STATE_POP_SHRINK:
-        scale = slide->Value();
-        slide->Step();
-        if (slide->Done()) {
+        if (StepTo(slide, scale)) {
             state = STATE_SHOWN;
             scale = 1.0f;
         }
@@ -192,9 +193,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
         }
         break;
     case STATE_SLIDE_OUT:
-        y = slide->Value();
-        slide->Step();
-        if (slide->Done()) {
+        if (StepTo(slide, y)) {
             state = STATE_HIDDEN;
             y = 220.0f;
         }

@@ -283,6 +283,17 @@ inline void clEFacePolyEffect::HoldPicture() {
     }
 }
 
+/* The bounce before Settle: tips back while growing, and goes on to `next`
+ * at `limit` degrees. */
+inline void clEFacePolyEffect::TipBack(float turn, float grow, float limit, int next) {
+    rot.x -= turn;
+    scale += grow;
+    if (rot.x <= limit) {
+        rot.x = 0.0f;
+        state = next;
+    }
+}
+
 /* The end of every dropped picture's bounce: shrinks to its size and tips
  * back to level. */
 inline void clEFacePolyEffect::Settle(float shrink, float turn) {
@@ -507,12 +518,7 @@ void clEFacePolyEffect::UpdDrop() {
         }
         break;
     case FACEDROP_TIP_BACK:
-        rot.x -= 8.0f;
-        scale += 0.07f;
-        if (rot.x <= -20.0f) {
-            rot.x = 0.0f;
-            state = FACEDROP_SETTLE;
-        }
+        TipBack(8.0f, 0.07f, -20.0f, FACEDROP_SETTLE);
         break;
     case FACEDROP_SETTLE:
         Settle(0.1f, 8.0f);
@@ -567,12 +573,7 @@ void clEFacePolyEffect::UpdBounce() {
         }
         break;
     case FACEFLIP_TIP_BACK:
-        rot.x -= 8.0f;
-        scale += 0.07f;
-        if (rot.x <= -20.0f) {
-            rot.x = 0.0f;
-            state = FACEFLIP_SETTLE;
-        }
+        TipBack(8.0f, 0.07f, -20.0f, FACEFLIP_SETTLE);
         break;
     case FACEFLIP_SETTLE:
         Settle(0.1f, 8.0f);
@@ -675,12 +676,7 @@ void clEFacePolyEffect::UpdStar() {
         }
         break;
     case FACESTAR_TIP_BACK:
-        rot.x -= 6.0f;
-        scale += 0.05f;
-        if (rot.x <= -30.0f) {
-            rot.x = 0.0f;
-            state = FACESTAR_SETTLE;
-        }
+        TipBack(6.0f, 0.05f, -30.0f, FACESTAR_SETTLE);
         break;
     case FACESTAR_SETTLE:
         Settle(0.05f, 6.0f);
@@ -761,12 +757,7 @@ void clEFacePolyEffect::UpdWobble() {
         }
         break;
     case WOBBLEFACE_REAR:
-        rot.x -= 8.0f;
-        scale += 0.07f;
-        if (rot.x <= -20.0f) {
-            rot.x = 0.0f;
-            state = WOBBLEFACE_SETTLE;
-        }
+        TipBack(8.0f, 0.07f, -20.0f, WOBBLEFACE_SETTLE);
         break;
     case WOBBLEFACE_SETTLE:
         Settle(0.1f, 8.0f);
