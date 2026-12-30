@@ -264,8 +264,9 @@ inline void clFlowCourse::CreateMap() {
     map = new Sprite(SPR_TAB_CUPFIG, 1, 92.0f, 383.0f, 0.6f, 0.6f, 0.0f, 0.0f);
     mapIdA = map->FindParam(RES_CUPSEL_ICON_YI);
     mapIdB = map->FindParam(RES_CUPSEL_NAME_YI);
+    int cup;
     int sel = selection;
-    int cup = sel / 2;
+    cup = sel / 2;
     short(*mapIds)[2] = g_cupMapIds;
     *mapIdA = mapIds[cup][0];
     *mapIdB = mapIds[cup][1];
