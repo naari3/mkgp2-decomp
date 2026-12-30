@@ -261,6 +261,31 @@ static inline void Plant(ItemObject *self, PakkunFlowerWork *work) {
     self->NextSubStep();
 }
 
+/* A bite takes the kart's item; the third one ends the flower. */
+static inline void CountBite(PakkunFlowerWork *work, int hit) {
+    if (hit == ITEMCOLL_HIT) {
+        ItemTracker_GetTargetKart(work->hand)->CancelItem();
+        work->hand->DispatchHit(0, 0, 0);
+        work->hits++;
+        if (work->hits >= 3) {
+            work->timers[0] = 0;
+        }
+    }
+}
+
+/* Settled on the ground: hunts for 900 frames. */
+static inline void StartHunting(ItemObject *self, PakkunFlowerWork *work) {
+    if (work->timers[0] == 0) {
+        work->timers[0] = 900;
+        work->pace = 1.0f;
+        if (work->hand != 0) {
+            work->hand->sprite.SetAnim(PAKKUNANIM_IDLE);
+        }
+        work->hits = 0;
+        self->subStep++;
+    }
+}
+
 /* Held, flying and landed states of the pakkun flower item and its partner
  * object. Sub-state 1 holds it in the kart's hand until it is thrown,
  * sub-state 2 flies it until it lands, and sub-state 3 lets the partner spin
@@ -334,15 +359,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                     work->timers[0] = 0;
                 }
             }
-            if (work->timers[0] == 0) {
-                work->timers[0] = 900;
-                work->pace = 1.0f;
-                if (work->hand != 0) {
-                    work->hand->sprite.SetAnim(PAKKUNANIM_IDLE);
-                }
-                work->hits = 0;
-                self->subStep++;
-            }
+            StartHunting(self, work);
             break;
         case PAKKUN_SNAP:
             Item_PakkunFlower_ReturnAndAcquireTarget(self, work);
@@ -380,14 +397,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             case ITEMCOLL_BLOCKED:
             case ITEMCOLL_DEFLECTED:
             case ITEMCOLL_NO_HIT:
-                if (hit == ITEMCOLL_HIT) {
-                    ItemTracker_GetTargetKart(work->hand)->CancelItem();
-                    work->hand->DispatchHit(0, 0, 0);
-                    work->hits++;
-                    if (work->hits >= 3) {
-                        work->timers[0] = 0;
-                    }
-                }
+                CountBite(work, hit);
                 ItemTracker_SetTrackPhase(work->hand, 0);
                 break;
             case ITEMCOLL_HELD:

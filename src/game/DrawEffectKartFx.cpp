@@ -955,6 +955,19 @@ void KartFx_WaterRing_Update(DrawEffect *self)
     self->HideInFirstPerson();
 }
 
+/* One drift spark, on the wheels' sides in turn. */
+static inline void SpawnDriftSpark(KartFxState *fx) {
+    DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DriftSpark_Update);
+    if (effect) {
+        effect->variant = fx->driftSide;
+        effect->work.driver = fx->kart;
+        Vec3_Copy(&effect->vel, &fx->travel);
+        effect->scale = fx->driftGrowth;
+    }
+    fx->driftSide ^= 1;
+    fx->driftCooldown = 5;
+}
+
 /* The kart effect controller (KartFxState) spawns the smoke, tyre marks,
  * boost spark, star and drift effects for the terrain under the wheels
  * (KartFxState::terrain). */
@@ -1067,15 +1080,7 @@ void DrawEffect::DispatchTerrainFx(KartFxState *fx, ItemEffectBus *bus, int acti
         Float_StepUp(&fx->driftGrowth, 0.05f, 1.0f);
     } else fx->driftGrowth = 0.0f;
     if (active && 0.1f <= fx->tireStrength && !fx->driftCooldown) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DriftSpark_Update);
-        if (effect) {
-            effect->variant = fx->driftSide;
-            effect->work.driver = fx->kart;
-            Vec3_Copy(&effect->vel, &fx->travel);
-            effect->scale = fx->driftGrowth;
-        }
-        fx->driftSide ^= 1;
-        fx->driftCooldown = 5;
+        SpawnDriftSpark(fx);
     }
     if (fx->driftCooldown) --fx->driftCooldown;
     if (active && 0.1f <= fx->tireStrength && !fx->driftGlow) {
@@ -2192,6 +2197,26 @@ static inline void Shield_Setup(DrawEffect *self) {
     self->GoTo(SHIELD_HELD);
 }
 
+/* The open shield's parts at the start of its hold. */
+static inline void Shield_StartHold(DrawEffect *self, int active) {
+    self->slot.visible = 1;
+    if (active)
+        self->slot.alpha = 1.0f;
+    else
+        self->slot.alpha = 0.0f;
+    self->rot.z = 0.0f;
+    Shield_HoldArrow(self->work.children[SHIELD_ARROW], active);
+    Shield_HidePart(self->work.children[SHIELD_GLOW]);
+    Shield_HoldArrow(self->work.children[SHIELD_REFLECT_ARROW], active);
+    if (self->work.children[SHIELD_WAVE]) {
+        self->work.children[SHIELD_WAVE]->slot.visible = 1;
+        self->work.children[SHIELD_WAVE]->slot.alpha = 0.0f;
+    }
+    self->work.charge.scale = 1.0f;
+    self->work.charge.t = 0.0f;
+    ++self->step;
+}
+
 /* The shield around the kart while ITEMFX_SHIELD is set (variant 0:
  * FXMODEL_SIELD_ARROW.._SIELD_WAVE) or the reflect shield while
  * ITEMFX_HANSYA_SHIELD is set (variant 1: FXMODEL_IT_G_01_REFLECT_SHIELD and
@@ -2220,22 +2245,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     case SHIELD_HELD:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
-            self->slot.visible = 1;
-            if (active)
-                self->slot.alpha = 1.0f;
-            else
-                self->slot.alpha = 0.0f;
-            self->rot.z = 0.0f;
-            Shield_HoldArrow(self->work.children[SHIELD_ARROW], active);
-            Shield_HidePart(self->work.children[SHIELD_GLOW]);
-            Shield_HoldArrow(self->work.children[SHIELD_REFLECT_ARROW], active);
-            if (self->work.children[SHIELD_WAVE]) {
-                self->work.children[SHIELD_WAVE]->slot.visible = 1;
-                self->work.children[SHIELD_WAVE]->slot.alpha = 0.0f;
-            }
-            self->work.charge.scale = 1.0f;
-            self->work.charge.t = 0.0f;
-            ++self->step;
+            Shield_StartHold(self, active);
             break;
         case DRAWEFFECT_STATE_RUN: break;
         }
@@ -2558,6 +2568,28 @@ void KartFx_DashLine_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
+/* The wheels that are flat. */
+static inline void PickFlatTires(ItemEffectBus *bus, unsigned char (&flames)[2]) {
+    if (bus->HasFlag(ITEMFX_PUNCTURE)) {
+        switch (bus->actionMode) {
+        case PUNCTURE_BOTH: flames[0] = 1; flames[1] = 1; break;
+        case PUNCTURE_LEFT: flames[0] = 1; break;
+        case PUNCTURE_RIGHT: flames[1] = 1; break;
+        }
+    }
+}
+
+/* One flame of the fire effect every 10 frames. */
+static inline void SpawnFlame(KartFxState *fx) {
+    DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Fire_Update);
+    if (effect) {
+        effect->work.driver = fx->kart;
+        effect->variant = fx->flashIndex;
+        fx->flashIndex = (fx->flashIndex + 1) % 4;
+    }
+    fx->flashDelay = 10;
+}
+
 /* The kart effect controller (KartFxState) spawns the effects for the kart's
  * item effect bus flags. The flags and latches are independent: callbacks can
  * mutate kart state, so later dispatches deliberately reload their flags. */
@@ -2574,13 +2606,7 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
         if (fx->elec) fx->elec->work.driver = fx->kart;
     }
     if (active && bus->HasFlag(ITEMFX_FIRE) && fx->flashDelay == 0) {
-        DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Fire_Update);
-        if (effect) {
-            effect->work.driver = fx->kart;
-            effect->variant = fx->flashIndex;
-            fx->flashIndex = (fx->flashIndex + 1) % 4;
-        }
-        fx->flashDelay = 10;
+        SpawnFlame(fx);
     }
     if (fx->flashDelay) --fx->flashDelay;
     if (bus->HasFlag(ITEMFX_FIRE)) fx->landDelay = 30;
@@ -2591,13 +2617,7 @@ void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int acti
     if (fx->landDelay) --fx->landDelay;
     if (active) {
         unsigned char flames[2] = { 0, 0 };
-        if (bus->HasFlag(ITEMFX_PUNCTURE)) {
-            switch (bus->actionMode) {
-            case PUNCTURE_BOTH: flames[0] = 1; flames[1] = 1; break;
-            case PUNCTURE_LEFT: flames[0] = 1; break;
-            case PUNCTURE_RIGHT: flames[1] = 1; break;
-            }
-        }
+        PickFlatTires(bus, flames);
         for (int i = 0; i < 2; ++i) {
             if (fx->boostPrevious[i] == 0 && flames[i] != 0) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TireCrash_Update);

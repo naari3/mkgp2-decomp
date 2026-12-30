@@ -155,6 +155,17 @@ enum HeartCompoundSubStep {
     HEART_TAKEN = 2   /* their items are gone */
 };
 
+/* Keeps the hearts at their place around the kart. */
+static inline void StayAtKart(ItemObject *self, ItemWorkCommon *work) {
+    if (work->driver != 0) {
+        Mtx44 m;
+        work->driver->GetRootMatrix44(m);
+        Mtx44_TransformVec3(&self->position, m, work->anchor);
+        self->position.y += work->height;
+        self->rotation.y = Angle_Wrap(work->phase + Mtx44_GetYawOfPosZ(m));
+    }
+}
+
 /* Used: six hearts circle every other kart that holds an item, and 20
  * frames later those karts lose their items; the heart then rises away. */
 void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *work) {
@@ -218,11 +229,5 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *work) {
         }
     }
     self->EaseScale(0.8f);
-    if (work->driver != 0) {
-        Mtx44 m;
-        work->driver->GetRootMatrix44(m);
-        Mtx44_TransformVec3(&self->position, m, work->anchor);
-        self->position.y += work->height;
-        self->rotation.y = Angle_Wrap(work->phase + Mtx44_GetYawOfPosZ(m));
-    }
+    StayAtKart(self, work);
 }

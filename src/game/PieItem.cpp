@@ -132,6 +132,25 @@ static inline void FreeItemSet(ItemWorkCommon *work)
     work->child = 0;
 }
 
+/* The pies in the hand, until they are thrown or taken away. */
+static inline void TickInHand(ItemObject *self, ItemWorkCommon *work) {
+    self->HoldOnItemSetHand(work->child, ITEMHOLD_FADE_IN, 0.0f, 0.0f, 0.9f);
+    self->HideInFirstPerson(work->driver);
+    switch (work->launch) {
+    case ITEM_LAUNCH_RELEASE:
+        self->LetGo(&work->launch);
+        FreeItemSet(work);
+        Item_InitLaunchFromKart(10.0f, 0.0f, self, 0);
+        self->NextStep();
+        break;
+    case ITEM_LAUNCH_DISCARD:
+        work->launch = 0;
+        FreeItemSet(work);
+        self->Finish();
+        break;
+    }
+}
+
 /* Held at the hand until used (with variant set it starts thrown); thrown, it
  * homes in on karts for 30 frames and falls. On the ground it turns face down
  * and slides to a stop. It splashes (SE_PIE_HIT) on a kart, a block, an item
@@ -161,21 +180,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             self->BeginFadeIn();
             ++self->subStep;
         case ITEM_STEP_RUN:
-            self->HoldOnItemSetHand(work->child, ITEMHOLD_FADE_IN, 0.0f, 0.0f, 0.9f);
-            self->HideInFirstPerson(work->driver);
-            switch (work->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->LetGo(&work->launch);
-                FreeItemSet(work);
-                Item_InitLaunchFromKart(10.0f, 0.0f, self, 0);
-                self->NextStep();
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                work->launch = 0;
-                FreeItemSet(work);
-                self->Finish();
-                break;
-            }
+            TickInHand(self, work);
         }
         return;
     case ITEM_STEP_THROWN:

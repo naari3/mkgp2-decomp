@@ -398,6 +398,18 @@ enum SealMissileClampStep {
     SEALMISSILE_DROP = 3     /* dropped and faded out */
 };
 
+/* The clamp ends when the kart is struck or the jump seal is gone. */
+static inline void CheckJumpSeal(SealMissileWork *work) {
+    ItemEffectBus *bus = work->target->itemBus;
+    if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
+        bus->ClearMask(ITEMFX_JUMP_FUUIN);
+        work->timers[0] = 0;
+    }
+    if (!bus->HasFlag(ITEMFX_JUMP_FUUIN)) {
+        work->timers[0] = 0;
+    }
+}
+
 /* Item_SealMissile_ClampOn for ITEM_JUMP_FUUIN_MISILE (0x59). */
 void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
     float m[4][4];
@@ -475,14 +487,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
             break;
         }
         if (work->timers[2] == 0) {
-            ItemEffectBus *bus = work->target->itemBus;
-            if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
-                bus->ClearMask(ITEMFX_JUMP_FUUIN);
-                work->timers[0] = 0;
-            }
-            if (!bus->HasFlag(ITEMFX_JUMP_FUUIN)) {
-                work->timers[0] = 0;
-            }
+            CheckJumpSeal(work);
         }
         if (work->timers[0] == 0) {
             SoundMgr_EndSE(SE_SEAL_MISSILE_CLAMP_JUMP, work->seCh);
@@ -517,6 +522,37 @@ static inline void SwingUp(SealMissileWork *work) {
     if (work->pitchVel < 0.0f) {
         work->pitchVel = -1.0f * work->pitchVel;
     }
+}
+
+/* 10 frames in, the clamp ends either way (sic); a kart struck by another
+ * item throws the seal off. */
+static inline void CheckShakenOff(SealMissileWork *work) {
+    if (work->timers[2] == 0) {
+        if (work->target->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
+            work->timers[0] = 0;
+            work->shaken = 1;
+        }
+        work->timers[0] = 0;
+    }
+}
+
+/* Clamped to the kart: the seal lies still from here on. */
+static inline void StartClamped(ItemObject *self, SealMissileWork *work, Vec &fwd) {
+    self->sprite.HideJoint("item_null2_joint");
+    self->sprite.SetMatrixSourceEnabled(1);
+    self->sprite.flags = SPRITE_OWN_ANIM;
+    self->StartSpriteAnim(SEALANIM_CLAMPED);
+    self->Stop();
+    work->sparkPoint = 0;
+    work->shaken = 0;
+    Timers_Start(work->timers, 1200);
+    work->timers[2] = 10;
+    work->pitchVel = 0.0f;
+    work->rollVel = 0.0f;
+    Vec3_Copy(&work->anchor, &self->position);
+    Vec3_Copy(&work->motion, &fwd);
+    work->seCh = -1;
+    self->subStep++;
 }
 
 /* The cans on the kart they hit: drawn onto the clamp point, then held there,
@@ -571,21 +607,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.HideJoint("item_null2_joint");
-            self->sprite.SetMatrixSourceEnabled(1);
-            self->sprite.flags = SPRITE_OWN_ANIM;
-            self->StartSpriteAnim(SEALANIM_CLAMPED);
-            self->Stop();
-            work->sparkPoint = 0;
-            work->shaken = 0;
-            Timers_Start(work->timers, 1200);
-            work->timers[2] = 10;
-            work->pitchVel = 0.0f;
-            work->rollVel = 0.0f;
-            Vec3_Copy(&work->anchor, &self->position);
-            Vec3_Copy(&work->motion, &fwd);
-            work->seCh = -1;
-            self->subStep++;
+            StartClamped(self, work, fwd);
         case ITEM_STEP_RUN:
             dist = SealMissile_DistanceMoved(self, work);
             if (0.1f < dist) {
@@ -645,13 +667,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
         }
         self->Place(m2);
         self->sprite.TickAnim();
-        if (work->timers[2] == 0) {
-            if (work->target->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
-                work->timers[0] = 0;
-                work->shaken = 1;
-            }
-            work->timers[0] = 0;
-        }
+        CheckShakenOff(work);
         if (work->timers[0] == 0) {
             SoundMgr_EndSE(SE_SEAL_MISSILE_CLAMP, work->seCh);
             self->NextStep();

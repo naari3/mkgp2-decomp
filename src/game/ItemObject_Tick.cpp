@@ -1409,6 +1409,17 @@ enum UsoAlarmStep {
     USOALARM_FADE_OUT = 3
 };
 
+/* Pulled out: rings for 180 frames with its lights on. */
+static inline void StartRinging(ItemObject *self, HandheldItemWork *work) {
+    if (self->sprite.state == SPRITE_ANIM_DONE) {
+        work->timers[0] = 180;
+        self->StartSpriteAnim(USOALARMANIM_RING);
+        work->applyTransform = 1;
+        work->fx = DrawEffect_SpawnDirect(Effect_UsoAlarmLights_Init);
+        self->step++;
+    }
+}
+
 /* The fake alarm (ITEM_USO_ALARM) once released, attached over the kart. It
  * hits all drivers, then on the trigger flag switches to its second animation
  * for 180 frames with a child effect, and fades out. Its offset eases toward
@@ -1424,13 +1435,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *work) {
         self->PropagateHitToAllDrivers(work->driver);
         self->step++;
     case USOALARM_RING:
-        if (self->sprite.state == SPRITE_ANIM_DONE) {
-            work->timers[0] = 180;
-            self->StartSpriteAnim(USOALARMANIM_RING);
-            work->applyTransform = 1;
-            work->fx = DrawEffect_SpawnDirect(Effect_UsoAlarmLights_Init);
-            self->step++;
-        }
+        StartRinging(self, work);
         break;
     case USOALARM_LIGHTS:
         if (work->timers[0] == 0) {

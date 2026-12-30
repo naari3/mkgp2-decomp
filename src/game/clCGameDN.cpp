@@ -777,6 +777,21 @@ static unsigned char InStartZone(float (*mtx)[4]) {
     return g_jumpDistanceStartZone.InRect(p);
 }
 
+/* Steers back to the course's heading, within 5 degrees. */
+static inline void SteerStraight(float heading, float &steer) {
+    if (g_reverseRoundFlag == 0) {
+        if (heading <= 175.0f) {
+            steer = -0.5f;
+        } else if (heading >= 185.0f) {
+            steer = 0.5f;
+        }
+    } else if (heading <= 355.0f && heading >= 180.0f) {
+        steer = -0.5f;
+    } else if (heading >= 5.0f) {
+        steer = 0.5f;
+    }
+}
+
 /* The kart's input: the player drives until the hop; in the air nothing; after
  * landing it is steered straight on (toward 180 degrees, or 0 on the reverse
  * course) speeding up; past the last line it rolls to a stop. An item press
@@ -821,17 +836,7 @@ void clCGameDN::HandlePhysics() {
         }
         steer = 0.0f;
         float heading = WrapAngle(car->movement->yaw);
-        if (g_reverseRoundFlag == 0) {
-            if (heading <= 175.0f) {
-                steer = -0.5f;
-            } else if (heading >= 185.0f) {
-                steer = 0.5f;
-            }
-        } else if (heading <= 355.0f && heading >= 180.0f) {
-            steer = -0.5f;
-        } else if (heading >= 5.0f) {
-            steer = 0.5f;
-        }
+        SteerStraight(heading, steer);
         car->ApplyInput(steer, speed, 0.0f, 1);
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
