@@ -10,6 +10,7 @@ Mtx pos_texgen_mtx;
 #include "aobj.h"
 #include "cobj.h"
 #include "debug.h"
+#include "initialize.h"
 #include "lobj.h"
 #include "memory.h"
 #include "mtx.h"
@@ -163,7 +164,6 @@ int TObjLoad(HSD_TObj*, HSD_TObjDesc*);
 void MakeTextureMtx(HSD_TObj*);
 void TObjMakeTExp(HSD_TObj*, u32, u32, HSD_TExp**, HSD_TExp**, HSD_TExp**);
 #define default_class tobj_default_class
-void HSD_RequestInvalidate(int);
 #define HSD_CACHE_TEX 2 /* initialize.c: GXInvalidateTexAll at the next render */
 int TObjInit(HSD_Class*);
 void TObjRelease(HSD_Class*);

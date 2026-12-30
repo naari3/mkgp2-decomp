@@ -30,8 +30,6 @@ extern "C" {
 #include "game/DObjNav.h"
 #include "game/types/operator_new.h"
 }
-void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, float a);
-/* model.cpp has no header of its own. */
 /* quatlib.c (sysdolphin) has no header here; it takes Vec3 and Quaternion,
  * the same layouts as Vec and Quat. */
 extern "C" void EulerToQuat(Vec *, Quat *);
@@ -44,6 +42,7 @@ extern "C" HSD_JObj *HSD_JObjFindByJoint(void *symbol, void *root, HSD_JObj *job
 
 /* model.cpp, which has no header. */
 extern void clModelM_Construct(AnimRow*, HSD_JObj**, HSD_JObj**);
+void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, float a);
 extern int lGetJObjList(HSD_JObj *, HSD_JObj**, int);
 
 void clNormal3D::ReleaseAnimResource()

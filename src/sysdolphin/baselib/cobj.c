@@ -11,6 +11,8 @@ inline double fabs(double f)
 #include "cobj.h"
 
 #include <math.h>
+/* This MSL's <math.h> declares neither (they are in fdlibm.h); undeclared,
+ * the calls would return int. */
 extern double atan2(double, double);
 extern double tan(double);
 #include <placeholder.h>
@@ -23,6 +25,7 @@ extern double tan(double);
 #include "mtx.h"
 #include "util.h"
 
+/* <float.h> declares it int[]; read as float for FLT_MIN. */
 extern float __float_min[];
 #undef FLT_MIN
 #define FLT_MIN (__float_min[0])

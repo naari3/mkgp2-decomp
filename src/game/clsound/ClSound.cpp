@@ -27,6 +27,8 @@
  * MusyX version: its sndFXStartEx takes the volume as u8, where the game
  * passes it as a full register, and it needs the MSL C headers. */
 extern "C" {
+/* That version's hook and effect layouts. */
+typedef struct SND_HOOKS { void *alloc, *free; } SND_HOOKS;
 typedef struct SND_AUX_REVERBHI {
     unsigned char work[0x1c4];
     unsigned char tempDisableFX, pad[3];
@@ -36,7 +38,7 @@ typedef struct SND_AUX_CHORUS {
     unsigned char work[0x90];
     unsigned int baseDelay, variation, period;
 } SND_AUX_CHORUS;
-typedef struct SND_HOOKS { void *alloc, *free; } SND_HOOKS;
+/* Its functions, as this unit calls them (not musyx/musyx.h's, see above). */
 extern void sndSetHooks(SND_HOOKS *hooks);
 extern int sndInit(unsigned char voices, unsigned char music, unsigned char sfx, unsigned char studios, unsigned int flags, unsigned int aramSize);
 extern unsigned char sndPushGroup(void *prjData, unsigned short gid, void *samples, void *sampdir, void *pool);
@@ -44,9 +46,6 @@ extern unsigned char sndAuxCallbackPrepareReverbHI(SND_AUX_REVERBHI *rev);
 extern unsigned char sndAuxCallbackPrepareChorus(SND_AUX_CHORUS *ch);
 extern void sndAuxCallbackReverbHI(unsigned char reason, void *info, void *user);
 extern void sndAuxCallbackChorus(unsigned char reason, void *info, void *user);
-extern void sndSetAuxProcessingCallbacks(unsigned char studio,
-    void (*auxA)(unsigned char reason, void *info, void *user), void *userA, unsigned char midiA, unsigned int seqIDA,
-    void (*auxB)(unsigned char reason, void *info, void *user), void *userB, unsigned char midiB, unsigned int seqIDB);
 extern void sndVolume(unsigned char volume, unsigned short time, unsigned char volGroup);
 extern void sndQuit(void);
 extern unsigned int sndFXCheck(unsigned int vid);
@@ -54,6 +53,9 @@ extern unsigned char sndFXKeyOff(unsigned int vid);
 extern unsigned int sndFXStartEx(unsigned short fid, unsigned int vol, unsigned char pan, unsigned char studio);
 extern void sndFXCtrl(unsigned int vid, unsigned char ctrl, unsigned int value);
 extern void sndFXCtrl14(unsigned int vid, unsigned char ctrl, unsigned short value);
+extern void sndSetAuxProcessingCallbacks(unsigned char studio,
+    void (*auxA)(unsigned char reason, void *info, void *user), void *userA, unsigned char midiA, unsigned int seqIDA,
+    void (*auxB)(unsigned char reason, void *info, void *user), void *userB, unsigned char midiB, unsigned int seqIDB);
 }
 
 /* ClSoundVec stays its own struct: written as Vec, ClSound.cpp no longer
