@@ -75,8 +75,8 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     this->visual = visual;
     kartId = kart;
     pathId = pathIndex;
-    active = 1;
-    enabled = 1;
+    driving = 1;
+    steering = 1;
     collidedObject = 0;
     collidedKart = 0;
     maximumSpeed = 0.0f;
@@ -225,7 +225,7 @@ static float groundedTargetSpeed(float angle, float maximum, float minimum) {
 /* The singleton accessor keeps its null fallback in the target. */
 void clEnemyRunInterface::GroundedMovement() {
     if (cooldown>0) --cooldown;
-    if (!active) return;
+    if (!driving) return;
 
     if (wanderTimer>0) --wanderTimer;
     else {
@@ -541,7 +541,7 @@ void clEnemyRunInterface::GroundedMovement() {
         turn += retainedTurn;
     }
     angularVelocity = MTXRadToDeg(turn);
-    if (enabled) this->yaw += turn;
+    if (this->steering) this->yaw += turn;
     if (advanced) {
         float zero = 0.0f;
         slipStrength = fabsf(MTXRadToDeg(normalized));
@@ -817,7 +817,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
         collision.Scale(scale);
     }
 
-    if (active != 0) {
+    if (driving != 0) {
         position.Sub(collision);
     }
 
@@ -848,7 +848,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
         this->push.Scale(scale);
     }
 
-    if (active != 0) {
+    if (driving != 0) {
         Vec push;
         ApplyPush(&push);
     }
@@ -1184,18 +1184,14 @@ void clEnemyRunInterface::PickStartDash() {
     }
 }
 
-/*
- * PhysicsState byte-field setters.
- *
- *   clEnemyRunInterface::SetBrake: stb r4, 0x88(r3); blr
- *   clEnemyRunInterface::SetAccel: stb r4, 0x64(r3); blr
- */
-void clEnemyRunInterface::SetAccel(unsigned char value) {
-    active = value;
+/* clEnemyThink::Update clears driving while the hit posture holds the kart
+ * and steering while it slips. */
+void clEnemyRunInterface::SetDriving(unsigned char value) {
+    driving = value;
 }
 
-void clEnemyRunInterface::SetBrake(unsigned char value) {
-    enabled = value;
+void clEnemyRunInterface::SetSteering(unsigned char value) {
+    steering = value;
 }
 
 inline float KartTuningEntry::AccelRate() {

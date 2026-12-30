@@ -31,9 +31,9 @@ public:
     int kartId,pathId,characterId;
     Vec corners[4];             /* 0x1C: ground probe points (clEnemyRunInterface::AlignToGround) */
     Vec3c position,previous;
-    unsigned char active;
+    unsigned char driving;  /* 0 while a hit posture holds the kart: no movement or pushes */
     float speed,minimumSpeed,targetMinimumSpeed,maximumSpeed,targetMaximumSpeed,yaw,roll,matrixYaw;
-    unsigned char enabled;
+    unsigned char steering; /* 0 while slipping: the turn is not applied to the yaw */
     float angularVelocity,yawBias,turnStep,slipStrength;
     unsigned char avoidanceEnabled,avoiding;
     int cooldown;
@@ -62,8 +62,8 @@ public:
     float pathBlend;
 
     void StartSpin();
-    void SetAccel(unsigned char value);
-    void SetBrake(unsigned char value);
+    void SetDriving(unsigned char value);
+    void SetSteering(unsigned char value);
     void AccelInterpolate(float minSpeed, float maxSpeed);
     void SetSpeedImmediate(float minSpeed, float maxSpeed);
     void SetYawBias(float v);

@@ -33,7 +33,7 @@ public:
     Matrix44 *GetTransMatrix();
     int GetState();
     unsigned char IsBlocking() const;
-    unsigned char IsDone() const;
+    unsigned char LocksSteering() const; /* 1 while slipping: the kart does not turn */
     float GetScale();
     float *GetPush();
     void ForcePosture(int state);

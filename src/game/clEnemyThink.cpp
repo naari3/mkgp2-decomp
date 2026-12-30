@@ -179,14 +179,14 @@ void clEnemyThink::Update() {
     }
     previous = position;
     if (posture->IsBlocking()) {
-        run->SetAccel(0);
+        run->SetDriving(0);
     } else {
-        run->SetAccel(1);
+        run->SetDriving(1);
     }
-    if (posture->IsDone()) {
-        run->SetBrake(0);
+    if (posture->LocksSteering()) {
+        run->SetSteering(0);
     } else {
-        run->SetBrake(1);
+        run->SetSteering(1);
     }
     DriveBehavior *drive = this->drive.get();
     float postureScale = posture->GetScale();

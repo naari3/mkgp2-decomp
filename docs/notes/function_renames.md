@@ -5631,3 +5631,4 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `flameDelay`, `flashIndex` -> `flamePlace`, `landDelay` -> `smolderTime`, `boostPrevious` -> `flatPrevious`,
   `auxDelay` -> `curseDelay`, `wheelPrevious` -> `tiyaPrevious`, `wheelDelay` -> `oilDelay`, `hitCooldown` ->
   `ringCooldown`, `starCooldown` -> `grassCooldown`, `exhaustGrowth` -> `blurGrowth`, `sparkAccum` -> `dashLineAccum`.
+- 2026-12-30 lane 3: `clEnemyRunInterface::SetAccel` -> `SetDriving` (SetDriving__19clEnemyRunInterfaceFUc) and `SetBrake` -> `SetSteering` (SetSteering__19clEnemyRunInterfaceFUc); members `active` -> `driving`, `enabled` -> `steering`. `HitPostureMgr::IsDone` and the twelve `clEnemyHit*::IsDone` -> `LocksSteering` (only clEnemyHitSlip returns 1, and clEnemyThink::Update then stops the turn); `CoinMilestone::param` -> `index`; `FaceRequest::arg` -> `item`. The old names said accelerate/brake and done; the code switches movement and turning.
