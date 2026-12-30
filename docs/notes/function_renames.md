@@ -5660,3 +5660,9 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `ITEMFLOW_GRID` -> `ITEMFLOW_ASK_LAST`, `g_itemGridFallbackIds` -> `g_lastItemFallbackIds`; the sprite ids
   `sItemGridGroup0Id`.. -> `sAskPlateId`.., `sRefillChoiceGroup0Id`.. -> `sPickerInfoId`..,
   `sItemSelectGroup1Id`.. -> `sSelectMessageId`.., `sFlowItemBg0Id`/`1` -> `sPedalIconId`/`sHandleIconId`.
+
+2026-12-30 (fakematch thread): `ItemDisplay` -> `TitleDisplay` (src/game/ItemDisplay.cpp and include/game/ItemDisplay.h ->
+  TitleDisplay.*): it shows the title captions of the menu screens (RES_TITLE_*), not items. `ItemDisplay_GetOrCreate` ->
+  `TitleDisplay_GetOrCreate`, `ItemDisplay_Destroy` -> `TitleDisplay_Destroy`, `g_pItemDisplay` -> `g_pTitleDisplay`,
+  `styleId` -> `layer`, `SetStyle` -> `SetLayer`, `currentItemId` -> `title`, `pendingItemId` -> `pendingTitle`.
+  `HandOverWork::takerState` -> `takenItem`.

@@ -1,6 +1,6 @@
 /* clMnCardT01: the card menu's buy screen: asks whether to buy a card and,
  * once the coins are in, writes a new one. */
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/SpriteAnimIds.h"
 #include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
@@ -105,7 +105,7 @@ void clMnCardT01::Finish() {
  * coins restart the timer, and the first time the credit for a card is
  * complete while the cursor is on don't buy, the cursor moves to buy.
  * Proceed on buy with the credit complete starts writing the new card
- * (STATE_SAVE) and sets up the item window; without it, it shows the coin
+ * (STATE_SAVE) and changes the title caption; without it, it shows the coin
  * counter and waits. Proceed on don't buy finishes. When the timer runs
  * out the cursor moves to don't buy and the screen finishes. */
 void clMnCardT01::Select() {
@@ -182,7 +182,7 @@ void clMnCardT01::Select() {
  * either (12-29). Lane 1, later 12-29: the block in place with a return is
  * 129 off. */
 purchase:
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
     TimerDisp_GetOrCreate()->SetTime(-1.0f);
     prompt->FadeOut();
     detail->Close();

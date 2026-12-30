@@ -29,7 +29,7 @@
 enum HandOverAnim {
     HANDANIM_HELD = 0,
     HANDANIM_THROWN = 1,
-    HANDANIM_RETURN = 2,
+    HANDANIM_FLOAT = 2,
     HANDANIM_GRAB = 3
 };
 
@@ -170,7 +170,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
             break;
         }
         if (self->sprite.state == SPRITE_ANIM_DONE) {
-            self->StartSpriteAnim(HANDANIM_RETURN);
+            self->StartSpriteAnim(HANDANIM_FLOAT);
         }
         Float_StepUp(&work->blend, 1.0f / 15.0f, 1.0f);
         Angle_TurnBy(work->angle, 2.0f);
@@ -197,7 +197,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
         case HANDOVER_REACH:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
-                self->StartSpriteAnim(HANDANIM_RETURN);
+                self->StartSpriteAnim(HANDANIM_FLOAT);
                 work->t = 0.0f;
                 self->mode++;
             case ITEM_STEP_RUN:
@@ -205,7 +205,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
                 work->t += 0.05f;
                 if (1.0f < work->t) {
                     work->t = 1.0f;
-                    work->takerState = work->target->CancelItem();
+                    work->takenItem = work->target->CancelItem();
                     self->DispatchHit(0, &self->position, work->target);
                     SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position);
                     self->NextSubStep();
@@ -235,7 +235,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
                 Vec3_Lerp(&self->position, pb, self->position, work->t);
                 work->t += 0.05f;
                 if (1.0f < work->t) {
-                    work->driver->GrantItemIfBounded(work->takerState, 0);
+                    work->driver->GrantItemIfBounded(work->takenItem, 0);
                     work->t = 1.0f;
                     self->NextSubStep();
                 }

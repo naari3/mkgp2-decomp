@@ -31,7 +31,7 @@
 #include "game/types/ResCtrl.h"
 #include "game/shared_param_table.h"
 #include "game/unused_zero.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/GameIds.h"
 #include <vector>
 #include <memory>
@@ -380,7 +380,7 @@ void clCSSceneAccoladeTA::Update() {
         break;
     case STATE_NAME_ENTRY_START:
         entry = new NameEntry(HasKanaKeyboard());
-        ItemDisplay_GetOrCreate()->Start(RES_TITLE_ENTER_NAME_GUIDE);
+        TitleDisplay_GetOrCreate()->Start(RES_TITLE_ENTER_NAME_GUIDE);
         state = STATE_NAME_ENTRY;
         break;
     case STATE_NAME_ENTRY:
@@ -394,7 +394,7 @@ void clCSSceneAccoladeTA::Update() {
             for (int k = 1; k < 5; k++) name.c[k] = buf[k];
             delete entry;
             entry = 0;
-            ItemDisplay_GetOrCreate()->Hide();
+            TitleDisplay_GetOrCreate()->Hide();
             TaEntry *rec = TaRecord_GetEntry_Current(rank);
             for (int k = 0; k < 6; k++) rec->name[k] = name.c[k];
             teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);

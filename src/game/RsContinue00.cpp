@@ -13,7 +13,7 @@
  */
 #include "game/ContinueScene.h"
 #include "game/SpriteAnimIds.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"
 #include "game/types/clButtonLamp.h"
@@ -235,7 +235,7 @@ confirmed:
     }
     state = STATE_CLOSE;
     RankLog_FinishRound();
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
 }
 
 void clRsContinueTask::Cancel() {
@@ -255,7 +255,7 @@ void clRsContinueTask::Confirm() {
         cursor = 1;
         state = STATE_CLOSE;
     }
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
 }
 
 /* The continue screen's states; the start button lamp flickers while held. */
@@ -299,7 +299,7 @@ void clRsContinueTask::run() {
         prompt->FadeOut();
         detail->Close();
         state = STATE_FINISH;
-        ItemDisplay_GetOrCreate()->Hide();
+        TitleDisplay_GetOrCreate()->Hide();
         break;
     case STATE_FINISH:
         if (list->Count() <= 0 && detail->Closed() == 1) {
@@ -342,11 +342,11 @@ struct clRsContinue00 : clSceneInterface {
     clRsContinue00();
 };
 
-struct ItemDisplay;
+struct TitleDisplay;
 class clRankLog;
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {
-    ItemDisplay_GetOrCreate()->Start(RES_TITLE_CONTINUE);
+    TitleDisplay_GetOrCreate()->Start(RES_TITLE_CONTINUE);
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     CardSession_PrintResults();
     CardSession_Start(0);
@@ -362,7 +362,7 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
 
 clRsContinue00::~clRsContinue00() {
     list->KillAll();
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
 }
 
 clSceneInterface *clRsContinue00_Create() { return new clRsContinue00; }
@@ -376,12 +376,12 @@ void clRsContinue00::Update() {
         if (task) {
             result = dynamic_cast<clMnCardT0Interface *>(task)->cursor;
         } else {
-            ItemDisplay_GetOrCreate()->Hide();
+            TitleDisplay_GetOrCreate()->Hide();
             missing = 1;
         }
         if (list->Count() <= 0) {
             done = 1;
-            ItemDisplay_GetOrCreate()->Hide();
+            TitleDisplay_GetOrCreate()->Hide();
             clRankLog *log = teSingleton<clRankLog>::GetInstance();
             if (log) {
                 if (g_continueChosen == 1) {

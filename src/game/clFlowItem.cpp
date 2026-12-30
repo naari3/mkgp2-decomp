@@ -6,7 +6,7 @@
 #include "game/types/clTimerDisp.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/ItemSelectState.h"
@@ -1156,8 +1156,8 @@ clFlowItem::clFlowItem() {
     SpriteHandle_RecomputeCull(hudSpr[HUD_FADE]);
     TimerDisp_GetOrCreate();
     TimerDisp_GetOrCreate()->prio = 6;
-    ItemDisplay_GetOrCreate();
-    ItemDisplay_GetOrCreate()->Start(RES_TITLE_ITEM_SELECT);
+    TitleDisplay_GetOrCreate();
+    TitleDisplay_GetOrCreate()->Start(RES_TITLE_ITEM_SELECT);
     InitRumbleController(1);
 }
 
@@ -1169,7 +1169,7 @@ clFlowItem::~clFlowItem() {
     DestroyRumbleController();
     TimerDisp_GetOrCreate()->prio = 4;
     TimerDisp_Destroy();
-    ItemDisplay_Destroy();
+    TitleDisplay_Destroy();
     for (int i = 0; i < 2; i++) {
         SAFE_DELETE(controlSpr[i]);
     }
@@ -1316,7 +1316,7 @@ int clFlowItem::Update() {
         lastItems->Update();
     }
     TickTimer();
-    ItemDisplay_GetOrCreate()->Update();
+    TitleDisplay_GetOrCreate()->Update();
     return nextSceneId;
 }
 
@@ -1332,6 +1332,6 @@ void clFlowItem::Draw() {
     if (lastItems) {
         lastItems->Draw();
     }
-    ItemDisplay_GetOrCreate()->Draw();
+    TitleDisplay_GetOrCreate()->Draw();
     TimerDisp_GetOrCreate()->Draw();
 }

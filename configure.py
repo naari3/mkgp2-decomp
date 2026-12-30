@@ -777,7 +777,7 @@ config.libs = [
             Object(Matching, "game/CardReward.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clYokome.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clFloatCntScheduler.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
-            Object(Matching, "game/ItemDisplay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
+            Object(Matching, "game/TitleDisplay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/ItemShowcase.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/RsContinue00.cpp", extab_padding=b"\xC7\x02" * 3, extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/RsContinueTaskBT.cpp", extab_padding=b"\xc7\x02" * 3, extra_cflags=["-inline deferred", *cflags_msl_cpp]),

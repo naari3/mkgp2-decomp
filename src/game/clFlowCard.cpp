@@ -1,12 +1,11 @@
-/* clFlowCard (0x801BA9A0..0x801C1F88): the card step of the game flow and
- * the flow pieces it runs in turn: the card read (CardRead), then by the
- * result the rewrite of a GP 1 card (OldCardRewrite), the renewal of a
- * used-up card (CardRenew), the purchase of a new card (NewCardBuy) and the name
- * entry (NameEntry) for a new card, and
- * the pages of what the card holds (clFlowCardCheck) before the flow goes
- * on. */
+/* clFlowCard (0x801BA9A0..0x801C1F88): the card step of the game flow and the
+ * flow pieces it runs in turn: the card read (CardRead), then by the result the
+ * rewrite of a GP 1 card (OldCardRewrite), the renewal of a used-up card
+ * (CardRenew), the purchase of a new card (NewCardBuy) and the name entry
+ * (NameEntry) for a new card, and the pages of what the card holds
+ * (clFlowCardCheck) before the flow goes on. */
 #include "game/SpriteAnimIds.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
@@ -305,7 +304,8 @@ struct KeyLabel {
     inline ResCtrl MakeResCtrl() const;
 };
 
-/* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
+/* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address
+ * order. */
 
 #include "game/popup_tables.h"
 #include "game/flowcard/name_entry.hpp"
@@ -338,8 +338,8 @@ struct SpritePair {
 
 #include "game/ChoicePanelInline.h"
 
-/* OldCardRewrite's caption layout per language, indexed by isEnglishVersion(), which
- * is 0 in this Japanese build: [0] Japanese, [1] English. */
+/* OldCardRewrite's caption layout per language, indexed by isEnglishVersion(),
+ * which is 0 in this Japanese build: [0] Japanese, [1] English. */
 const float g_cardEntryCaptionScale[2] = { 0.8f, 0.65f };
 const float g_cardEntryCaptionX[2] = { 340.0f, 392.0f };
 const float g_cardEntryCaptionSpacing[2] = { -4.0f, -2.5f };

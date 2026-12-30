@@ -2,7 +2,7 @@
  * coins or free play, then the write or the eject. The binary names this file
  * "MnCardRenew.cpp". */
 #include "game/SpriteAnimIds.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/GameIds.h"
 #include "game/types/FlowPanel.h"
 #include "game/FlowPanelMsg.h"
@@ -385,7 +385,7 @@ void clMnCardRenew::run() {
             text->Close();
             text->SetLayout(FLOWMSG_TEST_NOT_SAVED);
         }
-        ItemDisplay_GetOrCreate()->Start(RES_TITLE_RENEW_CARD);
+        TitleDisplay_GetOrCreate()->Start(RES_TITLE_RENEW_CARD);
         CreditMgr_SetActiveSlot(slot);
         fader->Set(0, g_cardRenewFadeLength, g_cardRenewFadeLength);
         state = STATE_INTRO_WAIT;

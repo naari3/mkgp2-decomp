@@ -1,5 +1,5 @@
 #include "game/SpriteAnimIds.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
@@ -195,8 +195,8 @@ clFlowRoulette::clFlowRoulette() :
     MenuInput_Enable();
     InitBGM();
     SetupBgSprites(1);
-    ItemDisplay_GetOrCreate();
-    ItemDisplay_GetOrCreate()->Start(RES_TITLE_ROULETTE);
+    TitleDisplay_GetOrCreate();
+    TitleDisplay_GetOrCreate()->Start(RES_TITLE_ROULETTE);
     PreloadResource(RES_ITEMINFO_HOW_TO_GET);
     ticks = 0;
     stage = STAGE_SPIN;
@@ -300,8 +300,8 @@ clFlowRoulette::clFlowRoulette() :
 clFlowRoulette::~clFlowRoulette() {
     DestroyRumbleController();
     FlowTimer_Set(-1.0f);
-    ItemDisplay_GetOrCreate()->Stop();
-    ItemDisplay_Destroy();
+    TitleDisplay_GetOrCreate()->Stop();
+    TitleDisplay_Destroy();
     for (int i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
             SAFE_DELETE(textures[i][j]);
@@ -417,7 +417,7 @@ int clFlowRoulette::Update() {
     }
     FlowTimer_Set(timeLeft);
     FlowTimer_UpdateDigits();
-    ItemDisplay_GetOrCreate()->Update();
+    TitleDisplay_GetOrCreate()->Update();
     return Decide();
 }
 
@@ -436,7 +436,7 @@ void clFlowRoulette::Draw() {
         }
     }
     child->Draw();
-    ItemDisplay_GetOrCreate()->Draw();
+    TitleDisplay_GetOrCreate()->Draw();
 }
 
 /* Fades the texts of a row out over the 10 frames that end at start. */

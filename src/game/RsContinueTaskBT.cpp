@@ -6,7 +6,7 @@
  * reuses CoinCounter from RsContinue00.cpp out of line and waits for the
  * host PCB through a clCSPartsContPlayerBT.
  */
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/SpriteAnimIds.h"
 #include "game/InputButtons.h"
 #include "game/GameIds.h"
@@ -51,7 +51,7 @@ extern "C" {
 extern const int g_battleContinueCountdownFrames = g_countdownFrames;
 }
 
-struct ItemDisplay;
+struct TitleDisplay;
 class clRankLog;
 
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
@@ -328,7 +328,7 @@ void clRsContinueTaskBT::run() {
         detail->Close();
         prompt->FadeOut();
         TimerDisp_GetOrCreate()->Reset();
-        ItemDisplay_GetOrCreate()->Hide();
+        TitleDisplay_GetOrCreate()->Hide();
         state = STATE_FINISH;
         break;
     case -1:

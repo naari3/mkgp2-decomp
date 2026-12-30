@@ -1,6 +1,7 @@
 /* The heart (ITEM_HEART, it_m_05_heart.dat). It bobs above the holder's hand
  * until used; used, it sends six hearts around every other kart that holds an
- * item, takes those items 20 frames later and rises away. */
+ * item, rises from frame 10 on, and at frame 20 takes those items and fades
+ * out. */
 #include "game/DegToRad.h"
 #include "game/AngleTurnInline.h"
 #include "game/types/DrawEffect.h"

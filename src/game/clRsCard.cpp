@@ -8,7 +8,7 @@
  * FAKEMATCH: clDroppedScene at the end of the file (see there).
  */
 #include "game/SpriteAnimIds.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/MenuInputReset.h"
 #include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
@@ -371,7 +371,7 @@ void clRsCard::Initial() {
         } else {
             g_cardMenuStep = 5;
             list->Add(clMnCardT01_Create(TASK_SELECT), 40);
-            ItemDisplay_GetOrCreate()->Start(RES_TITLE_MAKE_CARD);
+            TitleDisplay_GetOrCreate()->Start(RES_TITLE_MAKE_CARD);
             state = STATE_SELECT;
         }
     } else if (g_playerData.cardState != CARDVER_CURRENT) {
@@ -426,7 +426,7 @@ void clRsCard::Select() {
         PlayStats_CountCardPlay(1);
         if (selection == 0) {
             state = STATE_NAME;
-            ItemDisplay_GetOrCreate()->Start(RES_TITLE_ENTER_NAME_GUIDE);
+            TitleDisplay_GetOrCreate()->Start(RES_TITLE_ENTER_NAME_GUIDE);
         } else {
             state = STATE_CLOSE;
         }
@@ -441,7 +441,7 @@ void clRsCard::Name() {
     if (name->IsDone() == 1) {
         StartPrint();
         card_force_backup_now();
-        ItemDisplay_GetOrCreate()->Hide();
+        TitleDisplay_GetOrCreate()->Hide();
         CardSession_PrintResults();
     }
 }
@@ -509,7 +509,7 @@ inline void clRsCard::CloseTasks() {
     }
     list->Kill(TASK_TIMER);
     state = STATE_CLOSING;
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
 }
 
 /* Runs the step of the card screen after a race (the notice waits for the

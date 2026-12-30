@@ -1,6 +1,6 @@
 /* Deferred generation: definitions are in reverse target-address order. */
 #include "game/types/clTimerDisp.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/singleton.h"
 #include "game/types/clResultType01.h"
 #include "game/types/clMenuInput.h"
@@ -41,7 +41,7 @@ clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     clButtonLamp::GetInstance()->SetEnabled(1);
     clButtonLamp::GetInstance()->SetStatus(1);
     FlashFx_GetInstance();
-    ItemDisplay_GetOrCreate();
+    TitleDisplay_GetOrCreate();
     TimerDisp_GetOrCreate();
 }
 clResultInterface::~clResultInterface() {
@@ -50,7 +50,7 @@ clResultInterface::~clResultInterface() {
     clButtonLamp::GetInstance()->SetStatus(0);
     clButtonLamp::Destroy();
     FlashFx_Destroy();
-    ItemDisplay_Destroy();
+    TitleDisplay_Destroy();
 }
 
 /* Runs the current child scene, entering the next one from Leave's choice;
@@ -61,7 +61,7 @@ void clResultInterface::Update() {
     }
     if (!done) {
         g_flashFx->Update();
-        ItemDisplay_GetOrCreate()->Update();
+        TitleDisplay_GetOrCreate()->Update();
         if (!child) {
             if (state == RESULT_NONE) {
                 done = 1;
@@ -95,7 +95,7 @@ void clResultInterface::Draw() {
         if (child && !child->done) {
             child->Draw();
         }
-        ItemDisplay_GetOrCreate()->Draw();
+        TitleDisplay_GetOrCreate()->Draw();
         clTimerDisp *msg = TimerDisp_GetOrCreate();
         msg->Draw();
         DrawScenes();

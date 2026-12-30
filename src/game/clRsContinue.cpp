@@ -1,6 +1,6 @@
 /* The continue scenes after a result: clRsContinue and its GP, TA and
  * battle variants. */
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/PlayerData.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
@@ -109,7 +109,7 @@ inline clRsContinueGP::clRsContinueGP() {
 /* Deferred generation: reverse target order. */
 clRsContinue::~clRsContinue() {
     list->KillAll();
-    ItemDisplay_GetOrCreate()->Hide();
+    TitleDisplay_GetOrCreate()->Hide();
     ReleaseResource(RES_SEL3_SHADOW);
     ReleaseResource(RES_SEL_CARD_MARIO);
     ReleaseResource(RES_SEL3_GLOW);
@@ -157,7 +157,8 @@ clSceneInterface *clRsContinueGP_Create() { return new clRsContinueGP; }
 
 void clRsContinueGP::Destroy() { delete this; }
 
-/* The scene of each route: the next race, the continue choice, or the card save. */
+/* The scene of each route: the next race, the continue choice, or the card
+ * save. */
 void clRsContinueGP::Start(int route) {
     if (!child) {
         switch (route) {

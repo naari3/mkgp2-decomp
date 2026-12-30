@@ -7,7 +7,7 @@
 #include "game/CourseUiTables.h"
 #include "game/CoinMilage.h"
 #include "game/PlayerData.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/misc3d/Backup_Region.h"
 #include "game/bitread/TaPassword.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -47,12 +47,11 @@
 #include "game/Backup.h"
 #include "game/resultscene/resultscene_nm1.h"
 
-/*
- * 0x8021BC44..0x8021ED88: time attack result scene clCSSceneAccoladeTA (vtable 0x804EDD98,
- * base __vt__16clSceneInterface). Shows the lap time and rank, lets a new record enter
- * its name, then offers the coin continue panel.
+/* 0x8021BC44..0x8021ED88: time attack result scene clCSSceneAccoladeTA (vtable
+ * 0x804EDD98, base __vt__16clSceneInterface). Shows the lap time and rank, lets
+ * a new record enter its name, then offers the coin continue panel.
  *
- */
+ *  */
 
 /* 0x230-byte text manager. */
 
@@ -80,7 +79,7 @@ struct RecName {
     unsigned short c[6];
 };
 
-struct ItemDisplay;
+struct TitleDisplay;
 
 extern "C" {
 extern TaRun g_taRaceRecord;

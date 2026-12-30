@@ -17,7 +17,7 @@ struct HandOverWork {
     };
     /* 0x018 */ float blend;  /* waiting: blend into the sway, 0..1 */
     /* 0x01C */ unsigned char pad_01C[0x8];
-    /* 0x024 */ int takerState;  /* the taker item's state when it was reached */
+    /* 0x024 */ int takenItem;  /* the item it took from the target, or -1 */
     /* 0x028 */ unsigned char pad_028[0xC];
     /* 0x034 */ Vec offset;  /* position in the kart's frame */
     /* 0x040 */ unsigned char pad_040[0x58];

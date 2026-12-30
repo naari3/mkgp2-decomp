@@ -128,7 +128,7 @@ static void TickDrawEffectPool() {
     }
 }
 
-/* Timed into profiler slot 26. */
+/* Timed as METRIC_EFFECT_DRAW. */
 void DrawEffect_TickAndCull() {
     ScopedTimer timer(METRIC_EFFECT_DRAW);
     TickDrawEffectPool();

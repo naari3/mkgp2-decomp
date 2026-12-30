@@ -1,19 +1,18 @@
-/*
- * csSceneCoinMilage.cpp: clCSSceneCoinMilage, the coin mileage scene after a
+/* csSceneCoinMilage.cpp: clCSSceneCoinMilage, the coin mileage scene after a
  * race, and the menu nodes it draws.
  *
- * After a race the scene rains coins, adds up the coins earned this game
- * into the coin mileage, then walks through every item the new mileage
- * unlocks and finally shows how many coins are left to the next one.
+ * After a race the scene rains coins, adds up the coins earned this game into
+ * the coin mileage, then walks through every item the new mileage unlocks and
+ * finally shows how many coins are left to the next one.
  *
- * The menu nodes it draws (nsMenuUtil::clMenuNode, vtable __vt__Q210nsMenuUtil10clMenuNode):
- * clGetCoinLine / clGetSumLine (one line of the coin breakdown),
- * clCoinPerfect (the "perfect" bonus) and clGetCoinSum (the mileage total).
+ * The menu nodes it draws (nsMenuUtil::clMenuNode, vtable
+ * __vt__Q210nsMenuUtil10clMenuNode): clGetCoinLine / clGetSumLine (one line of
+ * the coin breakdown), clCoinPerfect (the "perfect" bonus) and clGetCoinSum
+ * (the mileage total).
  *
  * GC/2.6, -inline deferred,noauto -sym on: the definitions are in reverse
  * address order. Class tables, base lists and RTTI come from the compiler;
- * FadeTrack's constructor is in the menu rows' header's .text, hence last.
- */
+ * FadeTrack's constructor is in the menu rows' header's .text, hence last. */
 #include "game/SpriteAnimIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -39,7 +38,7 @@
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/clCSOrgKartModel.h"
 #include "game/CoinMilestone.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/types/teSingleton.h"
 #include "game/types/FlashFx.h"
 #include "game/types/math_fns.h"
@@ -357,7 +356,7 @@ struct MilageCoin {
 struct clCSSceneCoinMilage : clSceneInterface {
     /* state: the step Update runs */
     enum State {
-        STATE_INTRO = 0,     /* waits for the item display */
+        STATE_INTRO = 0,     /* waits for the title caption */
         STATE_COINS = 1,     /* StateCoins */
         STATE_LINES = 2,     /* StateLines */
         STATE_SUM = 3,       /* StateSum */
@@ -686,8 +685,8 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     CheckEarnedCoinMilestones(&g_playerData);
     g_playerData.AddCoinMilage(GetEarnedCoins());
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
-    ItemDisplay_GetOrCreate();
-    ItemDisplay_GetOrCreate()->SetStyle(2);
+    TitleDisplay_GetOrCreate();
+    TitleDisplay_GetOrCreate()->SetLayer(2);
     PreviewModel_InitLists();
     for (int i = 0; i < 4; i++) {
         lines[i] = 0;
@@ -774,7 +773,7 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     }
     delete model;
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    ItemDisplay_Destroy();
+    TitleDisplay_Destroy();
     g_flashFx->Hide();
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
@@ -1374,9 +1373,9 @@ void clCSSceneCoinMilage::Update() {
     switch (state) {
     case STATE_INTRO:
         if (timer == 30) {
-            ItemDisplay_GetOrCreate()->Start(RES_TITLE_MARIO_COIN);
+            TitleDisplay_GetOrCreate()->Start(RES_TITLE_MARIO_COIN);
         }
-        if (ItemDisplay_GetOrCreate()->state == ItemDisplay::STATE_SHOWN) {
+        if (TitleDisplay_GetOrCreate()->state == TitleDisplay::STATE_SHOWN) {
             timer = 0;
             state = STATE_COINS;
         }
@@ -1413,7 +1412,7 @@ void clCSSceneCoinMilage::Update() {
             wait = 0;
             state = STATE_DONE;
             done = 1;
-            ItemDisplay_GetOrCreate()->Stop();
+            TitleDisplay_GetOrCreate()->Stop();
             g_flashFx->Hide();
         }
         break;
@@ -1966,9 +1965,10 @@ void clCSSceneCoinMilage::StateNext() {
     }
 }
 
-/* The fade-in that Update starts at timer 90 of STATE_FADE_OUT. An ordinary function,
- * defined last and so generated first (-inline deferred): the pool opens with
- * its 0.0, 1.0 and 1/30. Update expands it, the linker drops this copy. */
+/* The fade-in that Update starts at timer 90 of STATE_FADE_OUT. An ordinary
+ * function, defined last and so generated first (-inline deferred): the pool
+ * opens with its 0.0, 1.0 and 1/30. Update expands it, the linker drops this
+ * copy. */
 void CoinMilage_FadeIn(FadeTrack *track)
 {
     track->Set(0.0f, 1.0f, 1.0f / 30.0f);

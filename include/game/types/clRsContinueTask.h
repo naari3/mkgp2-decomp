@@ -4,7 +4,7 @@
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/PlayerDataCard.h"
 #include "game/types/clRankLog.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/FlowScene.h"
 #include "game/PlayerData.h"
 #include "game/types/RoundResult.h"
@@ -19,15 +19,14 @@
 #include "game/types/str_fns.h"
 #include "game/types/clMnCardClasses.h"
 
-/*
- * Continue (insert coin) flow scene @ 0x8024D764..0x8024E338.
+/* Continue (insert coin) flow scene @ 0x8024D764..0x8024E338.
  *
- * RsContinue00 derives from clMnCardT0Interface (vtable __vt__16clRsContinueTask). CoinCounter
- * (0x10 bytes) is defined first so CW auto-inlines its methods into the
- * scene; its out-of-line copies are the functions at the end of the range.
- */
+ * RsContinue00 derives from clMnCardT0Interface (vtable
+ * __vt__16clRsContinueTask). CoinCounter (0x10 bytes) is defined first so CW
+ * auto-inlines its methods into the scene; its out-of-line copies are the
+ * functions at the end of the range. */
 
-struct ItemDisplay;
+struct TitleDisplay;
 class clRankLog;
 
 extern "C" {

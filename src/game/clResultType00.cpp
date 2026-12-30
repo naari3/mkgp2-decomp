@@ -1,9 +1,8 @@
-/*
- * clResultType00, the GP result flow after a race. It runs one child scene at a time: accolade (when the race
- * ended normally), new title, coin mileage, new race unlocked, ending,
- * continue, and game over when the player does not continue.
- */
-#include "game/ItemDisplay.h"
+/* clResultType00, the GP result flow after a race. It runs one child scene at a
+ * time: accolade (when the race ended normally), new title, coin mileage, new
+ * race unlocked, ending, continue, and game over when the player does not
+ * continue. */
+#include "game/TitleDisplay.h"
 #include "game/GameIds.h"
 #include "game/types/clResultType00.h"
 #include "game/clsound/ClSound.h"
@@ -114,7 +113,7 @@ void clResultType00::Leave(unsigned int state) {
             break;
         case RESULT_CONTINUE:
             g_flashFx->FadeOut();
-            ItemDisplay_GetOrCreate()->Stop();
+            TitleDisplay_GetOrCreate()->Stop();
             if (!g_continueChosen) {
                 this->state = RESULT_GAME_OVER;
             } else {

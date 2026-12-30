@@ -113,9 +113,10 @@ static inline void TickHeld(ItemObject *self, KuppaShellWork *work) {
 }
 
 /* The Kuppa (Bowser) shell held and flying. ITEM_STEP_HELD keeps it in the
- * kart's hand until it is thrown; ITEM_STEP_THROWN rolls it forward,
- * bouncing off walls a few times and hopping along the ground, until a kart
- * hit, a wall stop, a fall or a timeout. */
+ * kart's hand until it is thrown; ITEM_STEP_THROWN rolls it forward, bouncing
+ * off seven walls (the eighth breaks it) and hopping along the ground, until
+ * another item hits it, a wall stops it, it falls or 600 frames are up. It
+ * rolls on over the karts it hits. */
 void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *work) {
     Vec normal;
     int hit;

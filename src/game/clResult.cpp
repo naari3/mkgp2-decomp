@@ -2,7 +2,7 @@
 #include "game/singleton/TimerDisp.h"
 #include "game/clJobRunner.h"
 #include "game/types/clTimerDisp.h"
-#include "game/ItemDisplay.h"
+#include "game/TitleDisplay.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/PlayerData.h"
@@ -68,7 +68,7 @@ clResult::~clResult() {
     clMnLabelManager_Free();
     clMnPopupManager::free();
     clMnYesNoManager::free();
-    ItemDisplay_Destroy();
+    TitleDisplay_Destroy();
     TimerDisp_Destroy();
     FlashFx_Destroy();
     RoundResult_Destroy();

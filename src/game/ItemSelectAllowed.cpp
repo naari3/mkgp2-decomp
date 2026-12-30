@@ -1,8 +1,8 @@
 #include "game/GameIds.h"
 #include "game/ItemSelectAllowed.h"
 
-/* Per cup/round item slots, the default slots and the two debug strings,
- * pooled off one base. */
+/* The three items each cup and round gives to a player who does not pick their
+ * own. */
 const int g_roundItemTable[8][4][3] = {
     { /* CUP_MR */
         { ITEM_KAKUKAKU_TIYA, ITEM_TERESA, ITEM_TARAI },

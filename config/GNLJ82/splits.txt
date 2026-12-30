@@ -3228,7 +3228,7 @@ game/clFloatCntScheduler.cpp:
 	.sdata      start:0x806D02F8 end:0x806D0308
 	.sdata2     start:0x806DABD8 end:0x806DABF8
 
-game/ItemDisplay.cpp:
+game/TitleDisplay.cpp:
 	extab       start:0x80019460 end:0x800194B8
 	extabindex  start:0x80029B4C end:0x80029BA0
 	.text       start:0x8020AA98 end:0x8020AF08
