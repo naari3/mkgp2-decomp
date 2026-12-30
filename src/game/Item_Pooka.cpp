@@ -171,6 +171,30 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
     self->Finish();
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->StartSpriteAnim(POOKAANIM_HELD);
+        self->ShowFadingIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 2.0f, DEG_TO_RAD(165.0f), 1.2f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 5.0f, 0.0f, &sub->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD), then rolls at its target for 300 frames, swelling,
  * and turns into the reaction its collision gives. */
@@ -179,26 +203,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->StartSpriteAnim(POOKAANIM_HELD);
-            self->ShowFadingIn();
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(sub->driver, 2.0f, DEG_TO_RAD(165.0f), 1.2f);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&sub->launch, 5.0f, 0.0f, &sub->anchor);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            default:
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

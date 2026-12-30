@@ -66,6 +66,34 @@ static void Item_Explode(ItemObject *self) {
     self->Finish();
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->BeginFadeIn();
+        self->sprite.SetMatrixSourceEnabled(1);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 2.0f, DEG_TO_RAD(170.0f), 1.2f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->sprite.animated = 1;
+            self->sprite.SetMatrixSourceEnabled(0);
+            self->sprite.alpha = 0.0f;
+            sub->launch = 0;
+            self->Launch(5.0f, 0.0f, sub->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+            break;
+        }
+        break;
+    }
+}
+
 /* The shrinking medicine: homes in; it rebounds off and shrinks the kart
  * it hits, bursts on an item or a wall, circles a kart that pushes it, or
  * sinks when its time is up. */
@@ -80,30 +108,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->BeginFadeIn();
-                self->sprite.SetMatrixSourceEnabled(1);
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                self->HoldOnHandJoint(sub->driver, 2.0f, DEG_TO_RAD(170.0f), 1.2f);
-                switch (sub->launch) {
-                case ITEM_LAUNCH_RELEASE:
-                    self->sprite.animated = 1;
-                    self->sprite.SetMatrixSourceEnabled(0);
-                    self->sprite.alpha = 0.0f;
-                    sub->launch = 0;
-                    self->Launch(5.0f, 0.0f, sub->anchor);
-                    break;
-                case ITEM_LAUNCH_DISCARD:
-                    self->Discard(&sub->launch);
-                    break;
-                default:
-                    sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
-                    break;
-                }
-                break;
-            }
+            TickHeld(self, sub);
             break;
         case ITEM_STEP_LET_GO:
             Item_TibikkoGusuri_Homing(self, sub);

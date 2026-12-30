@@ -125,6 +125,29 @@ static void BounceSpeaker(ItemObject *item, Vec *wall) {
     Item_BounceOffWall(0.2f, 2.0f, item, *wall, SE_ITEM_HIT, HITFX_MEDIUM);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *item, ItemWorkCommon *state) {
+    switch (item->subStep) {
+    case ITEM_STEP_SETUP:
+        item->ShowOnHand(ONCHIANIM_IDLE);
+        item->subStep++;
+    case ITEM_STEP_RUN:
+        item->HoldOnHandJoint(state->driver, 3.0f, DEG_TO_RAD(165.0f), 1.2f);
+        switch (state->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            item->Throw(&state->launch, 5.0f, 0.0f, &state->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            item->Discard(&state->launch);
+            break;
+        default:
+            state->driver->GetJointTranslation(KARTJOINT_HAND, &state->anchor);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls, and turns into the reaction its collision gives. */
 void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
@@ -133,25 +156,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_SETUP:
         item->NextStep();
     case ITEM_STEP_HELD:
-        switch (item->subStep) {
-        case ITEM_STEP_SETUP:
-            item->ShowOnHand(ONCHIANIM_IDLE);
-            item->subStep++;
-        case ITEM_STEP_RUN:
-            item->HoldOnHandJoint(state->driver, 3.0f, DEG_TO_RAD(165.0f), 1.2f);
-            switch (state->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                item->Throw(&state->launch, 5.0f, 0.0f, &state->anchor);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                item->Discard(&state->launch);
-                break;
-            default:
-                state->driver->GetJointTranslation(KARTJOINT_HAND, &state->anchor);
-                break;
-            }
-            break;
-        }
+        TickHeld(item, state);
         break;
     case ITEM_STEP_THROWN:
         switch (item->subStep) {

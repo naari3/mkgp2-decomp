@@ -89,6 +89,29 @@ static inline void GetPlaceAboveHand(KartDriver *&kart, Vec &at) {
     at.y += 3.0f;
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, HandOverWork *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowOnHand(HANDANIM_HELD);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 1.0f, DEG_TO_RAD(-15.0f), 1.5f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->sprite.SetMatrixSourceEnabled(0);
+            sub->launch = 0;
+            self->sprite.alpha = 1.0f;
+            self->NextStep();
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until used; then it floats by the kart (600 frames, 780 for
  * the long one; an older hand of the same kart gives up) looking for a kart
  * within 70 and 45 degrees ahead. Found, it reaches out, takes that kart's
@@ -103,25 +126,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowOnHand(HANDANIM_HELD);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(sub->driver, 1.0f, DEG_TO_RAD(-15.0f), 1.5f);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->sprite.SetMatrixSourceEnabled(0);
-                sub->launch = 0;
-                self->sprite.alpha = 1.0f;
-                self->NextStep();
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN: {
         sub->driver->GetRootMatrix44(m, &pos);

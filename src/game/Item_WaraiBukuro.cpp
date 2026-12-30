@@ -161,6 +161,29 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, StickyItemWork *w) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowOnHand(WARAIANIM_IDLE);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(w->driver, 0.0f, DEG_TO_RAD(165.0f), 0.56f);
+        switch (w->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&w->launch, 5.0f, 0.0f, &w->offset);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&w->launch);
+            break;
+        default:
+            w->driver->GetJointTranslation(KARTJOINT_HAND, &w->offset);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown or discarded; then it homes along the ground
  * (speed 17 at 50cc, else 22) for up to 300 frames and reacts to a kart,
  * a block, an item, a push, a wall or a fall. */
@@ -171,25 +194,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowOnHand(WARAIANIM_IDLE);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(w->driver, 0.0f, DEG_TO_RAD(165.0f), 0.56f);
-            switch (w->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&w->launch, 5.0f, 0.0f, &w->offset);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&w->launch);
-                break;
-            default:
-                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->offset);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, w);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

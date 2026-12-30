@@ -172,6 +172,29 @@ void Item_Tick_Kumo(ItemObject *self) {
     Timers_Tick(sub->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, CloudItemWork *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowOnHand(KUMOANIM_HELD);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(-15.0f), 1.7f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 5.0f, 0.0f, &sub->offset);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->offset);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD), then flies at its target for 300 frames and turns
  * into the reaction its collision gives. */
@@ -182,25 +205,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowOnHand(KUMOANIM_HELD);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(sub->driver, 0.5f, DEG_TO_RAD(-15.0f), 1.7f);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&sub->launch, 5.0f, 0.0f, &sub->offset);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            default:
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->offset);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

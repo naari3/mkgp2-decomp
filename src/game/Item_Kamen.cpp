@@ -62,6 +62,32 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub);
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetAnim(KAMENANIM_STILL);
+        self->BeginFadeIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 3.0f, 0.0f, 1.2f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->BeginFadeIn();
+            sub->launch = 0;
+            self->Launch(5.0f, 0.0f, sub->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+            break;
+        }
+        break;
+    }
+}
+
 /* The mask's states: one of three masks (always the first in versus), held
  * and thrown at speed 5, then homing; it sticks to the kart it hits, and
  * spins down when blocked, hit by an item or pushed. */
@@ -93,28 +119,7 @@ void Item_Tick_Kamen(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(KAMENANIM_STILL);
-                self->BeginFadeIn();
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                self->HoldOnHandJoint(sub->driver, 3.0f, 0.0f, 1.2f);
-                switch (sub->launch) {
-                case ITEM_LAUNCH_RELEASE:
-                    self->BeginFadeIn();
-                    sub->launch = 0;
-                    self->Launch(5.0f, 0.0f, sub->anchor);
-                    break;
-                case ITEM_LAUNCH_DISCARD:
-                    self->Discard(&sub->launch);
-                    break;
-                default:
-                    sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
-                    break;
-                }
-                break;
-            }
+            TickHeld(self, sub);
             break;
         case ITEM_STEP_LET_GO:
             Item_Kamen_Homing(self, sub);

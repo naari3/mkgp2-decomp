@@ -226,6 +226,27 @@ enum HarisenbonBoundStep {
     HARISENBON_BOUND_FALL_OFF = 2 /* hops up and fades out after 10 frames */
 };
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, HarisenbonWork *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowOnHand(HARISENANIM_HELD);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(-30.0f), 0.7f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 5.0f, 0.0f, &sub->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+        }
+    }
+}
+
 /* Harisenbon held in the character's hand, then thrown. Thrown it homes in
  * and lunges; sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3
  * planted with a smoke ring). Hits steal or knock the target per the
@@ -239,23 +260,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowOnHand(HARISENANIM_HELD);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(sub->driver, 0.0f, DEG_TO_RAD(-30.0f), 0.7f);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&sub->launch, 5.0f, 0.0f, &sub->anchor);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            default:
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
-            }
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

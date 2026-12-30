@@ -177,6 +177,32 @@ static inline void CheckPool(ItemObject *self, ItemWorkCommon *sub) {
     sub->child->BackOnTrackAfter(sub->child->common.timers[0]);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        sub->matrixEnabled = 0;
+        self->BeginFadeIn();
+        self->subStep++;
+        /* fall through */
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 1.2f, DEG_TO_RAD(-15.0f), 2.0f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->sprite.animated = 1;
+            sub->launch = 0;
+            sub->matrixEnabled = 1;
+            Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+            self->NextStep();
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown or dropped, then flies at its target, bouncing off
  * walls (SE_OIL_HIT), and turns into the reaction its collision gives. */
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
@@ -193,28 +219,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *sub) {
         self->NextStep();
         /* fall through */
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            sub->matrixEnabled = 0;
-            self->BeginFadeIn();
-            self->subStep++;
-            /* fall through */
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(sub->driver, 1.2f, DEG_TO_RAD(-15.0f), 2.0f);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                sub->launch = 0;
-                sub->matrixEnabled = 1;
-                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                self->NextStep();
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

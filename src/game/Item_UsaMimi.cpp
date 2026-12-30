@@ -58,6 +58,27 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub);
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetAnim(USAMIMIANIM_HELD);
+        self->ShowFadingIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 3.0f, DEG_TO_RAD(160.0f), 1.5f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 10.0f, 0.0f, 0);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* The rabbit ears' states: held, then thrown (speed 10) and homing; by the
  * reaction its flight ends in. */
 void Item_Tick_UsaMimi(ItemObject *self) {
@@ -71,23 +92,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(USAMIMIANIM_HELD);
-                self->ShowFadingIn();
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                self->HoldOnHandJoint(sub->driver, 3.0f, DEG_TO_RAD(160.0f), 1.5f);
-                switch (sub->launch) {
-                case ITEM_LAUNCH_RELEASE:
-                    self->Throw(&sub->launch, 10.0f, 0.0f, 0);
-                    break;
-                case ITEM_LAUNCH_DISCARD:
-                    self->Discard(&sub->launch);
-                    break;
-                }
-                break;
-            }
+            TickHeld(self, sub);
             break;
         case ITEM_STEP_LET_GO:
             Item_UsaMimi_Homing(self, sub);

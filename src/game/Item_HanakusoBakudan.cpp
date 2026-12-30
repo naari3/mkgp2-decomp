@@ -79,6 +79,30 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     Timers_Tick(sub->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.animated = 0;
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            sub->launch = 0;
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
+            self->Launch(10.0f, 0.0f, sub->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+            break;
+        }
+        break;
+    }
+}
+
 /* Hidden in the hand until thrown (from hand joint (KARTJOINT_HAND), speed
  * 10) or discarded; then it falls in an arc and reacts to a kart, a block, an
  * item, a push, a wall, landing or a fall. */
@@ -90,26 +114,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->sprite.animated = 0;
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                sub->launch = 0;
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
-                self->Launch(10.0f, 0.0f, sub->anchor);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            default:
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

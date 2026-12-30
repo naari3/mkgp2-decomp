@@ -201,6 +201,43 @@ enum PakkunPlantedSubStep {
     PAKKUN_SNAP = 2  /* snaps at karts until its hit registry entry goes */
 };
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, PakkunFlowerWork *w) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        w->thrown = 0;
+        if (w->hand != 0) {
+            w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
+        }
+        self->BeginFadeIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.5f, self, ITEMHOLD_FADE_IN);
+        self->rotation.y =
+            Angle_Wrap(DEG_TO_RAD(165.0f) + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
+        if (w->hand != 0) {
+            w->hand->rotation.y = self->rotation.y;
+        }
+        self->HideInFirstPerson(w->driver);
+        switch (w->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->sprite.animated = 1;
+            w->launch = 0;
+            w->thrown = 1;
+            Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+            if (w->hand != 0) {
+                w->hand->rotation.y = DEG_TO_RAD(180.0f) + self->rotation.y;
+            }
+            self->NextStep();
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&w->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* Held, flying and landed states of the pakkun flower item and its partner
  * object. Sub-state 1 holds it in the kart's hand until it is thrown,
  * sub-state 2 flies it until it lands, and sub-state 3 lets the partner spin
@@ -218,39 +255,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            w->thrown = 0;
-            if (w->hand != 0) {
-                w->hand->sprite.SetAnim(PAKKUNANIM_CLOSED);
-            }
-            self->BeginFadeIn();
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(165.0f), 1.5f, self, ITEMHOLD_FADE_IN);
-            self->rotation.y =
-                Angle_Wrap(DEG_TO_RAD(165.0f) + Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx()));
-            if (w->hand != 0) {
-                w->hand->rotation.y = self->rotation.y;
-            }
-            self->HideInFirstPerson(w->driver);
-            switch (w->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                w->thrown = 1;
-                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                if (w->hand != 0) {
-                    w->hand->rotation.y = DEG_TO_RAD(180.0f) + self->rotation.y;
-                }
-                self->NextStep();
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&w->launch);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, w);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

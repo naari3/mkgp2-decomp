@@ -114,6 +114,32 @@ enum DossunStompSubStep {
     DOSSUN_STOMP_LIFT = 3  /* back up 60, then falls again */
 };
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, DossunWork *w) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        w->buildMtx = 0;
+        self->BeginFadeIn();
+        self->sprite.SetAnim(DOSSUNANIM_HELD);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(w->driver, -1.0f, DEG_TO_RAD(165.0f), 1.0f);
+        switch (w->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->sprite.animated = 1;
+            w->launch = 0;
+            w->buildMtx = 1;
+            Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+            self->NextStep(); /* DOSSUN_RISE */
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&w->launch);
+            break;
+        }
+        break;
+    }
+}
+
 /* The Dossun's active state (DossunStep). An item that hits it while it
  * rises sends it into the drop reaction, as does rising off the ground. */
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
@@ -125,28 +151,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            w->buildMtx = 0;
-            self->BeginFadeIn();
-            self->sprite.SetAnim(DOSSUNANIM_HELD);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(w->driver, -1.0f, DEG_TO_RAD(165.0f), 1.0f);
-            switch (w->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                w->buildMtx = 1;
-                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                self->NextStep(); /* DOSSUN_RISE */
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&w->launch);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, w);
         break;
     case DOSSUN_RISE:
         switch (self->subStep) {

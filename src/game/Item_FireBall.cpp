@@ -222,6 +222,33 @@ static inline void StartTrail(ItemObject *self, ThrownItemWork *w) {
     }
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ThrownItemWork *w) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetMatrixSourceEnabled(1);
+        w->applyTransform = 1;
+        self->BeginFadeIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(w->driver, 4.0f, 0.0f, 0.7f);
+        switch (w->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->LetGo(&w->launch);
+            w->applyTransform = 0;
+            self->Launch(10.0f, 0.0f, w->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&w->launch);
+            break;
+        default:
+            w->driver->GetJointTranslation(KARTJOINT_HAND, &w->anchor);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD); thrown, it bounces on the ground and off walls up to
  * 8 times within 300 frames, with sparks at each bounce and
@@ -235,29 +262,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            w->applyTransform = 1;
-            self->BeginFadeIn();
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(w->driver, 4.0f, 0.0f, 0.7f);
-            switch (w->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->LetGo(&w->launch);
-                w->applyTransform = 0;
-                self->Launch(10.0f, 0.0f, w->anchor);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&w->launch);
-                break;
-            default:
-                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->anchor);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, w);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

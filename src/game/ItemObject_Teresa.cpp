@@ -107,6 +107,35 @@ void Item_Tick_Teresa(ItemObject *self) {
     Timers_Tick(sub->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, TeresaWork *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->ShowOnHand(TERESAANIM_HELD);
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        Item_BuildLocalTransformFromHandJoint(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, ITEMHOLD_FADE_IN);
+        if (sub->driver->IsFirstPersonViewer()) {
+            self->sprite.flags |= SPRITE_HIDDEN;
+        } else {
+            self->sprite.flags &= ~SPRITE_HIDDEN;
+        }
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            sub->launch = 0;
+            self->sprite.flags &= ~SPRITE_HIDDEN;
+            self->DetachAndLaunch(5.0f, 0.0f, &sub->anchor);
+            self->NextStep();
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+        }
+    }
+}
+
 /* Teresa (Boo) item held in the character's hand, then thrown. Once thrown it
  * homes in on the tracked target and, on a hit, steals that kart's item (the
  * ItemCollision result picks the outcome) and switches to the track-to-kart
@@ -127,31 +156,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         }
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->ShowOnHand(TERESAANIM_HELD);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, ITEMHOLD_FADE_IN);
-            if (sub->driver->IsFirstPersonViewer()) {
-                self->sprite.flags |= SPRITE_HIDDEN;
-            } else {
-                self->sprite.flags &= ~SPRITE_HIDDEN;
-            }
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                sub->launch = 0;
-                self->sprite.flags &= ~SPRITE_HIDDEN;
-                self->DetachAndLaunch(5.0f, 0.0f, &sub->anchor);
-                self->NextStep();
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Discard(&sub->launch);
-                break;
-            default:
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
-            }
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

@@ -174,6 +174,37 @@ static inline void ColourTrail(ItemObject *self, GreenShellWork *w) {
     }
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, GreenShellWork *w) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetMatrixSourceEnabled(1);
+        w->setEffect = ItemObject_AllocItemSetEffect();
+        self->BeginFadeIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnItemSetHand(w->setEffect, ITEMHOLD_FADE_IN, 0.8f, DEG_TO_RAD(30.0f), 1.0f);
+        self->HideInFirstPerson(w->driver);
+        switch (w->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->LetGo(&w->launch);
+            Item_FreeAndClear(&w->setEffect);
+            w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
+            self->Launch(5.0f, 0.0f, w->launchPos);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            w->launch = 0;
+            Item_FreeAndClear(&w->setEffect);
+            self->Finish();
+            break;
+        default:
+            w->driver->GetJointTranslation(KARTJOINT_HAND, &w->launchPos);
+            break;
+        }
+        break;
+    }
+}
+
 /* The thrown shells (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA)
  * held and flying. ITEM_STEP_HELD keeps the shell in the kart's hand until
  * it is thrown; ITEM_STEP_THROWN rolls it along the ground with a spin,
@@ -196,33 +227,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
         }
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled(1);
-            w->setEffect = ItemObject_AllocItemSetEffect();
-            self->BeginFadeIn();
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnItemSetHand(w->setEffect, ITEMHOLD_FADE_IN, 0.8f, DEG_TO_RAD(30.0f), 1.0f);
-            self->HideInFirstPerson(w->driver);
-            switch (w->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->LetGo(&w->launch);
-                Item_FreeAndClear(&w->setEffect);
-                w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
-                self->Launch(5.0f, 0.0f, w->launchPos);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                w->launch = 0;
-                Item_FreeAndClear(&w->setEffect);
-                self->Finish();
-                break;
-            default:
-                w->driver->GetJointTranslation(KARTJOINT_HAND, &w->launchPos);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, w);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

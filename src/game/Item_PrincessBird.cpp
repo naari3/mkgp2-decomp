@@ -105,6 +105,30 @@ void Item_Tick_PrincessBird(ItemObject *self) {
     Timers_Tick(sub->timers);
 }
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->StartSpriteAnim(BIRDANIM_HELD);
+        self->ShowFadingIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 2.0f, DEG_TO_RAD(-35.0f), 1.0f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->Throw(&sub->launch, 5.0f, 0.0f, &sub->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Finish();
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+            break;
+        }
+        break;
+    }
+}
+
 /* In the hand (wings folded) until thrown; then it flies out with sound
  * 0xAE, wings open, at speed 17 (50cc) or 22 for up to 300 frames, at
  * twice its size, and reacts like the other thrown items. */
@@ -116,26 +140,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->NextStep();
     case ITEM_STEP_HELD:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->StartSpriteAnim(BIRDANIM_HELD);
-            self->ShowFadingIn();
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            self->HoldOnHandJoint(sub->driver, 2.0f, DEG_TO_RAD(-35.0f), 1.0f);
-            switch (sub->launch) {
-            case ITEM_LAUNCH_RELEASE:
-                self->Throw(&sub->launch, 5.0f, 0.0f, &sub->anchor);
-                break;
-            case ITEM_LAUNCH_DISCARD:
-                self->Finish();
-                break;
-            default:
-                sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
-                break;
-            }
-            break;
-        }
+        TickHeld(self, sub);
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {

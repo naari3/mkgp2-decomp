@@ -50,6 +50,31 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub);
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 
+/* In the hand, until it is thrown or taken away. */
+static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->BeginFadeIn();
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        self->HoldOnHandJoint(sub->driver, 0.0f, 0.0f, 1.5f);
+        switch (sub->launch) {
+        case ITEM_LAUNCH_RELEASE:
+            self->BeginFadeIn();
+            sub->launch = 0;
+            self->Launch(5.0f, 0.0f, sub->anchor);
+            break;
+        case ITEM_LAUNCH_DISCARD:
+            self->Discard(&sub->launch);
+            break;
+        default:
+            sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
+            break;
+        }
+        break;
+    }
+}
+
 /* The frame's states: in the hand until thrown (speed 5) or dropped, then
  * homing; on a kart it circles it, else it spins down or sinks and fades. */
 void Item_Tick_OjamaFrame(ItemObject *self) {
@@ -69,27 +94,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_IN_HAND:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                self->BeginFadeIn();
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                self->HoldOnHandJoint(sub->driver, 0.0f, 0.0f, 1.5f);
-                switch (sub->launch) {
-                case ITEM_LAUNCH_RELEASE:
-                    self->BeginFadeIn();
-                    sub->launch = 0;
-                    self->Launch(5.0f, 0.0f, sub->anchor);
-                    break;
-                case ITEM_LAUNCH_DISCARD:
-                    self->Discard(&sub->launch);
-                    break;
-                default:
-                    sub->driver->GetJointTranslation(KARTJOINT_HAND, &sub->anchor);
-                    break;
-                }
-                break;
-            }
+            TickHeld(self, sub);
             break;
         case ITEM_STEP_LET_GO:
             Item_OjamaFrame_Homing(self, sub);
