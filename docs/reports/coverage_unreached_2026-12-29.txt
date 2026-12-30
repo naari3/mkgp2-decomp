@@ -1,0 +1,1723 @@
+未到達の関数（mkgp2-pc sanitizer + カバレッジのビルド、クラウドの Linux、2026-12-29）
+
+到達 5966 / 7371 関数（ソースの場所で数えた数。インライン展開の写しは 1 つに数える）。未到達 1405。
+通した遊び方: GP 8 カップ、タイムアタック、チャレンジ 8 種（全勝）、カード新規作成と既存カード、コンティニュー、時間切れ、
+2〜4 台の対戦、アトラクト 15 分（デモレース含む）、テストモード全メニュー（カードあり、新規カード、カードなし、地域 1/2）、開発者用シーン一覧、アイテムボタンを押す自動運転のレース 36 回（キャラとカップは乱数、うち 12 回はカードあり）、全アイテムを渡して使う・CPU に当てさせる・シールド（1 台と 2 台対戦）、カードリーダーの異常系 15 通りと GP1 のカード、対戦の続行・途中参加・切断・VS BONUS（勝者の次レース）。
+
+静的な呼び出し元の分類（実行ファイルの命令と表のアドレスを調べた）: 呼び出し元なし 209, 未到達の関数からだけ 353, 呼び出し元は通ったが、その分岐に入らなかった 843
+「呼び出し元なし」はゲームのどこからも呼ばれない関数（元のゲームでも使われていない、または全部インライン化された）。
+
+理由ごとの数
+  dev     430  開発者用の画面とデバッグメニュー（シーン一覧の Miyazaki, Yokome, Miyoshi などの下、DbgMenu、ビューア）。flow=N,0 で各シーンの入口までは開けたが、中のメニュー操作は製品の遊び方では届かない
+  lib     246  sysdolphin（HSD）ライブラリと SDK ヘッダの、このゲームが使わない部分（ディスクのデータにない形式や機能）
+  board   125  Triforce 基板の機能（DVD の低レベル層、ネットワーク、JVS、UART、鍵チップ）。PC 版はこれより上で port/platform が答えるので、基板の初期化やエラーの経路は通らない
+  card     61  カードリーダーとカードの異常系（ディスペンサー空、クリーニング、書き込み失敗、修復、旧形式カードの読み込み）。応答の差し替えで 15 通りの異常を通したあとも残ったもの（リーダーのテストモード側の処理など）。テストモードの 24/25 ページ（CardRW_Renew_Page, CardCreate_Page）はメニューから行けない
+  net      27  基板同士の通信と店内対戦の異常系（PCB チェック、ピアの数え直し、再送、バックアップの共有）。続行、途中参加、切断は通した。残りは再接続や基板の ID 表示など
+  item    231  アイテムと被弾の演出。全アイテムを渡して使い、CPU にも使わせたが、届かなかった分岐（特定のキャラや状態の組み合わせ、相手の顔に出る演出など）
+  other   285  その他: レース中や画面の特定の場面（例: 特定のキャラ、コース、順位、エラー表示）にしか通らない処理で、今回の自動プレイでは出なかったもの。下の分類が「呼び出し元は通った」のものは、遊び方を足せば届く可能性がある
+
+======================================================================
+[dev] 開発者用の画面とデバッグメニュー（シーン一覧の Miyazaki, Yokome, Miyoshi などの下、DbgMenu、ビューア）。flow=N,0 で各シーンの入口までは開けたが、中のメニュー操作は製品の遊び方では届かない
+src/game/DbgMenu.cpp: 66
+      414 _ZL17SetupRaceDefaultsv                                      呼び出し元は通ったが、その分岐に入らなかった
+      505 _ZL16DbgScene_Setup2Dv                                       呼び出し元は通ったが、その分岐に入らなかった
+      548 _ZL14Particle_SpawnP9AnimEntry                               未到達の関数からだけ
+      567 _ZL15Particle_SetPosiff                                      未到達の関数からだけ
+      574 _ZL17Particle_SetStateic                                     未到達の関数からだけ
+      582 _ZL19Particle_UpdatePoolv                                    未到達の関数からだけ
+      605 _ZL17ResetParticlePoolv                                      呼び出し元は通ったが、その分岐に入らなかった
+      614 _ZL3VtxPfS_                                                  呼び出し元は通ったが、その分岐に入らなかった
+      660 _ZL7QuadVtxffff                                              未到達の関数からだけ
+      677 DrawTexturedQuad__10PaletteSetFP7ResCtrli                    未到達の関数からだけ
+      738 DbgScene_PreloadResourceTree                                 呼び出し元は通ったが、その分岐に入らなかった
+      772 Update__15clHidaka_test00Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+      826 Draw__15clHidaka_test00Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+      830 mkgp2pc_dt2____dt__15clHidaka_test00Fv                       呼び出し元は通ったが、その分岐に入らなかった
+      835 Update__15clHidaka_test01Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+      851 Draw__15clHidaka_test01Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+      855 mkgp2pc_dt2____dt__15clHidaka_test01Fv                       呼び出し元は通ったが、その分岐に入らなかった
+      860 Update__15clHidaka_test02Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+      875 PollInput__15clHidaka_test02Fv                               未到達の関数からだけ
+      983 SelectStage__15clHidaka_test02Fv                             未到達の関数からだけ
+     1093 UpdateCamera__15clHidaka_test02Fv                            未到達の関数からだけ
+     1277 Update__15clHidaka_test03Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1364 mkgp2pc_dt2____dt__15clHidaka_test03Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1371 Update__15clHidaka_test04Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1384 Draw__15clHidaka_test04Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+     1388 mkgp2pc_dt2____dt__15clHidaka_test04Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1392 Update__15clHidaka_test05Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1396 Draw__15clHidaka_test05Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+     1404 mkgp2pc_dt2____dt__15clHidaka_test05Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1406 Update__15clHidaka_test06Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1414 Draw__15clHidaka_test06Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+     1418 mkgp2pc_dt2____dt__15clHidaka_test06Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1420 Update__15clHidaka_test07Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1424 Draw__15clHidaka_test07Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+     1434 mkgp2pc_dt2____dt__15clHidaka_test07Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1494 Update__15clHidaka_test09Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1510 Draw__15clHidaka_test09Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+     1514 mkgp2pc_dt2____dt__15clHidaka_test09Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1523 Update__15clHidaka_test10Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1527 Draw__15clHidaka_test10Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+     1529 mkgp2pc_dt2____dt__15clHidaka_test10Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1533 Update__15clHidaka_test11Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1561 Draw__15clHidaka_test11Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+     1565 mkgp2pc_dt2____dt__15clHidaka_test11Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1569 Update__15clHidaka_test12Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1585 Draw__15clHidaka_test12Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+     1595 mkgp2pc_dt2____dt__15clHidaka_test12Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1607 Update__15clHidaka_test13Fv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1619 Draw__15clHidaka_test13Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+     1625 mkgp2pc_dt2____dt__15clHidaka_test13Fv                       呼び出し元は通ったが、その分岐に入らなかった
+     1632 _ZN15clHidaka_test996UpdateEv                                呼び出し元は通ったが、その分岐に入らなかった
+     1636 _ZN15clHidaka_test994DrawEv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1638 _ZN15clHidaka_test99D2Ev                                     呼び出し元は通ったが、その分岐に入らなかった
+     1641 clHidaka_test13_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1646 clHidaka_test12_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1651 clHidaka_test11_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1656 clHidaka_test10_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1661 clHidaka_test09_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1671 clHidaka_test07_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1676 clHidaka_test06_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1681 clHidaka_test05_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1686 clHidaka_test04_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1691 clHidaka_test03_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1696 clHidaka_test02_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1701 clHidaka_test01_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+     1706 clHidaka_test00_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnYesNoWindow.cpp: 47
+       21 _ZL13CastYesNoTaskP17clMnTaskInterface                       未到達の関数からだけ
+       36 _ZL15CastYesNoButtonP17clMnTaskInterface                     呼び出し元は通ったが、その分岐に入らなかった
+       39 _ZL15CastYesNoCursorP17clMnTaskInterface                     呼び出し元は通ったが、その分岐に入らなかった
+       40 _ZL16CastYesNoButtonLP17clMnTaskInterface                    未到達の関数からだけ
+       41 _ZL16CastYesNoButtonRP17clMnTaskInterface                    未到達の関数からだけ
+      110 _ZL7TextRowff                                                未到達の関数からだけ
+      155 _ZL11CloseButtonP18clMnYesNoInterface                        未到達の関数からだけ
+      178 clMnYesNoManager_Load                                        呼び出し元は通ったが、その分岐に入らなかった
+      200 YesNo_SetChoice                                              未到達の関数からだけ
+      213 YesNo_GetPromptActive                                        未到達の関数からだけ
+      228 YesNo_SetPromptActive                                        未到達の関数からだけ
+      248 YesNo_Open                                                   未到達の関数からだけ
+      257 YesNo_Close                                                  未到達の関数からだけ
+      272 YesNo_Finish                                                 未到達の関数からだけ
+      281 YesNo_IsOpen                                                 未到達の関数からだけ
+      283 clMnYesNoManager_Update                                      未到達の関数からだけ
+      289 clMnYesNoManager_Draw                                        未到達の関数からだけ
+      296 YesNo_ShowButtonText                                         未到達の関数からだけ
+      312 mkgp2pc_ct2____ct__18clMnYesNoInterfaceFibii                 呼び出し元は通ったが、その分岐に入らなかった
+      344 mkgp2pc_dt2____dt__18clMnYesNoInterfaceFv                    呼び出し元は通ったが、その分岐に入らなかった
+      348 Animate__18clMnYesNoInterfaceFv                              未到達の関数からだけ
+      442 mkgp2pc_dt2____dt__10clMnSelYesFv                            呼び出し元は通ったが、その分岐に入らなかった
+      444 Finish__10clMnSelYesFv                                       呼び出し元は通ったが、その分岐に入らなかった
+      449 DrawLabel__10clMnSelYesFv                                    未到達の関数からだけ
+      503 DrawCredits__10clMnSelYesFv                                  未到達の関数からだけ
+      583 Update__10clMnSelYesFv                                       呼び出し元は通ったが、その分岐に入らなかった
+      625 Draw__10clMnSelYesFv                                         呼び出し元は通ったが、その分岐に入らなかった
+      627 mkgp2pc_dt2____dt__9clMnSelNoFv                              呼び出し元は通ったが、その分岐に入らなかった
+      629 Finish__9clMnSelNoFv                                         呼び出し元は通ったが、その分岐に入らなかった
+      633 DrawLabel__9clMnSelNoFv                                      未到達の関数からだけ
+      680 Update__9clMnSelNoFv                                         呼び出し元は通ったが、その分岐に入らなかった
+      686 Draw__9clMnSelNoFv                                           呼び出し元は通ったが、その分岐に入らなかった
+      688 mkgp2pc_dt2____dt__15clMnCdAllowDrawFv                       呼び出し元は通ったが、その分岐に入らなかった
+      690 Finish__15clMnCdAllowDrawFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      693 Update__15clMnCdAllowDrawFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      723 Draw__15clMnCdAllowDrawFv                                    呼び出し元は通ったが、その分岐に入らなかった
+      725 mkgp2pc_dt2____dt__11clMnCdAllowFv                           呼び出し元は通ったが、その分岐に入らなかった
+      730 Finish__11clMnCdAllowFv                                      呼び出し元は通ったが、その分岐に入らなかった
+      733 Update__11clMnCdAllowFv                                      呼び出し元は通ったが、その分岐に入らなかった
+      756 Draw__11clMnCdAllowFv                                        呼び出し元は通ったが、その分岐に入らなかった
+      778 mkgp2pc_ct____ct__15clMnYesNoWindowFiUcii                    呼び出し元は通ったが、その分岐に入らなかった
+      804 _ZL15SetButtonPromptP10clMnSelYesh                           未到達の関数からだけ
+      816 mkgp2pc_dt2____dt__15clMnYesNoWindowFv                       呼び出し元は通ったが、その分岐に入らなかった
+      818 clMnYesNoWindow_Create                                       未到達の関数からだけ
+      822 Finish__15clMnYesNoWindowFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      826 Update__15clMnYesNoWindowFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      847 Draw__15clMnYesNoWindowFv                                    呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnBackTask.cpp: 35
+      155 clMnBackTask_Create                                          呼び出し元は通ったが、その分岐に入らなかった
+      157 Finish__12clMnBackTaskFv                                     呼び出し元は通ったが、その分岐に入らなかった
+      159 Update__12clMnBackTaskFv                                     呼び出し元は通ったが、その分岐に入らなかった
+      180 Draw__12clMnBackTaskFv                                       呼び出し元は通ったが、その分岐に入らなかった
+      202 _ZN17clDroppedBackTaskC2Ev                                   呼び出し元は通ったが、その分岐に入らなかった
+      204 mkgp2pc_dt2____dt__14clMnHandleFontFv                        呼び出し元は通ったが、その分岐に入らなかった
+      206 Draw__14clMnHandleFontFv                                     未到達の関数からだけ
+      252 mkgp2pc_ct____ct__14clMnHandleTaskFii                        呼び出し元は通ったが、その分岐に入らなかった
+      261 mkgp2pc_dt2____dt__14clMnHandleTaskFv                        呼び出し元は通ったが、その分岐に入らなかった
+      263 clMnHandleTask_Create                                        未到達の関数からだけ
+      265 Finish__14clMnHandleTaskFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      267 Close__14clMnHandleTaskFv                                    呼び出し元は通ったが、その分岐に入らなかった
+      274 Update__14clMnHandleTaskFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      314 Draw__14clMnHandleTaskFv                                     呼び出し元は通ったが、その分岐に入らなかった
+      318 Draw__18clMnPedalFontRightFv                                 未到達の関数からだけ
+      418 Draw__17clMnPedalFontLeftFv                                  未到達の関数からだけ
+      527 _ZL16CastCountdownDotP17clMnTaskInterface                    呼び出し元は通ったが、その分岐に入らなかった
+      531 _ZL18CastCountdownDigitP17clMnTaskInterface                  未到達の関数からだけ
+      546 Update__16clMnPedalSprTaskFv                                 呼び出し元は通ったが、その分岐に入らなかった
+      654 Draw__16clMnPedalSprTaskFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      656 mkgp2pc_dt2____dt__14clMnTimeNumSprFv                        呼び出し元は通ったが、その分岐に入らなかった
+      658 Finish__14clMnTimeNumSprFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      660 Update__14clMnTimeNumSprFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      698 Draw__14clMnTimeNumSprFv                                     呼び出し元は通ったが、その分岐に入らなかった
+      700 mkgp2pc_dt2____dt__17clMnTimeLightsSprFv                     呼び出し元は通ったが、その分岐に入らなかった
+      706 Finish__17clMnTimeLightsSprFv                                呼び出し元は通ったが、その分岐に入らなかった
+      708 Update__17clMnTimeLightsSprFv                                呼び出し元は通ったが、その分岐に入らなかった
+      753 Draw__17clMnTimeLightsSprFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      757 mkgp2pc_ct____ct__15clMnTimeSprTaskFii                       呼び出し元は通ったが、その分岐に入らなかった
+      773 mkgp2pc_dt2____dt__15clMnTimeSprTaskFv                       呼び出し元は通ったが、その分岐に入らなかった
+      775 clMnTimeSprTask_Create                                       呼び出し元は通ったが、その分岐に入らなかった
+      777 Finish__15clMnTimeSprTaskFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      779 SetPos__15clMnTimeSprTaskFff                                 呼び出し元は通ったが、その分岐に入らなかった
+      791 SetTimer__15clMnTimeSprTaskFi                                呼び出し元は通ったが、その分岐に入らなかった
+      798 Update__15clMnTimeSprTaskFv                                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnSystem.cpp: 29
+        0 _ZThn92_N10clMnSystemD1Ev                                    呼び出し元は通ったが、その分岐に入らなかった
+       33 mkgp2pc_ct____ct__10clMnSystemFv                             呼び出し元は通ったが、その分岐に入らなかった
+       68 mkgp2pc_dt2____dt__10clMnSystemFv                            呼び出し元は通ったが、その分岐に入らなかった
+       87 clMnSystem_Create                                            呼び出し元は通ったが、その分岐に入らなかった
+       89 Destroy__10clMnSystemFv                                      呼び出し元は通ったが、その分岐に入らなかった
+       91 Update__10clMnSystemFv                                       呼び出し元は通ったが、その分岐に入らなかった
+      121 Draw__10clMnSystemFv                                         呼び出し元は通ったが、その分岐に入らなかった
+      129 StartTask__10clMnSystemFi                                    呼び出し元は通ったが、その分岐に入らなかった
+      166 OnTaskDone__10clMnSystemFi                                   未到達の関数からだけ
+      241 mkgp2pc_ct____ct__12clMnSystem01Fv                           呼び出し元は通ったが、その分岐に入らなかった
+      258 mkgp2pc_dt2____dt__12clMnSystem01Fv                          呼び出し元は通ったが、その分岐に入らなかった
+      263 clMnSystem01_Create                                          未到達の関数からだけ
+      265 Destroy__12clMnSystem01Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+      267 Update__12clMnSystem01Fv                                     呼び出し元は通ったが、その分岐に入らなかった
+      290 Draw__12clMnSystem01Fv                                       呼び出し元は通ったが、その分岐に入らなかった
+      300 mkgp2pc_ct____ct__18clMnSystem01SingleFv                     呼び出し元は通ったが、その分岐に入らなかった
+      329 mkgp2pc_dt2____dt__18clMnSystem01SingleFv                    呼び出し元は通ったが、その分岐に入らなかった
+      334 clMnSystem01Single_Create                                    呼び出し元は通ったが、その分岐に入らなかった
+      336 Destroy__18clMnSystem01SingleFv                              呼び出し元は通ったが、その分岐に入らなかった
+      338 OnTaskDone__18clMnSystem01SingleFi                           未到達の関数からだけ
+      411 Update__18clMnSystem01SingleFv                               呼び出し元は通ったが、その分岐に入らなかった
+      446 Draw__18clMnSystem01SingleFv                                 呼び出し元は通ったが、その分岐に入らなかった
+      456 mkgp2pc_ct____ct__18clMnSystem01BattleFv                     呼び出し元は通ったが、その分岐に入らなかった
+      476 mkgp2pc_dt2____dt__18clMnSystem01BattleFv                    呼び出し元は通ったが、その分岐に入らなかった
+      481 clMnSystem01Battle_Create                                    呼び出し元は通ったが、その分岐に入らなかった
+      483 Destroy__18clMnSystem01BattleFv                              呼び出し元は通ったが、その分岐に入らなかった
+      485 OnTaskDone__18clMnSystem01BattleFi                           未到達の関数からだけ
+      545 Update__18clMnSystem01BattleFv                               呼び出し元は通ったが、その分岐に入らなかった
+      580 Draw__18clMnSystem01BattleFv                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/clEzMenu.cpp: 27
+      134 _ZL9WithAlphajh                                              未到達の関数からだけ
+      188 _ZN8clEzMenuC2Ev                                             呼び出し元は通ったが、その分岐に入らなかった
+      190 mkgp2pc_dt2____dt__8clEzMenuFv                               呼び出し元は通ったが、その分岐に入らなかった
+      195 Update__8clEzMenuFv                                          呼び出し元は通ったが、その分岐に入らなかった
+      197 Draw__8clEzMenuFv                                            呼び出し元は通ったが、その分岐に入らなかった
+      203 TickTitleFadeIn__8clEzMenuFv                                 呼び出し元なし
+      217 TickTitleWait__8clEzMenuFv                                   呼び出し元なし
+      225 DrawTitle__8clEzMenuFv                                       呼び出し元なし
+      227 TickTitleToSelect__8clEzMenuFv                               呼び出し元なし
+      243 TickSelectToTitle__8clEzMenuFv                               呼び出し元なし
+      256 DrawTitleAndSelect__8clEzMenuFv                              呼び出し元なし
+      261 TickSelectFadeIn__8clEzMenuFv                                呼び出し元なし
+      278 TickSelect__8clEzMenuFv                                      呼び出し元なし
+      299 DrawSelect__8clEzMenuFv                                      未到達の関数からだけ
+      304 TickSelectToOption__8clEzMenuFv                              呼び出し元なし
+      316 TickOptionToSelect__8clEzMenuFv                              呼び出し元なし
+      328 DrawSelectAndOption__8clEzMenuFv                             呼び出し元なし
+      333 TickOption__8clEzMenuFv                                      呼び出し元なし
+      354 DrawOption__8clEzMenuFv                                      未到達の関数からだけ
+      359 TickOptionToLevel__8clEzMenuFv                               呼び出し元なし
+      380 TickLevelToOption__8clEzMenuFv                               呼び出し元なし
+      401 DrawOptionAndLevel__8clEzMenuFv                              呼び出し元なし
+      406 TickLevel__8clEzMenuFv                                       呼び出し元なし
+      437 DrawLevel__8clEzMenuFv                                       未到達の関数からだけ
+      444 TickLevelFadeOut__8clEzMenuFv                                呼び出し元なし
+      464 TickFinish__8clEzMenuFv                                      呼び出し元なし
+      472 DrawNone__8clEzMenuFv                                        呼び出し元なし
+src/game/clEzNamCam2.cpp: 21
+       32 _ZL17NamCamDrawBordersv                                      未到達の関数からだけ
+       79 Draw__11NamCamImageFv                                        未到達の関数からだけ
+      139 mkgp2pc_dt2____dt__15clEzNamCamCountFv                       呼び出し元は通ったが、その分岐に入らなかった
+      141 Update__15clEzNamCamCountFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      161 Draw__15clEzNamCamCountFv                                    呼び出し元は通ったが、その分岐に入らなかった
+      163 mkgp2pc_dt2____dt__21clNamcamMenuInterfaceFv                 呼び出し元は通ったが、その分岐に入らなかった
+      166 mkgp2pc_ct____ct__11clEzNamCam2Fii                           呼び出し元は通ったが、その分岐に入らなかった
+      218 mkgp2pc_dt2____dt__11clEzNamCam2Fv                           呼び出し元は通ったが、その分岐に入らなかった
+      237 clEzNamCam2_Create                                           呼び出し元は通ったが、その分岐に入らなかった
+      241 Destroy__11clEzNamCam2Fv                                     呼び出し元は通ったが、その分岐に入らなかった
+      245 DrawLabels__11clEzNamCam2Fv                                  未到達の関数からだけ
+      281 TickCountdown__11clEzNamCam2Fv                               未到達の関数からだけ
+      391 _ZN15clEzNamCamDebug4DrawEv                                  呼び出し元は通ったが、その分岐に入らなかった
+      401 _ZN15clEzNamCamDebug6UpdateEv                                呼び出し元は通ったが、その分岐に入らなかった
+      407 DrawPrompt__11clEzNamCam2Fv                                  未到達の関数からだけ
+      441 Update__11clEzNamCam2Fv                                      呼び出し元は通ったが、その分岐に入らなかった
+      542 Draw__11clEzNamCam2Fv                                        呼び出し元は通ったが、その分岐に入らなかった
+      551 _ZN11NamCamImageC2Ev                                         呼び出し元は通ったが、その分岐に入らなかった
+      553 _ZN13NamCamBuffersC2Ev                                       呼び出し元は通ったが、その分岐に入らなかった
+      558 _ZN13NamCamSessionC2Ev                                       呼び出し元は通ったが、その分岐に入らなかった
+      561 _ZN21clNamcamMenuInterfaceC2Ei                               呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCSSceneCardBrowse.cpp: 18
+       17 clCSSceneCardBrowse_Create                                   呼び出し元は通ったが、その分岐に入らなかった
+       78 _ZL7player0v                                                 未到達の関数からだけ
+      102 _ZL16DrawSpriteScalediiffff                                  未到達の関数からだけ
+      106 _ZL10DrawDigitsiPafff                                        未到達の関数からだけ
+      113 _ZL14Item_IsSpeciali                                         未到達の関数からだけ
+      117 _ZL15Item_NameSpritei                                        未到達の関数からだけ
+      139 _ZL12SplitDigits3PaRKt                                       呼び出し元は通ったが、その分岐に入らなかった
+      145 Destroy__19clCSSceneCardBrowseFv                             呼び出し元は通ったが、その分岐に入らなかった
+      149 mkgp2pc_ct____ct__19clCSSceneCardBrowseFv                    呼び出し元は通ったが、その分岐に入らなかった
+      289 mkgp2pc_dt2____dt__19clCSSceneCardBrowseFv                   呼び出し元は通ったが、その分岐に入らなかった
+      320 DrawBasicData__19clCSSceneCardBrowseFifff                    呼び出し元は通ったが、その分岐に入らなかった
+      428 DrawItemData__19clCSSceneCardBrowseFifff                     呼び出し元は通ったが、その分岐に入らなかった
+      587 DrawGrandPrixData__19clCSSceneCardBrowseFifff                呼び出し元は通ったが、その分岐に入らなかった
+      655 DrawVersusData__19clCSSceneCardBrowseFifff                   呼び出し元は通ったが、その分岐に入らなかった
+      741 DrawTimeAttackData__19clCSSceneCardBrowseFifff               呼び出し元は通ったが、その分岐に入らなかった
+      792 UpdatePage__19clCSSceneCardBrowseFi                          未到達の関数からだけ
+      885 Update__19clCSSceneCardBrowseFv                              呼び出し元は通ったが、その分岐に入らなかった
+     1016 Draw__19clCSSceneCardBrowseFv                                呼び出し元は通ったが、その分岐に入らなかった
+src/game/mapobject/clMiyazaki.cpp: 18
+      238 _ZL19CreateSoundKindMenuv                                    呼び出し元は通ったが、その分岐に入らなかった
+      242 _ZL15ListStreamFilesRP4Menu                                  呼び出し元は通ったが、その分岐に入らなかった
+      553 MiyazakiConsole_OpenVoicePlayer__FUi                         呼び出し元は通ったが、その分岐に入らなかった
+      580 MiyazakiConsole_VoicePlayerMenu__FiPviiUi                    呼び出し元なし
+      640 _ZL16CreateNumberMenuv                                       呼び出し元は通ったが、その分岐に入らなかった
+      650 MiyazakiConsole_OnNumberMenu__FiPviiUi                       呼び出し元なし
+      700 MiyazakiConsole_LoadCamera__FPCc                             未到達の関数からだけ
+      775 Append__10clPathNodeFP10clPathNode                           未到達の関数からだけ
+      784 MiyazakiConsole_AddPathNode__Fv                              未到達の関数からだけ
+      799 _ZL19MapDebugEditOrPrintP16clInputInterfaceh                 未到達の関数からだけ
+      845 MapDebug_UpdateEdit__Fv                                      未到達の関数からだけ
+      922 _ZL17MapDebugListFilesv                                      未到達の関数からだけ
+      952 _ZL16MapDebugFindFilePcj                                     未到達の関数からだけ
+      985 _ZL16MapDebugDrawPathv                                       未到達の関数からだけ
+     1000 MapDebug_OnFileMenu__FiPviiUi                                呼び出し元なし
+     1130 _ZL10ClearScenev                                             未到達の関数からだけ
+     1258 _ZL20OpenCharacterConsolejRP4Menu                            呼び出し元は通ったが、その分岐に入らなかった
+     1276 MiyazakiConsole_OnCharacterMenu__FiPviiUi                    呼び出し元なし
+src/game/clMnLabel.cpp: 15
+       45 clMnLabelManager_Load                                        呼び出し元は通ったが、その分岐に入らなかった
+       66 clMnLabel_Add                                                呼び出し元は通ったが、その分岐に入らなかった
+       75 _ZL11CastMnLabelP17clMnTaskInterface                         未到達の関数からだけ
+       77 clMnLabel_Select                                             呼び出し元は通ったが、その分岐に入らなかった
+      101 clMnLabelManager_Update                                      呼び出し元は通ったが、その分岐に入らなかった
+      107 clMnLabelManager_Draw                                        呼び出し元は通ったが、その分岐に入らなかった
+      116 mkgp2pc_ct____ct__9clMnLabelFiii                             呼び出し元は通ったが、その分岐に入らなかった
+      129 mkgp2pc_dt2____dt__9clMnLabelFv                              呼び出し元は通ったが、その分岐に入らなかった
+      137 Finish__9clMnLabelFv                                         呼び出し元は通ったが、その分岐に入らなかった
+      141 _ZL13DimBackgroundP14clFloatCounter                          呼び出し元は通ったが、その分岐に入らなかった
+      143 _ZL10SetScaleXYR7ResCtrlff                                   未到達の関数からだけ
+      151 Update__9clMnLabelFv                                         呼び出し元は通ったが、その分岐に入らなかった
+      218 Draw__9clMnLabelFv                                           呼び出し元は通ったが、その分岐に入らなかった
+      220 _ZL8HoldZeroP14clFloatCounter                                呼び出し元は通ったが、その分岐に入らなかった
+      224 _ZL7HoldOneP14clFloatCounter                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnPopup.cpp: 14
+      126 clMnPopupManager_Load                                        呼び出し元は通ったが、その分岐に入らなかった
+      152 MsgPopup_Open                                                未到達の関数からだけ
+      185 MsgPopup_Close                                               呼び出し元は通ったが、その分岐に入らなかった
+      203 MsgPopup_Finish                                              未到達の関数からだけ
+      218 MsgPopup_GetCurrent                                          呼び出し元は通ったが、その分岐に入らなかった
+      227 clMnPopupManager_Update                                      未到達の関数からだけ
+      246 clMnPopupManager_Draw                                        未到達の関数からだけ
+      256 mkgp2pc_ct____ct__9clMnPopupFiii                             呼び出し元は通ったが、その分岐に入らなかった
+      275 Finish__9clMnPopupFv                                         呼び出し元は通ったが、その分岐に入らなかった
+      280 UpdatePicture__9clMnPopupFv                                  未到達の関数からだけ
+      316 Update__9clMnPopupFv                                         呼び出し元は通ったが、その分岐に入らなかった
+      389 Draw__9clMnPopupFv                                           呼び出し元は通ったが、その分岐に入らなかった
+      409 Update__13clMnPopupCoinFv                                    呼び出し元は通ったが、その分岐に入らなかった
+      414 mkgp2pc_dt2____dt__13clMnPopupCoinFv                         呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCSPartsYNWindow.cpp: 13
+       99 mkgp2pc_dt2____dt__17clCSPartsYNWindowFv                     呼び出し元は通ったが、その分岐に入らなかった
+      108 SetTimer__17clCSPartsYNWindowFi                              呼び出し元は通ったが、その分岐に入らなかった
+      117 TickTimer__17clCSPartsYNWindowFv                             呼び出し元は通ったが、その分岐に入らなかった
+      127 StartSlotAnim__17clCSPartsYNWindowFi                         呼び出し元は通ったが、その分岐に入らなかった
+      139 SetCursor__17clCSPartsYNWindowFi                             呼び出し元は通ったが、その分岐に入らなかった
+      157 GetCursor__17clCSPartsYNWindowFv                             呼び出し元は通ったが、その分岐に入らなかった
+      162 DrawSprite__17clCSPartsYNWindowFiiiffffffff                  呼び出し元は通ったが、その分岐に入らなかった
+      173 DrawText__17clCSPartsYNWindowFiPCcffffffffe                  呼び出し元は通ったが、その分岐に入らなかった
+      192 Update__17clCSPartsYNWindowFv                                呼び出し元は通ったが、その分岐に入らなかった
+      417 Draw__17clCSPartsYNWindowFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      479 Render__17clCSPartsYNWindowFv                                呼び出し元は通ったが、その分岐に入らなかった
+      490 IsReady__17clCSPartsYNWindowFv                               呼び出し元は通ったが、その分岐に入らなかった
+      506 DrawExtra__17clCSPartsYNWindowFv                             呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnCardT0.cpp: 11
+       81 Finish__10clMnCardT0Fv                                       呼び出し元は通ったが、その分岐に入らなかった
+       84 mkgp2pc_dt2____dt__10clMnCardT0Fv                            呼び出し元は通ったが、その分岐に入らなかった
+       92 Start__10clMnCardT0Fv                                        未到達の関数からだけ
+      157 Advance__10clMnCardT0Fv                                      未到達の関数からだけ
+      206 Update__10clMnCardT0Fv                                       呼び出し元は通ったが、その分岐に入らなかった
+      293 Draw__10clMnCardT0Fv                                         呼び出し元は通ったが、その分岐に入らなかった
+      320 mkgp2pc_dt2____dt__8clMnCardFv                               呼び出し元は通ったが、その分岐に入らなかった
+      326 clMnCard_Create                                              呼び出し元は通ったが、その分岐に入らなかった
+      327 Destroy__8clMnCardFv                                         呼び出し元は通ったが、その分岐に入らなかった
+      330 Update__8clMnCardFv                                          呼び出し元は通ったが、その分岐に入らなかった
+      344 Draw__8clMnCardFv                                            呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCSPartsPedal.cpp: 10
+       28 mkgp2pc_ct____ct__19clCSPartsPageChangeFv                    呼び出し元は通ったが、その分岐に入らなかった
+       33 Update__19clCSPartsPageChangeFv                              呼び出し元は通ったが、その分岐に入らなかった
+       47 Draw__19clCSPartsPageChangeFv                                呼び出し元は通ったが、その分岐に入らなかった
+      111 mkgp2pc_ct____ct__15clCSPartsHandleFi                        呼び出し元は通ったが、その分岐に入らなかった
+      116 Update__15clCSPartsHandleFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      129 Draw__15clCSPartsHandleFv                                    呼び出し元は通ったが、その分岐に入らなかった
+      229 mkgp2pc_ct____ct__14clCSPartsPedalFv                         呼び出し元は通ったが、その分岐に入らなかった
+      234 Update__14clCSPartsPedalFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      246 Draw__14clCSPartsPedalFv                                     呼び出し元は通ったが、その分岐に入らなかった
+      321 mkgp2pc_dt2____dt__14clCSPartsPedalFv                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/PrintState.cpp: 9
+       37 StartCleaning__10PrintStateFv                                呼び出し元は通ったが、その分岐に入らなかった
+       49 IsSuccess__10PrintStateFv                                    呼び出し元は通ったが、その分岐に入らなかった
+       56 Step__10PrintStateFv                                         呼び出し元は通ったが、その分岐に入らなかった
+       63 DrawCleaningScreen__10PrintStateFv                           呼び出し元は通ったが、その分岐に入らなかった
+       91 StateCardInsertWait__10PrintStateFv                          呼び出し元なし
+      114 StateCleaningWait__10PrintStateFv                            呼び出し元なし
+      140 StateCardEjectWait__10PrintStateFv                           呼び出し元なし
+      160 StateFinished__10PrintStateFv                                呼び出し元なし
+      177 _Z9DrawTitlev                                                未到達の関数からだけ
+src/game/clCSPartsMsgWindow.cpp: 9
+       31 _ZL4Lerpfff                                                  呼び出し元は通ったが、その分岐に入らなかった
+       36 mkgp2pc_ct____ct__18clCSPartsMsgWindowFv                     呼び出し元は通ったが、その分岐に入らなかった
+       51 mkgp2pc_dt2____dt__18clCSPartsMsgWindowFv                    呼び出し元は通ったが、その分岐に入らなかった
+       57 Put__18clCSPartsMsgWindowFiiffffffff                         呼び出し元は通ったが、その分岐に入らなかった
+       62 Print__18clCSPartsMsgWindowFffffffffPCce                     呼び出し元は通ったが、その分岐に入らなかった
+       75 Update__18clCSPartsMsgWindowFv                               呼び出し元は通ったが、その分岐に入らなかった
+      166 Draw__18clCSPartsMsgWindowFv                                 呼び出し元は通ったが、その分岐に入らなかった
+      174 Render__18clCSPartsMsgWindowFv                               呼び出し元は通ったが、その分岐に入らなかった
+      178 DrawMessage__18clCSPartsMsgWindowFv                          呼び出し元は通ったが、その分岐に入らなかった
+src/game/TextRow.cpp: 8
+       20 _ZL8SetAlignP11TextManageri                                  未到達の関数からだけ
+       27 mkgp2pc_ct____ct__7TextRowFv                                 呼び出し元は通ったが、その分岐に入らなかった
+       39 mkgp2pc_dt2____dt__7TextRowFv                                呼び出し元は通ったが、その分岐に入らなかった
+       45 Draw__7TextRowFv                                             呼び出し元は通ったが、その分岐に入らなかった
+       52 AddText__7TextRowFPCcUcUcUcf                                 呼び出し元は通ったが、その分岐に入らなかった
+       67 Layout__7TextRowFv                                           呼び出し元は通ったが、その分岐に入らなかった
+       97 _ZL10PackColorBhhhh                                          未到達の関数からだけ
+      101 SetAlpha__7TextRowFUc                                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnSetting.cpp: 8
+       48 MenuInput_GetDir                                             未到達の関数からだけ
+       53 Init__12clMnCardInfoFv                                       呼び出し元は通ったが、その分岐に入らなかった
+      124 IncCardCheckCount__12clMnCardInfoFv                          未到達の関数からだけ
+      129 Reset__12clMnCardInfoFv                                      呼び出し元は通ったが、その分岐に入らなかった
+      130 CopyName__12clMnCardInfoFPv                                  未到達の関数からだけ
+      131 mkgp2pc_dt2____dt__11clMnSettingFv                           呼び出し元は通ったが、その分岐に入らなかった
+      136 clMnSetting_GetInstance                                      呼び出し元は通ったが、その分岐に入らなかった
+      150 SetCup__11clMnSettingFi                                      未到達の関数からだけ
+src/game/miyazakishare/miyazakishare.cpp: 8
+      755 _ZL29ShiftWindow__DList_WorldQuadsP3Vec                      呼び出し元は通ったが、その分岐に入らなかった
+      997 DList_GetWorldFaces                                          呼び出し元は通ったが、その分岐に入らなかった
+     1107 DList_GetWorldQuads                                          呼び出し元は通ったが、その分岐に入らなかった
+     1467 DList_CountFaces                                             呼び出し元は通ったが、その分岐に入らなかった
+     1917 _ZL15DebugDraw_Begin8_GXColorh                               未到達の関数からだけ
+     1937 DebugDraw_Point                                              未到達の関数からだけ
+     1959 DebugDraw_Line                                               未到達の関数からだけ
+     1982 DebugDraw_Quad                                               未到達の関数からだけ
+src/game/MnPromptPair.cpp: 7
+       24 mkgp2pc_ct____ct__12MnPromptPairFi                           呼び出し元は通ったが、その分岐に入らなかった
+       30 mkgp2pc_dt2____dt__12MnPromptPairFv                          呼び出し元は通ったが、その分岐に入らなかった
+       60 Draw__12MnPromptPairFv                                       未到達の関数からだけ
+       81 ShowPedal__12MnPromptPairFv                                  未到達の関数からだけ
+       89 ClosePedal__12MnPromptPairFv                                 未到達の関数からだけ
+       96 ShowHandle__12MnPromptPairFv                                 未到達の関数からだけ
+      104 CloseHandle__12MnPromptPairFv                                未到達の関数からだけ
+src/game/NamCam.cpp: 7
+       73 NamCam_Init                                                  呼び出し元は通ったが、その分岐に入らなかった
+      136 NamCam_PollEnd                                               呼び出し元は通ったが、その分岐に入らなかった
+      184 NamCam_PollImage                                             呼び出し元は通ったが、その分岐に入らなかった
+      376 _Z23NamCam_GetImageBlockingPci                               呼び出し元なし
+      407 Asset_LoadAndDecompressByType__FPUcP10THPDecDescPUcPUcPUcScUlUlUc 未到達の関数からだけ
+      459 NamCam_LoadImage                                             呼び出し元は通ったが、その分岐に入らなかった
+      466 AcError_LogIfError__Fii                                      未到達の関数からだけ
+src/game/clCSSceneTest.cpp: 7
+       71 _ZL15TickPedalRepeatPi                                       呼び出し元は通ったが、その分岐に入らなかった
+      462 clCSSceneTest_Create                                         呼び出し元は通ったが、その分岐に入らなかった
+      466 Destroy__13clCSSceneTestFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      470 mkgp2pc_ct____ct__13clCSSceneTestFUiUi                       呼び出し元は通ったが、その分岐に入らなかった
+      534 mkgp2pc_dt2____dt__13clCSSceneTestFv                         呼び出し元は通ったが、その分岐に入らなかった
+      541 Update__13clCSSceneTestFv                                    呼び出し元は通ったが、その分岐に入らなかった
+      579 Draw__13clCSSceneTestFv                                      呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnCardT00.cpp: 7
+       27 mkgp2pc_dt2____dt__11clMnCardT00Fv                           呼び出し元は通ったが、その分岐に入らなかった
+       29 clMnCardT00_Create                                           未到達の関数からだけ
+       31 Finish__11clMnCardT00Fv                                      呼び出し元は通ったが、その分岐に入らなかった
+       40 InsertCard__11clMnCardT00Fv                                  未到達の関数からだけ
+      108 ReadCard__11clMnCardT00Fv                                    未到達の関数からだけ
+      243 Update__11clMnCardT00Fv                                      呼び出し元は通ったが、その分岐に入らなかった
+      395 Draw__11clMnCardT00Fv                                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnCardT02.cpp: 7
+       37 mkgp2pc_ct____ct__11clMnCardT02Fii                           呼び出し元は通ったが、その分岐に入らなかった
+       53 mkgp2pc_dt2____dt__11clMnCardT02Fv                           呼び出し元は通ったが、その分岐に入らなかった
+       63 Select__11clMnCardT02Fv                                      未到達の関数からだけ
+      142 Eject__11clMnCardT02Fv                                       未到達の関数からだけ
+      197 Save__11clMnCardT02Fv                                        未到達の関数からだけ
+      253 Update__11clMnCardT02Fv                                      呼び出し元は通ったが、その分岐に入らなかった
+      401 Draw__11clMnCardT02Fv                                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnPopupText.cpp: 6
+      391 MsgPopup_GetPicture                                          呼び出し元は通ったが、その分岐に入らなかった
+      398 MsgPopup_GetText                                             呼び出し元は通ったが、その分岐に入らなかった
+      412 YesNo_GetYesButtonRes                                        未到達の関数からだけ
+      419 YesNo_GetNoButtonRes                                         未到達の関数からだけ
+      426 YesNo_GetYesText                                             未到達の関数からだけ
+      440 YesNo_GetNoText                                              未到達の関数からだけ
+include/game/mapobject/clMiyazakiPrivate.h: 3
+       49 _ZL18MapDebugRemoveNodeP10clPathNode                         未到達の関数からだけ
+       71 _ZL19MapDebugSelectStartv                                    未到達の関数からだけ
+       80 _ZL18MapDebugMoveCameraP16clInputInterface                   未到達の関数からだけ
+include/game/types/clMnSystem01Single.h: 3
+       42 _ZL5SetCCb                                                   呼び出し元は通ったが、その分岐に入らなかった
+       47 _ZL7SetModei                                                 呼び出し元は通ったが、その分岐に入らなかった
+       51 _ZL6SetCupi                                                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemViewer.cpp: 3
+       75 _ZL9WrapAnglef                                               呼び出し元は通ったが、その分岐に入らなかった
+       86 _ZL8WrapUnitf                                                呼び出し元は通ったが、その分岐に入らなかった
+      295 _ZN12clItemViewer10PrintTransEv                              呼び出し元は通ったが、その分岐に入らなかった
+include/game/NamCamFlow_missing_private.h: 2
+        8 _ZL14NamCamPositionss                                        未到達の関数からだけ
+       12 _ZL14NamCamTexCoordh                                         未到達の関数からだけ
+src/game/clMnCardT01.cpp: 2
+      218 ChooseYes__11clMnCardT01Fv                                   呼び出し元は通ったが、その分岐に入らなかった
+      226 ChooseNo__11clMnCardT01Fv                                    呼び出し元は通ったが、その分岐に入らなかった
+src/game/miyazakiconsole/DbgMenu.cpp: 2
+      115 _ZN4Menu8CursorUpEv                                          呼び出し元は通ったが、その分岐に入らなかった
+      123 _ZN4Menu10CursorDownEv                                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/objview/Item_MameBlock.cpp: 2
+      369 _ZL5OrbitP10ItemObjectP14ItemWorkCommon                      呼び出し元は通ったが、その分岐に入らなかった
+      392 _ZL4DropP10ItemObjectP14ItemWorkCommon                       呼び出し元は通ったが、その分岐に入らなかった
+include/game/types/clCSPartsPedal.h: 1
+       12 _ZL14DrawPartSpriteP17clCSPartsInerfaceif                    未到達の関数からだけ
+include/game/types/clMnSystem.h: 1
+       44 _ZL16CreateInputStatev                                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/DrawNamCamImage.cpp: 1
+       13 DrawNamCamImage                                              呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCSPartsConquer.cpp: 1
+       75 _ZL4Lerpfff                                                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCSPartsTARanking.cpp: 1
+      177 _ZN18clCSPartsTARanking13AdjustColumnsEv                     呼び出し元なし
+src/game/clCSPartsWindowArrow.cpp: 1
+       67 PlayTrack0__20clCSPartsWindowArrowFv                         未到達の関数からだけ
+======================================================================
+[lib] sysdolphin（HSD）ライブラリと SDK ヘッダの、このゲームが使わない部分（ディスクのデータにない形式や機能）
+src/sysdolphin/baselib/robj.c: 28
+       41 HSD_RvalueObjGetAllocData                                    未到達の関数からだけ
+       46 HSD_RObjSetFlags                                             呼び出し元なし
+       81 RObjUpdateFunc                                               呼び出し元なし
+      101 HSD_RObjAnim                                                 呼び出し元は通ったが、その分岐に入らなかった
+      123 HSD_RObjRemoveAnimByFlags                                    未到達の関数からだけ
+      135 HSD_RObjRemoveAnimAllByFlags                                 未到達の関数からだけ
+      146 HSD_RObjRemoveAnimAll                                        未到達の関数からだけ
+      205 HSD_RObjGetConstraintType                                    未到達の関数からだけ
+      214 HSD_RObjGetGlobalPosition                                    呼び出し元は通ったが、その分岐に入らなかった
+      247 set_dirup_matrix                                             未到達の関数からだけ
+      277 resolveCnsDirUp                                              未到達の関数からだけ
+      319 inlined_HSD_RObjGetByType                                    未到達の関数からだけ
+      349 resolveCnsOrientation                                        未到達の関数からだけ
+      383 resolveLimits                                                未到達の関数からだけ
+      490 resolveCnsPosition                                           未到達の関数からだけ
+      501 HSD_RObjUpdateAll                                            呼び出し元は通ったが、その分岐に入らなかった
+      638 expEvaluate                                                  未到達の関数からだけ
+      758 dummy_func                                                   呼び出し元なし
+      763 HSD_RvalueAlloc                                              未到達の関数からだけ
+      771 HSD_RvalueRemove                                             未到達の関数からだけ
+      779 HSD_RvalueRemoveAll                                          呼び出し元は通ったが、その分岐に入らなかった
+      789 loadRvalue                                                   未到達の関数からだけ
+      808 expLoadDesc                                                  呼び出し元は通ったが、その分岐に入らなかった
+      822 bcexpLoadDesc                                                呼び出し元は通ったが、その分岐に入らなかった
+      837 HSD_RvalueResolveRefs                                        未到達の関数からだけ
+      847 HSD_RvalueResolveRefsAll                                     呼び出し元は通ったが、その分岐に入らなかった
+      859 HSD_RObjSetConstraintObj                                     呼び出し元なし
+      883 _HSD_RObjForgetMemory                                        呼び出し元なし
+src/sysdolphin/baselib/pobj.c: 27
+       55 HSD_PObjGetFlags                                             呼び出し元なし
+       63 HSD_PObjRemoveAnimByFlags                                    未到達の関数からだけ
+       75 HSD_PObjRemoveAnimAllByFlags                                 未到達の関数からだけ
+       88 HSD_PObjAddAnim                                              呼び出し元は通ったが、その分岐に入らなかった
+      138 ShapeSetSetAnimResult                                        未到達の関数からだけ
+      147 PObjUpdateFunc                                               呼び出し元なし
+      238 HSD_ShapeSetFree                                             未到達の関数からだけ
+      246 HSD_ShapeSetRemove                                           呼び出し元は通ったが、その分岐に入らなかった
+      259 HSD_ShapeSetAlloc                                            未到達の関数からだけ
+      267 loadShapeSetDesc                                             呼び出し元は通ったが、その分岐に入らなかった
+      361 HSD_PObjSetDefaultClass                                      呼び出し元なし
+      376 HSD_PObjFree                                                 呼び出し元なし
+      488 setupShapeAnimArrayDesc                                      未到達の関数からだけ
+      507 setupShapeAnimVtxDesc                                        未到達の関数からだけ
+      542 decode_u8_xyz                                                未到達の関数からだけ
+      550 decode_s8_xyz                                                未到達の関数からだけ
+      558 decode_u16_xyz                                               未到達の関数からだけ
+      566 decode_s16_xyz                                               未到達の関数からだけ
+      575 get_shape_vertex_xyz                                         未到達の関数からだけ
+      620 get_shape_normal_xyz                                         未到達の関数からだけ
+      661 get_shape_nbt_xyz                                            未到達の関数からだけ
+      713 interpretShapeAnimDisplayList                                未到達の関数からだけ
+      842 drawShapeAnim                                                未到達の関数からだけ
+     1071 SetupSharedVtxModelMtx                                       呼び出し元は通ったが、その分岐に入らなかった
+     1247 PObjDispShapeAnim                                            呼び出し元は通ったが、その分岐に入らなかった
+     1257 HSD_PObjSetReverseCull                                       呼び出し元なし
+     1328 PObjAmnesia                                                  呼び出し元なし
+src/sysdolphin/baselib/jobj.c: 19
+      114 JObjResetRST                                                 未到達の関数からだけ
+      129 HSD_JObjResetRST                                             呼び出し元なし
+      147 HSD_JObjWalkTree0                                            未到達の関数からだけ
+      169 HSD_JObjWalkTree                                             呼び出し元なし
+      255 HSD_JObjRemoveAnimByFlags                                    未到達の関数からだけ
+      269 HSD_JObjRemoveAnimAllByFlags                                 未到達の関数からだけ
+      283 HSD_JObjRemoveAnim                                           呼び出し元なし
+      288 HSD_JObjRemoveAnimAll                                        呼び出し元なし
+      433 JObjCallUpdateCallbacks                                      呼び出し元は通ったが、その分岐に入らなかった
+      676 HSD_CObjGetViewingMtxPtrDirect                               呼び出し元は通ったが、その分岐に入らなかった
+      681 HSD_JObjSetupMatrix                                          呼び出し元は通ったが、その分岐に入らなかった
+      689 HSD_JObjSetDefaultClass                                      呼び出し元なし
+      861 HSD_JObjRemove                                               呼び出し元なし
+      998 HSD_JObjAddNext                                              呼び出し元なし
+     1068 robj_set_next                                                未到達の関数からだけ
+     1077 HSD_JObjPrependRObj                                          呼び出し元なし
+     1085 HSD_JObjDeleteRObj                                           呼び出し元なし
+     1583 HSD_JObjSetDPtclCallback                                     呼び出し元なし
+     1651 JObjAmnesia                                                  呼び出し元なし
+src/sysdolphin/baselib/tobj.c: 19
+       60 HSD_TObjRemoveAnim                                           未到達の関数からだけ
+       70 HSD_TObjRemoveAnimAll                                        呼び出し元なし
+      158 HSD_TObjReqAnim                                              呼び出し元なし
+      163 HSD_TObjReqAnimAll                                           呼び出し元なし
+      622 setupTextureCoordGenBump                                     呼び出し元は通ったが、その分岐に入らなかった
+      646 setupTextureCoordGenToon                                     呼び出し元は通ったが、その分岐に入らなかった
+      695 SetupEmbossBumpTev                                           呼び出し元は通ったが、その分岐に入らなかった
+      741 MakeColorGenTExp                                             呼び出し元は通ったが、その分岐に入らなかった
+     1283 DifferentTluts                                               呼び出し元は通ったが、その分岐に入らなかった
+     1406 HSD_TGTex2Index                                              呼び出し元なし
+     1431 HSD_TexCoordID2TexGenSrc                                     未到達の関数からだけ
+     1455 HSD_TexCoord2Index                                           呼び出し元なし
+     1505 HSD_TexMtx2Index                                             呼び出し元なし
+     1593 HSD_TexMap2Index                                             呼び出し元なし
+     1641 HSD_TObjSetDefaultClass                                      呼び出し元なし
+     1668 HSD_TlutAlloc                                                呼び出し元は通ったが、その分岐に入らなかった
+     1676 HSD_TlutFree                                                 呼び出し元なし
+     1722 HSD_ImageDescCopyFromEFB                                     呼び出し元なし
+     1774 TObjAmnesia                                                  呼び出し元なし
+src/sysdolphin/baselib/aobj.c: 17
+       39 HSD_AObjGetFlags                                             呼び出し元なし
+       52 HSD_AObjClearFlags                                           呼び出し元なし
+      255 callbackForeachFunc                                          未到達の関数からだけ
+      301 FogForeachAnim                                               未到達の関数からだけ
+      309 TObjForeachAnim                                              未到達の関数からだけ
+      320 RObjForeachAnim                                              未到達の関数からだけ
+      331 WObjForeachAnim                                              未到達の関数からだけ
+      344 CObjForeachAnim                                              未到達の関数からだけ
+      358 LObjForeachAnim                                              未到達の関数からだけ
+      371 PObjForeachAnim                                              未到達の関数からだけ
+      383 MObjForeachAnim                                              未到達の関数からだけ
+      396 DObjForeachAnim                                              未到達の関数からだけ
+      409 JObjForeachAnim                                              未到達の関数からだけ
+      428 HSD_ForeachAnim                                              呼び出し元なし
+      501 HSD_AObjSetRate                                              呼び出し元なし
+      525 HSD_AObjSetCurrentFrame                                      呼び出し元なし
+      538 _HSD_AObjForgetMemory                                        呼び出し元なし
+src/sysdolphin/baselib/lobj.c: 17
+        6 HSD_LObjGetFlags                                             呼び出し元なし
+       19 HSD_LObjClearFlags                                           呼び出し元なし
+       32 HSD_LObjGetLightMaskAttnFunc                                 呼び出し元なし
+       92 HSD_LObjClearActive                                          呼び出し元なし
+      105 LObjClamp                                                    未到達の関数からだけ
+      116 LObjUpdateFunc                                               呼び出し元なし
+      484 setup_spot_lightobj                                          呼び出し元は通ったが、その分岐に入らなかった
+      825 HSD_LObjGetColor                                             呼び出し元なし
+      830 HSD_LObjSetSpot                                              呼び出し元は通ったが、その分岐に入らなかった
+      848 HSD_LObjSetAttnA                                             未到達の関数からだけ
+      859 HSD_LObjSetAttnK                                             呼び出し元は通ったが、その分岐に入らなかった
+      871 HSD_LObjSetAttn                                              呼び出し元は通ったが、その分岐に入らなかった
+      881 HSD_LObjSetPosition                                          呼び出し元なし
+      891 HSD_LObjSetInterest                                          呼び出し元なし
+      901 HSD_LObjSetDefaultClass                                      呼び出し元なし
+      948 HSD_LObjSetInterestWObj                                      呼び出し元は通ったが、その分岐に入らなかった
+     1040 LObjAmnesia                                                  呼び出し元なし
+src/sysdolphin/baselib/class.c: 14
+       56 OSReport_PrintSpaces                                         未到達の関数からだけ
+       72 GetMemoryEntry                                               呼び出し元なし
+      201 _hsdClassAmnesia                                             呼び出し元なし
+      245 HSD_GetClassInfo                                             未到達の関数からだけ
+      250 HSD_PushClassInfo                                            未到達の関数からだけ
+      257 hsdChangeClass_inline                                        未到達の関数からだけ
+      295 hsdChangeClass                                               呼び出し元なし
+      350 class_set_flags                                              未到達の関数からだけ
+      355 ForgetClassLibraryReal                                       未到達の関数からだけ
+      372 ForgetClassLibraryChild                                      未到達の関数からだけ
+      385 hsdForgetClassLibrary                                        未到達の関数からだけ
+      401 hsdSearchClassInfo                                           呼び出し元は通ったが、その分岐に入らなかった
+      413 DumpClassStat                                                未到達の関数からだけ
+      423 hsdDumpClassStat                                             呼び出し元なし
+src/sysdolphin/baselib/fog.c: 13
+       28 HSD_FogAdjGetCenter                                          呼び出し元は通ったが、その分岐に入らなかった
+       36 HSD_FogAdjGetWidth                                           呼び出し元は通ったが、その分岐に入らなかった
+       44 HSD_FogAdjGetMtx                                             呼び出し元は通ったが、その分岐に入らなかった
+      139 HSD_FogLoadDesc                                              呼び出し元は通ったが、その分岐に入らなかった
+      150 HSD_FogInit                                                  未到達の関数からだけ
+      172 HSD_FogAdjAlloc                                              未到達の関数からだけ
+      179 HSD_FogAdjLoadDesc                                           未到達の関数からだけ
+      187 HSD_FogAdjInit                                               未到達の関数からだけ
+      212 FogClamp01                                                   未到達の関数からだけ
+      223 HSD_FogAdjSetCenter                                          未到達の関数からだけ
+      236 HSD_FogAdjSetWidth                                           未到達の関数からだけ
+      249 FogUpdateFunc                                                呼び出し元なし
+      303 FogAdjInfoInit                                               呼び出し元は通ったが、その分岐に入らなかった
+src/sysdolphin/baselib/bytecode.c: 12
+       36 mk_sinf                                                      呼び出し元は通ったが、その分岐に入らなかった
+       37 mk_cosf                                                      呼び出し元は通ったが、その分岐に入らなかった
+       38 mk_tanf                                                      未到達の関数からだけ
+       39 mk_asinf                                                     呼び出し元は通ったが、その分岐に入らなかった
+       40 mk_acosf                                                     未到達の関数からだけ
+       41 mk_atanf                                                     未到達の関数からだけ
+       42 mk_atan2f                                                    呼び出し元は通ったが、その分岐に入らなかった
+       43 mk_logf                                                      未到達の関数からだけ
+       44 mk_expf                                                      未到達の関数からだけ
+       45 mk_powf                                                      未到達の関数からだけ
+       46 mk_fmodf                                                     未到達の関数からだけ
+       55 HSD_ByteCodeEval                                             未到達の関数からだけ
+src/sysdolphin/baselib/cobj.c: 11
+        8 fabs                                                         呼び出し元なし
+      121 setupTopHalfCamera                                           呼び出し元は通ったが、その分岐に入らなかった
+      202 setupBottomHalfCamera                                        呼び出し元は通ったが、その分岐に入らなかった
+      527 upvec2roll                                                   未到達の関数からだけ
+      562 vec_get_abs_y                                                呼び出し元なし
+      606 cobj_get_up_x                                                未到達の関数からだけ
+      611 HSD_CObjSetUpVector                                          呼び出し元は通ったが、その分岐に入らなかった
+      705 HSD_CObjSetFov                                               呼び出し元は通ったが、その分岐に入らなかった
+      721 HSD_CObjSetAspect                                            呼び出し元は通ったが、その分岐に入らなかった
+      890 HSD_CObjSetDefaultClass                                      呼び出し元なし
+     1009 CObjAmnesia                                                  呼び出し元なし
+libs/melee/libs/dolphin_include/dolphin/gx/GXVert.h: 10
+      107 GXPosition3f32                                               未到達の関数からだけ
+      121 GXNormal3f32                                                 未到達の関数からだけ
+      128 GXColor4u8                                                   未到達の関数からだけ
+      130 GXColor3u8                                                   未到達の関数からだけ
+      131 GXColor1u16                                                  未到達の関数からだけ
+      132 GXColor1x16                                                  未到達の関数からだけ
+      133 GXColor1x8                                                   未到達の関数からだけ
+      145 GXTexCoord1u8                                                未到達の関数からだけ
+      146 GXTexCoord1x16                                               未到達の関数からだけ
+      147 GXTexCoord1x8                                                未到達の関数からだけ
+src/sysdolphin/baselib/initialize.c: 8
+       59 HSD_GetFrameBuffer                                           呼び出し元なし
+      176 HSD_TakeNextArena                                            未到達の関数からだけ
+      257 HSD_InitMemCheck                                             呼び出し元なし
+      262 HSD_InitMemReset                                             未到達の関数からだけ
+      270 HSD_InitMemIsInHeap                                          呼び出し元なし
+      281 HSD_GetNextArena                                             呼び出し元なし
+      287 HSD_CreateMainHeap                                           呼び出し元なし
+      361 HSD_ObjDumpStat                                              呼び出し元なし
+src/sysdolphin/baselib/dobj.c: 7
+       23 HSD_DObjGetFlags                                             呼び出し元なし
+       54 HSD_DObjRemoveAnimByFlags                                    未到達の関数からだけ
+       68 HSD_DObjRemoveAnimAllByFlags                                 未到達の関数からだけ
+      135 HSD_DObjReqAnimAll                                           呼び出し元なし
+      244 HSD_DObjSetDefaultClass                                      呼び出し元なし
+      283 forceStringAllocation                                        呼び出し元なし
+      324 DObjAmnesia                                                  呼び出し元なし
+src/sysdolphin/baselib/displayfunc.c: 6
+       68 HSD_ZListAlloc                                               呼び出し元は通ったが、その分岐に入らなかった
+       78 HSD_ZListFree                                                呼び出し元は通ったが、その分岐に入らなかった
+      137 mkHBillBoardMtx                                              呼び出し元は通ったが、その分岐に入らなかった
+      398 zlist_sort                                                   呼び出し元は通ったが、その分岐に入らなかった
+      527 HSD_JObjSetSPtclCallback                                     呼び出し元なし
+      532 _HSD_DispForgetMemory                                        呼び出し元なし
+src/sysdolphin/baselib/perf.c: 5
+       14 HSD_PerfInitStat                                             呼び出し元なし
+       20 HSD_PerfSetStartTime                                         呼び出し元なし
+       25 HSD_PerfSetCPUTime                                           呼び出し元なし
+       31 HSD_PerfSetDrawTime                                          呼び出し元なし
+       37 HSD_PerfSetTotalTime                                         呼び出し元なし
+src/sysdolphin/baselib/quatlib.c: 5
+        7 MatToQuat                                                    呼び出し元なし
+       60 MatToEuler                                                   呼び出し元なし
+       78 QuatMul                                                      呼び出し元なし
+       99 AngleAxisToQuat                                              呼び出し元なし
+      153 QuatSlerp                                                    呼び出し元なし
+src/sysdolphin/baselib/tev.c: 4
+       39 HSD_RenderGetAllocData                                       呼び出し元なし
+       44 HSD_TevRegGetAllocData                                       呼び出し元なし
+       49 HSD_ChanGetAllocData                                         呼び出し元なし
+      412 TevRegID                                                     呼び出し元は通ったが、その分岐に入らなかった
+libs/melee/src/sysdolphin/baselib/robj.h: 3
+      130 RObjHasFlags                                                 未到達の関数からだけ
+      138 RObjHasFlags2                                                未到達の関数からだけ
+      146 RObjHasLimitReftype                                          未到達の関数からだけ
+src/sysdolphin/baselib/mobj.c: 3
+       98 MObjClamp                                                    未到達の関数からだけ
+      109 MObjUpdateFunc                                               呼び出し元なし
+      757 MObjAmnesia                                                  呼び出し元なし
+src/sysdolphin/baselib/wobj.c: 3
+       19 HSD_WObjRemoveAnim                                           呼び出し元なし
+      124 HSD_WObjSetDefaultClass                                      呼び出し元なし
+      252 WObjAmnesia                                                  呼び出し元なし
+src/sysdolphin/baselib/archive.c: 2
+       12 HSD_ArchiveGetPublicName                                     未到達の関数からだけ
+       38 HSD_ArchiveTakeData                                          未到達の関数からだけ
+src/sysdolphin/baselib/hash.c: 2
+        7 HashSearchEntry                                              未到達の関数からだけ
+       36 HSD_HashSearch                                               未到達の関数からだけ
+src/sysdolphin/baselib/mtx.c: 2
+      221 HSD_MtxGetScale                                              呼び出し元は通ったが、その分岐に入らなかった
+      453 HSD_VecPerpendicular                                         呼び出し元は通ったが、その分岐に入らなかった
+src/sysdolphin/baselib/spline.c: 2
+       31 splGetCardinalPoint                                          呼び出し元は通ったが、その分岐に入らなかった
+       65 splGetBezierPoint                                            呼び出し元は通ったが、その分岐に入らなかった
+libs/melee/libs/dolphin_include/dolphin/gx/GXGeometry.h: 1
+       29 GXSetTexCoordGen                                             呼び出し元は通ったが、その分岐に入らなかった
+libs/melee/src/sysdolphin/baselib/jobj.h: 1
+      701 HSD_JObjGetMtxPtr                                            未到達の関数からだけ
+src/sysdolphin/baselib/fobj.c: 1
+      300 FObjAnimKey                                                  呼び出し元は通ったが、その分岐に入らなかった
+src/sysdolphin/baselib/list.c: 1
+       24 HSD_DListGetAllocData                                        呼び出し元なし
+src/sysdolphin/baselib/memory.c: 1
+       24 HSD_MemCallback4                                             未到達の関数からだけ
+src/sysdolphin/baselib/random.c: 1
+       24 _HSD_RandForgetMemory                                        呼び出し元なし
+src/sysdolphin/baselib/video.c: 1
+      164 HSD_VICopyEFB2XFBHiResoAA                                    呼び出し元は通ったが、その分岐に入らなかった
+======================================================================
+[board] Triforce 基板の機能（DVD の低レベル層、ネットワーク、JVS、UART、鍵チップ）。PC 版はこれより上で port/platform が答えるので、基板の初期化やエラーの経路は通らない
+src/triforce/dvdlow.c: 27
+       75 CommandChecker                                               呼び出し元なし
+       98 __DVDInitWA                                                  呼び出し元なし
+      105 __DVDInterruptHandler                                        呼び出し元なし
+      203 AlarmHandlerForTimeout                                       呼び出し元なし
+      221 SetTimeoutAlarm                                              未到達の関数からだけ
+      227 DI_DMA_Read_LowLevel                                         未到達の関数からだけ
+      241 DVDLowRead                                                   呼び出し元なし
+      250 DVDLowSeek                                                   呼び出し元なし
+      254 DVDLowWaitCoverClose                                         呼び出し元なし
+      258 DVDLowReadDiskID                                             呼び出し元なし
+      262 DVDLowStopMotor                                              呼び出し元なし
+      266 DVDLowRequestError                                           呼び出し元なし
+      270 DVDLowInquiry                                                呼び出し元なし
+      274 DI_DMA_Write_LowLevel                                        未到達の関数からだけ
+      286 DI_SendInquiry                                               未到達の関数からだけ
+      295 DI_SendCommandAB                                             未到達の関数からだけ
+      304 DI_ContinueKeyExchange                                       未到達の関数からだけ
+      313 DI_StartKeyExchange                                          未到達の関数からだけ
+      324 DVDLowAudioStream                                            呼び出し元なし
+      328 DVDLowRequestAudioStatus                                     呼び出し元なし
+      332 DVDLowAudioBufferConfig                                      呼び出し元なし
+      336 DVDLowReset                                                  呼び出し元なし
+      353 DVDLowBreak                                                  呼び出し元なし
+      359 DVDLowClearCallback                                          呼び出し元なし
+      367 __DVDLowSetWAType                                            未到達の関数からだけ
+      375 EncodeCommand                                                未到達の関数からだけ
+      379 DI_WriteEncodedCommand                                       未到達の関数からだけ
+src/triforce/amnet.c: 24
+        5 Net_SendChannel                                              呼び出し元は通ったが、その分岐に入らなかった
+       44 NetResetTrace                                                呼び出し元なし
+       84 ChannelFor                                                   呼び出し元は通ったが、その分岐に入らなかった
+      162 OpenChan                                                     呼び出し元は通ったが、その分岐に入らなかった
+      176 HandlerFor                                                   未到達の関数からだけ
+      318 NetChan_TxPacketByIndex                                      未到達の関数からだけ
+      330 NetChan_RxPacketByIndex                                      未到達の関数からだけ
+      356 NetChan_PostIncoming                                         未到達の関数からだけ
+      425 NetChan_Reply                                                未到達の関数からだけ
+      482 Net_SetSendHook                                              呼び出し元なし
+      561 ResetDevClear                                                未到達の関数からだけ
+      582 ReadDeviceInfoImpl                                           未到達の関数からだけ
+      589 WriteDeviceCommandImpl                                       未到達の関数からだけ
+      596 ReadDeviceHalfImpl                                           未到達の関数からだけ
+      614 ReadDeviceInfo                                               呼び出し元は通ったが、その分岐に入らなかった
+      618 WriteDeviceCommand                                           呼び出し元は通ったが、その分岐に入らなかった
+      622 ReadDeviceHalf                                               呼び出し元は通ったが、その分岐に入らなかった
+      630 WriteDeviceWord                                              呼び出し元は通ったが、その分岐に入らなかった
+      647 InitializeDevCommand                                         呼び出し元は通ったが、その分岐に入らなかった
+      777 ResetDevAddress                                              未到達の関数からだけ
+      800 Net_ResetDevice                                              呼び出し元は通ったが、その分岐に入らなかった
+      860 Net_Shutdown                                                 未到達の関数からだけ
+      925 Net_AfterSendKind1                                           呼び出し元は通ったが、その分岐に入らなかった
+      929 Net_AckIrqKind1                                              呼び出し元は通ったが、その分岐に入らなかった
+src/triforce/jvsio.c: 17
+      164 BaseReq_UartStatus                                           呼び出し元は通ったが、その分岐に入らなかった
+      236 BaseReq_GetAnalog                                            呼び出し元は通ったが、その分岐に入らなかった
+      320 jvsFailReplies                                               呼び出し元は通ったが、その分岐に入らなかった
+      653 JvsReq_PayoutDecrease                                        呼び出し元は通ったが、その分岐に入らなかった
+      664 JvsReq_CoinIncrease                                          呼び出し元は通ったが、その分岐に入らなかった
+      675 JvsReq_CharOutput                                            呼び出し元は通ったが、その分岐に入らなかった
+      688 JvsReq_AnalogOutput                                          呼び出し元は通ったが、その分岐に入らなかった
+      702 JvsReq_Output3                                               呼び出し元は通ったが、その分岐に入らなかった
+      712 JvsReq_Output2                                               呼び出し元は通ったが、その分岐に入らなかった
+      735 JvsReq_PayoutIncrease                                        呼び出し元は通ったが、その分岐に入らなかった
+      746 JvsReq_CoinDecrease                                          呼び出し元は通ったが、その分岐に入らなかった
+      757 JvsReq_RemainingPayout                                       呼び出し元は通ったが、その分岐に入らなかった
+      766 JvsReq_MiscSwitchInput                                       呼び出し元は通ったが、その分岐に入らなかった
+      775 JvsReq_ScreenPosInput                                        呼び出し元は通ったが、その分岐に入らなかった
+      784 JvsReq_KeycodeInput                                          呼び出し元は通ったが、その分岐に入らなかった
+      792 JvsReq_RotaryInput                                           呼び出し元は通ったが、その分岐に入らなかった
+     1018 Jvs_GetRings                                                 呼び出し元は通ったが、その分岐に入らなかった
+src/triforce/amsrv.c: 12
+       50 AmSrv_InitLinkB                                              呼び出し元は通ったが、その分岐に入らなかった
+       65 AmSrv_SetStateWords9And10                                    呼び出し元は通ったが、その分岐に入らなかった
+       78 AmSrv_WriteMemBlock                                          呼び出し元は通ったが、その分岐に入らなかった
+       97 AmSrv_ReadMemBlock                                           呼び出し元は通ったが、その分岐に入らなかった
+      117 AmSrv_ReadStateWord                                          呼び出し元は通ったが、その分岐に入らなかった
+      132 AmSrv_SetResetError                                          呼び出し元は通ったが、その分岐に入らなかった
+      144 AmSrv_WriteMem32                                             呼び出し元は通ったが、その分岐に入らなかった
+      162 AmSrv_ReadMem32                                              呼び出し元は通ったが、その分岐に入らなかった
+      181 AmSrv_SetMemBase                                             呼び出し元は通ったが、その分岐に入らなかった
+      195 AmSrv_SetResetKind_Cmd3                                      呼び出し元は通ったが、その分岐に入らなかった
+      204 AmSrv_SetResetKind_Cmd2                                      呼び出し元は通ったが、その分岐に入らなかった
+      215 AmSrv_Ack                                                    呼び出し元は通ったが、その分岐に入らなかった
+src/triforce/dikey.c: 6
+       25 DIKey_Begin                                                  未到達の関数からだけ
+       38 SameParity                                                   未到達の関数からだけ
+       52 DiffParity                                                   未到達の関数からだけ
+       69 DIKey_NextWord                                               未到達の関数からだけ
+       95 DIKey_SendStep                                               未到達の関数からだけ
+      148 DIKey_Restore                                                呼び出し元は通ったが、その分岐に入らなかった
+src/triforce/random.c: 6
+       17 Step                                                         未到達の関数からだけ
+       23 Next                                                         未到達の関数からだけ
+       31 RandRange                                                    未到達の関数からだけ
+       39 AmRand_Range                                                 未到達の関数からだけ
+       44 SampleChance                                                 未到達の関数からだけ
+       53 AmRand_Chance                                                未到達の関数からだけ
+src/triforce/amcoin.c: 5
+       55 AmCoin_PushEvent                                             呼び出し元は通ったが、その分岐に入らなかった
+      165 AddService                                                   未到達の関数からだけ
+      185 AmCoin_AddService                                            呼び出し元は通ったが、その分岐に入らなかった
+      562 AmCoin_Clear                                                 未到達の関数からだけ
+      737 AmCoin_ApplyConfigBytes                                      呼び出し元は通ったが、その分岐に入らなかった
+src/triforce/dvdcmd.c: 5
+       14 asan.module_ctor                                             呼び出し元は通ったが、その分岐に入らなかった
+       25 Cmd65Async                                                   未到達の関数からだけ
+       65 cbForCmd65Sync                                               呼び出し元なし
+       71 Cmd67Async                                                   未到達の関数からだけ
+      114 cbForCmd67Sync                                               呼び出し元なし
+src/triforce/amjvs.c: 4
+      108 AmJvs_DecCoin                                                呼び出し元は通ったが、その分岐に入らなかった
+      120 AmJvs_DecCoinNoLock                                          未到達の関数からだけ
+      445 HandlerRlen                                                  呼び出し元は通ったが、その分岐に入らなかった
+      818 AmJvs_Shutdown                                               未到達の関数からだけ
+src/triforce/amsock.c: 4
+       42 NetReplyRaw                                                  未到達の関数からだけ
+      400 NetSock_InetAddr                                             未到達の関数からだけ
+      416 NetSock_InetAddrRequest                                      未到達の関数からだけ
+      441 NetSock_PollReplyRaw                                         呼び出し元は通ったが、その分岐に入らなかった
+src/triforce/amsys.c: 4
+      397 AmSys_QueueSend                                              呼び出し元なし
+      402 AmSys_QueueIrq                                               呼び出し元なし
+      486 AmSys_Shutdown                                               呼び出し元は通ったが、その分岐に入らなかった
+      645 AmSys_ExiRelease                                             未到達の関数からだけ
+include/triforce/amnet_priv.h: 3
+      135 TraceAdd                                                     呼び出し元は通ったが、その分岐に入らなかった
+      240 RxPacket                                                     未到達の関数からだけ
+      247 FreeChan                                                     呼び出し元は通ったが、その分岐に入らなかった
+src/triforce/amuart.c: 3
+      243 AmUart_Close1                                                呼び出し元は通ったが、その分岐に入らなかった
+      290 AmUart_Close0                                                呼び出し元は通ったが、その分岐に入らなかった
+      331 AmUart_CloseAll                                              未到達の関数からだけ
+src/triforce/ambackup.c: 2
+      280 BackupLoadHeader                                             呼び出し元は通ったが、その分岐に入らなかった
+      316 AmBackup_Shutdown                                            未到達の関数からだけ
+src/triforce/amboot.c: 2
+       51 SetSaveRegion                                                未到達の関数からだけ
+       72 AmBoot_Reboot                                                未到達の関数からだけ
+src/triforce/acsocket.c: 1
+      296 acInetAddr                                                   未到達の関数からだけ
+======================================================================
+[card] カードリーダーとカードの異常系（ディスペンサー空、クリーニング、書き込み失敗、修復、旧形式カードの読み込み）。応答の差し替えで 15 通りの異常を通したあとも残ったもの（リーダーのテストモード側の処理など）。テストモードの 24/25 ページ（CardRW_Renew_Page, CardCreate_Page）はメニューから行けない
+src/game/FlowCardCheck.cpp: 19
+      202 _ZL14CharaCardCounti                                         呼び出し元は通ったが、その分岐に入らなかった
+      444 Unused14__12clFlowCCDateFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      719 Unused14__12clFlowCCItemFv                                   呼び出し元は通ったが、その分岐に入らなかった
+     1026 OnHidden__17clFlowCCCharaItemFv                              呼び出し元は通ったが、その分岐に入らなかった
+     1028 Unused14__17clFlowCCCharaItemFv                              呼び出し元は通ったが、その分岐に入らなかった
+     1033 mkgp2pc_ct____ct__10clFlowCCGPFi                             呼び出し元は通ったが、その分岐に入らなかった
+     1122 mkgp2pc_dt2____dt__10clFlowCCGPFv                            呼び出し元は通ったが、その分岐に入らなかった
+     1160 Update__10clFlowCCGPFv                                       呼び出し元は通ったが、その分岐に入らなかった
+     1202 Draw__10clFlowCCGPFv                                         呼び出し元は通ったが、その分岐に入らなかった
+     1218 SlideIn__10clFlowCCGPFv                                      呼び出し元は通ったが、その分岐に入らなかった
+     1220 OnHidden__10clFlowCCGPFv                                     呼び出し元は通ったが、その分岐に入らなかった
+     1222 Unused14__10clFlowCCGPFv                                     呼び出し元は通ったが、その分岐に入らなかった
+     1226 mkgp2pc_ct____ct__14clFlowCCBattleFv                         呼び出し元は通ったが、その分岐に入らなかった
+     1287 mkgp2pc_dt2____dt__14clFlowCCBattleFv                        呼び出し元は通ったが、その分岐に入らなかった
+     1317 Update__14clFlowCCBattleFv                                   呼び出し元は通ったが、その分岐に入らなかった
+     1364 Draw__14clFlowCCBattleFv                                     呼び出し元は通ったが、その分岐に入らなかった
+     1393 SlideIn__14clFlowCCBattleFv                                  呼び出し元は通ったが、その分岐に入らなかった
+     1395 OnHidden__14clFlowCCBattleFv                                 呼び出し元は通ったが、その分岐に入らなかった
+     1397 Unused14__14clFlowCCBattleFv                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/MnCardSys.cpp: 7
+       26 _ZL18MapCommonCardErrori                                     呼び出し元は通ったが、その分岐に入らなかった
+       62 CardErr_CheckInsert                                          未到達の関数からだけ
+       83 CardErr_CheckCancel                                          未到達の関数からだけ
+      102 CardErr_CheckRead                                            未到達の関数からだけ
+      136 CardErr_CheckEject                                           呼び出し元は通ったが、その分岐に入らなかった
+      154 CardErr_CheckNewCardSave                                     呼び出し元は通ったが、その分岐に入らなかった
+      210 _Z21clCardErrCheck_DeleteP14clCardErrCheck                   呼び出し元なし
+src/game/Sci2CardRW.cpp: 7
+      316 _ZL15CardInsert_Skipv                                        呼び出し元は通ったが、その分岐に入らなかった
+      508 Sci2Card_GetCommandRunning                                   未到達の関数からだけ
+      539 Sci2Card_SetDispenserEmpty                                   呼び出し元は通ったが、その分岐に入らなかった
+     1700 card_rw_rewrite_from_backup                                  呼び出し元は通ったが、その分岐に入らなかった
+     1711 CardSession_PollFsmStatus                                    呼び出し元は通ったが、その分岐に入らなかった
+     1759 Sci2Card_BeginClean                                          呼び出し元は通ったが、その分岐に入らなかった
+     1768 Sci2Card_WaitCleanComplete                                   呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMnCardErr.cpp: 5
+       20 mkgp2pc_ct____ct__11clMnCardErrFi                            呼び出し元は通ったが、その分岐に入らなかった
+       60 mkgp2pc_dt2____dt__11clMnCardErrFv                           呼び出し元は通ったが、その分岐に入らなかった
+       64 Finish__11clMnCardErrFv                                      呼び出し元は通ったが、その分岐に入らなかった
+       68 Update__11clMnCardErrFv                                      呼び出し元は通ったが、その分岐に入らなかった
+       73 Draw__11clMnCardErrFv                                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/clRsCard.cpp: 5
+      436 Name__8clRsCardFv                                            呼び出し元は通ったが、その分岐に入らなかった
+      452 Result__8clRsCardFv                                          呼び出し元は通ったが、その分岐に入らなかった
+      489 RewriteOldCard__8clRsCardFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      608 _ZN14clDroppedSceneD2Ev                                      呼び出し元は通ったが、その分岐に入らなかった
+      609 _ZN14clDroppedSceneC2Ev                                      呼び出し元は通ったが、その分岐に入らなかった
+src/game/MnCardRenew.cpp: 4
+       22 mkgp2pc_ct____ct__13clMnCardRenewFii                         呼び出し元は通ったが、その分岐に入らなかった
+       73 Select__13clMnCardRenewFv                                    呼び出し元は通ったが、その分岐に入らなかった
+      173 ChooseNo__13clMnCardRenewFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      244 Create__13clMnCardRenewFv                                    呼び出し元は通ったが、その分岐に入らなかった
+src/game/card2.cpp: 4
+      422 _ZL12RollRareItemv                                           未到達の関数からだけ
+      493 Construct__10PlayerDataFiiiiUcUcUciiUc                       呼び出し元は通ったが、その分岐に入らなかった
+      714 MarkCourseCompleted__10PlayerDataFv                          呼び出し元は通ったが、その分岐に入らなかった
+      728 MarkCourseVisited__10PlayerDataFv                            呼び出し元は通ったが、その分岐に入らなかった
+src/game/clTestMode.cpp: 4
+     1193 Sci2Card_StartFullCardFace                                   呼び出し元は通ったが、その分岐に入らなかった
+     2599 _ZL12FailCardTestP8TestPage                                  呼び出し元は通ったが、その分岐に入らなかった
+     3465 CardRW_Renew_Page                                            呼び出し元は通ったが、その分岐に入らなかった
+     3571 CardCreate_Page                                              呼び出し元は通ったが、その分岐に入らなかった
+src/game/CardPrinterChecker_Draw.cpp: 2
+       69 CardPrinterChecker_DrawResponseStatusBytes                   未到達の関数からだけ
+      110 TexMgr_DrawText_Format_Variant3                              未到達の関数からだけ
+src/game/Sci2Card.cpp: 2
+      339 SendCmdClean__8Sci2CardFv                                    未到達の関数からだけ
+      467 Sci2Card_Shutdown                                            未到達の関数からだけ
+include/game/FlowCardCheckPages_private.h: 1
+       55 asan.module_ctor                                             呼び出し元は通ったが、その分岐に入らなかった
+src/game/CardReward.cpp: 1
+      295 _ZL17MakeShuffledItemsPii                                    呼び出し元は通ったが、その分岐に入らなかった
+======================================================================
+[net] 基板同士の通信と店内対戦の異常系（PCB チェック、ピアの数え直し、再送、バックアップの共有）。続行、途中参加、切断は通した。残りは再接続や基板の ID 表示など
+src/game/PCBCheck.cpp: 9
+      366 _ZL20PcbConn_GetPortCyclePK7TCPConn                          未到達の関数からだけ
+      371 _ZL21PcbConn_GetCloseCountPK7TCPConn                         未到達の関数からだけ
+      378 DebugOverlay_DumpPcbState                                    呼び出し元は通ったが、その分岐に入らなかった
+      523 CountPeersInBattleWithRole                                   呼び出し元は通ったが、その分岐に入らなかった
+      537 PcbSync_CountConfirmedAtEntryOrBattle                        未到達の関数からだけ
+      556 PcbSync_CountConfirmedAtEntryOrFigure                        未到達の関数からだけ
+      636 PcbSyncTable_MyFlagIsSet                                     呼び出し元は通ったが、その分岐に入らなかった
+      765 PCBComm_ResendDisplayContext                                 呼び出し元は通ったが、その分岐に入らなかった
+      881 BootPCBCheck_Display                                         呼び出し元は通ったが、その分岐に入らなかった
+src/game/Backup.cpp: 5
+      132 Backup_Shutdown                                              未到達の関数からだけ
+      408 _ZL15CalendarSecondsPK14OSCalendarTime                       未到達の関数からだけ
+      415 Backup_HoursSinceSaveAtLeast                                 呼び出し元は通ったが、その分岐に入らなかった
+      425 Backup_PublishShadowCopy                                     呼び出し元は通ったが、その分岐に入らなかった
+      525 PcbIdToIpString                                              未到達の関数からだけ
+src/game/clFlowEntryBT.cpp: 5
+       44 mkgp2pc_ct____ct__13clFlowEntryBTFv                          呼び出し元は通ったが、その分岐に入らなかった
+       78 mkgp2pc_dt2____dt__13clFlowEntryBTFv                         呼び出し元は通ったが、その分岐に入らなかった
+       96 Update__13clFlowEntryBTFv                                    呼び出し元は通ったが、その分岐に入らなかった
+      197 Draw__13clFlowEntryBTFv                                      呼び出し元は通ったが、その分岐に入らなかった
+      211 Step__13clFlowEntryBTFv                                      未到達の関数からだけ
+src/game/clFlowFigureBT.cpp: 5
+       42 mkgp2pc_ct____ct__14clFlowFigureBTFv                         呼び出し元は通ったが、その分岐に入らなかった
+       67 mkgp2pc_dt2____dt__14clFlowFigureBTFv                        呼び出し元は通ったが、その分岐に入らなかった
+       85 Update__14clFlowFigureBTFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      125 Draw__14clFlowFigureBTFv                                     呼び出し元は通ったが、その分岐に入らなかった
+      161 Step__14clFlowFigureBTFv                                     未到達の関数からだけ
+src/game/clCSSceneNextRaceBT.cpp: 3
+       56 mkgp2pc_dt2____dt__12NetJoinPopupFv                          呼び出し元は通ったが、その分岐に入らなかった
+       73 Update__12NetJoinPopupFv                                     呼び出し元は通ったが、その分岐に入らなかった
+      149 Draw__12NetJoinPopupFv                                       呼び出し元は通ったが、その分岐に入らなかった
+======================================================================
+[item] アイテムと被弾の演出。全アイテムを渡して使い、CPU にも使わせたが、届かなかった分岐（特定のキャラや状態の組み合わせ、相手の顔に出る演出など）
+src/game/clFlowItem.cpp: 26
+      155 _ZL8GridItemPA10_Kiii                                        呼び出し元は通ったが、その分岐に入らなかった
+      203 _ZL14CharacterOrderi                                         呼び出し元は通ったが、その分岐に入らなかった
+      219 _ZL6SlideXif                                                 未到達の関数からだけ
+      223 _ZL14SetSpriteAlphaih                                        呼び出し元は通ったが、その分岐に入らなかった
+      236 _ZL8MakeCelljPKf                                             呼び出し元は通ったが、その分岐に入らなかった
+      262 _ZL18InitializeGridItemP13ItemGridStateP10PlayerDataPii      呼び出し元は通ったが、その分岐に入らなかった
+      299 _ZL16ChoicePlayerDatav                                       未到達の関数からだけ
+      303 _ZL16ChoiceAdvanceRowP12RefillChoice                         未到達の関数からだけ
+      392 _ZL13ItemSel_BeginP15ItemSelectState                         未到達の関数からだけ
+      410 _ZL15ChoiceCharacterv                                        呼び出し元は通ったが、その分岐に入らなかった
+      416 mkgp2pc_ct____ct__12RefillChoiceFv                           呼び出し元は通ったが、その分岐に入らなかった
+      458 Update__12RefillChoiceFv                                     未到達の関数からだけ
+      551 MoveCursor__12RefillChoiceFi                                 呼び出し元は通ったが、その分岐に入らなかった
+      579 mkgp2pc_ct____ct__13ItemGridStateFv                          呼び出し元は通ったが、その分岐に入らなかった
+      614 Update__13ItemGridStateFv                                    未到達の関数からだけ
+      708 InitSprites__13ItemGridStateFv                               未到達の関数からだけ
+      755 mkgp2pc_ct____ct__15ItemSelectStateFv                        呼び出し元は通ったが、その分岐に入らなかった
+      811 _ZL14StoreSelectionP10PlayerDataPKN15ItemSelectState4SlotE   呼び出し元は通ったが、その分岐に入らなかった
+      815 mkgp2pc_dt2____dt__15ItemSelectStateFv                       呼び出し元は通ったが、その分岐に入らなかった
+      838 Update__15ItemSelectStateFv                                  未到達の関数からだけ
+      955 InitSprites__15ItemSelectStateFv                             未到達の関数からだけ
+     1002 FillRemainingSlots__15ItemSelectStateFv                      未到達の関数からだけ
+     1025 mkgp2pc_ct____ct__10clFlowItemFv                             呼び出し元は通ったが、その分岐に入らなかった
+     1084 mkgp2pc_dt2____dt__10clFlowItemFv                            呼び出し元は通ったが、その分岐に入らなかった
+     1114 Update__10clFlowItemFv                                       呼び出し元は通ったが、その分岐に入らなかった
+     1248 Draw__10clFlowItemFv                                         呼び出し元は通ったが、その分岐に入らなかった
+src/game/DrawEffectKartFx.cpp: 15
+      195 _ZL5DecayPff                                                 未到達の関数からだけ
+      205 _ZL11GrowToLimitPfff                                         未到達の関数からだけ
+     1906 KartFx_MudTick__FP10DrawEffect                               呼び出し元なし
+     2261 KartFx_DriftBlurTick__FP10DrawEffect                         呼び出し元なし
+     3034 KartFx_FireTick__FP10DrawEffect                              呼び出し元なし
+     3076 KartFx_SmokePieceSpawnerTick__FP10DrawEffect                 呼び出し元なし
+     3112 KartFx_SmokePieceTick__FP10DrawEffect                        呼び出し元なし
+     3275 KartFx_KlaxonWaveTick__FP10DrawEffect                        呼び出し元なし
+     3322 KartFx_KlaxonWaveNoteTick__FP10DrawEffect                    呼び出し元なし
+     3364 KartFx_KlaxonWaveSparkTick__FP10DrawEffect                   呼び出し元なし
+     3397 KartFx_KlaxonNoteSpawner__FP10DrawEffect                     呼び出し元なし
+     3417 KartFx_KlaxonNoteTick__FP10DrawEffect                        呼び出し元なし
+     3459 KartFx_KlaxonSparkTick__FP10DrawEffect                       呼び出し元なし
+     4178 DrawEffect_Cb_ItemSeal__FP10DrawEffect                       呼び出し元なし
+     4400 DrawEffect_Cb_ChangeSmoke__FP10DrawEffect                    呼び出し元なし
+src/game/FaceEffect.cpp: 13
+      150 _ZN17clFaceNamidaITask6FinishEv                              呼び出し元は通ったが、その分岐に入らなかった
+      151 _ZN17clFaceNamidaITask6UpdateEv                              呼び出し元は通ったが、その分岐に入らなかった
+      152 _ZN17clFaceNamidaITask4DrawEv                                呼び出し元は通ったが、その分岐に入らなかった
+      154 _ZN12clFaceNTears6UpdateEv                                   呼び出し元は通ったが、その分岐に入らなかった
+      155 _ZN12clFaceNTears4DrawEv                                     呼び出し元は通ったが、その分岐に入らなかった
+      157 _ZN14clFaceNLeftEye6UpdateEv                                 呼び出し元は通ったが、その分岐に入らなかった
+      158 _ZN14clFaceNLeftEye4DrawEv                                   呼び出し元は通ったが、その分岐に入らなかった
+      160 _ZN15clFaceNRightEye6UpdateEv                                呼び出し元は通ったが、その分岐に入らなかった
+      161 _ZN15clFaceNRightEye4DrawEv                                  呼び出し元は通ったが、その分岐に入らなかった
+      165 _Z16CreateFaceNamidaii                                       呼び出し元なし
+      247 _ZL9NameResOfiih                                             呼び出し元は通ったが、その分岐に入らなかった
+      329 FaceEffect_EmblemIndex__Fi                                   呼び出し元は通ったが、その分岐に入らなかった
+      342 FaceEffect_GetEmblemId                                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_Pooka.cpp: 7
+      112 _ZL20Item_Pooka_HitByItemP10ItemObjectP14ItemWorkCommon      呼び出し元は通ったが、その分岐に入らなかった
+      116 _ZL14Item_GrowScaleP10ItemObjectP14ItemWorkCommonPf          未到達の関数からだけ
+      125 _ZL18Item_CheckOpenAnimP10ItemObject                         未到達の関数からだけ
+      133 _ZL18Item_Pooka_ReboundP10ItemObjectP14ItemWorkCommon        呼び出し元は通ったが、その分岐に入らなかった
+      290 _ZL23Item_Pooka_TickFallFadeP10ItemObjectP14ItemWorkCommon   呼び出し元は通ったが、その分岐に入らなかった
+      325 _ZL23Item_Pooka_TetherToKartP10ItemObjectP14ItemWorkCommon   呼び出し元は通ったが、その分岐に入らなかった
+      344 _ZL20Item_Pooka_OrbitBackP10ItemObjectP14ItemWorkCommon      呼び出し元は通ったが、その分岐に入らなかった
+src/game/clKPTrap.cpp: 7
+       37 _ZL7GetPObjP8HSD_DObj                                        未到達の関数からだけ
+       43 _ZL12GetJointPObjP8HSD_JObj                                  呼び出し元は通ったが、その分岐に入らなかった
+       48 _ZL14GetTranslationP8HSD_JObjP3Vec                           呼び出し元は通ったが、その分岐に入らなかった
+       74 mkgp2pc_ct____ct__8clKPTrapFv                                呼び出し元は通ったが、その分岐に入らなかった
+      156 mkgp2pc_dt2____dt__8clKPTrapFv                               呼び出し元は通ったが、その分岐に入らなかった
+      187 Update__8clKPTrapFv                                          呼び出し元は通ったが、その分岐に入らなかった
+      244 Draw__8clKPTrapFv                                            呼び出し元は通ったが、その分岐に入らなかった
+src/game/DrawEffectItemFx.cpp: 6
+      203 DrawEffect_Cb_DossunPressSpawner                             呼び出し元は通ったが、その分岐に入らなかった
+      226 DrawEffect_Cb_DossunPress_Tick__FP10DrawEffect               呼び出し元なし
+      248 DrawEffect_Cb_DossunPressPuff_Tick__FP10DrawEffect           呼び出し元なし
+      283 DrawEffect_Cb_FlameTip_Init                                  未到達の関数からだけ
+      298 DrawEffect_FlameTip_FollowItem                               未到達の関数からだけ
+      335 DrawEffect_Cb_KoopaFire_Tick__FP10DrawEffect                 呼び出し元なし
+src/game/EnmyFaceEffect.cpp: 6
+      579 UpdSquash__17clEFacePolyEffectFv                             呼び出し元は通ったが、その分岐に入らなかった
+      962 _ZL14TransformQuadsP3VecPKS_PA3_A4_fRiS6_                    呼び出し元は通ったが、その分岐に入らなかった
+      984 _ZL10FillFaceUVPfPKf                                         呼び出し元は通ったが、その分岐に入らなかった
+     1099 _ZL17DrawFaceQuadPlainP3VecPfS0_j                            未到達の関数からだけ
+     1117 _ZL14DrawPlainQuadsRP3VecPfS0_Ri                             呼び出し元は通ったが、その分岐に入らなかった
+     1124 _ZL9DrawQuadsRP3VecPfS0_Ri                                   呼び出し元は通ったが、その分岐に入らなかった
+src/game/KartItem.cpp: 6
+      278 RegisterUse__12ItemUseStatsFv                                呼び出し元なし
+      325 Increment__12ItemUseStatsFi                                  呼び出し元なし
+      330 Decrement__12ItemUseStatsFi                                  呼び出し元なし
+     2254 TickHonooNoMoto__10KartDriverFv                              呼び出し元は通ったが、その分岐に入らなかった
+     2290 TickConga__10KartDriverFv                                    呼び出し元は通ったが、その分岐に入らなかった
+     2370 TickBiyoyonPunch__10KartDriverFv                             呼び出し元は通ったが、その分岐に入らなかった
+src/game/DrawEffectBurstFx.cpp: 5
+       24 DrawEffect_WaterSplash_Update                                呼び出し元は通ったが、その分岐に入らなかった
+       52 DrawEffect_WaterTip_Update__FP10DrawEffect                   呼び出し元なし
+       84 DrawEffect_WaterRing_Update__FP10DrawEffect                  呼び出し元なし
+      113 DrawEffect_Cb_YellowAura_Tick                                呼び出し元は通ったが、その分岐に入らなかった
+      246 DrawEffect_Cb_Feather_Tick                                   呼び出し元は通ったが、その分岐に入らなかった
+src/game/BlockItem.cpp: 4
+      249 _ZL13DecayLifetimeP10ItemObjectf                             未到達の関数からだけ
+      256 _ZL19ApplyGravityAndTurnP10ItemObjectf                       未到達の関数からだけ
+      263 _ZL10TickExpiryP10ItemObjectP14ItemWorkCommoni               呼び出し元は通ったが、その分岐に入らなかった
+      290 _ZL12TetherToKartP10ItemObjectP14ItemWorkCommon              呼び出し元は通ったが、その分岐に入らなかった
+src/game/DrawEffectSpriteFx.cpp: 4
+     1477 BananaTrainOrbit_Update                                      呼び出し元は通ったが、その分岐に入らなかった
+     1603 ToonSmoke_Update__FP10DrawEffect                             呼び出し元なし
+     1660 ToonSmoke_SpawnAll                                           呼び出し元は通ったが、その分岐に入らなかった
+     1802 DrawEffect_FadeToBlackB_Tick                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_BossGaraga.cpp: 4
+      277 _ZL15Kart_IsSpinningP10KartDriver                            未到達の関数からだけ
+      297 Item_BossGaraga_CaptureKart__FP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      428 _ZL28Item_BossGaraga_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      433 _ZL25Item_BossGaraga_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_HigeMissile.cpp: 4
+      126 _ZL26Item_HigeMissile_HitByItemP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      131 _ZL24Item_HigeMissile_ReboundP10ItemObjectP14ItemWorkCommon  呼び出し元は通ったが、その分岐に入らなかった
+      276 _ZL26Item_HigeMissile_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      281 _ZL13Item_TickFallP10ItemObjectP14ItemWorkCommon             呼び出し元は通ったが、その分岐に入らなかった
+src/game/LavaSplash.cpp: 4
+       55 _ZN11clLavaFallsC2Ev                                         呼び出し元は通ったが、その分岐に入らなかった
+       58 _ZN11clLavaFallsD2Ev                                         呼び出し元は通ったが、その分岐に入らなかった
+       65 _ZN10clLavaLakeC2Ev                                          呼び出し元は通ったが、その分岐に入らなかった
+       68 _ZN10clLavaLakeD2Ev                                          呼び出し元は通ったが、その分岐に入らなかった
+src/game/TaruItem.cpp: 4
+      110 _ZL18TaruItem_HitByItemP10ItemObjectP14ItemWorkCommon        呼び出し元は通ったが、その分岐に入らなかった
+      299 TaruItem_OnGroundDriftTick__FP10ItemObjectP14ItemWorkCommon  呼び出し元は通ったが、その分岐に入らなかった
+      351 _ZL19TaruItem_ReboundHitP10ItemObjectP14ItemWorkCommon       呼び出し元は通ったが、その分岐に入らなかった
+      377 _ZL21TaruItem_TetherToKartP10ItemObjectP14ItemWorkCommon     呼び出し元は通ったが、その分岐に入らなかった
+src/game/clEnemyHitPosture.cpp: 4
+      159 Update__16clEnemyHitNormalFv                                 呼び出し元は通ったが、その分岐に入らなかった
+      248 Start__16clEnemyHitGaragaFi                                  呼び出し元は通ったが、その分岐に入らなかった
+      254 IsBlocking__16clEnemyHitGaragaFv                             呼び出し元は通ったが、その分岐に入らなかった
+      256 IsDone__16clEnemyHitGaragaFv                                 呼び出し元は通ったが、その分岐に入らなかった
+include/game/ItemOrbitInline.h: 3
+       22 _ZL21Item_BeginOrbitHitterP10ItemObjectP3Vec                 未到達の関数からだけ
+       30 _ZL24Item_BeginOrbitHitterForP10ItemObjectP3VecPjj           未到達の関数からだけ
+       38 _ZL23Item_BeginReturnToOwnerP10ItemObjectPfS1_               未到達の関数からだけ
+src/game/BombItem_Active.cpp: 3
+      240 _ZL19BombItem_UpdateFadeP10ItemObjectP14ItemWorkCommon       呼び出し元は通ったが、その分岐に入らなかった
+      264 _ZL21BombItem_TetherToKartP10ItemObjectP14ItemWorkCommon     呼び出し元は通ったが、その分岐に入らなかった
+      270 _ZL18BombItem_OrbitBackP10ItemObjectP14ItemWorkCommon        呼び出し元は通ったが、その分岐に入らなかった
+src/game/DrawEffectCallbacks.cpp: 3
+      399 DrawEffect_MudOrWaterTier_Update__FP10DrawEffect             呼び出し元なし
+      472 DrawEffect_WaterRingTimed_Update__FP10DrawEffect             呼び出し元なし
+      588 DrawEffect_MudOrWater_Update__FP10DrawEffect                 呼び出し元なし
+src/game/ItemAliasSprite.cpp: 3
+      155 ItemRes_GetDatPathByKey                                      呼び出し元は通ったが、その分岐に入らなかった
+      158 ItemUnlock_Contains                                          未到達の関数からだけ
+      172 ItemUnlock_FindColumn                                        未到達の関数からだけ
+src/game/ItemObject_OnchiSpeaker.cpp: 3
+      106 _ZL15PlayImpactSoundP10ItemObject                            呼び出し元は通ったが、その分岐に入らなかった
+      399 _ZL25OnchiSpeaker_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      419 _ZL22OnchiSpeaker_OrbitBackP10ItemObjectP14ItemWorkCommon    呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemSelect.cpp: 3
+      133 _ZL6IsBusyP10ItemSelectP11clCarObject                        呼び出し元は通ったが、その分岐に入らなかった
+      251 _ZL8GiveItemP10ItemSelectP11clCarObjecti                     呼び出し元は通ったが、その分岐に入らなかった
+      423 GiveItemOrQueueDrop__10ItemSelectFP10KartDriveriUc           未到達の関数からだけ
+src/game/Item_ItemFuuinMisile.cpp: 3
+      232 Item_ItemFuuinMisile_HitRebound__FP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      280 _ZL33Item_ItemFuuinMisile_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      285 _ZL30Item_ItemFuuinMisile_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_KannsyakuDama.cpp: 3
+      320 _ZL23Item_KannsyakuDama_FallP10ItemObjectP14ItemWorkCommon   呼び出し元は通ったが、その分岐に入らなかった
+      340 _ZL31Item_KannsyakuDama_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      345 _ZL28Item_KannsyakuDama_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_KinokoNoKona.cpp: 3
+      217 _ZL22Item_KinokoNoKona_FallP10ItemObjectP14ItemWorkCommon    呼び出し元は通ったが、その分岐に入らなかった
+      258 _ZL30Item_KinokoNoKona_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      263 _ZL27Item_KinokoNoKona_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_NazoNoTamago.cpp: 3
+      279 _ZL13Item_TickFallP10ItemObjectP14ItemWorkCommon             呼び出し元は通ったが、その分岐に入らなかった
+      304 _ZL30Item_NazoNoTamago_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      309 _ZL27Item_NazoNoTamago_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_Tick_Killer2Shot.cpp: 3
+       92 _ZL24Item_Killer2Shot_ReboundP10ItemObjectP14ItemWorkCommon  呼び出し元は通ったが、その分岐に入らなかった
+      211 _ZL21Item_Killer2Shot_FadeP10ItemObjectP14ItemWorkCommon     呼び出し元は通ったが、その分岐に入らなかった
+      226 _ZL29Item_Killer2Shot_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/RakugakiPenItem.cpp: 3
+      263 RakugakiPenItem_FallRecoveryTick__FP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      461 _ZL28RakugakiPenItem_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      466 _ZL25RakugakiPenItem_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/clDKBirdB.cpp: 3
+      164 _ZN18clDroppedMapEffectC2Ev                                  呼び出し元は通ったが、その分岐に入らなかった
+      169 _ZN18clDroppedMapEffectD2Ev                                  呼び出し元は通ったが、その分岐に入らなかった
+      171 _ZN18clDroppedMapEffect6UpdateEv                             呼び出し元は通ったが、その分岐に入らなかった
+src/game/clHitReaction.cpp: 3
+        7 ApplyIncomingItem__13clHitReactionFP10ItemObjecti            呼び出し元は通ったが、その分岐に入らなかった
+       11 Collide__13clHitReactionFP10KartDriver                       呼び出し元は通ったが、その分岐に入らなかった
+       14 Method3__13clHitReactionFv                                   呼び出し元は通ったが、その分岐に入らなかった
+include/game/ItemReactInline.h: 2
+       13 _ZL16Item_OrbitHitterP10ItemObjectP3VecPjfff                 呼び出し元は通ったが、その分岐に入らなかった
+       29 _ZL18Item_ReturnToOwnerP10ItemObjectPfS1_ff                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/DokuKinokoItem.cpp: 2
+      372 _ZL27DokuKinokoItem_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      377 _ZL24DokuKinokoItem_OrbitBackP10ItemObjectP14ItemWorkCommon  呼び出し元は通ったが、その分岐に入らなかった
+src/game/DrawEffectFollowFx.cpp: 2
+      480 Effect_BossGaraga_Update                                     未到達の関数からだけ
+      510 Effect_BossGaraga_FollowItem                                 未到達の関数からだけ
+src/game/Item.cpp: 2
+     1776 Item_OrbitAnchorKart                                         未到達の関数からだけ
+     1803 Item_AdvanceTetherToJoint13                                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemObject_Dossun.cpp: 2
+      365 Dossun_State2_Drop__FP10ItemObjectP10DossunWork              呼び出し元は通ったが、その分岐に入らなかった
+      464 _ZL19Dossun_TetherToKartP10ItemObjectP10DossunWork           呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemObject_Enraku.cpp: 2
+      276 _ZL19Enraku_TetherToKartP10ItemObjectP10EnrakuWork           呼び出し元は通ったが、その分岐に入らなかった
+      293 _ZL16Enraku_OrbitBackP10ItemObjectP10EnrakuWork              呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemObject_GreenShell.cpp: 2
+      448 _ZL23GreenShell_TetherToKartP10ItemObjectP14GreenShellWork   呼び出し元は通ったが、その分岐に入らなかった
+      453 _ZL20GreenShell_OrbitBackP10ItemObjectP14GreenShellWork      呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemObject_Harisenbon.cpp: 2
+      502 _ZL23Harisenbon_TetherToKartP10ItemObjectP14HarisenbonWork   呼び出し元は通ったが、その分岐に入らなかった
+      520 _ZL20Harisenbon_OrbitBackP10ItemObjectP14HarisenbonWork      呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemObject_Teresa.cpp: 2
+      330 _ZL19Teresa_TetherToKartP10ItemObjectP10TeresaWork           呼び出し元は通ったが、その分岐に入らなかった
+      348 _ZL16Teresa_OrbitBackP10ItemObjectP10TeresaWork              呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_BikuriHako.cpp: 2
+      254 _ZL25Item_BikuriHako_OrbitBackP10ItemObjectP11BobItemWork    呼び出し元は通ったが、その分岐に入らなかった
+      258 _ZL20Item_BikuriHako_FadeP10ItemObjectP11BobItemWork         呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_BikuuriBall.cpp: 2
+      216 _ZL29Item_BikuuriBall_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      221 _ZL26Item_BikuuriBall_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_FireBall.cpp: 2
+      410 _ZL26Item_FireBall_TetherToKartP10ItemObjectP14ThrownItemWork 呼び出し元は通ったが、その分岐に入らなかった
+      415 _ZL23Item_FireBall_OrbitBackP10ItemObjectP14ThrownItemWork   呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_HanakusoBakudan.cpp: 2
+      238 _ZL21Hanakuso_TetherToKartP10ItemObjectP14ItemWorkCommon     呼び出し元は通ったが、その分岐に入らなかった
+      243 _ZL18Hanakuso_OrbitBackP10ItemObjectP14ItemWorkCommon        呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_Kamen.cpp: 2
+      357 _ZL20Item_Kamen_OrbitBackP10ItemObjectP14ItemWorkCommon      呼び出し元は通ったが、その分岐に入らなかった
+      362 _ZL21Item_Kamen_GroundFadeP10ItemObjectP14ItemWorkCommon     呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_KartPart.cpp: 2
+      461 _ZL26Item_KartPart_TetherToKartP10ItemObjectP14ThrownItemWork 呼び出し元は通ったが、その分岐に入らなかった
+      466 _ZL23Item_KartPart_OrbitBackP10ItemObjectP14ThrownItemWork   呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_Kumo.cpp: 2
+      585 _ZL22Item_Kumo_TetherToKartP10ItemObjectP13CloudItemWork     呼び出し元は通ったが、その分岐に入らなかった
+      602 _ZL19Item_Kumo_OrbitBackP10ItemObjectP13CloudItemWork        呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_NiseMarioCoin.cpp: 2
+      249 _ZL28Item_NiseMarioCoin_OrbitBackP10ItemObjectP11BobItemWork 呼び出し元は通ったが、その分岐に入らなかった
+      254 _ZL26Item_NiseMarioCoin_BobFadeP10ItemObjectP11BobItemWork   呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_OjamaFrame.cpp: 2
+      323 _ZL25Item_OjamaFrame_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      328 _ZL26Item_OjamaFrame_GroundFadeP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_PetitMonster.cpp: 2
+      301 _ZL25PetitMonster_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      306 _ZL22PetitMonster_OrbitBackP10ItemObjectP14ItemWorkCommon    呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_PrincessBird.cpp: 2
+      280 _ZL30Item_PrincessBird_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      295 _ZL27Item_PrincessBird_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_SealMissile.cpp: 2
+      750 _ZL29Item_SealMissile_TetherToKartP10ItemObjectP15SealMissileWork 呼び出し元は通ったが、その分岐に入らなかった
+      755 _ZL26Item_SealMissile_OrbitBackP10ItemObjectP15SealMissileWork 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_TibikkoGusuri.cpp: 2
+      262 _ZL28Item_TibikkoGusuri_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      267 _ZL19Item_TickGroundFadeP10ItemObjectP14ItemWorkCommon       呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_WaraiBukuro.cpp: 2
+      530 _ZL29Item_WaraiBukuro_TetherToKartP10ItemObjectP14StickyItemWork 呼び出し元は通ったが、その分岐に入らなかった
+      545 _ZL26Item_WaraiBukuro_OrbitBackP10ItemObjectP14StickyItemWork 呼び出し元は通ったが、その分岐に入らなかった
+src/game/JigenBakudanItem.cpp: 2
+      678 _ZL29JigenBakudanItem_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      685 _ZL26JigenBakudanItem_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/KartItemRender.cpp: 2
+      636 KartItem_RenderCb_Green_Post                                 呼び出し元なし
+      642 KartItem_RenderCb_Green_Pre                                  呼び出し元なし
+src/game/NebanebaOilItem.cpp: 2
+      446 _ZL28NebanebaOilItem_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      451 _ZL25NebanebaOilItem_OrbitBackP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+src/game/PieItem.cpp: 2
+      461 _ZL20PieItem_TetherToKartP10ItemObjectP14ItemWorkCommon      呼び出し元は通ったが、その分岐に入らなかった
+      466 _ZL17PieItem_OrbitBackP10ItemObjectP14ItemWorkCommon         呼び出し元は通ったが、その分岐に入らなかった
+./src/game/car_ItemEffectTable.inc: 1
+      610 ItemEffectDesc_OnApply_Dossun                                呼び出し元は通ったが、その分岐に入らなかった
+./src/game/car_ItemStateBlock.inc: 1
+       24 _ZL16TryStartBossGrabP14ItemStateBlockP10ItemObjecti         呼び出し元は通ったが、その分岐に入らなかった
+src/game/EggItem.cpp: 1
+      338 _ZL20EggItem_TetherToKartP10ItemObjectP14ItemWorkCommon      呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemAlias.cpp: 1
+       55 ItemClass_IsSelectable                                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemEffectBus.cpp: 1
+       33 SnapshotAndClearSpawnFlags__13ItemEffectBusFv                呼び出し元は通ったが、その分岐に入らなかった
+src/game/ItemObject_KuppaShell.cpp: 1
+      289 _ZL23KuppaShell_TetherToKartP10ItemObjectP14KuppaShellWork   呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_Bagubaguti.cpp: 1
+      206 _ZL20Item_Bagubaguti_FadeP10ItemObject                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_GunyaGummi.cpp: 1
+      466 _ZL25Item_GunyaGummi_OrbitBackP10ItemObjectP14BounceItemWork 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_NezumiBakudan.cpp: 1
+      250 _ZL28Item_NezumiBakudan_OrbitBackP10ItemObjectP13OrbitItemWork 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_PumpShot.cpp: 1
+      560 _ZL23Item_PumpShot_OrbitBackP10ItemObjectP14ItemWorkCommon   呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_Tick_Triple.cpp: 1
+       16 Item_Tick_Triple                                             呼び出し元は通ったが、その分岐に入らなかった
+src/game/Item_UsaMimi.cpp: 1
+      314 _ZL22Item_UsaMimi_OrbitBackP10ItemObjectP14ItemWorkCommon    呼び出し元は通ったが、その分岐に入らなかった
+src/game/PakkunFlowerItem.cpp: 1
+      416 _ZL20PakkunFlower_FadeOutP10ItemObjectP16PakkunFlowerWork    呼び出し元は通ったが、その分岐に入らなかった
+src/game/TaraiItem.cpp: 1
+      418 _ZL19TaraiItem_OrbitBackP10ItemObjectP14ItemWorkCommon       呼び出し元は通ったが、その分岐に入らなかった
+src/game/WanwanItem.cpp: 1
+      413 _ZL17WanwanItem_TetherP10ItemObjectP14ItemWorkCommon         呼び出し元は通ったが、その分岐に入らなかった
+src/game/clEnemyItemDegu.cpp: 1
+      191 ResetTarget__15clEnemyItemDeguFv                             呼び出し元は通ったが、その分岐に入らなかった
+======================================================================
+[other] その他: レース中や画面の特定の場面（例: 特定のキャラ、コース、順位、エラー表示）にしか通らない処理で、今回の自動プレイでは出なかったもの。下の分類が「呼び出し元は通った」のものは、遊び方を足せば届く可能性がある
+src/game/misc3d/Draw2D.cpp: 29
+       71 Draw2D_SpriteRotated                                         呼び出し元は通ったが、その分岐に入らなかった
+      154 Draw2D_SpriteScaledRotAlpha                                  未到達の関数からだけ
+      177 Draw2D_TextF0                                                呼び出し元は通ったが、その分岐に入らなかった
+      192 Draw2D_TextF0Scaled                                          未到達の関数からだけ
+      239 Draw2D_TextF0ScaledAlpha                                     呼び出し元なし
+      255 Draw2D_TextF0ScaledRGBA                                      呼び出し元なし
+      271 Draw2D_TextF1                                                呼び出し元は通ったが、その分岐に入らなかった
+      286 Draw2D_TextF1Scaled                                          呼び出し元は通ったが、その分岐に入らなかった
+      333 Draw2D_TextF1ScaledAlpha                                     未到達の関数からだけ
+      349 Draw2D_TextF1ScaledRGBA                                      呼び出し元は通ったが、その分岐に入らなかった
+      365 Draw2D_WTextF0                                               呼び出し元は通ったが、その分岐に入らなかった
+      380 Draw2D_WTextF0Scaled                                         呼び出し元なし
+      411 Draw2D_WTextF0RGBA                                           呼び出し元なし
+      427 Draw2D_WTextF0ScaledAlpha                                    呼び出し元なし
+      443 Draw2D_WTextF0ScaledRGBA                                     呼び出し元なし
+      459 Draw2D_WTextF1                                               呼び出し元は通ったが、その分岐に入らなかった
+      474 Draw2D_WTextF1Scaled                                         呼び出し元なし
+      489 Draw2D_WTextF1Alpha                                          未到達の関数からだけ
+      505 Draw2D_WTextF1RGBA                                           呼び出し元なし
+      521 Draw2D_WTextF1ScaledAlpha                                    呼び出し元なし
+      537 Draw2D_WTextF1ScaledRGBA                                     呼び出し元なし
+      561 Draw2D_TimeF0                                                呼び出し元なし
+      591 Draw2D_TimeF0Alpha                                           呼び出し元なし
+      622 Draw2D_TimeF0RGBA                                            呼び出し元なし
+      652 Draw2D_TimeF0Scaled                                          呼び出し元なし
+      682 Draw2D_Time                                                  呼び出し元なし
+      712 Draw2D_TimeAlpha                                             呼び出し元なし
+      771 Draw2D_TimeScaled                                            呼び出し元なし
+      852 _Z20Draw2D_SetScreenSizeP7ResCtrl                            呼び出し元なし
+src/game/clCSModel.cpp: 12
+       89 PreviewModel_ClearLists                                      呼び出し元は通ったが、その分岐に入らなかった
+      281 mkgp2pc_ct____ct__13clCSKartModelFiUc                        呼び出し元は通ったが、その分岐に入らなかった
+      400 mkgp2pc_dt2____dt__13clCSKartModelFv                         呼び出し元は通ったが、その分岐に入らなかった
+      430 PlayWinAnim__13clCSKartModelFv                               呼び出し元は通ったが、その分岐に入らなかった
+      445 PlayPlacedAnim__13clCSKartModelFv                            呼び出し元は通ったが、その分岐に入らなかった
+      456 Animate__13clCSKartModelFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      481 Draw__13clCSKartModelFv                                      呼び出し元は通ったが、その分岐に入らなかった
+      509 SetViewOffset__13clCSKartModelFff                            呼び出し元は通ったが、その分岐に入らなかった
+      514 SetScale__13clCSKartModelFfff                                呼び出し元は通ったが、その分岐に入らなかった
+      527 SetRotationX__13clCSKartModelFf                              呼び出し元は通ったが、その分岐に入らなかった
+      537 SetRotationY__13clCSKartModelFf                              呼び出し元は通ったが、その分岐に入らなかった
+      547 SetColor__13clCSKartModelFffff                               呼び出し元は通ったが、その分岐に入らなかった
+src/game/clInputInterface.cpp: 11
+        7 mkgp2pc_dt2____dt__16clInputInterfaceFv                      呼び出し元は通ったが、その分岐に入らなかった
+        8 Update__16clInputInterfaceFv                                 呼び出し元は通ったが、その分岐に入らなかった
+       11 GetSteering__16clInputInterfaceFv                            呼び出し元は通ったが、その分岐に入らなかった
+       14 GetDefaultFloat__16clInputInterfaceFv                        呼び出し元は通ったが、その分岐に入らなかった
+       17 GetAccelerator__16clInputInterfaceFv                         呼び出し元は通ったが、その分岐に入らなかった
+       20 GetBrake__16clInputInterfaceFv                               呼び出し元は通ったが、その分岐に入らなかった
+       23 IsPressed__16clInputInterfaceFUi                             呼び出し元は通ったが、その分岐に入らなかった
+       26 IsHeld__16clInputInterfaceFUi                                呼び出し元は通ったが、その分岐に入らなかった
+       29 GetPressed__16clInputInterfaceFUi                            呼び出し元は通ったが、その分岐に入らなかった
+       32 GetHeld__16clInputInterfaceFUi                               呼び出し元は通ったが、その分岐に入らなかった
+       35 Read__16clInputInterfaceFv                                   呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCSSceneNextRace.cpp: 8
+      181 _ZL13IsCreditReadyPK19clCSPartsYNWindowNR                    呼び出し元は通ったが、その分岐に入らなかった
+      213 clCSSceneNextRace_Create                                     未到達の関数からだけ
+      244 Destroy__17clCSSceneNextRaceFv                               呼び出し元は通ったが、その分岐に入らなかった
+      247 mkgp2pc_dt2____dt__19clCSPartsYNWindowNRFv                   呼び出し元は通ったが、その分岐に入らなかった
+      250 mkgp2pc_dt2____dt__17clCSSceneNextRaceFv                     呼び出し元は通ったが、その分岐に入らなかった
+      260 _ZL16DrawNextRaceInfoP17clCSSceneNextRacef                   未到達の関数からだけ
+      287 Update__17clCSSceneNextRaceFv                                呼び出し元は通ったが、その分岐に入らなかった
+      353 Draw__17clCSSceneNextRaceFv                                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/bitread/TaPassword.cpp: 7
+      237 TaPassword_GetName                                           呼び出し元は通ったが、その分岐に入らなかった
+      246 TaPassword_GetChara                                          呼び出し元は通ったが、その分岐に入らなかった
+      253 TaPassword_GetClass                                          呼び出し元は通ったが、その分岐に入らなかった
+      260 TaPassword_GetStage                                          呼び出し元は通ったが、その分岐に入らなかった
+      267 TaPassword_GetType                                           呼び出し元は通ったが、その分岐に入らなかった
+      274 TaPassword_GetDir                                            呼び出し元は通ったが、その分岐に入らなかった
+      286 TaPassword_GetRecord                                         呼び出し元は通ったが、その分岐に入らなかった
+src/game/G2DLoad.cpp: 6
+      227 Setup__Q29nsG2DLoad6clTileFv                                 呼び出し元は通ったが、その分岐に入らなかった
+      268 Setup__Q29nsG2DLoad10clLightSprFv                            呼び出し元は通ったが、その分岐に入らなかった
+      285 Draw__Q29nsG2DLoad10clLightSprFv                             呼び出し元は通ったが、その分岐に入らなかった
+      625 SetPos__9G2DSpriteFP5Vec2ff                                  未到達の関数からだけ
+      629 SetCenter__9G2DSpriteFP5Vec2ff                               未到達の関数からだけ
+      709 SetRect__9G2DSpriteFP12G2DRectEntryUcUc                      呼び出し元は通ったが、その分岐に入らなかった
+src/game/PlayStats.cpp: 6
+       54 PlayStats_ShutdownStub                                       未到達の関数からだけ
+      148 PlayStats_IncServiceCredit                                   呼び出し元は通ったが、その分岐に入らなかった
+      233 PlayStats_IncAllCupsCleared3rdMilestone                      呼び出し元は通ったが、その分岐に入らなかった
+      256 PlayStats_IncAllCupsClearedFinalMilestone                    呼び出し元は通ったが、その分岐に入らなかった
+      278 PlayStats_OnAllItemsUnlocked_Stub                            呼び出し元は通ったが、その分岐に入らなかった
+      371 PlayStats_IncTaBestRecord                                    呼び出し元は通ったが、その分岐に入らなかった
+src/game/UISeHelpers.cpp: 6
+       26 UiSE_KeyPress                                                未到達の関数からだけ
+       28 UiSE_Decide                                                  未到達の関数からだけ
+       31 UiSE_Backspace                                               呼び出し元は通ったが、その分岐に入らなかった
+       34 UiSE_NameRejected                                            呼び出し元は通ったが、その分岐に入らなかった
+       44 UiSE_TimeVoice                                               未到達の関数からだけ
+       60 UiSE_NamCamDone                                              未到達の関数からだけ
+src/game/clCSSceneCourceAdj.cpp: 6
+       73 clCSSceneCourceAdj_Create                                    未到達の関数からだけ
+       74 Destroy__18clCSSceneCourceAdjFv                              呼び出し元は通ったが、その分岐に入らなかった
+       78 clCSSceneCourceAdj_LoadViewer                                呼び出し元は通ったが、その分岐に入らなかった
+      114 mkgp2pc_dt2____dt__18clCSSceneCourceAdjFv                    呼び出し元は通ったが、その分岐に入らなかった
+      131 Update__18clCSSceneCourceAdjFv                               呼び出し元は通ったが、その分岐に入らなかった
+      235 Draw__18clCSSceneCourceAdjFv                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCSSceneNextRaceGP.cpp: 6
+       66 clCSSceneNextRaceGP_Create                                   呼び出し元は通ったが、その分岐に入らなかった
+       68 Destroy__19clCSSceneNextRaceGPFv                             呼び出し元は通ったが、その分岐に入らなかった
+       70 mkgp2pc_dt2____dt__19clCSSceneNextRaceGPFv                   呼び出し元は通ったが、その分岐に入らなかった
+       79 Update__19clCSSceneNextRaceGPFv                              呼び出し元は通ったが、その分岐に入らなかった
+      113 _ZL21NextRaceGP_CountFramePf                                 未到達の関数からだけ
+      115 Draw__19clCSSceneNextRaceGPFv                                呼び出し元は通ったが、その分岐に入らなかった
+src/game/clsound/ClSound.cpp: 6
+      616 SoundHeap_Alloc                                              呼び出し元は通ったが、その分岐に入らなかった
+      621 SoundHeap_Free                                               呼び出し元は通ったが、その分岐に入らなかった
+      769 ClSound_Shutdown                                             未到達の関数からだけ
+      858 _ZL15DrawSoundEventsv                                        未到達の関数からだけ
+      893 ClSound_DrawDebugEvents                                      呼び出し元は通ったが、その分岐に入らなかった
+     1469 ClSound_GetDefaultVolume                                     未到達の関数からだけ
+src/game/mapeffect/MapEffectFA.cpp: 6
+       82 _ZL10InitModelsv                                             呼び出し元は通ったが、その分岐に入らなかった
+       90 mkgp2pc_ct____ct__11MapEffectFAFv                            呼び出し元は通ったが、その分岐に入らなかった
+      127 _ZL7Releasev                                                 呼び出し元は通ったが、その分岐に入らなかった
+      141 mkgp2pc_dt2____dt__11MapEffectFAFv                           呼び出し元は通ったが、その分岐に入らなかった
+      157 Update__11MapEffectFAFv                                      未到達の関数からだけ
+      271 Draw__11MapEffectFAFv                                        未到達の関数からだけ
+src/game/KPPlayerKart.cpp: 5
+      102 StartPose__12KPPlayerKartFv                                  呼び出し元は通ったが、その分岐に入らなかった
+      140 AnimJump__12KPPlayerKartFv                                   呼び出し元は通ったが、その分岐に入らなかった
+      158 AnimShellHit__12KPPlayerKartFv                               呼び出し元は通ったが、その分岐に入らなかった
+      182 AnimThrowShell__12KPPlayerKartFv                             呼び出し元は通ったが、その分岐に入らなかった
+      209 AnimDropShell__12KPPlayerKartFv                              呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCGameDemoWC.cpp: 5
+       24 Draw__11clCGameDemoFv                                        呼び出し元は通ったが、その分岐に入らなかった
+       25 Update__11clCGameDemoFv                                      呼び出し元は通ったが、その分岐に入らなかった
+      133 DebugHook_SetPhase                                           未到達の関数からだけ
+      136 DebugHook_Flush                                              未到達の関数からだけ
+      139 DebugHook_EzMenuDone                                         未到達の関数からだけ
+src/game/clCSScenePlayDemo.cpp: 5
+      553 clCSScenePlayDemo_Create                                     呼び出し元は通ったが、その分岐に入らなかった
+      557 Destroy__17clCSScenePlayDemoFv                               呼び出し元は通ったが、その分岐に入らなかった
+      559 mkgp2pc_dt2____dt__17clCSScenePlayDemoFv                     呼び出し元は通ったが、その分岐に入らなかった
+      564 Update__17clCSScenePlayDemoFv                                呼び出し元は通ったが、その分岐に入らなかった
+      570 Draw__17clCSScenePlayDemoFv                                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/clFlowFigure.cpp: 5
+       33 mkgp2pc_ct____ct__12clFlowFigureFv                           呼び出し元は通ったが、その分岐に入らなかった
+       58 mkgp2pc_dt2____dt__12clFlowFigureFv                          呼び出し元は通ったが、その分岐に入らなかった
+       77 Update__12clFlowFigureFv                                     呼び出し元は通ったが、その分岐に入らなかった
+      112 Draw__12clFlowFigureFv                                       呼び出し元は通ったが、その分岐に入らなかった
+      149 PollJoin__12clFlowFigureFv                                   未到達の関数からだけ
+src/game/playcamera.cpp: 5
+      552 _Z7SB_Zoomf                                                  呼び出し元なし
+      560 _Z13SB_YawFlippedf                                           呼び出し元なし
+      581 IsRenderReady__12clPlayCameraFv                              呼び出し元は通ったが、その分岐に入らなかった
+      652 _ZN12PlayCamShake11SetFromViewEf                             呼び出し元は通ったが、その分岐に入らなかった
+      674 SetFirstPersonView__12clPlayCameraFi                         呼び出し元は通ったが、その分岐に入らなかった
+src/game/ModelBank.cpp: 4
+      151 ItemModelSet_GetInstance                                     呼び出し元は通ったが、その分岐に入らなかった
+      158 ItemModelSet_Destroy                                         呼び出し元は通ったが、その分岐に入らなかった
+      225 ModelBank_GetInstance                                        呼び出し元は通ったが、その分岐に入らなかった
+      232 ModelBank_Destroy                                            呼び出し元は通ったが、その分岐に入らなかった
+src/game/SpriteHandle.cpp: 4
+      285 _Z23SpriteListHolder_RemoveiPv                               呼び出し元なし
+      295 _Z20SpriteListHolder_AddiPv                                  呼び出し元なし
+      305 _Z15SpriteLists_Addii                                        呼び出し元なし
+      435 _Z24SpriteHandle_FreeSpritesP9G2DSprite                      呼び出し元なし
+src/game/car.cpp: 4
+      604 _ZL20KartDriver_TakeCoinsP10KartDriveri                      呼び出し元は通ったが、その分岐に入らなかった
+     1922 GrantItem__11clCarObjectFiUc                                 呼び出し元は通ったが、その分岐に入らなかった
+     2260 DebugOverlay_KartPhysicsForLocalPlayer                       呼び出し元は通ったが、その分岐に入らなかった
+     2270 PlayCoinSE__11clCarObjectFv                                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCSSceneAccolade.cpp: 4
+      387 mkgp2pc_dt2____dt__12TripleHolderFv                          呼び出し元は通ったが、その分岐に入らなかった
+      394 Update__12TripleHolderFv                                     呼び出し元は通ったが、その分岐に入らなかった
+      396 Queue__12TripleHolderFv                                      呼び出し元は通ったが、その分岐に入らなかった
+      403 SetAlpha__12TripleHolderFf                                   呼び出し元は通ったが、その分岐に入らなかった
+src/game/csSceneCoinMilage.cpp: 4
+      578 Draw__13clCoinPerfectFv                                      呼び出し元は通ったが、その分岐に入らなかった
+      584 Update__13clCoinPerfectFv                                    呼び出し元は通ったが、その分岐に入らなかった
+      592 mkgp2pc_dt2____dt__13clCoinPerfectFv                         呼び出し元は通ったが、その分岐に入らなかった
+     1227 ShowViewUnlock__7ItemWndFv                                   呼び出し元は通ったが、その分岐に入らなかった
+src/game/BootDispatcher.cpp: 3
+      423 Game_Shutdown                                                呼び出し元は通ったが、その分岐に入らなかった
+      530 BackupBuffer_Unused                                          呼び出し元なし
+      632 CameraCheckFailed_Set                                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/CupRoundTable.cpp: 3
+       46 GetCourse__13CupRoundTableFii                                呼び出し元は通ったが、その分岐に入らなかった
+       51 GetVariant__13CupRoundTableFii                               呼び出し元は通ったが、その分岐に入らなかった
+       56 GetReverse__13CupRoundTableFii                               呼び出し元は通ったが、その分岐に入らなかった
+src/game/DVDLoad.cpp: 3
+      208 DVDLoad_GetMaxReadSec                                        未到達の関数からだけ
+      212 DVDLoad_GetLastReadSec                                       未到達の関数からだけ
+      270 DVDLoad_ReadChunkHandle                                      呼び出し元は通ったが、その分岐に入らなかった
+src/game/RankLog.cpp: 3
+     1045 OnDriftEnd__9clRankLogFif                                    呼び出し元は通ったが、その分岐に入らなかった
+     1092 OnShieldBlock__9clRankLogFii                                 呼び出し元は通ったが、その分岐に入らなかった
+     1226 mkgp2pc_dt2____dt__9clRankLogFv                              呼び出し元は通ったが、その分岐に入らなかった
+src/game/StrPcbDevice.cpp: 3
+       98 StrPcb_Shutdown                                              未到達の関数からだけ
+      315 RunAndWaitIdle__6StrPcbFv                                    未到達の関数からだけ
+      349 _ZN6StrPcb16WaitForLinkStateEi                               呼び出し元は通ったが、その分岐に入らなかった
+src/game/Terrain_FlagsToTypeId.cpp: 3
+       32 _ZL22Terrain_PatchHiInPlacePj                                未到達の関数からだけ
+       46 Terrain_FlagsToDebugString                                   呼び出し元は通ったが、その分岐に入らなかった
+      116 _ZL15Terrain_PatchHij                                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCGame.cpp: 3
+      470 _ZL8CupIndexv                                                呼び出し元は通ったが、その分岐に入らなかった
+      479 Draw__7clCGameFv                                             呼び出し元は通ったが、その分岐に入らなかった
+      481 Update__7clCGameFv                                           呼び出し元は通ったが、その分岐に入らなかった
+src/game/clRom.cpp: 3
+       80 TakeArchiveData__5clRomFv                                    未到達の関数からだけ
+      152 clRom_DumpListOverlay                                        呼び出し元は通ったが、その分岐に入らなかった
+      230 clRom_GetPeakCount                                           呼び出し元は通ったが、その分岐に入らなかった
+src/game/clstream/ClStream.cpp: 3
+       81 ClStream_Shutdown                                            未到達の関数からだけ
+      245 ClStream_FadeOut                                             呼び出し元は通ったが、その分岐に入らなかった
+      517 ClStream_FillCallback                                        呼び出し元なし
+src/game/resultscene/resultscene.cpp: 3
+      141 Update__Q215clCSSceneEnding15clTaskInterfaceFv               呼び出し元は通ったが、その分岐に入らなかった
+      143 Draw__Q215clCSSceneEnding15clTaskInterfaceFv                 呼び出し元は通ったが、その分岐に入らなかった
+      500 Destroy__15clCSSceneEndingFv                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/BananaTriple.cpp: 2
+      562 _ZL25BananaTriple_TetherToKartP10ItemObjectP10BananaWork     呼び出し元は通ったが、その分岐に入らなかった
+      567 _ZL22BananaTriple_OrbitBackP10ItemObjectP10BananaWork        呼び出し元は通ったが、その分岐に入らなかった
+src/game/CarBodyDamage.cpp: 2
+      304 Tick__Q215nsCarBodyDamage19clTractorBeamDamageFv             呼び出し元は通ったが、その分岐に入らなかった
+      593 BossGrab__16CarDamageActionsFPC8Matrix44PC10ItemObjecti      未到達の関数からだけ
+src/game/ClRomTable_PurgeAll.cpp: 2
+       16 _ZL15ClRomTable_FindPKc                                      未到達の関数からだけ
+       25 _ZL17ClRomTable_RemovePKc                                    呼び出し元は通ったが、その分岐に入らなかった
+src/game/CoinMilage.cpp: 2
+      158 _ZL16CourseClearIndexiii                                     呼び出し元は通ったが、その分岐に入らなかった
+      160 _ZL15IsCourseClearedi                                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/CourseTables.cpp: 2
+      567 Round_GetName                                                未到達の関数からだけ
+      663 Cup_GetSpriteResource                                        未到達の関数からだけ
+src/game/CreditMgr.cpp: 2
+      139 CreditMgr_AcceptorIsAbsent                                   未到達の関数からだけ
+      476 _Z23CreditMgr_DroppedSpritei                                 呼び出し元なし
+src/game/DebrisBurst.cpp: 2
+      123 _ZL16DebrisBurst_RandP12CastleDebris                         未到達の関数からだけ
+      134 TriggerNear__12CastleDebrisFP3Vecf                           呼び出し元は通ったが、その分岐に入らなかった
+src/game/EffectSteering.cpp: 2
+      279 asan.module_ctor                                             呼び出し元は通ったが、その分岐に入らなかった
+      455 InitForDelay__16clEffectSteeringFif                          呼び出し元は通ったが、その分岐に入らなかった
+src/game/GabyouTriple.cpp: 2
+      452 _ZL25GabyouTriple_TetherToKartP10ItemObjectP14ItemWorkCommon 呼び出し元は通ったが、その分岐に入らなかった
+      457 _ZL22GabyouTriple_OrbitBackP10ItemObjectP14ItemWorkCommon    呼び出し元は通ったが、その分岐に入らなかった
+src/game/ISESlot.cpp: 2
+       95 SetItemLaunch__7ISESlotFc                                    未到達の関数からだけ
+      252 _ZN7ISESlot6LaunchEv                                         呼び出し元なし
+src/game/Metrics.cpp: 2
+       47 Profiler_DrawBar                                             呼び出し元は通ったが、その分岐に入らなかった
+       63 MetricsTable_Get                                             呼び出し元は通ったが、その分岐に入らなかった
+src/game/RsContinueTaskBT.cpp: 2
+      279 Cancel__18clRsContinueTaskBTFv                               呼び出し元は通ったが、その分岐に入らなかった
+      288 Confirm__18clRsContinueTaskBTFv                              呼び出し元は通ったが、その分岐に入らなかった
+src/game/acLib.cpp: 2
+       21 AcLib_DisableCoinInput                                       呼び出し元は通ったが、その分岐に入らなかった
+       68 AcLib_Shutdown                                               未到達の関数からだけ
+src/game/clCSSceneAttract.cpp: 2
+     1428 _ZL12RaceDrawLogof                                           呼び出し元は通ったが、その分岐に入らなかった
+     3843 clCSSceneAttract_DebugPrint                                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/clEnemyParam.cpp: 2
+     4369 PathRule_GetKind                                             呼び出し元は通ったが、その分岐に入らなかった
+     4376 PathRule_GetPath                                             呼び出し元は通ったが、その分岐に入らなかった
+src/game/clEnemyRunInterface.cpp: 2
+     1148 CalcSteering__19clEnemyRunInterfaceFf                        呼び出し元は通ったが、その分岐に入らなかった
+     1312 GetPath__19clEnemyRunInterfaceFv                             呼び出し元は通ったが、その分岐に入らなかった
+src/game/clFloatCntSchedule.cpp: 2
+       29 _ZN13ScheduleOwnerC2Eiffb                                    呼び出し元は通ったが、その分岐に入らなかった
+       34 _ZN13ScheduleOwnerD2Ev                                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/clGame.cpp: 2
+     4512 mkgp2pc_dt2____dt__6clGameFv                                 呼び出し元は通ったが、その分岐に入らなかった
+     4619 PlayerData_GetUnlockedItemIdByIndex_U8                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/clInputJAMMA.cpp: 2
+       52 Finalize__12clInputJAMMAFv                                   呼び出し元は通ったが、その分岐に入らなかった
+       70 mkgp2pc_dt2____dt__12clInputJAMMAFv                          呼び出し元は通ったが、その分岐に入らなかった
+src/game/cmd.cpp: 2
+      113 _ZL17ScanAccelAndBrakeP8InputCmd                             呼び出し元は通ったが、その分岐に入らなかった
+      189 _ZL15ScanDoubleAccelP8InputCmd                               呼び出し元は通ったが、その分岐に入らなかった
+src/game/voice/RaceVoice.cpp: 2
+     1326 _ZL16StopCurrentVoicev                                       呼び出し元は通ったが、その分岐に入らなかった
+     2339 PlaySoundDSP                                                 呼び出し元は通ったが、その分岐に入らなかった
+./src/game/RankLog_singleton.inc: 1
+        2 mkgp2pc_dt2____dt__23teSingleton<9clRankLog>Fv               呼び出し元は通ったが、その分岐に入らなかった
+include/game/CGameCoin.hpp: 1
+       45 asan.module_ctor                                             呼び出し元は通ったが、その分岐に入らなかった
+include/game/DListGeometryPrivate.h: 1
+       17 _ZL19ReadPosition__FacesPhP3Vec                              未到達の関数からだけ
+include/game/FlowPanelLayout_private.h: 1
+       12 _ZL17PanelSetSpritePosP6SpriteRK15FlowPanelOffset            呼び出し元は通ったが、その分岐に入らなかった
+include/game/JObjInline.h: 1
+      256 _ZL20HSD_JObjAddRotationYP8HSD_JObjf                         呼び出し元は通ったが、その分岐に入らなかった
+include/game/RaceSelection.h: 1
+       15 _ZL15GetReverseRoundv                                        呼び出し元は通ったが、その分岐に入らなかった
+include/game/dlistutil_extract_private.h: 1
+       45 _ZL16DListGetPositionPhP3Vec                                 未到達の関数からだけ
+include/game/flowcard/name_entry.hpp: 1
+       91 _ZL15IsAsciiKeyboardv                                        呼び出し元は通ったが、その分岐に入らなかった
+include/game/nsWakeup/clSteerChecker.h: 1
+       17 StrPcb_DrawErrorScreen                                       呼び出し元は通ったが、その分岐に入らなかった
+include/game/resultscene_shared.h: 1
+      573 _ZL14Slot_ResetPoseP14ResultKartSlot                         呼び出し元は通ったが、その分岐に入らなかった
+src/game/CreditHud.cpp: 1
+       27 CreditHud_Load                                               未到達の関数からだけ
+src/game/Debug.cpp: 1
+       42 OSPanic                                                      呼び出し元は通ったが、その分岐に入らなかった
+src/game/DisplayBuffer.cpp: 1
+       52 DisplayBuffer_GetByIndex                                     呼び出し元は通ったが、その分岐に入らなかった
+src/game/DisplayContext.cpp: 1
+       67 mkgp2pc_dt2____dt__14DisplayContextFv                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/FlowDispatcher.cpp: 1
+      274 mkgp2pc_dt2____dt__14FlowDispatcherFv                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/HomingMarker.cpp: 1
+      374 Reset__12EffectHandleFv                                      呼び出し元は通ったが、その分岐に入らなかった
+src/game/HonooNoMotoFlame.cpp: 1
+       21 HonooNoMotoFlame_Update                                      呼び出し元は通ったが、その分岐に入らなかった
+src/game/InputMgr.cpp: 1
+       19 InputMgr_Shutdown                                            未到達の関数からだけ
+src/game/KartAudioChannel.cpp: 1
+       58 _Z27KartAudioChannel_DebugPrintffff                          呼び出し元なし
+src/game/KartBoost.cpp: 1
+       98 _ZN9KartBoost5ResetEv                                        呼び出し元なし
+src/game/KartVisual.cpp: 1
+      447 SetSecondaryVisualState__10KartVisualFiUc                    呼び出し元は通ったが、その分岐に入らなかった
+src/game/MemoryManager_Alloc.cpp: 1
+      159 _Z26MemoryManager_AllocMessagemPc                            呼び出し元なし
+src/game/PathManager.cpp: 1
+      459 _Z14Point_Distanceffffff                                     呼び出し元は通ったが、その分岐に入らなかった
+src/game/PcbConn.cpp: 1
+      523 GetStateName__7TCPConnFv                                     未到達の関数からだけ
+src/game/PcbListener.cpp: 1
+      237 GetStateName__11PcbListenerFv                                未到達の関数からだけ
+src/game/Profiler.cpp: 1
+       85 DebugTextOutput                                              呼び出し元は通ったが、その分岐に入らなかった
+src/game/QuadFrame.cpp: 1
+       45 QuadFrame_UnusedVector                                       呼び出し元なし
+src/game/RaceSound.cpp: 1
+      189 RaceSound_CountDuckLoopBF                                    呼び出し元は通ったが、その分岐に入らなかった
+src/game/RsContinue00.cpp: 1
+      262 Cancel__16clRsContinueTaskFv                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/Scene3D.cpp: 1
+      214 SetViewMatrix__8clCameraFPA4_f                               呼び出し元は通ったが、その分岐に入らなかった
+src/game/TCPConn.cpp: 1
+      115 PcbConnStateIdToName                                         未到達の関数からだけ
+src/game/TornadoFlight.cpp: 1
+      475 _ZL26TornadoFlight_TetherToKartP10ItemObjectP17TornadoFlightWork 呼び出し元は通ったが、その分岐に入らなかった
+src/game/VfxSlot.cpp: 1
+      175 SetRotationXYZ__7VfxSlotFfff                                 未到達の関数からだけ
+src/game/cLNormal3DWrap.cpp: 1
+      183 ClearMatrixSource__19cLNormal3DWrap_SlotFv                   呼び出し元は通ったが、その分岐に入らなかった
+src/game/clCGameRB.cpp: 1
+     1391 _ZN9clCGameRB9CheckTypeEP11clJobRunner                       呼び出し元なし
+src/game/clCSResultTA.cpp: 1
+      137 mkgp2pc_dt2____dt__20clCSPartsAppearGhostFv                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/clEnemyThinkBox.cpp: 1
+      981 _ZL15ResetSpeedBonusP12AIPairRecord                          呼び出し元は通ったが、その分岐に入らなかった
+src/game/clFlowCup.cpp: 1
+      881 _ZL11FigureLabelP9clFlowCup                                  呼び出し元は通ったが、その分岐に入らなかった
+src/game/clFlowNamcam.cpp: 1
+      399 Confirm__12clFlowNamcamFv                                    呼び出し元は通ったが、その分岐に入らなかった
+src/game/clGameTimeAttack.cpp: 1
+      149 _ZL14SelectTaRecordii                                        呼び出し元は通ったが、その分岐に入らなかった
+src/game/clMenu.cpp: 1
+       36 mkgp2pc_dt2____dt__6clMenuFv                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/clNameDisp.cpp: 1
+      153 Draw__8clNoDispFv                                            呼び出し元は通ったが、その分岐に入らなかった
+src/game/clNormal3D.cpp: 1
+       69 ReleaseAnimResource__10clNormal3DFv                          呼び出し元は通ったが、その分岐に入らなかった
+src/game/clObjCollChecker.cpp: 1
+      259 SphereBox__16clObjCollCheckerFP15CollisionObjectP15CollisionObject 呼び出し元は通ったが、その分岐に入らなかった
+src/game/clResultInterface.cpp: 1
+        0 _ZThn8_N17clResultInterfaceD1Ev                              呼び出し元は通ったが、その分岐に入らなかった
+src/game/clResultType00.cpp: 1
+        0 _ZThn8_N14clResultType00D1Ev                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/clResultType01.cpp: 1
+        0 _ZThn8_N14clResultType01D1Ev                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/clResultType02.cpp: 1
+        0 _ZThn8_N14clResultType02D1Ev                                 呼び出し元は通ったが、その分岐に入らなかった
+src/game/clScreenEffect.cpp: 1
+      191 _ZL16ScreenFlashSetupv                                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/clTimeupDisp.cpp: 1
+      108 Draw__12clTimeupTimeFv                                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/clTitleDisp2.cpp: 1
+      129 clTitleDisp2_Unload                                          呼び出し元は通ったが、その分岐に入らなかった
+src/game/dnBress.cpp: 1
+      444 UpdFire1__9clDNBressFP13BressParticle                        呼び出し元なし
+src/game/flow_course.cpp: 1
+     1105 SetCourse__12clFlowCourseFi                                  呼び出し元なし
+src/game/main.cpp: 1
+       74 DemoFlow_ResetTwoFlags                                       未到達の関数からだけ
+src/game/mapeffect/clKPChara.cpp: 1
+      129 asan.module_ctor                                             呼び出し元は通ったが、その分岐に入らなかった
+src/game/mapeffect/mapeffect.cpp: 1
+     1094 _ZN12_GLOBAL__N_112clReverbCtrl4DrawEv                       呼び出し元は通ったが、その分岐に入らなかった
+src/game/nokonoko/NokoNoko.cpp: 1
+      128 _ZL14DestroyNormalsv                                         呼び出し元は通ったが、その分岐に入らなかった
+src/game/shadow.cpp: 1
+      126 _ZN8clShadow8SetLightEP8HSD_LObj                             呼び出し元なし
+src/game/texconfig.cpp: 1
+       24 _Z18SceneInterfaceUserP16clSceneInterface                    呼び出し元なし
