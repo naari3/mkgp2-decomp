@@ -4056,18 +4056,14 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
  * shields) for the state bits set in the kart's 64-bit flag word. */
 void DrawEffect::DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int active)
 {
-    DrawEffect *effect;
-
     if (active) {
         if (bus->HasFlag(ITEMFX_CHANGE_SMOKE_1) || bus->HasFlag(ITEMFX_CHANGE_SMOKE_2)) {
-            effect = DrawEffect_SpawnDirect(Effect_ChangeSmoke_Update);
-            if (effect != 0) {
-                effect->work.driver = fx->kart;
-            }
+            SpawnAtKart(Effect_ChangeSmoke_Update, fx);
         }
     }
     if (active && bus->HasFlag(ITEMFX_INVINCIBLE) && fx->mutekiCooldown == 0) {
         for (int i = 0; i < 2; i++) {
+            DrawEffect *effect;
             if (i != 0) {
                 effect = DrawEffect_SpawnDirect(Effect_MutekiStarVfxA_Update);
             } else {
@@ -4083,23 +4079,13 @@ void DrawEffect::DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int act
         fx->mutekiCooldown--;
     }
     if (active && bus->HasFlag(ITEMFX_REFRESH)) {
-        effect = DrawEffect_SpawnDirect(Effect_RefreshSpawner_Update);
-        if (effect != 0) {
-            effect->work.driver = fx->kart;
-        }
+        SpawnAtKart(Effect_RefreshSpawner_Update, fx);
     }
     if (bus->HasFlag(ITEMFX_MAGNET) && fx->kyuusyuu == 0) {
-        fx->kyuusyuu = DrawEffect_SpawnDirect(KartFx_Kyuusyuu_Update);
-        if (fx->kyuusyuu != 0) {
-            fx->kyuusyuu->work.driver = fx->kart;
-        }
+        StartAtKart(fx->kyuusyuu, KartFx_Kyuusyuu_Update, fx);
     }
     if (bus->HasFlag(ITEMFX_SHIELD) && fx->shield == 0) {
-        fx->shield = DrawEffect_SpawnDirect(KartFx_Shield_Update);
-        if (fx->shield != 0) {
-            fx->shield->work.driver = fx->kart;
-            fx->shield->work.children[0] = this;
-        }
+        StartFollowing(fx->shield, KartFx_Shield_Update, fx, this);
     }
     if (bus->HasFlag(ITEMFX_HANSYA_SHIELD) && fx->reflectShield == 0) {
         fx->reflectShield = DrawEffect_SpawnDirect(KartFx_Shield_Update);
@@ -4523,10 +4509,7 @@ static inline void Master_SpawnDashLines(KartFxState *fx) {
             fx->sparkAccum += 0.2f * fx->speed;
             while (1.0f <= fx->sparkAccum) {
                 fx->sparkAccum -= 1.0f;
-                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DashLine_Update);
-                if (effect != 0) {
-                    effect->work.driver = fx->kart;
-                }
+                SpawnAtKart(KartFx_DashLine_Update, fx);
             }
         }
     } else {
@@ -4578,10 +4561,7 @@ void KartFx_Master_Update(DrawEffect *self)
         }
         if (enabled && fx->kart->chargeIconPending != 0) {
             fx->kart->chargeIconPending = 0;
-            effect = DrawEffect_SpawnDirect(KartFx_Swing_Update);
-            if (effect != 0) {
-                effect->work.driver = fx->kart;
-            }
+            SpawnAtKart(KartFx_Swing_Update, fx);
         }
         Master_SpawnDashLines(fx);
         self->DispatchBusFlagFx(fx, bus, enabled);
