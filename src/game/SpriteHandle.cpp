@@ -1019,6 +1019,50 @@ inline void SpriteHandle::LoadFirstTexture() {
     }
 }
 
+/* The corner position and colour go into the vertices directly. */
+inline void SpriteHandle::SetupVertexFormat(int tevChanged, int modeChanged, int useColor, int is3D) {
+    if (tevChanged || modeChanged) {
+        GXClearVtxDesc();
+        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+        if (!is3D) {
+            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
+        } else {
+            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+        }
+        if (useColor) {
+            GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+        }
+    }
+}
+
+/* One colour channel for the corner colours, or none. */
+inline void SpriteHandle::SetupChannels(int tevChanged, int useColor) {
+    if (tevChanged) {
+        if (!useColor) {
+            GXSetNumChans(0);
+        } else {
+            GXSetNumChans(1);
+        }
+    }
+}
+
+/* A texture coordinate for each texture in use. */
+inline void SpriteHandle::SetupTexGens(int tevChanged, int useTex2, int useTex) {
+    if (tevChanged) {
+        if (useTex2) {
+            GXSetNumTexGens(2);
+            GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+            GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+        } else if (useTex) {
+            GXSetNumTexGens(1);
+            GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+        } else {
+            GXSetNumTexGens(0);
+        }
+    }
+}
+
 /* Draws the sprite as a textured (or plain colour, RESCTRL_TEV_COLOR) quad with its
  * corner colours, flip and blend mode, setting only the GX state that
  * changed since the last one. */
@@ -1064,25 +1108,8 @@ void SpriteHandle::DrawDefault() {
     GXSetBlendMode((GXBlendMode)blendType, (GXBlendFactor)blendSrc, (GXBlendFactor)blendDst,
                    (GXLogicOp)blendOp);
 
-    if (tevChanged) {
-        if (useTex2) {
-            GXSetNumTexGens(2);
-            GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
-            GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
-        } else if (useTex) {
-            GXSetNumTexGens(1);
-            GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
-        } else {
-            GXSetNumTexGens(0);
-        }
-    }
-    if (tevChanged) {
-        if (!useColor) {
-            GXSetNumChans(0);
-        } else {
-            GXSetNumChans(1);
-        }
-    }
+    SetupTexGens(tevChanged, useTex2, useTex);
+    SetupChannels(tevChanged, useColor);
     if (tevChanged) {
         GXTexCoordID coord;
         GXTexMapID map;
@@ -1129,19 +1156,7 @@ void SpriteHandle::DrawDefault() {
         }
     }
 
-    if (tevChanged || modeChanged) {
-        GXClearVtxDesc();
-        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-        if (!is3D) {
-            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
-        } else {
-            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-        }
-        if (useColor) {
-            GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
-            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
-        }
-    }
+    SetupVertexFormat(tevChanged, modeChanged, useColor, is3D);
     if (useTex) {
         LoadFirstTexture();
         if (tevChanged || modeChanged) {

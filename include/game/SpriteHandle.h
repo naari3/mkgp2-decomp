@@ -91,6 +91,9 @@ struct SpriteHandle {
     void UpdateCull();
 
     void DrawDefault();
+    void SetupTexGens(int tevChanged, int useTex2, int useTex);
+    void SetupChannels(int tevChanged, int useColor);
+    void SetupVertexFormat(int tevChanged, int modeChanged, int useColor, int is3D);
     void LoadFirstTexture();
     void LoadSecondTexture();
 };
