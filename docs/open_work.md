@@ -107,7 +107,7 @@ their own line or above their block); every mark is its own reason.
 | Accesses by byte offset (game) | 0 |
 | Source units named by address | 0 of 463 |
 | Data-only units | 0 (12-29: DrawEffectKartFx owns its pool) |
-| Marked fakematches | 24 comments in 21 files |
+| Marked fakematches | 23 comments in 20 files |
 | Units reordered after compiling / with a declared extab order | 0 / 0 |
 | Code-generation pragmas (restoration.py's count) | 1 |
 | Units still NonMatching | 0 |
@@ -215,8 +215,8 @@ Stay, with a reason:
   writes are a constructor's or reset's 0 / 1 / -1 / 0.0f, and
   RaceSlot_InitSlot's two arguments stored as they come (clGame.cpp);
   no use says what they hold, so none is renamed.
-- 24 fakematch marks: a mark goes only when a natural form matches (USER
-  12-29); all have their reason.
+- 23 fakematch marks: a mark goes only when a natural form matches (USER
+  12-29); all have their reason (docs/notes/fakematch_marks.md, 12-30).
 - byte-offset accesses (54), pragmas (16), types defined again in the SDK
   (28): all in sdk/library code, each with its comment.
 
