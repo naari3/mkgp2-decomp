@@ -204,9 +204,8 @@ Can still go down:
   triforce/amnet_priv.h `lbl_806DC934` (lane 1, outside src/game). Lane 3
   named its three on 12-30 (`kFaceEffectUnusedPoints`, `g_enemyThinkFarDistance`,
   `g_enemyThinkTurnAngle`).
-- initialised data with no C definition, 20 bytes: five 4-byte objects
-  outside every unit's range (`lbl_8036E21C`, `lbl_80378524`, `lbl_803C038C`
-  in .rodata, `lbl_803F9E14`, `lbl_8048E4E4` in .data); not looked into.
+- initialised data with no C definition, 20 bytes: lane 1 (12-30 01:30Z),
+  zero padding taken into the unit before each.
 - prototypes / extern data without a reason comment, none in lane 3's range:
   ClSound.cpp 13 + 2 types (lane 1), clCSResultGP.cpp 2, clFlowTitle.cpp 1
   (lane 2), clNormal3D.cpp 1, sysdolphin cobj.c 3, tobj.c 1, lobj.c 1 (lane 1).
@@ -217,6 +216,11 @@ Stay, with a reason:
 - the one vtable whose class has no original name: clCounterInterface's
   base list at 0x804EE898 is a local of clNameDisp.cpp (see its comment).
 - unk/field_ members (11 by the table, 14 by `left`): each has its comment.
+  With the `unusedNN` ones (12-30, all of src/ and include/ outside
+  sysdolphin): 76 such members are written by code and none is read. The
+  writes are a constructor's or reset's 0 / 1 / -1 / 0.0f, and
+  RaceSlot_InitSlot's two arguments stored as they come (clGame.cpp);
+  no use says what they hold, so none is renamed.
 - 24 fakematch marks: a mark goes only when a natural form matches (USER
   12-29); all have their reason.
 - byte-offset accesses (54), pragmas (16), types defined again in the SDK
