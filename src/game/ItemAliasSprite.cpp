@@ -189,13 +189,14 @@ ItemAliasSprite::~ItemAliasSprite() {
 }
 
 /* Sets the item shown: ids past ITEM_COUNT up to 0x136 use their own
- * sprites, other ids out of range show item 0. */
+ * sprites, other ids out of range show item 0. No item has the ids 0x130
+ * (ITEM_ID_END) to 0x136, but the table has a sprite for them too. */
 void ItemAliasSprite::SetItem(int item) {
     this->item = item;
-    if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < ITEM_ID_END))) {
+    if (!((item > 0 && item < ITEM_COUNT) || (item > ITEM_COUNT && item < 0x137))) {
         this->item = 0;
     }
-    if (item > ITEM_COUNT && item < ITEM_ID_END) {
+    if (item > ITEM_COUNT && item < 0x137) {
         resource = sAliasSpriteIds[item - ITEM_COUNT];
         alias = 0;
     } else {
