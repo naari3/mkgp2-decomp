@@ -1446,7 +1446,7 @@ public:
         timer = 0;
         duration = arg;
         on = 0;
-        coinsNeeded = CreditMgr_GetCoinsNeeded(0);
+        coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME);
         if (lang == REGION_JPN) {
             sprite = new Sprite(SPR_JP_AT_ANIM_C27_TITLE);
         } else {
@@ -2129,8 +2129,8 @@ void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, floa
     float proj[4][4];
     float view[3][4];
 
-    GXSetZMode(0, GX_ALWAYS, 1);
-    GXSetZCompLoc(0);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
+    GXSetZCompLoc(GX_FALSE);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     GXSetScissor(0, 0, 640, 480);
@@ -2147,7 +2147,7 @@ void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, floa
     GXSetNumChans(1);
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
-    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXColor color = {0, 0, 0, 0};
     color.r = r;
     color.g = g;
@@ -2201,13 +2201,13 @@ static inline void Logo_SetTev() {
     GXSetNumChans(1);
     GXSetTevOp(GX_TEVSTAGE0, GX_DECAL);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
-    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
 }
 
 /* No depth test, alpha blending, the whole screen. */
 static inline void Logo_SetViewport() {
-    GXSetZMode(0, GX_ALWAYS, 1);
-    GXSetZCompLoc(0);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
+    GXSetZCompLoc(GX_FALSE);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f);
     GXSetScissor(0, 0, 640, 480);
@@ -3478,16 +3478,16 @@ void clCSPartsSales2::Draw() {
                 }
                 if (drivers[i] != 0 && active[i]) {
                     effects[i]->FlushRenderIfReady();
-                    drivers[i]->RenderTimed(2, 1);
+                    drivers[i]->RenderTimed(KART_RENDER_TIRES, 1);
                     effects[i]->FlushPendingRender();
                     effects[i]->DispatchEffectRenderByState();
-                    drivers[i]->RenderTimed(3, 1);
+                    drivers[i]->RenderTimed(KART_RENDER_DRIVER, 1);
                     effects[i]->EndRenderOverride();
                     if (wave == 1) {
                         HSD_TObjSetReflectionOffset(uv[i].u, uv[i].v);
                     }
                     effects[i]->DispatchEffectRenderByState();
-                    drivers[i]->RenderTimed(4, 1);
+                    drivers[i]->RenderTimed(KART_RENDER_KART, 1);
                     effects[i]->EndRenderOverride();
                     if (wave == 1) {
                         HSD_TObjClearReflectionOffset();
@@ -3936,7 +3936,7 @@ clCSSceneAttract::clCSSceneAttract() {
     firstLoop = 1;
     bannerT = 0.0f;
     bannerPhase = 0;
-    coinsNeeded = CreditMgr_GetCoinsNeeded(0);
+    coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME);
     creditChanged = 0;
     unused38 = 0;
     if (g_backupData.options.region == REGION_ENG) {
@@ -3970,8 +3970,8 @@ clCSSceneAttract::clCSSceneAttract() {
     SetLocalPcbRole(PCBROLE_NONE);
     g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
-    g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
-    CreditMgr_SetActiveSlot(0);
+    g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME) <= 0;
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
     g_attractScene = this;
     clSound::setAttractMode(1);
     FlowCoinDisplay_Show(0);
@@ -3992,7 +3992,7 @@ clCSSceneAttract::~clCSSceneAttract() {
     ReleaseResource(RES_CARD_ERROR_NO_NEW_CARD);
     ReleasePart(scene);
     FlowCoinDisplay_Show(0);
-    CreditMgr_SetActiveSlot(0);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
     g_attractScene = 0;
     clSound::setAttractMode(0);
     Frame_SetClearColor(0, 0, 0, 0xFF);
@@ -4015,7 +4015,7 @@ void clCSPartsTitle::Update() {
     }
     AdvanceSprite(sprite);
     int prev = coinsNeeded;
-    coinsNeeded = CreditMgr_GetCoinsNeeded(0);
+    coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME);
     if (coinsNeeded != prev) {
         timer = 0;
     }
@@ -4050,7 +4050,7 @@ static inline void StartRound(int &loopCount) {
  * NamCam pages, the play demos in turn and the promotion movie. */
 void clCSSceneAttract::Update() {
     int prev = coinsNeeded;
-    coinsNeeded = CreditMgr_GetCoinsNeeded(0);
+    coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME);
     if (coinsNeeded != prev) {
         creditChanged = 1;
         const AttractStep *e = g_attractStatusEntries;
@@ -4487,7 +4487,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, int variant)
     firstLoop = 1;
     bannerT = 0.0f;
     bannerPhase = 0;
-    coinsNeeded = CreditMgr_GetCoinsNeeded(0);
+    coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME);
     creditChanged = 0;
     unused38 = 0;
     course = 0;
@@ -4501,8 +4501,8 @@ clCSSceneAttract::clCSSceneAttract(int mode, int variant)
     SetLocalPcbRole(PCBROLE_NONE);
     g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
-    g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
-    CreditMgr_SetActiveSlot(0);
+    g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_GAME) <= 0;
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
     clSound::setAttractMode(1);
     switch (mode) {
     case ATTRACTPAGE_SALES:

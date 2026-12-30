@@ -53,7 +53,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     unsigned char IsCreditReady() const;
     clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
         this->SetTimer(1200);
-        coinsNeeded = CreditMgr_GetCoinsNeeded(1);
+        coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_NEXT_RACE);
         changed = 0;
         int coins = CreditMgr_GetCoinsPerCredit(1);
         if (coins > 1 && coins != coinsNeeded) changed = 1;
@@ -79,7 +79,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
      * in moves the cursor to yes once. */
     virtual bool IsReady() {
     int oldNeeded = coinsNeeded;
-    coinsNeeded = CreditMgr_GetCoinsNeeded(1);
+    coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_NEXT_RACE);
     if (oldNeeded != coinsNeeded) {
         changed = 1;
         SetTimer(1200);
@@ -125,7 +125,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     }
 finish:
     if (GetCursor() == 0) {
-        if (coinsNeeded <= 0 && CreditMgr_TryConfirmPlay(1)) {
+        if (coinsNeeded <= 0 && CreditMgr_TryConfirmPlay(CREDIT_SLOT_NEXT_RACE)) {
             g_continueChosen = 1;
             clRankLog *t = teSingleton<clRankLog>::GetInstance();
             if (t) {

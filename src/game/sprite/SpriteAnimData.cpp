@@ -9,6 +9,7 @@
 #include "game/types/SpriteAnimData.h"
 #include "game/SpriteHandle.h"
 #include "game/types/ResCtrl.h"
+#include <dolphin/gx/GXEnum.h>
 #include "game/types/SprMgr.h"
 #include "game/KeepWithin.h"
 
@@ -146,15 +147,15 @@ void SprSlot_ClearAll(void) {
 static void SetSlotBlend(int id) {
     for (int i = 0; i < 24; i++) {
         if (id == g_sprSlotSpecialIds[i]) {
-            g_sprSlotState.rc.blendMode = 1;
-            g_sprSlotState.rc.blendSrc = 4;
-            g_sprSlotState.rc.blendDst = 1;
+            g_sprSlotState.rc.blendMode = GX_BM_BLEND;
+            g_sprSlotState.rc.blendSrc = GX_BL_SRCALPHA;
+            g_sprSlotState.rc.blendDst = GX_BL_ONE;
             return;
         }
     }
-    g_sprSlotState.rc.blendMode = 1;
-    g_sprSlotState.rc.blendSrc = 4;
-    g_sprSlotState.rc.blendDst = 5;
+    g_sprSlotState.rc.blendMode = GX_BM_BLEND;
+    g_sprSlotState.rc.blendSrc = GX_BL_SRCALPHA;
+    g_sprSlotState.rc.blendDst = GX_BL_INVSRCALPHA;
 }
 
 /* addR, addG, addB: any above 0 makes the slot additive (RESCTRL_TEV_ADD);
