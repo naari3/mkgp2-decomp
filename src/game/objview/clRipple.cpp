@@ -166,8 +166,8 @@ static void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
     }
 }
 
-/* Side side's vertices, blend of the way from the first shape's to the
- * second's. */
+/* Sets the vertices of `side` `blend` of the way from the first shape's to
+ * the second's. */
 inline void MorphNode::Blend(int side, float blend) {
     for (int i = 0; i < count; i++) {
         Vec *dst = &output[side][i];
@@ -177,7 +177,8 @@ inline void MorphNode::Blend(int side, float blend) {
 
 /* Each side's blend and alpha from its angle: below 90 and from 270
  * degrees the shape follows the sine and fades in twice as fast; from 90
- * to 270 it stays within a fifth of the second shape while it fades out. */
+ * to 270 it stays within a fifth of the second shape while it fades out,
+ * gone from 210 until it fades in again from 270. */
 inline void MorphNode::Sides(float angles[2]) {
     for (int side = 0; side < 2; side++) {
         float alpha;
