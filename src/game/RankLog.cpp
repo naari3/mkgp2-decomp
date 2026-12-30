@@ -104,6 +104,12 @@ extern int g_longestLeadStandstill;
 
 PlayerData g_playerDataAtRaceStart;
 
+/* DetermineTitle's mode. */
+enum TitlePass {
+    TITLEPASS_AFTER_RACE = 0, /* the checks of g_gameMode */
+    TITLEPASS_NAME_ONLY = 1,  /* only the name id (GetTitleResult's first call) */
+    TITLEPASS_OTHER = 2       /* any other value: g_otherModeTitleChecks; nothing passes one */
+};
 void DetermineTitle(unsigned char mode); /* defined below */
 extern const char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
@@ -596,7 +602,7 @@ int DateTitle_GetHourSlot(void)
 #include "src/game/RankLog_titlecheck.inc"
 
 /* Picks the title to give after a play: none where cards are off; the name
- * only for mode 1; else runs the title checks of the mode (GP, bonus cup,
+ * only for TITLEPASS_NAME_ONLY; else runs the title checks of the mode (GP, bonus cup,
  * time attack, versus, or the one for other modes) after the mode's extra
  * check, and keeps the first title found that differs from the card's. */
 void DetermineTitle(unsigned char mode) {
@@ -611,10 +617,10 @@ void DetermineTitle(unsigned char mode) {
         return;
     }
     g_nameId = CurrentPlayerNameId(g_characterId);
-    if (mode == 1) {
+    if (mode == TITLEPASS_NAME_ONLY) {
         return;
     }
-    if (mode != 0) {
+    if (mode != TITLEPASS_AFTER_RACE) {
         checks = g_otherModeTitleChecks;
         count = 1;
     } else {
@@ -673,7 +679,7 @@ clRankLog *TitleTracker_GetOrCreateSingleton(void) {
 /* The title this play earned (decided on the first call): false when none. */
 bool clRankLog::GetTitleResult(int *title, int *param, int *name) {
     if (g_titleResultDetermined == 0) {
-        DetermineTitle(1);
+        DetermineTitle(TITLEPASS_NAME_ONLY);
         g_titleResultDetermined = 1;
     }
     if (g_stagingTitleId > 0) {
@@ -809,12 +815,12 @@ void clRankLog::FinalizeRaceWithRankSnapshot() {
         g_scoreThreshold = RaceResult_GetRankEntry(1)->time;
     }
     DebugPrintf("BeforeRank : %d, Rank : %d\n", g_prevRaceResult, g_raceResult);
-    DetermineTitle(0);
+    DetermineTitle(TITLEPASS_AFTER_RACE);
 }
 
 void clRankLog::FinalizeRacePlayCountThenTitle() {
     UpdatePlayCount();
-    DetermineTitle(0);
+    DetermineTitle(TITLEPASS_AFTER_RACE);
 }
 
 /* A versus race ended (clGameBattle): `result` is the finishing position, 0
@@ -836,7 +842,7 @@ void clRankLog::HandleRaceResult(int result, int running) {
         g_consecutiveWins = 0;
     }
     g_scoreThreshold = RaceResult_GetRankEntry(1)->time;
-    DetermineTitle(0);
+    DetermineTitle(TITLEPASS_AFTER_RACE);
 }
 
 void clRankLog::NokoNokoHook(int value, int text) {}
