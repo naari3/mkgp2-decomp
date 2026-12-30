@@ -117,7 +117,7 @@ struct KartDriver {
     /* 0x21C */ unsigned char pad_21C[0x10];
     /* 0x22C */ int a22C;  /* the constructor's fifth argument: every caller passes 0, nothing reads it */
     /* 0x230 */ unsigned char unk230;  /* 1 at Init; nothing else reads it */
-    /* 0x234 */ int animParam;  /* SetAnimState */
+    /* 0x234 */ struct ItemClassRow *animItem;  /* the item the animation uses; never read */
     /* 0x238 */ int effectsEnabled;  /* kart effects (sparks, dust, horn) are drawn while set; the challenge modes set it after creating the kart */
     /* 0x23C */ int rank;  /* race position, 0 = first */
     /* 0x240 */ int lap;
@@ -261,7 +261,7 @@ struct KartDriver {
     ItemEffectBus *GetItemBus() const { return itemBus; }
     void GetJointMatrixTransposed(int idx, float out[4][4]);
     float (*GetJointByIdx(int idx))[4]; /* a KARTJOINT_* joint's matrix, 0 when the kart has none */
-    void SetAnimState(int state, int param, unsigned char loop, float speed, float blendIn, float blendOut, float weight);
+    void SetAnimState(int state, struct ItemClassRow *item, unsigned char loop, float speed, float blendIn, float blendOut, float weight);
     int SetWheelTranslateY(int index, float y);
     int ReactSideHit(int anim, const float &speed, const float &blendIn, const float &blendOut, const float &weight);
     float (*GetKartRootMtx())[4];
