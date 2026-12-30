@@ -105,13 +105,13 @@ int CreditMgr_GetPlayState(int slot) {
             game = 1;
         }
         unsigned int canStart = AmCoin_CanStart(0, game);
-        if (canStart == 0) {
+        if (canStart == AMCOIN_START_EMPTY) {
             state = PLAYSTATE_NO_COIN;
         }
-        if (canStart == 1) {
+        if (canStart == AMCOIN_START_PARTIAL) {
             state = PLAYSTATE_PARTIAL;
         }
-        if (canStart == 2) {
+        if (canStart == AMCOIN_START_OK) {
             state = PLAYSTATE_CAN_START;
         }
     } else {

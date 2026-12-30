@@ -7,6 +7,13 @@ struct CoinConfig;
 struct CoinSlot;
 struct CoinStats;
 
+/* AmCoin_CanStart's result. */
+enum {
+    AMCOIN_START_EMPTY = 0,   /* no credit, no coin (or the slot is out of range) */
+    AMCOIN_START_PARTIAL = 1, /* some, not enough for the game */
+    AMCOIN_START_OK = 2       /* enough, or free play */
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif
