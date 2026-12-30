@@ -309,6 +309,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         }
         break;
     case PAGE_ITEM:
+        /* never runs: page is PAGE_BASIC here (the same slip as in Update,
+         * selItem starts at 0) */
         i = 0;
         blink2 = 0.0f;
         selItem = i;
@@ -499,7 +501,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
     int idx;
     int j;
     int i;
-    int page = selItem / 12;
+    int cursorRow = selItem / 12;
     unsigned char special;
     for (i = 0; i < 5; i++) {
         float cy = y + (34.0f * i + 155.0f);
@@ -509,7 +511,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
             Draw2D_SpriteAlpha(layer, cx, cy, alpha, RES_CARD_SHADOW);
             int id = PlayerData_GetUnlockedItemIdByIndex_U8(idx);
             special = Item_IsSpecial(id);
-            if (i == page) {
+            if (i == cursorRow) {
                 if (selItem != idx) {
                     if (player->unlockFlags[idx]) {
                         Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha,
@@ -542,7 +544,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
                 if (lastItem == PlayerData_GetUnlockedItemIdByIndex_U8(idx)) {
                     float rx = 46.0f * j + 65.0f;
                     float ry = 34.0f * i + 155.0f;
-                    if (i == page) {
+                    if (i == cursorRow) {
                         Draw2D_SpriteScaledRGBA(layer, x + rx, y + ry, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, alpha,
                                                 RES_CARD_NEW_RED, 0);
                     } else {
