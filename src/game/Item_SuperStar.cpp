@@ -112,7 +112,7 @@ enum SuperStarStep {
 /* The super star (ITEM_SUPER_STAR): a microphone held in the hand with a
  * spark spray around it (Item_Tick_SuperStar). Used (ITEM_LAUNCH_RELEASE), it
  * stays at the spot by the kart where it was let go, spins two turns, then
- * rises, dropping a spark (Effect_KartOrbitSpark_Update) every 5 frames and
+ * rises, dropping a spark (Effect_KartSparkle_Update) every 5 frames and
  * easing to g_superStarOrbitScale. The fade test of the rise compares
  * g_superStarFadeHeight with phase, which the spin left at 0.
  * ITEM_LAUNCH_DISCARD removes it at once. */
@@ -142,7 +142,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
         break;
     }
     if (work->timers[0] == 0) {
-        DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartSparkle_Update);
         if (spark) {
             Vec3_Copy(&spark->pos, &self->position);
             spark->work.driver = work->driver;

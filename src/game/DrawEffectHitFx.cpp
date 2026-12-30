@@ -1,5 +1,5 @@
-/* DrawEffect callbacks: sparks, star bursts, glow trails, spark sprays, the
- * sparks circling a kart, smoke pieces and hit splashes. */
+/* DrawEffect callbacks: sparkles and star bursts, glow trails, spark
+ * sprays, smoke pieces and hit splashes. */
 #include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTimer.h"
@@ -28,8 +28,10 @@ void Effect_SparkPlain_Update(DrawEffect *self);
 void Effect_StarBurst_Update(DrawEffect *self);
 
 /* A trail of sixteen glows that follow one another: by variant
- * (GlowTrailVariant) FXMODEL_MARUBOKE_G, FXMODEL_TIP_AURA_W, FXMODEL_SPARK_MARIO or
- * FXMODEL_SPARK_LUIGI. */
+ * (GlowTrailVariant) FXMODEL_MARUBOKE_G, FXMODEL_TIP_AURA_W,
+ * FXMODEL_SPARK_MARIO or FXMODEL_SPARK_LUIGI.
+ * Original bug: a glow farther than its limit is meant to be pulled back to
+ * it, but the offset is scaled by 1 / limit, not limit / magnitude. */
 void Effect_GlowTrail_Update(DrawEffect *self) {
     int i;
     int shift;
@@ -322,8 +324,9 @@ void Effect_SparkPlain_Update(DrawEffect *self) {
 }
 
 /* One sparkle (FXMODEL_KIRA2) near a kart, keeping its offset from the
- * kart and twinkling out. */
-void Effect_KartOrbitSpark_Update(DrawEffect *self) {
+ * kart (or, without one, staying where it is) while it sinks, twinkles and
+ * shrinks away. */
+void Effect_KartSparkle_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KIRA2);
@@ -528,6 +531,7 @@ static inline void HitSplash_Setup(DrawEffect *self) {
     }
     if (self->work.item) {
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.item->position);
+        /* A random offset whose result is not kept. */
         Rand_RangeFloat(-5.0f, 5.0f);
         Rand_RangeFloat(-5.0f, 5.0f);
         Rand_RangeFloat(-5.0f, 5.0f);
@@ -559,7 +563,8 @@ static inline void EaseStretch(DrawEffect *self) {
 }
 
 /* One splash piece of a hit (HitSplashVariant; three times the size with
- * work.hitSplash.big), spinning, thrown out along vel and moving with the kart it belongs to. */
+ * work.hitSplash.big), spinning, thrown out along vel and moving with the
+ * kart it belongs to. */
 void Effect_HitSplash_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

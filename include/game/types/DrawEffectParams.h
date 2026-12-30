@@ -14,7 +14,7 @@ struct DrawEffectParams_hitFlash {
 struct DrawEffectParams_scaled {
     float base;  /* scale = base * grow */
     float grow;
-};  /* Effect_Fog_Update, Effect_KartSmokeRing_Update, Effect_MudOrWaterTier_Update and 7 more */
+};  /* Effect_Fog_Update, Effect_ItemDust_Update, Effect_MudOrWaterDrop_Update and 7 more */
 struct DrawEffectParams_scaledFade {
     float base;        /* scale = base * grow */
     float grow;
@@ -59,7 +59,7 @@ struct DrawEffectParams_twinkle {
     float size;   /* shrinks; the effect ends below zero */
     float phase;  /* angle of the scale's wobble */
     float yOffset; /* added to pos.y by DrawEffect::SparkSpray_PlaceChildren; drops 0.1 a frame (plain spark) */
-};  /* Effect_KartOrbitSpark_Update, Effect_SparkPlain_Update, DrawEffect::SparkSpray_PlaceChildren */
+};  /* Effect_KartSparkle_Update, Effect_SparkPlain_Update, DrawEffect::SparkSpray_PlaceChildren */
 struct DrawEffectParams_piece {
     float grow;   /* scale factor, grows to 1 */
     float size;

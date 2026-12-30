@@ -5611,3 +5611,7 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `Item_GreenShell_Held` -> `_HeldThrown`, `Item_NebanebaOil_HitResolve` and `Item_DokuKinoko_HitResolve` ->
   `_FallAndFade`, `Item_Taru_OnGroundDrift` and `Item_Egg_OnGroundDrift` -> `_RollAndFade`. Members:
   `GreenShellWork::eff` -> `trail`, `BananaWork::landed` is the same byte as `rebound` and is gone.
+- 2026-12-30 (fable thread), effect callbacks re-read: `Effect_KartOrbitSpark_Update` -> `Effect_KartSparkle_Update` (it does
+  not circle), `Effect_KartSmokeRing_Update` -> `Effect_ItemDust_Update`, `Effect_MudOrWaterTier_Update` ->
+  `Effect_MudOrWaterDrop_Update`. Data: `g_dustBurstCurves` -> `g_surpriseBallCurves`, `g_driftExplosionJointNames` ->
+  `g_explosionDropJointNames`.

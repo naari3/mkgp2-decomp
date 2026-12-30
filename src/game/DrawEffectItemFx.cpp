@@ -42,30 +42,30 @@ extern void Effect_ExplosionDrops_Update(DrawEffect *self);
 
 extern void Effect_TipFire_Update(DrawEffect *self);
 
-static float stageFraction(float start, float end, float age) {
+static float Stage_Fraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
 }
 
-static float stageValue(float start, float end, float fraction) {
+static float Stage_Value(float start, float end, float fraction) {
     return Lerp(start, end, fraction);
 }
 
-static void interpolate(DrawEffect **child, GrowFadeCurve *curve, int stage, float age) {
+static void GrowFade_ApplyStage(DrawEffect **child, GrowFadeCurve *curve, int stage, float age) {
     if (curve->time[stage] <= age && age < curve->time[stage + 1]) {
-        float t = stageFraction(curve->time[stage], curve->time[stage + 1], age);
-        (*child)->scale = stageValue(curve->scale[stage], curve->scale[stage + 1], t);
-        (*child)->slot.alpha = stageValue(curve->alpha[stage], curve->alpha[stage + 1], t);
+        float t = Stage_Fraction(curve->time[stage], curve->time[stage + 1], age);
+        (*child)->scale = Stage_Value(curve->scale[stage], curve->scale[stage + 1], t);
+        (*child)->slot.alpha = Stage_Value(curve->alpha[stage], curve->alpha[stage + 1], t);
     }
 }
 
 /* Moves child i to the effect and sets its scale and alpha from the two
  * stages of its timing row, or hides it outside them. */
-static void updateChild(GrowFadeCurve *curve, DrawEffectWork *group, DrawEffect *effect, int i) {
+static void UpdateCurveChild(GrowFadeCurve *curve, DrawEffectWork *group, DrawEffect *effect, int i) {
     if (group->children[i]) {
         Vec3_Copy(&group->children[i]->pos, &effect->pos);
         if (curve->time[0] <= group->clock.time && group->clock.time < curve->time[2]) {
             for (int stage = 0; stage < 2; ++stage) {
-                interpolate(&group->children[i], curve, stage, group->clock.time);
+                GrowFade_ApplyStage(&group->children[i], curve, stage, group->clock.time);
             }
         } else {
             group->children[i]->scale = 0.0f;
@@ -103,15 +103,15 @@ void Effect_OnchiSoundWave_Update(DrawEffect *self) {
 /* Called by the Onchi Speaker (ItemObject_OnchiSpeaker.cpp) each frame for
  * its Effect_OnchiSoundWave_Update effect: places it between the item and
  * the camera, scales it and fades it in. */
-void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha) {
+void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float size, float alpha) {
     Vec pos;
 
     if (this != 0) {
         Vec delta;
         Vec3_Subtract_DestFirst(&delta, &origin, &g_drawEffectCamera.eye);
-        Vec3_SetLength(&delta, &delta, 2.0f, speed);
+        Vec3_SetLength(&delta, &delta, 2.0f, size);
         Vec3_Add_DestFirst(&this->pos, &origin, &delta);
-        scale = 1.5f * speed;
+        scale = 1.5f * size;
         Float_StepUp(&work.fade.level, 0.02f, 1.0f);
         slot.alpha = alpha * work.fade.level;
         slot.SetPositionFromVec(this->pos);
@@ -120,12 +120,12 @@ void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha)
     }
 }
 
-/* A music note (one of FXMODEL_KLAXON_NOTE1..3) thrown in the kart's local
- * frame toward joint 0xF, with +-15 degree jitter. It grows and fades over 20
+/* A music note (one of FXMODEL_KLAXON_NOTE1..3) thrown toward the
+ * head of the kart's driver (KARTJOINT_HEAD), with +-15 degree jitter. It grows and fades over 20
  * frames. */
 void Effect_KlaxonNote_Update(DrawEffect *self) {
-    float inv[4][4];
-    float invView[4][4];
+    float posToKart[4][4];
+    float headToKart[4][4];
     float root[4][4];
     Vec joint;
     Vec pos;
@@ -139,11 +139,11 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
         break;
     case DRAWEFFECT_STATE_SETUP:
         self->BindNote();
-        self->work.driver->GetRootMatrix44(inv, inv);
-        Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
+        self->work.driver->GetRootMatrix44(posToKart, posToKart);
+        Mtx44_TransformVec3(&self->work.offset, posToKart, self->pos);
         self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);
-        self->work.driver->GetRootMatrix44(invView, invView);
-        Mtx44_TransformVec3(&joint, invView, joint);
+        self->work.driver->GetRootMatrix44(headToKart, headToKart);
+        Mtx44_TransformVec3(&joint, headToKart, joint);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->work.offset);
         pitch =
             Angle_Wrap(Vec3_ToPitch(&self->vel) + DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)));
@@ -393,7 +393,7 @@ void DrawEffect::DengekiStickGlow_FollowItem(float (*mtx)[4], float alpha) {
 }
 
 /* The explosion's smoke cloud (Item_Explosion.cpp): twelve smoke puffs in
- * four phases kept at the effect's position; when it is finished it hands
+ * four rhythms kept at the effect's position; when it is finished it hands
  * them its driver, target and velocity and lets them go. */
 void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
@@ -445,7 +445,7 @@ static inline void FadeNearCamera(DrawEffect *self) {
     self->slot.alpha = self->work.orb.alpha * alpha;
 }
 
-/* The smoke stops and is drawn into the item. */
+/* The puff stops, to be drawn into the kart. */
 static inline void StartAbsorb(DrawEffect *self) {
     Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
     self->work.orbAbsorb.t = 0.0f;
@@ -481,10 +481,11 @@ static inline void ItemSmoke4Phase_Setup(DrawEffect *self) {
 
 /* Item smoke puff (FXMODEL_SMOKE_NORMAL_W) with a colour per item type
  * (self->variant: ITEM_KINOKO_NO_KONA_HIT, ITEM_ENRAKU_HIT or
- * ITEM_ONARA_HIT). Phase 1 pulses outward, 2 scatters and fades,
- * 3 is pulled into the kart's teresa joint (KARTJOINT_TERESA) and 4 homes
- * onto the tracked item at self->target. self->finished picks the next phase.
- * With self->flags[1] set, it also fades by distance from the camera. */
+ * ITEM_ONARA_HIT). It swells and fades over and over around the cloud's
+ * middle until self->finished (ItemSmokeEnd) frees it, has it drawn into the
+ * kart (KARTJOINT_TERESA) or lets it go with the item work.item. It could also
+ * scatter (DRAWEFFECT_STATE_OUT), but nothing asks for that. With
+ * itemSmoke.fadeNear it is clear close to the camera. */
 void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -842,7 +843,7 @@ void Effect_BazookaBlast_Update(DrawEffect *self) {
     group->driver->GetRootMatrix44(matrix);
     Mtx44_TransformVec3(&self->pos, matrix, group->offset);
     for (int i = 0; i < 3; ++i) {
-        updateChild(&kBazookaBlastCurves[i], group, self, i);
+        UpdateCurveChild(&kBazookaBlastCurves[i], group, self, i);
     }
 }
 
@@ -897,8 +898,8 @@ static inline void ExplosionCompound_Setup(DrawEffect *self) {
     }
 }
 
-/* An explosion: spawns the two fireballs, the scorch, the shock ring and
- * the sparks; when the owner ends it, throws six pieces outwards. */
+/* An explosion: spawns the two fireballs, the ring, the drops and, if it is
+ * a big one, ten sparks; when the owner ends it, throws six pieces outwards. */
 void Effect_ExplosionCompound_Update(DrawEffect *self) {
     DrawEffect *child;
     switch (self->state) {
@@ -971,7 +972,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *self) {
     self->PlaceSlotUnturned();
 }
 
-/* Ground scorch of an explosion (FXMODEL_EXP_RING): grows on the ground and
+/* The ring of an explosion (FXMODEL_EXP_RING): grows on the ground and
  * fades. */
 void Effect_ExplosionRing_Update(DrawEffect *self) {
     float matrix[4][4];
@@ -1002,8 +1003,8 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
-/* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
-const char *g_driftExplosionJointNames[15] = {
+/* The joints of Effect_ExplosionDrops_Update's model, in order (dr: drop). */
+const char *g_explosionDropJointNames[15] = {
     "ef_explosion_dr1_joint",
     "ef_explosion_dr2_joint",
     "ef_explosion_dr3_joint",
@@ -1021,8 +1022,8 @@ const char *g_driftExplosionJointNames[15] = {
     "ef_explosion_dr15_joint"
 };
 
-/* Ground shock ring of an explosion (FXMODEL_EXP_DROP); it
- * steps through a chain of 15 joints while it grows, then fades. */
+/* The drops of an explosion on the ground (FXMODEL_EXP_DROP): steps through
+ * its 15 joints in 30 frames, then fades. */
 void Effect_ExplosionDrops_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -1058,7 +1059,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
         self->work.jointChain.shown = 14;
     }
     if (oldJoint != self->work.jointChain.shown) {
-        self->slot.ResolveJoint(g_driftExplosionJointNames[self->work.jointChain.shown]);
+        self->slot.ResolveJoint(g_explosionDropJointNames[self->work.jointChain.shown]);
     }
     self->TickTimers();
 }

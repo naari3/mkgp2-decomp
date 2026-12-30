@@ -239,12 +239,12 @@ struct DrawEffect {
     void StandByKart(Vec &kart);
     void ReleaseSprayChildren(DrawEffectWork *group);
     void ResetShadow();
-    void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const GrowFadeCurve *curve, const Vec *globalPosition);
+    void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const GrowFadeCurve *curve, const Vec *eye);
     void PlaceAtNozzle(ItemObject *self);
     void GlowTrail_SetVariantAndColor(unsigned char variant, float x, float y, float z);
     void GlowTrail_FollowItem(Vec position, float scale, float intensity);
     void SparkSpray_PlaceChildren(Vec position, float scale, float alpha);
-    void OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha);
+    void OnchiSoundWave_FollowItem(Vec origin, float size, float alpha);
     void RainOrSnow_FollowItem(Vec position, float scale, float alpha);
     void ThunderUp_FollowItem(Vec pos, float scale, float alpha);
     void TipSparkPair_FollowItem(Vec position, float scale, float alpha);
