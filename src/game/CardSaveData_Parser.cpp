@@ -534,8 +534,8 @@ static const char *const kBattleTagFields[12] = {
 static const char *const kItemPackFields[2] = { "ITEMPACK-1", "ITEMPACK-2" };
 static const signed char kAppCode[3] = { 'M', 'K', 'A' };
 
-extern "C" u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish);
-extern "C" int Card_VerifyChecksum(void *unused, u8 *raw);
+u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish);
+int Card_VerifyChecksum(void *unused, u8 *raw);
 
 /* Resets the in-memory card record to a fresh card. */
 void LegacyCardData::InitDefaults(unsigned char applyVolume) {

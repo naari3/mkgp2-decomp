@@ -7,7 +7,6 @@ unsigned char IsValidResourceId(int id);
 int ResourceTable_GetSlotIndex(int id);
 int ResourceTable_GetGroupKey(int id);
 int ResourceTable_GetChainNextId(int id);
-extern "C" {
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
 
@@ -16,7 +15,5 @@ void ResourceTable_GetSizeXY(int id, float *outX, float *outY);
 const char *ResourceTable_GetName(int id);
 void ResourceTable_GetOffsetXY(int id, float *outX, float *outY);
 void ResourceTable_GetScaleXY(int id, float *outX, float *outY);
-
-}
 
 #endif /* GAME_RESOURCETABLE_H */

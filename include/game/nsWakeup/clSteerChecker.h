@@ -15,7 +15,7 @@ CardTextLine g_steerCheckerLines[5][2] = {
     { { 208.0f, 332.0f, "JVS I/O ERROR", 1, 255, 255, 255, 255 },
       { 208.0f, 332.0f, "JVS I/O ERROR", 1, 255, 255, 255, 255 } }
 };
-extern "C" void StrPcb_DrawErrorScreen(void) {
+void StrPcb_DrawErrorScreen(void) {
     DrawSteerLine(2);
     StrPcb *pcb = StrPcb_GetInstance();
     if (!pcb->GetCommErrorFlag()) {
@@ -108,5 +108,5 @@ inline void nsWakeup::clSteerChecker::Draw() {
         rc.DrawOnce(7);
     }
 }
-extern "C" inline clInterface *clSteerChecker_New() { return new clSteerChecker; }
+inline clInterface *clSteerChecker_New() { return new clSteerChecker; }
 #endif

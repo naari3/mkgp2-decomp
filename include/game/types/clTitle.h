@@ -23,7 +23,7 @@ struct clTitle : clJobRunner {
     clTitle() : counter(0) {}
 };
 
-extern "C" clJobRunner *GameMode_Title_Ctor(void)
+clJobRunner *GameMode_Title_Ctor(void)
 {
     return new clTitle;
 }

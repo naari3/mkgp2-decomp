@@ -35,23 +35,19 @@
 #include "game/types/FlowEntry.h"
 #include "game/types/clMenu.h"
 
-extern "C" {
 extern const char g_emptyLabel[4];
-}
 
 /* .rodata 0x802E89A0..0x802E8F38: the shared speed curve table, the build
  * stamp, the label the constructor prints, then the string literals of the
  * functions. The label is a named object: the constructor loads it by its
  * own address, not through the section base the literals use, and it lies
  * ahead of the literals of functions generated before the constructor. */
-extern "C" {
 extern const char *const g_buildStampLabel;
 const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";
-extern "C" const char g_emptyLabel[] = "";
+extern const char g_emptyLabel[] = "";
 static const char s_applicationLabel[] = "application\n";
 
 void StrPcb_DrawErrorScreen(void); /* no header declares it */
-}
 
 extern "C" { FlowDispatcher *g_flowDispatcher; }
 

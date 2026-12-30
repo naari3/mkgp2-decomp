@@ -63,7 +63,7 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state);
 static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state);
 void Item_BananaTriple_StuckOnDriver(ItemObject *item, BananaWork *state);
 void Item_BananaTriple_OnImpact(ItemObject *item, ItemWorkCommon *state);
-extern "C" void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w);
+void Item_BananaTriple_HeldAndHoming(ItemObject *self, BananaWork *w);
 
 /* The bananas (ITEM_BANANA, ITEM_GOLD_BANANA, ITEM_JUMBO_BANANA and the
  * banana cannon's two shots): set up, then run the state, then place the

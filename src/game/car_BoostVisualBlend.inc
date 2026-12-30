@@ -1,6 +1,6 @@
 /* KartMovement_UpdateBoostVisualBlend (included by car.cpp).
  * Under -sym on it gets the .text of this file, the last of the unit. */
-extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter) {
+void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter) {
     int ticks = drv->gapToLeader;
     if (ticks <= 0) {
         g_boostBlendLevel = 0.0f;

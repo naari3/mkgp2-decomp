@@ -26,11 +26,8 @@ void SetResourceLoadingFlag(unsigned char flag);
 void *DVDFile_LoadSync(const char *path);
 int Collision_RegisterSpecialFaces();
 int clRom_PurgeAll();
-extern "C" {
 
 struct clRom;
 unsigned int clRom_GetPeakCount();
-
-}
 
 #endif /* GAME_CLROM_H */

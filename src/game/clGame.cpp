@@ -42,7 +42,6 @@
 #include "libc/stdlib.h"
 #include "game/Debug.h"
 #include "game/types/namecode_str.h"
-extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
  * carries; nothing in this file reads it. */
 
@@ -4328,8 +4327,6 @@ typedef struct RaceKartSlot {
     unsigned char pad17;
 } RaceKartSlot;
 
-}
-extern "C" {
 /* The karts of a race. */
 enum { RACE_KART_SLOTS = 8 };
 RaceKartSlot g_raceKartSlots[RACE_KART_SLOTS];
@@ -4376,11 +4373,9 @@ int g_namCamFrameChoice; /* 806D12D0: the NamCam photo frame picked (0 the chara
 unsigned char g_firstPersonView; /* 806D12D4 */
 unsigned char g_nonFirstFinishFlag; /* 806D12D5 */
 int g_rankSlotCount; /* 806D12D8 */
-}
 /* The 128 race context slots are one global object with a constructor and a
  * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
  * initializer constructs it and registers it for destruction. */
-extern "C" {
 RaceContextArray g_raceContexts;
 RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */
 LatestResult g_latestRaceResult;
@@ -4389,7 +4384,6 @@ PlayerData g_playerData;
 PlayerData g_playerDataBackup;
 unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot g_rankSlots[8];
-}
 /* clGame: the race context singleton. */
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
  * the static initializer follows it. */
@@ -4407,12 +4401,10 @@ static inline int ApplyCourse(int cup, int longRound, int variant, int reverse);
  * compiler alone would put it after the constructor); see
  * docs/notes/rtti_classes.md (clGame). */
 template <> clGame *teSingleton<clGame>::ms_instance; /* 806D12DC, strong: this unit owns it */
-extern "C" {
 unsigned char g_lakituDropStarted; /* 806D12E0 */
 unsigned char g_attractKind13Seen; /* 806D12E1 */
 unsigned char g_gameOverReturned; /* 806D12E2 */
 unsigned char g_allCupsComplete[3]; /* 806D12E4 */
-}
 
 clGame *clGame_GetOrCreate(void)
 {
@@ -4423,9 +4415,7 @@ clGame *clGame_GetOrCreate(void)
     return teSingleton<clGame>::GetInstance();
 }
 
-extern "C" {
 extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
-}
 
 /* The game's reset at boot: display context banks filled once, the default
  * course at 50cc with seven CPU karts and Mario in slot 7 holding a Boo, a
@@ -4491,7 +4481,6 @@ clGame::~clGame()
 {
     teSingleton<clRankLog>::DeleteInstance();
 }
-extern "C" {
 /*
  * ProcessSystemTick @ 0x8009D5F8 (size 0x40).
  *
@@ -4502,7 +4491,7 @@ extern "C" {
  * The TU sits in `game` lib (CW 1.3.2).
  */
 
-void ProcessSystemTick(const char *msg) {
+extern "C" void ProcessSystemTick(const char *msg) {
     Frame_Begin();
     SpriteHandlePool_GC();
     Frame_PostDraw_BackupBuffer();
@@ -4587,7 +4576,6 @@ void PlayerData_ApplyItemUnlockById(int id)
     g_playerData.GrantItem(id, 1);
 }
 
-}
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
  * per-race kart, lap and rank slots.
  *
@@ -4596,7 +4584,6 @@ void PlayerData_ApplyItemUnlockById(int id)
  * definition order, which matches; as C it uses first-use order.
  */
 
-extern "C" {
 /* The one routine behind SetCourseParams and the default course: the target
  * holds it expanded in SetCourseParams, in the power-on reset and in
  * clGame's constructor.
@@ -4650,7 +4637,6 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 {
     return ApplyCourse(cup, longRound, variant, reverse);
 }
-
 
 typedef unsigned short NameCode;
 typedef unsigned char NameBool;
@@ -6267,7 +6253,7 @@ const char *GetCourseAutoDrivePath(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].autoDrivePath;
 }
 
-unsigned char IsRaceStarted(void)
+extern "C" unsigned char IsRaceStarted(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6304,7 +6290,7 @@ clCarObject *GetPlayerCarObject(void)
     return g_playerCarObj;
 }
 
-void SetPlayerCarObject(clCarObject *p)
+extern "C" void SetPlayerCarObject(clCarObject *p)
 {
     g_playerCarObj = p;
 }
@@ -6965,5 +6951,4 @@ unsigned char NameCheck_CardName(const unsigned short *name)
         cursor++;
     }
     return NameCheck_ScanBannedWords(buf) == 1;
-}
 }

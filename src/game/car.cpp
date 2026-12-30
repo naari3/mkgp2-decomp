@@ -68,7 +68,6 @@
 extern "C" {
 #include "sysdolphin/baselib/mtx.h"
 }
-extern "C" {
 /* .sbss in declaration order (C++; C would lay them out backwards) */
 float g_boostBlendLevel;
 float g_boostBlendScale;
@@ -478,10 +477,8 @@ static const unsigned int sNoReflectItems[4] = {
     ITEM_BANANA_TRAIN, ITEM_UNIBO, ITEM_PUMP, ITEM_MAGNET,
 };
 
-}
-
 /* Defined in car_BoostVisualBlend.inc, which is included further down. */
-extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
+void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* ---- clCarObject and its parts ---- */
 class clCarObject;

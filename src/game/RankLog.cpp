@@ -49,9 +49,8 @@ extern "C" {
 /* The name lookups share the read-only table of 187 bilingual titles. */
 
 }
-extern "C" {
-
 #include "game/clGame.h"
+extern "C" {
 
 unsigned char g_titleResultDetermined;
 int g_stagingTitleId;

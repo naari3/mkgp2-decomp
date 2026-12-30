@@ -21,11 +21,9 @@
 
 struct clPlaneHitManager;
 
-extern "C" {
 /* The course's collision data. An aggregate initialised with zeros, which
  * is why it lies in .sdata (0x806CED58) and not in .sbss. */
 CollisionGlobals g_collisionData = { 0, 0 };
-}
 
 TerrainStepper::~TerrainStepper() {}
 
@@ -157,7 +155,7 @@ unsigned char TerrainStepper::StepAndResolve()
     return hit;
 }
 
-extern "C" void Collision_SetGlobalData(void *grid, int arg) { /* arg: every caller passes 0, nothing reads it */
+void Collision_SetGlobalData(void *grid, int arg) { /* arg: every caller passes 0, nothing reads it */
     g_collisionData.grid = (TerrainGrid *)grid;
     g_collisionData.arg = arg;
 }

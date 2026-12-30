@@ -51,15 +51,11 @@ struct TEXPalette {
     /* 0x008 */ TEXDescriptor *descriptorArray;
 };
 
-extern "C" {
-
 void TEXBindPaletteEntry_CI(TEXPalette *pal, GXTexObj *obj, GXTlutObj *tlutObj, unsigned int tlutName, int id);
 void TEXBindPaletteEntry_RGB(TEXPalette *pal, GXTexObj *obj, int id);
 void TEXReleasePalette(TEXPalette **pal);
 TEXDescriptor *TEXGetPaletteEntry(TEXPalette *pal, unsigned int id);
-void TEXLoadPalette(TEXPalette **pal, const char *path);
+extern "C" void TEXLoadPalette(TEXPalette **pal, const char *path);
 void TEXLoadPalette_Retry(TEXPalette **pal, const char *path);
-
-}
 
 #endif /* GAME_TEXPALETTE_H */

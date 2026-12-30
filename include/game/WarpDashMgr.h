@@ -34,10 +34,7 @@ struct WarpDashMgr {
 };
 
 WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id);
-extern "C" {
 
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
-
-}
 
 #endif /* GAME_WARPDASHMGR_H */

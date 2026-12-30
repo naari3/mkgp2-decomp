@@ -14,8 +14,6 @@ struct RankSlot;
 
 struct clCamera;
 
-extern "C" {
-
 struct CharacterData *GetCharacterDataEntry(int i);
 const char *GetCollisionFilename(void);
 struct SpawnRow *GetCourseItemBoxes(void);
@@ -33,12 +31,12 @@ struct clCarObject *GetPlayerCarObject(void);
 struct RaceContextArray *GetRaceContextPtr(void);
 int GetStartPosition(int i, float *x, float *y, float *z);
 unsigned char Input_IsItemButtonPressed(int buttons);
-unsigned char IsRaceStarted(void);
+extern "C" unsigned char IsRaceStarted(void);
 int IsTimerModeEnabled(void);
 void RankSlot_ResetAll(void);
 unsigned char NameCheck_CardName(const unsigned short *name);
 void PlayerData_ResetForFlow(void);
-void ProcessSystemTick(const char *msg);
+extern "C" void ProcessSystemTick(const char *msg);
 void RaceFlow_ResetState_FullColdInit(void);
 int RaceResult_InsertSortedRank(int charId, int pos, float score, float time);
 void RaceResult_StoreLatest(int charId, int pos, float score, float time);
@@ -58,7 +56,7 @@ void SetCourseScene3D(struct clCamera *p);
 void SetKartVariant(int);
 int PcbRole_PromoteToClientConfirmed(void);
 void SetLocalPcbRole(int role);
-void SetPlayerCarObject(struct clCarObject *p);
+extern "C" void SetPlayerCarObject(struct clCarObject *p);
 void SetRaceResultLatestPtr(int rank);
 void SetRaceStartFlag(unsigned char v);
 void SetReverseRoundFlag(int v);
@@ -120,14 +118,12 @@ extern int g_roundIndex;
 extern unsigned char g_roundItemChoices[3];
 extern int g_spawnedKartCount;
 extern int g_syncCupId;
-}
 
 /* teSingleton<clGame>::ms_instance; the class is defined further down. */
 extern "C++" { class clGame; }
 class clGame;
 clGame *clGame_GetOrCreate(void);
 
-extern "C" {
 extern float g_pcbSendInfoValue;
 extern unsigned char g_pcbSendHeadFlag2;
 extern unsigned char g_pcbSendStatusFlag2;
@@ -156,8 +152,6 @@ const char *GetCollisionBinFilename(void);
 const char *GetCourseModelFilename(void);
 CourseObject *GetCourseObjectTable(void);
 const char **GetJointNameTable(void);
-
-}
 
 /* clGame: the race context singleton (teSingleton<clGame>, clGame.cpp). Its
  * instance is teSingleton<clGame>::ms_instance. */

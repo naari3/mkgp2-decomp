@@ -51,5 +51,5 @@ inline void nsWakeup::clButtonChecker::Draw() {
         DrawButtonLine(2);
     }
 }
-extern "C" inline clInterface *clButtonChecker_New() { return new clButtonChecker; }
+inline clInterface *clButtonChecker_New() { return new clButtonChecker; }
 #endif

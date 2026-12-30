@@ -15,11 +15,8 @@ struct PreviewLight {
 };
 
 int PreviewLight_Acquire(void);
-extern "C" {
 
 PreviewLight *PreviewLight_Get(void);
 void PreviewLight_Release(void);
-
-}
 
 #endif /* GAME_PREVIEWLIGHT_H */

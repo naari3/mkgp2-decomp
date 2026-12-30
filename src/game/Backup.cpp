@@ -71,8 +71,7 @@ BackupConfig g_backupReadDesc;
 unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
 
-
-extern "C" int Backup_LoadFromMemoryOrInit(void);
+int Backup_LoadFromMemoryOrInit(void);
 
 /* The boot-time load of the record. */
 void GameBoot_Init(void) {
