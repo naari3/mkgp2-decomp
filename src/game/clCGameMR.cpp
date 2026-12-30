@@ -378,6 +378,32 @@ clCGameMR::~clCGameMR() {
     ChallengeGame_ReleaseAll();
 }
 
+inline void clCGameMR::PlayAmbience() {
+    if (!IsRaceStarted()) {
+        if (bgmOn == 0) {
+            SoundMgr_Play(SE_AMBIENCE_MR);
+            SoundMgr_Play(SE_MR_CHALLENGE_LOOP);
+            bgmOn = 1;
+        }
+    } else if (bgmOn == 1) {
+        clSound::fadeOut(SE_AMBIENCE_MR, 1);
+        clSound::fadeOut(SE_MR_CHALLENGE_LOOP, 1);
+        bgmOn = 0;
+    }
+}
+
+inline void clCGameMR::ShowResult() {
+            if (goalReached) {
+                car->GetDriver()->ResetOnGoal();
+                hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
+                scene->SetMode(CAMERA_ORBIT);
+                SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
+            } else {
+                hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
+                scene->SetMode(CAMERA_ORBIT);
+            }
+}
+
 /* One frame: course music before the start, drives the kart and pushes the
  * ball with it (a bump slows the kart to 0.3, SE_MR_WATERMELON_HIT), pays 2
  * coins for each of the first three checkpoints and 4 for the fourth, 5 for
@@ -390,17 +416,7 @@ int clCGameMR::Update() {
     if (active == 0) {
         active = 1;
     }
-    if (!IsRaceStarted()) {
-        if (bgmOn == 0) {
-            SoundMgr_Play(SE_AMBIENCE_MR);
-            SoundMgr_Play(SE_MR_CHALLENGE_LOOP);
-            bgmOn = 1;
-        }
-    } else if (bgmOn == 1) {
-        clSound::fadeOut(SE_AMBIENCE_MR, 1);
-        clSound::fadeOut(SE_MR_CHALLENGE_LOOP, 1);
-        bgmOn = 0;
-    }
+    PlayAmbience();
     GetRaceContextPtr()->PerFrameUpdate();
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && state >= 0) {
@@ -495,15 +511,7 @@ int clCGameMR::Update() {
         if (state == 0) {
             SetChallengeCoins(coins);
             clSound::fadeOut(SE_MR_CHALLENGE_LOOP, 2);
-            if (goalReached) {
-                car->GetDriver()->ResetOnGoal();
-                hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
-                scene->SetMode(CAMERA_ORBIT);
-                SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
-            } else {
-                hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                scene->SetMode(CAMERA_ORBIT);
-            }
+            ShowResult();
             EndRace(coins, goalReached);
         } else if (state > 0 && hud->ResultOverlayDone()) {
             return TransitionToResult();

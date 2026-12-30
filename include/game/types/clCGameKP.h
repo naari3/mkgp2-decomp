@@ -10,6 +10,7 @@ struct clCGameKP : clCGame {
     virtual ~clCGameKP();
     virtual int Update();
     void Hop();
+    void ShowResult();
     void LandKart(float tireStrength);
     void StartLaneChange(int target);
     virtual void Draw();

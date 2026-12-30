@@ -16165,3 +16165,13 @@ runs written out more than once. What decided whether a helper fits:
 - A helper as a member, with `this` by value and the other operands by
   reference (`KartDriver *&driver`, `const float &scale`), often matches where
   all-by-value and all-by-reference both differ.
+
+### Signs of a written-out inline (12-30)
+
+A local that is reused for unrelated things, a `T *const` local or a struct
+declared inside one function often stands for an inline function that was
+written out by hand. Write the inline as a member first and drop the oddity:
+the pump shot's `it` and the Bowser fight's local `ShellUpdate` both went away
+like that. When several helpers match one by one but not together, the inlining
+budget of the caller is spent: keep the outer ones and leave the innermost
+written out (`KartDriver::ItemStateMachine`).

@@ -33,6 +33,8 @@ struct clCGameDK : clCGame {
     clCGameDKCoin *shots;
     clCGameDK();
     KartDriver *GetRender();
+    void CountTimeDown();
+    void ShowResult();
     void CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3c &vel);
 };
 #endif /* GAME_TYPES_CLCGAMEDK_H */

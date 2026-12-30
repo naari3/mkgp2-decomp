@@ -267,6 +267,34 @@ clCGameDK::~clCGameDK() {
     ChallengeGame_ReleaseAll();
 }
 
+/* Out of time: the player lost. */
+inline void clCGameDK::CountTimeDown() {
+        if (g_raceTimeRemaining >= 0.0f) {
+            g_raceTimeRemaining -= 1.0f / 60.0f;
+            if (g_raceTimeRemaining < 0.0f) {
+                g_raceTimeRemaining = 0.0f;
+                NokoNoko_StopAllAlive();
+                GetRender()->usesLeft = 0;
+                g_raceEnded = 1;
+            }
+        }
+}
+
+/* The result with the number of NokoNoko beaten. */
+inline void clCGameDK::ShowResult() {
+                if (won) {
+                    hud->ShowChallengeResult(1, CalcResultText(1, 0),
+                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
+                    icons->exiting = 1;
+                    car->GetDriver()->ResetOnGoal();
+                } else {
+                    hud->ShowChallengeResult(0, CalcResultText(0, 0),
+                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
+                    icons->exiting = 1;
+                    car->GetDriver()->ResetOnTimeout();
+                }
+}
+
 /* Per-frame update of the Noko Noko challenge. Same frame shape as
  * clCGameYI::Update; adds the DK-coin shots fired at hit shells
  * (CGameCoin.hpp inline), the defeated counter icons and the nearest-shell
@@ -370,15 +398,7 @@ int clCGameDK::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_nokoNokoCamEye, g_nokoNokoCamInterest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
-        if (g_raceTimeRemaining >= 0.0f) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                NokoNoko_StopAllAlive();
-                GetRender()->usesLeft = 0;
-                g_raceEnded = 1;
-            }
-        }
+        CountTimeDown();
     }
     Challenge_UpdateHud(hud, car);
     icons->UpdateIcons();
@@ -398,17 +418,7 @@ int clCGameDK::Update() {
                     coins /= divisor->divisor;
                     SetChallengeCoins(coins);
                 }
-                if (won) {
-                    hud->ShowChallengeResult(1, CalcResultText(1, 0),
-                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
-                    icons->exiting = 1;
-                    car->GetDriver()->ResetOnGoal();
-                } else {
-                    hud->ShowChallengeResult(0, CalcResultText(0, 0),
-                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
-                    icons->exiting = 1;
-                    car->GetDriver()->ResetOnTimeout();
-                }
+                ShowResult();
                 SaveResult(coins, won);
                 scene->SetMode(CAMERA_ORBIT);
                 g_lakituStartAnimDone = 0;
