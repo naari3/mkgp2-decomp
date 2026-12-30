@@ -11,6 +11,7 @@ struct Vec3c;
 struct Vec;
 struct clCGameDK : clCGame {
     virtual int Update();
+    void EndGame();
     virtual void Draw();
     virtual ~clCGameDK();
     struct clCarObject *car;

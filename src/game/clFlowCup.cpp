@@ -347,6 +347,117 @@ static inline void TickSliding(Sprite *&sprite, float x, const float &slide) {
     }
 }
 
+/* The cup banner opens, stays and closes. */
+inline void clFlowCup::TickBanner() {
+    if (banner != 0 && banner->AdvanceAnim(0.0165f) == 0) {
+        if (bannerState == FLOWBANNER_OPENING) {
+            bannerState++;
+            ShowCupBanner(bannerSel);
+        }
+        if (bannerState == FLOWBANNER_CLOSING) {
+            delete banner;
+            banner = 0;
+            bannerState++;
+        }
+    }
+}
+
+inline void clFlowCup::TickDecided() {
+    if (timer == 60) {
+        SetTileState(cursor, TILE_LEAVE);
+        FlowGuide_Close();
+        if (banner != 0 && bannerState == FLOWBANNER_SHOWN) {
+            bannerState = FLOWBANNER_CLOSING;
+            banner->SetupAnim(SPR_ANI_CUPSEL_INFOBASE_END, 0, 0);
+            banner->SetAnimParam(RES_CUPSEL_BANNER_YI, g_cupBannerIds[bannerSel]);
+            banner->Preload();
+        }
+        showPageBack = 0;
+        timer = 0;
+        advance = 1;
+        SetRumbleOutput(0, 0);
+    }
+}
+
+/* A cup is chosen by the button or when the time is over. */
+inline void clFlowCup::CheckDecide() {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
+        MenuInput_Disable();
+        if (cursor == 0) {
+            SetCourseParams(CUP_YI, 0, 0, 0);
+        }
+        if (cursor == 1) {
+            SetCourseParams(CUP_MR, 0, 0, 0);
+        }
+        if (cursor == 2) {
+            SetCourseParams(CUP_DN, 0, 0, 0);
+        }
+        if (cursor == 3) {
+            SetCourseParams(CUP_DK, 0, 0, 0);
+        }
+        if (cursor == 4) {
+            SetCourseParams(CUP_WC, 0, 0, 0);
+        }
+        if (cursor == 5) {
+            SetCourseParams(CUP_PC, 0, 0, 0);
+        }
+        if (cursor == 6) {
+            SetCourseParams(CUP_KP, 0, 0, 0);
+        }
+        if (cursor == 7) {
+            SetCourseParams(CUP_RB, 0, 0, 0);
+        }
+        StopTimer();
+    }
+}
+
+/* The lever moves the cursor; past either end the page turns. */
+inline void clFlowCup::MoveCursor() {
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
+        clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
+        cursor += input->dir;
+        if (cursor > 6) {
+            if (mode == PAGE_FIRST && lastCupOpen == 0) {
+                cursor = 6;
+            }
+            if (mode == PAGE_SECOND && lastCupOpenSecond == 0) {
+                cursor = 6;
+            }
+        }
+        if (cursor > 7) {
+            cursor = 7;
+            if (mode == PAGE_FIRST &&
+                PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
+                SetSecondPage(switchBack, switchTitle, switchCaption);
+                TurnPage(PAGE_SECOND, 0);
+            }
+        }
+        if (cursor < 0) {
+            cursor = 0;
+            if (mode == PAGE_SECOND) {
+                SetFirstPage(switchBack, switchTitle, switchCaption);
+                TurnPage(PAGE_FIRST, 7);
+            }
+        }
+    }
+}
+
+/* Everything is in place: the arrows show and the clock starts. */
+inline void clFlowCup::StartSelection() {
+    arrowLeft = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0);
+    arrowRight = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0);
+    arrowLeft->SetLoop(1);
+    arrowRight->SetLoop(1);
+    SetTileState(cursor, TILE_SELECTED);
+    UpdateSides();
+    FlowTimer_Set(timeLeft);
+    g_flowHintFade = 1;
+    g_flowHintVariant = 0;
+    advance = 1;
+    SetRumbleOutput(0, 1);
+}
+
 /* One frame of the cup select: STATE_OPEN brings the eight cup tiles in one
  * after another and at frame 60 starts the timer, arrows and lamp;
  * STATE_SELECT moves the choice with the wheel (the eighth cup only once it
@@ -408,17 +519,7 @@ int clFlowCup::Update() {
             showPageBack = 1;
         }
         if (timer == 60) {
-            arrowLeft = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0);
-            arrowRight = new Sprite(SPR_ANI_SP_CURSOL_LOOP, 1, 0);
-            arrowLeft->SetLoop(1);
-            arrowRight->SetLoop(1);
-            SetTileState(cursor, TILE_SELECTED);
-            UpdateSides();
-            FlowTimer_Set(timeLeft);
-            g_flowHintFade = 1;
-            g_flowHintVariant = 0;
-            advance = 1;
-            SetRumbleOutput(0, 1);
+            StartSelection();
         }
         if (timer >= 18 && timer <= 30) {
             SetMarkAlpha(((float)timer - 18.0f) / 12.0f);
@@ -428,33 +529,7 @@ int clFlowCup::Update() {
         int prev = cursor;
         int chosen;
 
-        if (teSingleton<clMenuInput>::GetInstance() != 0) {
-            clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-            cursor += input->dir;
-            if (cursor > 6) {
-                if (mode == PAGE_FIRST && lastCupOpen == 0) {
-                    cursor = 6;
-                }
-                if (mode == PAGE_SECOND && lastCupOpenSecond == 0) {
-                    cursor = 6;
-                }
-            }
-            if (cursor > 7) {
-                cursor = 7;
-                if (mode == PAGE_FIRST &&
-                    PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
-                    SetSecondPage(switchBack, switchTitle, switchCaption);
-                    TurnPage(PAGE_SECOND, 0);
-                }
-            }
-            if (cursor < 0) {
-                cursor = 0;
-                if (mode == PAGE_SECOND) {
-                    SetFirstPage(switchBack, switchTitle, switchCaption);
-                    TurnPage(PAGE_FIRST, 7);
-                }
-            }
-        }
+        MoveCursor();
         if (prev != cursor) {
             SetTileState(prev, TILE_UNSELECTED);
             SetTileState(cursor, TILE_SELECTED);
@@ -467,35 +542,7 @@ int clFlowCup::Update() {
         case -1:
             CountDown();
             GetInputManager()->GetPlayer(0);
-            if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
-                SetRumbleMode(0, RUMBLE_FLASH, 1);
-                MenuInput_Disable();
-                if (cursor == 0) {
-                    SetCourseParams(CUP_YI, 0, 0, 0);
-                }
-                if (cursor == 1) {
-                    SetCourseParams(CUP_MR, 0, 0, 0);
-                }
-                if (cursor == 2) {
-                    SetCourseParams(CUP_DN, 0, 0, 0);
-                }
-                if (cursor == 3) {
-                    SetCourseParams(CUP_DK, 0, 0, 0);
-                }
-                if (cursor == 4) {
-                    SetCourseParams(CUP_WC, 0, 0, 0);
-                }
-                if (cursor == 5) {
-                    SetCourseParams(CUP_PC, 0, 0, 0);
-                }
-                if (cursor == 6) {
-                    SetCourseParams(CUP_KP, 0, 0, 0);
-                }
-                if (cursor == 7) {
-                    SetCourseParams(CUP_RB, 0, 0, 0);
-                }
-                StopTimer();
-            }
+            CheckDecide();
             FlowTimer_Set(timeLeft);
             chosen = nextScene;
             break;
@@ -522,20 +569,7 @@ int clFlowCup::Update() {
         break;
     }
     case STATE_DECIDED:
-        if (timer == 60) {
-            SetTileState(cursor, TILE_LEAVE);
-            FlowGuide_Close();
-            if (banner != 0 && bannerState == FLOWBANNER_SHOWN) {
-                bannerState = FLOWBANNER_CLOSING;
-                banner->SetupAnim(SPR_ANI_CUPSEL_INFOBASE_END, 0, 0);
-                banner->SetAnimParam(RES_CUPSEL_BANNER_YI, g_cupBannerIds[bannerSel]);
-                banner->Preload();
-            }
-            showPageBack = 0;
-            timer = 0;
-            advance = 1;
-            SetRumbleOutput(0, 0);
-        }
+        TickDecided();
         break;
     case STATE_CLOSE:
         if (timer <= 10) {
@@ -606,17 +640,7 @@ int clFlowCup::Update() {
     for (i = 0; i < 9; i++) {
         TickSlot(i);
     }
-    if (banner != 0 && banner->AdvanceAnim(0.0165f) == 0) {
-        if (bannerState == FLOWBANNER_OPENING) {
-            bannerState++;
-            ShowCupBanner(bannerSel);
-        }
-        if (bannerState == FLOWBANNER_CLOSING) {
-            delete banner;
-            banner = 0;
-            bannerState++;
-        }
-    }
+    TickBanner();
     for (j = 0; j < 4; j++) {
         if (roundState[j] != ROUND_MARK_HIDDEN) {
             marks[j].sprites[roundState[j]]->AdvanceAnim(0.0165f);

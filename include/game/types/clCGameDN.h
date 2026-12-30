@@ -73,6 +73,7 @@ struct JumpGauge {
     void Start();
     JumpGauge();
     void Update(clCarObject *car);
+    void Begin(clCarObject *car);
 };
 
 struct GridSlot {
@@ -144,6 +145,7 @@ struct clCGameDN : clCGame {
     int coinCount;
     unsigned char pastGoal;
     virtual int Update();
+    void CountTimeDown();
     clCGameDN();
     virtual void Draw();
     virtual ~clCGameDN();

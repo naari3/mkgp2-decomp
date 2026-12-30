@@ -15,6 +15,8 @@ struct ItemObjectManager {
 
     void RenderImpl();
     void TickActiveItems();
+    void TickItem(ItemObject *a);
+    void PlaceCenter(ItemObject *a);
     void ReleaseAll();
     void DrawShadow(ItemObject *slot, float scale, float alpha, float fwd, float lat);
 };

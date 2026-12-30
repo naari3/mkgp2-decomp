@@ -1150,6 +1150,18 @@ void RIRival::Update() {
     }
 }
 
+inline void clCGameRB::ShowResult() {
+    if (won) {
+        SetChallengeCoins(MiniGame_GetCoinTable()->divisor);
+        hud->ShowChallengeResult(1, CalcResultText(1, 0), 15);
+        RaceSound_OnFinish(1);
+    } else {
+        SetChallengeCoins(0);
+        hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
+        RaceSound_OnFinish(0);
+    }
+}
+
 /* The idle test is Input_IsIdle: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 int clCGameRB::Update() {
@@ -1196,15 +1208,7 @@ int clCGameRB::Update() {
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultFrames == 0) {
-            if (won) {
-                SetChallengeCoins(MiniGame_GetCoinTable()->divisor);
-                hud->ShowChallengeResult(1, CalcResultText(1, 0), 15);
-                RaceSound_OnFinish(1);
-            } else {
-                SetChallengeCoins(0);
-                hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                RaceSound_OnFinish(0);
-            }
+            ShowResult();
             EndRace(won ? 15 : 0, won);
         } else if (hud->ResultOverlayDone()) {
             return TransitionToResult();

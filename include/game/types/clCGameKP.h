@@ -9,6 +9,12 @@ struct BossKoopa; struct ChallengeGoalCamera; struct HSD_LObj; struct HSD_JObj; 
 struct clCGameKP : clCGame {
     virtual ~clCGameKP();
     virtual int Update();
+    void TickFogSound();
+    void TickHop(Vec &pos);
+    void TickLaneChange(Vec &pos);
+    void HitByFlame();
+    void TickBurn();
+    void CountTimeDown();
     void Hop();
     void ShowResult();
     void LandKart(float tireStrength);

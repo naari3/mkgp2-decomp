@@ -273,6 +273,42 @@ DemoRace::DemoRace(int demo, int record) {
     unused58 = 0;
 }
 
+/* The goal ends the demo race; other laps are announced. */
+inline void DemoRace::CheckLap() {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
+        if (g_currentLap >= g_totalLaps + 1) {
+            Race_FinishKart(0, slot);
+            scene->SetMode(CAMERA_ORBIT);
+            if (g_finalRacePosition == 0) {
+                flag->SetKartDriver(g_carObjects[0]->GetDriver());
+                g_carObjects[0]->GetDriver()->ResetOnGoal();
+                RaceSound_OnFinish(1);
+            } else {
+                g_carObjects[0]->GetDriver()->ResetOnTimeout();
+                RaceSound_OnFinish(0);
+            }
+            g_raceEnded = 1;
+            g_lakituStartAnimDone = 0;
+            if (time > 60.0f) time = 60.0f;
+        } else if (g_lapChangePending) {
+            Race_AnnounceLap(banner);
+            g_lapChangePending = 0;
+        }
+    }
+}
+
+inline void DemoRace::CountTimeDown() {
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded) {
+        if (g_raceTimeRemaining > 0.0f) {
+            g_raceTimeRemaining -= 1.0f / 60.0f;
+            if (g_raceTimeRemaining < 0.0f) {
+                g_raceTimeRemaining = 0.0f;
+                if (time > 60.0f) time = 60.0f;
+            }
+        }
+    }
+}
+
 unsigned char DemoRace::Tick() {
     if (done || time <= 0.0f) {
         done = 1;
@@ -331,37 +367,10 @@ unsigned char DemoRace::Tick() {
     scene->GetInterest(&g_playDemoInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
-    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded) {
-        if (g_raceTimeRemaining > 0.0f) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                if (time > 60.0f) time = 60.0f;
-            }
-        }
-    }
+    CountTimeDown();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) g_finalLapBannerShown = 1;
-    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
-        if (g_currentLap >= g_totalLaps + 1) {
-            Race_FinishKart(0, slot);
-            scene->SetMode(CAMERA_ORBIT);
-            if (g_finalRacePosition == 0) {
-                flag->SetKartDriver(g_carObjects[0]->GetDriver());
-                g_carObjects[0]->GetDriver()->ResetOnGoal();
-                RaceSound_OnFinish(1);
-            } else {
-                g_carObjects[0]->GetDriver()->ResetOnTimeout();
-                RaceSound_OnFinish(0);
-            }
-            g_raceEnded = 1;
-            g_lakituStartAnimDone = 0;
-            if (time > 60.0f) time = 60.0f;
-        } else if (g_lapChangePending) {
-            Race_AnnounceLap(banner);
-            g_lapChangePending = 0;
-        }
-    }
+    CheckLap();
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     CoinSystem_TimedUpdate();
     RaceSound_UpdateFrame();

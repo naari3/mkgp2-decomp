@@ -96,6 +96,7 @@ class clFlow : public clJobRunner {
 public:
     clFlow();
     virtual int Update();
+    void OpenChild(int next);
     virtual void Draw();
     virtual ~clFlow();
     unsigned char finished;
@@ -509,21 +510,8 @@ static inline void TickScreenFade() {
     }
 }
 
-/* One frame of the menu flow: coin input, the card session and the button
- * lamp, then the current step (child). When the step returns the id of the
- * next one (FLOW_*), deletes it, frees the sprites and loaded files, and
- * makes the next step; FLOW_FINISHED ends the flow. Then the shared parts the
- * steps leave running: the background banner, the guide and caption sprites,
- * the countdown digits, the coin and credit counts and the hint's fade.
- * Returns 4 once finished, else -2. */
-int clFlow::Update() {
-    if (finished) return 4;
-    if (teSingleton<clMenuInput>::GetInstance()) teSingleton<clMenuInput>::GetInstance()->ProcessInput();
-    SprSlot_ClearAll();
-    CardSession_Step();
-    clButtonLamp::GetInstance()->Update();
-    int next = -1;
-    if (child) next = child->Update();
+/* The screen that was asked for replaces the current one. */
+inline void clFlow::OpenChild(int next) {
     if (next != -1) {
         GXDrawDone();
         delete child;
@@ -594,6 +582,24 @@ int clFlow::Update() {
         default: break;
         }
     }
+}
+
+/* One frame of the menu flow: coin input, the card session and the button
+ * lamp, then the current step (child). When the step returns the id of the
+ * next one (FLOW_*), deletes it, frees the sprites and loaded files, and
+ * makes the next step; FLOW_FINISHED ends the flow. Then the shared parts the
+ * steps leave running: the background banner, the guide and caption sprites,
+ * the countdown digits, the coin and credit counts and the hint's fade.
+ * Returns 4 once finished, else -2. */
+int clFlow::Update() {
+    if (finished) return 4;
+    if (teSingleton<clMenuInput>::GetInstance()) teSingleton<clMenuInput>::GetInstance()->ProcessInput();
+    SprSlot_ClearAll();
+    CardSession_Step();
+    clButtonLamp::GetInstance()->Update();
+    int next = -1;
+    if (child) next = child->Update();
+    OpenChild(next);
     TickBanner();
     TickGuide();
     TickCaption();

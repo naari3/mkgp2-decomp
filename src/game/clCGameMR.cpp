@@ -404,6 +404,20 @@ inline void clCGameMR::ShowResult() {
             }
 }
 
+/* A melon slows the kart down; it gets back to speed. */
+inline void clCGameMR::ReactToMelon() {
+    if (suikaBall->hit) {
+        car->GetDriver()->ReactRear();
+        SoundMgr_PlaySE(SE_MR_WATERMELON_HIT);
+        speedScale = 0.3f;
+    } else {
+        speedScale += 0.01f;
+        if (speedScale > 1.0f) {
+            speedScale = 1.0f;
+        }
+    }
+}
+
 /* One frame: course music before the start, drives the kart and pushes the
  * ball with it (a bump slows the kart to 0.3, SE_MR_WATERMELON_HIT), pays 2
  * coins for each of the first three checkpoints and 4 for the fourth, 5 for
@@ -446,16 +460,7 @@ int clCGameMR::Update() {
     PSVECSubtract(&pos, &prevPos, &delta);
     prevPos = pos;
     suikaBall->UpdatePhysics(mtx, &delta, 12.0f);
-    if (suikaBall->hit) {
-        car->GetDriver()->ReactRear();
-        SoundMgr_PlaySE(SE_MR_WATERMELON_HIT);
-        speedScale = 0.3f;
-    } else {
-        speedScale += 0.01f;
-        if (speedScale > 1.0f) {
-            speedScale = 1.0f;
-        }
-    }
+    ReactToMelon();
     car->SetSpeedScale(speedScale);
     sea->Update();
     ripple->Update();

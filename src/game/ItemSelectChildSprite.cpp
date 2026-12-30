@@ -106,6 +106,42 @@ ItemSelectChildSprite::~ItemSelectChildSprite() {
     delete fade;
 }
 
+inline void ItemSelectChildSprite::TickFade() {
+    if (countdown >= 10 && countdown <= 20) {
+        fade->Step();
+        if (countdown == 14) {
+            fade->Set(0.8f, 0.4f, 5);
+        }
+        if (++countdown >= 20) {
+            countdown = 1;
+        }
+    }
+}
+
+inline void ItemSelectChildSprite::TickGlow() {
+    if (phase != 0) {
+        int value = timer->Value();
+        if (value <= 5) {
+            color = 0x7f7f7fff;
+        } else {
+            if (value == 6 && mode) {
+                SoundMgr_PlaySE(SE_ROULETTE_STOP);
+            }
+            color = -1;
+        }
+        timer->Step();
+        if (timer->Done()) {
+            ++phase;
+            if (phase > 3) {
+                phase = 0;
+                timer->Set(0, 0, 1);
+            } else {
+                timer->frame = 0;
+            }
+        }
+    }
+}
+
 /* The held-item frame: slides in during the countdown, pops at "GO", slides
  * out at the end of the race. A new item blinks three times (25-frame
  * phases, darker for the first 5 frames of each); the roulette dims the
@@ -168,36 +204,8 @@ void ItemSelectChildSprite::Update(unsigned char active) {
     default:
         return;
     }
-    if (phase != 0) {
-        int value = timer->Value();
-        if (value <= 5) {
-            color = 0x7f7f7fff;
-        } else {
-            if (value == 6 && mode) {
-                SoundMgr_PlaySE(SE_ROULETTE_STOP);
-            }
-            color = -1;
-        }
-        timer->Step();
-        if (timer->Done()) {
-            ++phase;
-            if (phase > 3) {
-                phase = 0;
-                timer->Set(0, 0, 1);
-            } else {
-                timer->frame = 0;
-            }
-        }
-    }
-    if (countdown >= 10 && countdown <= 20) {
-        fade->Step();
-        if (countdown == 14) {
-            fade->Set(0.8f, 0.4f, 5);
-        }
-        if (++countdown >= 20) {
-            countdown = 1;
-        }
-    }
+    TickGlow();
+    TickFade();
     if (countdown >= 30 && countdown <= 40) {
         fade->Step();
         if (++countdown >= 40) {

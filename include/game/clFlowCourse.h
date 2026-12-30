@@ -81,6 +81,9 @@ struct clFlowCourse : clFlowProcess {
     clFlowCourse();
     virtual ~clFlowCourse();
     virtual int Update();
+    void MoveSelection();
+    void ShowCupName();
+    void TickVsSync();
     virtual void Draw();
     int SetRowState(int index, int state);  /* a course slot's sprite and state */
     int AdvanceRow(int index);

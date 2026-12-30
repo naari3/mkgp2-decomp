@@ -8,6 +8,7 @@ struct ChallengeGoalCamera; struct clMap; class clSea; class clRipple; struct Go
 /* The Suika (watermelon ball) coin challenge (src/game/clCGameMR.cpp). */
 struct clCGameMR : clCGame {
     virtual int Update();
+    void ReactToMelon();
     virtual void Draw();
     virtual ~clCGameMR();
     const struct MRCourseData *courseData;

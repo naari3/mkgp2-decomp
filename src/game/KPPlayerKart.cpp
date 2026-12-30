@@ -288,6 +288,103 @@ inline void KPPlayerKart::HideHand(HSD_JObj *hand)
     }
 }
 
+/* The part on the kart moves faster the faster the kart goes. */
+inline void KPPlayerKart::TickAttach() {
+    if (attach != 0 && attachJoint != 0) {
+        attach->Exec();
+        if ((int)attach->GetAnimFrame() % 30 == 0) {
+            int t = 0;
+            float mag = PSVECMag(&vel);
+            if (mag > 0.6f) {
+                t = 90;
+            } else if (mag > 0.4f) {
+                t = 60;
+            } else if (mag > 0.2f) {
+                t = 30;
+            }
+            attach->StartAnim(t, 1.0f, t + 30);
+        }
+        HSD_JObj *joint = attachJoint;
+        HSD_JObjSetupMatrix(joint);
+        attach->SetAnimBinding(joint->mtx);
+        attach->Exec();
+        attach->DriveAnimMatrix();
+    }
+}
+
+/* Shows the hand of the pose and hides the other two. */
+inline void KPPlayerKart::ShowHandPose() {
+    if (handPose == HANDPOSE_FIN) {
+        HideHand(handGoo);
+        HideHand(handPa);
+        ShowHand(handFin);
+    } else if (handPose == HANDPOSE_PA) {
+        HideHand(handGoo);
+        ShowHand(handPa);
+        HideHand(handFin);
+    } else {
+        ShowHand(handGoo);
+        HideHand(handPa);
+        HideHand(handFin);
+    }
+}
+
+/* The driver between upright and the full lean. */
+inline void KPPlayerKart::DriveLeanBetween(float leanFrame) {
+    hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[animBase]);
+    if (leanBlend > 0.0f) {
+        effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[leanSet + animBase]);
+        body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
+                                     1.0f - leanBlend, body->GetRootJObj());
+        if ((leanBlend -= 0.1f) <= 0.0f) {
+            leanBlend = 0.0f;
+            leanSet = 0;
+        }
+    } else {
+        body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
+    }
+}
+
+/* Plays the requested animation, blended in and at its end out again. */
+inline void KPPlayerKart::BlendAnim(float leanFrame) {
+    if (animNext != -1 && frame < frameEnd) {
+        hand->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
+        frame += speed;
+        if (inBlend < 1.0f) {
+            effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[animCur]);
+            body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
+                                         inBlend, body->GetRootJObj());
+            inBlend += inBlendStep;
+        } else {
+            parts[animNext]->Exec();
+            effect->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
+            body->BlendOrCopyTimed(effect->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
+        }
+    } else {
+        hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[leanSet + animBase]);
+        effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[animNext]);
+        body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
+                                     outBlend, body->GetRootJObj());
+        outBlend += outBlendStep;
+        if (outBlend >= 1.0f) {
+            animNext = 0;
+        }
+    }
+}
+
+/* Leans into the turn, upright again when going straight. */
+inline void KPPlayerKart::Lean() {
+    if (-0.26f < steer && steer < 0.26f) {
+        Float_ApproachZero(lean, 0.045f);
+    } else if (steer < 0.0f) {
+        if ((lean -= 0.045f) < -1.0f) {
+            lean = -1.0f;
+        }
+    } else if ((lean += 0.045f) > 1.0f) {
+        lean = 1.0f;
+    }
+}
+
 /* Per frame: eases steer to target and lean after it, plays the current
  * request (the win / result pose loops, the others blend in and out of
  * the steering poses), shows the hand joint of pose, bobs the engine and
@@ -302,15 +399,7 @@ int KPPlayerKart::Update(float target) {
 
     Float_Approach(steer, target, g_kartSteerStep);
 
-    if (-0.26f < steer && steer < 0.26f) {
-        Float_ApproachZero(lean, 0.045f);
-    } else if (steer < 0.0f) {
-        if ((lean -= 0.045f) < -1.0f) {
-            lean = -1.0f;
-        }
-    } else if ((lean += 0.045f) > 1.0f) {
-        lean = 1.0f;
-    }
+    Lean();
 
     float leanFrame = 30.0f * (2.0f - (1.0f + lean));
     if (animNext == KARTANIM_WIN || animNext == KARTANIM_LOSES) {
@@ -333,29 +422,7 @@ int KPPlayerKart::Update(float target) {
             animNext = 0;
         }
     } else if (animNext != 0) {
-        if (animNext != -1 && frame < frameEnd) {
-            hand->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
-            frame += speed;
-            if (inBlend < 1.0f) {
-                effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[animCur]);
-                body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
-                                             inBlend, body->GetRootJObj());
-                inBlend += inBlendStep;
-            } else {
-                parts[animNext]->Exec();
-                effect->DriveAnimAndSkin(frame, 0.0f, parts[animNext]);
-                body->BlendOrCopyTimed(effect->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
-            }
-        } else {
-            hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[leanSet + animBase]);
-            effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[animNext]);
-            body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
-                                         outBlend, body->GetRootJObj());
-            outBlend += outBlendStep;
-            if (outBlend >= 1.0f) {
-                animNext = 0;
-            }
-        }
+        BlendAnim(leanFrame);
     } else if (-0.26f < lean && lean < 0.26f) {
         DriveLean(KARTANIM_TAMB_CEN);
     } else if (0.9f < lean) {
@@ -363,34 +430,11 @@ int KPPlayerKart::Update(float target) {
     } else if (lean < -0.9f) {
         DriveLean(KARTANIM_TAMB_R);
     } else {
-        hand->DriveAnimAndSkin(leanFrame, 0.0f, parts[animBase]);
-        if (leanBlend > 0.0f) {
-            effect->DriveAnimAndSkin(-1.0f, 0.0f, parts[leanSet + animBase]);
-            body->BlendOrCopyTimed(effect->GetRootJObj(), hand->GetRootJObj(),
-                                         1.0f - leanBlend, body->GetRootJObj());
-            if ((leanBlend -= 0.1f) <= 0.0f) {
-                leanBlend = 0.0f;
-                leanSet = 0;
-            }
-        } else {
-            body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
-        }
+        DriveLeanBetween(leanFrame);
     }
 
     body->DriveAnimMatrix();
-    if (handPose == HANDPOSE_FIN) {
-        HideHand(handGoo);
-        HideHand(handPa);
-        ShowHand(handFin);
-    } else if (handPose == HANDPOSE_PA) {
-        HideHand(handGoo);
-        ShowHand(handPa);
-        HideHand(handFin);
-    } else {
-        ShowHand(handGoo);
-        HideHand(handPa);
-        HideHand(handFin);
-    }
+    ShowHandPose();
 
     bobPhase += 98.67f;
     float bob = 0.2f * (bobAmp * LUT_Sin12Bit(bobPhase));
@@ -398,26 +442,7 @@ int KPPlayerKart::Update(float target) {
     bob = 0.08f * (bobAmp * LUT_Sin12Bit(bobPhase));
     HSD_JObjSetTranslateY(cartBody, bob + bodyY);
 
-    if (attach != 0 && attachJoint != 0) {
-        attach->Exec();
-        if ((int)attach->GetAnimFrame() % 30 == 0) {
-            int t = 0;
-            float mag = PSVECMag(&vel);
-            if (mag > 0.6f) {
-                t = 90;
-            } else if (mag > 0.4f) {
-                t = 60;
-            } else if (mag > 0.2f) {
-                t = 30;
-            }
-            attach->StartAnim(t, 1.0f, t + 30);
-        }
-        HSD_JObj *joint = attachJoint;
-        HSD_JObjSetupMatrix(joint);
-        attach->SetAnimBinding(joint->mtx);
-        attach->Exec();
-        attach->DriveAnimMatrix();
-    }
+    TickAttach();
     return 1;
 }
 
