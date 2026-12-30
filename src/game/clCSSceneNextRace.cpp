@@ -49,7 +49,10 @@ class clRankLog;
 
 struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int coinsNeeded;
-    unsigned char creditReady, expired, multiple, changed, confirmed;
+    unsigned char creditReady;
+    unsigned char movedToYes;  /* the first credit has moved the cursor to yes */
+    unsigned char showYen;     /* options.coin: the price in yen (100 per coin), not in coins */
+    unsigned char changed, confirmed;
     unsigned char IsCreditReady() const;
     clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
         this->SetTimer(1200);
@@ -58,8 +61,8 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         int coins = CreditMgr_GetCoinsPerStart(1);
         if (coins > 1 && coins != coinsNeeded) changed = 1;
         creditReady = 0;
-        expired = 0;
-        multiple = g_backupData.options.coin;
+        movedToYes = 0;
+        showYen = g_backupData.options.coin;
         confirmed = 0;
         CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     }
@@ -72,11 +75,12 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
      * `do { ... break; } while (0)` gives the same code as the goto.
      * clRsContinueTaskBT::Select has the same goto. */
     /* Returns 1 once the choice is made. A press on yes with coins still
-     * missing only restarts the 1200-frame timer; with the coins in, it
-     * confirms the play (g_continueChosen) and tells the rank log
-     * (ResetRaceStagingState, OnRoundComplete). A press on no, or the timer running out, chooses no. A change
-     * in the coins needed restarts the timer, and the first credit to come
-     * in moves the cursor to yes once. */
+     * missing only rumbles, and the first such press restarts the
+     * 1200-frame timer; with the coins in, it confirms the play
+     * (g_continueChosen) and tells the rank log (ResetRaceStagingState,
+     * OnRoundComplete). A press on no, or the timer running out, chooses
+     * no. A change in the coins needed restarts the timer, and the first
+     * credit to come in moves the cursor to yes once. */
     virtual bool IsReady() {
     int oldNeeded = coinsNeeded;
     coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_NEXT_RACE);
@@ -115,8 +119,8 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
             }
             if (state == INPUT_STEP_PREV) {
                 SetCursor(0);
-            } else if (creditReady && creditReady != this->creditReady && !expired) {
-                expired = 1;
+            } else if (creditReady && creditReady != this->creditReady && !movedToYes) {
+                movedToYes = 1;
                 SetCursor(0);
             }
         }
@@ -149,7 +153,7 @@ finish:
                 DrawText(0, "Please insert", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
                 DrawText(0, "　　　　　　 %d coin(s)", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
             }
-        } else if (multiple) {
+        } else if (showYen) {
             if (changed) {
                 DrawText(0, "あと%d00円", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
                 DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
