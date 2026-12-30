@@ -277,7 +277,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
             model->SetJObjPositionXYZ(modelMatrix.v[12], modelMatrix.v[13],
                                             modelMatrix.v[14]);
             SetBodyAlpha(tireEffectsEnabled, model);
-            renderFrames = 60;
+            tornadoFadeFrames = 60;
             break;
         case ITEM_BOSS_GARAGA:
             if (!same) {
@@ -594,10 +594,10 @@ void KartVisual::Tick(int display) {
     if (secondaryVisualState != 0) {
         secondaryVisualStateFrames++;
     }
-    if (renderFrames > 0) {
-        renderFrames--;
+    if (tornadoFadeFrames > 0) {
+        tornadoFadeFrames--;
         model->SetJObjRotationY(model->GetJObjRotationY() - 3.0f);
-        model->SetColorAlphaOnly(Saturate<float>(2.0f * ((float)renderFrames / 60.0f), 0.0f,
+        model->SetColorAlphaOnly(Saturate<float>(2.0f * ((float)tornadoFadeFrames / 60.0f), 0.0f,
                                                        tireEffectsEnabled == 1 ? 0.3f : 0.7f));
     }
 
@@ -795,7 +795,7 @@ void KartVisual::Tick(int display) {
  * race is seen from this kart's driver seat. */
 void KartVisual::SubmitRender() {
 
-    if (driver->IsFirstPersonViewer() == 0 && renderFrames > 0) {
+    if (driver->IsFirstPersonViewer() == 0 && tornadoFadeFrames > 0) {
         Vec pos;
         model->GetJObjPositionVec(&pos);
         teSingleton<clDrawManager>::GetInstance()
@@ -853,7 +853,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     wheelScaleStep = 0.1f;
     previousSpinAngle = 0.0f;
     spinAngle = 0.0f;
-    renderFrames = -1;
+    tornadoFadeFrames = -1;
     SetTargetLean(0.0f);
     lean = 0.0f;
     visualState = 0;
