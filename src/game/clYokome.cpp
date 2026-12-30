@@ -197,11 +197,16 @@ JobRunner *JobRunner_GetInstance(void) {
     return g_jobRunner;
 }
 
+/* The runner lives in static storage: releasing it clears the bytes. */
+static void DestroyInstance(JobRunner *inst) {
+    if (inst != 0) {
+        memset(&g_jobRunnerStorage, 0, sizeof(JobRunner));
+    }
+}
+
 void JobRunner_Destroy(void) {
     if (g_jobRunner != 0) {
-        if (g_jobRunner != 0) {
-            memset(&g_jobRunnerStorage, 0, sizeof(JobRunner));
-        }
+        DestroyInstance(g_jobRunner);
         g_jobRunner = 0;
     }
 }

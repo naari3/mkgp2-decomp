@@ -1,7 +1,8 @@
 #ifndef GAME_CLRSCARD_H
 #define GAME_CLRSCARD_H
 
-/* Data of clRsCard.cpp that other units use. */
+/* What clRsCard.cpp gives other units: the card screen after a race and
+ * its print error captions. */
 
 #include "game/types/PrintErrorCaption.h"
 
@@ -11,5 +12,9 @@ extern "C" {
 extern const PrintErrorCaption g_printErrorCaptions[7];
 
 }
+
+struct clSceneInterface;
+/* The card screen of the continue flow (clRsContinue.cpp starts it). */
+clSceneInterface *clRsCard_Create();
 
 #endif /* GAME_CLRSCARD_H */

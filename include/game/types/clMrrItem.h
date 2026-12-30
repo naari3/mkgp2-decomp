@@ -46,5 +46,6 @@ struct clMrrItem {
     void Update();
     void Trigger();
     void CheckUsed();
+    inline void Pulse(float from, float to, int flashFrom, int flashTo);
 };
 #endif

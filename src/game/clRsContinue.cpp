@@ -19,6 +19,7 @@
 #include "game/GameIds.h"
 #include "game/clGame.h"
 #include "game/MenuFade.h"
+#include "game/clRsCard.h"
 struct clRsContinue : clSceneInterface {
     /* route: the scene Start creates for it, as each Start case shows. */
     enum Route {
@@ -61,7 +62,6 @@ struct clRsContinueGP : clRsContinue {
     virtual void Start(int);
     virtual void Finish(int);
 };
-clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
 extern "C" {
 struct clSceneInterface;
 }

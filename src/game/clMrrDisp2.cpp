@@ -170,10 +170,10 @@ void clMrrItem::Trigger() {
 
 /* One pulse of the marker over ten frames: zoom and size from from to to,
  * the flash from flashFrom to flashTo. */
-static inline void Pulse(clMrrItem *item, float from, float to, int flashFrom, int flashTo) {
-    item->zoom->Set(from, to, 10);
-    item->size->Set(from, to, 10);
-    item->flash->Set(flashFrom, flashTo, 10);
+inline void clMrrItem::Pulse(float from, float to, int flashFrom, int flashTo) {
+    zoom->Set(from, to, 10);
+    size->Set(from, to, 10);
+    flash->Set(flashFrom, flashTo, 10);
 }
 
 /* Steps the counters and the icon's states: it pops in at 1.5 and settles,
@@ -222,12 +222,12 @@ void clMrrItem::Update() {
             } else {
                 switch (category) {
                 case USE_THROWN:
-                    Pulse(this, 1.0f, 1.2f, 0, 255);
+                    Pulse(1.0f, 1.2f, 0, 255);
                     offset->Set(-59.0f, -59.0f, 1);
                     state = STATE_PULSE;
                     break;
                 case USE_SELF:
-                    Pulse(this, 1.0f, 1.2f, 0, 255);
+                    Pulse(1.0f, 1.2f, 0, 255);
                     state = STATE_PULSE;
                     break;
                 default:
@@ -246,9 +246,9 @@ void clMrrItem::Update() {
             break;
         case STATE_PULSE:
             if (reached == 1.2f) {
-                Pulse(this, 1.2f, 1.0f, 255, 0);
+                Pulse(1.2f, 1.0f, 255, 0);
             } else {
-                Pulse(this, 1.0f, 1.2f, 0, 255);
+                Pulse(1.0f, 1.2f, 0, 255);
             }
             break;
         }
