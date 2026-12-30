@@ -90,7 +90,9 @@ unsigned char g_cameraOff;
 BootTimer *g_bootTimer;
 /* 0 when the boot skips the device check ("no device check"). */
 unsigned char g_bootDeviceCheck;
+}
 unsigned char g_memoryManagerReady;
+extern "C" {
 /* Called at the start and at the end of every frame. */
 enum { FRAME_HOOK_BEGIN, FRAME_HOOK_END, FRAME_HOOK_COUNT };
 clCallback *g_frameHooks[FRAME_HOOK_COUNT] = { 0, 0 };
