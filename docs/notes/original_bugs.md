@@ -125,6 +125,7 @@ last section.
 | `NokoNoko::NokoNoko` | nokonoko/NokoNoko.cpp | The search for the nearest point of `kNokoNokoPath` measures point 0 every time (no index), so it always picks point 0 and the segment to point 1: every Koopa starts facing the line through those two points (x near 0) instead of along the path near it. The path is used for nothing else. | asm |
 | `g_attractKindNames` (`clCSSceneAttract_DebugPrint`) | clCSSceneAttract.cpp | A missing comma joins "PLAYDEMO" and "SALES2" into one string, so the debug overlay (from the clMiyazaki debug menu) names every kind from SALES2 on one off, and NAMCAM2, which the attract loop uses, gets the terminating null pointer for its `%s`. | asm |
 | `ItemSelect::StartRouletteSpin` (`RollSlot`) | ItemSelect.cpp | The roulette rolls `counter % 3` while the display and the button stop use `ItemSelect_SlotCount()` (3 or 5). In the five-choice mode (`g_itemChoiceMode` other than `ITEMCHOICE_THREE`, set only from the debug menu) a spin that is not stopped by hand never lands on the 4th or 5th slot (ITEM_DASH_KINOKO, ITEM_BANANA). The constant 3 is in the target (`mulli r0, r0, 0x3` at 0x800603A4). | asm |
+| `clItemBox::Idle` | clItemBox.cpp | The gone step counts its timer up by 1/180 a frame (a 3-second wait), but sets it to 1 on the first frame below 1, so the next frame the box pops out again: a broken box comes back as soon as its debris has burst. | reading |
 
 ## Reads and writes outside an array
 
