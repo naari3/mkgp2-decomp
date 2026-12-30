@@ -1373,6 +1373,28 @@ void clCarObject::UpdateCoinBonus() {
     }
 }
 
+/* The position, render matrix and wheels go to the driver model. */
+inline void clCarObject::PlaceDriver() {
+    Matrix44 mtxC;
+
+    position.Set(movement->orientation.m[3][0], movement->orientation.m[3][1], movement->orientation.m[3][2]);
+    visual->SetSpinAngle(movement->driveWheelSpin);
+    visual->ComposeRenderMatrix(&movement->previous, &mtxC);
+    Mtx4x4_TransposeTo4x3(&mtxC, worldMatrix);
+    KartDriver *drv = driver.get();
+    drv->SetWheel0TranslateY(-movement->GetWheelDrop(0));
+    drv = driver.get();
+    drv->SetWheel1TranslateY(-movement->GetWheelDrop(1));
+    drv = driver.get();
+    drv->SetWheel2TranslateY(-movement->GetWheelDrop(2));
+    drv = driver.get();
+    drv->SetWheel3TranslateY(-movement->GetWheelDrop(3));
+    drv = driver.get();
+    drv->SetFrontTireSpinAndPropeller(visual->GetSpinAngle());
+    drv = driver.get();
+    drv->SetRearTireSpin(visual->GetSpinAngle());
+}
+
 /* The physics step and what follows from it: the steering board shakes
  * while the kart turns hard or drives on terrain 4; the landing sound, and a
  * landed hop starts a drift; a wall bump costs a coin and ends the drift,
@@ -1384,7 +1406,6 @@ void clCarObject::UpdateCoinBonus() {
  * driver model and its item state machine runs. */
 void clCarObject::PerFrameStep(unsigned int buttons) {
     Matrix44 previous;
-    Matrix44 mtxC;
     Vec v_scaled = { 0.0f, 0.0f, 0.0f };
 
     v_scaled.x = (1.0f / 60.0f) * movement->velocity.x;
@@ -1480,22 +1501,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
             audio->PlayVoice(CHARAVOICE_DRIFT_SHIELD);
         }
     }
-    position.Set(movement->orientation.m[3][0], movement->orientation.m[3][1], movement->orientation.m[3][2]);
-    visual->SetSpinAngle(movement->driveWheelSpin);
-    visual->ComposeRenderMatrix(&movement->previous, &mtxC);
-    Mtx4x4_TransposeTo4x3(&mtxC, worldMatrix);
-    KartDriver *drv = driver.get();
-    drv->SetWheel0TranslateY(-movement->GetWheelDrop(0));
-    drv = driver.get();
-    drv->SetWheel1TranslateY(-movement->GetWheelDrop(1));
-    drv = driver.get();
-    drv->SetWheel2TranslateY(-movement->GetWheelDrop(2));
-    drv = driver.get();
-    drv->SetWheel3TranslateY(-movement->GetWheelDrop(3));
-    drv = driver.get();
-    drv->SetFrontTireSpinAndPropeller(visual->GetSpinAngle());
-    drv = driver.get();
-    drv->SetRearTireSpin(visual->GetSpinAngle());
+    PlaceDriver();
     if (isPlayer == 1) {
         HSD_FObjForceLinearInterp(0);
     }
