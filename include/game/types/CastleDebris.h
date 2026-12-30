@@ -23,8 +23,8 @@ struct CastleDebris {
     /* Bursts the first intact group within radius + 10 of at (XZ); its
      * index, or -1 when none is near. */
     int TriggerNear(Vec *at, float radius);
-    int CountActive();
-    unsigned char AllActive();
+    int CountBroken();
+    unsigned char AllBroken();
 };
 
 #endif /* GAME_TYPES_CASTLEDEBRIS_H */
