@@ -386,6 +386,19 @@ inline void clFlowRound::MoveSelection() {
     }
 }
 
+/* The course picture, the cup banner and the label go one after the other. */
+inline void clFlowRound::FadeOut() {
+    if (phaseTimer <= 5) {
+        courseAlpha = 1.0f - (float)phaseTimer / 5.0f;
+    }
+    if (phaseTimer <= 6) {
+        cupBannerAlpha = 1.0f - (float)phaseTimer / 6.0f;
+    }
+    if (phaseTimer <= 7) {
+        mirrorLabelAlpha = 1.0f - (float)phaseTimer / 7.0f;
+    }
+}
+
 /* One frame of the round select: PHASE_OPEN slides the cup and mode panels in
  * over 12 frames and fades in the rest, and at frame 30 starts the timer and
  * the lamp; PHASE_SELECT moves the choice with the wheel over the unlocked
@@ -502,15 +515,7 @@ int clFlowRound::Update() {
         }
         break;
     case PHASE_CLOSE:
-        if (phaseTimer <= 5) {
-            courseAlpha = 1.0f - (float)phaseTimer / 5.0f;
-        }
-        if (phaseTimer <= 6) {
-            cupBannerAlpha = 1.0f - (float)phaseTimer / 6.0f;
-        }
-        if (phaseTimer <= 7) {
-            mirrorLabelAlpha = 1.0f - (float)phaseTimer / 7.0f;
-        }
+        FadeOut();
         if (phaseTimer == 15) {
             guide->x = -24.0f;
         }

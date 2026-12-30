@@ -486,6 +486,59 @@ inline void clFlowCourse::MoveSelection() {
 }
 
 #include "game/clFlowCourseBanner.h"
+/* Holding cancel picks the reverse course and shows its mark. */
+inline void clFlowCourse::CheckReverse() {
+    if (GetInputManager()->GetPlayer(0)->GetHeld(INPUT_CANCEL)) {
+        reverse = 1;
+        ShowMark(this->reverseMark);
+    } else {
+        reverse = 0;
+        HideMark(this->reverseMark);
+    }
+}
+
+/* The picked row moves to the middle of the screen in 10 frames. */
+inline void clFlowCourse::MovePickToCenter() {
+    float t = (float)(timer - 20) / 10.0f;
+    float y =
+        g_courseRowLayouts[selected].y + t * (218.0f - g_courseRowLayouts[selected].y);
+    float x;
+    /* Original bug: the page test uses this cabinet's own selection,
+     * and `> 8` misses course 8, which is on the second page too
+     * (UpdateRemoteIcons tests `>= 8`; original_bugs.md). */
+    if (selection > 8) {
+        float from = g_courseRowLayouts[selected].x - 640.0f;
+        x = from + t * (320.0f - from);
+    } else {
+        x = g_courseRowLayouts[selected].x +
+            t * (320.0f - g_courseRowLayouts[selected].x);
+    }
+    slots[selected].sprite->SetPos(x, y);
+}
+
+/* Fades the frames, then lets the chosen row leave. */
+inline void clFlowCourse::TickDecided() {
+    if (timer <= 5 && leftFrame->alpha > 0.0f) {
+        float alpha = 1.0f - (float)timer / 5.0f;
+        FadeFrames(alpha);
+    }
+    if (timer > 42) {
+        SetRowState(selection, ROW_LEAVE);
+        SetupExitSprites();
+        exiting = 1;
+        advance = 1;
+        timer = 0;
+    }
+}
+
+/* Fades the map and the preview. */
+inline void clFlowCourse::FadeOut() {
+    float alpha = 1.0f - (float)timer / 5.0f;
+    map->alpha = alpha;
+    preview.SetWhiteAlpha(alpha);
+    HideMark(this->reverseMark);
+}
+
 /* One frame of the course select (16 courses on two pages of 8, only the
  * first page while firstHalfOnly): STATE_INTRO brings the rows in;
  * STATE_SELECT moves the choice with the wheel (the page scrolls between the
@@ -579,13 +632,7 @@ int clFlowCourse::Update() {
             PlaySelectChangeSE();
             g_syncCupId = selection;
         }
-        if (GetInputManager()->GetPlayer(0)->GetHeld(INPUT_CANCEL)) {
-            reverse = 1;
-            ShowMark(this->reverseMark);
-        } else {
-            reverse = 0;
-            HideMark(this->reverseMark);
-        }
+        CheckReverse();
         int next = nextFlow;
         switch (next) {
         case -1: {
@@ -640,21 +687,7 @@ int clFlowCourse::Update() {
             break;
         }
         if (timer <= 30) {
-            float t = (float)(timer - 20) / 10.0f;
-            float y =
-                g_courseRowLayouts[selected].y + t * (218.0f - g_courseRowLayouts[selected].y);
-            float x;
-            /* Original bug: the page test uses this cabinet's own selection,
-             * and `> 8` misses course 8, which is on the second page too
-             * (UpdateRemoteIcons tests `>= 8`; original_bugs.md). */
-            if (selection > 8) {
-                float from = g_courseRowLayouts[selected].x - 640.0f;
-                x = from + t * (320.0f - from);
-            } else {
-                x = g_courseRowLayouts[selected].x +
-                    t * (320.0f - g_courseRowLayouts[selected].x);
-            }
-            slots[selected].sprite->SetPos(x, y);
+            MovePickToCenter();
         }
         if (timer == 30) {
             centerSelected = 1;
@@ -668,24 +701,11 @@ int clFlowCourse::Update() {
         }
         break;
     case STATE_DECIDED:
-        if (timer <= 5 && leftFrame->alpha > 0.0f) {
-            float alpha = 1.0f - (float)timer / 5.0f;
-            FadeFrames(alpha);
-        }
-        if (timer > 42) {
-            SetRowState(selection, ROW_LEAVE);
-            SetupExitSprites();
-            exiting = 1;
-            advance = 1;
-            timer = 0;
-        }
+        TickDecided();
         break;
     case STATE_EXIT:
         if (timer <= 5) {
-            float alpha = 1.0f - (float)timer / 5.0f;
-            map->alpha = alpha;
-            preview.SetWhiteAlpha(alpha);
-            HideMark(this->reverseMark);
+            FadeOut();
         }
         if (timer >= 30) {
             StopRumble();

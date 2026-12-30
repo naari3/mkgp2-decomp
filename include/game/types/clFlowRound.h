@@ -68,6 +68,7 @@ struct clFlowRound : clFlowProcess {
     void ShowCupPanel();
     void CreateGuide();
     void CreateArrows();
+    void FadeOut();
     void TickTitle();
     virtual void Draw();
     int SetTileState(int index, int state);

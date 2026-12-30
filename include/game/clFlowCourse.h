@@ -83,6 +83,10 @@ private:
     inline void SetupExitSprites();
     void FadeFrames(float alpha);
     void BeginScroll(State scroll);
+    void MovePickToCenter();
+    void CheckReverse();
+    void TickDecided();
+    void FadeOut();
     void ScrollFrames();
 };
 
