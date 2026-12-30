@@ -132,8 +132,9 @@ inline void nsCarBodyDamage::clDamageAction::SetKartPos(float x, float y, float 
 
 /* One frame in the tornado: while the timer runs the kart circles the
  * start point twice a second on a radius that swells and shrinks, rises by
- * a falling speed and spins 6 degrees, kept 25 units under any ceiling;
- * once the timer is out it drops 0.85 a frame. */
+ * a speed that falls by 0.85 a frame, and spins 6 degrees a frame (a face
+ * hit on the way puts it 25 under the face); once the timer is out it drops
+ * 0.85 a frame. */
 inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (timer <= 0) {
         start.v[13] -= 0.85f;
