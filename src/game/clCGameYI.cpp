@@ -1,13 +1,6 @@
-/*
- * Coin challenge mini game (clCGameYI). One TU: Draw, Update, destructor,
- * constructor; it owns the coin course tables, the vtable and the RTTI of
- * clCGameYI / clCGame / clJobRunner. Flags: GC/2.6, -inline deferred
- * (functions below are in reverse address order), -RTTI on, -rostr. It owns
- * its whole .sdata2 pool. The 1.0f before 0.1f order comes from Input_IsIdle:
- * a 0.1f compared twice in Update's own body is CSE'd early and created before
- * 1.0f; inside an inline helper it is created after. CoinIcons::CoinIcons is
- * last in .text.
- */
+/* clCGameYI, the challenge game of the YOSHI STAGE (CUP_YI_CHALLENGE): pick up
+ * enough coins before time runs out. Built with -inline deferred: the functions
+ * are emitted in reverse source order. */
 #include "game/Clamp.h"
 #include "game/GameIds.h"
 #include "game/clItemBoxManager.h"
@@ -310,8 +303,6 @@ SpawnRow *g_coinChallengeCoinSets[3][2] = {
     {g_coinChallengeCoinsClass2, g_coinChallengeCoinsClass2}
 };
 
-typedef clInputInterface InputPlayer;
-
 /* The coin counter's sprites: CoinIcons::icons and g_coinChallengeHudPos. */
 enum CoinIcon {
     COINICON_PLATE,
@@ -364,10 +355,8 @@ inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float sca
     icons[i] = rc.CreateHandle(0);
 }
 
-class clScreenEffect;
-
-/* Last in .text, so first under -inline deferred. */
-CoinIcons::CoinIcons(int n) {
+/* goal: the coins to take. */
+CoinIcons::CoinIcons(int goal) {
     PreloadResource(RES_CH_COUNTER_PLATE);
     PreloadResource(RES_CH_COUNTER_SLASH);
     PreloadResource(RES_CHALLENGE_COIN);
@@ -386,9 +375,9 @@ CoinIcons::CoinIcons(int n) {
     sheet.Clear();
     CreateScaledIcon(sheet, COINICON_SLASH, RES_CH_COUNTER_SLASH, 0.8f);
     sheet.Clear();
-    CreateScaledIcon(sheet, COINICON_GOAL_TENS, n / 10 + RES_COIN_DIGIT_0, 0.6f);
+    CreateScaledIcon(sheet, COINICON_GOAL_TENS, goal / 10 + RES_COIN_DIGIT_0, 0.6f);
     sheet.Clear();
-    CreateScaledIcon(sheet, COINICON_GOAL_ONES, n % 10 + RES_COIN_DIGIT_0, 0.6f);
+    CreateScaledIcon(sheet, COINICON_GOAL_ONES, goal % 10 + RES_COIN_DIGIT_0, 0.6f);
     exiting = 0;
     slide = 0.0f;
 }
@@ -399,7 +388,6 @@ inline void CoinIcons::Reset() {
     SpriteLayer_SetResource(icons[COINICON_TENS], RES_BLANK);
 }
 
-/* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
     RaceGame_InitManagers();
     SetReverseRoundFlag(0);
@@ -493,7 +481,7 @@ int clCGameYI::Update() {
     if (active == 0) active = 1;
     GetRaceContextPtr()->PerFrameUpdate();
     if (g_raceEnded != 1) {
-        InputPlayer *input = GetInputManager()->GetPlayer(0);
+        clInputInterface *input = GetInputManager()->GetPlayer(0);
         DriveKart(input, car, scene);
     } else {
         Challenge_CoastKart(car, 0.2f);
