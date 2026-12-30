@@ -583,7 +583,7 @@ tried and does not keep the object, so try it again only in a new form:
   rows appear, TickIntro.
 - clCSScenePlayDemo.cpp LoadInputs, PlaceKart, CreateCamera; the demo scenes'
   steering angle and effect tick.
-- clCGameMR.cpp loading, copying and drawing the joints of a SuikaSlot;
+- clCGameMR.cpp loading, copying and drawing the joints of a FigureSet;
   clCGameDK.cpp through clCGame::DriveKart (it has its own NkShouldHoldBrake
   in the target).
 - KartItem.cpp the three held turns of ItemStateMachine; the item bus's

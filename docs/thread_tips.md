@@ -15852,7 +15852,7 @@ at a time and then all together. What is left as a private helper:
   its own copy of clGame.h.
 - **`p = new T; if (p) { p->a = ..; }` is a constructor,** and
   `T *self = g; if (self) { if (self->sprite) delete self->sprite; delete
-  self; }` a destructor (ItemDisplay, RumbleState, CardCreateState). In the
+  self; }` a destructor (TitleDisplay, RumbleState, CardCreateState). In the
   shadow boxes (BBox::Insert) a constructor changes what is inlined.
 - Finding such casts: take each cast out and compile. "Does not compile" is a
   real conversion, "same object" is one too many, "compiles but differs" is a
