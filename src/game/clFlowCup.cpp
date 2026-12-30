@@ -652,6 +652,23 @@ int clFlowCup::Update() {
     return -1;
 }
 
+/* The chosen cup over the others, with a star on the second page. */
+inline void clFlowCup::DrawChosenCup() {
+    if (slots[cursor].sprite != 0) {
+        slots[cursor].sprite->Draw();
+        if (mode == PAGE_SECOND) {
+            SpriteAnimSample info;
+
+            slots[cursor].sprite->Sample(g_cupIconIds[cursor].sub, &info);
+            SprSlot_Create(RES_CARDINFO_URA_STAR, 5, 0, 0, 0);
+            SprSlot_SetPos(info.x - 40.0f, 42.0f + info.y);
+            SprSlot_SetScale(0.8f, 0.8f);
+            SprSlot_SetColor(info.red, info.green, info.blue, info.alpha);
+            SprSlot_Commit();
+        }
+    }
+}
+
 /* Draws the page, the cup tiles with the cursor's on top (and on the ura
  * page its star), the cup name, the round marks and the message; during a
  * page turn also the other page and its icons. */
@@ -672,19 +689,7 @@ void clFlowCup::Draw() {
     if (state != STATE_PAGE_TURN && cursor % 2 == 1) {
         DrawSide();
     }
-    if (slots[cursor].sprite != 0) {
-        slots[cursor].sprite->Draw();
-        if (mode == PAGE_SECOND) {
-            SpriteAnimSample info;
-
-            slots[cursor].sprite->Sample(g_cupIconIds[cursor].sub, &info);
-            SprSlot_Create(RES_CARDINFO_URA_STAR, 5, 0, 0, 0);
-            SprSlot_SetPos(info.x - 40.0f, 42.0f + info.y);
-            SprSlot_SetScale(0.8f, 0.8f);
-            SprSlot_SetColor(info.red, info.green, info.blue, info.alpha);
-            SprSlot_Commit();
-        }
-    }
+    DrawChosenCup();
     if (state != STATE_PAGE_TURN && cursor % 2 == 0) {
         DrawSide();
     }

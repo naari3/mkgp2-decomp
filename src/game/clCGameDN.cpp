@@ -606,6 +606,28 @@ inline void clCGameDN::CountTimeDown() {
     }
 }
 
+inline void clCGameDN::ShowResult() {
+
+    if (coinCount > 15) {
+        coinCount = 15;
+    }
+    grid->pending = coinCount - grid->next;
+    SetChallengeCoins(coinCount);
+    int ok = MiniGame_GetTargetDistance();
+    ok = distance >= (float)ok;
+    if (reached) {
+        hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
+        car->GetDriver()->ResetOnGoal();
+    } else {
+        hud->ShowChallengeResult(0, CalcResultText(0, ok), (int)distance);
+        car->GetDriver()->ResetOnTimeout();
+    }
+    SaveResult(coinCount, reached);
+    timer->Exit();
+    scene->SetMode(CAMERA_ORBIT);
+    g_lakituStartAnimDone = 0;
+}
+
 /* The mode's frame. The time limit runs only until the flight and runs slow
  * during a hop. After the end: the result and coins are shown and saved, and
  * the mode returns the next scene once the result overlay is done (-2 until then). */
@@ -641,25 +663,7 @@ int clCGameDN::Update() {
             endDelay--;
         } else {
             if (resultFrames == 0) {
-
-                if (coinCount > 15) {
-                    coinCount = 15;
-                }
-                grid->pending = coinCount - grid->next;
-                SetChallengeCoins(coinCount);
-                int ok = MiniGame_GetTargetDistance();
-                ok = distance >= (float)ok;
-                if (reached) {
-                    hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
-                    car->GetDriver()->ResetOnGoal();
-                } else {
-                    hud->ShowChallengeResult(0, CalcResultText(0, ok), (int)distance);
-                    car->GetDriver()->ResetOnTimeout();
-                }
-                SaveResult(coinCount, reached);
-                timer->Exit();
-                scene->SetMode(CAMERA_ORBIT);
-                g_lakituStartAnimDone = 0;
+ShowResult();
             } else if (hud->ResultOverlayDone()) {
                 return TransitionToResult();
             }
@@ -904,6 +908,24 @@ inline void clCGameDN::StartFlight() {
     state = STATE_FLIGHT;
 }
 
+/* Six or more above the ground the leap has begun: the clock slows down and
+ * the jump camera takes over. */
+inline void clCGameDN::CheckLeap() {
+    float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
+    Vec pos;
+
+    Mtx_GetTranslation(&pos, mtx);
+    float ground = 0.0f;
+    Terrain_GetGroundHeight(&pos, &ground);
+    if (pos.y - ground >= 6.0f) {
+        last = pos;
+        gauge->Start();
+        jumpCam->state = JDCAM_HOP;
+        state = STATE_HOP;
+        launchTimer = 1.0f / 60.0f;
+    }
+}
+
 /* DRIVE: a kart 6 above the ground inside the start zone hops (slow motion);
  * crossing the first goal line from the start zone starts the flight.
  * FLIGHT: the distance counts until it lands; LANDED -> STOPPING at the
@@ -914,19 +936,7 @@ void clCGameDN::UpdateGameplay() {
     case STATE_DRIVE:
         if (car->IsAirborne() == 1) {
             if (IsLeaving() != 1) {
-                float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
-                Vec pos;
-
-                Mtx_GetTranslation(&pos, mtx);
-                float ground = 0.0f;
-                Terrain_GetGroundHeight(&pos, &ground);
-                if (pos.y - ground >= 6.0f) {
-                    last = pos;
-                    gauge->Start();
-                    jumpCam->state = JDCAM_HOP;
-                    state = STATE_HOP;
-                    launchTimer = 1.0f / 60.0f;
-                }
+                CheckLeap();
             }
         } else {
             if (pastGoal == 0) {

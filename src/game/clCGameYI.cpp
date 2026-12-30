@@ -455,6 +455,21 @@ inline void CoinIcons::UpdateIcons() {
         SpriteHandle_RecomputeCull(icons[i]);
 }
 
+inline void clCGameYI::ShowResult() {
+    SetChallengeCoins(awards);
+    if (won) {
+        hud->ShowChallengeResult(1, CalcResultText(1, 0), car->GetDriver()->coins);
+        car->GetDriver()->ResetOnGoal();
+    } else {
+        hud->ShowChallengeResult(0, CalcResultText(0, 0), car->GetDriver()->coins);
+        car->GetDriver()->ResetOnTimeout();
+    }
+    SaveResult(awards, won);
+    icons->exiting = 1;
+    scene->SetMode(CAMERA_ORBIT);
+    g_lakituStartAnimDone = 0;
+}
+
 /* The Yoshi Island coin challenge: drive and pick up targetCoins coins before
  * the time runs out. With a card, every divisor coins earns an award (the
  * coin before each step makes the next one the award coin, with its own
@@ -511,18 +526,7 @@ int clCGameYI::Update() {
         if (endDelay > 0) --endDelay;
         else {
             if (resultFrames == 0) {
-                SetChallengeCoins(awards);
-                if (won) {
-                    hud->ShowChallengeResult(1, CalcResultText(1, 0), car->GetDriver()->coins);
-                    car->GetDriver()->ResetOnGoal();
-                } else {
-                    hud->ShowChallengeResult(0, CalcResultText(0, 0), car->GetDriver()->coins);
-                    car->GetDriver()->ResetOnTimeout();
-                }
-                SaveResult(awards, won);
-                icons->exiting = 1;
-                scene->SetMode(CAMERA_ORBIT);
-                g_lakituStartAnimDone = 0;
+                ShowResult();
             } else if (hud->ResultOverlayDone()) return TransitionToResult();
             ++resultFrames;
         }
