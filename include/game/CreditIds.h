@@ -5,7 +5,8 @@
  * CreditMgr declarations (MnCardRenew.cpp) can use them. */
 
 /* Credit slots: what a credit is spent on (each has its own start cost;
- * the test menu can make the card slots free). */
+ * the test menu can make the card slots free). Our names; the card ones
+ * follow the test menu's BUY A CARD and RENEW A CARD lines. */
 enum CreditSlot {
     CREDIT_SLOT_ACTIVE = -1,      /* the slot CreditMgr_SetActiveSlot chose */
     CREDIT_SLOT_GAME = 0,
@@ -16,7 +17,8 @@ enum CreditSlot {
 };
 
 /* CreditMgr_GetPlayState: AmCoin_CanStart's answer, or FREE_PLAY when the
- * coin board has no credit string (free play is set). */
+ * coin board has no credit string (free play is set). Our names, from
+ * that use. */
 enum CreditPlayState {
     PLAYSTATE_NO_COIN = 0,   /* no credit and no coin in */
     PLAYSTATE_PARTIAL = 1,   /* some coins or credit, not enough to start */

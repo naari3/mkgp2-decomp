@@ -3,7 +3,8 @@
 
 /* Priorities of VoiceQueue_Push: from 1 up a smaller number wins
  * (VoiceQueue_CanPush); 0 and below always pass. The CPU ones name what the
- * kart used. */
+ * kart used. Our names, from the calls that push each priority (the game
+ * has none). */
 enum VoicePriority {
     VOICE_PRIORITY_GOAL = -2, /* passes even a queue muted for the goal */
     VOICE_PRIORITY_ANY_TIME = -1, /* always passes VoiceQueue_CanPush */

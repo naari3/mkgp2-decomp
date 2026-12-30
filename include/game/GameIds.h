@@ -5,7 +5,9 @@
  * Most variables stay int and only the values are named. g_ccClass and
  * g_characterId have their enum type: clCSSceneAccolade.cpp and
  * clFlowItem.cpp read them through a conversion that int does not give.
- * Each name comes from a string or table in the game; see the comments. */
+ * Most names come from a string, file or table in the game (see each
+ * comment). Where the game has none, the comment says the names are ours
+ * (guessed from how the values are used). */
 
 /* g_gameMode. PlayStats counts gp*, ta* and vs* plays by these values. */
 enum GameMode {
@@ -142,7 +144,8 @@ enum FlowStep {
  * after the flow's own steps: the race scene was entered (VS: the peers
  * then apply the course choice), the course is loaded and the peers wait
  * for each other ("RACE WAIT"), the race runs (VS: seeded and counted in
- * the play stats), and the race is over and the scene is being left. */
+ * the play stats), and the race is over and the scene is being left.
+ * Our names, from that use; only "RACE WAIT" is the game's word. */
 enum RaceSyncStep {
     SYNC_RACE_ENTER = 0x2A,
     SYNC_RACE_WAIT = 0x2B,
@@ -155,7 +158,8 @@ enum RaceSyncStep {
  * to the next linked race; the player goes to the card menu; the player's
  * play is over (game over, continue declined, a challenge minigame
  * finished). The continue screens of a linked game set FLOW_ENTRY_BT.
- * clCSPartsContPlayerBT also reads 0x2E, which no unit of the game sets. */
+ * clCSPartsContPlayerBT also reads 0x2E, which no unit of the game sets.
+ * Our names (the game has none for these values). */
 enum ResultSyncTarget {
     SYNC_COIN_MILAGE = 0x2F,
     SYNC_NEXT_RACE = 0x32,
@@ -176,6 +180,10 @@ enum CommonResource {
      * (tpl2_JP_DK_CHALLENGE.tpl). */
     RES_COIN_DIGIT_0 = 0x14BA
 };
+
+/* The game has no names for sprite ids, only the atlas files they sit in
+ * (tpl2_*.tpl, sprite_*.tpl): every RES_* name in this file (RES_BLANK
+ * above too) is ours, after the picture or where it is shown. */
 
 /* Sprites named after their picture (tools/res_rects.py --crop shows it),
  * one group per part of the game. */
@@ -1302,7 +1310,8 @@ enum ItemTileSprite {
 };
 
 /* The sync targets of the attract scene: the movie waits for the peers at its
- * second cut, a page runs, and a NamCam page waits for them at its end. */
+ * second cut, a page runs, and a NamCam page waits for them at its end.
+ * Our names (the game has none for these values). */
 enum AttractSyncTarget {
     SYNC_MOVIE_START = 3,
     SYNC_ATTRACT = 4,
@@ -1311,7 +1320,8 @@ enum AttractSyncTarget {
 
 /* Sync targets outside the flow and the race: the service (test) menu is
  * open (ServiceButton_Handler does nothing then), the boot PCB check is
- * shown, and the boot notice after it (skipped with *DEBUG DISPLAY). */
+ * shown, and the boot notice after it (skipped with *DEBUG DISPLAY).
+ * Our names (the game has none for these values). */
 enum SystemSyncTarget {
     SYNC_SERVICE_MENU = 0x35,
     SYNC_BOOT_PCB_CHECK = 0x36,
@@ -1324,7 +1334,8 @@ enum SystemSyncTarget {
  * things thrown ahead (shells, bombs, barrels); pies and the hallucination
  * mushroom; things dropped behind (bananas, blocks, oil); the cannons
  * (`hou 2`); conga and fart; the dash mushroom. No row has
- * ITEMCAT_UNUSED; -1 marks "no equip". */
+ * ITEMCAT_UNUSED; -1 marks "no equip". The game has no names for the
+ * categories: these are ours, from the rows' debug names. */
 enum ItemCategory {
     ITEMCAT_NONE = 0,
     ITEMCAT_HAMMER = 1,
@@ -1341,8 +1352,11 @@ enum ItemCategory {
 };
 
 /* Item ids (ItemObject::kind), named after the debug names in
- * g_itemClassTable (ItemClassTable.cpp). Ids whose name there is "***" or
- * missing have no constant. */
+ * g_itemClassTable (ItemClassTable.cpp). A row whose name there is "***"
+ * has a constant only when the code uses it; those names (the *_HIT forms,
+ * ITEM_BOMB_EXPLOSION, ITEM_SMALL_EXPLOSION, ITEM_BANANA_TRAIN_CAR) are
+ * ours, from that use, and so are the *_ALIAS and *_X2 / *_X3 ids past the
+ * table, which follow the item they stand for. */
 enum ItemId {
     ITEM_TEST = 0x00,
     ITEM_HAMMER_L = 0x01,
@@ -1692,7 +1706,7 @@ enum BgmId {
  * their files without the "ef_" / "eff_" prefix: FXMODEL_KIRI is kiri.dat,
  * FXMODEL_WARAI_LINE ef_warai_line.dat. */
 enum EffectModelId {
-    FXMODEL_NO_M = 0x00, /* no_model */
+    FXMODEL_NONE = 0x00, /* no_model */
     FXMODEL_CHANGE_SMOKE = 0x01, /* change_smoke.dat */
     FXMODEL_NOROI = 0x02, /* noroi.dat */
     FXMODEL_MUTEKI = 0x03, /* muteki.dat */
