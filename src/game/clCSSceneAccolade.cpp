@@ -196,8 +196,9 @@ static const Vec sBananaTrioRot[3] = {
     {9.5f, 340.5f, 358.0f},
 };
 static const float sBananaTrioScale[3] = {0.65f, 0.83f, 1.13f};
-/* No code reads this or sUnusedPumpPairVec; the names are ours. */
-static const Vec sUnusedPumpTrioVec = {0.0f, 1.0f, 1.0f};
+/* No code reads this or sUnusedPumpPairVec; the names are ours (after the
+ * tables next to them). */
+static const Vec sUnusedBananaTrioVec = {0.0f, 1.0f, 1.0f};
 static const Vec sPumpPairPos[2] = {
     {0.0f, -3.0f, 0.0f},
     {0.0f, -3.0f, 0.0f},
