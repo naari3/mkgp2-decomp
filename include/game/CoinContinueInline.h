@@ -12,7 +12,7 @@
  * Select and the constructor behind Update.
  */
 inline CoinContinue::CoinContinue()
-    : state(0), timer(20.0f), detail(new ChoicePanel(0, 1, 0xB)), prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5)) {
+    : state(STATE_OPENING), timer(20.0f), detail(new ChoicePanel(0, 1, 0xB)), prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, SPR_ANI_HANDLE_ROT, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 5)) {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     detail->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
     ItemDisplay_GetOrCreate()->Start(0x1AE8);
@@ -50,16 +50,16 @@ inline void CoinContinue::Select() {
     if (timer <= 0.0f) {
         detail->Choose(1, 0);
         detail->Close();
-        state = 2;
+        state = STATE_CLOSING;
     }
     if (detail->Choice() == 1) {
         TaPassword_ClearSavedText();
-        state = 2;
+        state = STATE_CLOSING;
     } else if (detail->Choice() == 0) {
         StoreTaRun(g_playerData, g_taRaceRecord);
-        state = 2;
+        state = STATE_CLOSING;
     }
-    if (state == 2) {
+    if (state == STATE_CLOSING) {
         prompt->FadeOut();
         timer = -1.0f;
     }
@@ -67,29 +67,29 @@ inline void CoinContinue::Select() {
 
 inline void CoinContinue::Update() {
     switch (state) {
-    case 0:
+    case STATE_OPENING:
         if (detail->IsOpen() == 1) {
-            state = 1;
+            state = STATE_CHOOSING;
         }
         break;
-    case 1:
+    case STATE_CHOOSING:
         Select();
         break;
-    case 2:
+    case STATE_CLOSING:
         if (detail->state == ChoicePanel::STATE_CLOSED) {
             ItemDisplay_GetOrCreate()->Hide();
             FadeObj *o = objs.at(0);
             o->tracks[0].Set(1.0f, 0.0f, 1.0f / 15.0f);
             o = objs.at(1);
             o->tracks[0].Set(1.0f, 0.0f, 1.0f / 15.0f);
-            state = 3;
+            state = STATE_DONE;
         }
         break;
-    case 3:
+    case STATE_DONE:
         break;
     }
     GetFader()->SetTime(timer);
-    if (state != 1) {
+    if (state != STATE_CHOOSING) {
         detail->Update(0, 0);
     }
     prompt->Tick();

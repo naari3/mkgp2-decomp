@@ -136,8 +136,17 @@ struct RecordBanner {
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef nsMenuUtil::clStringNode TextNode;
 
-/* Coin continue panel (0x1C bytes). */
+/* Coin continue panel (0x1C bytes): shows the run's password under the
+ * LANG_SAVE_PASSWORD text with a two-way choice. Choice 0 stores the run in
+ * the player data, choice 1 clears the password; when the 20 seconds run
+ * out, choice 1 is taken. */
 struct CoinContinue {
+    enum State {
+        STATE_OPENING = 0, /* until the yes/no panel is open */
+        STATE_CHOOSING = 1,
+        STATE_CLOSING = 2, /* until the panel is closed; then the texts fade */
+        STATE_DONE = 3
+    };
     int state;
     float timer;
     std::auto_ptr<ChoicePanel> detail;

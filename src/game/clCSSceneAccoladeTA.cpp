@@ -516,7 +516,7 @@ void clCSSceneAccoladeTA::Update() {
         break;
     case STATE_COIN:
         coin->Update();
-        if (coin->state == 3) {
+        if (coin->state == CoinContinue::STATE_DONE) {
             state = STATE_COIN_OUT;
             timer = 0.0f;
         }

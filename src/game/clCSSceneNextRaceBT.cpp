@@ -88,11 +88,11 @@ struct clCSSceneNextRaceBT : clSceneInterface {
     };
     int state;
     float time;
-    /* unused10..18: written by the constructor, never read */
+    /* unused10..1C: written by the constructor, never read */
     int unused10;
     int unused14;
     int unused18;
-    unsigned char x1c;
+    unsigned char unused1C;
     float scroll;
     unsigned char joined;
     float scrollMin;
@@ -255,7 +255,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     unused10 = 0;
     unused14 = 1;
     unused18 = g_nextRaceCountdownFrames + 1;
-    x1c = 0;
+    unused1C = 0;
     scroll = 640.0f;
     joined = 0;
     scrollMin = 0.0f;
