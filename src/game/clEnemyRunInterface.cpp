@@ -94,7 +94,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     avoidanceEnabled = 0;
     spinning = 0;
     collisionTimer = 0;
-    grounded = 1;
+    spinAllowed = 1;
     collision.Set(0.0f,0.0f,0.0f);
     push.Set(0.0f,0.0f,0.0f);
     vector12C.Set(0.0f,0.0f,0.0f);
@@ -1122,7 +1122,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 /* Starts a hop (upward speed 2.5, the jump animation) unless the kart is off
  * the ground, already hopping (spinning) or was just hit. */
 void clEnemyRunInterface::StartSpin() {
-    if (grounded) {
+    if (spinAllowed) {
         unsigned char busy = 0;
         if (spinning || collisionTimer > 0) {
             busy = 1;
@@ -1230,7 +1230,7 @@ void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
 
 void clEnemyRunInterface::SetYawBias(float v) { yawBias = v; }
 void clEnemyRunInterface::SetTurnStep(float v) { turnStep = v; }
-void clEnemyRunInterface::SetGrounded(unsigned char v) { grounded = v; }
+void clEnemyRunInterface::SetSpinAllowed(unsigned char v) { spinAllowed = v; }
 void clEnemyRunInterface::SetPosition(float *pos) {
     position.x = pos[0];
     position.y = pos[1];

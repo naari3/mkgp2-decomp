@@ -201,11 +201,11 @@ void clEnemyThink::Update() {
     physics->SetYawBias(this->drive->GetYawBias());
     physics = run.get();
     physics->SetTurnStep(this->drive->GetTurnStep());
-    unsigned char grounded = 0;
-    if (posture->GetState() == 0 && !this->drive->IsNoSpin()) {
-        grounded = 1;
+    unsigned char spinAllowed = 0;
+    if (posture->GetState() == POSTURE_NORMAL && !this->drive->IsNoSpin()) {
+        spinAllowed = 1;
     }
-    run->SetGrounded(grounded);
+    run->SetSpinAllowed(spinAllowed);
     run->SetWarped(0);
     WarpDashMgr *warp = WarpDashMgr_GetInstance(0);
     int zone = warp->FindWarpZone(position.x, position.y, position.z);

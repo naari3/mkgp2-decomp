@@ -37,7 +37,8 @@ public:
     float angularVelocity,yawBias,turnStep,slipStrength;
     unsigned char avoidanceEnabled,avoiding;
     int cooldown;
-    unsigned char grounded,spinning; /* spinning: set by clEnemyRunInterface::StartSpin */
+    unsigned char spinAllowed; /* StartSpin starts a spin only when set (normal posture) */
+    unsigned char spinning;    /* set by clEnemyRunInterface::StartSpin */
     Vec3c spinLift,spinFall; /* StartSpin hop: upward speed, and the fall that gravity adds each frame */
     int collisionTimer;
     int itemBoost;  /* 2: SetItemBoost(1) asked for a boost: boostTimer starts at 120 */
@@ -57,7 +58,7 @@ public:
     float fallingVelocity;
     unsigned char airborne;
     Vec targetPosition,velocity;
-    unsigned char warped;
+    unsigned char warped; /* set for the frame of a warp; never read */
     int currentPath,previousPath;
     float pathBlend;
 
@@ -68,7 +69,7 @@ public:
     void SetSpeedImmediate(float minSpeed, float maxSpeed);
     void SetYawBias(float v);
     void SetTurnStep(float v);
-    void SetGrounded(unsigned char v);
+    void SetSpinAllowed(unsigned char v);
     void SetPosition(float *pos);
     void AddYaw(float v);
     void SetYaw(float v);
