@@ -192,6 +192,7 @@ struct KartDriver {
     int AddTireSpin(float value);
     unsigned char IsHidden();
     int Render(int mode, int context);
+    void RenderDriver(int mode);
     int SetSteerYaw(float y);
     int AddRearTireSpin(float value);
     int SetWheel0TranslateY(float y);
@@ -201,9 +202,12 @@ struct KartDriver {
     int SetRearTireSpin(float value);
     int SetFrontTireSpinAndPropeller(float pitch);
     int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int kartType);
+    void FindCannonJoints();
+    void CreateItemDisplays();
     unsigned char IsBehind(struct Vec *from, struct Vec *to);
     int ShowCannonAmmo(int ammo);
     int UpdateEquipped();
+    void SpinCannon();
     int TickKlaxon(int buttons);
     int TickBeroAttack();
     int TickBiyoyonPunch();
@@ -238,7 +242,11 @@ struct KartDriver {
     void SetOutBlendStep(float step) { outBlendStep = step; }
     void AddSway(float phase) { swayPhase += phase; }
     unsigned char UseItem(unsigned char force, unsigned char throwBack);
+    void SelectTarget(unsigned char throwBack, ItemClassRow *itemClass);
     unsigned char EquipItem(int item);
+    void SelectHoldPose();
+    void LoadCannon();
+    void ShowAimLine();
     int CancelHeldItem();
     int GetCurrentItemId();
     void ClearCurrentItem();

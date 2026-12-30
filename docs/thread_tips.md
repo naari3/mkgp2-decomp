@@ -16166,6 +16166,18 @@ runs written out more than once. What decided whether a helper fits:
   reference (`KartDriver *&driver`, `const float &scale`), often matches where
   all-by-value and all-by-reference both differ.
 
+### Splitting a long update function (12-30)
+
+`python3 -I tools/helpers/extract_blocks.py find FILE FUNCTION 7` tries every
+block and case body of a function as an inline helper (as a member when the
+function is one) and lists those that leave the object code as it is; `apply
+FILE LINE NAME "comment"` writes one. A first run over the item, effect,
+screen and challenge game files found about 140, among them the in-hand phase
+of 30 items (`TickHeld`). Take a block only when it is one step that can be
+named, and leave it when it needs a loop counter by reference. In a unit with
+`-inline deferred` (clFlowItem.cpp) every added inline changes the numbers of
+the exception tables, so `find` prints nothing there: check by a real build.
+
 ### Signs of a written-out inline (12-30)
 
 A local that is reused for unrelated things, a `T *const` local or a struct

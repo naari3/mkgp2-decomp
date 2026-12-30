@@ -118,6 +118,8 @@ struct ItemObject {
     int CheckCollision();
     int IsContactActive();
     void DispatchHit(signed char kind, Vec *pos, KartDriver *kart);
+    void GetCenter(Vec &itemPos);
+    void MoveToKartFront(KartDriver *target, Vec &out);
     KartDriver *GetContactKart();
     int AddHitEntry();
     unsigned char RemoveHitEntry(int unused, int *outTotal = 0);
