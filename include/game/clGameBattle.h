@@ -17,6 +17,9 @@ public:
     clGameBattle();
     virtual ~clGameBattle();
     virtual int Update();
+    void StepTimeLimit();
+    void StepLapOrGoal();
+    void PublishRouletteSlots();
     virtual void Draw();
 
     /* filled by VSMode_Init */

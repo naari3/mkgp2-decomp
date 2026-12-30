@@ -72,8 +72,11 @@ public:
      * always -1. */
     int GameTestTopMenu_Page(int phase, int startCursor);
     int GameSetting_Page(int phase, int startCursor);
+    void ChangeSetting();
     int GameSetting_Page_EngA(int phase, int startCursor);
+    void ChangeSettingEngA();
     int GameSetting_Page_Eng(int phase, int startCursor);
+    void ChangeSettingEng();
     int IoTest_Page(int phase, int startCursor);
     int HandleInitialize_Page(int phase, int startCursor);
     int SwitchTest_Page(int phase, int startCursor);
@@ -89,6 +92,8 @@ public:
     int CardDataCheck_UI(int phase, int startCursor);
     int CardDataTransfer_UI(int phase, int startCursor);
     int CardRW_DataRepair_Page(int phase, int startCursor);
+    void StepRepairJob();
+    void DrawDataRepair();
     int CardRW_Reprint_Page(int phase, int startCursor);
     int CardRW_HardwareInit_Page(int phase, int startCursor);
     int CardRW_Renew_Page(int phase, int startCursor);

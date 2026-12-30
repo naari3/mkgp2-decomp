@@ -36,6 +36,8 @@ public:
     void ZeroInit();
     void ShowJoint(struct HSD_JObj *joint);
     void HideJoint(struct HSD_JObj *joint);
+    void ShowShortRoundJoints();
+    void ShowLongRoundJoints();
     int Load(int course);
     void RenderSubsystemPass4_Timed();
     void RenderSubsystemPass2_Timed();

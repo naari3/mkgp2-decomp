@@ -445,6 +445,76 @@ static void SetLamps(int on) {
     }
 }
 
+/* The goal on the card: at 150 cc a course visited with the ghost, or a new
+ * best time without it; at 100 cc a top-three time extends the streak; then
+ * the result for the titles. */
+inline void clGameTimeAttack::RecordCourseResult(int rank) {
+    if (g_ccClass == CCCLASS_150) {
+        if (g_taGhostEnabled) {
+            if (g_finalRacePosition == 0) g_playerData.MarkCourseVisited();
+        } else {
+            float time = g_totalRaceTime;
+            TaRecord *record = SelectTaRecord(g_reverseRoundFlag, g_cupId);
+            if (time < record->time) {
+                g_playerData.MarkCourseCompleted();
+                PlayStats_IncTaBestRecord();
+            }
+        }
+    } else if (g_ccClass == CCCLASS_100 && rank < 3) g_playerData.IncStreak();
+    clRankLog *stats = teSingleton<clRankLog>::GetInstance();
+    if (stats) {
+        stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
+        stats->CaptureRoundContext(rank, g_totalRaceTime);
+        stats->FinalizeRacePlayCountThenTitle();
+    }
+}
+
+/* The time limit counted down; at zero the time-up banner. */
+inline void clGameTimeAttack::StepTimeLimit() {
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded && g_raceTimeRemaining > 0.0f) {
+        g_raceTimeRemaining -= 1.0f / 60.0f;
+        if (g_raceTimeRemaining <= 0.0f) {
+            g_raceTimeRemaining = 0.0f;
+            hud->ShowTimeUp();
+            g_sceneTransitionTimer = 180;
+            RaceSound_OnFinish(0);
+        }
+    }
+}
+
+/* After a boost the lamps blink for half a second, then stay lit while boosts
+ * are left. */
+inline void clGameTimeAttack::StepItemLamps() {
+    if (g_taItemUseCooldown != 0) {
+        if (--g_taItemUseCooldown == 0) {
+            if (g_taBoostItemsLeft != 0) {
+                SetLamps(1);
+            } else {
+                SetLamps(0);
+            }
+        } else if (!(g_taItemUseCooldown & 1)) {
+            SetLamps(1);
+        } else {
+            SetLamps(0);
+        }
+    }
+}
+
+/* One boost used: noted for the titles, the dash, the icon shows the boosts
+ * left and the lamps start blinking. */
+inline void clGameTimeAttack::UseBoostItem() {
+    clRankLog *stats = teSingleton<clRankLog>::GetInstance();
+    if (stats) stats->OnItemUsed(GetDisplayBufferIndex(), 0);
+    g_carObjects[0]->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
+    --g_taBoostItemsLeft;
+    if (g_taItemIcon) {
+        if (g_taBoostItemsLeft == 2) g_taItemIcon->SetItem(ITEM_DASH_KINOKO_X2, 0);
+        if (g_taBoostItemsLeft == 1) g_taItemIcon->SetItem(ITEM_DASH_KINOKO, 0);
+        if (g_taBoostItemsLeft == 0) g_taItemIcon->SetItem(-1, 0);
+    }
+    g_taItemUseCooldown = 30;
+}
+
 /* A frame of the time trial: drives the player's kart from the pedals and
  * wheel (below 150cc the kart accelerates by itself after 4 seconds
  * without either pedal), uses a dash mushroom on the item button while any
@@ -496,16 +566,7 @@ int clGameTimeAttack::Update()
             if (render->GetCurrentItemId() != -1) {
                 if (!g_carObjects[0]->IsInWarpZone()) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && render->UseItem(0, 0)) {
-                        clRankLog *stats = teSingleton<clRankLog>::GetInstance();
-                        if (stats) stats->OnItemUsed(GetDisplayBufferIndex(), 0);
-                        g_carObjects[0]->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
-                        --g_taBoostItemsLeft;
-                        if (g_taItemIcon) {
-                            if (g_taBoostItemsLeft == 2) g_taItemIcon->SetItem(ITEM_DASH_KINOKO_X2, 0);
-                            if (g_taBoostItemsLeft == 1) g_taItemIcon->SetItem(ITEM_DASH_KINOKO, 0);
-                            if (g_taBoostItemsLeft == 0) g_taItemIcon->SetItem(-1, 0);
-                        }
-                        g_taItemUseCooldown = 30;
+                        UseBoostItem();
                     }
                 }
             } else render->EquipItem(ITEM_DASH_KINOKO);
@@ -557,19 +618,7 @@ int clGameTimeAttack::Update()
             g_taGhostCar->GetDriver()->coins += coins;
         }
     }
-    if (g_taItemUseCooldown != 0) {
-        if (--g_taItemUseCooldown == 0) {
-            if (g_taBoostItemsLeft != 0) {
-                SetLamps(1);
-            } else {
-                SetLamps(0);
-            }
-        } else if (!(g_taItemUseCooldown & 1)) {
-            SetLamps(1);
-        } else {
-            SetLamps(0);
-        }
-    }
+    StepItemLamps();
     if (!g_taFirstFrameDone) g_taFirstFrameDone = 1;
     if (demoCamera) {
         scene->SetMode(CAMERA_FOLLOW);
@@ -601,15 +650,7 @@ int clGameTimeAttack::Update()
     scene->GetInterest(&g_taCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_taCamEye, g_taCamInterest);
-    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded && g_raceTimeRemaining > 0.0f) {
-        g_raceTimeRemaining -= 1.0f / 60.0f;
-        if (g_raceTimeRemaining <= 0.0f) {
-            g_raceTimeRemaining = 0.0f;
-            hud->ShowTimeUp();
-            g_sceneTransitionTimer = 180;
-            RaceSound_OnFinish(0);
-        }
-    }
+    StepTimeLimit();
     Tachometer_RenderDigits();
     Race_ShowStatus(hud, g_carObjects[0]);
     hud->SetCoinCount(g_carObjects[0]->GetDriver()->coins);
@@ -624,24 +665,7 @@ int clGameTimeAttack::Update()
             g_raceResultCode = -1;
             int rank = TaRecord_InsertResult(g_playerData.name, g_playerData.title, g_playerData.titleParam, g_playerData.titleName, GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);
             jyugemuFlag->SetKartDriver(g_carObjects[0]->GetDriver());
-            if (g_ccClass == CCCLASS_150) {
-                if (g_taGhostEnabled) {
-                    if (g_finalRacePosition == 0) g_playerData.MarkCourseVisited();
-                } else {
-                    float time = g_totalRaceTime;
-                    TaRecord *record = SelectTaRecord(g_reverseRoundFlag, g_cupId);
-                    if (time < record->time) {
-                        g_playerData.MarkCourseCompleted();
-                        PlayStats_IncTaBestRecord();
-                    }
-                }
-            } else if (g_ccClass == CCCLASS_100 && rank < 3) g_playerData.IncStreak();
-            clRankLog *stats = teSingleton<clRankLog>::GetInstance();
-            if (stats) {
-                stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
-                stats->CaptureRoundContext(rank, g_totalRaceTime);
-                stats->FinalizeRacePlayCountThenTitle();
-            }
+            RecordCourseResult(rank);
             hud->ShowFinish();
             scene->SetMode(CAMERA_ORBIT);
             RaceSound_OnFinish(1);

@@ -14,6 +14,8 @@ public:
     clGameSingle();
     virtual ~clGameSingle();
     virtual int Update();
+    void CheckTimeUp();
+    void StepLapOrGoal();
     virtual void Draw();
     LakituStart *lakitu;
     JyugemuFlag *jyugemuFlag;

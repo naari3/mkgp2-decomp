@@ -622,6 +622,68 @@ inline void clMap::HideJoint(HSD_JObj *joint) {
     }
 }
 
+/* The short round's joints shown (its road casting shadows, and the normal
+ * or the reverse one), the long round's hidden. */
+inline void clMap::ShowShortRoundJoints() {
+    if (shortRoadJoint) {
+        models[0]->SetFlags(RENDER_SHADOW, shortRoadJoint);
+    }
+    ShowJoint(shortBranchJoint);
+    ShowJoint(shortRoadJoint);
+    ShowJoint(shortAlphaJoint);
+    if (secondShortBranchJoint) {
+        secondaryModel->ShowJObj(secondShortBranchJoint, JOBJ_HIDDEN);
+    }
+    HideJoint(longBranchJoint);
+    HideJoint(longRoadJoint);
+    HideJoint(longAlphaJoint);
+    if (secondLongBranchJoint) {
+        secondaryModel->HideJObj(secondLongBranchJoint, JOBJ_HIDDEN);
+    }
+    if (!g_reverseRoundFlag) {
+        ShowJoint(shortNormalJoint);
+        HideJoint(longNormalJoint);
+        HideJoint(shortReverseJoint);
+        HideJoint(longReverseJoint);
+    } else {
+        HideJoint(shortNormalJoint);
+        HideJoint(longNormalJoint);
+        ShowJoint(shortReverseJoint);
+        HideJoint(longReverseJoint);
+    }
+}
+
+/* The long round's joints shown (its road casting shadows, and the normal
+ * or the reverse one), the short round's hidden. */
+inline void clMap::ShowLongRoundJoints() {
+    if (longRoadJoint) {
+        models[0]->SetFlags(RENDER_SHADOW, longRoadJoint);
+    }
+    ShowJoint(longBranchJoint);
+    ShowJoint(longRoadJoint);
+    ShowJoint(longAlphaJoint);
+    if (secondLongBranchJoint) {
+        secondaryModel->ShowJObj(secondLongBranchJoint, JOBJ_HIDDEN);
+    }
+    HideJoint(shortBranchJoint);
+    HideJoint(shortRoadJoint);
+    HideJoint(shortAlphaJoint);
+    if (secondShortBranchJoint) {
+        secondaryModel->ShowJObj(secondShortBranchJoint, JOBJ_HIDDEN);
+    }
+    if (!g_reverseRoundFlag) {
+        HideJoint(shortNormalJoint);
+        ShowJoint(longNormalJoint);
+        HideJoint(shortReverseJoint);
+        HideJoint(longReverseJoint);
+    } else {
+        HideJoint(shortNormalJoint);
+        HideJoint(longNormalJoint);
+        HideJoint(shortReverseJoint);
+        ShowJoint(longReverseJoint);
+    }
+}
+
 /* Loads the current course (g_cupId; 0 for a bad course): its model and
  * collision archive with the scene lights, the course objects (in versus,
  * except on the PAC-MAN and Rainbow courses, the shared versus set) and
@@ -779,59 +841,9 @@ int clMap::Load(int course) {
             models[0]->SetFlags(RENDER_SHADOW, shareRoadJoint);
         }
         if (!g_longRoundFlag) {
-            if (shortRoadJoint) {
-                models[0]->SetFlags(RENDER_SHADOW, shortRoadJoint);
-            }
-            ShowJoint(shortBranchJoint);
-            ShowJoint(shortRoadJoint);
-            ShowJoint(shortAlphaJoint);
-            if (secondShortBranchJoint) {
-                secondaryModel->ShowJObj(secondShortBranchJoint, JOBJ_HIDDEN);
-            }
-            HideJoint(longBranchJoint);
-            HideJoint(longRoadJoint);
-            HideJoint(longAlphaJoint);
-            if (secondLongBranchJoint) {
-                secondaryModel->HideJObj(secondLongBranchJoint, JOBJ_HIDDEN);
-            }
-            if (!g_reverseRoundFlag) {
-                ShowJoint(shortNormalJoint);
-                HideJoint(longNormalJoint);
-                HideJoint(shortReverseJoint);
-                HideJoint(longReverseJoint);
-            } else {
-                HideJoint(shortNormalJoint);
-                HideJoint(longNormalJoint);
-                ShowJoint(shortReverseJoint);
-                HideJoint(longReverseJoint);
-            }
+            ShowShortRoundJoints();
         } else {
-            if (longRoadJoint) {
-                models[0]->SetFlags(RENDER_SHADOW, longRoadJoint);
-            }
-            ShowJoint(longBranchJoint);
-            ShowJoint(longRoadJoint);
-            ShowJoint(longAlphaJoint);
-            if (secondLongBranchJoint) {
-                secondaryModel->ShowJObj(secondLongBranchJoint, JOBJ_HIDDEN);
-            }
-            HideJoint(shortBranchJoint);
-            HideJoint(shortRoadJoint);
-            HideJoint(shortAlphaJoint);
-            if (secondShortBranchJoint) {
-                secondaryModel->ShowJObj(secondShortBranchJoint, JOBJ_HIDDEN);
-            }
-            if (!g_reverseRoundFlag) {
-                HideJoint(shortNormalJoint);
-                ShowJoint(longNormalJoint);
-                HideJoint(shortReverseJoint);
-                HideJoint(longReverseJoint);
-            } else {
-                HideJoint(shortNormalJoint);
-                HideJoint(longNormalJoint);
-                HideJoint(shortReverseJoint);
-                ShowJoint(longReverseJoint);
-            }
+            ShowLongRoundJoints();
         }
     }
     ProcessSystemTick(0);

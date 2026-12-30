@@ -1576,10 +1576,42 @@ inline void clTestMode::SaveGameSettings() {
     next = TESTPAGE_TOP;
 }
 
+/* The test button changes the setting under the cursor; on EXIT the settings are applied and saved. */
+inline void clTestMode::ChangeSetting() {
+    BackupData *cs;
+    if (cursor == OPTION_PCB_ID) {
+        cs = data;
+        if (++cs->options.cabinet > 4) data->options.cabinet = 1;
+    }
+    if (cursor == OPTION_CARD_RW) {
+        ToggleSetting(&data->options.cardRw);
+    }
+    if (cursor == OPTION_STEERING_POWER) {
+        cs = data;
+        cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
+    }
+    if (cursor == OPTION_CAMERA) {
+        ToggleSetting(&data->options.camera);
+    }
+    if (cursor == OPTION_COIN) {
+        ToggleSetting(&data->options.coin);
+    }
+    if (cursor == OPTION_VS_BONUS) {
+        ToggleSetting(&data->options.vsBonus);
+    }
+    if (cursor == OPTION_ITEM_BUTTON) {
+        NextItemButtonColor();
+    }
+    if (cursor == OPTION_EXIT) {
+        CardRwAvailable_Set(data->options.cardRwAvailable);
+        CardRwOff_Set(data->options.cardRw == 0 ? 1 : 0);
+        SaveGameSettings();
+    }
+}
+
 /* The game settings page of region 0 (JPN). */
 int clTestMode::GameSetting_Page(int phase, int startCursor)
 {
-    BackupData *cs;
     if (phase == TESTPHASE_ENTER) cursor = OPTION_EXIT;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
@@ -1593,34 +1625,7 @@ int clTestMode::GameSetting_Page(int phase, int startCursor)
             data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
         if (pl->IsPressed(INPUT_TEST)) {
-            if (cursor == OPTION_PCB_ID) {
-                cs = data;
-                if (++cs->options.cabinet > 4) data->options.cabinet = 1;
-            }
-            if (cursor == OPTION_CARD_RW) {
-                ToggleSetting(&data->options.cardRw);
-            }
-            if (cursor == OPTION_STEERING_POWER) {
-                cs = data;
-                cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
-            }
-            if (cursor == OPTION_CAMERA) {
-                ToggleSetting(&data->options.camera);
-            }
-            if (cursor == OPTION_COIN) {
-                ToggleSetting(&data->options.coin);
-            }
-            if (cursor == OPTION_VS_BONUS) {
-                ToggleSetting(&data->options.vsBonus);
-            }
-            if (cursor == OPTION_ITEM_BUTTON) {
-                NextItemButtonColor();
-            }
-            if (cursor == OPTION_EXIT) {
-                CardRwAvailable_Set(data->options.cardRwAvailable);
-                CardRwOff_Set(data->options.cardRw == 0 ? 1 : 0);
-                SaveGameSettings();
-            }
+            ChangeSetting();
         }
     }
     if (phase == TESTPHASE_DRAW) {
@@ -1649,11 +1654,47 @@ int clTestMode::GameSetting_Page(int phase, int startCursor)
     return 1;
 }
 
+/* The test button changes the setting under the cursor; on EXIT the settings
+ * are applied and saved. */
+inline void clTestMode::ChangeSettingEngA() {
+    BackupData *cs;
+    if (cursor == OPTION_ENGA_PCB_ID) {
+        cs = data;
+        if (++cs->options.cabinet > 4) data->options.cabinet = 1;
+    }
+    if (cursor == OPTION_ENGA_GAME_MODE && data->options.cabinet == 1) {
+        ToggleSetting(&data->options.cardRwAvailable);
+    }
+    if (cursor == OPTION_ENGA_CARD_RW) {
+        ToggleSetting(&data->options.cardRw);
+    }
+    if (cursor == OPTION_ENGA_STEERING_POWER) {
+        cs = data;
+        cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
+    }
+    if (cursor == OPTION_ENGA_CAMERA) {
+        ToggleSetting(&data->options.camera);
+    }
+    if (cursor == OPTION_ENGA_SPEEDOMETER) {
+        ToggleSetting(&data->options.speedKmh);
+    }
+    if (cursor == OPTION_ENGA_VS_BONUS) {
+        ToggleSetting(&data->options.vsBonus);
+    }
+    if (cursor == OPTION_ENGA_ITEM_BUTTON) {
+        NextItemButtonColor();
+    }
+    if (cursor == OPTION_ENGA_EXIT) {
+        CardRwAvailable_Set(data->options.cardRwAvailable);
+        CardRwOff_Set(data->options.cardRw == 0 ? 1 : 0);
+        SaveGameSettings();
+    }
+}
+
 /* The game settings page of region 1 (ENG(A)); UI_PageDispatcher picks
  * the page by BackupData::options.region. */
 int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
 {
-    BackupData *cs;
     if (phase == TESTPHASE_ENTER) cursor = OPTION_ENGA_EXIT;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
@@ -1669,37 +1710,7 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
             data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
         if (pl->IsPressed(INPUT_TEST)) {
-            if (cursor == OPTION_ENGA_PCB_ID) {
-                cs = data;
-                if (++cs->options.cabinet > 4) data->options.cabinet = 1;
-            }
-            if (cursor == OPTION_ENGA_GAME_MODE && data->options.cabinet == 1) {
-                ToggleSetting(&data->options.cardRwAvailable);
-            }
-            if (cursor == OPTION_ENGA_CARD_RW) {
-                ToggleSetting(&data->options.cardRw);
-            }
-            if (cursor == OPTION_ENGA_STEERING_POWER) {
-                cs = data;
-                cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
-            }
-            if (cursor == OPTION_ENGA_CAMERA) {
-                ToggleSetting(&data->options.camera);
-            }
-            if (cursor == OPTION_ENGA_SPEEDOMETER) {
-                ToggleSetting(&data->options.speedKmh);
-            }
-            if (cursor == OPTION_ENGA_VS_BONUS) {
-                ToggleSetting(&data->options.vsBonus);
-            }
-            if (cursor == OPTION_ENGA_ITEM_BUTTON) {
-                NextItemButtonColor();
-            }
-            if (cursor == OPTION_ENGA_EXIT) {
-                CardRwAvailable_Set(data->options.cardRwAvailable);
-                CardRwOff_Set(data->options.cardRw == 0 ? 1 : 0);
-                SaveGameSettings();
-            }
+            ChangeSettingEngA();
         }
     }
     if (phase == TESTPHASE_DRAW) {
@@ -1738,10 +1749,37 @@ int clTestMode::GameSetting_Page_EngA(int phase, int startCursor)
     return 1;
 }
 
+/* The test button changes the setting under the cursor; on EXIT the settings are applied and saved. */
+inline void clTestMode::ChangeSettingEng() {
+    BackupData *cs;
+    if (cursor == OPTION_ENG_PCB_ID) {
+        cs = data;
+        if (++cs->options.cabinet > 4) data->options.cabinet = 1;
+    }
+    if (cursor == OPTION_ENG_STEERING_POWER) {
+        cs = data;
+        cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
+    }
+    if (cursor == OPTION_ENG_CAMERA) {
+        ToggleSetting(&data->options.camera);
+    }
+    if (cursor == OPTION_ENG_SPEEDOMETER) {
+        ToggleSetting(&data->options.speedKmh);
+    }
+    if (cursor == OPTION_ENG_VS_BONUS) {
+        ToggleSetting(&data->options.vsBonus);
+    }
+    if (cursor == OPTION_ENG_ITEM_BUTTON) {
+        NextItemButtonColor();
+    }
+    if (cursor == OPTION_ENG_EXIT) {
+        SaveGameSettings();
+    }
+}
+
 /* The game settings page of region 2 (ENG). */
 int clTestMode::GameSetting_Page_Eng(int phase, int startCursor)
 {
-    BackupData *cs;
     if (phase == TESTPHASE_ENTER) cursor = OPTION_ENG_EXIT;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *pl = GetInputManager()->GetPlayer(0);
@@ -1754,29 +1792,7 @@ int clTestMode::GameSetting_Page_Eng(int phase, int startCursor)
             data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
         if (pl->IsPressed(INPUT_TEST)) {
-            if (cursor == OPTION_ENG_PCB_ID) {
-                cs = data;
-                if (++cs->options.cabinet > 4) data->options.cabinet = 1;
-            }
-            if (cursor == OPTION_ENG_STEERING_POWER) {
-                cs = data;
-                cs->options.steeringPower = (cs->options.steeringPower + 1) % 3;
-            }
-            if (cursor == OPTION_ENG_CAMERA) {
-                ToggleSetting(&data->options.camera);
-            }
-            if (cursor == OPTION_ENG_SPEEDOMETER) {
-                ToggleSetting(&data->options.speedKmh);
-            }
-            if (cursor == OPTION_ENG_VS_BONUS) {
-                ToggleSetting(&data->options.vsBonus);
-            }
-            if (cursor == OPTION_ENG_ITEM_BUTTON) {
-                NextItemButtonColor();
-            }
-            if (cursor == OPTION_ENG_EXIT) {
-                SaveGameSettings();
-            }
+            ChangeSettingEng();
         }
     }
     if (phase == TESTPHASE_DRAW) {
@@ -3118,6 +3134,70 @@ int clTestMode::CardDataTransfer_UI(int phase, int startCursor)
     return 1;
 }
 
+/* The repair page: the menu, the reader state, the date of the kept copy and
+ * the line for the current step or error. */
+inline void clTestMode::DrawDataRepair() {
+    DrawLines(g_dataRepairItems, sub + 4);
+    ShowCardRwStatus();
+    if (text != 0) {
+        BackupData *backup = GetBackup();
+        if (backup->card.captured == 1) {
+            DrawText(text, 252, 96, 7, 1.0f, "%04d/%02d/%02d %02d:%02d", backup->card.savedAt.year,
+                backup->card.savedAt.mon + 1, backup->card.savedAt.mday, backup->card.savedAt.hour, backup->card.savedAt.min);
+        } else if (blink <= BLINK_SHOWN) {
+            DrawText(text, 252, 96, 7, 1.0f, "NO DATA");
+        }
+        if (!CardRW_ErrorDisplay(1, 1, 0)) {
+            if (step >= REPAIRSTEP_NO_BACKUP) {
+                DrawBlinking(192, "BACKUP DATA IS NOT AVAILABLE");
+                DrawBlinking(240, "CARD DATA CAN NOT RESTORE");
+            } else {
+                switch (step) {
+                case REPAIRSTEP_INSERT_START:
+                case REPAIRSTEP_INSERT:
+                    DrawText(text, 84, 192, 7, 1.0f, "STARTING CARD DATA REPAIR");
+                    DrawBlinking(240, "PLEASE INSERT CARD");
+                    break;
+                case REPAIRSTEP_WRITE_START:
+                case REPAIRSTEP_WRITE:
+                case REPAIRSTEP_PRINT_START:
+                case REPAIRSTEP_PRINT:
+                    DrawText(text, 84, 192, 7, 1.0f, "NOW WRITING CARD DATA");
+                    DrawBlinking(240, "PLEASE WAIT A MOMENT");
+                    break;
+                case REPAIRSTEP_EJECT_START:
+                case REPAIRSTEP_EJECT:
+                    if (error == CARDRW_OK)
+                        DrawText(text, 84, 192, 7, 1.0f, "CARD DATA REPAIR COMPLETED");
+                    DrawBlinking(240, "PLEASE TAKE CARD");
+                    break;
+                }
+            }
+        }
+    }
+}
+
+/* One frame of the repair job: when a step's card job ends its error is
+ * checked, a card taken out goes back to the menu, then the next step. */
+inline void clTestMode::StepRepairJob() {
+    if (tick() == 1) {
+        if (!failed && g_dataRepairSteps[step].checkError) {
+            error = Sci2Card_GetJobResult();
+            if (CardRW_ErrorDisplay(0, 1, 0)) {
+                step = REPAIRSTEP_PRINT;
+                failed = 1;
+            }
+        }
+        if (step == REPAIRSTEP_INSERT && !Sci2Card_IsCardInReader()) {
+            step = REPAIRSTEP_MENU;
+            failed = 0;
+        }
+        ++step;
+        tick = g_dataRepairSteps[step].tick;
+    }
+    if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
+}
+
 /* Card test: writes the copy of the last card kept in the backup
  * (card.captured, saved at card.savedAt) back to a card
  * (g_dataRepairSteps). */
@@ -3156,22 +3236,7 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
                 LeaveCardTest(CARDLINE_DATA_REPAIR);
             }
         } else if (tick != 0) {
-            if (tick() == 1) {
-                if (!failed && g_dataRepairSteps[step].checkError) {
-                    error = Sci2Card_GetJobResult();
-                    if (CardRW_ErrorDisplay(0, 1, 0)) {
-                        step = REPAIRSTEP_PRINT;
-                        failed = 1;
-                    }
-                }
-                if (step == REPAIRSTEP_INSERT && !Sci2Card_IsCardInReader()) {
-                    step = REPAIRSTEP_MENU;
-                    failed = 0;
-                }
-                ++step;
-                tick = g_dataRepairSteps[step].tick;
-            }
-            if (failed && HasFatalError()) blink = BLINK_SHOWN + 1;
+            StepRepairJob();
         } else {
             unsigned char leave = 1;
             if (CardRW_ErrorDisplay(0, 1, 0) && !input->IsPressed(INPUT_TEST)) leave = 0;
@@ -3181,44 +3246,7 @@ int clTestMode::CardRW_DataRepair_Page(int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        DrawLines(g_dataRepairItems, sub + 4);
-        ShowCardRwStatus();
-        if (text != 0) {
-            BackupData *backup = GetBackup();
-            if (backup->card.captured == 1) {
-                DrawText(text, 252, 96, 7, 1.0f, "%04d/%02d/%02d %02d:%02d", backup->card.savedAt.year,
-                    backup->card.savedAt.mon + 1, backup->card.savedAt.mday, backup->card.savedAt.hour, backup->card.savedAt.min);
-            } else if (blink <= BLINK_SHOWN) {
-                DrawText(text, 252, 96, 7, 1.0f, "NO DATA");
-            }
-            if (!CardRW_ErrorDisplay(1, 1, 0)) {
-                if (step >= REPAIRSTEP_NO_BACKUP) {
-                    DrawBlinking(192, "BACKUP DATA IS NOT AVAILABLE");
-                    DrawBlinking(240, "CARD DATA CAN NOT RESTORE");
-                } else {
-                    switch (step) {
-                    case REPAIRSTEP_INSERT_START:
-                    case REPAIRSTEP_INSERT:
-                        DrawText(text, 84, 192, 7, 1.0f, "STARTING CARD DATA REPAIR");
-                        DrawBlinking(240, "PLEASE INSERT CARD");
-                        break;
-                    case REPAIRSTEP_WRITE_START:
-                    case REPAIRSTEP_WRITE:
-                    case REPAIRSTEP_PRINT_START:
-                    case REPAIRSTEP_PRINT:
-                        DrawText(text, 84, 192, 7, 1.0f, "NOW WRITING CARD DATA");
-                        DrawBlinking(240, "PLEASE WAIT A MOMENT");
-                        break;
-                    case REPAIRSTEP_EJECT_START:
-                    case REPAIRSTEP_EJECT:
-                        if (error == CARDRW_OK)
-                            DrawText(text, 84, 192, 7, 1.0f, "CARD DATA REPAIR COMPLETED");
-                        DrawBlinking(240, "PLEASE TAKE CARD");
-                        break;
-                    }
-                }
-            }
-        }
+        DrawDataRepair();
     }
     return 1;
 }
