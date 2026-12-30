@@ -443,10 +443,10 @@ static VoiceItemMap g_voiceItemMap[110] = {
     { ITEM_MAME_DRINK, VOICE_LIVE_E052, -1 },
     { -1, -1, -1 } };
 static float g_voiceMidRaceLines[64] = { 1513.771f, -765.106f, 1846.669f, -766.378f, 2600.11f, -2636.95f, 2933.008f, -2638.22f, 696.1717f, -241.489f, 1067.292f, -240.934f, -1880.87f, -1047.84f, -2004.88f, -796.566f, 1537.944f, -2329.95f, 2053.092f, -2342.32f, 3384.725f, -3132.9f, 3896.817f, -3060.55f, -4127.27f, -3961.02f, -3589.44f, -3977.87f, 7145.628f, -2856.37f, 7606.877f, -2847.26f, -534.448f, -313.593f, 40.6461f, -252.469f, 2421.138f, -922.672f, 2843.878f, -675.535f, -4231.98f, 133.9308f, -3808.65f, 143.2877f, -3932.68f, 1203.47f, -3793.16f, 1564.221f, -4204.87f, -13159.1f, -3639.53f, -13347.3f, -4324.41f, -14531.4f, -4021.85f, -14088.1f, 4416.588f, -3888.44f, 4798.145f, -3882.19f, 3391.91f, -3253.58f, 3575.005f, -3427.19f };
-/* Two mid-race calls per checkpoint table row: the leader's laps left that
+/* Two mid-race calls per checkpoint table row: the leader's laps done that
  * fires the call, and whether it uses a line. */
 typedef struct MidRaceTrigger {
-    signed char lapsLeft;
+    signed char lapsDone;
     unsigned char useLine;
 } MidRaceTrigger;
 static MidRaceTrigger g_voiceMidRaceTriggers[5][2] = {
@@ -1177,7 +1177,8 @@ typedef struct RaceEntry {
     unsigned char pad2C[0x4];
     unsigned char active; /* 0x30 */
     unsigned char participant; /* 0x31 */
-    signed char lapsLeft; /* 0x32: total laps minus the kart's lap, at least -1 */
+    signed char lapsDone; /* 0x32: laps the kart has finished (total minus
+                           * KartDriver::lapsLeft), -1 before the start line */
     signed char rank; /* 0x33: the kart's rank, 0 = leader */
     signed char pending; /* 0x34: OVERTAKE_CALL_FRAMES down to 0 */
     signed char hits; /* 0x35 */
@@ -1204,7 +1205,7 @@ int g_currentVoiceDispatchId = -1;
 int g_currentVoiceSubId = -1;
 int g_voiceFinalLapCheckpoint = -1;
 int g_voiceMidRaceCheckpoint = -1;
-int g_voiceLeaderLapsLeft = -1;
+int g_voiceLeaderLapsDone = -1;
 int g_voiceLeaderEntry = -1;
 short g_itemCallItem = -1;
 unsigned char g_voiceBoostCallPlayed = 1;
@@ -1273,7 +1274,7 @@ RaceEntry g_raceEntryArray[8];
 extern int g_currentVoiceSubId;
 
 extern unsigned char g_raceAnnouncerDone;
-extern int g_voiceLeaderLapsLeft, g_goalTriggerCheckpoint;
+extern int g_voiceLeaderLapsDone, g_goalTriggerCheckpoint;
 extern OSTime g_voiceStreamStartTime, g_voiceStreamLastPollTime;
 
 extern int g_voiceMidRaceIndex;
@@ -1661,7 +1662,7 @@ static unsigned char CheckGoalLine(void) {
     if (g_goalFanfareTriggered) {
         return 1;
     }
-    if (g_voiceLeaderLapsLeft != g_goalTriggerCheckpoint) {
+    if (g_voiceLeaderLapsDone != g_goalTriggerCheckpoint) {
         return 0;
     }
     if (!RaceVoice_EntryCrossedSegment(CourseLine(g_goalFanfareTriggerLines[g_ccClass]),
@@ -1703,7 +1704,7 @@ int VoiceSystem_Init(void) {
     g_voiceTotalLaps = 2;
     g_voiceFinalLapCheckpoint = -1;
     g_voiceMidRaceCheckpoint = -1;
-    g_voiceLeaderLapsLeft = -1;
+    g_voiceLeaderLapsDone = -1;
     g_voiceLeaderEntry = -1;
     g_voiceTopParticipantEntry = -1;
     g_countdownVoiceId = -1;
@@ -1761,7 +1762,7 @@ int VoiceSystem_Init(void) {
         entry->character = -1;
         entry->itemClass = VOICEITEM_NONE;
         entry->state = RACEVOICE_NONE;
-        entry->lapsLeft = 0;
+        entry->lapsDone = 0;
         entry->car = 0;
         entry->kart = 0;
         entry->homingTarget = 0;
@@ -1802,7 +1803,7 @@ int VoiceSystem_Shutdown(void) {
 }
 
 /* The announcer's frame (clGameSingle / clGameBattle): refreshes each kart's
- * laps left, rank and gap to the kart ahead, runs the call for the current
+ * laps done, rank and gap to the kart ahead, runs the call for the current
  * state (opening, laps, items, hits, goal), and plays the next queued voice
  * when the stream is free. Returns 0 before VoiceSystem_Init, else 1. */
 int RaceVoice_Update(void) {
@@ -1819,7 +1820,7 @@ int RaceVoice_Update(void) {
         return 0;
     }
     g_voiceTickCounter++;
-    g_voiceLeaderLapsLeft = -1;
+    g_voiceLeaderLapsDone = -1;
     g_voiceLeaderEntry = -1;
     RaceEntry *entries = g_raceEntryArray;
     scalar = g_voiceTotalLaps;
@@ -1828,15 +1829,15 @@ int RaceVoice_Update(void) {
     entry = entries;
     for (i = 0; i < 8; entry++, i++) {
         if (entry->id != -1) {
-            entry->lapsLeft = scalar - entry->kart->lapsLeft;
+            entry->lapsDone = scalar - entry->kart->lapsLeft;
             entry->rank = entry->kart->rank;
-            KeepAtLeast(entry->lapsLeft, -1);
+            KeepAtLeast(entry->lapsDone, -1);
             if (entry->rank < minRank && entry->participant) {
                 minRank = entry->rank;
                 minIndex = i;
             }
             if (entry->rank == 0) {
-                g_voiceLeaderLapsLeft = entry->lapsLeft;
+                g_voiceLeaderLapsDone = entry->lapsDone;
                 g_voiceLeaderEntry = i;
             }
         }
@@ -2068,7 +2069,7 @@ int VoiceSystem_BindKartDriver(int kart, int playerType, int character, KartDriv
     if (kart < 0 || kart >= 8) {
         return 0;
     }
-    g_raceEntryArray[kart].lapsLeft = 0;
+    g_raceEntryArray[kart].lapsDone = 0;
     g_raceEntryArray[kart].id = playerType;
     g_raceEntryArray[kart].character = character;
     g_raceEntryArray[kart].kart = driver;
@@ -2567,8 +2568,9 @@ bool RaceVoice_IsSilent(void) {
     return g_currentVoiceStreamHandle == -1;
 }
 
-/* Sets the laps at which the announcer calls the final lap, the middle of the
- * race and the goal. */
+/* Sets the leader's laps done (RaceEntry::lapsDone) at which the announcer
+ * makes the final-lap call, the mid-race calls and the goal call (total - 1,
+ * the final lap). */
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {
     /* by number of laps, -1: no line */
     int finalLapCheckpoint[8] = { -1, -1, -1, 1, 2, 3, 4, 4 };
@@ -2692,8 +2694,8 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
                     }
                     g_itemCallTauntPlayed = 1;
                     if (g_voiceClipTable[VOICE_LIVE_Z117].playCount == 0 &&
-                        g_raceEntryArray[g_itemCallAttacker].lapsLeft >
-                            g_raceEntryArray[g_itemCallTarget].lapsLeft) {
+                        g_raceEntryArray[g_itemCallAttacker].lapsDone >
+                            g_raceEntryArray[g_itemCallTarget].lapsDone) {
                         VoiceQueue_Push(
                             RaceVoice_NameOf(g_raceEntryArray[g_itemCallAttacker]),
                             VOICE_PRIORITY_ITEM_USE, 1, 1);
@@ -2740,8 +2742,8 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
                     VoiceQueue_Push(VOICE_LIVE_Z079, VOICE_PRIORITY_ITEM_USE, 1, 1);
                 }
                 if (g_voiceClipTable[VOICE_LIVE_Z117].playCount == 0 &&
-                    g_raceEntryArray[g_itemCallAttacker].lapsLeft >
-                        g_raceEntryArray[g_itemCallTarget].lapsLeft) {
+                    g_raceEntryArray[g_itemCallAttacker].lapsDone >
+                        g_raceEntryArray[g_itemCallTarget].lapsDone) {
                     VoiceQueue_Push(RaceVoice_NameOf(g_raceEntryArray[g_itemCallAttacker]),
                                     VOICE_PRIORITY_ITEM_USE, 1, 1);
                     VoiceQueue_Push(VOICE_LIVE_Z117, VOICE_PRIORITY_ITEM_USE, 1, 1);
@@ -3439,7 +3441,8 @@ void RaceVoice_PushVsCourseIntro(void) {
     }
 }
 
-/* Once the leader, with g_goalTriggerCheckpoint laps left, crosses the
+/* Once the leader, with g_goalTriggerCheckpoint laps done (on the final
+ * lap), crosses the
  * course's goal call line (g_voiceGoalTriggerLines by class, cup, long and
  * reverse round), starts
  * the goal fanfare call, picked by the top player's rank and lead. 1 from
@@ -3448,7 +3451,7 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
     if (g_voiceGoalTriggered) {
         return 1;
     }
-    if (g_voiceLeaderLapsLeft != g_goalTriggerCheckpoint) {
+    if (g_voiceLeaderLapsDone != g_goalTriggerCheckpoint) {
         return 0;
     }
     if (!RaceVoice_EntryCrossedSegment(CourseLine(g_voiceGoalTriggerLines[g_ccClass]),
@@ -3905,7 +3908,7 @@ void RaceVoice_TickFinalLapCall(void) {
     if (!g_voiceFinalLapPlayed && g_currentVoiceSubId == -1 && IsRaceStarted() &&
         g_voiceFinalLapCheckpoint != -1) {
         if (g_gameMode == GAMEMODE_GP) {
-            if (g_voiceFinalLapCheckpoint == g_raceEntryArray[g_voiceLeaderEntry].lapsLeft) {
+            if (g_voiceFinalLapCheckpoint == g_raceEntryArray[g_voiceLeaderEntry].lapsDone) {
                 RaceEntry *entry;
                 VoiceQueue_PushSimple(VOICE_LIVE_Z028, VOICE_PRIORITY_RANKS);
                 VoiceQueue_PushSimple(SelectCharacter(g_raceEntryArray[g_voiceTopParticipantEntry].character),
@@ -3941,7 +3944,7 @@ void RaceVoice_TickFinalLapCall(void) {
             for (int i = 0; i < 8; i++) {
                 byRank[i] = RaceVoice_FindEntryByPlayer(i);
             }
-            if (byRank[0]->lapsLeft == g_voiceFinalLapCheckpoint) {
+            if (byRank[0]->lapsDone == g_voiceFinalLapCheckpoint) {
                 if (byRank[0]->active && byRank[1]->active && byRank[2]->active &&
                     byRank[1]->distance + byRank[2]->distance <= 0) {
                     CallTopTwo(byRank);
@@ -4013,7 +4016,7 @@ void RaceVoice_TickMidRaceCall(void) {
         int gap;
         if (g_gameMode == GAMEMODE_GP) {
             trigger = &g_voiceMidRaceTriggers[g_voiceMidRaceCheckpoint][g_voiceMidRaceIndex];
-            if (trigger->lapsLeft == g_raceEntryArray[g_voiceLeaderEntry].lapsLeft &&
+            if (trigger->lapsDone == g_raceEntryArray[g_voiceLeaderEntry].lapsDone &&
                 (!trigger->useLine || RaceVoice_EntryCrossedSegment(MidRaceLine(),
                                           &g_raceEntryArray[g_voiceLeaderEntry]))) {
                 if (VoiceQueue_GetRemainingSeconds() < 3.0f) {
@@ -4192,7 +4195,7 @@ void RaceVoice_TickMidRaceCall(void) {
                     count++;
                 }
             }
-            if (trigger->lapsLeft != g_raceEntryArray[g_voiceLeaderEntry].lapsLeft) {
+            if (trigger->lapsDone != g_raceEntryArray[g_voiceLeaderEntry].lapsDone) {
                 return;
             }
             if (trigger->useLine && !RaceVoice_EntryCrossedSegment(MidRaceLine(),
@@ -4373,7 +4376,8 @@ void RaceVoice_TickMidRaceCall(void) {
     }
 }
 
-/* The call once the leader has g_goalTriggerCheckpoint laps left, made once
+/* The call once the leader has g_goalTriggerCheckpoint laps done (the final
+ * lap), made once
  * (g_raceAnnouncerDone): who leads and by how much. Returns 1 once it has
  * been made, else 0. */
 unsigned char RaceVoice_TickLeaderCall(void) {
@@ -4394,7 +4398,7 @@ unsigned char RaceVoice_TickLeaderCall(void) {
         return 0;
     }
     if (g_gameMode == GAMEMODE_GP) {
-        if (g_voiceLeaderLapsLeft != g_goalTriggerCheckpoint) {
+        if (g_voiceLeaderLapsDone != g_goalTriggerCheckpoint) {
             return 0;
         }
         if (VoiceQueue_GetRemainingSeconds() < 3.0f) {
@@ -4456,7 +4460,7 @@ unsigned char RaceVoice_TickLeaderCall(void) {
         g_raceAnnouncerDone = 1;
         return 0;
     }
-    if (g_voiceLeaderLapsLeft != g_goalTriggerCheckpoint) {
+    if (g_voiceLeaderLapsDone != g_goalTriggerCheckpoint) {
         return 0;
     }
     for (int i = 0; i < 8; i++) {
