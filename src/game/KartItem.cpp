@@ -1921,6 +1921,58 @@ unsigned char KartDriver::EquipItem(int item) {
     return 1;
 }
 
+/* The frames or shots that items used more than once have. */
+inline void KartDriver::CountUses() {
+    if (currentItemId == ITEM_HAMMER_L) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_HAMMER_M) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_KINOKO_HAMMER) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_PIKOPIKO_HAMMER) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_10T_HAMMER) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_MONSTER_HAMMER) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_HARISEN) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_BIYOYON_PUNCH) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_BERO) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_DENGEKI_STICK) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_FRYING_PAN) {
+        usesLeft = 20;
+    } else if (currentItemId == ITEM_CONGA) {
+        usesLeft = 2;
+    } else if (currentItemId == ITEM_HONOO_NO_MOTO) {
+        usesLeft = 3;
+    } else if (currentItemId == ITEM_DODEKA_ENPITU) {
+        usesLeft = 10;
+    } else if (currentItemId == ITEM_SPANNER) {
+        usesLeft = 10;
+    }
+}
+
+/* No new item while one of these is at work. */
+inline void KartDriver::CloseItemSlot() {
+    if (currentItemId == ITEM_MAGIC_HAND) {
+        noItems = 1;
+    } else if (currentItemId == ITEM_HEART) {
+        noItems = 1;
+    } else if (currentItemId == ITEM_KYUUSYUU_KINOKO) {
+        noItems = 1;
+    } else if (currentItemId == ITEM_HANSYA_SHIELD) {
+        noItems = 1;
+    } else {
+        noItems = 0;
+    }
+}
+
 /* Uses the held item (unless force, not in a jump and only with something
  * in the hands): counts the use by category (ItemUseStats), plays the use
  * animation the item or its category calls for (throwBack: the backward
@@ -2015,39 +2067,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     } else {
         holdPose = HOLDPOSE_EMPTY;
     }
-    if (currentItemId == ITEM_HAMMER_L) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_HAMMER_M) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_KINOKO_HAMMER) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_PIKOPIKO_HAMMER) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_10T_HAMMER) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_MONSTER_HAMMER) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_HARISEN) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_BIYOYON_PUNCH) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_BERO) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_DENGEKI_STICK) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_FRYING_PAN) {
-        usesLeft = 20;
-    } else if (currentItemId == ITEM_CONGA) {
-        usesLeft = 2;
-    } else if (currentItemId == ITEM_HONOO_NO_MOTO) {
-        usesLeft = 3;
-    } else if (currentItemId == ITEM_DODEKA_ENPITU) {
-        usesLeft = 10;
-    } else if (currentItemId == ITEM_SPANNER) {
-        usesLeft = 10;
-    }
+    CountUses();
     spinAngle = 0.0f;
     if (currentItemId == ITEM_KILLER_2) {
         spinFrame = 0;
@@ -2068,17 +2088,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     } else {
         this->throwBack = 0;
     }
-    if (currentItemId == ITEM_MAGIC_HAND) {
-        noItems = 1;
-    } else if (currentItemId == ITEM_HEART) {
-        noItems = 1;
-    } else if (currentItemId == ITEM_KYUUSYUU_KINOKO) {
-        noItems = 1;
-    } else if (currentItemId == ITEM_HANSYA_SHIELD) {
-        noItems = 1;
-    } else {
-        noItems = 0;
-    }
+    CloseItemSlot();
     refusesItems = 1;
     RaceVoice_OnItemUse(raceSlot, currentItemId);
     return 1;
