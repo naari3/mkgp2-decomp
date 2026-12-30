@@ -139,7 +139,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *work) {
     case ITEM_STEP_RUN:
         self->DispatchHit(0, &self->position, work->target);
         if (work->target->effectsEnabled != 0) {
-            Vec3_Copy(&DrawEffect_SpawnDirect(Effect_RisingTextAndBurst_Spawn)->pos, &self->position);
+            Vec3_Copy(&DrawEffect_SpawnDirect(Effect_BikuriPopupAndBurst_Spawn)->pos, &self->position);
         } else {
             SpawnDebris(self);
         }

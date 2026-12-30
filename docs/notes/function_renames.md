@@ -5615,3 +5615,8 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   not circle), `Effect_KartSmokeRing_Update` -> `Effect_ItemDust_Update`, `Effect_MudOrWaterTier_Update` ->
   `Effect_MudOrWaterDrop_Update`. Data: `g_dustBurstCurves` -> `g_surpriseBallCurves`, `g_driftExplosionJointNames` ->
   `g_explosionDropJointNames`.
+- 2026-12-30 (fable thread), `DrawEffectSpriteFx.cpp` re-read: `Item_RisingTextSprite_Update` -> `Item_BikuriPopup_Update`,
+  `Effect_RisingTextAndBurst_Spawn` -> `Effect_BikuriPopupAndBurst_Spawn`, `g_risingText...` -> `g_bikuriPopup...`,
+  `g_twinOverlayAnimA/B...` -> `g_inkDripAnimA/B...` (track 8/9/11 are scale X, scale Y, alpha), `celeb...` ->
+  `kToonSmoke...`. Members: `MagnetRingWork` `slotA/slotB/phaseSin/phases` -> `glow/arms/wave/armScales`;
+  `DrawEffectParams_sparkle` -> `DrawEffectParams_courseSmoke`.

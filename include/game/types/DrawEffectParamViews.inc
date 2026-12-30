@@ -8,7 +8,7 @@
         struct DrawEffectParams_roll roll;
         struct DrawEffectParams_turn turn;
         struct DrawEffectParams_ramp ramp;
-        struct DrawEffectParams_sparkle sparkle;
+        struct DrawEffectParams_courseSmoke courseSmoke;
         struct DrawEffectParams_kyuusyuu kyuusyuu;
         struct DrawEffectParams_guruSwirl guruSwirl;
         struct DrawEffectParams_pulse pulse;

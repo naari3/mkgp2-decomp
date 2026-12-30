@@ -159,13 +159,13 @@ struct DrawEffectWork {
 };
 
 /* The work area of the rotating magnet ring that follows the magnet
- * item: its two model effects, the phases and the item's matrix. */
+ * item: its two model effects, the arms' sizes and the item's matrix. */
 struct MagnetRingWork {
-    /* 0x00 */ DrawEffect *slotA;  /* model 0x90, ef_magnet_glow.dat */
-    /* 0x04 */ DrawEffect *slotB;  /* model 0x91, ef_magnet_ring.dat */
+    /* 0x00 */ DrawEffect *glow;   /* ef_magnet_glow.dat; never drawn */
+    /* 0x04 */ DrawEffect *arms;   /* ef_magnet_ring.dat */
     /* 0x08 */ float masterPhase;  /* counts 0..90 by one a frame */
-    /* 0x0C */ float phaseSin;     /* sin-shaped phase */
-    /* 0x10 */ float phases[3];    /* per-arm phases */
+    /* 0x0C */ float wave;     /* one sine every 30 frames; never used */
+    /* 0x10 */ float armScales[3]; /* 1.5 down to 0 every 45 frames, staggered */
     /* 0x1C */ float mtx[4][4];    /* the item's matrix (4x4) */
 };
 

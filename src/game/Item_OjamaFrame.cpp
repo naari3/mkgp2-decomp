@@ -1,6 +1,6 @@
 /* The nuisance frame (ITEM_OJAMA_FRAME, it_w_01_ojama.dat): held in the hand,
  * thrown, then homes on a kart and circles it. It carries a board
- * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the
+ * (Effect_OjamaFrameBoard_Update) that shows the thrower's pictures; the
  * item always faces the camera and copies its matrix and alpha to the board. */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemLaunchInline.h"

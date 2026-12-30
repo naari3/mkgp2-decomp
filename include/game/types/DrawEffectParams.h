@@ -36,7 +36,7 @@ struct DrawEffectParams_turn {
 struct DrawEffectParams_ramp {
     float t;  /* grows a step each frame (some wrap or clamp at 1); scale, alpha or a frame index follow it */
 };  /* Effect_FlameTip_Init, Effect_FreezeKart_Update, Effect_KakukakuSpawner_Update and 15 more */
-struct DrawEffectParams_sparkle {
+struct DrawEffectParams_courseSmoke {
     float base;       /* scale = base * grow */
     float fadeStep;   /* alpha lost per frame when fading */
     float peakAlpha;  /* alpha it fades in to */
