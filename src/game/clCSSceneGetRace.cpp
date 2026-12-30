@@ -25,7 +25,7 @@
 #include "game/GameIds.h"
 #include "game/SpriteAnimIds.h"
 #include "game/sprite/OptionalSprite.h"
-void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y); /* SpriteAnimHandle.cpp; no header declares it yet */
+#include "game/SpriteGroupCreate.h"
 static inline void DeleteSprite(Sprite *&s) {
     SAFE_DELETE(s);
 }
