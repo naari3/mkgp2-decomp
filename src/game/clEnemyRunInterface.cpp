@@ -302,11 +302,11 @@ void clEnemyRunInterface::GroundedMovement() {
                 for (int i = 0; i < 5; i++) {
                     Waypoint *candidate = teSingleton<clLineManager>::GetInstance()->GetPath(i);
                     if (candidate && i != this->path->GetPath()) {
-                        int n = teSingleton<clLineManager>::GetInstance()->ResolveByKey(candidate);
-                        int j = this->path->GetWaypointIndex() % n;
+                        int waypointCount = teSingleton<clLineManager>::GetInstance()->ResolveByKey(candidate);
+                        int waypointIndex = this->path->GetWaypointIndex() % waypointCount;
                         Vec point = {0.0f, 0.0f, 0.0f};
                         /* Target reads +0x10 for this z, across the record boundary. */
-                        Waypoint *record = candidate + j;
+                        Waypoint *record = candidate + waypointIndex;
                         point.x = record->x;
                         point.y = record->y;
                         point.z = *(const float *)&record[1].flag;

@@ -533,19 +533,19 @@ void clMapAnim::Update() {
         HSD_JObjSetTranslateZ(joint, StepTrack(tracks->translateZ, &translateZ));
     }
     if (tracks->rotateX) {
-        float v = StepTrack(tracks->rotateX, &rotateX);
-        v = MTXDegToRad(v);
-        HSD_JObjSetRotationX(joint, v);
+        float angle = StepTrack(tracks->rotateX, &rotateX);
+        angle = MTXDegToRad(angle);
+        HSD_JObjSetRotationX(joint, angle);
     }
     if (tracks->rotateY) {
-        float v = StepTrack(tracks->rotateY, &rotateY);
-        v = MTXDegToRad(v);
-        HSD_JObjSetRotationY(joint, v);
+        float angle = StepTrack(tracks->rotateY, &rotateY);
+        angle = MTXDegToRad(angle);
+        HSD_JObjSetRotationY(joint, angle);
     }
     if (tracks->rotateZ) {
-        float v = StepTrack(tracks->rotateZ, &rotateZ);
-        v = MTXDegToRad(v);
-        HSD_JObjSetRotationZ(joint, v);
+        float angle = StepTrack(tracks->rotateZ, &rotateZ);
+        angle = MTXDegToRad(angle);
+        HSD_JObjSetRotationZ(joint, angle);
     }
     if (tracks->scaleX) {
         HSD_JObjSetScaleX(joint, StepTrack(tracks->scaleX, &scaleX));

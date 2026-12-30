@@ -251,11 +251,11 @@ void clEnemyThink::Update() {
     PSVECAdd(&center, &velocity, &center);
     bounds = sKartBounds;
     PSVECScale(&bounds, &bounds, kartScale);
-    float z = driver->GetJObjRootIfReady()->GetJObjRotationZ();
+    float rotZ = driver->GetJObjRootIfReady()->GetJObjRotationZ();
     float heading = run->GetHeading();
     rotation.x = driver->GetJObjRootIfReady()->GetJObjRotationX();
     rotation.y = heading;
-    rotation.z = z;
+    rotation.z = rotZ;
     body->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
     run->SetCollidedObject(body.get());
     Mtx4x4_TransposeTo4x3(&mat, matrix);
@@ -276,10 +276,10 @@ void clEnemyThink::Update() {
     bus->TickStruckFrames();
     if (GetEnemyParam()->IsDebugTextOn()) {
         int row = kartId + 0x14;
-        float s = run->GetSpeed() / 1000.0f / 10.0f;
-        int a = run->GetPath();
-        int b = run->GetWaypointIndex();
-        OverlayText(1, 1, row, "GRID %d: speed %6.2f(km/h) line %d-%d", kartId, a, b, s);
+        float speed = run->GetSpeed() / 1000.0f / 10.0f;
+        int path = run->GetPath();
+        int waypoint = run->GetWaypointIndex();
+        OverlayText(1, 1, row, "GRID %d: speed %6.2f(km/h) line %d-%d", kartId, path, waypoint, speed);
     }
 }
 
