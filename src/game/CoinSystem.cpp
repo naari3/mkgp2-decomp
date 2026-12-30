@@ -375,6 +375,7 @@ void CoinSystem_UpdateAll() {
             c->Rise();
             break;
         case COIN_IDLE:
+            /* The idle bob and sway, a 240-frame cycle. */
             b = c->timer / 240.0f;
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * b);
             c->WrapSpin();
@@ -415,6 +416,8 @@ void CoinSystem_UpdateAll() {
             }
             break;
         case COIN_HOMING: {
+            /* Pulled by the magnet: flies towards where the kart will be in
+             * 60 frames, faster as it goes, and is collected within 24. */
             c->StartHoming();
             c->spin += DEG_TO_RAD(15.0f);
             c->WrapSpin();
@@ -444,6 +447,9 @@ void CoinSystem_UpdateAll() {
             break;
         case COIN_DROP:
         case COIN_DROP_2: {
+            /* A coin the kart lost: thrown out from the kart (the view
+             * direction turned by the coin's angle) and up in an arc for 20
+             * frames, shrinking after 10, then it waits to respawn. */
             float t = c->timer / 20.0f;
             KartDriver_ReadPosition(c->owner, &c->cur);
             if (GetCourseScene3D() != 0) {
@@ -483,6 +489,7 @@ void CoinSystem_UpdateAll() {
             }
         } break;
         case COIN_HOMING_NEAR: {
+            /* As COIN_HOMING over a 30-frame lead, collected within 15. */
             c->StartHoming();
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * (c->timer / 40.0f));
             c->WrapSpin();
