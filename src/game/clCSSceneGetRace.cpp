@@ -109,7 +109,7 @@ void clCSSceneGetRace::Update() {
         return;
     }
     bool pressed = false;
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         pressed = true;
     }
     switch (state) {

@@ -113,7 +113,7 @@ static inline void TickHeld(ItemObject *self, TeresaWork *work) {
         self->ShowOnHand(TERESAANIM_HELD);
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, ITEMHOLD_FADE_IN);
+        Item_PlaceAtHand(-0.5f, DEG_TO_RAD(-15.0f), 0.7f, self, ITEMHOLD_FADE_IN);
         if (work->driver->IsFirstPersonViewer()) {
             self->sprite.flags |= SPRITE_HIDDEN;
         } else {
@@ -190,8 +190,8 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -211,7 +211,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *work) {
             self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY) == 0 && self->subStep == ITEM_CHASE_RUN) {
+        if (Item_FollowGround(7.0f, 7.0f, self, &work->groundY) == 0 && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }

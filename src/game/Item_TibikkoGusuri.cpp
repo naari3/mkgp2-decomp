@@ -76,7 +76,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
         self->HoldOnHandJoint(work->driver, 2.0f, DEG_TO_RAD(170.0f), 1.2f);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.alpha = 0.0f;
             work->launch = 0;
@@ -170,7 +170,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *work) {
     case ITEMCOLL_DEFLECTED:
         self->SayDeflected(work->driver);
         work->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+        Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
@@ -188,7 +188,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *work) {
         self->StopAndReact(ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
+    if (Item_FollowGround(7.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOff();
         self->Finish();
         return;
@@ -213,7 +213,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+    Item_NudgeAlongXZ(self, &work->vel, work->anchor);
     work->target->GetRootPosition(&t);
     Vec3_Add_DestFirst(&self->position, &t, &work->vel);
     if (work->timers[0] == 0) {

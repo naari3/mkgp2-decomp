@@ -45,7 +45,7 @@
  * (Item_HigeMissile_Homing), for 300 frames at the height it started at over
  * the ground. A kart, an item or a wall makes it burst in smoke (Item_Explode);
  * caught by a tornado it whirls round it; when its time is up, or
- * Item_AdvanceProjectileSimple gives up, it sinks and fades (Item_TickFall). */
+ * Item_FollowGround gives up, it sinks and fades (Item_TickFall). */
 
 /* Defined below. */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *work);
@@ -138,7 +138,7 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+    Item_NudgeAlongXZ(self, &work->vel, work->anchor);
     Item_StayBesideKart(self, work->target, work->vel, t);
     if (work->timers[0] == 0) {
         self->HitIfDirect(work);
@@ -162,7 +162,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *work) {
     self->HideInFirstPerson(work->driver);
     switch (work->launch) {
     case ITEM_LAUNCH_RELEASE:
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         work->launch = 0;
         Item_FreeAndClear(&work->child);
         for (int i = 0; i < 6; i++) {
@@ -218,7 +218,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *work) {
     case ITEMCOLL_DEFLECTED:
         self->SayDeflected(work->driver);
         work->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+        Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
@@ -236,7 +236,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *work) {
         self->StopAndReact(ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
+    if (Item_FollowGround(7.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOffAndReact(ITEM_REACT_TIMEOUT);
         return;
     }

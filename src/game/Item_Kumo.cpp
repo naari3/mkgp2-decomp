@@ -147,7 +147,7 @@ void Item_Tick_Kumo(ItemObject *self) {
         case ITEM_RAI_UN:
             JointByName_GetWorldPosition(&jointPos, &self->sprite, "item_raiun_center1_joint");
             jointPos.y -= 2.0f;
-            if (self->sprite.animated != 0) {
+            if (self->sprite.shown != 0) {
                 work->fx->ThunderUp_FollowItem(jointPos, self->scale, self->sprite.alpha);
             } else {
                 work->fx->ThunderUp_FollowItem(jointPos, self->scale, 0.0f);
@@ -156,7 +156,7 @@ void Item_Tick_Kumo(ItemObject *self) {
         case ITEM_YUKI_GUMO:
             JointByName_GetWorldPosition(&jointPos, &self->sprite, "item_yukigumo_center1_joint");
             jointPos.y -= 6.0f;
-            if (self->sprite.animated != 0) {
+            if (self->sprite.shown != 0) {
                 work->fx->RainOrSnow_FollowItem(jointPos, self->scale, self->sprite.alpha);
             } else {
                 work->fx->RainOrSnow_FollowItem(jointPos, self->scale, 0.0f);
@@ -165,7 +165,7 @@ void Item_Tick_Kumo(ItemObject *self) {
         case ITEM_AMA_GUMO:
             JointByName_GetWorldPosition(&jointPos, &self->sprite, "item_amagumo_center1_joint");
             jointPos.y -= 5.0f;
-            if (self->sprite.animated != 0) {
+            if (self->sprite.shown != 0) {
                 work->fx->RainOrSnow_FollowItem(jointPos, self->scale, self->sprite.alpha);
             } else {
                 work->fx->RainOrSnow_FollowItem(jointPos, self->scale, 0.0f);
@@ -251,8 +251,8 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
@@ -269,7 +269,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *work) {
             self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_FollowGround(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }

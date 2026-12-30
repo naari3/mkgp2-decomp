@@ -208,7 +208,12 @@ inline void PoseChar::HideJoint(const char *name) {
  * keeps the pose for the place (pose joint and hand joints), hiding the
  * other three. Place 1 (2nd) takes the "3st" pose and place 2 (3rd) the
  * "2st" one; anything else the "other" pose. Nothing is loaded for a kind
- * out of range. */
+ * out of range. In the *_set.dat models the two poses are mirror images:
+ * "2st" raises the right hand, "3st" the left (bind pose, every character
+ * with both). With this pairing Draw puts the flower in the lowered hand of
+ * 2nd and 3rd place; paired by name it would be in the raised one. On
+ * screen (the PC port) that looks intended: both raise the hand on the
+ * winner's side and hold the flower on the outer side. */
 PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale) {
     char nameA[32];
     char nameB[32];

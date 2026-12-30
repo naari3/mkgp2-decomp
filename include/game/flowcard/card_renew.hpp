@@ -37,7 +37,7 @@ inline CardRenew::CardRenew(unsigned char rw)
 
 inline void CardRenew::TickChoice() {
     int dir = GetInput()->dir;
-    bool press = GetInput()->held == 1;
+    bool press = GetInput()->command == 1;
     if (press == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
@@ -241,7 +241,7 @@ inline void CardRenew::Update() {
         g_flowHintFade = -1;
         return;
     }
-    msg->Update(GetInput()->held == 1);
+    msg->Update(GetInput()->command == 1);
     if (noticeOnly == 0) {
         if (state != CardRenew::STATE_CHOICE) {
             panel->Update(0, 0);

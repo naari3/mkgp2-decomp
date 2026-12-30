@@ -75,11 +75,11 @@ clFlowTaPlease::clFlowTaPlease() :
     selection = -1;
     SetupBgSprites(0);
     text = new C8Text;
-    text->SetTexture(Item_GetLocalizedName(ITEM_TRIPLE_KINOKO));
+    text->SetText(Item_GetLocalizedName(ITEM_TRIPLE_KINOKO));
     text->color = 0xE02020FF;
     for (int i = 0; i < 3; i++) {
         texts[i] = new C8Text;
-        texts[i]->SetTexture(Item_GetShortDescription(ITEM_TRIPLE_KINOKO, i));
+        texts[i]->SetText(Item_GetShortDescription(ITEM_TRIPLE_KINOKO, i));
     }
     params[0] = sprite->FindParam(RES_BLANK);
     params[1] = sprite->FindParam(RES_SYSFONT_DIGIT_0);
@@ -102,7 +102,7 @@ clFlowTaPlease::clFlowTaPlease() :
     C8SetDigit(sprite, Time_GetClockDigit(5, time), digit4);
     C8SetDigit(sprite, Time_GetClockDigit(7, time), digit5);
     sprite->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_TRIPLE_KINOKO);
-    sprite->SetAnimParam(RES_ITEM_OVERLAY_0, RES_ITEM_OVERLAY_0 + 3);
+    sprite->SetAnimParam(RES_ITEM_USAGE_0, RES_ITEM_USAGE_0 + 3);
     sprite->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, RES_ITEMINFO_PANEL_BLUE);
     sprite->Preload();
     prompt->SetFrontPos(256.0f, 454.0f);
@@ -149,7 +149,7 @@ static void EnterRace(int seed) {
 /* Counts the panel's frames: the lamp lights at frame 100, and from 240 (120
  * with a button pressed) the panel starts to leave. */
 inline void clFlowTaPlease::UpdateFade() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     frames++;
     if (frames == 100) {
         SetRumbleOutput(0, 1);

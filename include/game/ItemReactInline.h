@@ -19,7 +19,7 @@ inline void ItemObject::WhirlThenFinish(Vec *anchor, unsigned int keep, float sp
 /* Pull the item back to its owner's kart, then end. */
 inline void ItemObject::PullBackThenFinish(float *tether, float tetherScale, float spinX, float spinY)
 {
-    if (Item_AdvanceTetherToJoint13(tetherScale, spinX, spinY, this, tether)) {
+    if (Item_PullIntoTeresaJoint(tetherScale, spinX, spinY, this, tether)) {
         Finish();
     }
 }
@@ -108,7 +108,7 @@ inline void ItemObject::DropAndFade(float *height, float scale, float targetHeig
         step++;
     case ITEM_STEP_RUN:
         EaseScale(scale);
-        Item_AdvanceProjectileSimple(targetHeight, 1.0f, this, height);
+        Item_FollowGround(targetHeight, 1.0f, this, height);
         FadeOut(0.1f);
         break;
     }

@@ -7,14 +7,14 @@
  * destructor is the key function and Update and Draw are empty; all three
  * are in clCGame.cpp. */
 struct clCGame : clJobRunner {
-    float brakeHoldTime; /* HandleBrakeInput: seconds of idle
+    float brakeHoldTime; /* IsBrakeHeldLong: seconds of idle
                           * input, up to 4, after which the kart accelerates */
     clCGame() { brakeHoldTime = 0.0f; }
     virtual ~clCGame();
     virtual int Update();
     virtual void Draw();
     /* The challenge results, shared by the mini-games (clCGame.cpp). */
-    unsigned char HandleBrakeInput(bool brake);
+    unsigned char IsBrakeHeldLong(bool brake);
     void PlayResultSounds(int coins, bool won);
     int RecordResult(unsigned char goal, int text);
     int TransitionToResult();

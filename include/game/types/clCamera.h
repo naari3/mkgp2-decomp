@@ -39,10 +39,10 @@ struct clCamera {
     float (*GetView())[3][4]; /* the viewing Mtx; 0 without an archive (Scene3D.cpp) */
     struct HSD_CObj *cobj; /* 0x04 */
     unsigned char recording; /* 0x08: LinePath_Step records the kart's path into points */
-    unsigned char flag9; /* 0x09 */
+    unsigned char flag9; /* 0x09: cleared by the constructor, nothing reads it */
     unsigned char mode; /* 0x0A: clCameraMode */
     float angle; /* 0x0C: degrees around the kart in CAMERA_ORBIT */
-    float radius; /* 0x10 */
+    float radius; /* 0x10: distance from the kart: CAMERA_FOLLOW keeps it, CAMERA_ORBIT circles at it */
     float offsetX, offsetY, offsetZ; /* 0x14 JyugemuFlag::Update adds these to the kart's position */
     float yaw;                       /* 0x20 and turns the flag by this */
     int pointCount; /* 0x24: points recorded */

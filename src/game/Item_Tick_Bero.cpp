@@ -27,7 +27,7 @@ void Item_Tick_Bero(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_YOSHI_BERO);
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         self->sprite.SetMatrixSourceEnabled(1);
         work->used = 0;
         ItemTracker_AcquireLock(self);
@@ -36,15 +36,15 @@ void Item_Tick_Bero(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         if (work->used) {
             self->StartSpriteAnim(2);
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->used = 0;
         }
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             if (self->sprite.frame == 10.0f) {
                 SoundMgr_PlaySE_Positional(SE_BERO, self->position);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.animated = 0;
+                self->sprite.shown = 0;
             }
         }
         if (self->CheckCollision() == ITEMCOLL_HIT && work->driver != ItemTracker_GetTargetKart(self)) {
@@ -52,12 +52,12 @@ void Item_Tick_Bero(ItemObject *self) {
             ItemTracker_GetTargetKart(self)->CancelItem();
             work->driver->usesLeft = 1;
         }
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             ItemTracker_SetTrackPhase(self, 1);
         } else {
             ItemTracker_SetTrackPhase(self, 0);
         }
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             Mtx_Copy(self->sprite.matrix, work->driver->GetJointByIdx(KARTJOINT_HEAD));
             self->PositionFromMatrix();
             self->scale = 1.0f;

@@ -183,7 +183,7 @@ void Draw2D_TextF0(int layer, float x, float y, const char *fmt, ...) {
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 0, layer, x, y, 1.0f, 1.0f);
 }
 
@@ -195,7 +195,7 @@ void Draw2D_TextF0Scaled(int layer, float x, float y, float sx, float sy, const 
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 0, layer, x, y, sx, sy);
 }
 
@@ -207,7 +207,7 @@ void Draw2D_TextF0Alpha(int layer, float x, float y, float alpha, const char *fm
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 0, layer, x, y, 1.0f, 1.0f, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
@@ -219,7 +219,7 @@ void Draw2D_TextF0RGBA(int layer, float x, float y, float red, float green, floa
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 0, layer, x, y, 1.0f, 1.0f, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
@@ -231,7 +231,7 @@ void Draw2D_TextF0ScaledAlpha(int layer, float x, float y, float sx, float sy, f
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 0, layer, x, y, sx, sy, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
@@ -243,7 +243,7 @@ void Draw2D_TextF0ScaledRGBA(int layer, float x, float y, float sx, float sy, fl
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 0, layer, x, y, sx, sy, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
@@ -255,7 +255,7 @@ void Draw2D_TextF1(int layer, float x, float y, const char *fmt, ...) {
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 1, layer, x, y, 1.0f, 1.0f);
 }
 
@@ -267,7 +267,7 @@ void Draw2D_TextF1Scaled(int layer, float x, float y, float sx, float sy, const 
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 1, layer, x, y, sx, sy);
 }
 
@@ -279,7 +279,7 @@ void Draw2D_TextF1Alpha(int layer, float x, float y, float alpha, const char *fm
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 1, layer, x, y, 1.0f, 1.0f, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
@@ -291,7 +291,7 @@ void Draw2D_TextF1RGBA(int layer, float x, float y, float red, float green, floa
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 1, layer, x, y, 1.0f, 1.0f, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
@@ -303,7 +303,7 @@ void Draw2D_TextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, f
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 1, layer, x, y, sx, sy, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
@@ -315,7 +315,7 @@ void Draw2D_TextF1ScaledRGBA(int layer, float x, float y, float sx, float sy, fl
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
-    text.SetTexture(buf);
+    text.SetText(buf);
     DrawPlaced(text, 1, layer, x, y, sx, sy, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
@@ -327,7 +327,7 @@ void Draw2D_WTextF0(int layer, float x, float y, const unsigned short *fmt, ...)
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 0, layer, x, y, 1.0f, 1.0f);
 }
 
@@ -339,7 +339,7 @@ void Draw2D_WTextF0Scaled(int layer, float x, float y, float sx, float sy, const
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 0, layer, x, y, sx, sy);
 }
 
@@ -351,7 +351,7 @@ void Draw2D_WTextF0Alpha(int layer, float x, float y, float alpha, const unsigne
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 0, layer, x, y, 1.0f, 1.0f, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
@@ -363,7 +363,7 @@ void Draw2D_WTextF0RGBA(int layer, float x, float y, float red, float green, flo
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 0, layer, x, y, 1.0f, 1.0f, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
@@ -375,7 +375,7 @@ void Draw2D_WTextF0ScaledAlpha(int layer, float x, float y, float sx, float sy, 
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 0, layer, x, y, sx, sy, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
@@ -387,7 +387,7 @@ void Draw2D_WTextF0ScaledRGBA(int layer, float x, float y, float sx, float sy, f
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 0, layer, x, y, sx, sy, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
@@ -399,7 +399,7 @@ void Draw2D_WTextF1(int layer, float x, float y, const unsigned short *fmt, ...)
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 1, layer, x, y, 1.0f, 1.0f);
 }
 
@@ -411,7 +411,7 @@ void Draw2D_WTextF1Scaled(int layer, float x, float y, float sx, float sy, const
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 1, layer, x, y, sx, sy);
 }
 
@@ -423,7 +423,7 @@ void Draw2D_WTextF1Alpha(int layer, float x, float y, float alpha, const unsigne
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 1, layer, x, y, 1.0f, 1.0f, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
@@ -435,7 +435,7 @@ void Draw2D_WTextF1RGBA(int layer, float x, float y, float red, float green, flo
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 1, layer, x, y, 1.0f, 1.0f, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 
@@ -447,7 +447,7 @@ void Draw2D_WTextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, 
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 1, layer, x, y, sx, sy, PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha));
 }
 
@@ -459,7 +459,7 @@ void Draw2D_WTextF1ScaledRGBA(int layer, float x, float y, float sx, float sy, f
     va_start(args, fmt);
     vswprintf(buf, 0x100, fmt, args);
     va_end(args);
-    text.SetTextureW(buf);
+    text.SetTextW(buf);
     DrawPlaced(text, 1, layer, x, y, sx, sy, PackColor(255.0f * red, 255.0f * green, 255.0f * blue, 255.0f * alpha));
 }
 

@@ -200,8 +200,8 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
@@ -229,7 +229,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY)) {
+        if (!Item_FollowGround(7.0f, 1.0f, self, &work->groundY)) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
@@ -248,7 +248,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *work) {
         self->PrepareHitRebound(&work->vel, &work->anchor, &work->timers[1]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
-        Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+        Item_NudgeAlongXZ(self, &work->vel, work->anchor);
         if (work->timers[1] == 0) {
             if (work->reboundHit) {
                 self->DispatchHit(0, 0, work->target);

@@ -124,7 +124,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 0.0f;
             self->subStep++;
@@ -176,8 +176,8 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -206,7 +206,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY)) {
+        if (!Item_FollowGround(7.0f, 1.0f, self, &work->groundY)) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
@@ -283,7 +283,7 @@ static inline void PlaceMouth(ItemObject *self, ItemWorkCommon *work) {
         Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
         Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
-        if (self->sprite.animated != 0) {
+        if (self->sprite.shown != 0) {
             work->fx->BossGaraga_FollowItem(m, work->animSpeed);
         } else {
             work->fx->BossGaraga_FollowItem(m, 0.0f);
@@ -377,7 +377,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *work) {
         PlaceMouth(self, work);
         break;
     case ITEM_CLING_KNOCKED_OFF:
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         if (self->FadeStep(0.05f)) {
             self->Finish();
             break;

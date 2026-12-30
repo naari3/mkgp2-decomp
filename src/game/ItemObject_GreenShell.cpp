@@ -126,10 +126,10 @@ void Item_Tick_Shell(ItemObject *self) {
         Vec3_Copy(&work->trail->pos, &self->position);
         work->trail->scale = 0.7f * self->scale;
         work->trail->slot.alpha = self->sprite.alpha;
-        work->trail->slot.SetVisible(self->sprite.animated);
+        work->trail->slot.SetVisible(self->sprite.shown);
     }
     if (work->spark != 0) {
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, self->sprite.alpha);
         } else {
             work->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, 0.0f);
@@ -222,10 +222,10 @@ void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work) {
         if (self->variant != ITEMORIGIN_HAND) {
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y,
                                            g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
-            KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
+            KartDriver_MoveToCentrePlane(&self->position, self->position, work->driver);
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->SetStep(ITEM_STEP_THROWN);
             break;
         }
@@ -269,8 +269,8 @@ void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[1] = 5;
             break;
@@ -406,7 +406,7 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *work) {
         GreenShell_Shatter(self, work, 1);
         return;
     }
-    Vec3_AddNormalizedXZ(self, &work->rebound, work->launchPos);
+    Item_NudgeAlongXZ(self, &work->rebound, work->launchPos);
     Item_StayBesideKart(self, work->target, work->rebound, root);
     GreenShell_Spin(self, work);
 }

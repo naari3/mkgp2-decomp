@@ -10,7 +10,7 @@ void TexMgr_DrawText_Format_Variant2(int font,float x,float y,const char *format
     int enabled=OSDisableInterrupts();
     va_start(args,format); vsprintf(buffer,format,args); va_end(args);
     OSRestoreInterrupts(enabled);
-    text.SetTexture(buffer);
+    text.SetText(buffer);
     TextRenderer::GetInstance()->Draw(&text,0);
 }
 void TexMgr_DrawText_Format(float x, float y, int font,
@@ -23,7 +23,7 @@ void TexMgr_DrawText_Format(float x, float y, int font,
     int enabled=OSDisableInterrupts();
     va_start(args,format); vsprintf(buffer,format,args); va_end(args);
     OSRestoreInterrupts(enabled);
-    text.SetTexture(buffer);
+    text.SetText(buffer);
     TextRenderer::GetInstance()->Draw(&text,0);
 }
 #endif

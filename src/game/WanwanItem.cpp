@@ -152,7 +152,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
         self->HoldOnHandJoint(work->driver, -2.0f, DEG_TO_RAD(30.0f), 0.2f);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             self->DetachAndLaunch(5.0f, 0.0f, &work->anchor);
             self->NextStep();
@@ -306,8 +306,8 @@ void Item_Wanwan_Active(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FaceVelocity();
             work->angle = self->rotation.y;
             work->timers[1] = 30;
@@ -397,7 +397,7 @@ static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
+    if (Item_PullIntoTeresaJoint(work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f), self,
                                     &work->tether) != 0) {
         self->Finish();
     }

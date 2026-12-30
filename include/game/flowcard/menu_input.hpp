@@ -22,7 +22,7 @@ static inline int InputDir() {
 }
 
 static inline int InputHeld() {
-    int h = GetInput()->held;
+    int h = GetInput()->command;
     return h;
 }
 

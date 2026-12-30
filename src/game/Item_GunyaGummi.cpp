@@ -173,7 +173,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *work) {
         self->BeginFadeIn();
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(160.0f), 1.5f, self, ITEMHOLD_FADE_IN);
+        Item_PlaceAtHand(0.0f, DEG_TO_RAD(160.0f), 1.5f, self, ITEMHOLD_FADE_IN);
         if (work->anim) {
             float y;
             AnimState *const anim = work->anim;
@@ -189,7 +189,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *work) {
         self->HideInFirstPerson(work->driver);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             FreeAnim(work);
             self->DetachAndLaunch(5.0f, 0.0f, &work->anchor);
@@ -234,7 +234,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
     case ITEMCOLL_DEFLECTED:
         self->SayDeflected(work->driver);
         work->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+        Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
@@ -262,7 +262,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *work) {
         self->SetStep(GUNYA_BOUNCE);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
+    if (Item_FollowGround(7.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOffAndReact(ITEM_REACT_FELL);
         return;
     }
@@ -306,7 +306,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *work) {
         return;
     case ITEMCOLL_DEFLECTED:
         work->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+        Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
@@ -370,7 +370,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *work) {
         }
         break;
     }
-    Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
+    Item_NudgeAlongXZ(self, &work->offset, work->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &work->offset);
     self->EaseScale(2.0f);
     self->HideInFirstPerson(work->target);

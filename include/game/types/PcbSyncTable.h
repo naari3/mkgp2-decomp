@@ -10,7 +10,7 @@ struct PcbSyncTable {
     /* 0x04 */ unsigned char roles[LINK_PCBS];
     /* 0x08 */ float timers[LINK_PCBS];
     /* 0x18 */ unsigned char ready;
-    /* 0x19 */ unsigned char tail[3];
+    /* 0x19 */ unsigned char pad_19[3];
 };
 
 #endif /* GAME_TYPES_PCBSYNCTABLE_H */

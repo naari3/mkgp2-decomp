@@ -107,7 +107,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
         name[i] = 0;
     }
     for (int i = 0; i < 9; i++) {
-        int res = Time_GetClockDigit(8 - i, time) + 0x998;
+        int res = Time_GetClockDigit(8 - i, time) + RES_RESULT_TIME_DIGIT_0;
         digits[i] = new clCSPartsResultTimeNum(res);
         digits[i]->SetLayer(ly);
         digits[i]->Start();

@@ -88,7 +88,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
     float x = (sTitlePos.x - span * w) + 0.5f * w;
     TextManager text;
     int j;
-    text.SetTexture(name);
+    text.SetText(name);
     for (i = 1, j = 0; i < count; i++, j++) {
         rc.Clear();
         int code = text.glyphs[j];

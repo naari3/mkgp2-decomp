@@ -219,7 +219,7 @@ clFlowChara::clFlowChara() {
     lightList = new LObjList("select_mario.dat", 1);
     TextManager tm;
 
-    tm.SetTexture(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS));
+    tm.SetText(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS));
     TexMgr_Apply(&tm);
     resCtrl.resId = RES_COIN_PRIZE_TUNE;
     resCtrl.SetScale(0.5f);
@@ -654,7 +654,7 @@ int clFlowChara::HandleConfirm() {
     timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-    if (input->held == MENUCMD_DECIDE || timeLeft < 0.0f) {
+    if (input->command == MENUCMD_DECIDE || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         PlayerData *pd = &g_playerData;
         g_characterId = (CharacterId)CharacterAtSlot(selection);
@@ -813,7 +813,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
         ++anims;
         ++k;
     }
-    texMgr->SetTexture(GetLangText(sCharacterWeightClass[character] + LANG_KART_CLASS));
+    texMgr->SetText(GetLangText(sCharacterWeightClass[character] + LANG_KART_CLASS));
     texMgr->SetPos(100.0f, 389.0f);
     texMgr->advance = isEnglishVersion() == 0 ? -2.0f : -2.5f;
 }

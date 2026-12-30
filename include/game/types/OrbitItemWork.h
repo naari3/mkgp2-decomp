@@ -10,7 +10,7 @@
 typedef struct OrbitItemWork OrbitItemWork;
 struct OrbitItemWork {
     /* 0x000 */ unsigned char pad_000[0x4];
-    /* 0x004 */ unsigned int timers[4];  /* [0] life / hit registry id, [1] hit pause, [2] settle */
+    /* 0x004 */ unsigned int timers[4];  /* [0] life, [1] hit pause, [2] settle */
     /* 0x014 */ float yaw;     /* heading around the anchor */
     /* 0x018 */ float wobble;  /* phase of the heading wobble */
     /* 0x01C */ unsigned char pad_01C[0x18];

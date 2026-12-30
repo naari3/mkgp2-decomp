@@ -150,7 +150,7 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *work) {
             self->HideInFirstPerson(work->driver);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
+                self->sprite.shown = 1;
                 work->launch = 0;
                 work->launched = 1;
                 Item_InitLaunchFromKart(5.0f, DEG_TO_RAD(-10.0f), self, &work->anchor);
@@ -195,8 +195,8 @@ void Item_Taru_HeldAndHoming(ItemObject *self, ItemWorkCommon *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[2], 5);
             break;
         case ITEMCOLL_HELD:
@@ -285,7 +285,7 @@ void Item_Taru_RollAndFade(ItemObject *self, ItemWorkCommon *work) {
     if (work->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->state = ITEM_STATE_DONE;
             self->step = ITEM_STEP_SETUP;
             return;
@@ -333,7 +333,7 @@ static void TaruItem_ReboundHit(ItemObject *self, ItemWorkCommon *work) {
         }
         TaruItem_Shatter(self, work);
     } else {
-        Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+        Item_NudgeAlongXZ(self, &work->vel, work->anchor);
         Vec3_Add_DestFirst(&self->position, &base, &work->vel);
         self->EaseScale(5.0f);
         Angle_TurnBy(self->rotation.x, 15.0f);

@@ -655,8 +655,8 @@ clEzNamCam2::clEzNamCam2(int chara, int mode) : clNamcamMenuInterface(chara),
     text = new TextManager[3];
     text->font = 1;
     text->SetPos(kNamCamNamePos[0], kNamCamNamePos[1]);
-    if (Sci2Card_IsCardInReader()) text->SetTextureW(g_playerData.name);
-    else text->SetTexture("　");
+    if (Sci2Card_IsCardInReader()) text->SetTextW(g_playerData.name);
+    else text->SetText("　");
     text[1].color = 0xFFFFFFBF;
     text[1].SetScale(1.25f, 1.25f);
     text[2].color = 0xFFFFFFBF;
@@ -667,17 +667,17 @@ clEzNamCam2::clEzNamCam2(int chara, int mode) : clNamcamMenuInterface(chara),
     if (!isEnglishVersion()) {
         y = kNamCamHintPosJp[0].y;
         text[1].SetPos(kNamCamHintPosJp[0].x, y);
-        text[1].SetTexture(g_namCamHintJp[0]);
+        text[1].SetText(g_namCamHintJp[0]);
         y = kNamCamHintPosJp[1].y;
         text[2].SetPos(kNamCamHintPosJp[1].x, y);
-        text[2].SetTexture(g_namCamHintJp[1]);
+        text[2].SetText(g_namCamHintJp[1]);
     } else {
         y = kNamCamHintPosEn[0].y;
         text[1].SetPos(kNamCamHintPosEn[0].x, y);
-        text[1].SetTexture(g_namCamHintEn[0]);
+        text[1].SetText(g_namCamHintEn[0]);
         y = kNamCamHintPosEn[1].y;
         text[2].SetPos(kNamCamHintPosEn[1].x, y);
-        text[2].SetTexture(g_namCamHintEn[1]);
+        text[2].SetText(g_namCamHintEn[1]);
     }
 }
 
@@ -1034,7 +1034,7 @@ clEzNamCamDebug::clEzNamCamDebug(int chara) : clNamcamMenuInterface(chara) {
     };
     const float (*pos)[2] = isEnglishVersion() ? &kPos[2] : &kPos[0];
     text = new TextManager[3];
-    text->SetTexture("　");
+    text->SetText("　");
     text[1].SetScale(1.25f, 1.25f);
     text[1].SetPos(pos[0][0], pos[0][1]);
     text[2].SetScale(1.25f, 1.25f);

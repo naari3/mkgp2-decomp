@@ -181,8 +181,8 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             return;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
@@ -209,7 +209,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_FollowGround(15.0f, 1.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
@@ -235,7 +235,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *work) {
         }
         break;
     case ITEM_REBOUND_SLIDE:
-        Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+        Item_NudgeAlongXZ(self, &work->vel, work->anchor);
         Item_StayBesideKart(self, work->target, work->vel, t);
         if (work->timers[0] == 0) {
             if (work->directHit) {

@@ -1366,7 +1366,7 @@ int clCGameKP::Update() {
     if (demoMode == 0) {
         float steer = pad->GetSteering();
         ItemEffectBus *bus = driver->itemBus;
-        bus->SnapshotAndFullReset();
+        bus->BeginFrame();
         if (IsRaceStarted()) {
             unsigned char busy = 0;
             int hit;

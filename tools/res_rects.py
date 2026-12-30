@@ -189,6 +189,8 @@ def main():
         if i not in ents:
             continue
         path, slot, (x, y, w, h) = ents[i]
+        if path is None:  # no file: filled at run time (the NamCam photos)
+            continue
         if path not in decoded:
             local = os.path.join(tpl_dir, path)
             if not os.path.exists(local):

@@ -11,7 +11,7 @@
 /* tick, selectable, category, canThrowBackward, gripped, targetPick, name,
  * effect. The rows past the last one written are empty. */
 ItemClassRow g_itemClassTable[278] = {
-    { Item_Tick_AwaitInitThenFree, 0, ITEMCAT_NONE, 0, 0, ITEMTARGET_NONE, "test", DRAWFX_NONE },
+    { Item_Tick_FreeOnLaunch, 0, ITEMCAT_NONE, 0, 0, ITEMTARGET_NONE, "test", DRAWFX_NONE },
     { Item_Tick_Hammer, 1, ITEMCAT_HAMMER, 0, 1, ITEMTARGET_MELEE, "hammer (L)", DRAWFX_HIT_FLASH_BIO },
     { Item_Tick_Hammer, 1, ITEMCAT_HAMMER, 0, 1, ITEMTARGET_MELEE, "hammer (M)", DRAWFX_HIT_FLASH_BIO },
     { Item_Tick_Hammer, 1, ITEMCAT_HAMMER, 0, 1, ITEMTARGET_MELEE, "kinoko hammer", DRAWFX_HIT_FLASH_GREEN },

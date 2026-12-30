@@ -21,7 +21,7 @@ inline void RaceContextSlot::Clear() {
     type = RACESLOT_FREE;
     id = -1;
     phase = RACESLOT_PHASE_NONE;
-    modeTimer = 0;
+    phaseTimer = 0;
     srcMtx = 0;
     driverIndex = 0;
     word88 = 0;
@@ -219,11 +219,11 @@ inline void RaceContextSlot::TryLock(int index, RaceContextSlot *other, float ra
             targetKart = other->ownerKart;
             phase = RACESLOT_PHASE_LOCKED;
             if (id == RACESLOT_ID_TRACKER) {
-                other->modeTimer = 480;
+                other->phaseTimer = 480;
                 other->phase = RACESLOT_PHASE_CAUGHT;
             }
             if (id == RACESLOT_ID_TERESA) {
-                other->modeTimer = 0;
+                other->phaseTimer = 0;
                 other->phase = RACESLOT_PHASE_CAUGHT_BY_TERESA;
             }
         }
@@ -262,7 +262,7 @@ inline void RaceContextSlot::FollowSource() {
  * LAST) and CPU karts (RACESLOT_CPU_KART) try to acquire each other as
  * targets; an item (RACESLOT_ITEM) counts down ownerLock, which keeps it off
  * its own owner (not for hammers), and locks onto a player kart within 18
- * units or a CPU kart within 24. Then each slot's modeTimer runs down to
+ * units or a CPU kart within 24. Then each slot's phaseTimer runs down to
  * RACESLOT_PHASE_NONE. */
 void RaceContextArray::PerFrameUpdate() {
 
@@ -315,9 +315,9 @@ void RaceContextArray::PerFrameUpdate() {
                     slot->TryLock(j, other, 24.0f);
                 }
             }
-            if (slot->modeTimer > 0) {
-                slot->modeTimer--;
-                if (slot->modeTimer <= 0) {
+            if (slot->phaseTimer > 0) {
+                slot->phaseTimer--;
+                if (slot->phaseTimer <= 0) {
                     slot->phase = RACESLOT_PHASE_NONE;
                 }
             }

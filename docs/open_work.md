@@ -302,6 +302,9 @@ has no extra changes to make:
   setting's cabinet number minus 1 (0..3), this cabinet's place in the link,
   and has nothing to do with display buffers. FlowDispatcher's port patch
   calls it.
+- `ItemSelect::ProcessPickup` -> `ItemSelect::Update`: it is the item
+  roulette's step each frame (give a queued item, stop the spin, use the
+  item on the button), not a pickup. clGameBattle's port patch calls it.
 
 ## Kinds of odd code left (lane 1, 12-29)
 

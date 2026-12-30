@@ -93,7 +93,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
         self->HideInFirstPerson(sub->driver);
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
-                sub->items[i]->sprite.animated = self->sprite.animated;
+                sub->items[i]->sprite.shown = self->sprite.shown;
                 sub->items[i]->sprite.alpha = self->sprite.alpha;
                 Mtx_Copy(sub->items[i]->sprite.matrix, self->sprite.matrix);
                 Vec3_Copy(&sub->items[i]->position, &self->position);
@@ -237,7 +237,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         self->sprite.alpha = 1.0f;
         self->NextStep();
         /* fall through */
@@ -249,7 +249,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             Timers_Start(sub->timers, 900);
             sub->timers[2] = 0;
             self->subStep++;
-            self->AddHitEntry();
+            self->RegisterLaid();
             /* fall through */
         case GABYOU_FALL:
             self->FallAndSteer();
@@ -268,8 +268,8 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
         case ITEMCOLL_DEFLECTED:
             if (self->subStep != GABYOU_STUCK && hit == ITEMCOLL_DEFLECTED) {
                 sub->counter = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&sub->timers[2], 5);
                 break;
             }
@@ -355,7 +355,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_FELL);
             return;
         }
-        if (self->RemoveHitEntry(sub->timers[0]) != 0) {
+        if (self->MustLeaveCourse(sub->timers[0]) != 0) {
             self->HitOff();
             DrawEffect_FreeAndClear(&sub->fx);
             DrawEffect_FreeAndClear(&sub->fx);

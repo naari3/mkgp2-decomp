@@ -570,7 +570,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         }
         {
             Vec joint;
-            KartDriver_GetJoint13_WorldPos(&joint, self->work.driver);
+            KartDriver_GetTeresaJointPos(&joint, self->work.driver);
             Vec3_Subtract_DestFirst(&self->vel, &joint, &self->pos);
         }
         Vec3_Scale(self->work.orbAbsorb.t, &self->vel, &self->vel);

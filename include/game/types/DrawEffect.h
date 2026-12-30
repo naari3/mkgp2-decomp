@@ -130,7 +130,7 @@ struct DrawEffectWork {
             signed char raining; /* Effect_RainOrSnow_Init: fades in, else out */
         } cloud;
         struct {               /* Effect_ThunderUp_Init */
-            signed char hidden;
+            signed char hidden; /* never set: only tested, so always 0 */
             signed char strike; /* restart the lightning */
         } thunder;
         struct {

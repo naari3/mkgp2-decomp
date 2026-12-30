@@ -134,7 +134,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             w->timers[0] = 900;
             w->timers[1] = 0;
             self->subStep++;
-            self->AddHitEntry();
+            self->RegisterLaid();
         case ITEM_TOSS_FLY:
             self->velocity.y += -0.1f;
             self->HomingScanAndSteer(&self->rotation.y, 1);
@@ -157,8 +157,8 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == ITEM_TOSS_FLY) {
                 w->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&w->timers[1], 5);
                 break;
             }
@@ -199,7 +199,7 @@ void Item_Bomb_Active(ItemObject *self, BombWork *w) {
                 return;
             }
         }
-        if (self->RemoveHitEntry(w->timers[0])) {
+        if (self->MustLeaveCourse(w->timers[0])) {
             self->HitOff();
             DrawEffect_FinishAndClear(&w->fx[0]);
             self->Dispose();

@@ -130,7 +130,7 @@ void ItemObjectManager::TickActiveItems() {
     }
 
     frame++;
-    ItemHitRegistry_PruneStale();
+    LaidItems_PruneStale();
 }
 
 /* The ground type and height under pos, for the shadow. */
@@ -195,7 +195,7 @@ void ItemObjectManager::RenderImpl() {
                 slot->sprite.RegisterDraw();
             }
         }
-        if (shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
+        if (shadowObj != 0 && slot->visible && slot->sprite.shown && slot->sprite.castShadow) {
             float y = slot->center.y;
             if (ItemGround_RenderType(slot->center, &slot->center.y)) {
                 scale = 0.5f * slot->radius * ((200.0f - (y - slot->center.y)) / 200.0f);
@@ -224,7 +224,7 @@ void ItemObjectManager_Init() {
     g_itemObjectManager.shadowObj = new clNormal3D(g_effectModelTable[FXMODEL_TIP_AURA_W].archive, 1);
     AnimStatePool_ZeroInit();
     g_itemObjectManager.frame = 0;
-    ItemHitRegistry_Reset();
+    LaidItems_Reset();
 }
 
 void ItemObjectManager_Update() {

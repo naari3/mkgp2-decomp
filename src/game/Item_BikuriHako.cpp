@@ -38,7 +38,7 @@
  * bobbing. A kart that runs into it is hit and gets the surprise: the rising
  * text and screen burst when that kart draws effects, else the box's shards. A
  * blocking kart or an item shatters it; caught by a tornado, it whirls round it
- * and goes; it also goes when the hit registry drops it. */
+ * and goes; it also goes when the laid item registry drops it. */
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *work);
 static void Item_BikuriHako_Whirl(ItemObject *self, BobItemWork *work);
 void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *work);
@@ -154,7 +154,7 @@ static inline double Bob(float phase) {
 }
 
 /* On the course, sliding to a stop after 10 frames and reacting to karts,
- * blocks and items, until the item-hit registry drops it. */
+ * blocks and items, until the laid item registry drops it. */
 void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *work) {
     float groundY;
     Vec wallN;
@@ -216,7 +216,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *work) {
         work->phase = 0.0f;
     }
     self->position.y += Bob(work->phase);
-    if (self->RemoveHitEntry(work->timers[0])) {
+    if (self->MustLeaveCourse(work->timers[0])) {
         self->HitOffAndStop();
         self->Dispose();
     }

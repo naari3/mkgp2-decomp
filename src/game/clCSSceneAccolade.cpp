@@ -615,7 +615,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     } else {
         tierSprite = -1;
     }
-    int overlaySprite = overlay >= 0 ? overlay + RES_ITEM_OVERLAY_0 : -1;
+    int overlaySprite = overlay >= 0 ? overlay + RES_ITEM_USAGE_0 : -1;
     ItemClassColor *col = ItemClass_GetColor(tier);
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, RES_AWARD_BANNER);
     Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, RES_AWARD_WINDOW_LEFT);
@@ -668,7 +668,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             Draw2D_TextF1Alpha(0, 287.0f, 395.0f, alpha, Item_GetLocalizedName(item));
         }
     } else {
-        tm.SetTexture(Item_GetLocalizedName(item));
+        tm.SetText(Item_GetLocalizedName(item));
         if (col != 0) {
             unsigned char r = (int)(255.0f * col->r);
             unsigned char g = (int)(255.0f * col->g);
@@ -692,9 +692,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     if (name[0] != 0) {
         tm.Init();
         if (!isEnglishVersion()) {
-            tm.SetTexture("%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
+            tm.SetText("%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
         } else {
-            tm.SetTexture("%s%s%s", g_accoladeWinnerText[0], name, g_accoladeWinnerText[1]);
+            tm.SetText("%s%s%s", g_accoladeWinnerText[0], name, g_accoladeWinnerText[1]);
         }
         tm.font = 1;
         tm.SetPos(44.0f, 325.0f);

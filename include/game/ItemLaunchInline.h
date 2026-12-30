@@ -21,7 +21,7 @@ inline void ItemObject::DetachAndLaunch(float distance, float bend, const Vec *o
  * (`*launch`) and take the sprite off the kart's matrix. */
 inline void ItemObject::LetGo(signed char *launch)
 {
-    sprite.animated = 1;
+    sprite.shown = 1;
     *launch = 0;
     sprite.SetMatrixSourceEnabled(0);
 }
@@ -30,7 +30,7 @@ inline void ItemObject::LetGo(signed char *launch)
  * (`*launch`), launch the item and go on to the next step. */
 inline void ItemObject::Throw(signed char *launch, float distance, float bend, const Vec *origin)
 {
-    sprite.animated = 1;
+    sprite.shown = 1;
     *launch = 0;
     DetachAndLaunch(distance, bend, origin);
     NextStep();

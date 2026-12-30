@@ -167,10 +167,10 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
     case ITEM_STEP_SETUP:
         if (self->variant != ITEMORIGIN_HAND) {
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, 10.0f, 0.0f);
-            KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
+            KartDriver_MoveToCentrePlane(&self->position, self->position, work->driver);
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->SetStep(ITEM_STEP_THROWN);
             return;
         }
@@ -238,8 +238,8 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            self->position, self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                 self->position, self->velocity);
             self->FaceVelocityUntracked();
             work->timers[2] = 5;
             break;
@@ -278,7 +278,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             }
         }
         if (self->subStep == PIE_FLY) {
-            alive = Item_AdvanceProjectileSimple(15.0f, 15.0f, self, &work->groundY);
+            alive = Item_FollowGround(15.0f, 15.0f, self, &work->groundY);
             PointAlongPath(self);
         } else {
             if (self->subStep != PIE_SLIDE)

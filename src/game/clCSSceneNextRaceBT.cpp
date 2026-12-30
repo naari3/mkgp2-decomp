@@ -162,7 +162,7 @@ NetJoinPopup::~NetJoinPopup() {
  * undims. */
 void NetJoinPopup::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    bool pressed = in->held == MENUCMD_DECIDE;
+    bool pressed = in->command == MENUCMD_DECIDE;
     switch (state) {
     case STATE_OPEN:
         if (timer <= 10) {
@@ -286,7 +286,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     text = new TextManager;
     text->font = 1;
     text
-        ->SetTexture(GetLangText(
+        ->SetText(GetLangText(
             LANG_WAIT_OTHERS)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     text->SetPos(scroll, 320.0f);
     prompt = new SpritePairOwner(SPR_ANI_OK_BUTTON, SPR_ANI_CANSEL_BUTTON, RES_VS_WAIT_TIME_SKIP, RES_VS_WAIT_CANCEL, 1);
@@ -338,7 +338,7 @@ void clCSSceneNextRaceBT::Update() {
     }
     float t = PcbSyncTable_LookupValueByState(g_localPcbRole);
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    bool pressed = in->held == MENUCMD_DECIDE;
+    bool pressed = in->command == MENUCMD_DECIDE;
     if (state >= STATE_WAIT) {
         if (pressed == 1) {
             ButtonLamp_SetMode(LAMP_FLICKER);
@@ -359,7 +359,7 @@ void clCSSceneNextRaceBT::Update() {
             ButtonLamp_SetMode(LAMP_FLICKER);
             PCBComm_SetEntryPressed();
         }
-        if (in->held == MENUCMD_CANCEL && t >= 1.5f && timing == 0) {
+        if (in->command == MENUCMD_CANCEL && t >= 1.5f && timing == 0) {
             ButtonLamp_SetMode1(LAMP_FLICKER);
             state = STATE_JOIN_POPUP;
             joined = 1;

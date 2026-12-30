@@ -138,7 +138,7 @@ static void PullToRadius(Vec *pos, Vec *centre, float distance, float radius) {
 
 /* The mouse bomb let go: it slides on for 10 frames, then scurries around
  * in wavy circles, at most 100 from where it stopped and turning at walls,
- * until the item-hit registry drops it. A kart it touches is hit (or
+ * until the laid item registry drops it. A kart it touches is hit (or
  * blocked); a reflector shield turns it around. A two-child effect follows
  * it and goes with it. The hit call's last parameter is a bool, so the int
  * ternary argument is normalised (neg/or/srwi) at the call. */
@@ -157,7 +157,7 @@ void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *work)
         Timers_Start(work->timers, 900);
         work->timers[2] = 10;
         self->subStep++;
-        self->AddHitEntry();
+        self->RegisterLaid();
     case ITEM_DROPPED_SLIDE:
         if (work->timers[2] == 0) {
             work->yaw = 0.0f;
@@ -214,7 +214,7 @@ void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *work)
     if (self->AdvanceFallingDrop(0.0f, &landed, 0) && landed != 0) {
         self->velocity.y = 0.0f;
     }
-    if (self->RemoveHitEntry(work->timers[0])) {
+    if (self->MustLeaveCourse(work->timers[0])) {
         self->HitOffAndStop();
         DrawEffect_FinishAndClear(&work->fx);
         self->Dispose();

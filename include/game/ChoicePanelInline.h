@@ -132,15 +132,15 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     sprites.at(1)->SetAnimParam(RES_SYSFONT_24_DIGIT_0, RES_BLANK);
     for (std::vector<TextManager *>::iterator it = labels.begin(); it != labels.end(); ++it) {
         *it = new TextManager;
-        (*it)->SetTexture("");
+        (*it)->SetText("");
         (*it)->font = 1;
         (*it)->SetAlign(1);
         (*it)->advance = -3.0f;
     }
-    labels.at(0)->SetTexture(PopupInfo_Get(idxA)->textA);
-    labels.at(1)->SetTexture(PopupInfo_Get(idxA)->textB);
-    labels.at(2)->SetTexture(PopupInfo_Get(idxB)->textC);
-    labels.at(3)->SetTexture(PopupInfo_Get(idxB)->textD);
+    labels.at(0)->SetText(PopupInfo_Get(idxA)->textA);
+    labels.at(1)->SetText(PopupInfo_Get(idxA)->textB);
+    labels.at(2)->SetText(PopupInfo_Get(idxB)->textC);
+    labels.at(3)->SetText(PopupInfo_Get(idxB)->textD);
     for (std::vector<TextManager *>::iterator it = labels.begin(); it != labels.end(); ++it) (*it)->ApplyAlign();
     UpdateCredits();
     frame->SetPos(320.0f, 250.0f);
@@ -190,12 +190,12 @@ inline void ChoicePanel::TickConfirm() {
         UiSE_Decide2();
         if (mode == 0) {
             sprites.at(1)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherOut);
-            labels.at(2)->SetTexture("");
-            labels.at(3)->SetTexture("");
+            labels.at(2)->SetText("");
+            labels.at(3)->SetText("");
         } else {
             sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherOut);
-            labels.at(0)->SetTexture("");
-            labels.at(1)->SetTexture("");
+            labels.at(0)->SetText("");
+            labels.at(1)->SetText("");
         }
         cursor->Release();
         RefreshLayout();
@@ -270,10 +270,10 @@ inline void ChoicePanel::UpdateCredits() {
         if (!unavailable && credits != needed) {
             credits = needed;
             if (!isEnglishVersion()) {
-                labels.at(0)->SetTexture(PopupInfo_Get(idxA)->textA, CreditMgr_GetCoinsNeeded(creditMgr));
+                labels.at(0)->SetText(PopupInfo_Get(idxA)->textA, CreditMgr_GetCoinsNeeded(creditMgr));
                 labels.at(0)->ApplyAlign();
             } else {
-                labels.at(1)->SetTexture(PopupInfo_Get(idxA)->textB, CreditMgr_GetCoinsNeeded(creditMgr));
+                labels.at(1)->SetText(PopupInfo_Get(idxA)->textB, CreditMgr_GetCoinsNeeded(creditMgr));
                 labels.at(1)->ApplyAlign();
             }
         } else if (unavailable == 1) {
@@ -281,8 +281,8 @@ inline void ChoicePanel::UpdateCredits() {
             idxA = nextIdx;
             nextIdx = 0;
             mode = 0;
-            labels.at(0)->SetTexture(PopupInfo_Get(idxA)->textA);
-            labels.at(1)->SetTexture(PopupInfo_Get(idxA)->textB);
+            labels.at(0)->SetText(PopupInfo_Get(idxA)->textA);
+            labels.at(1)->SetText(PopupInfo_Get(idxA)->textB);
             labels.at(0)->ApplyAlign();
             labels.at(1)->ApplyAlign();
             if (state == STATE_OPENING) {

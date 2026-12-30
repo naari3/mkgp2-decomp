@@ -531,23 +531,23 @@ void clMnSelYes::DrawCredits() {
             if (!isEnglishVersion()) {
                 if (g_backupData.options.coin == 0) {
                     if (CreditMgr_GetCoinCount(0) == 0) {
-                        texts[0].SetTexture("　コインを%d枚", coinsNeeded);
+                        texts[0].SetText("　コインを%d枚", coinsNeeded);
                     } else {
-                        texts[0].SetTexture("　コインをあと%d枚", coinsNeeded);
+                        texts[0].SetText("　コインをあと%d枚", coinsNeeded);
                     }
                 } else if (CreditMgr_GetCoinCount(0) == 0) {
-                    texts[0].SetTexture("　%d00円", coinsNeeded);
+                    texts[0].SetText("　%d00円", coinsNeeded);
                 } else {
-                    texts[0].SetTexture("　あと%d00円", coinsNeeded);
+                    texts[0].SetText("　あと%d00円", coinsNeeded);
                 }
-                texts[1].SetTexture("　 入れてください");
+                texts[1].SetText("　 入れてください");
             } else {
-                texts[0].SetTexture("　Please insert");
-                texts[1].SetTexture("　 %d coin(s)", coinsNeeded);
+                texts[0].SetText("　Please insert");
+                texts[1].SetText("　 %d coin(s)", coinsNeeded);
             }
         } else {
-            texts[0].SetTexture(text0);
-            texts[1].SetTexture(text1);
+            texts[0].SetText(text0);
+            texts[1].SetText(text1);
         }
     }
     oy = 82.0f + oy;

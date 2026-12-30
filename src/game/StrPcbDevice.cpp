@@ -64,7 +64,7 @@ StrPcb *g_strPcbInstance;
 static void DrainUart();
 
 inline StrPcb::~StrPcb() {
-    WaitForState1();
+    WaitUntilRunning();
     AmUart_Close0();
 }
 
@@ -301,8 +301,10 @@ int StrPcb::RunAndWaitIdle() {
 
 /* Built with GC/1.3: under 1.3.2 the pcb/timeout callee-saved registers come
  * out swapped. The error check compares the code bytes as int (target cmpwi),
- * so the TU keeps its own copy of the header inline. */
-int StrPcb::WaitForState1() {
+ * so the TU keeps its own copy of the header inline.
+ * Puts the wheel in neutral and waits until the board runs (STRPCB_RUNNING);
+ * 1 at once when it runs already or there is no wheel board, 0 on an error. */
+int StrPcb::WaitUntilRunning() {
     if (intensityMode == 0) {
         return 1;
     }

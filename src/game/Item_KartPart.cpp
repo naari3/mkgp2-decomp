@@ -201,7 +201,7 @@ void Item_Tick_KartPart(ItemObject *self) {
                 work->fx->work.ramp.t -= 1.0f;
             }
         }
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->fx->Kakukaku_FollowItem(jointPos, self->scale, self->sprite.alpha);
         } else {
             work->fx->Kakukaku_FollowItem(jointPos, self->scale, 0.0f);
@@ -221,14 +221,14 @@ static inline void TickHeld(ItemObject *self, ThrownItemWork *work) {
         self->subStep++;
     case ITEM_STEP_RUN:
         if (self->kind != ITEM_ONBORO_HANDLE) {
-            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-45.0f), 1.2f, self, ITEMHOLD_FADE_IN);
+            Item_PlaceAtHand(3.0f, DEG_TO_RAD(-45.0f), 1.2f, self, ITEMHOLD_FADE_IN);
         } else {
-            Item_BuildLocalTransformFromHandJoint(3.0f, DEG_TO_RAD(-15.0f), 1.2f, self, ITEMHOLD_FADE_IN);
+            Item_PlaceAtHand(3.0f, DEG_TO_RAD(-15.0f), 1.2f, self, ITEMHOLD_FADE_IN);
         }
         self->HideInFirstPerson(work->driver);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             work->applyTransform = 1;
             self->Launch(5.0f, 0.0f, work->anchor);
@@ -292,8 +292,8 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -313,7 +313,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work) {
             self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_FollowGround(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
@@ -391,7 +391,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
 }
 
 static void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *work) {
-    self->sprite.animated = 0;
+    self->sprite.shown = 0;
     Item_KartPart_SpawnPieces(self, work);
 }
 
@@ -405,7 +405,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work) {
         self->PrepareHitRebound(&work->offset, &work->anchor, &work->timers[0]);
         self->step++;
     case ITEM_REBOUND_SLIDE:
-        Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
+        Item_NudgeAlongXZ(self, &work->offset, work->anchor);
         if (work->timers[0] == 0) {
             if (work->directHit) {
                 self->DispatchHit(0, &self->position, work->target);

@@ -131,7 +131,7 @@ clFlowKart::clFlowKart() {
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(RES_TITLE_KART_SELECT);
     classText = new TextManager;
-    classText->SetTexture(GetLangText(sCharacterWeightClass[g_characterId] + LANG_KART_CLASS));
+    classText->SetText(GetLangText(sCharacterWeightClass[g_characterId] + LANG_KART_CLASS));
     classText->SetPos(80.0f, 347.0f);
     classText->advance = !isEnglishVersion() ? -2.0f : -2.5f;
     enhancedMark.resId = RES_COIN_PRIZE_TUNE;
@@ -211,7 +211,7 @@ int clFlowKart::Update() {
         if (HandleConfirm() != -1) {
             frame = 0;
             pending = 1;
-            drivers[selection]->ResetOnGoal();
+            drivers[selection]->ShowWinPose();
             FlowGuide_Close();
             g_flowHintFade = -1;
             delete leftArrow;
@@ -315,7 +315,7 @@ int clFlowKart::HandleConfirm() {
     timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
     clMenuInput *state = teSingleton<clMenuInput>::GetInstance();
-    if (state->held == MENUCMD_DECIDE || timeLeft < 0.0f) {
+    if (state->command == MENUCMD_DECIDE || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (selection == 0) {
             SetKartVariant(0);

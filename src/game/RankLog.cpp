@@ -856,7 +856,7 @@ void clRankLog::CaptureRoundContext(int v, float f)
     g_titleRoundReverse = g_reverseRoundFlag;
 }
 
-void clRankLog::RefreshDerivedStats() {
+void clRankLog::CountPlay() {
     g_playerData.IncPlayCount();
 }
 
@@ -977,12 +977,13 @@ void clRankLog::SetCourseCoinCount(int v)
     }
 }
 
-/* For the local kart: when round 1 ends with every coin of the course taken,
- * coin grade 0; clears the item-box and hazard-zone masks. */
-void clRankLog::ResetPerRound(int slot, int newRound)
+/* A new lap for the local kart: when the first lap ended with every coin of
+ * the course taken, coin grade 0; clears the item-box and hazard-zone masks
+ * of the lap. */
+void clRankLog::StartLap(int slot, int lapsDone)
 {
     if (IsLocalSlot(slot) == 1) {
-        if (newRound == 1 && g_courseCoinCount > 0) {
+        if (lapsDone == 1 && g_courseCoinCount > 0) {
             if (RoundResult_GetInstance()->coinGoal == RoundResult_GetInstance()->coins) {
                 g_coinTitleGrade = 0;
             }

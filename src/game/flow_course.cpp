@@ -762,7 +762,7 @@ int clFlowCourse::Update() {
     AdvanceSprite(prevArrow);
     AdvanceSprite(nextArrow);
     for (int i = 0; i < 18; i++) {
-        AdvanceRow(i);
+        TickRow(i);
     }
     if (centerSelected == 1 && slots[selected].sprite) {
         slots[selected].sprite->SetPos(320.0f, 218.0f);
@@ -784,7 +784,7 @@ int clFlowCourse::Update() {
 void clFlowCourse::TickDecision() {
     timeLeft -= 1.0f / 60.0f;
     GetInputManager()->GetPlayer(0);
-    if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         MenuInput_Disable();
         CourseSelectEntry *params = GetCourseSelectEntry(selection);
@@ -947,7 +947,7 @@ int clFlowCourse::SetRowState(int index, int state) {
  * to SELECTED, and LEAVE and DISMISS free the row. Returns 0 once the row
  * is empty. The two starts are written out: with StartRow the function is
  * small enough for the compiler to put it inside Update. */
-int clFlowCourse::AdvanceRow(int index) {
+int clFlowCourse::TickRow(int index) {
     CourseSlot *row = &slots[index];
     if (!row->sprite) {
         return 0;

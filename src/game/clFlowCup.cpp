@@ -410,7 +410,7 @@ inline void clFlowCup::TickDecided() {
 
 /* A cup is chosen by the button or when the time is over. */
 inline void clFlowCup::CheckDecide() {
-    if (teSingleton<clMenuInput>::GetInstance()->held == 1 || timeLeft < 0.0f) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         MenuInput_Disable();
         if (cursor == 0) {

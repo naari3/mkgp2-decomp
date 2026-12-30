@@ -69,8 +69,8 @@ extern "C" {
 #include "sysdolphin/baselib/mtx.h"
 }
 /* .sbss in declaration order (C++; C would lay them out backwards) */
-float g_boostBlendLevel;
-float g_boostBlendScale;
+float g_catchUpLevel;
+float g_catchUpScale;
 int g_carObjectCount;
 class clCollPlayer;
 extern "C++" { template <> clCollPlayer *teSingleton<clCollPlayer>::ms_instance; }
@@ -325,10 +325,10 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
 /* This TU owns its .rodata: the tables are file-local, so functions that touch
  * two or more of them address them off one section anchor (lis/addi rBase,
  * then addi rX, rBase, off), as ItemStateBlock::TryStartByCategory does. */
-struct BoostVisualBlend {
-    float visual, speed, accel, grip;
+struct CatchUpStep {
+    float bonus, speed, accel, grip;
 };
-static const BoostVisualBlend sBoostVisualBlend[2] = {
+static const CatchUpStep sCatchUpSteps[2] = {
     { 0.625f, 5.0f / 9.0f, 0.1f, 0.0325f },
     { 1.25f, 5.0f / 9.0f, 0.2f, 0.065f }
 };
@@ -484,8 +484,8 @@ static const unsigned int sNoReflectItems[4] = {
     ITEM_BANANA_TRAIN, ITEM_UNIBO, ITEM_PUMP, ITEM_MAGNET,
 };
 
-/* Defined in car_BoostVisualBlend.inc, which is included further down. */
-void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
+/* Defined in car_CatchUp.inc, which is included further down. */
+void KartMovement_UpdateCatchUp(KartDriver *drv, KartMovement *mv, float *bonus, float *unused, int *counter);
 
 /* ---- clCarObject and its parts ---- */
 class clCarObject;
@@ -618,7 +618,7 @@ static void Car_ScaleSpeed(KartMovement *mv, float s) {
  * and the state block are inline functions too large to be expanded, so each
  * is generated behind its first user (docs/thread_tips.md, "car.cpp: tables
  * in the original order"). */
-#include "src/game/car_BoostVisualBlend.inc"
+#include "src/game/car_CatchUp.inc"
 #include "src/game/car_ItemEffectTable.inc"
 #include "src/game/car_ItemStateBlock.inc"
 #include "src/game/car_WallPoint.inc"
@@ -1042,7 +1042,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     brakeInput(0.0f), raceStarted(0), progressSnap(0.0f), hopping(0), drifting(0), driftTime(0.0f),
     airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(60), kartHitCooldown(0), coinCount(0),
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
-    boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
+    catchUpFrames(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
     rumbleCooldown(0), goalReached(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
     autoDrive(autoRunMode(pathId)), goalVoicePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
     if (isPlayer == 1 && keepWheelState == 0) {
@@ -1201,7 +1201,7 @@ inline void clCarObject::HoldForDamage() {
 void clCarObject::MainUpdate(unsigned int buttons) {
 
     ItemEffectBus *bus = driver->GetItemBus();
-    bus->SnapshotAndFullReset();
+    bus->BeginFrame();
     ProcessWarp();
     if (coinCount < driver->coins) {
         visual->PulseDashFx();
@@ -1336,7 +1336,7 @@ void clCarObject::ProcessWarp() {
 }
 
 /* After the goal (OnGoal) ITEMFX_REIKONKA stays set. The coin bonus to the top
- * speed grows 0.4 / 15 a coin up to 0.4 at 15 coins (plus the boost blend in
+ * speed grows 0.4 / 15 a coin up to 0.4 at 15 coins (plus the catch-up in
  * VS) and eases 0.1 a frame towards that. Losing a place sets ITEMFX_RANK_LOST
  * for the frame; ITEMFX_JUMP_FUUIN keeps the hop input off; the boost's item
  * event 0x40 is cleared when the boost ends. */
@@ -1350,11 +1350,11 @@ void clCarObject::UpdateCoinBonus() {
     movement->wallDamping = 0.7f;
     float bonus = Saturate<float>(0.4f / 15.0f * (float)coinCount, 0.0f, 0.4f);
     if (g_gameMode == GAMEMODE_VS) {
-        float outA;
-        float outB;
-        KartMovement_UpdateBoostVisualBlend(driver.get(), movement.get(), &outA, &outB,
-                                            &boostBlend);
-        bonus += outA;
+        float catchUpBonus;
+        float unused;
+        KartMovement_UpdateCatchUp(driver.get(), movement.get(), &catchUpBonus, &unused,
+                                            &catchUpFrames);
+        bonus += catchUpBonus;
     }
     if (coinBonusSmoothed > bonus) {
         coinBonusSmoothed -= 0.1f;

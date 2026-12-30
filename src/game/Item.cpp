@@ -1,8 +1,8 @@
 /* The item code every item kind shares: homing, collision with karts and the
  * hit dispatch (ItemObject::CheckCollision, ItemObject::DispatchHit), the held
  * item's size and attach transform per character, ground probes, launch and
- * flight steps, wall bounces, hits spread to the karts around, and the hit
- * registry (ItemHitRegistry_*). */
+ * flight steps, wall bounces, hits spread to the karts around, and the
+ * registry of the items lying on the course (LaidItems_*). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -20,7 +20,7 @@
 #include "game/ItemModelTables.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/KartDriver.h"
-#include "game/types/ItemKindDef.h"
+#include "game/types/LaidItemKind.h"
 /* The shared speed curve table opens the unit's .rodata; the file is built
  * with read-only strings (-rostr). */
 #include "game/speed_curves.h"
@@ -56,20 +56,20 @@
 #include "game/AngleTurnInline.h"
 #include "game/KeepWithin.h"
 
-/* The items currently registered against a kart, with per-kind counters. */
-struct ItemHitEntry {
+/* The items lying on the course, oldest first, with per-kind counters. */
+struct LaidItemEntry {
     ItemObject *item;       /* 0x0 */
     unsigned char marked;  /* 0x4: the item has to go */
     int kind;            /* 0x8 */
 };
 
-enum { ITEM_HIT_SLOTS = 64 };
-ItemHitEntry g_itemHitRegistry[ITEM_HIT_SLOTS];
+enum { LAID_ITEM_SLOTS = 64 };
+LaidItemEntry g_laidItems[LAID_ITEM_SLOTS];
 
-int g_itemHitTotal;
-int g_registeredGabyouCount;
-int g_registeredRallyXHitCount;
-int g_registeredKannsyakuDamaCount;
+int g_laidItemTotal;
+int g_laidGabyouCount;
+int g_laidRallyXCount;
+int g_laidKannsyakuDamaCount;
 
 /* In no header (DrawEffectCallbacks.cpp, which defines it, declares it
  * itself); the velocity passed is not used. */
@@ -214,9 +214,10 @@ inline void ItemObject::LogHit(int ownerSlot) {
     }
 }
 
-/* Kart slot 0 to 3: a kart there that has reached the goal is no longer
- * hit (ItemObject::CheckCollision). */
-int KartDriver::IsRacer()
+/* One of the four race karts (0 to RACESLOT_KART_LAST), not a CPU kart. Such a
+ * kart is no longer hit once it has reached the goal
+ * (ItemObject::CheckCollision). */
+int KartDriver::IsRaceKart()
 {
     if (this == 0) {
         return 0;
@@ -280,7 +281,7 @@ int ItemObject::CheckCollision()
             break;
         }
     }
-    if (kart->goalReached != 0 && kart->IsRacer()) {
+    if (kart->goalReached != 0 && kart->IsRaceKart()) {
         return ITEMCOLL_BLOCKED;
     }
     return result;
@@ -391,7 +392,7 @@ inline void ItemObject::MoveToKartFront(KartDriver *target, Vec &out) {
         float scale = 10.0f * target->GetKartSizeFactor();
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
-        KartDriver_GetJoint13_WorldPos(&kartCenter, target);
+        KartDriver_GetTeresaJointPos(&kartCenter, target);
         Vec3_Subtract_DestFirst(&fromKart, &g_drawEffectCamera.eye, &kartCenter);
         dist = Vec3_Magnitude(&fromKart);
         Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
@@ -411,7 +412,7 @@ inline void ItemObject::GetCenter(Vec &itemPos) {
 }
 
 /* Deliver an item hit to the kart it touched (explicit kart, or the one in the
- * item's hit-registry slot), show the hit message and, unless noEffect is set,
+ * item's race slot), show the hit message and, unless noEffect is set,
  * spawn the hit effect in front of the kart. The impact point (pos, or worked
  * out here) is not used in the end: MoveToKartFront replaces it. */
 void ItemObject::DispatchHit(signed char noEffect, Vec *pos, KartDriver *kart)
@@ -547,7 +548,7 @@ float KartDriver::GetHeldItemScale() const
 }
 
 /* How far above the hand joint a held item sits, by character (0.2 to 0.5). */
-float KartDriver::GetVfxBindHeightOffset() const
+float KartDriver::GetHeldItemLift() const
 {
     switch (chara) {
     case CHARA_MARIO: return 0.5f;
@@ -618,7 +619,9 @@ float KartDriver::GetKartSizeFactor() const
     }
 }
 
-void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
+/* world moved sideways onto the kart's centre plane, where thrown items
+ * start. */
+void KartDriver_MoveToCentrePlane(Vec *out, Vec world, KartDriver *kart)
 {
     float m[4][4];
     float inv[4][4];
@@ -630,7 +633,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
     Mtx44_TransformVec3(out, m, local);
 }
 
-void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
+void KartDriver_GetTeresaJointPos(Vec *out, KartDriver *driver)
 {
     driver->GetJointTranslation(KARTJOINT_TERESA, out);
 }
@@ -695,7 +698,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
             effect->sprite.SetAnim(0);
         }
         effect->sprite.SetSpeed(78.0f * (1.0f / 60.0f));
-        effect->sprite.animated = 0;
+        effect->sprite.shown = 0;
         effect->common.frame = 0.0f;
         effect->state = ITEM_STATE_ACTIVE;
     }
@@ -715,7 +718,7 @@ static inline void MoveRootTo(float m[4][4], float root[4][4], Vec & from, Vec &
  * animation comes round); dst gets its "gabyou_motion_EX_center_joint"
  * matrix, where the held item sits. Without an item, dst is the raised,
  * scaled joint transform itself. */
-void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *self, KartDriver *kart)
+void Item_PoseItemSetHand(float dst[4][4], ItemObject *self, KartDriver *kart)
 {
     float m[4][4];
     float root[4][4];
@@ -724,7 +727,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *self, KartDr
     Vec pos = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
         kart->GetJointTranslation(KARTJOINT_HAND, &pos);
-        pos.y += kart->GetVfxBindHeightOffset();
+        pos.y += kart->GetHeldItemLift();
     }
     Vec rot = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
@@ -753,7 +756,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *self, KartDr
     kart->GetJointTranslation(KARTJOINT_HAND, &handPos);
     MoveRootTo(mtx, root, rootPos, handPos);
     Matrix4_FromScale(scaled, self->scale);
-    Matrix4_PreMultiplyTranslation(0.0f, kart->GetVfxBindHeightOffset(), 0.0f, scaled, scaled);
+    Matrix4_PreMultiplyTranslation(0.0f, kart->GetHeldItemLift(), 0.0f, scaled, scaled);
     Matrix4_Multiply(mtx, scaled, mtx);
     self->sprite.SetMatrix(mtx);
     if (kart != 0) {
@@ -781,9 +784,9 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *self, KartDr
         }
         self->common.frame = frame;
     }
-    self->sprite.animated = 1;
+    self->sprite.shown = 1;
     self->sprite.TickAnim();
-    self->sprite.animated = 0;
+    self->sprite.shown = 0;
     JointByName_GetMatrix4x4Transposed(dst, &self->sprite, "gabyou_motion_EX_center_joint");
 }
 
@@ -918,7 +921,10 @@ int ItemObject::AdvanceWhirl(Vec *offset, float step)
     return 0;
 }
 
-void Item_ComputeYawRelativeApproach(Vec *out, KartDriver *kart,
+/* The velocity of an item the kart turned away (ITEMCOLL_DEFLECTED): half
+ * the speed it had, straight away from the kart as seen from where the item
+ * was a frame ago. */
+void Item_DeflectFromKart(Vec *out, KartDriver *kart,
     Vec position, Vec direction)
 {
     Vec approach;
@@ -1126,7 +1132,7 @@ void ItemObject::DecrementCategoryBudget() {
 /* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)):
  * scaled by scale and the character's hand scale, raised by height (scaled)
  * plus the character's hand height, turned by yaw. mode is an ItemHoldMode. */
-void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *self, int mode)
+void Item_PlaceAtHand(float height, float yaw, float scale, ItemObject *self, int mode)
 {
     if (self) {
         float root[4][4];
@@ -1147,7 +1153,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         self->common.driver->GetJointTranslation(KARTJOINT_HAND, &handPos);
         MoveRootTo(local, root, rootPos, handPos);
         Matrix4_Identity(adjust);
-        float offset = self->common.driver->GetVfxBindHeightOffset();
+        float offset = self->common.driver->GetHeldItemLift();
         Matrix4_PreMultiplyTranslation(0.0f, height * self->scale + offset, 0.0f, adjust, adjust);
         Matrix4_PreMultiplyRotY(yaw, adjust, adjust);
         Matrix4_Multiply(local, adjust, local);
@@ -1187,14 +1193,14 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Matrix4_PreMultiplyRotX(rotation.x, local, local);
     Matrix4_PreMultiplyRotZ(rotation.z, local, local);
     Matrix4_PreMultiplyRotY(rotation.y, local, local);
-    float height = common.driver->GetVfxBindHeightOffset();
+    float height = common.driver->GetHeldItemLift();
     Matrix4_PreMultiplyTranslation(offset.x * this->scale, offset.y * this->scale + height,
                                    offset.z * this->scale, local, local);
     Matrix4_Multiply(work, local, work);
     PlaceScaled(work, local);
 }
 
-/* ItemObject::HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
+/* ItemObject::HoldInHand through SpriteSlot::PlaceInHand; mode 1
  * fades the item in. */
 void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
 {
@@ -1209,12 +1215,12 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
         break;
     }
     this->scale = scale * common.driver->GetHeldItemScale();
-    sprite.BuildJoint12EulerTransform(common.driver, offset, euler, this->scale);
+    sprite.PlaceInHand(common.driver, offset, euler, this->scale);
     PositionFromMatrix();
 }
 
 /* Holds an item on the item-set hand model (attachment, see
- * Item_BuildOrUpdateAttachTransform), raised by height and turned by yaw;
+ * Item_PoseItemSetHand), raised by height and turned by yaw;
  * mode 1 fades it in. */
 void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float height, float yaw, float scale)
 {
@@ -1231,7 +1237,7 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
         break;
     }
     this->scale = scale;
-    Item_BuildOrUpdateAttachTransform(attachmentTransform, attachment,
+    Item_PoseItemSetHand(attachmentTransform, attachment,
         common.driver);
     Matrix4_FromScale(localTransform, this->scale);
     Matrix4_PreMultiplyRotY(yaw, localTransform, localTransform);
@@ -1434,7 +1440,7 @@ static inline void TurnAlong(Vec &velocity, Vec &direction) {
  * speed, at the point *height above the ground under its next position,
  * with *height easing towards targetHeight by heightStep a frame. 0 (the
  * velocity unchanged) in a warp zone or with no ground ahead. */
-int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *self, float *height)
+int Item_FollowGround(float targetHeight, float heightStep, ItemObject *self, float *height)
 {
     Vec nextPosition;
     float groundY;
@@ -1566,7 +1572,7 @@ int ItemObject::WhirlInTornado(Vec *off, unsigned int keep, float spinX, float s
  * way, shrinks from tetherScale and spins by spinX / spinY. At the end the
  * kart is given the item (its hit alias) and the result is 1, as it is with
  * no item. */
-int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, ItemObject *self, float *progress)
+int Item_PullIntoTeresaJoint(float tetherScale, float spinX, float spinY, ItemObject *self, float *progress)
 {
     Vec jointPosition;
     if (self == 0) {
@@ -1582,7 +1588,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
         self->common.target->GrantItemIfBounded(ItemAlias_HitRemapLookup(self->kind), 0);
         return 1;
     }
-    KartDriver_GetJoint13_WorldPos(&jointPosition, self->common.target);
+    KartDriver_GetTeresaJointPos(&jointPosition, self->common.target);
     Vec3_Subtract_DestFirst(&self->velocity, &jointPosition, &self->position);
     Vec3_Scale(*progress, &self->velocity, &self->velocity);
     self->scale = tetherScale * (1.0f - *progress);
@@ -1607,7 +1613,7 @@ void ItemObject::PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *
     Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
     Vec3_Subtract_DestFirst(offset, &position, &kartPosition);
     Vec3_SetLength(offset, offset, 13.0f);
-    if (common.target->IsRacer()) {
+    if (common.target->IsRaceKart()) {
         *slideTimer = 6;
     } else {
         *slideTimer = 0;
@@ -1618,7 +1624,7 @@ void ItemObject::PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *
 }
 
 /* Moves pos half a unit along dir, on the ground plane. */
-void Vec3_AddNormalizedXZ(ItemObject *owner, Vec *pos, Vec dir)
+void Item_NudgeAlongXZ(ItemObject *owner, Vec *pos, Vec dir)
 {
     Vec step;
     if (owner == 0) {
@@ -1636,7 +1642,7 @@ void Vec3_AddNormalizedXZ(ItemObject *owner, Vec *pos, Vec dir)
 /* The point 15 units (Wario x1.1, Bowser and DK x1.2) from the driver's
  * kart towards target on the ground plane, at target's height; straight
  * along world z when target is right above or below. */
-void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
+void Item_PointTowardFromKart(Vec *out, Vec target, KartDriver *driver)
 {
     Vec kartPos;
     Vec toTarget;
@@ -1654,23 +1660,23 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 }
 
 /* Empties the registry of items lying on the course. */
-void ItemHitRegistry_Reset(void) {
-    for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
-        g_itemHitRegistry[i].item = 0;
-        g_itemHitRegistry[i].marked = 0;
-        g_itemHitRegistry[i].kind = -1;
+void LaidItems_Reset(void) {
+    for (int i = 0; i < LAID_ITEM_SLOTS; i++) {
+        g_laidItems[i].item = 0;
+        g_laidItems[i].marked = 0;
+        g_laidItems[i].kind = -1;
     }
-    g_itemHitTotal = 0;
-    g_registeredGabyouCount = 0;
-    g_registeredRallyXHitCount = 0;
-    g_registeredKannsyakuDamaCount = 0;
+    g_laidItemTotal = 0;
+    g_laidGabyouCount = 0;
+    g_laidRallyXCount = 0;
+    g_laidKannsyakuDamaCount = 0;
 }
 
 /* Counts an item that lies in groups of `group`: each group is one hit. */
 static inline void CountHit(int &count, int group) {
     count++;
     if (count % group == 0) {
-        g_itemHitTotal++;
+        g_laidItemTotal++;
     }
 }
 
@@ -1679,82 +1685,82 @@ static inline void CountHit(int &count, int group) {
 static inline void UncountHit(int &count, int group) {
     count--;
     if (count % group == 0) {
-        g_itemHitTotal--;
+        g_laidItemTotal--;
     }
 }
 
 /* Marks entries whose item is gone (and drops them), and marks the oldest ones
- * while more than 3 are counted, so that their items go (RemoveHitEntry then
+ * while more than 3 are counted, so that their items go (MustLeaveCourse then
  * answers 1). Three tacks or Rally-X shots, or five firecrackers, count as one.
  * Original bugs: the counts are kept by the kind the slot's item has now, also
  * when that is another item in a reused slot; and see UncountHit
  * (original_bugs.md). */
-void ItemHitRegistry_PruneStale(void) {
-    for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
-        ItemObject *other = g_itemHitRegistry[i].item;
+void LaidItems_PruneStale(void) {
+    for (int i = 0; i < LAID_ITEM_SLOTS; i++) {
+        ItemObject *other = g_laidItems[i].item;
 
         if (other == 0) {
             continue;
         }
         unsigned char stale = 1;
-        if (other->inUse != 0 && other->kind == g_itemHitRegistry[i].kind) {
+        if (other->inUse != 0 && other->kind == g_laidItems[i].kind) {
             stale = 0;
         }
-        if (g_itemHitTotal > 3 || stale == 1) {
-            g_itemHitRegistry[i].marked = 1;
+        if (g_laidItemTotal > 3 || stale == 1) {
+            g_laidItems[i].marked = 1;
             if (other->kind == ITEM_GABYOU || other->kind == ITEM_TRIPLE_GABYOU) {
-                UncountHit(g_registeredGabyouCount, 3);
+                UncountHit(g_laidGabyouCount, 3);
             } else if (other->kind == ITEM_RARRY_X_HIT) {
-                UncountHit(g_registeredRallyXHitCount, 3);
+                UncountHit(g_laidRallyXCount, 3);
             } else if (other->kind == ITEM_KANNSYAKU_DAMA) {
-                UncountHit(g_registeredKannsyakuDamaCount, 5);
+                UncountHit(g_laidKannsyakuDamaCount, 5);
             } else {
-                g_itemHitTotal--;
+                g_laidItemTotal--;
             }
             if (stale == 1) {
-                g_itemHitRegistry[i].item = 0;
+                g_laidItems[i].item = 0;
             }
         }
     }
 }
 
 /* The item kinds that are counted on the course (the registry below looks a
- * kind up here). What params mean is not known. */
-const ItemKindDef g_itemHitKinds[24] = {
-    { ITEM_HARISENBON, 1, 1, 2, 3, 1 },
-    { ITEM_BANANA, 1, 1, 2, 3, -1 },
-    { ITEM_GOLD_BANANA, 1, 1, 2, 3, -1 },
-    { ITEM_JUMBO_BANANA, 1, 1, 2, 3, -1 },
-    { ITEM_BANANA_HOU_2_HIT, 1, 1, 2, 3, -1 },
-    { ITEM_DOKU_BANANA_HOU_2_HIT, 1, 1, 2, 3, -1 },
-    { ITEM_DOSSUN, 1, 1, 3, -1, -1 },
-    { ITEM_ENRAKU_HIT, 1, 1, -1, -1, -1 },
-    { ITEM_KINOKO_NO_KONA_HIT, 1, 1, -1, -1, -1 },
-    { ITEM_ONARA_HIT, 1, 1, -1, -1, -1 },
-    { ITEM_BLOCK_L, 1, 1, 2, 2, -1 },
-    { ITEM_BLOCK_M, 1, 1, 2, 2, -1 },
-    { ITEM_GABYOU, 3, 1, 1, 3, -1 },
-    { ITEM_NEBANEBA_OIL, 1, 1, 2, 4, -1 },
-    { ITEM_BOM_HEI, 1, 1, 2, 2, -1 },
-    { ITEM_PAKKUN_FLOWER, 1, 1, 3, 2, -1 },
-    { ITEM_RARRY_X_HIT, 3, 1, 1, -1, -1 },
-    { ITEM_KANNSYAKU_DAMA, 5, 1, 1, 2, -1 },
-    { ITEM_NAZO_NO_TAMAGO, 1, 1, 2, 2, -1 },
-    { ITEM_NISE_MARIO_COIN, 1, 1, 1, 2, -1 },
-    { ITEM_BAGUBAGUTI, 1, 1, 1, 2, -1 },
-    { ITEM_NEZUMI_BAKUDAN, 1, 1, 1, 2, -1 },
-    { ITEM_BIKURI_HAKO, 1, 1, 1, 2, -1 },
-    { ITEM_TERESA, 1, -1, -1, -1, -1 },
+ * kind up here). */
+const LaidItemKind g_laidItemKinds[24] = {
+    { ITEM_HARISENBON, 1, { 1, 2, 3, 1 } },
+    { ITEM_BANANA, 1, { 1, 2, 3, -1 } },
+    { ITEM_GOLD_BANANA, 1, { 1, 2, 3, -1 } },
+    { ITEM_JUMBO_BANANA, 1, { 1, 2, 3, -1 } },
+    { ITEM_BANANA_HOU_2_HIT, 1, { 1, 2, 3, -1 } },
+    { ITEM_DOKU_BANANA_HOU_2_HIT, 1, { 1, 2, 3, -1 } },
+    { ITEM_DOSSUN, 1, { 1, 3, -1, -1 } },
+    { ITEM_ENRAKU_HIT, 1, { 1, -1, -1, -1 } },
+    { ITEM_KINOKO_NO_KONA_HIT, 1, { 1, -1, -1, -1 } },
+    { ITEM_ONARA_HIT, 1, { 1, -1, -1, -1 } },
+    { ITEM_BLOCK_L, 1, { 1, 2, 2, -1 } },
+    { ITEM_BLOCK_M, 1, { 1, 2, 2, -1 } },
+    { ITEM_GABYOU, 3, { 1, 1, 3, -1 } },
+    { ITEM_NEBANEBA_OIL, 1, { 1, 2, 4, -1 } },
+    { ITEM_BOM_HEI, 1, { 1, 2, 2, -1 } },
+    { ITEM_PAKKUN_FLOWER, 1, { 1, 3, 2, -1 } },
+    { ITEM_RARRY_X_HIT, 3, { 1, 1, -1, -1 } },
+    { ITEM_KANNSYAKU_DAMA, 5, { 1, 1, 2, -1 } },
+    { ITEM_NAZO_NO_TAMAGO, 1, { 1, 2, 2, -1 } },
+    { ITEM_NISE_MARIO_COIN, 1, { 1, 1, 2, -1 } },
+    { ITEM_BAGUBAGUTI, 1, { 1, 1, 2, -1 } },
+    { ITEM_NEZUMI_BAKUDAN, 1, { 1, 1, 2, -1 } },
+    { ITEM_BIKURI_HAKO, 1, { 1, 1, 2, -1 } },
+    { ITEM_TERESA, 1, { -1, -1, -1, -1 } },
 };
 
-/* Enters an item of a kind in g_itemHitKinds (1; 0 for other kinds or a
+/* Enters an item of a kind in g_laidItemKinds (1; 0 for other kinds or a
  * full registry) and counts it. */
-int ItemObject::AddHitEntry() {
+int ItemObject::RegisterLaid() {
     int i;
 
     int found = -1;
     for (i = 0; i < 24; i++) {
-        if (kind == g_itemHitKinds[i].kind) {
+        if (kind == g_laidItemKinds[i].kind) {
             found = i;
             break;
         }
@@ -1763,22 +1769,22 @@ int ItemObject::AddHitEntry() {
         return 0;
     }
 
-    for (i = 0; i < ITEM_HIT_SLOTS; i++) {
-        if (g_itemHitRegistry[i].item == this) {
+    for (i = 0; i < LAID_ITEM_SLOTS; i++) {
+        if (g_laidItems[i].item == this) {
             return 1;
         }
-        if (g_itemHitRegistry[i].item == 0) {
-            g_itemHitRegistry[i].item = this;
-            g_itemHitRegistry[i].marked = 0;
-            g_itemHitRegistry[i].kind = kind;
+        if (g_laidItems[i].item == 0) {
+            g_laidItems[i].item = this;
+            g_laidItems[i].marked = 0;
+            g_laidItems[i].kind = kind;
             if (kind == ITEM_GABYOU || kind == ITEM_TRIPLE_GABYOU) {
-                CountHit(g_registeredGabyouCount, 3);
+                CountHit(g_laidGabyouCount, 3);
             } else if (kind == ITEM_RARRY_X_HIT) {
-                CountHit(g_registeredRallyXHitCount, 3);
+                CountHit(g_laidRallyXCount, 3);
             } else if (kind == ITEM_KANNSYAKU_DAMA) {
-                CountHit(g_registeredKannsyakuDamaCount, 5);
+                CountHit(g_laidKannsyakuDamaCount, 5);
             } else {
-                g_itemHitTotal++;
+                g_laidItemTotal++;
             }
             return 1;
         }
@@ -1789,24 +1795,24 @@ int ItemObject::AddHitEntry() {
 /* 1 when the item has to go: it was marked (its entry is then removed) or
  * is not entered at all; 0 while it may stay. Gives the count in
  * outTotal. */
-unsigned char ItemObject::RemoveHitEntry(int unused, int *outTotal) {
+unsigned char ItemObject::MustLeaveCourse(int unused, int *outTotal) {
     if (outTotal != 0) {
-        *outTotal = g_itemHitTotal;
+        *outTotal = g_laidItemTotal;
     }
 
-    for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
-        if (g_itemHitRegistry[i].item == this) {
-            if (g_itemHitRegistry[i].marked == 0) {
+    for (int i = 0; i < LAID_ITEM_SLOTS; i++) {
+        if (g_laidItems[i].item == this) {
+            if (g_laidItems[i].marked == 0) {
                 return 0;
             }
-            for (int j = i; j < ITEM_HIT_SLOTS - 1; j++) {
-                g_itemHitRegistry[j].item = g_itemHitRegistry[j + 1].item;
-                g_itemHitRegistry[j].marked = g_itemHitRegistry[j + 1].marked;
-                g_itemHitRegistry[j].kind = g_itemHitRegistry[j + 1].kind;
+            for (int j = i; j < LAID_ITEM_SLOTS - 1; j++) {
+                g_laidItems[j].item = g_laidItems[j + 1].item;
+                g_laidItems[j].marked = g_laidItems[j + 1].marked;
+                g_laidItems[j].kind = g_laidItems[j + 1].kind;
             }
-            g_itemHitRegistry[ITEM_HIT_SLOTS - 1].item = 0;
-            g_itemHitRegistry[ITEM_HIT_SLOTS - 1].marked = 0;
-            g_itemHitRegistry[ITEM_HIT_SLOTS - 1].kind = -1;
+            g_laidItems[LAID_ITEM_SLOTS - 1].item = 0;
+            g_laidItems[LAID_ITEM_SLOTS - 1].marked = 0;
+            g_laidItems[LAID_ITEM_SLOTS - 1].kind = -1;
             return 1;
         }
     }

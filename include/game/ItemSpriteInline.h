@@ -12,7 +12,7 @@
 /* Start fading the sprite in: transparent now, alpha animated from here. */
 inline void ItemObject::BeginFadeIn()
 {
-    sprite.animated = 1;
+    sprite.shown = 1;
     sprite.alpha = 0.0f;
 }
 
@@ -35,9 +35,9 @@ inline void ItemObject::ShowTransparent()
 inline void ItemObject::HideInFirstPerson(struct KartDriver *kart)
 {
     if (kart->IsFirstPersonViewer() != 0) {
-        sprite.animated = 0;
+        sprite.shown = 0;
     } else {
-        sprite.animated = 1;
+        sprite.shown = 1;
     }
 }
 
@@ -45,7 +45,7 @@ inline void ItemObject::HideInFirstPerson(struct KartDriver *kart)
  * from the driver's own seat. */
 inline void ItemObject::HoldOnHandJoint(struct KartDriver *&kart, float height, float yaw, float scale)
 {
-    Item_BuildLocalTransformFromHandJoint(height, yaw, scale, this, ITEMHOLD_FADE_IN);
+    Item_PlaceAtHand(height, yaw, scale, this, ITEMHOLD_FADE_IN);
     HideInFirstPerson(kart);
 }
 

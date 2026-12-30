@@ -19,7 +19,7 @@ struct clMrrCaution {
         int l = layer;
 
         float s = scale;
-        r.resId = RES_NAM_TARGET_ALERT;
+        r.resId = RES_NAM_TARGET_FRAME_RED;
         ShowYX(r,y,x,1.0f);
         r.SetScale(s);
         if (visible) r.DrawOnce(l);

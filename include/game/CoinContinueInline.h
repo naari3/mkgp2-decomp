@@ -33,16 +33,16 @@ inline CoinContinue::CoinContinue()
     objs.push_back(o);
     TextManager tmp;
     tmp.font = 1;
-    tmp.SetTexture((const char *)GetLangText(LANG_SAVE_PASSWORD));
+    tmp.SetText((const char *)GetLangText(LANG_SAVE_PASSWORD));
     TexMgr_Apply(&tmp);
-    tmp.SetTexture((const char *)TaPassword_GetText());
+    tmp.SetText((const char *)TaPassword_GetText());
     TexMgr_Apply(&tmp);
 }
 
 inline void CoinContinue::Select() {
     int dir = GetInput()->dir;
     clMenuInput *in = GetInput();
-    detail->Update(dir, in->held == 1);
+    detail->Update(dir, in->command == 1);
     timer -= 1.0f / 60.0f;
     if (timer < 0.0f) {
         timer = 0.0f;

@@ -71,7 +71,7 @@ clCSSceneNextRaceGP::~clCSSceneNextRaceGP() {
 /* Waits 30 frames, shows the next-race message (picture 0x18D1) until it is
  * closed, then waits 30 more frames. */
 void clCSSceneNextRaceGP::Update() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     if (done == 1) {
         return;
     }

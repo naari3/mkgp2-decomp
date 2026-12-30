@@ -111,7 +111,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *work) {
         work->phase = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(7.0f, DEG_TO_RAD(150.0f), 0.3f, self, ITEMHOLD_FADE_IN);
+        Item_PlaceAtHand(7.0f, DEG_TO_RAD(150.0f), 0.3f, self, ITEMHOLD_FADE_IN);
         work->phase += 1.0f / 240.0f;
         if (1.0f <= work->phase) {
             work->phase = 0.0f;
@@ -131,7 +131,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *work) {
         self->HideInFirstPerson(work->driver);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             self->sprite.SetMatrixSourceEnabled(0);
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
@@ -152,7 +152,7 @@ inline float BobItemWork::Bob() {
 
 /* The fake coin let go: slides on for 10 frames and stops, then hovers 8 over
  * the ground, bobbing up to 10 higher every 120 frames and turning to and fro
- * every 240, until the item-hit registry drops it. A kart that touches it is
+ * every 240, until the laid item registry drops it. A kart that touches it is
  * hit (or blocked). The hit call's last parameter is a bool, so the int ternary
  * argument is normalised (neg/or/srwi) at the call. */
 void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *work)
@@ -212,7 +212,7 @@ void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *work)
     work->StepPhase();
     self->position.y += work->Bob();
     Sway(self, work->phase);
-    if (self->RemoveHitEntry(work->timers[0])) {
+    if (self->MustLeaveCourse(work->timers[0])) {
         self->HitOffAndStop();
         self->Dispose();
     }

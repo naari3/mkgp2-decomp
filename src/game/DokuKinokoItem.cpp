@@ -124,7 +124,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
             self->SpawnGroundExplosionAndFX();
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->SetStep(ITEM_STEP_THROWN);
             return;
         }
@@ -160,7 +160,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_THROWN: {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(self->position, &work->groundY);
             work->groundY = self->position.y - work->groundY;
@@ -209,8 +209,8 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -240,7 +240,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
+        if (Item_FollowGround(7.0f, 1.0f, self, &work->groundY) == 0) {
             self->HitOff();
             self->sprite.castShadow = 0;
             self->React(ITEM_REACT_FELL);
@@ -320,7 +320,7 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *work) {
         self->step++;
         /* fallthrough */
     case ITEM_REBOUND_SLIDE:
-        Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+        Item_NudgeAlongXZ(self, &work->vel, work->anchor);
         if (work->timers[0] == 0) {
             self->SetStep(ITEM_REBOUND_FADE);
         }

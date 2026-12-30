@@ -1,7 +1,8 @@
 /*
- * 0x80170EE0..0x80171754: clLavaSplash, a set of 30 lava splash bursts of 10
- * sparks each: draw, update (each burst scales in, holds and fades by its timer
- * while sparks fall), spawn, destructor and constructor.
+ * 0x80170EE0..0x80171754: clLavaSplash, up to 30 lava splashes at a time,
+ * each a column of lava that rises and sinks, a ring and ten drops (the
+ * sparks) thrown out and falling: draw, update, spawn, destructor and
+ * constructor.
  */
 
 #include "game/DegToRad.h"

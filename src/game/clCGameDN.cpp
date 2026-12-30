@@ -626,10 +626,10 @@ inline void clCGameDN::ShowResult() {
     ok = distance >= (float)ok;
     if (reached) {
         hud->ShowChallengeResult(1, RecordResult(1, ok), (int)distance);
-        car->GetDriver()->ResetOnGoal();
+        car->GetDriver()->ShowWinPose();
     } else {
         hud->ShowChallengeResult(0, RecordResult(0, ok), (int)distance);
-        car->GetDriver()->ResetOnTimeout();
+        car->GetDriver()->ShowLosePose();
     }
     PlayResultSounds(coinCount, reached);
     timer->Exit();
@@ -821,7 +821,7 @@ void clCGameDN::HandlePhysics() {
         steer = pad->GetSteering();
         brake = pad->GetBrake();
         float accel = Challenge_Accelerator(pad);
-        if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
+        if (IsBrakeHeldLong(Challenge_HoldsBrake(accel, brake)) == 1) {
             accel = 1.0f;
         }
         car->ApplyInput(steer, accel, brake, IsRaceStarted());

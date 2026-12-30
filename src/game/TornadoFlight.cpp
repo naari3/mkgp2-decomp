@@ -143,7 +143,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
     }
 
     sub->common.driver->GetJointTranslation(KARTJOINT_HAND, &sub->common.anchor);
-    Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
+    Item_PlaceAtHand(0.0f, 0.0f, 1.2f, self, ITEMHOLD_FADE_IN);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
     for (; i < TORNADO_CHILDREN; i++) {
@@ -172,7 +172,7 @@ void Item_Tick_TornadoHold(ItemObject *self) {
         Mtx44_GetTranslation_ColMajor(&sub->tornado.children[i]->position, m);
         sub->tornado.children[i]->scale = self->scale;
         sub->tornado.children[i]->sprite.alpha = self->sprite.alpha;
-        sub->tornado.children[i]->sprite.animated = self->sprite.animated;
+        sub->tornado.children[i]->sprite.shown = self->sprite.shown;
         sub->tornado.children[i]->sprite.TickAnim();
     }
 }
@@ -188,7 +188,7 @@ void Item_Tornado_Flight(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->kind = ITEM_TATUMAKI_HIT;
         self->sprite.Init(ITEMMODEL_TORNADO);
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         self->hitPriority = ITEMPRI_TORNADO;
         self->hitState = ITEMHIT_OFF;
         sub->tornado.phase = 0.0f;
@@ -357,8 +357,8 @@ void Item_Tornado_Fly(ItemObject *self, ItemWorkCommon *work) {
             break;
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
@@ -448,7 +448,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
         self->step++;
         /* fall through */
     case TORNADO_SHRINK:
-        if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.tether) !=
+        if (Item_PullIntoTeresaJoint(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.tether) !=
             0) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 120;

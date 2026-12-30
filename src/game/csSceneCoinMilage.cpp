@@ -173,7 +173,7 @@ struct clCoinPerfect : FadeObj {
         r[2].resId = RES_DK_COIN_PLUS;
         r[2].Show(560.5f, 138.0f);
         r[2].SetScale(0.4f);
-        text.SetTexture("%s ", GetLangText(LANG_PERFECT));
+        text.SetText("%s ", GetLangText(LANG_PERFECT));
         text.font = 1;
         text.SetScale(0.833f, 0.833f);
         text.SetPos(544.5f, 138.0f);
@@ -434,7 +434,7 @@ struct clCSSceneCoinMilage : clSceneInterface {
 };
 
 inline void ItemWnd::SetTicketText(const char *name) {
-    texts[0].SetTexture(GetLangText(LANG_GOT_FRAME), name);
+    texts[0].SetText(GetLangText(LANG_GOT_FRAME), name);
 }
 
 inline void ItemWnd::SetItemLabels(unsigned int color) {
@@ -745,19 +745,19 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     next = new NextWnd;
     TextManager glyphs;
     glyphs.font = 1;
-    glyphs.SetTexture(GetLangText(LANG_COINS_RECEIVED));
+    glyphs.SetText(GetLangText(LANG_COINS_RECEIVED));
     TexMgr_Apply(&glyphs);
-    glyphs.SetTexture(GetLangText(LANG_PERFECT));
+    glyphs.SetText(GetLangText(LANG_PERFECT));
     TexMgr_Apply(&glyphs);
     if (g_gameMode == GAMEMODE_TA) {
-        glyphs.SetTexture(GetLangText(LANG_GHOST_BONUS));
+        glyphs.SetText(GetLangText(LANG_GHOST_BONUS));
         TexMgr_Apply(&glyphs);
-        glyphs.SetTexture(GetLangText(LANG_TIME_BONUS));
+        glyphs.SetText(GetLangText(LANG_TIME_BONUS));
         TexMgr_Apply(&glyphs);
     } else {
-        glyphs.SetTexture(GetLangText(LANG_RANK_BONUS));
+        glyphs.SetText(GetLangText(LANG_RANK_BONUS));
         TexMgr_Apply(&glyphs);
-        glyphs.SetTexture(GetLangText(LANG_CHALLENGE_BONUS));
+        glyphs.SetText(GetLangText(LANG_CHALLENGE_BONUS));
         TexMgr_Apply(&glyphs);
     }
     InitRumbleController(1);
@@ -809,9 +809,9 @@ inline void ItemWnd::SetGotItemText() {
         break;
     }
     if (kind == -1) {
-        texts[1].SetTexture(GetLangText(LANG_GOT_ITEM));
+        texts[1].SetText(GetLangText(LANG_GOT_ITEM));
     } else {
-        texts[1].SetTexture(GetLangText(LANG_GOT_CHARA_ITEM), buf);
+        texts[1].SetText(GetLangText(LANG_GOT_CHARA_ITEM), buf);
     }
 }
 
@@ -901,18 +901,18 @@ static unsigned int WithAlpha(unsigned int color, int alpha) {
  * 15 frames, stay 200 frames (or until decide), fade out over 10. */
 void ItemWnd::ShowItem() {
     float f = 0.0f;
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP: {
         int a = Item_GetTier(itemId);
         int b = Item_GetOverlayIcon(itemId);
         short ra = a >= 0 ? a + RES_ITEMINFO_PANEL_RED : -1;
-        short rb = b >= 0 ? b + RES_ITEM_OVERLAY_0 : -1;
+        short rb = b >= 0 ? b + RES_ITEM_USAGE_0 : -1;
         ItemClass_GetColor(a);
         SAFE_DELETE(spr[1]);
         spr[1] = new Sprite(SPR_TAB_ITEMINFO_CARD);
         spr[1]->SetPos(386.0f, 256.0f);
-        spr[1]->SetAnimParam(RES_ITEM_OVERLAY_0, rb);
+        spr[1]->SetAnimParam(RES_ITEM_USAGE_0, rb);
         spr[1]->SetAnimParam(RES_ITEMINFO_PANEL_GREEN, ra);
         spr[1]->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, (short)Item_GetIconSprite(itemId));
         spr[1]->layer = 5;
@@ -926,10 +926,10 @@ void ItemWnd::ShowItem() {
         texts[5].SetPos(pos.x, pos.y);
         spr[1]->Sample(RES_SYSFONT_DIGIT_0 + 4, &pos);
         texts[6].SetPos(pos.x, pos.y);
-        texts[3].SetTexture(Item_GetLocalizedName(itemId));
-        texts[4].SetTexture(Item_GetDescription(itemId, 0));
-        texts[5].SetTexture(Item_GetDescription(itemId, 1));
-        texts[6].SetTexture(Item_GetDescription(itemId, 2));
+        texts[3].SetText(Item_GetLocalizedName(itemId));
+        texts[4].SetText(Item_GetDescription(itemId, 0));
+        texts[5].SetText(Item_GetDescription(itemId, 1));
+        texts[6].SetText(Item_GetDescription(itemId, 2));
         SetGotItemText();
         texts[1].ApplyAlign();
         spr[1]->SetAnimParam(RES_SYSFONT_DIGIT_0, RES_BLANK);
@@ -999,9 +999,9 @@ void ItemWnd::ShowItem() {
             timer = 0;
             state = STATE_CLOSE;
             SAFE_DELETE(spr[1]);
-            texts[0].SetTexture("");
-            texts[1].SetTexture("");
-            texts[2].SetTexture("");
+            texts[0].SetText("");
+            texts[1].SetText("");
+            texts[2].SetText("");
             texts[1].advance = -3.0f;
         }
         break;
@@ -1015,7 +1015,7 @@ void ItemWnd::ShowItem() {
 
 /* A ticket milestone, shown like ShowItem. */
 void ItemWnd::ShowTicket() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP: {
         SAFE_DELETE(spr[1]);
@@ -1026,7 +1026,7 @@ void ItemWnd::ShowTicket() {
         spr[1]->alpha = 0.0f;
         SetTicketText(CoinTicket_GetText(entry->index));
         texts[0].ApplyAlign();
-        texts[1].SetTexture(GetLangText(LANG_FRAME_NOTE));
+        texts[1].SetText(GetLangText(LANG_FRAME_NOTE));
         texts[1].ApplyAlign();
         sub++;
         timer = 0;
@@ -1061,9 +1061,9 @@ void ItemWnd::ShowTicket() {
             timer = 0;
             SAFE_DELETE(spr[1]);
             SetTextAlpha(0xFFFFFF00);
-            texts[0].SetTexture("");
-            texts[1].SetTexture("");
-            texts[2].SetTexture("");
+            texts[0].SetText("");
+            texts[1].SetText("");
+            texts[2].SetText("");
         }
         break;
     }
@@ -1073,19 +1073,19 @@ void ItemWnd::ShowTicket() {
 /* An original kart or a kart tune: the kart fades in, then the "tuned"
  * label (a tuned kart darkens to 0.6), stays and fades out. */
 void ItemWnd::ShowKart() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case KARTSHOW_SETUP: {
         SAFE_DELETE(spr[1]);
         label.Clear();
         const char *name = Chara_GetName(CoinMilestone_GetChara(entry->index));
         if (entry->type == MILESTONE_ORIGINAL_KART) {
-            texts[0].SetTexture(GetLangText(LANG_GOT_KART_1), name);
-            texts[1].SetTexture(GetLangText(LANG_GOT_KART_2));
+            texts[0].SetText(GetLangText(LANG_GOT_KART_1), name);
+            texts[1].SetText(GetLangText(LANG_GOT_KART_2));
             label.resId = RES_BLANK;
         } else {
-            texts[0].SetTexture(GetLangText(LANG_KART_TUNED_1), name);
-            texts[1].SetTexture(GetLangText(LANG_KART_TUNED_2));
+            texts[0].SetText(GetLangText(LANG_KART_TUNED_1), name);
+            texts[1].SetText(GetLangText(LANG_KART_TUNED_2));
             label.resId = RES_COIN_PRIZE_TUNE;
             SAFE_DELETE(spr[1]);
             spr[1] = new Sprite(SPR_ANI_COIN_PRIZE_POWER);
@@ -1161,9 +1161,9 @@ void ItemWnd::ShowKart() {
             sub = 0;
             label.SetColor(0xFFFFFF00);
             label.resId = RES_BLANK;
-            texts[0].SetTexture("");
-            texts[1].SetTexture("");
-            texts[2].SetTexture("");
+            texts[0].SetText("");
+            texts[1].SetText("");
+            texts[2].SetText("");
             SAFE_DELETE(spr[1]);
         }
         break;
@@ -1176,7 +1176,7 @@ void ItemWnd::ShowKart() {
 
 /* A viewer unlock: the label and two lines, shown like ShowItem. */
 void ItemWnd::ShowViewUnlock() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case SHOW_SETUP:
         label.Clear();
@@ -1184,9 +1184,9 @@ void ItemWnd::ShowViewUnlock() {
         label.SetColor(0xFFFFFF00);
         label.Show(320.0f, 260.0f);
         labelLayer = 5;
-        texts[0].SetTexture(GetLangText(LANG_VIEW_UNLOCKED_1));
+        texts[0].SetText(GetLangText(LANG_VIEW_UNLOCKED_1));
         texts[0].ApplyAlign();
-        texts[1].SetTexture(GetLangText(LANG_VIEW_UNLOCKED_2));
+        texts[1].SetText(GetLangText(LANG_VIEW_UNLOCKED_2));
         texts[1].ApplyAlign();
         sub++;
         timer = 0;
@@ -1216,8 +1216,8 @@ void ItemWnd::ShowViewUnlock() {
         if (timer >= 10) {
             state = STATE_CLOSE;
             sub = 0;
-            texts[0].SetTexture("");
-            texts[1].SetTexture("");
+            texts[0].SetText("");
+            texts[1].SetText("");
             label.Clear();
             label.resId = RES_BLANK;
             label.SetColor(0xFFFFFF00);
@@ -1289,7 +1289,7 @@ void ItemWnd::Update() {
  * 250 (decide skips there); the fade-out is never seen (original_bugs.md),
  * and at 260 the closing animation starts. */
 void NextWnd::Count() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     if (timer <= 10) {
         float f = timer / 10.0f;
         spr[1]->alpha = f;
@@ -1430,7 +1430,7 @@ void clCSSceneCoinMilage::Update() {
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Tick();
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();
@@ -1503,7 +1503,7 @@ void clCSSceneCoinMilage::StateCoins() {
             }
         }
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         end = 1;
     }
     if (end == 1) {
@@ -1585,7 +1585,7 @@ clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
     tracks[3].Set(980.0f, 340.0f, 0.05f);
     spr->SetPos(980.0f, y);
     spr->layer = 1;
-    text.SetTexture(label);
+    text.SetText(label);
     text.font = 1;
     text.SetPos(101.0f, 0.5f + y);
     text.advance = -2.0f;
@@ -1608,7 +1608,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
  * into the first line), the two bonuses and the total; decide adds every
  * missing line at once and goes to the total. */
 void clCSSceneCoinMilage::StateLines() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case LINES_EARNED:
         if (timer == 10) {
@@ -1683,7 +1683,7 @@ void clCSSceneCoinMilage::StateLines() {
         }
         return;
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         if (lines[0] == 0) {
             lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);
@@ -1743,7 +1743,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(SPR_JP_SP_COIN_MILEAGE_B
         r[1].resId = RES_NEXT_GOODS;
         r[1].SetScale(0.8f);
     }
-    text.SetTexture("Total MARIO  COIN");
+    text.SetText("Total MARIO  COIN");
     text.font = 1;
     text.advance = -4.0f;
     text.SetScale(0.8f, 0.8f);
@@ -1755,7 +1755,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(SPR_JP_SP_COIN_MILEAGE_B
 /* Shows the mileage total and counts it up from the old mileage, faster
  * as it goes (decide jumps to the end), then flashes it. */
 void clCSSceneCoinMilage::StateSum() {
-    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE;
     switch (sub) {
     case SUM_SETUP:
         sum = new clGetCoinSum;
@@ -1813,13 +1813,13 @@ inline void ItemWnd::LoadItem() {
     Item_ShowModel(itemModel, itemId, pose, 200.0f, 262.0f, 0.02f);
     TextManager tmp;
     tmp.font = 0;
-    tmp.SetTexture(Item_GetLocalizedName(itemId));
+    tmp.SetText(Item_GetLocalizedName(itemId));
     TexMgr_Apply(&tmp);
-    tmp.SetTexture(Item_GetDescription(itemId, 0));
+    tmp.SetText(Item_GetDescription(itemId, 0));
     TexMgr_Apply(&tmp);
-    tmp.SetTexture(Item_GetDescription(itemId, 1));
+    tmp.SetText(Item_GetDescription(itemId, 1));
     TexMgr_Apply(&tmp);
-    tmp.SetTexture(Item_GetDescription(itemId, 2));
+    tmp.SetText(Item_GetDescription(itemId, 2));
     TexMgr_Apply(&tmp);
 }
 

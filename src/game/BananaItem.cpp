@@ -169,7 +169,7 @@ void Item_Tick_Banana(ItemObject *item) {
     if (item->kind == ITEM_GOLD_BANANA) {
         Vec position;
         JointByName_GetWorldPosition(&position, &item->sprite, "it_a_01_banana_banana_atari_joint");
-        if (item->sprite.animated) {
+        if (item->sprite.shown) {
             state->chained->SparkSpray_PlaceChildren(position, 1.5f * item->scale, item->sprite.alpha);
         } else {
             state->chained->SparkSpray_PlaceChildren(position, 1.5f * item->scale, 0.0f);
@@ -192,7 +192,7 @@ static void Banana_SetIdleAnim(ItemObject *self) {
 enum BananaThrownSubStep {
     BANANA_SHOT_FLY = 1, /* from the banana cannon's second hit: homes for 300 frames */
     BANANA_FALL = 2,
-    BANANA_ON_GROUND = 3 /* lies there until the item-hit registry drops it */
+    BANANA_ON_GROUND = 3 /* lies there until the laid item registry drops it */
 };
 
 /* The banana in the hand (ITEM_STEP_HELD), then thrown: it flies, falls and
@@ -211,11 +211,11 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
                 self->SpawnGroundExplosionAndFX();
             } else {
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, 1.0f, 0.0f);
-                KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
+                KartDriver_MoveToCentrePlane(&self->position, self->position, w->driver);
             }
             self->scale = 2.5f;
             self->sprite.alpha = 1.0f;
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->SetStep(ITEM_STEP_THROWN);
             break;
         }
@@ -248,7 +248,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
+                self->sprite.shown = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
@@ -264,7 +264,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->HitOnWithShadow();
             self->sprite.SetJointVisibilityByName(g_bananaJointNames[w->variant][0], JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName(g_bananaJointNames[w->variant][1], JOBJ_HIDDEN, 1);
@@ -323,8 +323,8 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             self->SayHeld(w->driver);
             if (self->subStep != BANANA_ON_GROUND && result == ITEMCOLL_DEFLECTED) {
                 w->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&w->timers[2], 5);
                 break;
             }
@@ -375,7 +375,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             }
         }
         if (self->subStep == ITEM_STEP_SETUP || self->subStep == BANANA_SHOT_FLY) {
-            result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->groundY);
+            result = Item_FollowGround(7.0f, 7.0f, self, &w->groundY);
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
                 self->rotation.x = Angle_Wrap(DEG_TO_RAD(90.0f) + Vec3_ToPitch(&self->velocity));
             } else {
@@ -396,7 +396,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
                     }
                     w->timers[0] = 900;
                     self->subStep = BANANA_ON_GROUND;
-                    self->AddHitEntry();
+                    self->RegisterLaid();
                 }
                 Banana_SetIdleAnim(self);
                 self->Stop();
@@ -414,7 +414,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             self->React(ITEM_REACT_FELL);
             return;
         }
-        if (self->subStep == BANANA_ON_GROUND && self->RemoveHitEntry(w->timers[0])) {
+        if (self->subStep == BANANA_ON_GROUND && self->MustLeaveCourse(w->timers[0])) {
             self->HitOff();
             DrawEffect_FinishAndClear(&w->chained);
             if (self->kind != ITEM_BANANA_HOU_2_HIT && self->kind != ITEM_DOKU_BANANA_HOU_2_HIT) {
@@ -491,7 +491,7 @@ void Item_Banana_ReboundOffKart(ItemObject *item, BananaWork *state) {
         }
         break;
     case ITEM_REBOUND_SLIDE:
-        Vec3_AddNormalizedXZ(item, &state->offset, state->delta);
+        Item_NudgeAlongXZ(item, &state->offset, state->delta);
         if (state->timers[0] == 0) {
             item->SetStep(ITEM_REBOUND_FADE);
         }

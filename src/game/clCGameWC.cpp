@@ -199,7 +199,7 @@ int clCGameWC::Update() {
         float accel = pedal;
         float brake = input->GetBrake();
         float steer = input->GetSteering();
-        if (HandleBrakeInput(Challenge_HoldsBrake(pedal, brake)) == 1) {
+        if (IsBrakeHeldLong(Challenge_HoldsBrake(pedal, brake)) == 1) {
             accel = 1.0f;
         }
         car->GetDriver()->GetRootPosition(&pos);
@@ -233,7 +233,7 @@ int clCGameWC::Update() {
         if (dirLine->IsPassed(&p)) {
             cleared = true;
             finished = 1;
-            car->GetDriver()->ResetOnGoal();
+            car->GetDriver()->ShowWinPose();
         }
     }
     scene->GetEyePosition(&g_reverseChallengeCamEye);

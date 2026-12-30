@@ -4472,7 +4472,7 @@ void KartFx_Kyuusyuu_Update(DrawEffect *self)
         SoundMgr_EndSE(SE_KYUUSYUU, self->work.loopSe.channel);
     }
 
-    KartDriver_GetJoint13_WorldPos(&self->pos, self->work.driver);
+    KartDriver_GetTeresaJointPos(&self->pos, self->work.driver);
     self->scale = 0.6f * self->work.driver->GetItemSizeFactor();
     self->HideInFirstPerson();
     if (self->slot.visible) {

@@ -163,7 +163,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *work) {
     case ITEMCOLL_DEFLECTED:
         self->SayDeflected(work->driver);
         work->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+        Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&work->timers[1], 5);
         break;
@@ -190,7 +190,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *work) {
         self->React(ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
+    if (Item_FollowGround(7.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOff();
         self->Finish();
         return;
@@ -251,7 +251,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *work) {
         }
         break;
     }
-    Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+    Item_NudgeAlongXZ(self, &work->vel, work->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &work->vel);
     self->EaseScale(2.0f);
 }
@@ -290,7 +290,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *work) {
         if (work->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
+                self->sprite.shown = 0;
                 self->state = ITEM_STATE_DONE;
                 self->step = ITEM_STEP_SETUP;
                 return;
@@ -301,7 +301,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *work) {
         self->velocity.y += -0.1f;
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->state = ITEM_STATE_DONE;
             self->step = ITEM_STEP_SETUP;
             return;

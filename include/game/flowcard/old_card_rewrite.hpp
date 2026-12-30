@@ -110,7 +110,7 @@ inline void OldCardRewrite::TickPanelOpen() {
 
 inline void OldCardRewrite::TickChoice() {
     int dir = GetInput()->dir;
-    bool press = GetInput()->held == 1;
+    bool press = GetInput()->command == 1;
     if (press == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
@@ -238,7 +238,7 @@ inline void OldCardRewrite::Update() {
     if (state != OldCardRewrite::STATE_CHOICE) {
         panel->Update(0, 0);
     }
-    msg->Update(GetInput()->held == 1);
+    msg->Update(GetInput()->command == 1);
     credit->Update();
     if (withItems == 0) {
         FlowTimer_Set(timeLeft);

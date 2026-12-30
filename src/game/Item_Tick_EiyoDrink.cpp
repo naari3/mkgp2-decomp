@@ -47,7 +47,7 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
         Vec3_Set(&pos, 0.0f, g_eiyoDrinkFxHeight, 0.0f);
         self->GetMatrix44(m);
         Mtx44_TransformVec3(&pos, m, pos);
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->fx->RefreshStandby_FollowItem(pos, self->scale * g_eiyoDrinkFxScale, self->sprite.alpha);
         } else {
             work->fx->RefreshStandby_FollowItem(pos, self->scale * g_eiyoDrinkFxScale, 0.0f);

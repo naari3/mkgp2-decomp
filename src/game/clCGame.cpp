@@ -685,9 +685,10 @@ void clCGame::PlayResultSounds(int coins, bool won) {
     }
 }
 
-/* 1 once the brake has been held for 4 seconds (never in 150cc); letting
+/* 1 once the brake has been held for 4 seconds (never in 150cc; the
+ * challenges then drive at full throttle); letting
  * go starts the count again. */
-unsigned char clCGame::HandleBrakeInput(bool brake) {
+unsigned char clCGame::IsBrakeHeldLong(bool brake) {
     if (!brake || g_ccClass == CCCLASS_150) {
         brakeHoldTime = 0.0f;
         return 0;

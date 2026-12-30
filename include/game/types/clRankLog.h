@@ -24,7 +24,7 @@ public:
     void OnKartBump(int slot, const KartDriver *a, const KartDriver *b);
     void OnWallHit(int slot);
     void SetCourseCoinCount(int coins);
-    void ResetPerRound(int slot, int newRound);
+    void StartLap(int slot, int lapsDone);
     void SetRaceResult(int slot, int result, int score);
     bool GetTitleResult(int *title, int *param, int *name);
     const char *GetTitleNameGlobal();
@@ -34,7 +34,7 @@ public:
     void FinalizeRacePlayCountThenTitle();
     void HandleRaceResult(int result, int running);
     void NokoNokoHook(int value, int text); /* empty; clCGame calls it at the cup's end */
-    void RefreshDerivedStats();
+    void CountPlay();
     void OnRoundComplete();
     void TickWrongWay(int slot, unsigned char reversing);
     void OnAttract();

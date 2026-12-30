@@ -197,12 +197,12 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     for (i = 0; i < 11; i++) {
         res[i].FillColors(0xFFFFFF00);
     }
-    texts[0].SetTexture(GetLangText(LANG_CHALLENGE_COINS));
+    texts[0].SetText(GetLangText(LANG_CHALLENGE_COINS));
     texts[0].SetPos(80.0f, 380.0f);
     if (idx == 1 || idx == 6) {
         skipCheck = 0;
-        texts[1].SetTexture("");
-        texts[2].SetTexture("");
+        texts[1].SetText("");
+        texts[2].SetText("");
         for (int i = 5; i < 11; i++) {
             res[i].resId = RES_BLANK;
         }
@@ -246,8 +246,8 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
             x += (float)m * w / (float)n;
         }
         texts[2].SetPos(x, 330.0f);
-        texts[1].SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].before));
-        texts[2].SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].after));
+        texts[1].SetText(GetLangText(g_challengeScoreTextIds[idx - 1].before));
+        texts[2].SetText(GetLangText(g_challengeScoreTextIds[idx - 1].after));
     }
     if (isEnglishVersion() == 1) {
         texts[0].advance = -4.0f;
@@ -546,16 +546,16 @@ void clCSResultChallenge_Load(void) {
     PreloadResource(RES_MILEAGE_PLATE_END);
     TextManager tm;
     tm.font = 1;
-    tm.SetTexture(GetLangText(LANG_CHALLENGE_COINS));
+    tm.SetText(GetLangText(LANG_CHALLENGE_COINS));
     TexMgr_Apply(&tm);
     int idx = g_cupId - 8;  /* the challenge, 1 (CUP_MR_CHALLENGE) .. 8 */
     /* Original slip: the record panel leaves out challenges 1 and 6, which
      * have no score text; here it is 9 and 6, so challenge 1 loads text 0
      * (original_bugs.md). */
     if (idx != 9 && idx != 6) {
-        tm.SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].before));
+        tm.SetText(GetLangText(g_challengeScoreTextIds[idx - 1].before));
         TexMgr_Apply(&tm);
-        tm.SetTexture(GetLangText(g_challengeScoreTextIds[idx - 1].after));
+        tm.SetText(GetLangText(g_challengeScoreTextIds[idx - 1].after));
         TexMgr_Apply(&tm);
     }
 }

@@ -442,9 +442,9 @@ ItemPicker::ItemPicker() {
             else id = g_itemGridIds[row][column];
             if (player->unlockFlags[id] == 1) {
                 int descriptor = player->ResolveUnlockedIdByIndex(id);
-                text.SetTexture(Item_GetShortDescription(descriptor, 0));
+                text.SetText(Item_GetShortDescription(descriptor, 0));
                 TexMgr_Apply(&text);
-                text.SetTexture(Item_GetShortDescription(descriptor, 1));
+                text.SetText(Item_GetShortDescription(descriptor, 1));
             }
         }
     }
@@ -504,7 +504,7 @@ void ItemPicker::Update() {
     } else {
         clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
         horizontal = input->dir;
-        if (input->held == MENUCMD_CANCEL) {
+        if (input->command == MENUCMD_CANCEL) {
             vertical = AdvanceRow();
         }
         if (horizontal + vertical) UiSE_CursorMove();
@@ -522,10 +522,10 @@ void ItemPicker::Update() {
                 int row = this->row;
                 int column = this->column;
                 int descriptor = player->ResolveUnlockedIdByIndex(GridItem(g_itemGridIds, column, row));
-                text[0]->SetTexture(Item_GetLocalizedName(descriptor));
-                text[1]->SetTexture(Item_GetShortDescription(descriptor, 0));
-                text[2]->SetTexture(Item_GetShortDescription(descriptor, 1));
-                text[3]->SetTexture(Item_GetShortDescription(descriptor, 2));
+                text[0]->SetText(Item_GetLocalizedName(descriptor));
+                text[1]->SetText(Item_GetShortDescription(descriptor, 0));
+                text[2]->SetText(Item_GetShortDescription(descriptor, 1));
+                text[3]->SetText(Item_GetShortDescription(descriptor, 2));
                 groups[CHOICE_INFO]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
                 groups[CHOICE_INFO]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
                 groups[CHOICE_INFO]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
@@ -608,7 +608,7 @@ LastItemsPrompt::LastItemsPrompt() {
     for (int row = 0; row < 3; ++row) {
         for (int col = 0; col < 4; ++col) {
             texts[row][col] = new TextManager;
-            texts[row][col]->SetTexture("");
+            texts[row][col]->SetText("");
             texts[row][col]->advance = -1.0f;
         }
     }
@@ -692,7 +692,7 @@ void LastItemsPrompt::Update() {
             }
             SetTextAlpha(textAlpha);
         }
-        if (input->held == MENUCMD_DECIDE || automatic == 1) {
+        if (input->command == MENUCMD_DECIDE || automatic == 1) {
             UiSE_Decide2();
             groups[ASK_NEW + selected]->Reload(SPR_ANI_ITEMSEL_PACKSEL_OK);
             if (selected == 1) PresentationParams();
@@ -753,17 +753,17 @@ void LastItemsPrompt::InitSprites() {
         groups[group]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resources[i]);
         int item = player->ResolveUnlockedIdByIndex(itemIndices[i]);
         int field = Item_GetOverlayIcon(item);
-        groups[group]->SetAnimParamCached(RES_ITEM_OVERLAY_0, field < 0 ? -1 : field + RES_ITEM_OVERLAY_0);
+        groups[group]->SetAnimParamCached(RES_ITEM_USAGE_0, field < 0 ? -1 : field + RES_ITEM_USAGE_0);
         field = Item_GetTier(item);
         groups[group]->SetAnimParamCached(RES_ITEMINFO_PANEL_GREEN, field < 0 ? -1 : field + RES_ITEMINFO_PANEL_RED);
         PlaceText(groups[group], RES_BLANK, texts[i][0], pos);
         PlaceText(groups[group], RES_SYSFONT_DIGIT_0, texts[i][1], pos);
         PlaceText(groups[group], RES_SYSFONT_DIGIT_0 + 2, texts[i][2], pos);
         PlaceText(groups[group], RES_SYSFONT_DIGIT_0 + 4, texts[i][3], pos);
-        texts[i][0]->SetTexture(Item_GetLocalizedName(item));
-        texts[i][1]->SetTexture(Item_GetShortDescription(item, 0));
-        texts[i][2]->SetTexture(Item_GetShortDescription(item, 1));
-        texts[i][3]->SetTexture(Item_GetShortDescription(item, 2));
+        texts[i][0]->SetText(Item_GetLocalizedName(item));
+        texts[i][1]->SetText(Item_GetShortDescription(item, 0));
+        texts[i][2]->SetText(Item_GetShortDescription(item, 1));
+        texts[i][3]->SetText(Item_GetShortDescription(item, 2));
         groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, RES_BLANK);
         groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
         groups[group]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
@@ -795,10 +795,10 @@ inline void ItemSelectState::CreatePanel(ResCtrl &plate) {
 inline void ItemSelectState::CreatePrompt() {
     prompt = new TextManager;
     if (!isEnglishVersion())
-        prompt->SetTexture("アイテムを３つ選んで下さい");
+        prompt->SetText("アイテムを３つ選んで下さい");
     else {
         prompt->advance = -4.7f;
-        prompt->SetTexture("3 items will be selected");
+        prompt->SetText("3 items will be selected");
     }
     prompt->font = 1;
     prompt->SetPos(123.0f, 194.0f);
@@ -994,7 +994,7 @@ void ItemSelectState::Update() {
         SetSpriteAlpha(sprites[SPRITE_DIM], fadeAlpha);
         break;
     case ItemSelectState::PHASE_PICK: {
-        if (input->held == MENUCMD_DECIDE && picker->picked == 0 && picker->owned == 1) {
+        if (input->command == MENUCMD_DECIDE && picker->picked == 0 && picker->owned == 1) {
             i = picker->GetColumn();
             row = picker->row;
             slots[slotIndex].col = i;
@@ -1038,7 +1038,7 @@ void ItemSelectState::Update() {
 inline void ItemPicker::InitTexts() {
     for (int i = 0; i < 4; ++i) {
         text[i] = new TextManager;
-        text[i]->SetTexture("");
+        text[i]->SetText("");
         text[i]->advance = -1.0f;
         text[i]->ApplyAlign();
     }
@@ -1227,10 +1227,10 @@ int clFlowItem::Update() {
     unsigned char ok;
     int id;
 
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_DECIDE) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_DECIDE) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
-    if (teSingleton<clMenuInput>::GetInstance()->held == MENUCMD_CANCEL && subState == ITEMFLOW_SELECT) {
+    if (teSingleton<clMenuInput>::GetInstance()->command == MENUCMD_CANCEL && subState == ITEMFLOW_SELECT) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();

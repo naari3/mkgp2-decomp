@@ -30,7 +30,7 @@ inline void clCGame::DriveKart(clInputInterface *input, clCarObject *&car, clCam
     float brake;
     float accel = Challenge_Accelerator(input);
     brake = input->GetBrake();
-    if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
+    if (IsBrakeHeldLong(Challenge_HoldsBrake(accel, brake)) == 1) {
         accel = 1.0f;
     }
     car->ApplyInput(input->GetSteering(), accel, brake, IsRaceStarted());

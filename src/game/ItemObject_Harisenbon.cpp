@@ -137,7 +137,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                 }
                 work->children[i]->sprite.flags = SPRITE_OWN_ANIM;
                 work->children[i]->sprite.SetMatrixSourceEnabled(1);
-                work->children[i]->sprite.animated = 0;
+                work->children[i]->sprite.shown = 0;
             }
         }
         self->StartActiveWithPriority(ITEMPRI_MEDIUM);
@@ -181,8 +181,8 @@ void Item_Tick_Harisenbon(ItemObject *self) {
     JointByName_GetMatrix4x4Transposed(m, &self->sprite, "item_null_joint_joint");
     for (i = 0; i < 2; i++) {
         if (work->children[i] != 0) {
-            work->children[i]->sprite.animated = self->sprite.animated;
-            if (work->children[i]->sprite.animated) {
+            work->children[i]->sprite.shown = self->sprite.shown;
+            if (work->children[i]->sprite.shown) {
                 float scaled[4][4];
                 HarisenbonScaleKey *k = &g_harisenbonScaleKeys[i];
                 float size = 1.0f;
@@ -249,14 +249,14 @@ static inline void TickHeld(ItemObject *self, HarisenbonWork *work) {
     }
 }
 
-/* Stuck in the ground under a ring of stars, until the hit registry drops
+/* Stuck in the ground under a ring of stars, until the laid item registry drops
  * it. */
 static inline void TickPlanted(ItemObject *self, HarisenbonWork *work) {
     switch (self->mode) {
     case ITEM_STEP_SETUP:
         work->timers[0] = 900;
         work->phase = HARISENBON_PHASE_PLANTED;
-        self->AddHitEntry();
+        self->RegisterLaid();
         work->starRing = DrawEffect_SpawnDirect(Effect_StarRing_Update);
         if (work->starRing != 0) {
             Vec3_Copy(&work->starRing->pos, &self->position);
@@ -357,8 +357,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             if ((work->phase == HARISENBON_PHASE_THROWN ||
                  work->phase == HARISENBON_PHASE_LUNGING) && result == ITEMCOLL_DEFLECTED) {
                 work->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&work->timers[1], 5);
                 break;
             }
@@ -404,7 +404,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         }
         if (work->phase != HARISENBON_PHASE_PLANTED) {
             if (work->phase == HARISENBON_PHASE_THROWN || work->phase == HARISENBON_PHASE_LUNGING) {
-                result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->height);
+                result = Item_FollowGround(7.0f, 7.0f, self, &work->height);
             } else {
                 result = self->AdvanceFallingDrop(0.0f, &landed, 0);
                 if (landed != 0) {
@@ -424,7 +424,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 return;
             }
         }
-        if (work->phase == HARISENBON_PHASE_PLANTED && self->RemoveHitEntry(work->timers[0])) {
+        if (work->phase == HARISENBON_PHASE_PLANTED && self->MustLeaveCourse(work->timers[0])) {
             self->HitOff();
             DrawEffect_FinishAndClear(&work->starRing);
             self->SetState(ITEM_STATE_DONE);
@@ -456,7 +456,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         }
         break;
     case HARISENBON_BOUND_REBOUND: {
-        Vec3_AddNormalizedXZ(self, &work->offset, work->vel);
+        Item_NudgeAlongXZ(self, &work->offset, work->vel);
         if (work->timers[0] == 0) {
             self->SetStep(HARISENBON_BOUND_FALL_OFF);
         }

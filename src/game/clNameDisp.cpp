@@ -158,10 +158,10 @@ clNameDisp::clNameDisp(int layer_)
     slide->Set(220.0f, 0.0f, 7);
     pop->Set(1.0f, 1.0f, 1);
     if (Sci2Card_IsCardInReader() == 1) {
-        text->SetTextureW(g_playerData.name);
+        text->SetTextW(g_playerData.name);
     } else {
         int character = g_characterId;
-        text->SetTexture(isEnglishVersion() == 0 ? kanaLabels[character] : latinLabels[character]);
+        text->SetText(isEnglishVersion() == 0 ? kanaLabels[character] : latinLabels[character]);
     }
     if (CardRwAvailable_Get() && !CardRwOff_Get() && Sci2Card_IsCardInReader()) {
         index = 0;

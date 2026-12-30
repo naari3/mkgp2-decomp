@@ -350,7 +350,7 @@ inline void CardRead::Update() {
     if (cardsOff == 0 && state != CardRead::STATE_INSERT) {
         panel->Update(0, 0);
     }
-    msg->Update(GetInput()->held == 1);
+    msg->Update(GetInput()->command == 1);
     FlowTimer_Set(timeLeft);
 }
 

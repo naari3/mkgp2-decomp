@@ -21,7 +21,7 @@ struct BananaWork {
     /* 0x001 */ unsigned char rebound;  /* struck a kart as a cannon's shot: bounces off it first */
     /* 0x002 */ unsigned char directHit;
     /* 0x003 */ unsigned char variant;         /* enum BananaVariant */
-    /* 0x004 */ unsigned int timers[4];        /* [0] life / hit registry id, [1] settle, [2] tracking */
+    /* 0x004 */ unsigned int timers[4];        /* [0] life, [1] settle, [2] tracking */
     /* 0x014 */ float height;
     /* 0x018 */ union {
         float groundY;

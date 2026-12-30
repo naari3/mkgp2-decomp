@@ -1193,10 +1193,10 @@ inline void clCGameRB::CheckGoal() {
         if (mine <= 0) {
             finished = 1;
             won = true;
-            car->GetDriver()->ResetOnGoal();
+            car->GetDriver()->ShowWinPose();
         } else if (rival <= 0) {
             finished = 1;
-            car->GetDriver()->ResetOnTimeout();
+            car->GetDriver()->ShowLosePose();
         } else {
             Challenge_CountDown(finished, car);
         }

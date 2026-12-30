@@ -57,13 +57,16 @@
 #include "game/SoundOnceInline.h"
 #include "game/KeepWithin.h"
 
-inline void KartDriver::StopItemSound() {
-    seSlots[currentISESlot]->StopEffect(0, 1);
+/* Work byte 0 of the held item set: the klaxon and the conga blast their
+ * ring, a hammer swings (HornWork::blast, ShellHoldWork::fired). */
+inline void KartDriver::FireHeldItem() {
+    seSlots[currentISESlot]->SetItemWorkByte(0, 1);
 }
 
-/* Stops the sound of the item in the kart's current sound slot. */
-/* KartDriver::usesLeft while the klaxon is held and silent. */
-enum { KLAXON_SE_STOPPED = 10000 };
+/* The klaxon's honk comes 6 frames after a press: UseItem sets
+ * KartDriver::usesLeft to KLAXON_HONK_AT + 6 and TickKlaxon counts it
+ * down. */
+enum { KLAXON_HONK_AT = 10000 };
 
 /* The model file tables. Their strings are literals: the compiler places an
  * initializer's literals in .rodata while it parses it, which is where the
@@ -1772,9 +1775,10 @@ void KartDriver::ClearCurrentItem()
     homingMarker->Stop();
 }
 
-/* Drop the held item and end the race pose: WIN with the happy head at the
- * goal, LOSES with the sad head when time runs out. */
-void KartDriver::ResetOnGoal() {
+/* Drops the held item and shows the WIN pose with the happy head: at the
+ * goal, for the winner, and for the character picked on the select
+ * screen. */
+void KartDriver::ShowWinPose() {
     ClearCurrentItem();
     currentState = KARTANIM_WIN;
     animLoop = 0;
@@ -1787,9 +1791,9 @@ void KartDriver::ResetOnGoal() {
     HideHead(headSadJoint);
 }
 
-/* Time ran out: drops the held item and shows the LOSES pose with the sad
- * head. */
-void KartDriver::ResetOnTimeout() {
+/* Drops the held item and shows the LOSES pose with the sad head: when
+ * time runs out, or for a kart that did not win. */
+void KartDriver::ShowLosePose() {
     ClearCurrentItem();
     currentState = KARTANIM_LOSES;
     animFrame = 0.0f;
@@ -2113,7 +2117,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
             starLocked = 0;
             klaxonTime = 60.0f;
         }
-        usesLeft = KLAXON_SE_STOPPED + 6;
+        usesLeft = KLAXON_HONK_AT + 6;
     } else {
         holdPose = HOLDPOSE_EMPTY;
     }
@@ -2125,7 +2129,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         spinFrame = -1;
     }
     if (currentItemId == ITEM_DENGEKI_STICK) {
-        seSlots[currentISESlot]->StopEffect(1, 1);
+        seSlots[currentISESlot]->SetItemWorkByte(1, 1);
     }
     if (itemClass->category == ITEMCAT_CANNON) {
         equipTimer = 44;
@@ -2351,7 +2355,7 @@ int KartDriver::TickConga() {
         return 0;
     }
     if (effectPhase == EFFECTPHASE_WAITING && animFrame >= 14.0f) {
-        StopItemSound();
+        FireHeldItem();
         effectPhase = EFFECTPHASE_RUNNING;
     }
     if (usesLeft != 0 && animFrame >= 190.0f) {
@@ -2389,7 +2393,7 @@ int KartDriver::TickHammerAttack() {
             side = attackSide;
         }
         animFrame = 20.0f * side + animSpeed;
-        StopItemSound();
+        FireHeldItem();
     }
     stageTimer += animSpeed;
     if (stageTimer >= 13.0f && stageArmed == 1) {
@@ -2453,7 +2457,7 @@ int KartDriver::TickBiyoyonPunch() {
             side = attackSide;
         }
         animFrame = 20.0f * side + 10.0f + animSpeed;
-        StopItemSound();
+        FireHeldItem();
     }
     TickStage(16.0f, 19.0f);
     return 1;
@@ -2474,15 +2478,15 @@ int KartDriver::TickBeroAttack() {
             side = attackSide;
         }
         animFrame = 30.0f * side + animSpeed;
-        StopItemSound();
+        FireHeldItem();
     }
     TickStage(26.0f, 29.0f);
     return 1;
 }
 
 /* Per-frame handler while the kart holds the klaxon: each item-button press
- * sounds it again, the sound stops when usesLeft counts down to
- * KLAXON_SE_STOPPED, and
+ * honks it again, the honk (FireHeldItem) comes when usesLeft counts down
+ * to KLAXON_HONK_AT, and
  * the item is dropped once klaxonTime runs out.
  * The state machine is big, so its inline limit is halved to 256
  * (tools/inltrace.py); the inline call and the local `left` bring this
@@ -2494,11 +2498,11 @@ int KartDriver::TickKlaxon(int buttons) {
     if (Input_IsItemButtonPressed(buttons)) {
         UseItem(0, 0);
     }
-    if (usesLeft > KLAXON_SE_STOPPED) {
+    if (usesLeft > KLAXON_HONK_AT) {
         int left = usesLeft - 1;
         usesLeft = left;
-        if (left == KLAXON_SE_STOPPED) {
-            StopItemSound();
+        if (left == KLAXON_HONK_AT) {
+            FireHeldItem();
         }
     }
     if ((klaxonTime -= 1.0f) < 0.0f) {

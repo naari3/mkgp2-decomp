@@ -289,8 +289,8 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *work) {
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
+            Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                 self->velocity);
             self->FlyFreeFor(&work->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -324,7 +324,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *work) {
             self->React(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->height) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_FollowGround(7.0f, 7.0f, self, &work->height) && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
@@ -497,7 +497,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
     case SEALMISSILE_DROP:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             LetGo(self, work, rootPos, "item_kase_joint");
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -680,7 +680,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
     case SEALMISSILE_DROP:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.flags = 0;
             LetGo(self, work, rootPos, "item_null2_joint");

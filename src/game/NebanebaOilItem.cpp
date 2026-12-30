@@ -194,7 +194,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
         self->HoldOnHandJoint(work->driver, 1.2f, DEG_TO_RAD(-15.0f), 2.0f);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             work->matrixEnabled = 1;
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
@@ -209,7 +209,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* In the hand until thrown or dropped; thrown, it falls to the ground (bouncing
- * off walls, SE_OIL_HIT), shows its pool there and lies until the hit registry
+ * off walls, SE_OIL_HIT), shows its pool there and lies until the laid item registry
  * drops it. A kart that touches the blob is hit and ends it. */
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
     int hit;
@@ -234,7 +234,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
             Timers_Start(work->timers, 900);
             work->timers[2] = 0;
             self->subStep++;
-            self->AddHitEntry();
+            self->RegisterLaid();
             /* fall through */
         case NEBANEBA_FALL:
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
@@ -262,8 +262,8 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
             }
             if (self->subStep != NEBANEBA_POOL && hit == ITEMCOLL_DEFLECTED) {
                 work->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&work->timers[2], 5);
                 break;
             }
@@ -363,7 +363,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_FELL);
             return;
         }
-        if (self->RemoveHitEntry(work->timers[0]) != 0) {
+        if (self->MustLeaveCourse(work->timers[0]) != 0) {
             self->HitOff();
             DrawEffect_FreeIfAny(&work->effect);
             ItemTracker_ReleaseLock(work->child);

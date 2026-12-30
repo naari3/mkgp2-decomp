@@ -49,7 +49,7 @@ void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt
     vsprintf(buf, fmt, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    tm.SetTexture(buf);
+    tm.SetText(buf);
     TextRenderer::GetInstance()->Draw(&tm, 0);
 }
 
@@ -108,6 +108,6 @@ void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt
     vsprintf(buf, fmt, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    tm.SetTexture(buf);
+    tm.SetText(buf);
     TextRenderer::GetInstance()->Draw(&tm, 0);
 }

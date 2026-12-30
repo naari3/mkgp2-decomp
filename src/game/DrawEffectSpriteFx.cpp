@@ -1113,7 +1113,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
         return;
     }
 
-    if (self->sprite.animated) {
+    if (self->sprite.shown) {
         float joint[4][4];
         float m[4][4];
         self->common.target->GetJointMatrix44(KARTJOINT_HEAD, joint);

@@ -105,7 +105,7 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *work) {
         Item_Killer2Shot_Shatter(self, work);
     } else {
         Vec kartPos;
-        Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
+        Item_NudgeAlongXZ(self, &work->vel, work->anchor);
         Item_StayBesideKart(self, work->target, work->vel, kartPos);
     }
 }
@@ -131,7 +131,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *work) {
         speed = (g_ccClass == CCCLASS_50) ? 30.0f : 40.0f;
         mag = 1.0f / Vec3_Magnitude(&self->velocity);
         Vec3_Scale(mag * speed, &self->velocity, &self->velocity);
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 1.5f;
         ItemObject_GetGroundTypeAt(self->position, &work->groundY);
@@ -163,7 +163,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *work) {
         return;
     case ITEMCOLL_DEFLECTED:
         self->SayDeflected(work->driver);
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+        Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
                                         self->velocity);
         self->FlyFreeFor(&work->timers[0], 5);
         break;
@@ -183,7 +183,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *work) {
         self->StopAndReact(ITEM_REACT_WALL);
         return;
     }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &work->groundY) == 0) {
+    if (Item_FollowGround(7.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOffAndReact(ITEM_REACT_FELL);
     }
 }

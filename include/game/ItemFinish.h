@@ -10,7 +10,7 @@
 
 inline void ItemObject::Finish()
 {
-    sprite.animated = 0;
+    sprite.shown = 0;
     state = ITEM_STATE_DONE;
     step = ITEM_STEP_SETUP;
 }

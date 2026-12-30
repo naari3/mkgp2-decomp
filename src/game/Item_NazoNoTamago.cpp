@@ -48,7 +48,7 @@ enum {
  * (Item_ResolveHit): a kart it struck directly takes the hit and, by what
  * the egg holds, also a teresa (ITEM_TERESA) or an explosion
  * (ITEM_BOMB_EXPLOSION). Caught by a tornado, it whirls round it; a fall
- * makes it fall and fade; when the hit registry drops it, it is just gone. */
+ * makes it fall and fade; when the laid item registry drops it, it is just gone. */
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *work);
 
 static void Item_NazoNoTamago_Whirl(ItemObject *self, ItemWorkCommon *work);
@@ -177,7 +177,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
             work->timers[0] = 900;
-            self->AddHitEntry();
+            self->RegisterLaid();
             work->timers[1] = 0;
             self->subStep++;
         case ITEM_TOSS_FLY:
@@ -204,8 +204,8 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == ITEM_TOSS_FLY) {
                 work->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                                self->position, self->velocity);
+                Item_DeflectFromKart(&self->velocity, ItemTracker_GetTargetKart(self),
+                                     self->position, self->velocity);
                 self->FlyFreeFor(&work->timers[1], 5);
                 break;
             }
@@ -239,7 +239,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
                 return;
             }
         }
-        if (self->RemoveHitEntry(work->timers[0])) {
+        if (self->MustLeaveCourse(work->timers[0])) {
             self->HitOff();
             self->Dispose();
         }

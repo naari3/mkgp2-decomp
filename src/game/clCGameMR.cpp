@@ -400,7 +400,7 @@ inline void clCGameMR::PlayAmbience() {
 /* Cleared or out of time; the camera circles the kart. */
 inline void clCGameMR::ShowResult() {
     if (goalReached) {
-        car->GetDriver()->ResetOnGoal();
+        car->GetDriver()->ShowWinPose();
         hud->ShowChallengeResult(1, RecordResult(1, 0), 0);
         scene->SetMode(CAMERA_ORBIT);
         SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
@@ -442,7 +442,7 @@ int clCGameMR::Update() {
     if (g_raceEnded != 1 && resultFrame >= 0) {
         float accel = Challenge_Accelerator(pad);
         float brake = pad->GetBrake();
-        if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
+        if (IsBrakeHeldLong(Challenge_HoldsBrake(accel, brake)) == 1) {
             accel = 1.0f;
         }
         car->ApplyInput(pad->GetSteering(), accel, brake, IsRaceStarted());
