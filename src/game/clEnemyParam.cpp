@@ -4140,10 +4140,10 @@ float AI_CalcLapSpeedBonus(int kart, int lapsDoneArg, int waypoint, int rankArg)
     return bonus;
 }
 
-/* 0 when a rule forbids this kart to use items now (the lap it is on,
+/* Whether this kart may use items now: 0 when a rule forbids it (the lap it is on,
  * which the row counts from 1 and lapsDone from 0, -1 for any, and its
  * waypoint index in the row's range); 1 otherwise. */
-unsigned char AI_CheckItemSuppression(int kart, int lapsDone, int waypoint) {
+unsigned char AI_IsItemUseAllowed(int kart, int lapsDone, int waypoint) {
     for (int i = 0; i < g_itemSuppressionCount; i++) {
         if (KartCond_Matches(g_itemSuppressionTable[i].cond, kart)) {
             if (g_itemSuppressionTable[i].lap == -1 || lapsDone == g_itemSuppressionTable[i].lap - 1) {

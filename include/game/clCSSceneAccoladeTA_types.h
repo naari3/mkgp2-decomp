@@ -194,7 +194,7 @@ struct clCSSceneAccoladeTA : clSceneInterface {
     float x10;
     float x14;
     unsigned char unused18;
-    unsigned char noRecord;
+    unsigned char cardInReader;
     int rank;
     unsigned char showBanner;
     float time;

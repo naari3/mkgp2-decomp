@@ -57,7 +57,7 @@ class clEnemyThink;
 float AI_CalcDistanceSpeedBonus(int kart, int playerRank, int rank);
 float AI_CalcLapSpeedBonus(int kart, int lapsDone, int waypoint, int rank);
 int PathVariant_Select(int rank);
-unsigned char AI_CheckItemSuppression(int kart, int lapsDone, int waypoint);
+unsigned char AI_IsItemUseAllowed(int kart, int lapsDone, int waypoint);
 unsigned char AI_CheckTargetInRange(int, Vec, Vec, float);
 int AI_GetHitCooldown(int kart);
 unsigned char AI_RollItemUseProbability(int rank);

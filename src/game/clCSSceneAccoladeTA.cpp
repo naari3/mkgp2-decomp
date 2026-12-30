@@ -335,7 +335,7 @@ void clCSSceneAccoladeTA::Update() {
         if (timer >= 40.0f) {
             timer = 0.0f;
             if (rank >= 0 && rank < 10) {
-                if (noRecord == 1) {
+                if (cardInReader == 1) {
                     state = STATE_RECORD_IN;
                 } else {
                     state = STATE_NAME_ENTRY_START;
@@ -368,7 +368,7 @@ void clCSSceneAccoladeTA::Update() {
             timer = 0.0f;
             SAFE_DELETE(banner);
             if (rank >= 0 && rank < 10) {
-                if (noRecord == 0) {
+                if (cardInReader == 0) {
                     state = STATE_NAME_ENTRY_START;
                 } else {
                     state = STATE_RECORD_IN;
@@ -438,7 +438,7 @@ void clCSSceneAccoladeTA::Update() {
         course->alpha = 0.0f;
         timer = 0.0f;
         state = STATE_REVEAL;
-        if (has_title_changed() == 1 || noRecord != 0) {
+        if (has_title_changed() == 1 || cardInReader != 0) {
             state = STATE_REVEAL;
         } else {
             state = STATE_FINISH;
@@ -452,7 +452,7 @@ void clCSSceneAccoladeTA::Update() {
             fade = 0.0f;
             if (has_title_changed() == 1) {
                 state = STATE_TITLE_IN;
-            } else if (noRecord != 0) {
+            } else if (cardInReader != 0) {
                 state = STATE_COIN_IN;
             } else {
                 state = STATE_FINISH;
@@ -480,7 +480,7 @@ void clCSSceneAccoladeTA::Update() {
     case STATE_TITLE_OUT:
         title->Update();
         if (timer >= 30.0f) {
-            if (noRecord != 0) {
+            if (cardInReader != 0) {
                 state = STATE_COIN_IN;
             } else {
                 state = STATE_FINISH;
@@ -585,11 +585,11 @@ void clCSSceneAccoladeTA::Draw() {
     }
 }
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()
-    : state(STATE_FADE_IN), timer(0.0f), unused18(0), noRecord(0), rank(-1), showBanner(0), time(0.0f), best(-1.0f),
+    : state(STATE_FADE_IN), timer(0.0f), unused18(0), cardInReader(0), rank(-1), showBanner(0), time(0.0f), best(-1.0f),
       fade(1.0f), credit(0), record(0), banner(0), title(0), coin(0), entry(0),
       prompt(new SpritePairOwner(SPR_ANI_PEDAL_A, -1, RES_JOU_CAPTION_SKIP, -1, 4)), course(new Sprite(SPR_TAB_BGIMG, 0)), reverseMark(new ReverseMark) {
     rank = TaRecord_GetLastInsertedRank();
-    noRecord = Card_IsCardInReader();
+    cardInReader = Card_IsCardInReader();
     showBanner = RoundResult_GetInstance()->firstClear;
     time = g_totalRaceTime;
     for (int k = 0; k < 6; k++) {
@@ -612,7 +612,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
         DebugPrintf("dir   :%d \n", TaPassword_GetDir());
         DebugPrintf("record:%f \n", TaPassword_GetRecord());
     }
-    if (noRecord == 0) {
+    if (cardInReader == 0) {
         StoreTaRun(g_playerData, g_taRaceRecord);
     }
     int res;

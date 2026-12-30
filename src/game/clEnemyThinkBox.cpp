@@ -417,17 +417,17 @@ static void FrameFindRank(int &index, int rank, KartDriver *&driver, AIPairRecor
 static void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *rival,
     AIPairRecord *record, int &playerProgress, int &rivalProgress) {
     int count = g_pathSystem->cursor.GetTotalCount();
-    int playerLap = player->lapsLeft;
+    int playerLapsLeft = player->lapsLeft;
     int total = g_totalLaps;
-    int rivalLap = rival->lapsLeft;
+    int rivalLapsLeft = rival->lapsLeft;
     playerProgress = waypoint;
-    int playerRemaining = total - playerLap;
+    int playerLapsDone = total - playerLapsLeft;
     rivalProgress = record->waypoint;
-    int rivalRemaining = total - rivalLap;
-    playerRemaining *= count;
-    rivalRemaining *= count;
-    playerProgress += playerRemaining;
-    rivalProgress += rivalRemaining;
+    int rivalLapsDone = total - rivalLapsLeft;
+    playerLapsDone *= count;
+    rivalLapsDone *= count;
+    playerProgress += playerLapsDone;
+    rivalProgress += rivalLapsDone;
 }
 
 /* Counts the frames of the start phase and stops at its end. */
@@ -858,7 +858,7 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
     int lapsDone = g_totalLaps - ctrl->GetDriver()->lapsLeft;
     int waypoint = ctrl->GetWaypointIndex();
     rank = ctrl->GetDriver()->rank;
-    if (!AI_CheckItemSuppression(kart, lapsDone, waypoint)) return;
+    if (!AI_IsItemUseAllowed(kart, lapsDone, waypoint)) return;
     int holdTimer;
     Decrement(ctrl->holdTimer, holdTimer);
     ctrl->holdTimer = holdTimer;
@@ -1115,7 +1115,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
             decisionValue = ctrl->GetDriver()->rank;
             int use = 0;
             KartDriver *target = ctrl->GetDriver();
-            if (AI_CheckItemSuppression(kart, lapsDone, waypoint)) {
+            if (AI_IsItemUseAllowed(kart, lapsDone, waypoint)) {
                 if (timer <= 0)
                     use = 1;
                 else if (record->nearestDriver) {
