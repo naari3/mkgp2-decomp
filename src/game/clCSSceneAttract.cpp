@@ -3903,6 +3903,8 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
 unsigned char clCSPartsNamcam2::IsDone() {
     return state == STATE_DONE;
 }
+/* Original bug: no comma after "PLAYDEMO", so each name from SALES2 on is
+ * one off and NAMCAM2 (kind 14) reads the closing 0 (original_bugs.md). */
 extern const char *g_attractKindNames[15] = {
     "NINTENDO", "NAMCO", "SALES", "EXPLAIN", "RANKING", "TITLE", "TITLE_C", "NAMCAM", "PLAYDEMOSALES2", "NINTENDO_LOGO", "BNG_NAME", "NAMCO_LOGO", "BNG_LOGO", "NAMCAM2", 0,
 };
