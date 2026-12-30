@@ -583,7 +583,7 @@ void clDNBress::Update() {
 
 /* Draws the dinosaur, then its 20 breath puffs and, outside versus, its 4
  * smoke puffs as copies of the effect model in their own colour and alpha.
-  * Its position is read and never used. */
+ * Its position is read and never used. */
 void clDNBress::Draw() {
     Mtx m;
 
