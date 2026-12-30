@@ -365,7 +365,10 @@ static unsigned char CardFace_IsSpecialItem(int item)
     return 0;
 }
 
-/* The rounds of the last cup that the player has cleared. */
+/* For the class (and URA side) of the last cup cleared: *key gets the
+ * class, *mode the URA flag, ranks[cup - 1] 1 for each of the eight cups
+ * whose last round (3, or 7 on the URA side) is cleared. Outside a GP it
+ * reads g_playerDataBackup. */
 void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned char *mode)
 {
     PlayerData *alt = &g_playerDataBackup;
@@ -376,7 +379,7 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
         int k = alt->lastClearCupClass;
         unsigned char m = alt->lastClearCupUra;
         *key = k;
-        for (int r = 1; r <= 8; r++) {
+        for (int r = CUP_MR; r <= CUP_DN; r++) {
             if (alt->HasReachedRound(k, r, m == 0 ? 3 : 7) == 1) {
                 ranks[r - 1] = 1;
             }
@@ -386,7 +389,7 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
         int k = data->lastClearCupClass;
         unsigned char m = data->lastClearCupUra;
         *key = k;
-        for (int r = 1; r <= 8; r++) {
+        for (int r = CUP_MR; r <= CUP_DN; r++) {
             if (data->HasReachedRound(k, r, m == 0 ? 3 : 7) == 1) {
                 ranks[r - 1] = 1;
             }
