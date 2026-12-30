@@ -58,7 +58,7 @@ void SetKartVariant(int);
 int PcbRole_PromoteToClientConfirmed(void);
 void SetLocalPcbRole(int role);
 void SetPlayerCarObject(struct clCarObject *p);
-void SetRaceResultLatestPtr(int rank);
+void SetRaceResultLatest(int result); /* a RACERESULT_* code or the rank in the result table */
 void SetRaceStartFlag(unsigned char v);
 void SetReverseRoundFlag(int v);
 void SetSyncTarget(int);

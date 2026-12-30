@@ -6358,9 +6358,9 @@ void RaceResult_StoreLatest(int charId, int pos, float score, float time)
     g_latestRaceResult.entry.time = time;
 }
 
-void SetRaceResultLatestPtr(int rank)
+void SetRaceResultLatest(int result)
 {
-    g_raceResultLatest = rank;
+    g_raceResultLatest = result;
 }
 
 int GetDisplayBufferIndex(void)

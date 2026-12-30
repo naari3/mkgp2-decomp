@@ -500,7 +500,7 @@ inline void clGameBattle::StepLapOrGoal() {
                                    g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition,
                                                            g_bestLapTime, g_totalRaceTime);
-            SetRaceResultLatestPtr(g_raceResultCode);
+            SetRaceResultLatest(g_raceResultCode);
             hud->ShowFinish();
             scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {

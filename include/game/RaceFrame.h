@@ -264,7 +264,7 @@ static inline void Race_FinishKart(int player, const int &slot) {
     RaceResult_StoreLatest(GetKartSlotCharId(slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
     g_raceResultCode =
         RaceResult_InsertSortedRank(GetKartSlotCharId(slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
-    SetRaceResultLatestPtr(g_raceResultCode);
+    SetRaceResultLatest(g_raceResultCode);
 }
 
 #endif /* GAME_RACEFRAME_H */

@@ -172,7 +172,7 @@ static inline void MapDebugMoveCamera(clInputInterface *input) {
         if (g_miyazakiViewerMode == 1) g_miyazakiViewerEye.x += 20.0f * axis;
         else g_miyazakiViewerEye.x += 20.0f * axis;
     }
-    axis = input->GetDefaultFloat();
+    axis = input->GetSecondAxis();
     if (axis > 0.2f || axis < (-0.2f)) {
         if (g_miyazakiViewerMode == 1) g_miyazakiViewerEye.z -= 20.0f * axis;
         else g_miyazakiViewerEye.y += 20.0f * axis;
@@ -981,7 +981,7 @@ static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char le
                 if (axis > 0.2f || axis < (-0.2f)) {
                     sel->points[sel->index].x += 0.5f * (20.0f * axis);
                 }
-                axis = input->GetDefaultFloat();
+                axis = input->GetSecondAxis();
                 if (axis > 0.2f || axis < (-0.2f)) {
                     sel->points[sel->index].z -= 0.5f * (20.0f * axis);
                 }
