@@ -227,17 +227,17 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             }
             sub->target->GetJointTranslation(KARTJOINT_HEAD, &head);
             for (int i = 0; i < 5; i++) {
-                DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-                if (e) {
-                    Vec3_Copy(&e->pos, &head);
-                    SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    e->Scatter(-60.0f, 0.0f);
-                    e->work.smoke.grows = 0;
-                    e->work.smoke.size = SMOKE_SMALL;
-                    e->work.driver = sub->target;
-                    e->work.smoke.kind = SMOKE_SIRATAMA;
-                    Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
-                    e->work.smoke.shade = SMOKE_FULL;
+                DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+                if (smoke) {
+                    Vec3_Copy(&smoke->pos, &head);
+                    SetForward(&smoke->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+                    smoke->Scatter(-60.0f, 0.0f);
+                    smoke->work.smoke.grows = 0;
+                    smoke->work.smoke.size = SMOKE_SMALL;
+                    smoke->work.driver = sub->target;
+                    smoke->work.smoke.kind = SMOKE_SIRATAMA;
+                    Vec3_Set(&smoke->work.offset, 1.0f, 1.0f, 1.0f);
+                    smoke->work.smoke.shade = SMOKE_FULL;
                 }
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);

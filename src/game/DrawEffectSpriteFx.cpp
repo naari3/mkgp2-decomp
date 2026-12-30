@@ -181,12 +181,12 @@ static unsigned char SpriteFx_SetupGX() {
 
 /* A 640x480 screen position to the point in front of the course camera. */
 static void ScreenToWorld(Vec *out, Vec screen) {
-    Vec v;
-    v.x = 0.0021f * (screen.x - 320.0f);
-    v.y = (-0.0021f) * (screen.y - 240.0f);
-    v.z = screen.z - 1.0f;
-    PSMTXMultVec(g_courseScene3D->GetInvViewMatrix(), &v, &v);
-    Vec3_Copy(out, &v);
+    Vec view;
+    view.x = 0.0021f * (screen.x - 320.0f);
+    view.y = (-0.0021f) * (screen.y - 240.0f);
+    view.z = screen.z - 1.0f;
+    PSMTXMultVec(g_courseScene3D->GetInvViewMatrix(), &view, &view);
+    Vec3_Copy(out, &view);
 }
 
 /* A carrot's matrix: scaled down and turned to face the camera. */
@@ -480,10 +480,10 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
 }
 
 void Effect_ParticleBurst_DrawCb(void *arg) {
-    Vec p = { 0.0f, 0.0f, 1.0f };
-    Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
+    Vec place = { 0.0f, 0.0f, 1.0f };
+    Mtx44_TransformVec3(&place, g_drawEffectCamera.world, place);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(Effect_ParticleBurst_Draw,
-                                                                     arg, p.x, p.y, p.z, 0.0f);
+                                                                     arg, place.x, place.y, place.z, 0.0f);
 }
 
 /* Draws the burst's pieces as coloured, turning quads in screen space. */
@@ -494,8 +494,8 @@ void Effect_ParticleBurst_Draw(void *arg) {
     float x;
     float y;
     float z;
-    int r;
-    int g;
+    int red;
+    int green;
 
     HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, RENDER_XLU | RENDER_VERTEX);
@@ -509,9 +509,9 @@ void Effect_ParticleBurst_Draw(void *arg) {
             y = (-0.0021f) * (p->y - 240.0f);
             z = p->z - 1.0f;
             const unsigned char *color = ((const unsigned char(*)[3])g_particleBurstColors)[i % 6];
-            r = color[0];
-            g = color[1];
-            int b = color[2];
+            red = color[0];
+            green = color[1];
+            int blue = color[2];
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotZ(self->work.particles[i].rot, m, m);
             Matrix4_PreMultiplyTranslation(x, y, z, m, m);
@@ -522,13 +522,13 @@ void Effect_ParticleBurst_Draw(void *arg) {
             float zero = 0.0f;
             float hi = 0.02f;
             GXPosition3f32(lo, lo, zero);
-            GXColor4u8(r, g, b, 0xFF);
+            GXColor4u8(red, green, blue, 0xFF);
             GXPosition3f32(hi, lo, zero);
-            GXColor4u8(r, g, b, 0xFF);
+            GXColor4u8(red, green, blue, 0xFF);
             GXPosition3f32(hi, hi, zero);
-            GXColor4u8(r, g, b, 0xFF);
+            GXColor4u8(red, green, blue, 0xFF);
             GXPosition3f32(lo, hi, zero);
-            GXColor4u8(r, g, b, 0xFF);
+            GXColor4u8(red, green, blue, 0xFF);
         }
     }
 }
@@ -761,15 +761,15 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
         float uv0[2][2];
         Vec out[4];
         int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
-        Vec v;
+        Vec corner;
         if (self->work.handle[1] != -1) {
             if (!Resource_LoadTexUV(self->work.handle[1], uv0[0])) {
                 return;
             }
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             for (int i = 0; i < 4; i++) {
-                Mtx44_TransformVec3(&v, m, pts[i + 4]);
-                GXPosition3f32(v.x, v.y, v.z);
+                Mtx44_TransformVec3(&corner, m, pts[i + 4]);
+                GXPosition3f32(corner.x, corner.y, corner.z);
                 GXColor1u32(color);
                 GXTexCoord2f32(uv0[uvIdx[i][0]][0], uv0[uvIdx[i][1]][1]);
             }
@@ -784,10 +784,10 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
                     Mtx44_TransformVec3(&out[i], m, pts[i]);
                 }
             } else {
-                Vec p;
+                Vec corner;
                 float sx;
                 float sy;
-                float h;
+                float height;
                 float cy;
                 float scale = 1.0f / (1.4f * g_faceIconScaleX);
                 float off = 0.0f;
@@ -796,27 +796,27 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
                     off = 10.0f;
                 }
                 ResourceTable_GetSizeXY(id, &sx, &sy);
-                h = dims[0].y;
+                height = dims[0].y;
                 cy = ctr[0].y;
                 for (int i = 0; i < 4; i++) {
-                    p = pts[i];
-                    p.x = scale * (dims[0].x / 2.0f / 64.0f * (sx / 2.0f));
+                    corner = pts[i];
+                    corner.x = scale * (dims[0].x / 2.0f / 64.0f * (sx / 2.0f));
                     if (signs[i][0] == 1) {
-                        p.x = ctr[0].x + p.x;
+                        corner.x = ctr[0].x + corner.x;
                     } else {
-                        p.x = ctr[0].x - p.x;
+                        corner.x = ctr[0].x - corner.x;
                     }
                     if (signs[i][1] == 1) {
-                        p.y = scale * (h / 2.0f / 64.0f * (sy / 2.0f + off));
+                        corner.y = scale * (height / 2.0f / 64.0f * (sy / 2.0f + off));
                     } else {
-                        p.y = scale * (h / 2.0f / 64.0f * (sy / 2.0f - off));
+                        corner.y = scale * (height / 2.0f / 64.0f * (sy / 2.0f - off));
                     }
                     if (signs[i][1] == 1) {
-                        p.y = cy + p.y;
+                        corner.y = cy + corner.y;
                     } else {
-                        p.y = cy - p.y;
+                        corner.y = cy - corner.y;
                     }
-                    Mtx44_TransformVec3(&out[i], m, p);
+                    Mtx44_TransformVec3(&out[i], m, corner);
                 }
             }
 
@@ -853,26 +853,26 @@ static inline void TurnBackUpTo30(float &yaw) {
 /* After a bounce off an edge: some degrees nearer to the diagonal, so that
  * the text does not run along the edge. */
 static inline void Veer(float &yaw) {
-    float a = yaw;
-    if (a < -DEG_TO_RAD(90.0f)) {
-        if (a < -DEG_TO_RAD(135.0f)) {
+    float angle = yaw;
+    if (angle < -DEG_TO_RAD(90.0f)) {
+        if (angle < -DEG_TO_RAD(135.0f)) {
             TurnUpTo30(yaw);
         } else {
             TurnBackUpTo30(yaw);
         }
-    } else if (a < 0.0f) {
-        if (a < -DEG_TO_RAD(45.0f)) {
+    } else if (angle < 0.0f) {
+        if (angle < -DEG_TO_RAD(45.0f)) {
             TurnUpTo30(yaw);
         } else {
             TurnBackUpTo30(yaw);
         }
-    } else if (a < DEG_TO_RAD(90.0f)) {
-        if (a < DEG_TO_RAD(45.0f)) {
+    } else if (angle < DEG_TO_RAD(90.0f)) {
+        if (angle < DEG_TO_RAD(45.0f)) {
             TurnUpTo30(yaw);
         } else {
             TurnBackUpTo30(yaw);
         }
-    } else if (a < DEG_TO_RAD(135.0f)) {
+    } else if (angle < DEG_TO_RAD(135.0f)) {
         TurnUpTo30(yaw);
     } else {
         TurnBackUpTo30(yaw);
@@ -1007,10 +1007,10 @@ void Item_OjamaScreen_Update(ItemObject *self) {
 /* Queue Item_OjamaScreen_Render in the sorted draw list at the
  * camera-transformed anchor (same shape as PompInkDrip_AddDraw). */
 void Item_OjamaScreen_AddDraw(void *arg) {
-    Vec p = { 0.0f, 0.0f, 1.0f };
-    Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
+    Vec place = { 0.0f, 0.0f, 1.0f };
+    Mtx44_TransformVec3(&place, g_drawEffectCamera.world, place);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
-        Item_OjamaScreen_Render, arg, p.x, p.y, p.z, 0.0f);
+        Item_OjamaScreen_Render, arg, place.x, place.y, place.z, 0.0f);
 }
 
 /* Draws Item_OjamaScreen_Update's three carrots. The models are placed at
@@ -1021,7 +1021,7 @@ void Item_OjamaScreen_AddDraw(void *arg) {
 void Item_OjamaScreen_Render(void *arg) {
     ItemObject *self = (ItemObject *)arg;
     int i;
-    int k;
+    int corner;
     Carrots *carrots = (Carrots *)self->work;
     Vec out[2][3][4];
     float m34[3][3][4];
@@ -1051,22 +1051,22 @@ void Item_OjamaScreen_Render(void *arg) {
         float uv[2][2];
         if (carrots->names[1] != -1) {
             if (!FaceEffect_IsEmblemId(carrots->names[0])) {
-                for (k = 0; k < 4; k++) {
-                    pts[k].y += 0.47f;
+                for (corner = 0; corner < 4; corner++) {
+                    pts[corner].y += 0.47f;
                 }
             } else {
-                for (k = 0; k < 4; k++) {
-                    Vec *p = &pts[k];
-                    p->x *= 1.4f;
-                    p->y *= 1.4f;
-                    p->y -= 1.32f;
+                for (corner = 0; corner < 4; corner++) {
+                    Vec *point = &pts[corner];
+                    point->x *= 1.4f;
+                    point->y *= 1.4f;
+                    point->y -= 1.32f;
                 }
             }
         }
         for (int j = 0; j < 3; j++) {
-            for (k = 0; k < 4; k++) {
-                Mtx44_TransformVec3(&out[0][j][k], m[j], pts[k]);
-                Mtx44_TransformVec3(&out[1][j][k], m[j], pts[k + 4]);
+            for (corner = 0; corner < 4; corner++) {
+                Mtx44_TransformVec3(&out[0][j][corner], m[j], pts[corner]);
+                Mtx44_TransformVec3(&out[1][j][corner], m[j], pts[corner + 4]);
             }
         }
         for (i = 1; i >= 0; i--) {
@@ -1076,10 +1076,10 @@ void Item_OjamaScreen_Render(void *arg) {
                 }
                 for (int j = 0; j < 3; j++) {
                     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-                    for (k = 0; k < 4; k++) {
-                        GXPosition3f32(out[i][j][k].x, out[i][j][k].y, out[i][j][k].z);
+                    for (corner = 0; corner < 4; corner++) {
+                        GXPosition3f32(out[i][j][corner].x, out[i][j][corner].y, out[i][j][corner].z);
                         GXColor1u32(-1);
-                        GXTexCoord2f32(uv[uvIdx[k][0]][0], uv[uvIdx[k][1]][1]);
+                        GXTexCoord2f32(uv[uvIdx[corner][0]][0], uv[uvIdx[corner][1]][1]);
                     }
                 }
             }
@@ -1300,10 +1300,10 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
 }
 
 void PompInkDrip_AddDraw(void *arg) {
-    Vec p = { 0.0f, 0.0f, 1.0f };
-    Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(PompInkDrip_Render, arg, p.x, p.y,
-                                                                     p.z, 0.0f);
+    Vec place = { 0.0f, 0.0f, 1.0f };
+    Mtx44_TransformVec3(&place, g_drawEffectCamera.world, place);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(PompInkDrip_Render, arg, place.x, place.y,
+                                                                     place.z, 0.0f);
 }
 
 static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
@@ -1332,11 +1332,11 @@ void PompInkDrip_Render(void *arg) {
         cLNormal3DWrap_Slot *wrap = self->work.children[1]->slot.slot;
         float sx = self->work.animations[1]->GetTotalScaleX();
         sy = self->work.animations[1]->GetTotalScaleY();
-        float w = self->work.animations[1]->GetTotalValue();
+        float alpha = self->work.animations[1]->GetTotalValue();
         sx *= 0.04f;
         sy *= 0.04f;
-        w *= self->work.fade.level;
-        wrap->SetColor(1.0f, 1.0f, 1.0f, w);
+        alpha *= self->work.fade.level;
+        wrap->SetColor(1.0f, 1.0f, 1.0f, alpha);
         for (int i = 0; i < 2; i++) {
             Vec pos;
             float pitch;

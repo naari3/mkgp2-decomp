@@ -347,10 +347,10 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
 
     JointByName_GetWorldPosition(&jpos, &self->sprite, "teresa_4_center_joint");
     for (int i = 0; i < 6; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-        if (e != 0) {
-            e->ThrowFrom(&jpos, 0.6f, -180.0f, 180.0f);
-            e->SetSmoke(SMOKE_NORMAL, SMOKE_SIRATAMA, sub->target, 1.0f, 1.0f, 1.0f, SMOKE_FULL);
+        DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        if (smoke != 0) {
+            smoke->ThrowFrom(&jpos, 0.6f, -180.0f, 180.0f);
+            smoke->SetSmoke(SMOKE_NORMAL, SMOKE_SIRATAMA, sub->target, 1.0f, 1.0f, 1.0f, SMOKE_FULL);
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);

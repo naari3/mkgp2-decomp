@@ -164,7 +164,7 @@ static inline void LiftOff(ItemObject *self, DossunWork *w) {
  * rises sends it into the drop reaction, as does rising off the ground. */
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
     Vec n;
-    Vec p;
+    Vec next;
     float gy;
 
     switch (self->step) {
@@ -208,10 +208,10 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
         if (self->CheckWallCollision(&n)) {
             Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_LAND, HITFX_LARGE);
         }
-        Vec3_Add_DestFirst(&p, &self->position, &self->velocity);
-        if (ItemObject_GetGroundTypeAt(p, &gy)) {
+        Vec3_Add_DestFirst(&next, &self->position, &self->velocity);
+        if (ItemObject_GetGroundTypeAt(next, &gy)) {
             self->RideGround(gy, w->groundY);
-            if (p.y < gy && self->velocity.y < 0.0f) {
+            if (next.y < gy && self->velocity.y < 0.0f) {
                 self->velocity.y = 0.0f;
             }
         }
@@ -255,9 +255,9 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_LARGE);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
-                        DrawEffect *e = DrawEffect_SpawnDirect(Effect_DossunPressSpawner_Update);
-                        if (e != 0) {
-                            Vec3_Copy(&e->pos, &self->position);
+                        DrawEffect *press = DrawEffect_SpawnDirect(Effect_DossunPressSpawner_Update);
+                        if (press != 0) {
+                            Vec3_Copy(&press->pos, &self->position);
                         }
                     }
                 }

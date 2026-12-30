@@ -44,11 +44,11 @@ void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
 {
     if (kind != 0) {
         if (!(500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos))) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
-            if (e != 0) {
-                Vec3_Copy(&e->pos, &pos);
-                e->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&dir));
-                e->work.impact.strength = kind;
+            DrawEffect *flash = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
+            if (flash != 0) {
+                Vec3_Copy(&flash->pos, &pos);
+                flash->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&dir));
+                flash->work.impact.strength = kind;
             }
         }
     }
@@ -61,7 +61,7 @@ void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
  * slope. */
 void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
     float m[4][4];
-    Vec p;
+    Vec place;
     DrawEffect *self;
     int count;
     float spread2;
@@ -75,13 +75,13 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
     if (500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos)) {
         return;
     }
-    Vec3_Copy(&p, &pos);
-    signed char ground = ItemObject_GetGroundTypeAt(p, &p.y);
+    Vec3_Copy(&place, &pos);
+    signed char ground = ItemObject_GetGroundTypeAt(place, &place.y);
     if (ground == TERRAIN_NONE) {
         return;
     }
-    pitch = Item_ProbeForwardGroundPitch(p, 0.0f, 10.0f, 0.0f);
-    roll = Item_ProbeLateralGroundPitch(p, 0.0f, 10.0f, 0.0f);
+    pitch = Item_ProbeForwardGroundPitch(place, 0.0f, 10.0f, 0.0f);
+    roll = Item_ProbeLateralGroundPitch(place, 0.0f, 10.0f, 0.0f);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotZ(roll, m, m);
@@ -112,7 +112,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         for (int i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (self != 0) {
-                Vec3_Copy(&self->pos, &p);
+                Vec3_Copy(&self->pos, &place);
                 self->pos.y += 1.5f;
                 Vec3_Set(&self->vel, 0.0f, 0.0f, spread * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateY(&self->vel, &self->vel,
@@ -174,7 +174,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         for (int i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
             if (self != 0) {
-                Vec3_Copy(&self->pos, &p);
+                Vec3_Copy(&self->pos, &place);
                 Vec3_Set(&self->vel, 0.0f, 0.0f, spread2 * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
                 Vec2_RotateY(&self->vel, &self->vel,
@@ -198,7 +198,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         if (ground == TERRAIN_WATER_SPLASH) {
             self = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
             if (self != 0) {
-                Vec3_Copy(&self->pos, &p);
+                Vec3_Copy(&self->pos, &place);
                 self->pos.y += 1.0f;
                 self->work.impact.strength = strength;
             }
@@ -212,19 +212,19 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
  * at a hit position near the camera. */
 void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     float m[4][4];
-    Vec p;
-    DrawEffect *e;
+    Vec place;
+    DrawEffect *effect;
 
     if (500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos)) {
         return;
     }
-    Vec3_Copy(&p, &pos);
-    signed char ground = ItemObject_GetGroundTypeAt(p, &p.y);
+    Vec3_Copy(&place, &pos);
+    signed char ground = ItemObject_GetGroundTypeAt(place, &place.y);
     if (ground == TERRAIN_NONE) {
         return;
     }
-    float pitch = Item_ProbeForwardGroundPitch(p, 0.0f, 10.0f, 0.0f);
-    float roll = Item_ProbeLateralGroundPitch(p, 0.0f, 10.0f, 0.0f);
+    float pitch = Item_ProbeForwardGroundPitch(place, 0.0f, 10.0f, 0.0f);
+    float roll = Item_ProbeLateralGroundPitch(place, 0.0f, 10.0f, 0.0f);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotZ(roll, m, m);
@@ -234,58 +234,58 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
         break;
     case TERRAIN_SAND:
     case TERRAIN_MUD:
-        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-        if (e != 0) {
-            Vec3_Copy(&e->pos, &p);
-            e->pos.y += 1.5f;
-            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.0f);
+        effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        if (effect != 0) {
+            Vec3_Copy(&effect->pos, &place);
+            effect->pos.y += 1.5f;
+            Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.0f);
             switch (kind) {
             case HITFX_SMALL:
-                e->work.smoke.size = SMOKE_SMALL;
+                effect->work.smoke.size = SMOKE_SMALL;
                 break;
             case HITFX_MEDIUM:
-                e->work.smoke.size = SMOKE_SMALL;
+                effect->work.smoke.size = SMOKE_SMALL;
                 break;
             case HITFX_LARGE:
-                e->work.smoke.size = SMOKE_NORMAL;
+                effect->work.smoke.size = SMOKE_NORMAL;
                 break;
             }
             switch (ground) {
             case TERRAIN_SAND:
-                e->work.smoke.shade = SMOKE_THIN;
+                effect->work.smoke.shade = SMOKE_THIN;
                 break;
             case TERRAIN_MUD:
-                e->work.smoke.shade = SMOKE_HALF;
+                effect->work.smoke.shade = SMOKE_HALF;
                 break;
             }
             switch (ground) {
             case TERRAIN_SAND:
-                Vec3_Copy(&e->work.offset, &g_groundTintSand);
+                Vec3_Copy(&effect->work.offset, &g_groundTintSand);
                 break;
             case TERRAIN_MUD:
-                Vec3_Copy(&e->work.offset, &g_groundTintMud);
+                Vec3_Copy(&effect->work.offset, &g_groundTintMud);
                 break;
             }
         }
         break;
     case TERRAIN_WATER_SPLASH:
-        e = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
-        if (e != 0) {
-            Vec3_Copy(&e->pos, &p);
-            e->pos.y += 1.0f;
-            e->work.impact.strength = kind;
+        effect = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
+        if (effect != 0) {
+            Vec3_Copy(&effect->pos, &place);
+            effect->pos.y += 1.0f;
+            effect->work.impact.strength = kind;
         }
         break;
     case TERRAIN_MUD_SPLASH:
-        e = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
-        if (e != 0) {
-            Vec3_Copy(&e->pos, &p);
-            Vec3_Copy(&e->vel, &vel);
-            Vec3_Scale(0.9f, &e->vel, &e->vel);
-            Vec2_RotateY(&e->vel, &e->vel, Rand_Angle(-10.0f, 10.0f));
-            e->vel.y += 1.5f;
-            e->work.impact.strength = kind;
-            e->work.impact.ground = ground;
+        effect = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
+        if (effect != 0) {
+            Vec3_Copy(&effect->pos, &place);
+            Vec3_Copy(&effect->vel, &vel);
+            Vec3_Scale(0.9f, &effect->vel, &effect->vel);
+            Vec2_RotateY(&effect->vel, &effect->vel, Rand_Angle(-10.0f, 10.0f));
+            effect->vel.y += 1.5f;
+            effect->work.impact.strength = kind;
+            effect->work.impact.ground = ground;
         }
         break;
     }
@@ -297,7 +297,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
 void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 {
     Vec pos;
-    DrawEffect *e;
+    DrawEffect *effect;
 
     if (500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &at)) {
         return;
@@ -311,23 +311,23 @@ void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     case TERRAIN_ROAD:
     case TERRAIN_SAND:
     case TERRAIN_MUD:
-        e = DrawEffect_SpawnDirect(Effect_KartSmokeRing_Update);
-        if (e != 0) {
-            Vec3_Copy(&e->pos, &pos);
-            e->pos.y += 1.5f;
-            e->work.spray.ground = ground;
-            e->work.item = owner;
+        effect = DrawEffect_SpawnDirect(Effect_KartSmokeRing_Update);
+        if (effect != 0) {
+            Vec3_Copy(&effect->pos, &pos);
+            effect->pos.y += 1.5f;
+            effect->work.spray.ground = ground;
+            effect->work.item = owner;
         }
         break;
     case TERRAIN_WATER_SPLASH:
     case TERRAIN_MUD_SPLASH:
         for (int i = 0; i < 4; i++) {
-            DrawEffect *s = DrawEffect_SpawnDirect(Effect_MudOrWater_Update);
-            if (s != 0) {
-                Vec3_Copy(&s->pos, &pos);
-                s->pos.y += 1.0f;
-                s->work.item = owner;
-                s->work.spray.ground = ground;
+            DrawEffect *splash = DrawEffect_SpawnDirect(Effect_MudOrWater_Update);
+            if (splash != 0) {
+                Vec3_Copy(&splash->pos, &pos);
+                splash->pos.y += 1.0f;
+                splash->work.item = owner;
+                splash->work.spray.ground = ground;
             }
         }
         break;

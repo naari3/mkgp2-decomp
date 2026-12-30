@@ -100,12 +100,12 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
             self->sprite.animated = 1;
             if (w->launch == ITEM_LAUNCH_RELEASE) {
                 for (int i = 0; i < 5; i++) {
-                    ItemObject *o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
-                    if (o) {
-                        o->variant = (signed char)i;
-                        o->common.SetAliasFrom(*w);
-                        o->common.SetUserFrom(*w);
-                        Vec3_Copy(&o->common.dir, &w->dir);
+                    ItemObject *piece = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
+                    if (piece) {
+                        piece->variant = (signed char)i;
+                        piece->common.SetAliasFrom(*w);
+                        piece->common.SetUserFrom(*w);
+                        Vec3_Copy(&piece->common.dir, &w->dir);
                     }
                 }
             }
@@ -179,12 +179,12 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
  * SE_KANSYAKUDAMA_POP and is gone. */
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
     SoundMgr_PlaySE_Positional(SE_KANSYAKUDAMA_POP, self->position);
-    DrawEffect *e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
-    if (e) {
-        Vec3_Copy(&e->pos, &self->position);
-        e->work.driver = sub->target;
+    DrawEffect *burst = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
+    if (burst) {
+        Vec3_Copy(&burst->pos, &self->position);
+        burst->work.driver = sub->target;
         if (self->mode == ITEM_REACT_HIT_KART) {
-            e->variant = 1;
+            burst->variant = 1;
         }
     }
     self->Finish();

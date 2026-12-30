@@ -181,9 +181,9 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
             AnimState *const anim = w->anim;
             anim->Step();
             Matrix4_Identity(scale);
-            float z = anim->GetTotalScaleZ();
+            float depth = anim->GetTotalScaleZ();
             y = anim->GetTotalScaleY();
-            Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, z);
+            Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, depth);
             self->GetMatrix44(m);
             Matrix4_Multiply(m, scale, m);
             self->sprite.SetMatrix(m);
@@ -349,15 +349,15 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
             self->HitIfDirect(sub);
             sub->target->GetRootPosition(&kpos);
             for (int i = 0; i < 3; i++) {
-                DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-                if (e) {
-                    e->ThrowFrom(&kpos, 0.6f, -60.0f, 0.0f);
-                    e->work.smoke.grows = 1;
-                    e->work.smoke.size = SMOKE_LARGE;
-                    e->work.driver = sub->target;
-                    e->work.smoke.kind = SMOKE_WHITE;
-                    Vec3_Set(&e->work.offset, 1.0f, 0.0f, 0.5f);
-                    e->work.smoke.shade = SMOKE_FULL;
+                DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+                if (smoke) {
+                    smoke->ThrowFrom(&kpos, 0.6f, -60.0f, 0.0f);
+                    smoke->work.smoke.grows = 1;
+                    smoke->work.smoke.size = SMOKE_LARGE;
+                    smoke->work.driver = sub->target;
+                    smoke->work.smoke.kind = SMOKE_WHITE;
+                    Vec3_Set(&smoke->work.offset, 1.0f, 0.0f, 0.5f);
+                    smoke->work.smoke.shade = SMOKE_FULL;
                 }
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);

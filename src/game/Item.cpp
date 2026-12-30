@@ -189,11 +189,11 @@ int ItemObject::IsContactActive()
     if (slot == -1) {
         return 0;
     }
-    float r = 0.05f * (scale * g_itemDescriptorTable[sprite.modelIndex].radius);
-    if (r < 1.0f) {
-        r = 1.0f;
+    float radius = 0.05f * (scale * g_itemDescriptorTable[sprite.modelIndex].radius);
+    if (radius < 1.0f) {
+        radius = 1.0f;
     }
-    GetRaceContextPtr()->GetIfAlive(slot)->scale = r;
+    GetRaceContextPtr()->GetIfAlive(slot)->scale = radius;
     if (GetRaceContextPtr()->GetIfAlive(common.raceSlot)->phase == RACESLOT_PHASE_LOCKED) {
         if (common.trackState == ITEMTRACK_OPEN) {
             return 1;
@@ -454,11 +454,11 @@ void ItemObject::DispatchHit(signed char kind, Vec *pos, KartDriver *kart)
         hit = target->hitReaction->ApplyIncomingItem(&copy, -1);
     }
     if (hit) {
-        unsigned char flag = 1;
+        unsigned char isHit = 1;
         if (this->kind == ITEM_HIGH_BEAM || this->kind == ITEM_HIGH_BEAM_HIT) {
-            flag = 0;
+            isHit = 0;
         }
-        HitMessageOverlay_Show(common.driver, target, flag);
+        HitMessageOverlay_Show(common.driver, target, isHit);
         target->RecordItemHit(this->kind, sprite.modelIndex);
     }
     if (pos == 0) {
@@ -624,12 +624,12 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, KartDriver *kart)
 {
     float m[4][4];
     float inv[4][4];
-    Vec v;
-    Vec3_Copy(&v, &world);
+    Vec local;
+    Vec3_Copy(&local, &world);
     kart->GetRootMatrix44(m, inv);
-    Mtx44_TransformVec3(&v, inv, v);
-    v.x = 0.0f;
-    Mtx44_TransformVec3(out, m, v);
+    Mtx44_TransformVec3(&local, inv, local);
+    local.x = 0.0f;
+    Mtx44_TransformVec3(out, m, local);
 }
 
 void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
@@ -657,7 +657,7 @@ KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, i
     KartDriver *best = 0;
     float bestAngle;
     float bestDist;
-    Vec p;
+    Vec kartPos;
     for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && (slot->IsRaceKart() || slot->type == RACESLOT_CPU_KART)) {
@@ -665,9 +665,9 @@ KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, i
             if (exclude != 0 && exclude == driver) {
                 continue;
             }
-            driver->GetRootPosition(&p);
-            float angle = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &p) - yaw));
-            float dist = Vec3_HorizontalDistance(&pos, &p);
+            driver->GetRootPosition(&kartPos);
+            float angle = Math_FAbs(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &kartPos) - yaw));
+            float dist = Vec3_HorizontalDistance(&pos, &kartPos);
             if (angle < cone && dist < radius) {
                 if (best == 0 || (byDistance == 0 && angle < bestAngle) ||
                     (byDistance != 0 && dist < bestDist)) {
@@ -686,22 +686,22 @@ KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, i
  * places it and keeps its animation in step with the kart's. */
 ItemObject *ItemObject_AllocItemSetEffect(void)
 {
-    ItemObject *e = ItemObject_AllocFromPool(Item_Tick_Null);
-    if (e != 0) {
-        e->sprite.Init(ITEMMODEL_ITEM_SET_PA);
-        e->sprite.flags = SPRITE_OWN_ANIM;
-        e->sprite.SetMatrixSourceEnabled(1);
-        if (e->variant == 0) {
-            e->sprite.SetAnim(1);
+    ItemObject *effect = ItemObject_AllocFromPool(Item_Tick_Null);
+    if (effect != 0) {
+        effect->sprite.Init(ITEMMODEL_ITEM_SET_PA);
+        effect->sprite.flags = SPRITE_OWN_ANIM;
+        effect->sprite.SetMatrixSourceEnabled(1);
+        if (effect->variant == 0) {
+            effect->sprite.SetAnim(1);
         } else {
-            e->sprite.SetAnim(0);
+            effect->sprite.SetAnim(0);
         }
-        e->sprite.SetSpeed(78.0f * (1.0f / 60.0f));
-        e->sprite.animated = 0;
-        e->common.frame = 0.0f;
-        e->state = ITEM_STATE_ACTIVE;
+        effect->sprite.SetSpeed(78.0f * (1.0f / 60.0f));
+        effect->sprite.animated = 0;
+        effect->common.frame = 0.0f;
+        effect->state = ITEM_STATE_ACTIVE;
     }
-    return e;
+    return effect;
 }
 
 /* The kart root matrix moved so that its origin stands at `to`. */

@@ -106,11 +106,11 @@ void Item_Tick_Klaxon(ItemObject *self) {
         Vec3_Copy(&hit.position, &pos);
         hit.scale = 200.0f;
         hit.PropagateHitToDriversInRadius(w->driver);
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_KlaxonWave_Update);
-        if (e != 0) {
-            Vec3_Copy(&e->pos, &pos);
-            e->work.driver = w->driver;
-            Effect_KlaxonWave_Update(e);
+        DrawEffect *wave = DrawEffect_SpawnDirect(Effect_KlaxonWave_Update);
+        if (wave != 0) {
+            Vec3_Copy(&wave->pos, &pos);
+            wave->work.driver = w->driver;
+            Effect_KlaxonWave_Update(wave);
         }
         SoundMgr_PlaySE_Positional(SE_KLAXON, self->position);
         w->blast = 0;

@@ -213,15 +213,15 @@ struct GoalSegment {
     /* From the six coordinates: the two points are locals, filled in order
      * (a's constants are pooled ahead of b's), and go to Set() by value. */
     GoalSegment(float ax, float ay, float az, float bx, float by, float bz) {
-        Vec a;
-        Vec b;
-        a.x = ax;
-        a.y = ay;
-        a.z = az;
-        b.x = bx;
-        b.y = by;
-        b.z = bz;
-        Set(a, b);
+        Vec from;
+        Vec to;
+        from.x = ax;
+        from.y = ay;
+        from.z = az;
+        to.x = bx;
+        to.y = by;
+        to.z = bz;
+        Set(from, to);
     }
     void Set(Vec a, Vec b) {
         p0 = a;
@@ -543,14 +543,14 @@ void clCGameMR::Draw() {
             SuikaSlot *slot = &slots[i];
             for (int j = 0; j < slot->count; j++) {
                 if (slot->bufB[j] != 0 && slot->bufA[j] != 0) {
-                    Vec v;
+                    Vec value;
                     Quat q;
-                    HSD_JObjGetTranslation(slot->bufB[j], &v);
-                    HSD_JObjSetTranslate(slot->bufA[j], &v);
+                    HSD_JObjGetTranslation(slot->bufB[j], &value);
+                    HSD_JObjSetTranslate(slot->bufA[j], &value);
                     HSD_JObjGetRotation(slot->bufB[j], &q);
                     HSD_JObjSetRotation(slot->bufA[j], &q);
-                    HSD_JObjGetScale(slot->bufB[j], &v);
-                    HSD_JObjSetScale(slot->bufA[j], &v);
+                    HSD_JObjGetScale(slot->bufB[j], &value);
+                    HSD_JObjSetScale(slot->bufA[j], &value);
                     slot->objA->RenderJObjEx(slot->bufA[j], 7);
                 }
             }

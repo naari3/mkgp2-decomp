@@ -103,7 +103,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
 static inline void Wander(ItemObject *self, ItemWorkCommon *sub) {
     float sn;
     Vec dir;
-    float d;
+    float distance;
     Angle_TurnBy(sub->angle, 3.0f);
     Angle_TurnBy(sub->phase, 3.0f);
     self->rotation.y = sub->angle;
@@ -111,12 +111,12 @@ static inline void Wander(ItemObject *self, ItemWorkCommon *sub) {
     self->velocity.x = 0.5f * (3.0f * sn);
     sn = cosf(self->rotation.y);
     self->velocity.z = 0.5f * (3.0f * sn);
-    d = Vec3_HorizontalDistance(&self->position, &sub->anchor);
-    if (100.0f < d) {
+    distance = Vec3_HorizontalDistance(&self->position, &sub->anchor);
+    if (100.0f < distance) {
         dir.x = self->position.x - sub->anchor.x;
         dir.z = self->position.z - sub->anchor.z;
-        dir.x = 100.0f * (dir.x / d);
-        dir.z = 100.0f * (dir.z / d);
+        dir.x = 100.0f * (dir.x / distance);
+        dir.z = 100.0f * (dir.z / distance);
         self->position.x = sub->anchor.x + dir.x;
         self->position.z = sub->anchor.z + dir.z;
         Angle_TurnBy(sub->angle, 90.0f);

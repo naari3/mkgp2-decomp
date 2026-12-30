@@ -134,7 +134,7 @@ static inline void Hover(ItemObject *self) {
 void Item_Tick_SmokeCloud(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     Vec t;
-    Vec d;
+    Vec toTarget;
     int hit;
 
     switch (self->state) {
@@ -168,9 +168,9 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             Float_StepUp(&w->t, 0.02f, 1.0f);
             if (w->t < 1.0f) {
                 w->driver->GetRootPosition(&t);
-                Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
-                Vec3_Scale(1.0f - sinf(DEG_TO_RAD(90.0f) * w->t), &d, &d);
-                Vec3_Add_DestFirst(&self->position, &self->position, &d);
+                Vec3_Subtract_DestFirst(&toTarget, &t, &w->anchor);
+                Vec3_Scale(1.0f - sinf(DEG_TO_RAD(90.0f) * w->t), &toTarget, &toTarget);
+                Vec3_Add_DestFirst(&self->position, &self->position, &toTarget);
                 Vec3_Copy(&w->anchor, &t);
             }
         }
@@ -253,9 +253,9 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
         self->scale = 40.0f;
         w->timers[0] = 10;
         self->BeginTracking();
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SurpriseBall_Update);
-        if (e) {
-            Vec3_Copy(&e->pos, &self->position);
+        DrawEffect *burst = DrawEffect_SpawnDirect(Effect_SurpriseBall_Update);
+        if (burst) {
+            Vec3_Copy(&burst->pos, &self->position);
         }
         SoundMgr_PlaySE_Positional(SE_BIKKURI_BALL_BURST, self->position);
         self->SetState(ITEM_STATE_ACTIVE);

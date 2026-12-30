@@ -59,7 +59,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub);
  * contents holds nothing (0), lets out a Boo (1, ITEM_TERESA) or
  * blows up (2, ITEM_BOMB_EXPLOSION). */
 static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *e;
+    ItemObject *teresa;
 
     if (self->mode == ITEM_REACT_HIT_KART && sub->reboundHit != 0) {
         self->DispatchHit(0, &self->position, sub->target);
@@ -69,12 +69,12 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
             break;
         case EGG_TERESA:
             self->sprite.HideJoint("item_mystery_egg_top_joint");
-            e = ItemObject_SpawnWithAlias(ITEM_TERESA);
-            if (e != 0) {
-                e->variant = ITEMORIGIN_LOOSE;
-                Vec3_Copy(&e->position, &self->position);
-                e->common.SetUserFrom(*sub);
-                e->common.target = sub->target;
+            teresa = ItemObject_SpawnWithAlias(ITEM_TERESA);
+            if (teresa != 0) {
+                teresa->variant = ITEMORIGIN_LOOSE;
+                Vec3_Copy(&teresa->position, &self->position);
+                teresa->common.SetUserFrom(*sub);
+                teresa->common.target = sub->target;
             }
             break;
         case EGG_BOMB:

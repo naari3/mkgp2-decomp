@@ -575,10 +575,10 @@ int clFlowCourse::Update() {
             cupName->SetAnimParam(RES_ROUND_BANNER_MR, RES_ROUND_BANNER_YI);
         }
         if (timer >= 54) {
-            float a = (float)(timer - 50) / 10.0f;
-            map->alpha = a;
-            FadeFrames(a);
-            SetWhiteAlpha(&preview, a);
+            float alpha = (float)(timer - 50) / 10.0f;
+            map->alpha = alpha;
+            FadeFrames(alpha);
+            SetWhiteAlpha(&preview, alpha);
         }
         if (timer == 60) {
             FlowTimer_Set(timeLeft);
@@ -675,8 +675,8 @@ int clFlowCourse::Update() {
             SetRowState(selected, ROW_CHOSEN);
         }
         if (timer <= 10) {
-            float a = 1.0f - (float)(timer - 5) / 5.0f;
-            FadeFrames(a);
+            float alpha = 1.0f - (float)(timer - 5) / 5.0f;
+            FadeFrames(alpha);
         }
         if (timer < 20) {
             break;
@@ -711,8 +711,8 @@ int clFlowCourse::Update() {
         break;
     case STATE_DECIDED:
         if (timer <= 5 && leftFrame->alpha > 0.0f) {
-            float a = 1.0f - (float)timer / 5.0f;
-            FadeFrames(a);
+            float alpha = 1.0f - (float)timer / 5.0f;
+            FadeFrames(alpha);
         }
         if (timer > 42) {
             SetRowState(selection, ROW_LEAVE);
@@ -724,9 +724,9 @@ int clFlowCourse::Update() {
         break;
     case STATE_EXIT:
         if (timer <= 5) {
-            float a = 1.0f - (float)timer / 5.0f;
-            map->alpha = a;
-            SetWhiteAlpha(&preview, a);
+            float alpha = 1.0f - (float)timer / 5.0f;
+            map->alpha = alpha;
+            SetWhiteAlpha(&preview, alpha);
             HidePulse(this->pulse);
         }
         if (timer >= 30) {
@@ -1020,15 +1020,15 @@ void clFlowCourse::UpdateRemoteIcons(float &pageX) {
                 int selected;
                 RowLayout *layout = PeerCourse(PcbSlot_GetByIndex(i), &selected);
                 pageX = layout->x;
-                float a;
+                float alpha;
                 if (selection >= 8) pageX -= 640.0f;
                 CourseIcon **slot = &icons[i];
                 CourseIcon *icon = *slot;
-                a = ShowPeerIcon(*icon, *layout, pageX);
+                alpha = ShowPeerIcon(*icon, *layout, pageX);
                 /* hidden once the pick is shown, and while the page scrolls (98, 99) */
-                if (state >= STATE_VS_SHOW_PICK) a = 0.0f;
-                if (selection / 8 != selected / 8) a = 0.0f;
-                SetWhiteAlpha(&(*slot)->ctrl, a);
+                if (state >= STATE_VS_SHOW_PICK) alpha = 0.0f;
+                if (selection / 8 != selected / 8) alpha = 0.0f;
+                SetWhiteAlpha(&(*slot)->ctrl, alpha);
             }
         }
     }

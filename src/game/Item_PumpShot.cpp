@@ -214,8 +214,8 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     self->sprite.TickAnim();
     if (sub->child) {
         Mtx_Copy(sub->child->sprite.matrix, self->sprite.matrix);
-        ItemObject *o = sub->child;
-        o->PositionFromMatrix();
+        ItemObject *shot = sub->child;
+        shot->PositionFromMatrix();
         sub->child->sprite.animated = self->sprite.animated;
         sub->child->sprite.alpha = self->sprite.alpha;
     }
@@ -496,8 +496,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_HIT) {
             self->DispatchHit(0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
-                DrawEffect *e = DrawEffect_SpawnDirect(Effect_PompInkDrip_Update);
-                e->work.driver = sub->target;
+                DrawEffect *drip = DrawEffect_SpawnDirect(Effect_PompInkDrip_Update);
+                drip->work.driver = sub->target;
             }
         }
         self->HitOff();
@@ -552,13 +552,13 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
 /* Five ink blots flung up from the hit, then the shot is gone. */
 static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
     for (int i = 0; i < 5; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
-        if (e) {
-            e->variant = HITSPLASH_INK;
-            Vec3_Copy(&e->pos, &self->position);
-            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-            e->Scatter(-90.0f, -30.0f);
-            e->work.driver = sub->target;
+        DrawEffect *splat = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
+        if (splat) {
+            splat->variant = HITSPLASH_INK;
+            Vec3_Copy(&splat->pos, &self->position);
+            Vec3_Set(&splat->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            splat->Scatter(-90.0f, -30.0f);
+            splat->work.driver = sub->target;
         }
     }
     self->sprite.animated = 0;
@@ -570,11 +570,11 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP: {
         for (int i = 0; i < 5; i++) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
-            if (e) {
-                e->variant = HITSPLASH_INK;
-                Vec3_Copy(&e->pos, &self->position);
-                e->work.item = self->hitBy;
+            DrawEffect *splash = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+            if (splash) {
+                splash->variant = HITSPLASH_INK;
+                Vec3_Copy(&splash->pos, &self->position);
+                splash->work.item = self->hitBy;
             }
         }
         self->BeginOrbitHitterFor(&sub->anchor, &sub->timers[0], 30);
@@ -590,23 +590,23 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
 /* On a wall: five ink blots flung back from it and an ink mark on the
  * wall (Effect_RakugakiInk_Update). */
 static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
-    DrawEffect *e;
+    DrawEffect *splat;
     for (int i = 0; i < 5; i++) {
-        e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
-        if (e) {
-            e->variant = HITSPLASH_INK;
-            Vec3_Copy(&e->pos, &self->position);
-            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-            Vec2_RotateX(&e->vel, &e->vel, Rand_Angle(-90.0f, -30.0f));
+        splat = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
+        if (splat) {
+            splat->variant = HITSPLASH_INK;
+            Vec3_Copy(&splat->pos, &self->position);
+            Vec3_Set(&splat->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec2_RotateX(&splat->vel, &splat->vel, Rand_Angle(-90.0f, -30.0f));
             Vec2_RotateY(
-                &e->vel, &e->vel,
+                &splat->vel, &splat->vel,
                 Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f)) + self->rotation.y));
         }
     }
-    e = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
-    if (e) {
-        Vec3_Copy(&e->pos, &self->position);
-        Vec3_Set(&e->rot, 0.0f, DEG_TO_RAD(180.0f) + self->rotation.y, 0.0f);
+    splat = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
+    if (splat) {
+        Vec3_Copy(&splat->pos, &self->position);
+        Vec3_Set(&splat->rot, 0.0f, DEG_TO_RAD(180.0f) + self->rotation.y, 0.0f);
     }
     self->sprite.animated = 0;
     self->state = ITEM_STATE_DONE;

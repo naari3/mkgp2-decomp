@@ -113,9 +113,9 @@ void Item_Tick_BikuriHako(ItemObject *self) {
 }
 
 static void SpawnDebris(ItemObject *self) {
-    DrawEffect *e = DrawEffect_SpawnDirect(Effect_DebrisArray_Update);
-    Vec3_Copy(&e->pos, &self->position);
-    Vec3_Copy(&e->vel, &self->velocity);
+    DrawEffect *debris = DrawEffect_SpawnDirect(Effect_DebrisArray_Update);
+    Vec3_Copy(&debris->pos, &self->position);
+    Vec3_Copy(&debris->vel, &self->velocity);
 }
 
 static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {

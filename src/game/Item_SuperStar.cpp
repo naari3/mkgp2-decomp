@@ -119,7 +119,7 @@ enum SuperStarStep {
  * ITEM_LAUNCH_DISCARD removes it at once. */
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
-    Vec v;
+    Vec place;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -147,19 +147,19 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
-        if (e) {
-            Vec3_Copy(&e->pos, &self->position);
-            e->work.driver = sub->driver;
+        DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        if (spark) {
+            Vec3_Copy(&spark->pos, &self->position);
+            spark->work.driver = sub->driver;
         }
         sub->timers[0] = 5;
     }
     self->EaseScale(g_superStarOrbitScale);
     if (sub->driver) {
-        Vec3_Copy(&v, &sub->anchor);
-        v.y += sub->height;
+        Vec3_Copy(&place, &sub->anchor);
+        place.y += sub->height;
         sub->driver->GetRootMatrix44(m);
-        Mtx44_TransformVec3(&self->position, m, v);
+        Mtx44_TransformVec3(&self->position, m, place);
         self->rotation.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx44_GetYawOfPosZ(m) + sub->phase);
     }
 }

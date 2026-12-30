@@ -529,14 +529,14 @@ inline void clPlayCamera::StepSpin() {
 
 /* A twentieth of the way to targetSaturation in each frame. */
 inline void clPlayCamera::EaseSaturation() {
-    float d = 0.05f * (float)PlayCam_fabsd(targetSaturation - saturation);
+    float step = 0.05f * (float)PlayCam_fabsd(targetSaturation - saturation);
     if (targetSaturation > saturation) {
-        saturation += d;
+        saturation += step;
         if (targetSaturation < saturation) {
             saturation = targetSaturation;
         }
     } else {
-        saturation -= d;
+        saturation -= step;
         if (targetSaturation > saturation) {
             saturation = targetSaturation;
         }
@@ -675,20 +675,20 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
 
 /* Steps the distance fade and returns the camera distance between lo and hi. */
 float clPlayCamera::FadedDistance(float lo, float hi) {
-    float v;
+    float ease;
     if (fadeMode == CAMFADE_NONE) {
         hi = lo;
     } else {
         Float_StepDown(&fade, fadeStep, 0.0f);
         if (fadeMode == CAMFADE_TO_NEAR) {
-            v = 1.0f - sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));
+            ease = 1.0f - sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));
             if (fade <= 0.0f) {
                 fadeMode = CAMFADE_NONE;
             }
         } else {
-            v = sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));
+            ease = sinf(PlayCam_Radians(PlayCam_FadeAngle(fade)));
         }
-        hi = BlendTo(lo, hi, v);
+        hi = BlendTo(lo, hi, ease);
     }
     return hi;
 }
@@ -746,8 +746,8 @@ void clPlayCamera::SetHeightOffset(float value)
 /* Matrix blend toward a target, 0x8006181C..0x80061918. */
 inline void clPlayCamera::LerpRow(const float *target, float t, float scale, int row) {
     for (int j = 0; j < 3; j++) {
-        int k = row + j;
-        view.m->v[k] += scale * (target[k] - view.m->v[k]) * t;
+        int cell = row + j;
+        view.m->v[cell] += scale * (target[cell] - view.m->v[cell]) * t;
     }
 }
 

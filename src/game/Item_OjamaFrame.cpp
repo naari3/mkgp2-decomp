@@ -175,8 +175,8 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->HitOffKeepTarget(&sub->target);
         self->DispatchHit(0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
-            ItemObject *o = ItemObject_AllocFromPool(Item_OjamaScreen_Update);
-            Item_OjamaScreen_BindKarts(o, sub->driver, sub->target);
+            ItemObject *screen = ItemObject_AllocFromPool(Item_OjamaScreen_Update);
+            Item_OjamaScreen_BindKarts(screen, sub->driver, sub->target);
         }
         if (sub->target->effectsEnabled == 0) {
             self->React(ITEM_REACT_HIT_KART);
@@ -239,7 +239,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
  * ITEMFX_OJAMA_FRAME ends or the kart is struck by another item. */
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
-    Vec v;
+    Vec around;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -274,12 +274,12 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     Angle_TurnBy(sub->angle, 5.0f);
-    v.x = 10.0f * cosf(sub->angle);
+    around.x = 10.0f * cosf(sub->angle);
     float t = sinf(2.0f * sub->angle);
-    v.y = 5.0f * t + 5.0f;
-    v.z = 10.0f * sinf(sub->angle);
+    around.y = 5.0f * t + 5.0f;
+    around.z = 10.0f * sinf(sub->angle);
     sub->target->GetRootMatrix44(m);
-    Mtx44_TransformVec3(&self->position, m, v);
+    Mtx44_TransformVec3(&self->position, m, around);
     self->EaseScale(2.0f);
 }
 

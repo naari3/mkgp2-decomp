@@ -316,8 +316,8 @@ inline void ScalarCurve4::Eval(float x, float *out) {
     }
     for (int j = 0; j < 3; j++) {
         if (t[j] <= x && x <= t[j + 1]) {
-            float k = (x - t[j]) * (1.0f / (t[j + 1] - t[j]));
-            *out = k * (v[j + 1] - v[j]) + v[j];
+            float blend = (x - t[j]) * (1.0f / (t[j + 1] - t[j]));
+            *out = blend * (v[j + 1] - v[j]) + v[j];
         }
     }
 }
@@ -513,10 +513,10 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         } else {
             for (int i = 0; i < 4; i++) {
                 if (curveB.t[i] <= x && x <= curveB.t[i + 1]) {
-                    float k = (x - curveB.t[i]) * (1.0f / (curveB.t[i + 1] - curveB.t[i]));
-                    scaleB.x = k * (curveB.x[i + 1] - curveB.x[i]) + curveB.x[i];
-                    scaleB.y = k * (curveB.y[i + 1] - curveB.y[i]) + curveB.y[i];
-                    scaleB.z = k * (curveB.z[i + 1] - curveB.z[i]) + curveB.z[i];
+                    float blend = (x - curveB.t[i]) * (1.0f / (curveB.t[i + 1] - curveB.t[i]));
+                    scaleB.x = blend * (curveB.x[i + 1] - curveB.x[i]) + curveB.x[i];
+                    scaleB.y = blend * (curveB.y[i + 1] - curveB.y[i]) + curveB.y[i];
+                    scaleB.z = blend * (curveB.z[i + 1] - curveB.z[i]) + curveB.z[i];
                 }
             }
         }
@@ -615,17 +615,17 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
         break;
     }
     for (int i = 0; i < 4; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-        if (e) {
-            Vec3_Copy(&e->pos, &pos);
-            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            e->Scatter(-180.0f, 180.0f);
-            e->work.smoke.grows = 1;
-            e->work.smoke.size = SMOKE_NORMAL;
-            e->work.smoke.kind = SMOKE_WHITE;
-            e->work.driver = sub->target;
-            Vec3_Copy(&e->work.offset, &vel);
-            e->work.smoke.shade = SMOKE_FULL;
+        DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        if (smoke) {
+            Vec3_Copy(&smoke->pos, &pos);
+            Vec3_Set(&smoke->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
+            smoke->Scatter(-180.0f, 180.0f);
+            smoke->work.smoke.grows = 1;
+            smoke->work.smoke.size = SMOKE_NORMAL;
+            smoke->work.smoke.kind = SMOKE_WHITE;
+            smoke->work.driver = sub->target;
+            Vec3_Copy(&smoke->work.offset, &vel);
+            smoke->work.smoke.shade = SMOKE_FULL;
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);

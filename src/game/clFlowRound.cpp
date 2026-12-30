@@ -640,14 +640,14 @@ int clFlowRound::CheckDecide() {
             MenuInput_Disable();
             SetRumbleMode(0, RUMBLE_FLASH, 1);
             {
-                int r = this->round;
+                int picked = this->round;
                 int base = 0;
                 CupCourseEntry *p;
 
                 if (mode == ROUNDS_URA) {
                     base = 4;
                 }
-                round = r + base;
+                round = picked + base;
                 p = CupCourse_GetRoundEntry(round);
                 g_roundIndex = round;
                 SetCourseParams(g_cupId, p->longRound, p->variant, p->reverse);

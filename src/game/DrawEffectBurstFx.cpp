@@ -24,25 +24,25 @@ void Effect_WaterTip_Update(DrawEffect *self);
 /* One-shot: a ring of eight water drops flung up and out (WaterTip), one
  * every 45 degrees with a little jitter, plus a water ring; then gone. */
 void Effect_WaterSplash_Update(DrawEffect *self) {
-    DrawEffect *e;
+    DrawEffect *drop;
     float base = 0.0f;
 
     for (int i = 0; i < 8; i++) {
-        e = DrawEffect_SpawnDirect(Effect_WaterTip_Update);
-        if (e != 0) {
+        drop = DrawEffect_SpawnDirect(Effect_WaterTip_Update);
+        if (drop != 0) {
             float yaw = DEG_TO_RAD(Rand_RangeFloat(-20.0f, 20.0f)) + base;
-            Vec3_Set(&e->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
-            Vec2_RotateY(&e->pos, &e->pos, yaw);
-            Vec3_Add_DestFirst(&e->pos, &self->pos, &e->pos);
-            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.5f, 1.5f));
-            Vec2_RotateX(&e->vel, &e->vel, Rand_Angle(-60.0f, -30.0f));
-            Vec2_RotateY(&e->vel, &e->vel, yaw);
+            Vec3_Set(&drop->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
+            Vec2_RotateY(&drop->pos, &drop->pos, yaw);
+            Vec3_Add_DestFirst(&drop->pos, &self->pos, &drop->pos);
+            Vec3_Set(&drop->vel, 0.0f, 0.0f, Rand_RangeFloat(0.5f, 1.5f));
+            Vec2_RotateX(&drop->vel, &drop->vel, Rand_Angle(-60.0f, -30.0f));
+            Vec2_RotateY(&drop->vel, &drop->vel, yaw);
         }
         base += DEG_TO_RAD(45.0f);
     }
-    e = DrawEffect_SpawnDirect(Effect_WaterRing_Update);
-    if (e != 0) {
-        Vec3_Copy(&e->pos, &self->pos);
+    drop = DrawEffect_SpawnDirect(Effect_WaterRing_Update);
+    if (drop != 0) {
+        Vec3_Copy(&drop->pos, &self->pos);
     }
     self->Free();
 }
@@ -125,10 +125,10 @@ void Effect_YellowAura_Update(DrawEffect *self) {
 
     for (i = 0; i < 2; i++) {
         if (links->children[i] != 0) {
-            Vec d;
-            Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
-            Vec3_SetLength(&d, &d, dist[i]);
-            Vec3_Add_DestFirst(&links->children[i]->pos, &self->pos, &d);
+            Vec outward;
+            Vec3_Subtract_DestFirst(&outward, &self->pos, &g_drawEffectCamera.eye);
+            Vec3_SetLength(&outward, &outward, dist[i]);
+            Vec3_Add_DestFirst(&links->children[i]->pos, &self->pos, &outward);
             links->children[i]->slot.SetPositionFromVec(links->children[i]->pos);
         }
     }
@@ -143,14 +143,14 @@ void Effect_FogSpawner_Update(DrawEffect *self) {
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_Fog_Update);
-            if (e != 0) {
-                e->pos.x = Rand_RangeFloat(-20.0f, 20.0f);
-                e->pos.y = Rand_RangeFloat(2.0f, 5.0f);
-                e->pos.z = Rand_RangeFloat(-2.0f, 2.0f);
-                Vec3_Scale(8.0f, &e->pos, &e->pos);
-                Vec2_RotateY(&e->pos, &e->pos, self->rot.y);
-                Vec3_Add_DestFirst(&e->pos, &self->pos, &e->pos);
+            DrawEffect *fog = DrawEffect_SpawnDirect(Effect_Fog_Update);
+            if (fog != 0) {
+                fog->pos.x = Rand_RangeFloat(-20.0f, 20.0f);
+                fog->pos.y = Rand_RangeFloat(2.0f, 5.0f);
+                fog->pos.z = Rand_RangeFloat(-2.0f, 2.0f);
+                Vec3_Scale(8.0f, &fog->pos, &fog->pos);
+                Vec2_RotateY(&fog->pos, &fog->pos, self->rot.y);
+                Vec3_Add_DestFirst(&fog->pos, &self->pos, &fog->pos);
             }
             self->work.timers[0] = 5;
         }
@@ -191,8 +191,8 @@ void Effect_Fog_Update(DrawEffect *self) {
 
     self->scale = 8.0f * (2.0f * (self->work.scaled.base * self->work.scaled.grow));
     self->slot.SetPositionFromVec(self->pos);
-    float w = 3.0f * self->scale;
-    self->slot.SetScaleVec3(w, self->scale, w);
+    float width = 3.0f * self->scale;
+    self->slot.SetScaleVec3(width, self->scale, width);
     self->TickTimers();
 }
 
@@ -278,10 +278,10 @@ void Effect_SmokeSpawner_Update(DrawEffect *self) {
         break;
     }
     if (self->work.timers[0] == 0) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_Smoke_Update);
-        if (e != 0) {
-            Vec3_Copy(&e->pos, &self->pos);
-            e->variant = self->variant;
+        DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_Smoke_Update);
+        if (smoke != 0) {
+            Vec3_Copy(&smoke->pos, &self->pos);
+            smoke->variant = self->variant;
         }
         if (self->variant == COURSESMOKE_SMALL) {
             self->work.timers[0] = (unsigned char)Rand_RangeInt(30, 50);

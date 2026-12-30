@@ -76,17 +76,17 @@ int clCGameDemoDK::Update() {
     DemoScene_PlaceOnJoint(joint, matrix, 1.45f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
-    Vec d;
-    PSVECSubtract(&cur, &prev, &d);
-    float dist = PSVECMag(&d);
+    Vec heading;
+    PSVECSubtract(&cur, &prev, &heading);
+    float dist = PSVECMag(&heading);
     if (dist != 0.0f && time > 0.0f) {
         Vec fwd;
         Mtx_GetAxisZ(&fwd, matrix);
-        PSVECNormalize(&d, &d);
+        PSVECNormalize(&heading, &heading);
         PSVECNormalize(&fwd, &fwd);
-        Vec c;
-        PSVECCrossProduct(&d, &fwd, &c);
-        angle = 4.0f * asinf(c.x + c.y + c.z);
+        Vec turn;
+        PSVECCrossProduct(&heading, &fwd, &turn);
+        angle = 4.0f * asinf(turn.x + turn.y + turn.z);
     }
     DemoScene_DriveKart(driver, visual, angle, dist);
     Vec t;

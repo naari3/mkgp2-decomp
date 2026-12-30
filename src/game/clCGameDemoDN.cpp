@@ -97,17 +97,17 @@ int clCGameDemoDN::Update() {
     DemoScene_PlaceOnJoint(joint, matrix, 1.0f);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
-    Vec d;
-    PSVECSubtract(&cur, &prev, &d);
-    float dist = PSVECMag(&d);
+    Vec heading;
+    PSVECSubtract(&cur, &prev, &heading);
+    float dist = PSVECMag(&heading);
     if (dist != 0.0f && time > 0.0f) {
         Vec fwd;
         Mtx_GetAxisZ(&fwd, matrix);
-        PSVECNormalize(&d, &d);
+        PSVECNormalize(&heading, &heading);
         PSVECNormalize(&fwd, &fwd);
-        Vec c;
-        PSVECCrossProduct(&d, &fwd, &c);
-        asin(c.x + c.y + c.z);
+        Vec turn;
+        PSVECCrossProduct(&heading, &fwd, &turn);
+        asin(turn.x + turn.y + turn.z);
     }
     float speed = 4.0f * 3.1415f / 180.0f * dist;
     driver->ItemStateMachine_Timed(0, 0.0f, speed);

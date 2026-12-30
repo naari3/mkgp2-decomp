@@ -351,37 +351,37 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
  * one sets off a bomb explosion (owned by its thrower; copyTimer passes its
  * alias kind on). */
 static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer) {
-    ItemObject *o;
-    Vec v;
-    Vec s;
+    ItemObject *blast;
+    Vec scatter;
+    Vec carried;
 
     switch (self->kind) {
     case ITEM_MIDORI_KOURA:
     case ITEM_GOLD_KOURA:
         for (int i = 0; i < 15; i++) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_ShellShard_Update);
-            if (e != 0) {
-                e->variant = self->kind;
-                Vec3_Copy(&e->pos, &self->position);
-                Vec3_Set(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
-                Vec2_RotateX(&v, &v, Rand_Angle(-90.0f, -30.0f));
-                Vec2_RotateY(&v, &v, Rand_Angle(-180.0f, 180.0f));
-                Vec3_Scale(0.2f, &s, &self->velocity);
-                Vec3_Lerp(&e->vel, v, s, 0.5f);
-                e->scale = 0.4f * self->scale;
-                e->work.driver = w->target;
+            DrawEffect *shard = DrawEffect_SpawnDirect(Effect_ShellShard_Update);
+            if (shard != 0) {
+                shard->variant = self->kind;
+                Vec3_Copy(&shard->pos, &self->position);
+                Vec3_Set(&scatter, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
+                Vec2_RotateX(&scatter, &scatter, Rand_Angle(-90.0f, -30.0f));
+                Vec2_RotateY(&scatter, &scatter, Rand_Angle(-180.0f, 180.0f));
+                Vec3_Scale(0.2f, &carried, &self->velocity);
+                Vec3_Lerp(&shard->vel, scatter, carried, 0.5f);
+                shard->scale = 0.4f * self->scale;
+                shard->work.driver = w->target;
             }
         }
         break;
     case ITEM_BLACK_KOURA:
-        o = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
-        if (o != 0) {
-            o->common.SetAliased(w->aliased);
+        blast = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
+        if (blast != 0) {
+            blast->common.SetAliased(w->aliased);
             if (copyTimer) {
-                o->common.aliasKind = w->aliasKind;
+                blast->common.aliasKind = w->aliasKind;
             }
-            Vec3_Copy(&o->position, &self->position);
-            o->common.SetUserFrom(*w);
+            Vec3_Copy(&blast->position, &self->position);
+            blast->common.SetUserFrom(*w);
         }
         break;
     }

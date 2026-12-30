@@ -168,14 +168,14 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
         sub->launch = 0;
         Item_FreeAndClear(&sub->child);
         for (int i = 0; i < 6; i++) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-            if (e) {
-                Vec3_Copy(&e->pos, &self->position);
-                Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
-                e->Scatter(-180.0f, 180.0f);
-                e->work.smoke.size = SMOKE_SMALL;
-                e->work.driver = sub->driver;
-                Vec3_Set(&e->work.offset, 1.0f, 1.0f, 1.0f);
+            DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+            if (smoke) {
+                Vec3_Copy(&smoke->pos, &self->position);
+                Vec3_Set(&smoke->vel, 0.0f, 0.0f, 1.0f);
+                smoke->Scatter(-180.0f, 180.0f);
+                smoke->work.smoke.size = SMOKE_SMALL;
+                smoke->work.driver = sub->driver;
+                Vec3_Set(&smoke->work.offset, 1.0f, 1.0f, 1.0f);
             }
         }
         self->DetachAndLaunch(5.0f, 0.0f, &sub->anchor);

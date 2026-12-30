@@ -137,12 +137,12 @@ void DrawEffect_TickAndCull() {
 
 /* Takes a free entry of the pool and clears it: its index, or -1. */
 static inline int DrawEffect_AllocSlot() {
-    DrawEffect *e;
+    DrawEffect *effect;
     for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         if (g_drawEffectSlots[i].active == 0) {
-            e = &g_drawEffectSlots[i];
-            memset(e, 0, sizeof(DrawEffect));
-            e->active = 1;
+            effect = &g_drawEffectSlots[i];
+            memset(effect, 0, sizeof(DrawEffect));
+            effect->active = 1;
             return i;
         }
     }
@@ -158,38 +158,38 @@ DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback) {
     if (i < 0) {
         return 0;
     }
-    DrawEffect *e = &g_drawEffectSlots[i];
-    e->callback = callback;
-    return e;
+    DrawEffect *effect = &g_drawEffectSlots[i];
+    effect->callback = callback;
+    return effect;
 }
 
 DrawEffect *DrawEffect_SpawnByType(unsigned char type) {
-    DrawEffect *e = DrawEffect_SpawnDirect(g_drawEffectTypeCallbacks[type]);
-    if (e != 0) {
-        e->type = type;
+    DrawEffect *effect = DrawEffect_SpawnDirect(g_drawEffectTypeCallbacks[type]);
+    if (effect != 0) {
+        effect->type = type;
     }
-    return e;
+    return effect;
 }
 
 DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
-    DrawEffect *e = DrawEffect_SpawnByType(type);
-    if (e != 0) {
-        Vec3_Copy(&e->pos, &pos);
+    DrawEffect *effect = DrawEffect_SpawnByType(type);
+    if (effect != 0) {
+        Vec3_Copy(&effect->pos, &pos);
     }
-    return e;
+    return effect;
 }
 
 /* Spawns an effect of `type` at the matrix's position, facing along its z
  * axis. */
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]) {
     float m[4][4];
-    DrawEffect *e = DrawEffect_SpawnByType(type);
-    if (e != 0) {
+    DrawEffect *effect = DrawEffect_SpawnByType(type);
+    if (effect != 0) {
         Mtx_TransposeToMtx44(m, mtx);
-        Mtx44_GetTranslation_ColMajor(&e->pos, m);
-        Mtx44_GetYawPitchOfPosZ(m, &e->rot.x, &e->rot.y);
+        Mtx44_GetTranslation_ColMajor(&effect->pos, m);
+        Mtx44_GetYawPitchOfPosZ(m, &effect->rot.x, &effect->rot.y);
     }
-    return e;
+    return effect;
 }
 
 void DrawEffect::Free() {

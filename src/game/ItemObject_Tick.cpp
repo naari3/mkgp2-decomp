@@ -539,15 +539,15 @@ void Item_Tick_Food(ItemObject *self) {
         Mtx44_TransformVec3(&v, m, v);
         break;
     }
-    float k = self->scale * g_foodEffectAnchors[self->variant].scale;
+    float size = self->scale * g_foodEffectAnchors[self->variant].scale;
     switch (self->kind) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:
         if (self->sprite.animated) {
-            w->fx->MutekiRings_FollowItem(v, k, self->sprite.alpha);
+            w->fx->MutekiRings_FollowItem(v, size, self->sprite.alpha);
         } else {
-            w->fx->MutekiRings_FollowItem(v, k, 0.0f);
+            w->fx->MutekiRings_FollowItem(v, size, 0.0f);
         }
         break;
     case ITEM_CAKE:
@@ -557,9 +557,9 @@ void Item_Tick_Food(ItemObject *self) {
     case ITEM_OISII_BANANA:
     case ITEM_NIKU:
         if (self->sprite.animated) {
-            w->fx->RefreshStandby_FollowItem(v, k, self->sprite.alpha);
+            w->fx->RefreshStandby_FollowItem(v, size, self->sprite.alpha);
         } else {
-            w->fx->RefreshStandby_FollowItem(v, k, 0.0f);
+            w->fx->RefreshStandby_FollowItem(v, size, 0.0f);
         }
         break;
     }
@@ -640,7 +640,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
     float m[4][4];
     float sm[4][4];
     float tm[4][4];
-    float s[3];
+    float stretch[3];
     Vec v;
     Vec itemCenter;
     Vec f01Center;
@@ -675,7 +675,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
         };
         for (int i = 0; i < 3; i++) {
             PulseKey *k = &keys[i];
-            float *out = &s[i];
+            float *out = &stretch[i];
             if (w->phase <= k->t[0]) {
                 *out = k->v[1];
             } else if (k->t[8] <= w->phase) {
@@ -690,7 +690,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             }
             *out = 0.5f * *out + 0.5f;
         }
-        self->Stretch(m, sm, s);
+        self->Stretch(m, sm, stretch);
         Float_GrowTo(&w->phase, 1.0f, 101.0f);
     }
     self->sprite.TickAnim();
@@ -1193,7 +1193,7 @@ enum FairyStep {
  * rises as it fades out. It leaves an orbit spark every other frame. */
 void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
-    Vec v;
+    Vec place;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -1221,26 +1221,26 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     }
 
     sub->offset.y += 0.15f;
-    float h = Vec3_HorizontalMagnitude(&sub->offset);
-    Vec3_ScaleXZ(&sub->offset, &sub->offset, 1.0f / h);
+    float radius = Vec3_HorizontalMagnitude(&sub->offset);
+    Vec3_ScaleXZ(&sub->offset, &sub->offset, 1.0f / radius);
     if (self->step == FAIRY_SPIRAL_OUT) {
-        h += 0.15f;
+        radius += 0.15f;
     } else {
-        h -= 0.1f;
+        radius -= 0.1f;
     }
-    Vec *p = &sub->offset;
-    Vec3_ScaleXZ(p, p, h);
+    Vec *offset = &sub->offset;
+    Vec3_ScaleXZ(offset, offset, radius);
     Vec2_RotateY(&sub->offset, &sub->offset, DEG_TO_RAD(10.0f));
     sub->angle += DEG_TO_RAD(10.0f);
     if (sub->driver != 0) {
-        Vec3_Copy(&v, &sub->offset);
+        Vec3_Copy(&place, &sub->offset);
         if (self->step != FAIRY_FADE_OUT) {
-            v.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->angle)) / DEG_TO_RAD(180.0f));
+            place.y += -10.0f * (Math_FAbs(Angle_Wrap(sub->angle)) / DEG_TO_RAD(180.0f));
         } else {
-            v.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->angle)) / DEG_TO_RAD(180.0f));
+            place.y += 5.0f * (Math_FAbs(Angle_Wrap(sub->angle)) / DEG_TO_RAD(180.0f));
         }
         sub->driver->GetRootMatrix44(root);
-        Mtx44_TransformVec3(&self->position, root, v);
+        Mtx44_TransformVec3(&self->position, root, place);
     }
     if (sub->driver != 0) {
         sub->driver->GetRootMatrix44(root);
@@ -1249,10 +1249,10 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
             Angle_Wrap(sub->angle + Mtx44_GetYawOfPosZ(root) + DEG_TO_RAD(90.0f)), DEG_TO_RAD(90.0f));
     }
     if (sub->timers[0] == 0) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
-        if (e != 0) {
-            Vec3_Copy(&e->pos, &self->position);
-            e->work.driver = sub->driver;
+        DrawEffect *spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        if (spark != 0) {
+            Vec3_Copy(&spark->pos, &self->position);
+            spark->work.driver = sub->driver;
         }
         sub->timers[0] = 2;
     }
@@ -1270,7 +1270,7 @@ enum MonsterShieldStep {
  * retires itself after a full turn. The offset radius and height blend toward
  * kart-scaled targets as it turns. */
 void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
-    float u;
+    float rest;
 
     switch (self->step) {
     default:
@@ -1315,10 +1315,10 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     float radius = 5.0f * w->driver->GetItemSizeFactor();
     float len = Vec3_HorizontalMagnitude(&w->offset);
     Vec3_ScaleXZ(&w->offset, &w->offset, 1.0f / len);
-    u = 1.0f - t;
-    Vec3_ScaleXZ(&w->offset, &w->offset, radius * t + len * u);
+    rest = 1.0f - t;
+    Vec3_ScaleXZ(&w->offset, &w->offset, radius * t + len * rest);
     radius = 3.0f * w->driver->GetItemSizeFactor();
-    w->offset.y = radius * t + w->offset.y * u;
+    w->offset.y = radius * t + w->offset.y * rest;
     if (w->driver != 0) {
         float m[4][4];
         w->driver->GetRootMatrix44(m);
@@ -1477,10 +1477,10 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         for (int i = 0; i < 4; i++) {
             if (c->t[i] <= t && t <= c->t[i + 1]) {
                 const ScaleCurve *key = c;
-                float f = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
-                sp->x *= f * (key->x[i + 1] - key->x[i]) + key->x[i];
-                sp->y *= f * (key->y[i + 1] - key->y[i]) + key->y[i];
-                sp->z *= f * (key->z[i + 1] - key->z[i]) + key->z[i];
+                float blend = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
+                sp->x *= blend * (key->x[i + 1] - key->x[i]) + key->x[i];
+                sp->y *= blend * (key->y[i + 1] - key->y[i]) + key->y[i];
+                sp->z *= blend * (key->z[i + 1] - key->z[i]) + key->z[i];
             }
         }
         self->sprite.SetScaleXYZ(sp->x, sp->y, sp->z);

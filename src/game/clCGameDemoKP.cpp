@@ -141,11 +141,11 @@ int clCGameDemoKP::Update() {
             HSD_JObjSetFlagsAll(effectJoints[0], JOBJ_HIDDEN);
         } else {
             HSD_JObjClearFlagsAll(effectJoints[0], JOBJ_HIDDEN);
-            float k = Saturate<float>((time - 85.0f) / 15.0f, 0.0f, 1.0f);
-            HSD_JObjSetScaleX(effectJoints[0], 1.2f * k + 1.0f);
-            HSD_JObjSetScaleY(effectJoints[0], 0.5f * k + 1.0f);
-            HSD_JObjSetScaleZ(effectJoints[0], 1.2f * k + 1.0f);
-            JObjTree_SetAdjustColorAlpha(effectJoints[0], 255 - (int)(255.0f * k));
+            float open = Saturate<float>((time - 85.0f) / 15.0f, 0.0f, 1.0f);
+            HSD_JObjSetScaleX(effectJoints[0], 1.2f * open + 1.0f);
+            HSD_JObjSetScaleY(effectJoints[0], 0.5f * open + 1.0f);
+            HSD_JObjSetScaleZ(effectJoints[0], 1.2f * open + 1.0f);
+            JObjTree_SetAdjustColorAlpha(effectJoints[0], 255 - (int)(255.0f * open));
         }
     }
     if (effectJoints[1]) {
@@ -153,11 +153,11 @@ int clCGameDemoKP::Update() {
             HSD_JObjSetFlagsAll(effectJoints[1], JOBJ_HIDDEN);
         } else {
             HSD_JObjClearFlagsAll(effectJoints[1], JOBJ_HIDDEN);
-            float k = Saturate<float>((time - 90.0f) / 15.0f, 0.0f, 1.0f);
-            HSD_JObjSetScaleX(effectJoints[1], 1.2f * k + 1.0f);
-            HSD_JObjSetScaleY(effectJoints[1], 0.5f * k + 1.0f);
-            HSD_JObjSetScaleZ(effectJoints[1], 1.2f * k + 1.0f);
-            JObjTree_SetAdjustColorAlpha(effectJoints[1], 255 - (int)(255.0f * k));
+            float open = Saturate<float>((time - 90.0f) / 15.0f, 0.0f, 1.0f);
+            HSD_JObjSetScaleX(effectJoints[1], 1.2f * open + 1.0f);
+            HSD_JObjSetScaleY(effectJoints[1], 0.5f * open + 1.0f);
+            HSD_JObjSetScaleZ(effectJoints[1], 1.2f * open + 1.0f);
+            JObjTree_SetAdjustColorAlpha(effectJoints[1], 255 - (int)(255.0f * open));
         }
     }
     if (effectJoints[2] && joint) {
@@ -171,9 +171,9 @@ int clCGameDemoKP::Update() {
             pos.z += -28.0f;
             HSD_JObjSetTranslate(effectJoints[2], &pos);
             if (time >= 70.0f) {
-                float k = Saturate<float>((time - 70.0f) / 10.0f, 0.0f, 1.0f);
-                HSD_JObjSetScaleX(effectJoints[2], 0.8f * k + 1.0f);
-                HSD_JObjSetScaleY(effectJoints[2], 1.0f - 0.9f * k);
+                float open = Saturate<float>((time - 70.0f) / 10.0f, 0.0f, 1.0f);
+                HSD_JObjSetScaleX(effectJoints[2], 0.8f * open + 1.0f);
+                HSD_JObjSetScaleY(effectJoints[2], 1.0f - 0.9f * open);
             }
             JObjTree_TranslateTObjs(effectJoints[2], g_demoKPEffectTexU, g_demoKPEffectTexV);
         }
@@ -205,17 +205,17 @@ int clCGameDemoKP::Update() {
     PSMTXConcat(HSD_JObjGetMtxPtr(anchor), matrix, matrix);
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
-    Vec d;
-    PSVECSubtract(&cur, &prev, &d);
-    float dist = PSVECMag(&d);
+    Vec heading;
+    PSVECSubtract(&cur, &prev, &heading);
+    float dist = PSVECMag(&heading);
     if (dist != 0.0f && time > 0.0f) {
         Vec fwd;
         Mtx_GetAxisZ(&fwd, matrix);
-        PSVECNormalize(&d, &d);
+        PSVECNormalize(&heading, &heading);
         PSVECNormalize(&fwd, &fwd);
-        Vec c;
-        PSVECCrossProduct(&d, &fwd, &c);
-        angle = 4.0f * asinf(c.x + c.y + c.z);
+        Vec turn;
+        PSVECCrossProduct(&heading, &fwd, &turn);
+        angle = 4.0f * asinf(turn.x + turn.y + turn.z);
     }
     DemoScene_DriveKart(driver, visual, angle, dist);
     Vec eye;

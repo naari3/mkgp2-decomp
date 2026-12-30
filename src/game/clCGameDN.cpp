@@ -389,7 +389,7 @@ void JumpGauge::Update(clCarObject *car) {
         }
         if (++count >= div) {
             count = 0;
-            float h = car->GetVisual()->GetSpinAngle();
+            float before = car->GetVisual()->GetSpinAngle();
             memcpy(&mtx, car->GetTransformMatrix(), sizeof(mtx));
             car->physicsOn = 1;
             car->FrameUpdate(0);
@@ -412,7 +412,7 @@ void JumpGauge::Update(clCarObject *car) {
             delta.m[3][0] = step * (x - pos.x);
             delta.m[3][1] = step * (y - pos.y);
             delta.m[3][2] = step * (z - pos.z);
-            spin = step * (car->GetVisual()->GetSpinAngle() - h);
+            spin = step * (car->GetVisual()->GetSpinAngle() - before);
             car->GetDriver()->AddSway(lift);
             if (car->GetDriver()->ponytail != 0) {
                 car->GetDriver()->ponytail->SetAnimSpeed(step);
@@ -520,9 +520,9 @@ inline void JDCamera::UpdateJumpCamera() {
         cobj->GetInterest(&eye);
         cobj->GetEyePosition(&at);
         PSVECSubtract(&eye, &at, &d);
-        float r = 1.4f * sqrtf(Square(d.x) + Square(d.z));
-        pos.x = r * LUTTrig_SinRad(DEG_TO_RAD(90.0f)) + eye.x;
-        pos.z = r * LUTTrig_CosRad(DEG_TO_RAD(90.0f)) + eye.z;
+        float distance = 1.4f * sqrtf(Square(d.x) + Square(d.z));
+        pos.x = distance * LUTTrig_SinRad(DEG_TO_RAD(90.0f)) + eye.x;
+        pos.z = distance * LUTTrig_CosRad(DEG_TO_RAD(90.0f)) + eye.z;
         pos.y = eye.y;
         cobj->SetEyePosition(&pos);
         break;
@@ -536,10 +536,10 @@ inline void JDCamera::UpdateJumpCamera() {
     case JDCAM_LANDED:
         if (t < 90.0f) {
             save = this->pos;
-            float s = Wave();
-            this->pos.x += vel.x * s;
-            this->pos.y += vel.y * s;
-            this->pos.z += vel.z * s;
+            float wave = Wave();
+            this->pos.x += vel.x * wave;
+            this->pos.y += vel.y * wave;
+            this->pos.z += vel.z * wave;
             t += 3.0f;
             if (Terrain_RaycastWall(&save, &this->pos, &hit, &normal) == 1) {
                 this->pos = save;
@@ -743,12 +743,12 @@ static float WrapAngle(float a) {
 /* Whether the kart is on the far side of the goal line (along its normal). */
 inline unsigned char GoalLine::IsInFront(float (*mtx)[4]) {
     Vec pos = {0.0f, 0.0f, 0.0f};
-    Vec d;
+    Vec offset;
 
     pos.x = mtx[0][3];
     pos.z = mtx[2][3];
-    PSVECSubtract(&pos, pts, &d);
-    return PSVECDotProduct(&d, &normal) > 0.0f ? 1 : 0;
+    PSVECSubtract(&pos, pts, &offset);
+    return PSVECDotProduct(&offset, &normal) > 0.0f ? 1 : 0;
 }
 
 /* Whether the kart is past the line. */

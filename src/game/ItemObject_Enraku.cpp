@@ -50,7 +50,7 @@ inline void EnrakuWork::KillSmoke() {
 void Item_Tick_Enraku(ItemObject *self) {
     EnrakuWork *w = (EnrakuWork *)(self->work);
     Vec jp;
-    Vec d;
+    Vec drift;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -98,12 +98,12 @@ void Item_Tick_Enraku(ItemObject *self) {
     self->sprite.TickAnim();
     if (w->eff != 0) {
         JointByName_GetWorldPosition(&jp, &self->sprite, "enmaku_effect_joint");
-        Vec3_Subtract_DestFirst(&d, &jp, &self->position);
-        Vec3_Scale(1.0f / Vec3_Magnitude(&d), &d, &d);
+        Vec3_Subtract_DestFirst(&drift, &jp, &self->position);
+        Vec3_Scale(1.0f / Vec3_Magnitude(&drift), &drift, &drift);
         if (self->sprite.animated) {
-            w->eff->SmokeCloud_DriveSubslots(jp, d, self->sprite.alpha);
+            w->eff->SmokeCloud_DriveSubslots(jp, drift, self->sprite.alpha);
         } else {
-            w->eff->SmokeCloud_DriveSubslots(jp, d, 0.0f);
+            w->eff->SmokeCloud_DriveSubslots(jp, drift, 0.0f);
         }
     }
     Timers_Tick(w->timers);

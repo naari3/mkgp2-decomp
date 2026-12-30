@@ -402,9 +402,9 @@ static inline void SlideHome(ItemObject *self, StickyItemWork *w, Vec &home) {
     } else {
         Vec3_Set(&w->offset, 0.0f, w->offset.y, mag);
     }
-    float y0 = Vec3_ToYaw(&w->offset);
+    float startYaw = Vec3_ToYaw(&w->offset);
     t = w->t;
-    Vec2_RotateY(&w->offset, &w->offset, -y0 + LerpF(y0, Vec3_ToYaw(&home), t));
+    Vec2_RotateY(&w->offset, &w->offset, -startYaw + LerpF(startYaw, Vec3_ToYaw(&home), t));
     w->t += w->rate;
     if (1.0f < w->t) {
         Vec3_Copy(&w->offset, &home);
@@ -425,7 +425,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Vec rot;
     Vec fw;
     unsigned long long flags;
-    float y0;
+    float startYaw;
 
     w->target->GetRootMatrix44(m, &root);
     int boost = 0;
@@ -457,8 +457,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             w->angle = 0.0f;
             w->amplitude = DEG_TO_RAD(45.0f);
             w->t = 0.0f;
-            y0 = Vec3_ToYaw(&w->offset);
-            w->rate = (1.0f / Math_FAbs(Vec3_ToYaw(&home) - y0)) / DEG_TO_RAD(10.0f);
+            startYaw = Vec3_ToYaw(&w->offset);
+            w->rate = (1.0f / Math_FAbs(Vec3_ToYaw(&home) - startYaw)) / DEG_TO_RAD(10.0f);
             if (0.03f < w->rate) {
                 w->rate = 0.03f;
             }

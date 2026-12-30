@@ -82,15 +82,15 @@ void Item_Tick_RarryX(ItemObject *self) {
                 self->subStep++;
             case ITEM_STEP_RUN:
                 if (w->timers[0] == 0) {
-                    ItemObject *o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
-                    if (o) {
-                        o->common.SetAliasFrom(*w);
+                    ItemObject *smoke = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
+                    if (smoke) {
+                        smoke->common.SetAliasFrom(*w);
                         w->driver->GetJointTranslation(KARTJOINT_MUFFLER_L, &j10);
                         w->driver->GetJointTranslation(KARTJOINT_MUFFLER_R, &j11);
-                        Vec3_Lerp(&o->position, j10, j11, 0.5f);
-                        o->position.y += 4.0f;
-                        o->rotation.y = Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx());
-                        o->common.SetUserFrom(*w);
+                        Vec3_Lerp(&smoke->position, j10, j11, 0.5f);
+                        smoke->position.y += 4.0f;
+                        smoke->rotation.y = Mtx_GetYawOfPosZ(w->driver->GetKartRootMtx());
+                        smoke->common.SetUserFrom(*w);
                     }
                     w->screens++;
                     if (w->screens >= 3) {

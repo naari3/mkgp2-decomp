@@ -271,8 +271,8 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
     Vec n;
     int hit;
     int landed;
-    float p;
-    float p2;
+    float pitch;
+    float roll;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -348,10 +348,10 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             Item_PakkunFlower_ReturnAndAcquireTarget(self, w);
             break;
         }
-        p = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, p, DEG_TO_RAD(3.0f));
-        p2 = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-        self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, p2, DEG_TO_RAD(3.0f));
+        pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, pitch, DEG_TO_RAD(3.0f));
+        roll = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+        self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, roll, DEG_TO_RAD(3.0f));
         self->EaseScale(4.5f);
         switch (hit = self->CheckCollision()) {
         case ITEMCOLL_NONE:

@@ -349,33 +349,33 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
                        { 1.0f, 1.0f, 0.0f },
                        { 0.4f, 0.4f, 0.8f } };
     int i;
-    unsigned char k;
+    unsigned char part;
 
     for (i = 0; i < 6; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-        if (e != 0) {
-            e->ThrowFrom(&self->position, 0.6f, -180.0f, 180.0f);
-            e->work.smoke.grows = 1;
-            e->work.smoke.size = SMOKE_NORMAL;
-            e->work.driver = w->target;
+        DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        if (smoke != 0) {
+            smoke->ThrowFrom(&self->position, 0.6f, -180.0f, 180.0f);
+            smoke->work.smoke.grows = 1;
+            smoke->work.smoke.size = SMOKE_NORMAL;
+            smoke->work.driver = w->target;
             switch (self->kind) {
             case ITEM_ONBORO_HANDLE:
-                k = idx[0][i];
+                part = idx[0][i];
                 break;
             case ITEM_DEKATIBI_TIYA:
-                k = idx[1][i];
+                part = idx[1][i];
                 break;
             case ITEM_KAKUKAKU_TIYA:
-                k = idx[2][i];
+                part = idx[2][i];
                 break;
             }
-            if (k == 0) {
-                e->work.smoke.kind = SMOKE_CURSE;
+            if (part == 0) {
+                smoke->work.smoke.kind = SMOKE_CURSE;
             } else {
-                e->work.smoke.kind = SMOKE_WHITE;
+                smoke->work.smoke.kind = SMOKE_WHITE;
             }
-            Vec3_Copy(&e->work.offset, &pos[k]);
-            e->work.smoke.shade = SMOKE_FULL;
+            Vec3_Copy(&smoke->work.offset, &pos[part]);
+            smoke->work.smoke.shade = SMOKE_FULL;
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
@@ -389,7 +389,7 @@ static void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *w) {
 
 /* After a kart hit: bounces off that kart, hits it and fades. */
 static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
-    Vec p;
+    Vec kartPos;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -417,8 +417,8 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
         }
         break;
     }
-    w->target->GetRootPosition(&p);
-    Vec3_Add_DestFirst(&self->position, &p, &w->offset);
+    w->target->GetRootPosition(&kartPos);
+    Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     self->EaseScale(2.0f);
 }
 

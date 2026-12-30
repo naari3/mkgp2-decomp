@@ -16166,7 +16166,14 @@ runs written out more than once. What decided whether a helper fits:
   reference (`KartDriver *&driver`, `const float &scale`), often matches where
   all-by-value and all-by-reference both differ.
 
-### Splitting a long update function (12-30)
+### Naming locals (12-30)
+
+`tools/helpers/rename_local.py` reads lines `FILE LINE OLD NEW` and renames a
+local or parameter inside its own scope only, leaving members, strings and
+comments alone. It refuses a name that is already used there. Local names never
+change the code, so a run needs only one build to check for typing errors.
+
+## Splitting a long update function (12-30)
 
 `python3 -I tools/helpers/extract_blocks.py find FILE FUNCTION 7` tries every
 block and case body of a function as an inline helper (as a member when the

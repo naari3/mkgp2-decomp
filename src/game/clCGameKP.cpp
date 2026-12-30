@@ -448,17 +448,17 @@ inline void BlackShell::Arm(const float *target) {
 /* Whether a live flame is within 20 of pos across the ground. The height
  * test reads d.y after it was zeroed, so it compares pos.y itself with 5. */
 inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
-    Vec d;
+    Vec offset;
     for (int i = 0; i < 64; i++) {
         if (flames[i].life < 0.0f) {
             continue;
         }
-        PSVECSubtract(&pos, &flames[i].pos, &d);
-        d.y = 0.0f;
-        if (!(PSVECSquareMag(&d) < 400.0f)) {
+        PSVECSubtract(&pos, &flames[i].pos, &offset);
+        offset.y = 0.0f;
+        if (!(PSVECSquareMag(&offset) < 400.0f)) {
             continue;
         }
-        float dy = pos.y - d.y;
+        float dy = pos.y - offset.y;
         if (dy < 0.0f) {
             dy = -dy;
         }
@@ -876,7 +876,7 @@ inline void BlackShell::Update() {
 inline void KoopaFireball::Update() {
     float(*mtx)[4];
     float m[3][4];
-    Vec d;
+    Vec facing;
 
     if (jobj == 0) {
         return;
@@ -906,9 +906,9 @@ inline void KoopaFireball::Update() {
                         Mtx_GetAxisZ(&dir, mtx);
                         PSVECNormalize(&dir, &dir);
                     } else {
-                        Mtx_GetAxisZ(&d, mtx);
-                        PSVECNormalize(&d, &d);
-                        float dot = PSVECDotProduct(&d, &dir);
+                        Mtx_GetAxisZ(&facing, mtx);
+                        PSVECNormalize(&facing, &facing);
+                        float dot = PSVECDotProduct(&facing, &dir);
                         if (dot < 0.0f) {
                             dot = -dot;
                         }
@@ -917,7 +917,7 @@ inline void KoopaFireball::Update() {
                         } else {
                             cooldown = 0;
                         }
-                        dir = d;
+                        dir = facing;
                     }
                 }
                 break;
@@ -1023,7 +1023,7 @@ inline void BossKoopa::ChangeState() {
  * forward again. The fireball is live, with SE_KOOPA_FLAME, from frame 60
  * to 150 of an attack. KOOPA_STOPPED freezes him. */
 inline void BossKoopa::UpdateAnim() {
-    float r;
+    float roll;
 
     ChangeState();
     if (state == BossKoopa::KOOPA_STOPPED) {
@@ -1043,10 +1043,10 @@ inline void BossKoopa::UpdateAnim() {
                 wait--;
             } else {
                 reqState = BossKoopa::KOOPA_FLAME;
-                r = NextRand48(attackRndIdx);
-                if (r < 0.5f) {
+                roll = NextRand48(attackRndIdx);
+                if (roll < 0.5f) {
                     attack = KOOPA_ATTACK_NORMAL;
-                } else if (r < 0.75f) {
+                } else if (roll < 0.75f) {
                     attack = KOOPA_ATTACK_QUICK;
                 } else {
                     attack = KOOPA_ATTACK_SLOW;
@@ -1098,7 +1098,7 @@ static inline void AnimateScenery(HSD_JObj *&lavaA, HSD_JObj *&lavaB, HSD_JObj *
  * animations at the frame, the lava scrolling and the sky turning as in
  * the race, and the flash from frame 192 to 230. */
 inline void DefeatDemo::Update() {
-    float s;
+    float size;
 
     if (first == 1) {
         first = 0;
@@ -1124,9 +1124,9 @@ inline void DefeatDemo::Update() {
         HSD_JObjSetFlagsAll(flash, JOBJ_HIDDEN);
     } else {
         HSD_JObjClearFlagsAll(flash, JOBJ_HIDDEN);
-        s = Saturate<float>((frame - 192.0f) / 3.0f, 0.0f, 1.0f);
-        HSD_JObjSetScaleX(flash, 0.5f * s + 0.5f);
-        HSD_JObjSetScaleZ(flash, 0.5f * s + 0.5f);
+        size = Saturate<float>((frame - 192.0f) / 3.0f, 0.0f, 1.0f);
+        HSD_JObjSetScaleX(flash, 0.5f * size + 0.5f);
+        HSD_JObjSetScaleZ(flash, 0.5f * size + 0.5f);
         if (frame < 198.0f) {
             HSD_JObjSetScaleY(flash,
                               8.0f * Saturate<float>((frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);

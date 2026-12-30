@@ -85,49 +85,49 @@ inline void ItemObjectManager::TickItem(ItemObject *a) {
  * named joint) and collision radius, then test every live pair once for
  * item/item or item/kart hits. */
 void ItemObjectManager::TickActiveItems() {
-    ItemObject *a;
+    ItemObject *item;
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
-        a = &slots[i];
-        TickItem(a);
+        item = &slots[i];
+        TickItem(item);
     }
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
-        a = &slots[i];
-        PlaceCenter(a);
+        item = &slots[i];
+        PlaceCenter(item);
     }
 
     for (int i = 0; i < 255; i++) {
-        a = &slots[i];
-        if (!a->inUse || !a->hitPriority || !a->hitState) {
+        item = &slots[i];
+        if (!item->inUse || !item->hitPriority || !item->hitState) {
             continue;
         }
         for (int j = i + 1; j < ITEM_OBJECT_SLOTS; j++) {
-            ItemObject *b = &slots[j];
-            if (!b->inUse || !b->hitPriority || !b->hitState) {
+            ItemObject *other = &slots[j];
+            if (!other->inUse || !other->hitPriority || !other->hitState) {
                 continue;
             }
-            if (a->parent == b || b->parent == a) {
+            if (item->parent == other || other->parent == item) {
                 continue;
             }
-            if (a->parent != 0 && a->parent == b->parent) {
+            if (item->parent != 0 && item->parent == other->parent) {
                 continue;
             }
-            if (a->hitPriority == ITEMPRI_KART && b->hitPriority == ITEMPRI_KART) {
+            if (item->hitPriority == ITEMPRI_KART && other->hitPriority == ITEMPRI_KART) {
                 continue;
             }
-            if (a->kind == ITEM_KANNSYAKU_DAMA && b->kind == ITEM_KANNSYAKU_DAMA) {
+            if (item->kind == ITEM_KANNSYAKU_DAMA && other->kind == ITEM_KANNSYAKU_DAMA) {
                 continue;
             }
-            if (a->kind == ITEM_GABYOU && b->kind == ITEM_GABYOU) {
+            if (item->kind == ITEM_GABYOU && other->kind == ITEM_GABYOU) {
                 continue;
             }
-            if (a->hitPriority == ITEMPRI_KART) {
-                a->CheckKartCollision(b);
-            } else if (b->hitPriority == ITEMPRI_KART) {
-                b->CheckKartCollision(a);
+            if (item->hitPriority == ITEMPRI_KART) {
+                item->CheckKartCollision(other);
+            } else if (other->hitPriority == ITEMPRI_KART) {
+                other->CheckKartCollision(item);
             } else {
-                a->CheckPairCollision(b);
+                item->CheckPairCollision(other);
             }
         }
     }
@@ -342,7 +342,7 @@ unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNorm
  * both on a tie) is pushed out along the centre line and flagged as hit. */
 void ItemObject::CheckPairCollision(ItemObject *b) {
     ItemObject *obj[2];
-    Vec d;
+    Vec push;
     Vec pos[2];
     float rad[2];
     int hit[2];
@@ -378,9 +378,9 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
             if (hit[i] != 0) {
                 obj[i]->hitState = ITEMHIT_HIT;
                 obj[i]->hitSource = ITEMHIT_SRC_ITEM;
-                Vec3_Subtract_DestFirst(&d, &pos[i], &pos[1 - i]);
-                Vec3_SetLength(&d, &d, rad[1 - i]);
-                Vec3_Add_DestFirst(&obj[i]->hitImpulse, &d, &obj[1 - i]->velocity);
+                Vec3_Subtract_DestFirst(&push, &pos[i], &pos[1 - i]);
+                Vec3_SetLength(&push, &push, rad[1 - i]);
+                Vec3_Add_DestFirst(&obj[i]->hitImpulse, &push, &obj[1 - i]->velocity);
             }
         }
     }

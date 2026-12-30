@@ -108,10 +108,10 @@ void Item_Tick_Pooka(ItemObject *self) {
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    float s = 1.0f / sub->size;
-    self->sprite.SetJointScaleByName("item_left_reg_chn2_joint", s, s, s);
-    self->sprite.SetJointScaleByName("item_light_reg_chn3_joint", s, s, s);
-    self->sprite.SetJointScaleByName("item_tail_chn1_joint", s, s, s);
+    float grip = 1.0f / sub->size;
+    self->sprite.SetJointScaleByName("item_left_reg_chn2_joint", grip, grip, grip);
+    self->sprite.SetJointScaleByName("item_light_reg_chn3_joint", grip, grip, grip);
+    self->sprite.SetJointScaleByName("item_tail_chn1_joint", grip, grip, grip);
     Timers_Tick(sub->timers);
 }
 
@@ -161,11 +161,11 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    DrawEffect *e = DrawEffect_SpawnDirect(Effect_PookaBalloon_Update);
-    if (e != 0) {
-        JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
-        e->scale = self->scale;
-        e->work.driver = sub->target;
+    DrawEffect *balloon = DrawEffect_SpawnDirect(Effect_PookaBalloon_Update);
+    if (balloon != 0) {
+        JointByName_GetWorldPosition(&balloon->pos, &self->sprite, "item_center_joint");
+        balloon->scale = self->scale;
+        balloon->work.driver = sub->target;
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_SHATTER, self->position);
     self->Finish();

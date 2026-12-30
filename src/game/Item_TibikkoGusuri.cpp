@@ -52,14 +52,14 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 /* Bursts into three puffs of pale smoke with SE_ITEM_BURST and is gone. */
 static void Item_Explode(ItemObject *self) {
     for (int i = 0; i < 3; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-        if (e != 0) {
-            e->ThrowFrom(&self->position, 0.6f, -60.0f, 0.0f);
-            e->work.smoke.grows = 1;
-            e->work.smoke.size = SMOKE_LARGE;
-            e->work.smoke.kind = SMOKE_WHITE;
-            Vec3_Set(&e->work.offset, 0.5f, 1.0f, 1.0f);
-            e->work.smoke.shade = SMOKE_FULL;
+        DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        if (smoke != 0) {
+            smoke->ThrowFrom(&self->position, 0.6f, -60.0f, 0.0f);
+            smoke->work.smoke.grows = 1;
+            smoke->work.smoke.size = SMOKE_LARGE;
+            smoke->work.smoke.kind = SMOKE_WHITE;
+            Vec3_Set(&smoke->work.offset, 0.5f, 1.0f, 1.0f);
+            smoke->work.smoke.shade = SMOKE_FULL;
         }
     }
     SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
@@ -222,19 +222,19 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             self->DispatchHit(0, &self->position, sub->target);
         }
         for (int i = 0; i < 3; i++) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-            if (e) {
-                Vec3_Copy(&e->pos, &self->position);
-                float r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
-                Vec3_Set(&e->vel, 0.0f, 0.0f, r);
-                Vec2_RotateX(&e->vel, &e->vel, Rand_Angle(-60.0f, 0.0f));
-                Vec2_RotateY(&e->vel, &e->vel, Rand_Angle(-180.0f, 180.0f));
-                e->work.smoke.grows = 1;
-                e->work.smoke.size = SMOKE_LARGE;
-                e->work.driver = sub->target;
-                e->work.smoke.kind = SMOKE_WHITE;
-                Vec3_Set(&e->work.offset, 0.5f, 1.0f, 1.0f);
-                e->work.smoke.shade = SMOKE_FULL;
+            DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+            if (smoke) {
+                Vec3_Copy(&smoke->pos, &self->position);
+                float speed = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
+                Vec3_Set(&smoke->vel, 0.0f, 0.0f, speed);
+                Vec2_RotateX(&smoke->vel, &smoke->vel, Rand_Angle(-60.0f, 0.0f));
+                Vec2_RotateY(&smoke->vel, &smoke->vel, Rand_Angle(-180.0f, 180.0f));
+                smoke->work.smoke.grows = 1;
+                smoke->work.smoke.size = SMOKE_LARGE;
+                smoke->work.driver = sub->target;
+                smoke->work.smoke.kind = SMOKE_WHITE;
+                Vec3_Set(&smoke->work.offset, 0.5f, 1.0f, 1.0f);
+                smoke->work.smoke.shade = SMOKE_FULL;
             }
             SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
         }

@@ -259,9 +259,9 @@ inline void ItemGridState::PresentationParams() {
 }
 
 inline void ItemGridState::SetTextAlpha(int alpha) {
-    unsigned char a = alpha;
-    unsigned int color = 0xffffff00 | a;
-    unsigned int title = 0xe0202000 | a;
+    unsigned char bits = alpha;
+    unsigned int color = 0xffffff00 | bits;
+    unsigned int title = 0xe0202000 | bits;
     for (int i = 0; i < 3; i++) {
         texts[i][0]->color = title;
         for (int j = 1; j < 4; j++) {
@@ -280,9 +280,9 @@ inline void ItemGridState::InitializeItem(PlayerData *player, int *ids, int i) {
         id = ItemUnlock_Get(character, ItemUnlock_FindColumn(player->selected[i]));
         if (player->unlockFlags[id] == 0) {
             int j;
-            const int *p = g_itemGridFallbackIds;
-            for (j = 0; j < 3; ++p, ++j) {
-                int candidate = *p;
+            const int *fallback = g_itemGridFallbackIds;
+            for (j = 0; j < 3; ++fallback, ++j) {
+                int candidate = *fallback;
                 found = 0;
                 for (int k = 0; k < 3; ++k) {
                     if (candidate == ids[k]) {
@@ -707,8 +707,8 @@ void ItemGridState::Update() {
     }
     case ItemGridState::PHASE_CLOSE:
         if (timer >= 7 && timer <= 15 && selected == 1) {
-            float k = 0.125f;
-            int alpha = (int)(255.0f * (1.0f - (timer - 7) * k));
+            float perFrame = 0.125f;
+            int alpha = (int)(255.0f * (1.0f - (timer - 7) * perFrame));
             unsigned char current = texts[0][0]->color;
             if ((unsigned char)alpha > current) alpha = current;
             SetTextAlpha(alpha);
@@ -1214,7 +1214,7 @@ inline void clFlowItem::TickDone() {
 int clFlowItem::Update() {
     PlayerData *pd = &g_playerData;
     int alpha;
-    int flag;
+    int decided;
     unsigned char ok;
     int i;
     int id;
@@ -1261,13 +1261,13 @@ int clFlowItem::Update() {
         }
         break;
     case ITEMFLOW_GRID:
-        flag = itemGrid->selected;
+        decided = itemGrid->selected;
         if (timeLeft <= 0.0f) {
-            flag = 1;
+            decided = 1;
             itemGrid->automatic = 1;
         }
         if (itemGrid->done == 1) {
-            if (flag == 0) {
+            if (decided == 0) {
                 subState = ITEMFLOW_SELECT;
                 OpenSelection(itemSelection, timeLeft);
             } else {

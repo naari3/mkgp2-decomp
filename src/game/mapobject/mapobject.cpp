@@ -112,7 +112,7 @@ public:
 
     clModelM(clNormal3D *obj, ModelDef *d);
     virtual void Update() {
-        Vec d;
+        Vec travel;
         t += path->speed;
         if (t >= 1.0f) {
             t -= 1.0f;
@@ -124,15 +124,15 @@ public:
         }
         prevPos = pos;
         Curve_QuadBezier(&ctrl[0], &ctrl[1], &ctrl[2], &pos, t);
-        PSVECSubtract(&pos, &prevPos, &d);
-        if (d.x != 0.0f || d.y != 0.0f || d.z != 0.0f) {
-            heading = atan2f(d.x, d.z);
+        PSVECSubtract(&pos, &prevPos, &travel);
+        if (travel.x != 0.0f || travel.y != 0.0f || travel.z != 0.0f) {
+            heading = atan2f(travel.x, travel.z);
         }
         UpdateFrame();
     }
 
     virtual void Draw() {
-        Vec p;
+        Vec place;
         Vec view;
         if (jobj == 0) {
             return;
@@ -144,8 +144,8 @@ public:
             HSD_JObjDispAll(jobj, 0, 7, 0);
             return;
         }
-        p = pos;
-        if (InView(p, view)) {
+        place = pos;
+        if (InView(place, view)) {
             AnimateNear(view);
             HSD_JObjSetTranslate(jobj, &pos);
             HSD_JObjSetRotationY(jobj, heading);
@@ -216,12 +216,12 @@ public:
             offset.x = 0.0f;
             offset.y = 0.0f;
             offset.z = 0.0f;
-            float h = def->height;
-            float half = 0.5f * h;
+            float height = def->height;
+            float half = 0.5f * height;
             if (def->flags & MODEL_CULL_UP) {
-                offset.x += m[0][1] * h;
-                offset.y += m[1][1] * h;
-                offset.z += m[2][1] * h;
+                offset.x += m[0][1] * height;
+                offset.y += m[1][1] * height;
+                offset.z += m[2][1] * height;
             }
             if (def->flags & MODEL_CULL_HALF_UP) {
                 offset.x += m[0][1] * half;

@@ -171,21 +171,21 @@ void Item_Tick_Harisenbon(ItemObject *self) {
             sub->children[i]->sprite.animated = self->sprite.animated;
             if (sub->children[i]->sprite.animated) {
                 HarisenbonScaleKey *k = &g_harisenbonScaleKeys[i];
-                float s = 1.0f;
+                float size = 1.0f;
                 switch (self->sprite.anim) {
                 case HARISENANIM_HELD:
                 case HARISENANIM_WIND_UP:
-                    s = k->v[0];
+                    size = k->v[0];
                     break;
                 case HARISENANIM_PUFF_UP:
                     if (self->sprite.frame <= k->t[0]) {
-                        s = k->v[0];
+                        size = k->v[0];
                     } else if (k->t[3] <= self->sprite.frame) {
-                        s = k->v[3];
+                        size = k->v[3];
                     } else {
                         for (int j = 0; j < 3; j++) {
                             if (k->t[j] <= self->sprite.frame && self->sprite.frame <= k->t[j + 1]) {
-                                s = (self->sprite.frame - k->t[j]) *
+                                size = (self->sprite.frame - k->t[j]) *
                                         ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +
                                     k->v[j];
                             }
@@ -193,12 +193,12 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                     }
                     break;
                 default:
-                    s = k->v[3];
+                    size = k->v[3];
                     break;
                 }
-                s *= 1.2f;
+                size *= 1.2f;
                 Matrix4_Identity(s44);
-                Mtx44_Scale_Uniform(s, s44, s44);
+                Mtx44_Scale_Uniform(size, s44, s44);
                 Matrix4_Multiply(s44, s44, m);
                 sub->children[i]->sprite.SetMatrix(s44);
                 Vec3_Copy(&sub->children[i]->position, &self->position);

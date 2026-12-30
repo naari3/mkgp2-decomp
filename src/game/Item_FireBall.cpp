@@ -173,15 +173,15 @@ void Item_Tick_FireBall(ItemObject *self) {
     }
     self->Move();
     Angle_TurnBy(w->frame, 6.0f);
-    float s = 0.15f * sinf(w->frame) + 1.0f;
+    float pulse = 0.15f * sinf(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
         self->sprite.SetPositionFromVec(self->position);
         self->sprite.SetRotationQuat(0.0f, 0.0f, 0.0f);
-        self->sprite.SetScaleUniform(self->scale * s);
+        self->sprite.SetScaleUniform(self->scale * pulse);
     } else {
         self->GetMatrix44(mA);
         Matrix4_Identity(mB);
-        Mtx44_Scale_Uniform(s, mB, mB);
+        Mtx44_Scale_Uniform(pulse, mB, mB);
         Matrix4_Multiply(mA, mB, mA);
         self->sprite.SetMatrix(mA);
     }
@@ -437,14 +437,14 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
     Vec dir;
 
     for (int i = 0; i < 8; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
-        if (e != 0) {
+        DrawEffect *splash = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+        if (splash != 0) {
             if (src->kind == ITEM_FIRE_BALL_M) {
-                e->variant = HITSPLASH_MARIO_SPARK;
+                splash->variant = HITSPLASH_MARIO_SPARK;
             } else {
-                e->variant = HITSPLASH_LUIGI_SPARK;
+                splash->variant = HITSPLASH_LUIGI_SPARK;
             }
-            Vec3_Copy(&e->pos, &src->position);
+            Vec3_Copy(&splash->pos, &src->position);
             Vec3_Set(&dir, 0.0f, 0.0f, 1.5f * Rand_RangeFloat(0.8f, 1.2f));
             switch (type) {
             case SPLASH_THROW:
@@ -464,17 +464,17 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
                 Vec3_Set(&dir, 0.0f, 0.0f, 0.0f);
                 break;
             }
-            Vec3_Copy(&e->vel, &dir);
+            Vec3_Copy(&splash->vel, &dir);
             if (type == SPLASH_THROW) {
-                e->work.driver = work->driver;
+                splash->work.driver = work->driver;
             } else {
-                e->work.driver = work->target;
+                splash->work.driver = work->target;
             }
             if (type == SPLASH_PUSHED) {
-                e->work.item = src->hitBy;
+                splash->work.item = src->hitBy;
             }
             if (type == SPLASH_BLOCKED || type == SPLASH_ITEM_HIT || type == SPLASH_WALL_END) {
-                e->work.hitSplash.big = 1;
+                splash->work.hitSplash.big = 1;
             }
         }
     }

@@ -247,10 +247,10 @@ unsigned char ResCtrl::IsOnScreen() {
     }
     sx = scaleX;
     float sy = scaleY;
-    float w = width;
-    float h = height;
+    float drawW = width;
+    float drawH = height;
     if (resId != RESCTRL_TEV_COLOR) { /* sic: resId, not mode */
-        ResourceTable_GetSizeXY(id, &w, &h);
+        ResourceTable_GetSizeXY(id, &drawW, &drawH);
     }
     x = this->x;
     y = this->y;
@@ -259,11 +259,11 @@ unsigned char ResCtrl::IsOnScreen() {
     float minY = y;
     float maxY = y;
     float sn = LUTTrig_SinRad(rotation);
-    float c = LUTTrig_CosRad(rotation);
-    float hw = w * sx;
-    hh = h * sy;
-    float ex = 0.5f * (c * hw - sn * hh);
-    float ey = 0.5f * (sn * hw + c * hh);
+    float cs = LUTTrig_CosRad(rotation);
+    float hw = drawW * sx;
+    hh = drawH * sy;
+    float ex = 0.5f * (cs * hw - sn * hh);
+    float ey = 0.5f * (sn * hw + cs * hh);
     if (!centered) {
         minX += 0.5f * hw;
         minY += 0.5f * hh;
@@ -339,12 +339,12 @@ void SpriteHandle::UpdateCorners() {
             { 0.0f, -0.5f }, { -0.5f, -0.5f }, { -1.0f, -0.5f },
             { 0.0f, -1.0f }, { -0.5f, -1.0f }, { -1.0f, -1.0f },
         };
-        float *o = off[anchor];
+        float *shift = off[anchor];
         for (int i = 0; i < 4; i++) {
             float xx = w * cb[i][0];
             float yy = h * cb[i][1];
-            xx += w * o[0];
-            yy += h * o[1];
+            xx += w * shift[0];
+            yy += h * shift[1];
             corner[i][0] = xx * cs - yy * sn;
             corner[i][1] = xx * sn + yy * cs;
             corner[i][0] += x;
@@ -386,15 +386,15 @@ void SpriteHandlePool_GC(void) {
  * slot of g_spriteResSlots, or counts one more user of the slot that has
  * it. Returns 0 when it cannot. */
 unsigned char PreloadResource(int id) {
-    int a = SpriteResId_Resolve(id);
-    if (!IsValidResourceId(a)) {
+    int resolved = SpriteResId_Resolve(id);
+    if (!IsValidResourceId(resolved)) {
         return 0;
     }
-    int n = ResourceTable_GetChainNextId(a);
+    int n = ResourceTable_GetChainNextId(resolved);
     if (n != -1) {
         PreloadResource(n);
     }
-    int key = ResourceTable_GetGroupKey(a);
+    int key = ResourceTable_GetGroupKey(resolved);
     int i;
     for (i = 0; i < 600; i++) {
         if (key == g_spriteResSlots[i].group) {
@@ -423,12 +423,12 @@ unsigned char PreloadResource(int id) {
  * functions that -inline auto expands into themselves.
  */
 int ReleaseResource(int id) {
-    int a = SpriteResId_Resolve(id);
-    int n = ResourceTable_GetChainNextId(a);
+    int resolved = SpriteResId_Resolve(id);
+    int n = ResourceTable_GetChainNextId(resolved);
     if (n != -1) {
         ReleaseResource(n);
     }
-    int key = ResourceTable_GetGroupKey(SpriteResId_Resolve(a));
+    int key = ResourceTable_GetGroupKey(SpriteResId_Resolve(resolved));
     for (int i = 0; i < 600; i++) {
         if (key == g_spriteResSlots[i].group) {
             g_spriteResRefCounts[i]--;
@@ -929,7 +929,7 @@ void SpriteHandle_Begin2D(unsigned char depthTest) {
     Vec up;
     Vec at;
     float n;
-    float f;
+    float far;
 
     g_spriteCachedDepthTest = depthTest;
     GXSetZCompLoc(GX_FALSE);
@@ -946,12 +946,12 @@ void SpriteHandle_Begin2D(unsigned char depthTest) {
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     if (!depthTest) {
         n = 100.0f;
-        f = 1000.0f;
+        far = 1000.0f;
     } else {
         n = 300.0f;
-        f = 301.0f;
+        far = 301.0f;
     }
-    C_MTXOrtho(proj, 240.0f, -240.0f, -320.0f, 320.0f, n, f);
+    C_MTXOrtho(proj, 240.0f, -240.0f, -320.0f, 320.0f, n, far);
     GXSetProjection(proj, GX_ORTHOGRAPHIC);
     GXSetScissor(0, 0, 640, 480);
     up.x = 0.0f;

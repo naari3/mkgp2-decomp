@@ -176,16 +176,16 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
 /* Dossun landing on a kart: one press flash (FXMODEL_PRESS1) and eight puffs
  * (FXMODEL_PRESS2) that fly out in a ring. */
 void Effect_DossunPressSpawner_Update(DrawEffect *self) {
-    DrawEffect *e = DrawEffect_SpawnDirect(Effect_DossunPress_Update);
-    if (e != 0) {
-        Vec3_Copy(&e->pos, &self->pos);
+    DrawEffect *press = DrawEffect_SpawnDirect(Effect_DossunPress_Update);
+    if (press != 0) {
+        Vec3_Copy(&press->pos, &self->pos);
     }
     float yaw = 0.0f;
     for (int i = 0; i < 8; i++) {
-        e = DrawEffect_SpawnDirect(Effect_DossunPressPuff_Update);
-        if (e != 0) {
-            Vec3_Copy(&e->pos, &self->pos);
-            e->rot.y = yaw;
+        press = DrawEffect_SpawnDirect(Effect_DossunPressPuff_Update);
+        if (press != 0) {
+            Vec3_Copy(&press->pos, &self->pos);
+            press->rot.y = yaw;
         }
         Angle_TurnBy(yaw, 45.0f);
     }
@@ -278,16 +278,16 @@ void DrawEffect::FlameTip_FollowItem(float (*mtx)[4]) {
         slot.SetRotationXYZ(Angle_Wrap(DEG_TO_RAD(180.0f) + rot.x), rot.y, 0.0f);
         slot.SetScaleUniform(scale);
         slot.visible = 1;
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_KoopaFire_Update);
-        if (e != 0) {
-            e->work.driver = work.driver;
-            Vec3_Copy(&e->pos, &this->pos);
-            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.8f * Rand_RangeFloat(0.8f, 1.2f));
+        DrawEffect *fire = DrawEffect_SpawnDirect(Effect_KoopaFire_Update);
+        if (fire != 0) {
+            fire->work.driver = work.driver;
+            Vec3_Copy(&fire->pos, &this->pos);
+            Vec3_Set(&fire->vel, 0.0f, 0.0f, 0.8f * Rand_RangeFloat(0.8f, 1.2f));
             Vec2_RotateX(
-                &e->vel, &e->vel,
+                &fire->vel, &fire->vel,
                 Angle_Wrap(DEG_TO_RAD(10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + rot.x));
             Vec2_RotateY(
-                &e->vel, &e->vel,
+                &fire->vel, &fire->vel,
                 Angle_Wrap(DEG_TO_RAD(10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + rot.y));
         }
     }
@@ -442,14 +442,14 @@ enum { ITEMSMOKE_TO_KART = 3, ITEMSMOKE_WITH_ITEM = 4 };
 
 /* Clear at 40 from the camera, full at 60. */
 static inline void FadeNearCamera(DrawEffect *self) {
-    float d = (Vec3_Distance(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
-    if (1.0f < d) {
-        d = 1.0f;
+    float alpha = (Vec3_Distance(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
+    if (1.0f < alpha) {
+        alpha = 1.0f;
     }
-    if (d < 0.0f) {
-        d = 0.0f;
+    if (alpha < 0.0f) {
+        alpha = 0.0f;
     }
-    self->slot.alpha = self->work.orb.alpha * d;
+    self->slot.alpha = self->work.orb.alpha * alpha;
 }
 
 /* The smoke stops and is drawn into the item. */
@@ -618,12 +618,12 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
  * each of its four joints. */
 void Effect_RallyXSmokeSpawner4Wheel_Update(DrawEffect *self) {
     for (int i = 0; i < 4; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_RallyXSmoke_Update);
-        if (e != 0) {
-            e->variant = (signed char)i;
-            Vec3_Copy(&e->pos, &self->pos);
-            e->scale = self->scale;
-            e->work.driver = self->work.driver;
+        DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_RallyXSmoke_Update);
+        if (smoke != 0) {
+            smoke->variant = (signed char)i;
+            Vec3_Copy(&smoke->pos, &self->pos);
+            smoke->scale = self->scale;
+            smoke->work.driver = self->work.driver;
         }
     }
     self->Free();
@@ -641,7 +641,7 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         { -0.168f, -0.20100003f, 0.0f },
         { 0.196f, -0.20100003f, 0.0f },
     };
-    Vec v;
+    Vec place;
     const char *joints[4] = {
         "raly_x_smoke__T_T_2_1_joint",
         "raly_x_smoke__T_T_1_1_joint",
@@ -687,9 +687,9 @@ void Effect_RallyXSmoke_Update(DrawEffect *self) {
         Vec3_Copy(&self->work.kartPos, &cur);
     }
     Mtx44_Inverse_GaussJordan(inv, g_drawEffectCamera.world);
-    Mtx44_TransformVec3(&v, g_drawEffectCamera.world, self->work.offset);
-    Vec3_Subtract_DestFirst(&v, &v, &g_drawEffectCamera.eye);
-    Vec3_Add_DestFirst(&self->pos, &self->work.origin, &v);
+    Mtx44_TransformVec3(&place, g_drawEffectCamera.world, self->work.offset);
+    Vec3_Subtract_DestFirst(&place, &place, &g_drawEffectCamera.eye);
+    Vec3_Add_DestFirst(&self->pos, &self->work.origin, &place);
     self->PlaceSlotUnturned();
     self->TickTimers();
     self->HideInFirstPerson();

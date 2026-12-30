@@ -251,10 +251,10 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             for (int i = 0; i < 6; i++) {
-                DrawEffect *e = DrawEffect_SpawnDirect(Effect_PeachFeather_Update);
-                if (e) {
-                    Vec3_Copy(&e->pos, &self->position);
-                    e->work.driver = sub->target;
+                DrawEffect *feather = DrawEffect_SpawnDirect(Effect_PeachFeather_Update);
+                if (feather) {
+                    Vec3_Copy(&feather->pos, &self->position);
+                    feather->work.driver = sub->target;
                 }
             }
             SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);

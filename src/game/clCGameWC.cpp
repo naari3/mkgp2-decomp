@@ -173,7 +173,7 @@ int clCGameWC::Update() {
     float accel;
     float brake;
     float steer;
-    float a;
+    float pedal;
 
     if (started == 0) {
         started = 1;
@@ -182,14 +182,14 @@ int clCGameWC::Update() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         if (g_autoAccelerate == 0) {
-            a = input->GetAccelerator();
+            pedal = input->GetAccelerator();
         } else {
-            a = 0.8f;
+            pedal = 0.8f;
         }
-        accel = a;
+        accel = pedal;
         brake = input->GetBrake();
         steer = input->GetSteering();
-        if (HandleBrakeInput(Challenge_HoldsBrake(a, brake)) == 1) {
+        if (HandleBrakeInput(Challenge_HoldsBrake(pedal, brake)) == 1) {
             accel = 1.0f;
         }
         car->GetDriver()->GetRootPosition(&pos);

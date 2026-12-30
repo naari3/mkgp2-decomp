@@ -757,11 +757,11 @@ static int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
     int best = 0;
     float bestDist = 0.0f;
     for (int i = 0; i < count; i++) {
-        Vec d;
-        d.x = pts[i].x - pos->x;
-        d.y = pts[i].y - pos->y;
-        d.z = pts[i].z - pos->z;
-        float dist = PSVECSquareMag(&d);
+        Vec offset;
+        offset.x = pts[i].x - pos->x;
+        offset.y = pts[i].y - pos->y;
+        offset.z = pts[i].z - pos->z;
+        float dist = PSVECSquareMag(&offset);
         if (i == 0 || dist < bestDist) {
             best = i;
             bestDist = dist;
@@ -794,18 +794,18 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
     Vec dir;
 
     float dist = 0.0f;
-    int a = RR_FindNearest(pts, count, from);
-    int b = RR_FindNearest(pts, count, to);
-    if (a != b) {
-        if (a > b) {
-            for (int i = b; i < a; i++) {
+    int first = RR_FindNearest(pts, count, from);
+    int last = RR_FindNearest(pts, count, to);
+    if (first != last) {
+        if (first > last) {
+            for (int i = last; i < first; i++) {
                 rel.x = pts[i + 1].x - pts[i].x;
                 rel.y = pts[i + 1].y - pts[i].y;
                 rel.z = pts[i + 1].z - pts[i].z;
                 dist += PSVECMag(&rel);
             }
         } else {
-            for (int i = a; i < b; i++) {
+            for (int i = first; i < last; i++) {
                 rel.x = pts[i + 1].x - pts[i].x;
                 rel.y = pts[i + 1].y - pts[i].y;
                 rel.z = pts[i + 1].z - pts[i].z;
@@ -813,13 +813,13 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
             }
         }
     }
-    rel = pts[a];
+    rel = pts[first];
     PSVECSubtract(from, &rel, &rel);
-    RR_Direction(pts, count - 1, a, &dir);
+    RR_Direction(pts, count - 1, first, &dir);
     dist += PSVECDotProduct(&rel, &dir);
-    rel = pts[b];
+    rel = pts[last];
     PSVECSubtract(to, &rel, &rel);
-    RR_Direction(pts, count - 1, b, &dir);
+    RR_Direction(pts, count - 1, last, &dir);
     dist -= PSVECDotProduct(&rel, &dir);
     return dist;
 }
@@ -859,26 +859,26 @@ inline void RIRival::PickAccel(float dist) {
 
 /* A banana for a player behind, something to throw at one ahead. */
 inline void RIRival::PickItem(float dist) {
-    int r;
+    int roll;
         if (dist < -50.0f) {
             item = ITEM_BANANA;
         } else if (dist > 50.0f) {
             if (dist < 500.0f) {
-                r = (int)OSTicksToMilliseconds(OSGetTick()) %
+                roll = (int)OSTicksToMilliseconds(OSGetTick()) %
                     (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
-                if (r < info->nearWeight[0]) {
+                if (roll < info->nearWeight[0]) {
                     item = ITEM_BLACK_KOURA;
-                } else if (r - info->nearWeight[0] < info->nearWeight[1]) {
+                } else if (roll - info->nearWeight[0] < info->nearWeight[1]) {
                     item = ITEM_BANANA_HOU_2;
                 } else {
                     item = ITEM_MIDORI_KOURA;
                 }
             } else {
-                r = (int)OSTicksToMilliseconds(OSGetTick()) %
+                roll = (int)OSTicksToMilliseconds(OSGetTick()) %
                     (info->farWeight[0] + info->farWeight[1] + info->farWeight[2]);
-                if (r < info->farWeight[0]) {
+                if (roll < info->farWeight[0]) {
                     item = ITEM_BLACK_KOURA;
-                } else if (r - info->farWeight[0] < info->farWeight[1]) {
+                } else if (roll - info->farWeight[0] < info->farWeight[1]) {
                     item = ITEM_BANANA_HOU_2;
                 } else {
                     item = ITEM_MIDORI_KOURA;
