@@ -337,7 +337,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
         if (self->work.driver) {
             Vec translation;
             self->work.driver->GetRootPosition(&translation);
-            Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &translation);
+            self->KeepOffsetFrom(translation);
         } else {
             Vec3_Copy(&self->work.offset, &self->pos);
         }

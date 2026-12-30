@@ -528,7 +528,7 @@ void KartFx_TipFire_Update(DrawEffect *self)
         self->slot.alpha = self->scale;
     }
     self->MoveOffset();
-    Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
+    self->StayByAnchor(trans);
     self->scale = self->work.aura.size * self->work.aura.charScale;
     self->PlaceSlot();
     self->TickTimers();
@@ -610,7 +610,7 @@ void KartFx_Tubu_Update(DrawEffect *self)
 
     self->MoveOffset();
     self->vel.y -= 0.015f;
-    Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
+    self->StayByAnchor(trans);
     Mtx44_Inverse_GaussJordan(inv, g_drawEffectCamera.world);
     Mtx44_TransformVec3(&a, inv, self->pos);
     Vec3_Add_DestFirst(&b, &self->pos, &self->vel);
@@ -822,7 +822,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
         Mtx44_TransformVec3(&dir, root, dir);
         Vec3_Subtract_DestFirst(&dir, &dir, &trans);
         Vec3_Scale(!self->work.landSmoke.outer ? Rand_RangeFloat(4.0f, 5.5f) : Rand_RangeFloat(5.5f, 7.5f), &self->work.offset, &dir);
-        Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
+        self->StayByAnchor(trans);
         Vec3_Scale(Rand_RangeFloat(0.9f, 1.1f), &self->vel, &dir);
         view = g_drawEffectCamera.view;
         Mtx44_TransformVec3(&a, view, self->pos);
@@ -872,7 +872,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
         self->vel.z *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.y *= 0.9f * (1.0f - self->work.driftRing.squash);
         self->MoveOffset();
-        Vec3_Add_DestFirst(&self->pos, &trans, &self->work.offset);
+        self->StayByAnchor(trans);
         self->slot.SetPositionFromVec(self->pos);
         self->slot.SetRotationZ(self->rot.z);
         self->slot.SetScaleVec3(self->scale, self->scale, self->scale);
@@ -923,7 +923,7 @@ void KartFx_WaterTip_Update(DrawEffect *self)
     }
     self->vel.y -= 0.09f;
     self->MoveOffset();
-    Vec3_Add_DestFirst(&self->pos, &origin, &self->work.offset);
+    self->StayByAnchor(origin);
     self->PlaceSlotUnturned();
     self->TickTimers();
     self->HideInFirstPerson();
@@ -1630,7 +1630,7 @@ void KartFx_MudOrWaterTip_Update(DrawEffect *self)
     }
 
     self->MoveOffset();
-    Vec3_Add_DestFirst(&self->pos, &joint, &self->work.offset);
+    self->StayByAnchor(joint);
     Angle_Turn(self->rot.z, self->work.spark.spin);
     self->scale = self->work.spark.size * self->work.spark.life;
     self->PlaceSlot();
@@ -2807,7 +2807,7 @@ void KartFx_ElecSpark_Update(DrawEffect *self) {
         break;
     }
     self->StandByKart(self->pos);
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->UpdateGrownScale();
     self->HideInFirstPerson();
     self->PlaceSlot();
     self->TickTimers();
@@ -2905,7 +2905,7 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
         self->work.driver->GetRootMatrix44(matrix);
         Mtx44_TransformVec3(&self->pos, matrix, self->work.offset);
         Mtx44_GetTranslation_ColMajor(&translation, matrix);
-        Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &translation);
+        self->KeepOffsetFrom(translation);
         Vec3_Set(&self->vel, 0.0f, 0.5f, 0.0f);
         self->work.piece.grow = 0.2f;
         self->work.piece.size = Rand_RangeFloat(0.8f, 1.2f);
@@ -3508,7 +3508,7 @@ void KartFx_Curse_Update(DrawEffect *self) {
         else
             self->work.scaled.base = Rand_RangeFloat(0.2f, 0.4f);
         self->work.scaled.grow = 0.2f;
-        self->scale = self->work.scaled.base * self->work.scaled.grow;
+        self->UpdateGrownScale();
         self->work.timers[0] = 60;
         ++self->state;
         break;
@@ -3749,7 +3749,7 @@ void Effect_OilSplash_Update(DrawEffect *self)
     self->MoveOffset();
     int joints[2] = {2, 3};
     self->work.driver->GetJointTranslation(joints[self->variant], &wheel);
-    Vec3_Add_DestFirst(&self->pos, &wheel, &self->work.offset);
+    self->StayByAnchor(wheel);
     self->scale = self->work.fadeOut.level * self->work.fadeOut.size;
     self->slot.SetPosV(self->pos);
     self->slot.SetScaleUniform(self->scale);
@@ -4226,7 +4226,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     }
     Vec3_Copy(&self->work.origin, &follow);
     self->work.starTrail.reach += 2.0f;
-    Vec3_Add_DestFirst(&self->pos, &follow, &self->work.offset);
+    self->StayByAnchor(follow);
     Angle_TurnBy(self->rot.z, 2.0f);
     t = self->work.starTrail.t;
     if (t < 0.2f) {

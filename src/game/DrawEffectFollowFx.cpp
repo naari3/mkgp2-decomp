@@ -682,7 +682,7 @@ void Effect_ShellShard_Update(DrawEffect *self) {
         if (self->work.driver) {
             Vec root;
             self->work.driver->GetRootPosition(&root);
-            Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
+            self->KeepOffsetFrom(root);
         }
         self->GoTo(DRAWEFFECT_STATE_RUN);
         break;
@@ -780,7 +780,7 @@ void Effect_InkSplat_Update(DrawEffect *self) {
     Mtx44_TransformVec3(&worldDelta, g_drawEffectCamera.world, self->work.origin);
     Vec3_Subtract_DestFirst(&worldDelta, &worldDelta, &g_drawEffectCamera.eye);
     Vec3_Add_DestFirst(&self->pos, &self->work.offset, &worldDelta);
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->UpdateGrownScale();
     self->PlaceSlot();
     self->TickTimers();
     self->HideInFirstPerson();

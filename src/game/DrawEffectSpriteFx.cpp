@@ -3,6 +3,7 @@
  * text, the magnet ring and item models drawn on a kart (banana train, rabbit
  * ears). */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
@@ -1126,7 +1127,7 @@ void Item_UsaMimiEars_Update(ItemObject *self) {
         Mtx44_Translate(m, m, g_usaMimiEarsOffsets[self->common.target->GetCharaIndex()]);
         Matrix4_Multiply(m, m, joint);
         self->sprite.SetMatrix(m);
-        Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+        self->PositionFromMatrix();
     }
 
     Timers_Tick(self->common.timers);

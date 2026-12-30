@@ -215,7 +215,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     if (sub->child) {
         Mtx_Copy(sub->child->sprite.matrix, self->sprite.matrix);
         ItemObject *o = sub->child;
-        Mtx44_GetTranslation_RowMajor(&o->position, o->sprite.matrix);
+        o->PositionFromMatrix();
         sub->child->sprite.animated = self->sprite.animated;
         sub->child->sprite.alpha = self->sprite.alpha;
     }
@@ -356,7 +356,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     if (sub->child != 0) {
         sub->child->sprite.SetMatrix(m);
         it = sub->child;
-        Mtx44_GetTranslation_RowMajor(&it->position, it->sprite.matrix);
+        it->PositionFromMatrix();
         sub->child->sprite.animated = self->sprite.animated;
         sub->child->sprite.alpha = self->sprite.alpha;
     }

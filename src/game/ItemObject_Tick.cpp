@@ -357,7 +357,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     rot.y = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.y);
     rot.z = DEG_TO_RAD(g_hammerPoses[self->variant][0].rot.z);
     self->sprite.BuildJoint12EulerTransform(w->driver, lp, rot, self->scale);
-    Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+    self->PositionFromMatrix();
     if (self->kind == ITEM_BIYOYON_PUNCH) {
         self->sprite.SetAnim(1, 20.0f * w->grow);
         self->sprite.SetSpeed(0.0f);

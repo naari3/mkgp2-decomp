@@ -428,7 +428,7 @@ void Effect_MudOrWaterTier_Update(DrawEffect *self) {
         }
     }
     self->Move();
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->UpdateGrownScale();
     self->PlaceSlotUnturned();
     for (int i = 0; i < 4; i++) {
         Timer_Tick(&self->work.timers[i]);
@@ -509,7 +509,7 @@ static inline void ItemSpray_Start(DrawEffect *self)
 static inline void ItemSpray_Place(DrawEffect *self)
 {
     Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->UpdateGrownScale();
     self->PlaceSlotUnturned();
 }
 

@@ -7,6 +7,7 @@
  * Item_Tick_SmokeCloud) by the kart once it runs out and frees the item. All
  * four item timers tick down every frame. */
 #include "game/DegToRad.h"
+#include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
 #include "game/types/Vec.h"
@@ -141,7 +142,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             Matrix4_Multiply(m, local, m);
             Mtx_TransposeFromMtx44(m34, m);
             Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.tether);
-            Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+            self->PositionFromMatrix();
             self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
             Item_HighBeam_UpdateBeam(self->common.child, self->sprite.matrix);
             break;

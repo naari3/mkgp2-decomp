@@ -69,7 +69,7 @@ void Effect_WaterTip_Update(DrawEffect *self) {
         break;
     }
     self->Move();
-    self->scale = self->work.scaled.base * self->work.scaled.grow;
+    self->UpdateGrownScale();
     self->PlaceSlotUnturned();
     self->TickTimers();
 }

@@ -193,6 +193,7 @@ struct ItemObject {
     void FollowGround(float &ground, float &last);
     void RideGround(float &ground, float &last);
     void GetMatrix44(float (*out)[4]);
+    void PositionFromMatrix();
     /* game/ItemPlaceInline.h */
     void Place(float (*work)[4]);
     void PlaceScaled(float (*mtx)[4], float (*work)[4]);

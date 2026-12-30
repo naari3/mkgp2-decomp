@@ -314,7 +314,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL__KOOPA_FIRE2);
-        Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &kartPos);
+        self->KeepOffsetFrom(kartPos);
         self->work.impactRing.grow = 0.2f;
         self->work.impactRing.size = 0.8f * Rand_RangeFloat(0.7f, 1.3f);
         self->work.impactRing.fade = 1.0f;
@@ -335,7 +335,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
         }
     }
     self->MoveOffset();
-    Vec3_Add_DestFirst(&self->pos, &kartPos, &self->work.offset);
+    self->StayByAnchor(kartPos);
     self->work.impactRing.grow += 0.05f;
     self->scale = self->work.impactRing.grow * self->work.impactRing.size;
     self->slot.alpha = self->work.impactRing.fade * self->work.impactRing.peakAlpha;
@@ -1195,7 +1195,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
         self->slot.BindResourceEx(FXMODEL_KANSYAKUDAMA);
         self->slot.SetAnimSpeed(0.25f);
         if (self->work.driver) {
-            Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &position);
+            self->KeepOffsetFrom(position);
         }
         self->scale = 3.0f;
         if (self->variant) {
@@ -1218,7 +1218,7 @@ void Effect_Kansyakudama_Update(DrawEffect *self) {
             break;
         }
         if (self->work.driver) {
-            Vec3_Add_DestFirst(&self->pos, &position, &self->work.offset);
+            self->StayByAnchor(position);
         }
         self->PlaceSlotUnturned();
         break;
@@ -1242,7 +1242,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         self->work.ramp.t = 0.0f;
         self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);
         self->pos.y = 4.0f * self->work.driver->GetItemSizeFactor() + joint.y;
-        Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &root);
+        self->KeepOffsetFrom(root);
         self->work.timers[0] = 5;
         ++self->state;
         break;
@@ -1257,7 +1257,7 @@ void Effect_BombRing_Update(DrawEffect *self) {
         }
     }
     self->work.ramp.t += 0.3f;
-    Vec3_Add_DestFirst(&self->pos, &root, &self->work.offset);
+    self->StayByAnchor(root);
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationXYZFromVec(self->rot);
     self->slot.SetScaleVec3(self->scale, self->scale * self->work.ramp.t, self->scale);

@@ -66,6 +66,12 @@ inline void ItemObject::FollowGround(float &ground, float &last)
     }
 }
 
+/* Puts the item where its sprite was last drawn. */
+inline void ItemObject::PositionFromMatrix()
+{
+    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
+}
+
 /* The item's matrix in the row order of the item and effect code. */
 inline void ItemObject::GetMatrix44(float (*out)[4])
 {

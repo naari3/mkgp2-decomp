@@ -60,6 +60,23 @@ inline void DrawEffect::MoveOffset()
     Vec3_Add_DestFirst(&work.offset, &work.offset, &vel);
 }
 
+/* Notes how far the effect is from `anchor`, so that StayByAnchor can carry
+ * it along when the anchor moves. */
+inline void DrawEffect::KeepOffsetFrom(Vec &anchor)
+{
+    Vec3_Subtract_DestFirst(&work.offset, &pos, &anchor);
+}
+
+inline void DrawEffect::StayByAnchor(Vec &anchor)
+{
+    Vec3_Add_DestFirst(&pos, &anchor, &work.offset);
+}
+
+inline void DrawEffect::UpdateGrownScale()
+{
+    scale = work.scaled.base * work.scaled.grow;
+}
+
 /* Turns the sprite by up to `range` degrees to either side. */
 inline void DrawEffect::TiltAtRandom(float range)
 {
