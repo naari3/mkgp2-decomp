@@ -1001,11 +1001,12 @@ static void FillFaceUV(Vec2 *uv, const float *rect) {
 /* The same UVs as FillFaceUV (a second copy, written with locals); the
  * name is ours. */
 static void FillFaceUVExpanded(Vec2 *uv, const float *rect) {
-    float bottom, left, mid, right;
+    float bottom, left;
+    float right;
     float top = rect[1];
     bottom = rect[3];
     left = rect[0];
-    mid = Lerp(top, bottom, 0.5f);
+    float mid = Lerp(top, bottom, 0.5f);
     right = rect[2];
     uv[0].x = left;
     uv[0].y = mid;
@@ -1053,8 +1054,8 @@ static void FillTopFaceUV(Vec2 *uv, const float *rect) {
  * DrawFaceQuadPlain is the same without the shift. */
 static void DrawFaceQuad(FaceDrawVec *quad, Vec2 *uv, FaceDrawVec *offset, u32 color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    float z, x;
-    x = offset->x;
+    float z;
+    float x = offset->x;
     z = offset->z;
     for (int k = 0; k < 4; ++k) {
         GXParam1f32(x + quad[k].x);
@@ -1178,7 +1179,7 @@ void clEFacePoly::DrawPoly() {
     FaceMtx world[2], view, temporary, scale, translation, projection;
     Vec2 uv[8];
     float rect[4];
-    FaceDrawVec offset, eye;
+    FaceDrawVec offset;
     if (!kart) {
         return;
     }
@@ -1229,6 +1230,7 @@ void clEFacePoly::DrawPoly() {
     offset.x = 0.0f;
     clCamera *scene = GetCourseScene3D();
     if (scene) {
+        FaceDrawVec eye;
         scene->GetEyePosition(&eye);
         offset.x = eye.x - pos.x;
         offset.z = eye.z - pos.z;

@@ -85,20 +85,19 @@ inline void ItemObjectManager::TickItem(ItemObject *self) {
  * named joint) and collision radius, then test every live pair once for
  * item/item or item/kart hits. */
 void ItemObjectManager::TickActiveItems() {
-    ItemObject *item;
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
-        item = &slots[i];
+        ItemObject *item = &slots[i];
         TickItem(item);
     }
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
-        item = &slots[i];
+        ItemObject *item = &slots[i];
         PlaceCenter(item);
     }
 
     for (int i = 0; i < 255; i++) {
-        item = &slots[i];
+        ItemObject *item = &slots[i];
         if (!item->inUse || !item->hitPriority || !item->hitState) {
             continue;
         }

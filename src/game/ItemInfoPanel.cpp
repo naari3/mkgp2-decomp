@@ -87,22 +87,21 @@ void ItemInfoPanel::SetLayer(int v) { layer = v; }
  * (RES_ITEM_OVERLAY_0 + n) and icon, swapping each anim key for the new
  * picture; with loadText also its name and three short description lines. */
 void ItemInfoPanel::SetItem(int item, unsigned char loadText) {
-    int frame;
 
     short tier = Item_GetTier(item);
     if (tier >= 0) {
-        frame = tier + RES_ITEMINFO_PANEL_RED;
+        int frame = tier + RES_ITEMINFO_PANEL_RED;
         sprite->SetAnimParam(params[0], frame);
         params[0] = frame;
     }
     tier = Item_GetOverlayIcon(item);
     if (tier >= 0) {
-        frame = tier + RES_ITEM_OVERLAY_0;
+        int frame = tier + RES_ITEM_OVERLAY_0;
         sprite->SetAnimParam(params[1], frame);
         params[1] = frame;
     }
     if (Item_GetIconSprite(item) >= 0) {
-        frame = (short)Item_GetIconSprite(item);
+        int frame = (short)Item_GetIconSprite(item);
         sprite->SetAnimParam(params[2], frame);
         params[2] = frame;
     }

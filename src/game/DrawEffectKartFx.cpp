@@ -1976,7 +1976,7 @@ void KartFx_DriftGlow_Update(DrawEffect *self)
  * Fades over five frames; per-character colours for original karts. */
 void KartFx_DriftBlur_Update(DrawEffect *self) {
     float offsetMatrix[4][4], root[4][4], matrix[4][4];
-    Vec second, first, center, translation;
+    Vec second, first, center;
     Vec offset;
     float ground;
     float speed;
@@ -1990,6 +1990,7 @@ void KartFx_DriftBlur_Update(DrawEffect *self) {
     Vec3_Lerp(&center, first, second, 0.5f);
     center.y -= 2.0f;
     if (self->variant != DRIFTBLUR_FRONT) {
+        Vec translation;
         self->work.driver->GetRootMatrix44(offsetMatrix, &translation);
         Vec offset = { 0.0f, 0.0f, -7.0f };
         Mtx44_TransformVec3(&offset, offsetMatrix, offset);

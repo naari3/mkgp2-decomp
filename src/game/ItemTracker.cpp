@@ -117,7 +117,6 @@ void ItemTracker_ReleaseLock(ItemObject *self) {
  * item's hitCooldown restarts at 300; 0: the slot is RACESLOT_PHASE_LOCKED
  * on its current target. */
 void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
-    int phase;
 
     if (self == 0) {
         return;
@@ -130,10 +129,10 @@ void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
         return;
     }
     if (enable != 0) {
-        phase = RACESLOT_PHASE_NONE;
+        int phase = RACESLOT_PHASE_NONE;
         GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     } else {
-        phase = RACESLOT_PHASE_LOCKED;
+        int phase = RACESLOT_PHASE_LOCKED;
         GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     }
     if (enable != 0) {

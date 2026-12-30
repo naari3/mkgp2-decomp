@@ -947,11 +947,12 @@ void KartDriver::GrantItemIfBounded(int id, unsigned char force) {
 
 /* Set the item off along `yaw`, following the slope of the ground ahead. */
 inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
-    float firstHeight, secondHeight;
+    float firstHeight;
 
     Vec3_Set(&velocity, 0.0f, 0.0f, 10.0f);
     Vec2_RotateY(&velocity, &velocity, yaw);
     if (ItemObject_GetGroundTypeAt(*origin, &firstHeight) != 0) {
+        float secondHeight;
         Vec probe;
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
@@ -1239,10 +1240,11 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
 static void BendLaunchVelocity(Vec *velocity, Vec position,
     float yaw, float length, float bend)
 {
-    float heightA, heightB;
+    float heightA;
     Vec3_Set(velocity, 0.0f, 0.0f, length);
     Vec2_RotateY(velocity, velocity, yaw);
     if (ItemObject_GetGroundTypeAt(position, &heightA) != 0) {
+        float heightB;
         Vec probe;
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);

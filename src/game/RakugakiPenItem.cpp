@@ -279,7 +279,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work) {
 /* Blocked, hit by an item, off the course or out of time: falls (tumbling
  * by the reaction) and fades. */
 void Item_RakugakiPen_FallRecovery(ItemObject *self, ItemWorkCommon *work) {
-    Vec initialRoot, followingRoot;
+    Vec initialRoot;
     switch (self->step) {
     case ITEM_STEP_SETUP: {
         ItemObject_GetGroundTypeAt(self->position, &work->groundY);
@@ -306,6 +306,7 @@ void Item_RakugakiPen_FallRecovery(ItemObject *self, ItemWorkCommon *work) {
             self->RideGround(ground, work->groundY);
         }
     } else {
+        Vec followingRoot;
         work->vel.y += -0.1f;
         self->MoveWithKart(work, &followingRoot);
     }

@@ -4,14 +4,16 @@
     python3 -I tools/helpers/narrow_locals.py FILE.cpp ...        # list only
     python3 -I tools/helpers/narrow_locals.py --write FILE.cpp ...
 
-Three moves are tried for every `T x;` without a value, each with a build of the
+Four moves are tried for every `T x;` without a value, each with a build of the
 unit, and kept when the object stays the same:
 
   value  `T x;` ... `x = v;`      -> `T x = v;`          (same block)
   block  every use in one block   -> declared inside that block
+  branch every block that uses it assigns it first -> declared in each
   loop   used only in `for (x = ` -> `for (T x = ` in each of those loops
 
-The passes repeat until nothing moves. A local that goes into a loop body and
+`T a, b;` is taken apart for this and what stays is put together again. The
+passes repeat until nothing moves. A local that goes into a loop body and
 is read there before it is written would lose its value between two rounds; the
 compiler gives the same code for it, so the script refuses such a move itself.
 Look at the diff all the same, and build before committing.
@@ -111,6 +113,37 @@ def blocks(s):
             yield name, s[:m.start()] + s[i:at] + ind[1] + decl + name + m[5] + ';\n' + s[at:]
 
 
+def branches(s):
+    c = blank(s)
+    for m, i, end, uses in locals_of(c):
+        if m[5]:
+            continue
+        spans, depth = [], 0
+        for k in range(i, end):
+            if c[k] == '{':
+                if depth == 0:
+                    start = k
+                depth += 1
+            elif c[k] == '}':
+                depth -= 1
+                if depth == 0:
+                    inside = [u for u in uses if start < u < k]
+                    if inside:
+                        spans.append(inside)
+        if len(spans) < 2 or sum(map(len, spans)) != len(uses):
+            continue
+        firsts = [u[0] for u in spans]
+        if not all(re.match(r'\s+%s = ' % m[4], c[line_start(c, a):]) and
+                   len(c[line_start(c, a):a]) == len(m[1]) + 4 for a in firsts):
+            continue
+        if any(c[line_start(c, a):a].strip() for a in firsts):
+            continue
+        t = s
+        for a in reversed(firsts):
+            t = t[:a] + m[2] + ' ' + m[3] + t[a:]
+        yield m[4], t[:m.start()] + t[i:]
+
+
 def loops(s):
     c = blank(s)
     for m, i, end, uses in locals_of(c):
@@ -132,6 +165,32 @@ def loops(s):
         yield m[4], t[:m.start()] + t[i:]
 
 
+MULTI = re.compile(r'^( {4,})' + TYPE + r'(\w+(?:, *\*?\w+)+);\n', re.M)
+
+
+def split(s):
+    """`T a, b;` as one line each; returns the groups for join()."""
+    c, groups = blank(s), []
+    for m in reversed([m for m in MULTI.finditer(c) if m[2].split()[0] not in NOT_TYPE]):
+        names = [n.strip() for n in (m[3] + m[4]).split(',')]
+        lines = [m[1] + m[2] + ' ' + n + ';\n' for n in names]
+        s = s[:m.start()] + ''.join(lines) + s[m.end():]
+        groups.append(lines)
+    return s, groups
+
+
+def join(s, groups):
+    """Puts the longest run of each group that still stands together on one line."""
+    for lines in groups:
+        runs = [lines[k:k + n] for n in range(len(lines), 1, -1) for k in range(len(lines) - n + 1)]
+        run = next((r for r in runs if ''.join(r) in s), None)
+        if run:
+            head = run[0][:run[0].rindex(' ') + 1]
+            names = [l.strip()[:-1].split(' ')[-1] for l in run]
+            s = s.replace(''.join(run), head + ', '.join(names) + ';\n', 1)
+    return s
+
+
 def norm(b):
     b = re.sub(r'\n+\S+\.o:\s+file format.*', '', b)
     return re.sub(r'\b[0-9a-f]+ <.*?>|<.*?>', '', re.sub(r'^\s*[0-9a-f]+:', '', b, flags=re.M))
@@ -149,9 +208,10 @@ def narrow(path):
     if want is None:
         return path, src, src, []
     want, names, failed, again = norm(want), [], set(), True
+    s, groups = split(s)
     while again:
         again = False
-        for pass_ in (loops, values, blocks):
+        for pass_ in (loops, values, blocks, branches):
             done = False
             while not done:
                 done = True
@@ -164,7 +224,7 @@ def narrow(path):
                         names.append(name)
                         break
                     failed.add(t)
-    return path, src, s, names
+    return path, src, join(s, groups) if names else src, names
 
 
 def main():

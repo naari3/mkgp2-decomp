@@ -90,8 +90,8 @@ void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
 /* One part of a hit flash: runs its scale and alpha keys (delayed by its
  * slot) for 30 frames, kept at its offset from the kart it hit. */
 void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
-    Vec parent, delta;
-    float t0, t1, s0, s1, s2, a0, a1, a2, blend;
+    Vec parent;
+    float t0, t1, s0, s1, s2, a0, a1, a2;
     if (self->work.driver) {
         self->work.driver->GetRootPosition(&parent);
     }
@@ -132,11 +132,11 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         self->scale = 0.0f;
         self->slot.alpha = 0.0f;
     } else if (phase < t1) {
-        blend = (1.0f / (t1 - t0)) * (phase - t0);
+        float blend = (1.0f / (t1 - t0)) * (phase - t0);
         self->scale = Lerp(s0, s1, blend);
         self->slot.alpha = Lerp(a0, a1, blend);
     } else if (phase < t2) {
-        blend = (1.0f / (t2 - t1)) * (phase - t1);
+        float blend = (1.0f / (t2 - t1)) * (phase - t1);
         self->scale = Lerp(s1, s2, blend);
         self->slot.alpha = Lerp(a1, a2, blend);
     } else {
@@ -167,6 +167,7 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->UpdateSlotRotScale();
     if ((unsigned char)self->slot.resource == FXMODEL_GRAY_HIT) {
+        Vec delta;
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);
         Vec3_SetLength(&delta, &delta, 0.1f);
         Vec3_Add_DestFirst(&delta, &self->pos, &delta);

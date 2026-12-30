@@ -262,11 +262,10 @@ void clItemViewer::Draw() {
 /* Loads the model of the current item with its display transform from the
  * item table, or one of the two coin models after the items. */
 void clItemViewer::LoadModel() {
-    float size;
     SAFE_DELETE(model);
     if (item < ITEM_NO_EQUIP) {
         stCSItemData *xform = Item_GetDisplayXform(item);
-        size = 0.02f * xform->scale;
+        float size = 0.02f * xform->scale;
         model = new clCSModel(ItemRes_GetModelPathByKey(item), 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
@@ -282,7 +281,7 @@ void clItemViewer::LoadModel() {
         scale = xform->scale;
     } else {
         const ViewerEntry *entry = &g_itemViewerEntries[item - ITEM_NO_EQUIP];
-        size = 0.02f * entry->xf.scale;
+        float size = 0.02f * entry->xf.scale;
         model = new clCSModel(entry->file, 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);

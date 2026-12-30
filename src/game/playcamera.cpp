@@ -434,7 +434,6 @@ inline Vec ZeroVec()
  * matrix (CAMHOLD_FOLLOW) or looks at the kart / the fixed point from where
  * it is; the world camera sits 8 above the kart's matrix. */
 void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
-    KartMovement *src;
 
     if (shake.IsActive() != 0) {
         shake.Step();
@@ -445,7 +444,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
         float x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1];
         float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
         float hi = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo;
-        src = this->src;
+        KartMovement *src = this->src;
         if (holdMode == CAMHOLD_FOLLOW) {
             Vec shaken = shake.GetOffset();
             view.m->SetTranslation( shaken.x + src->cameraOrientation.v[12], shaken.y + src->cameraOrientation.v[13], shaken.z + src->cameraOrientation.v[14]);
@@ -487,7 +486,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     if (worldObj != 0) {
         Matrix44 m;
         float out[3][4];
-        src = this->src;
+        KartMovement *src = this->src;
         m.Set(src->cameraOrientation);
         m.m[3][1] += 8.0f;
         Mtx4x4_TransposeTo4x3(&m, out);
