@@ -1719,18 +1719,17 @@ void clCarObject::EndDrift() {
         case ITEM_SPECIAL_COIN_M:
         case ITEM_FAIRY:
         case ITEM_MONSTER_SHIELD:
-        /* Ids past ITEM_NO_EQUIP: their g_itemClassTable rows are empty and
-         * no name is known for them. */
-        case 0xd5:
-        case 0xd6:
-        case 0xdc:
-        case 0xe2:
-        case 0xe8:
-        case 0xee:
-        case 0xf4:
-        case 0xfa:
-        case 0x101:
-        case 0x107:
+        /* The second ids of some of them (g_itemAliasTable). */
+        case ITEM_SPECIAL_COIN_M_ALIAS:
+        case ITEM_SPECIAL_COIN_L_ALIAS:
+        case ITEM_CAKE_ALIAS:
+        case ITEM_NIKU_ALIAS:
+        case ITEM_NINNIKU_ALIAS:
+        case ITEM_MELON_ALIAS:
+        case ITEM_GENKI_KINOKO_ALIAS:
+        case ITEM_OISII_BANANA_ALIAS:
+        case ITEM_FAIRY_ALIAS:
+        case ITEM_MONSTER_ESA_ALIAS:
             sl->Confirm();
             sl->owner->driver->itemBus->SnapshotAndClearSpawnFlags();
             break;
