@@ -20,8 +20,8 @@ TexMgr_Init
 TexMgr_Apply
 UI_PlaySeToggle
 UI_PlaySeDecide
-ItemDisplay_Destroy
-ItemDisplay_GetOrCreate
+TitleDisplay_Destroy
+TitleDisplay_GetOrCreate
 SetCoinCount
 GetCoinCount
 GetEarnedCoins
@@ -153,7 +153,7 @@ Item_RenderCharacterScaledFromJoint12
 Item_RenderFlyingFromKart
 Item_RenderHandheldByCharacter
 Item_SpawnGroundExplosionAndFX
-Item_SpawnHitBurstParticles
+Item_RakugakiPen_SplashInk
 JointByName_GetMatrix
 JointByName_GetMatrix4x4Transposed
 JointByName_GetWorldPosition
@@ -212,7 +212,7 @@ OnchiSpeaker_State1_Held
 OnchiSpeaker_State2_Flight
 PlayCursorMoveSE
 PlaySoundDSP
-PlayerData_ResolveUnlockedIdByIndex
+PlayerData::ResolveUnlockedIdByIndex
 PreloadEffectResources
 PreloadItemResources
 PreloadResource
@@ -226,7 +226,7 @@ ResCtrl_Init
 ResourceSlot_Load
 ResourceTable_GetChainNextId
 ResourceTable_GetFilePathPtr
-ResourceTable_GetFlagsByte
+ResourceTable_GetAnchor
 ResourceTable_GetGroupKey
 ResourceTable_GetOffsetXY
 ResourceTable_GetScaleXY
@@ -253,7 +253,7 @@ SpriteHandle_CreateDefault
 SpriteHandle_CreateEx
 SpriteHandle_Destroy
 SpriteHandle_RecomputeCull
-SpriteHandle_SetActiveFlag
+SpriteHandle_SetVisible
 SpriteHandle_SetCornerAlpha
 SpriteLayer_SetResource
 SpriteSlot_Destroy
@@ -356,7 +356,7 @@ SyncSlot_GetRecv
 SyncSlot_Reset
 CommBroadcast_ClearTable
 PcbSlot_ResetScratchAreas
-RingBuffer_GetRankSlot
+RingBuffer_GetCpuSlot
 RingBuffer_GetEntryHead
 RingBuffer_GetKartSlot
 PcbSlot_GetByIndex
@@ -773,7 +773,7 @@ Effect_SmokeRing3_Update
 Effect_DustBurst4_Update
 Effect_HitFlash_Update
 Effect_ExplosionPiece_Update
-Effect_KartOrbitSpark_Update
+Effect_KartSparkle_Update
 Effect_SparkPlain_Update
 Effect_StarBurst_Update
 Effect_SparkSpray_PlaceChildren

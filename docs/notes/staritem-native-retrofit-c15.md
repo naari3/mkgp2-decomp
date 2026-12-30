@@ -85,7 +85,7 @@ void StarItem_BoundToVictimTick(Item *item, StarWork *work)
         item->rotation.y = BuildOrientationFromYaw(lbl_806D63F8 + (lbl_806D6450 + Mtx44_GetYawOfPosZ(orientation)));
         Item_DecayVelocityScalar(item, lbl_806D63FC * KartFxParam_GetConst1p5(work->target));
         if (item->step == 3 && work->timer2 == 0) {
-            Item_SpawnHitBurstParticles(item, work, 3, lbl_806D63F8);
+            Item_RakugakiPen_SplashInk(item, work, 3, lbl_806D63F8);
             work->timer2 = 10;
         }
         if (work->timer3 == 0 && (((StarDriver *)work->target)->flags->bits & 0x10000ULL)) {
@@ -260,13 +260,13 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
                 item->velocity.y = lbl_806D6454;
                 item->velocity.x *= lbl_806D646C;
                 item->velocity.z *= lbl_806D646C;
-                Item_SpawnHitBurstParticles(item, work, 0, lbl_806D63F8);
+                Item_RakugakiPen_SplashInk(item, work, 0, lbl_806D63F8);
                 burstPos = item->pos;
                 SoundMgr_PlaySE_Positional(0x84, &burstPos, 0);
                 item->phase = 2; item->subphase = 0; item->reason = 4;
                 return;
             }
-            Item_SpawnHitBurstParticles(item, work, 2, lbl_806D63F8);
+            Item_RakugakiPen_SplashInk(item, work, 2, lbl_806D63F8);
             item->phase = 2; item->subphase = 0; item->reason = 6;
             return;
         }
@@ -283,7 +283,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             SpriteSlot_SetAnimFrameAndApplyScale(item->sprite, 0, lbl_806D63F8);
             SpriteSlot_SetScale(item->sprite, lbl_806D63F8);
             work->height = Vec3_ToYaw(&wallNormal);
-            Item_SpawnHitBurstParticles(item, work, 1, work->height);
+            Item_RakugakiPen_SplashInk(item, work, 1, work->height);
             effect = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
             if (effect != 0) {
                 Vec3_Copy((Vec3 *)(effect + 0x8C), &item->pos);

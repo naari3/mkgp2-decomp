@@ -1,7 +1,1 @@
 # name	section	size	mentions read	mentions written	files  (regenerated 2026-12-29 by lane 1: objects that src/game and include/game still spell by an address name, comments and compiler-made data (strings, floats, .sdata2, jump tables) left out; a definition counts as a mention)
-ClSound_SetPosXYZ_rodata_8037CEC4	.rodata	0x60	1	1	src/game/clsound/ClSound.cpp
-FaceEffect_rodata_803DB4B8	.rodata	0xE0	1	0	src/game/FaceEffect.cpp
-ItemViewer_rodata_803F1208	.rodata	0xC	1	0	src/game/ItemViewer.cpp
-Sci2Card_bss_805AC5F0	.bss	0x10	1	0	src/game/Sci2CardRW.cpp
-SetCourseParams_data_806CF10C	.sdata	0x4	1	2	src/game/clGame.cpp
-clMapAnimManager_LoadGroup_rodata_803E5D38	.rodata	0xC	1	0	src/game/MapAnim.cpp

@@ -88,7 +88,7 @@ race to pick the player's title.
 - `Item.cpp`: what all items share (homing, hitting a kart, holding the
   item in the hand, bouncing, the registry of items lying on the course).
 - One file per item: `Item_*.cpp`, `ItemObject_*.cpp`, `*Item.cpp`
-  (`BananaTriple.cpp`, `PieItem.cpp`, ...).
+  (`BananaItem.cpp`, `PieItem.cpp`, ...).
 - What an item does to a kart: `car_ItemEffectTable.inc`,
   `ItemEffectBus.cpp` (the kart's effect flags `ITEMFX_*`),
   `clHitReaction.cpp`.
