@@ -148,8 +148,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         self->sprite.castShadow = 1;
         ItemObject_GetGroundTypeAt(self->position, &state->groundY);
         state->groundY = self->position.y - state->groundY;
-        state->timers[0] = 300;
-        state->timers[1] = 0;
+        Timers_Start(state->timers, 300);
         self->subStep++;
         break;
     case ITEM_STEP_RUN:

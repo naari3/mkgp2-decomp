@@ -418,16 +418,12 @@ int clFlowClass::Update() {
  * indicator. Moving extra to (320, 374) again after drawing changes
  * nothing: the constructor put it there. */
 void clFlowClass::Draw() {
-    if (extra != 0) {
-        extra->Draw();
-    }
+    DrawSprite(extra);
     if (indicatorStarted != 0) {
         SprSlot_Create(RES_CCSEL_TA_HINT, 5);
         SprSlot_SetPos(320.0f, 378.0f);
         SprSlot_Commit();
-        if (indicator != 0) {
-            indicator->Draw();
-        }
+        DrawSprite(indicator);
     }
     if (mode) {
         if (selection != CCCLASS_100 && sprites[1] != 0) {
@@ -447,15 +443,9 @@ void clFlowClass::Draw() {
             sprites[2]->Draw();
         }
     }
-    if (sprites[selection] != 0) {
-        sprites[selection]->Draw();
-    }
-    if (left != 0) {
-        left->Draw();
-    }
-    if (right != 0) {
-        right->Draw();
-    }
+    DrawSprite(sprites[selection]);
+    DrawSprite(left);
+    DrawSprite(right);
     if (extra != 0) {
         extra->SetPos(320.0f, 374.0f);
     }
