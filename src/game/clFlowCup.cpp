@@ -90,17 +90,17 @@ const CupSide g_cupArrowPositions[8] = {
 };
 
 /* Fades the round marks and the message. */
-inline void clFlowCup::SetMarkAlpha(float a) {
-    marks[0].sprites[ROUND_MARK_NEXT]->alpha = a;
-    marks[0].sprites[ROUND_MARK_OPEN]->alpha = a;
-    marks[1].sprites[ROUND_MARK_NEXT]->alpha = a;
-    marks[1].sprites[ROUND_MARK_OPEN]->alpha = a;
-    marks[2].sprites[ROUND_MARK_NEXT]->alpha = a;
-    marks[2].sprites[ROUND_MARK_OPEN]->alpha = a;
-    marks[3].sprites[ROUND_MARK_NEXT]->alpha = a;
-    marks[3].sprites[ROUND_MARK_OPEN]->alpha = a;
-    message->alpha = a;
-    markAlpha = a;
+inline void clFlowCup::SetMarkAlpha(float alpha) {
+    marks[0].sprites[ROUND_MARK_NEXT]->alpha = alpha;
+    marks[0].sprites[ROUND_MARK_OPEN]->alpha = alpha;
+    marks[1].sprites[ROUND_MARK_NEXT]->alpha = alpha;
+    marks[1].sprites[ROUND_MARK_OPEN]->alpha = alpha;
+    marks[2].sprites[ROUND_MARK_NEXT]->alpha = alpha;
+    marks[2].sprites[ROUND_MARK_OPEN]->alpha = alpha;
+    marks[3].sprites[ROUND_MARK_NEXT]->alpha = alpha;
+    marks[3].sprites[ROUND_MARK_OPEN]->alpha = alpha;
+    message->alpha = alpha;
+    markAlpha = alpha;
 }
 
 inline void clFlowCup::ShowCupBanner(int sel) {

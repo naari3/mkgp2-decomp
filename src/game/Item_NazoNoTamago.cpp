@@ -162,7 +162,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls (SE_ITEM_HIT), and turns into the reaction its collision gives. */
 void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
-    Vec n;
+    Vec normal;
     int landed;
     int hit;
 
@@ -224,8 +224,8 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (self->CheckWallCollision(&n)) {
-                Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
+            if (self->CheckWallCollision(&normal)) {
+                Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
                 self->FaceVelocity();
             }
             if (self->AdvanceFallingDrop(4.0f, &landed, 0)) {

@@ -117,7 +117,7 @@ static inline void TickHeld(ItemObject *self, KuppaShellWork *w) {
  * bouncing off walls a few times and hopping along the ground, until a kart
  * hit, a wall stop, a fall or a timeout. */
 void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
-    Vec n;
+    Vec normal;
     int hit;
     int landed;
     float gy;
@@ -177,10 +177,10 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (self->CheckWallCollision(&n)) {
+        if (self->CheckWallCollision(&normal)) {
             Item_UseBounce(w->bounces);
             if (w->bounces != 0) {
-                Item_BounceOffWall(0.5f, 0.0f, self, n, SE_ITEM_HIT, HITFX_LARGE);
+                Item_BounceOffWall(0.5f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_LARGE);
             } else {
                 self->HitOffAndStop();
                 w->StopRollSE();
@@ -215,7 +215,7 @@ void Item_KuppaShell_Held(ItemObject *self, KuppaShellWork *w) {
 /* Rolls on, spinning, bouncing off walls and turning down slopes, and
  * fades out once the fade delay is up. */
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
-    Vec n;
+    Vec normal;
     int landed;
     float gy;
 
@@ -236,8 +236,8 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
     self->AccelForClass(12.0f, 17.0f);
     Angle_TurnBy(self->rotation.y, 15.0f);
     self->EaseScale(8.0f);
-    if (self->CheckWallCollision(&n)) {
-        Item_BounceOffWall(0.5f, 0.0f, self, n, 0, HITFX_NONE);
+    if (self->CheckWallCollision(&normal)) {
+        Item_BounceOffWall(0.5f, 0.0f, self, normal, 0, HITFX_NONE);
     }
     if (self->AdvanceFallingDrop(2.5f, &landed, &gy) && landed != 0) {
         self->velocity.y *= 0.1f;

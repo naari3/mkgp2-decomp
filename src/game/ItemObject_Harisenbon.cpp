@@ -340,19 +340,19 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         }
 
         self->EaseScale(1.0f);
-        int res = self->CheckCollision();
-        switch (res) {
+        int result = self->CheckCollision();
+        switch (result) {
         case ITEMCOLL_HIT:
             self->SayHit(sub->driver);
         case ITEMCOLL_BLOCKED:
-            if (res == ITEMCOLL_BLOCKED) {
+            if (result == ITEMCOLL_BLOCKED) {
                 self->SayBlocked(sub->driver);
             }
         case ITEMCOLL_DEFLECTED:
-            if (res == ITEMCOLL_DEFLECTED) {
+            if (result == ITEMCOLL_DEFLECTED) {
                 self->SayDeflected(sub->driver);
             }
-            if ((sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) && res == ITEMCOLL_DEFLECTED) {
+            if ((sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) && result == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -367,7 +367,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             } else {
                 sub->rebound = 0;
             }
-            Item_NoteDirectHit(&sub->phase, res);
+            Item_NoteDirectHit(&sub->phase, result);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
@@ -401,9 +401,9 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         }
         if (sub->phase != HARISENBON_PHASE_PLANTED) {
             if (sub->phase == HARISENBON_PHASE_THROWN || sub->phase == HARISENBON_PHASE_LUNGING) {
-                res = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->height);
+                result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->height);
             } else {
-                res = self->AdvanceFallingDrop(0.0f, &landed, 0);
+                result = self->AdvanceFallingDrop(0.0f, &landed, 0);
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     self->velocity.x *= 0.8f;
@@ -416,7 +416,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                     }
                 }
             }
-            if (res == ITEMCOLL_NONE && sub->phase != HARISENBON_PHASE_THROWN) {
+            if (result == ITEMCOLL_NONE && sub->phase != HARISENBON_PHASE_THROWN) {
                 self->HitOffAndReact(ITEM_REACT_FELL);
                 return;
             }

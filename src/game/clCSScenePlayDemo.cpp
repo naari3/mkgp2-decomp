@@ -349,14 +349,14 @@ unsigned char DemoRace::Tick() {
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
     ai->Update();
     if (IsRaceStarted() == 1) {
-        Waypoint *a = paths->LookupCheckpointOffset(0, 0);
-        Waypoint *b = paths->LookupCheckpointOffset(0, 1);
+        Waypoint *start = paths->LookupCheckpointOffset(0, 0);
+        Waypoint *end = paths->LookupCheckpointOffset(0, 1);
         Vec from = {0.0f, 0.0f, 0.0f};
-        from.x = a->x;
-        from.z = a->z;
+        from.x = start->x;
+        from.z = start->z;
         Vec to = {0.0f, 0.0f, 0.0f};
-        to.x = b->x;
-        to.z = b->z;
+        to.x = end->x;
+        to.z = end->z;
         if (g_carObjects[0]->GetDriver()->IsBehind(&from, &to) == 1)
             reverseFlag->SetReversing(1);
         else reverseFlag->SetReversing(0);

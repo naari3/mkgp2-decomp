@@ -276,7 +276,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
 /* Bounces, wobbling in size, until it touches the ground (ITEM_REACT_LANDED,
  * leaving at speed 1.5 upwards) or there is none (ITEM_REACT_FELL). */
 void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
-    Vec n;
+    Vec normal;
     float y;
 
     switch (self->subStep) {
@@ -316,8 +316,8 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         break;
     }
     self->BackOnTrackAfter(w->timers[1]);
-    if (self->CheckWallCollision(&n)) {
-        Item_BounceOffWall(0.05f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
+    if (self->CheckWallCollision(&normal)) {
+        Item_BounceOffWall(0.05f, 2.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
         self->FaceVelocity();
     }
     if (ItemObject_GetGroundTypeAt(self->position, &y)) {

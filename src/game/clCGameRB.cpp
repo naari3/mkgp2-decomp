@@ -613,10 +613,10 @@ RRPathFollower::RRPathFollower(const Vec *pos) {
 /* Puts the rival's kart (a CPU kart, Mario) on start slot startSlot,
  * unhittable, with kart parameter set kKartParams_CcVariant5_150cc, and takes
  * its timings from course (the challenge's RIRivalInfo). */
-RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
+RIRival::RIRival(PathManager *paths, int startSlot, const RIRivalInfo *course) {
     info = course;
     car = 0;
-    path = p;
+    path = paths;
     GetStartPosition(startSlot, &pos.x, &pos.y, &pos.z);
     if (g_ccClass == CCCLASS_150) {
         car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, 5, 0, 0);
@@ -827,10 +827,10 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
 /* The pointer is const itself, which makes it a copy of its own: a caller that
  * has already read f->lane reads it again here (as the target does in
  * RIRival::Tactics). */
-static void RR_SetLane(RRPathFollower *const f, int lane) {
-    if (lane >= 0 && lane < 3 && f->lane != lane) {
-        f->lane = lane;
-        f->needsSearch = 1;
+static void RR_SetLane(RRPathFollower *const path, int lane) {
+    if (lane >= 0 && lane < 3 && path->lane != lane) {
+        path->lane = lane;
+        path->needsSearch = 1;
     }
 }
 
@@ -908,7 +908,7 @@ void RIRival::Tactics() {
     Vec hit;
     Vec nrm;
     float (*mtx)[4];
-    RRPathFollower *f;
+    RRPathFollower *path;
     int lane;
 
     if (info == 0 || !IsRaceStarted() || holdFrames > 0) {
@@ -940,19 +940,19 @@ void RIRival::Tactics() {
     float dot = PSVECDotProduct(&dir, &side);
 
     PickAccel(dist);
-    f = follower;
-    lane = f->lane;
+    path = follower;
+    lane = path->lane;
     if (dist > 300.0f || dist < -300.0f) {
         if (laneCooldown == 0) {
-            RR_SetLane(f, 1);
+            RR_SetLane(path, 1);
             laneCooldown = 120;
         }
     } else if (dist > 0.0f) {
         if (dot > 0.0f && dot < 50.0f) {
-            if (f->lane == 2) {
-                lane = f->lane - 1;
+            if (path->lane == 2) {
+                lane = path->lane - 1;
             } else {
-                lane = f->lane + 1;
+                lane = path->lane + 1;
             }
         }
         if (dot < 0.0f && dot > -50.0f) {

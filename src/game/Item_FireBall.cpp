@@ -258,7 +258,7 @@ static inline void TickHeld(ItemObject *self, ThrownItemWork *w) {
  * 8 times within 300 frames, with sparks at each bounce and
  * SE_FIREBALL_THROW. */
 void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
-    Vec n;
+    Vec normal;
     int landed;
     float gy;
 
@@ -332,9 +332,9 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             return;
         }
         if (self->subStep == FIREBALL_BOUNCE) {
-            if (self->CheckWallCollision(&n)) {
-                Item_BounceOffWall(1.0f, 0.0f, self, n, 0, HITFX_NONE);
-                self->rotation.y = Vec3_ToYaw(&n);
+            if (self->CheckWallCollision(&normal)) {
+                Item_BounceOffWall(1.0f, 0.0f, self, normal, 0, HITFX_NONE);
+                self->rotation.y = Vec3_ToYaw(&normal);
                 Item_UseBounce(w->bounces);
                 if (w->bounces != 0) {
                     if (w->timers[2] == 0) {

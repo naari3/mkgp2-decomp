@@ -279,9 +279,9 @@ extern const Vec g_driftSparkColor;
 
 /* Interpolates between keys i and i + 1 when t lies between them. */
 inline void FlameCurve::Segment(int i, float t, float *out) {
-    const FlameCurve *c = this;
-    if (c->keys[i] <= t && t < c->keys[i + 1]) {
-        *out = (t - c->keys[i]) * ((c->values[i + 1] - c->values[i]) / (c->keys[i + 1] - c->keys[i])) + c->values[i];
+    const FlameCurve *curve = this;
+    if (curve->keys[i] <= t && t < curve->keys[i + 1]) {
+        *out = (t - curve->keys[i]) * ((curve->values[i + 1] - curve->values[i]) / (curve->keys[i + 1] - curve->keys[i])) + curve->values[i];
     }
 }
 
@@ -1203,33 +1203,33 @@ void KartFx_Smoke_Update(DrawEffect *self)
 }
 
 /* Each piece takes the place of the one ahead of it. */
-static inline void ShiftBack(DrawEffectWork *c) {
+static inline void ShiftBack(DrawEffectWork *mark) {
     int i;
     for (i = 4; i >= 1; i--) {
-        DrawEffect *cur = c->children[i];
-        if (cur != 0 && c->children[i - 1] != 0) {
-            Vec3_Copy(&cur->pos, &c->children[i - 1]->pos);
-            Vec3_Copy(&c->children[i]->rot, &c->children[i - 1]->rot);
-            c->children[i]->scale = c->children[i - 1]->scale;
-            c->children[i]->work.tireMark.drawn = c->children[i - 1]->work.tireMark.drawn;
+        DrawEffect *cur = mark->children[i];
+        if (cur != 0 && mark->children[i - 1] != 0) {
+            Vec3_Copy(&cur->pos, &mark->children[i - 1]->pos);
+            Vec3_Copy(&mark->children[i]->rot, &mark->children[i - 1]->rot);
+            mark->children[i]->scale = mark->children[i - 1]->scale;
+            mark->children[i]->work.tireMark.drawn = mark->children[i - 1]->work.tireMark.drawn;
         }
     }
 }
 
 /* The matrix of the wheel on the ground that this track belongs to. */
-static inline void GetWheelMatrix(DrawEffect *self, DrawEffectWork *c, float (*m)[4]) {
+static inline void GetWheelMatrix(DrawEffect *self, DrawEffectWork *mark, float (*m)[4]) {
     switch (self->variant) {
     case 0:
-        c->driver->GetJointMatrix44(KARTJOINT_GROUND_RL, m);
+        mark->driver->GetJointMatrix44(KARTJOINT_GROUND_RL, m);
         break;
     case 1:
-        c->driver->GetJointMatrix44(KARTJOINT_GROUND_RR, m);
+        mark->driver->GetJointMatrix44(KARTJOINT_GROUND_RR, m);
         break;
     case 2:
-        c->driver->GetJointMatrix44(KARTJOINT_GROUND_FL, m);
+        mark->driver->GetJointMatrix44(KARTJOINT_GROUND_FL, m);
         break;
     case 3:
-        c->driver->GetJointMatrix44(KARTJOINT_GROUND_FR, m);
+        mark->driver->GetJointMatrix44(KARTJOINT_GROUND_FR, m);
         break;
     }
 }
@@ -1243,7 +1243,7 @@ static inline void GetWheelMatrix(DrawEffect *self, DrawEffectWork *c, float (*m
  * 2 fades the chain out. */
 void KartFx_TireMark_Update(DrawEffect *self)
 {
-    DrawEffectWork *c = &self->work;
+    DrawEffectWork *mark = &self->work;
     float m[4][4];
     float mc[4][4];
     float ms[4][4];
@@ -1252,7 +1252,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
     int i;
 
     if (self->work.tireMark.place == 0) {
-        GetWheelMatrix(self, c, m);
+        GetWheelMatrix(self, mark, m);
         float groundY;
 
         Mtx44_GetTranslation_ColMajor(&pos, m);
@@ -1263,7 +1263,7 @@ void KartFx_TireMark_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        switch (c->tireMark.ground) {
+        switch (mark->tireMark.ground) {
         case TERRAIN_ROAD:
             self->slot.flags = 0;
             break;
@@ -1277,68 +1277,68 @@ void KartFx_TireMark_Update(DrawEffect *self)
             self->slot.flags = 0;
             break;
         }
-        if (c->tireMark.place == 5) {
+        if (mark->tireMark.place == 5) {
             self->slot.flags++;
         }
         self->slot.draw = TireSprite_Queue;
         self->slot.alpha = 0.8f;
         self->slot.visible = 0;
-        c->tireMark.drawn = 0;
-        if (c->tireMark.place == 0) {
-            Vec3_Copy(&c->offset, &pos);
+        mark->tireMark.drawn = 0;
+        if (mark->tireMark.place == 0) {
+            Vec3_Copy(&mark->offset, &pos);
     for (i = 0; i < 5; i++) {
-        c->children[i] = DrawEffect_SpawnDirect(KartFx_TireMark_Update);
-        if (c->children[i] != 0) {
-            c->children[i]->work.tireMark.place = i + 1;
-            c->children[i]->work.tireMark.ground = c->tireMark.ground;
-            c->children[i]->work.driver = c->driver;
+        mark->children[i] = DrawEffect_SpawnDirect(KartFx_TireMark_Update);
+        if (mark->children[i] != 0) {
+            mark->children[i]->work.tireMark.place = i + 1;
+            mark->children[i]->work.tireMark.ground = mark->tireMark.ground;
+            mark->children[i]->work.driver = mark->driver;
         }
     }
         }
-        int idx = KartFx_GetCharacter(c->driver);
+        int idx = KartFx_GetCharacter(mark->driver);
         if (idx < 0) {
-            c->tireMark.halfWidth = 2;
+            mark->tireMark.halfWidth = 2;
         } else {
-            c->tireMark.halfWidth = (int)g_tireMarkScales[idx];
+            mark->tireMark.halfWidth = (int)g_tireMarkScales[idx];
         }
         self->state++;
     }
     case DRAWEFFECT_STATE_RUN:
-        if (c->tireMark.place == 0) {
-            if (6.0f < Vec3_Distance(&pos, &c->offset)) {
-                ShiftBack(c);
-                if (c->children[0] != 0) {
-                    Vec3_Subtract_DestFirst(&travel, &pos, &c->offset);
-                    Vec3_Copy(&c->children[0]->pos, &pos);
-                    c->children[0]->rot.x = Vec3_ToPitch(&travel);
-                    c->children[0]->rot.y = Vec3_ToYaw(&travel);
-                    c->children[0]->rot.z = Item_ProbeLateralGroundPitch(c->children[0]->pos,
-                                                                         c->children[0]->rot.y, 2.0f,
+        if (mark->tireMark.place == 0) {
+            if (6.0f < Vec3_Distance(&pos, &mark->offset)) {
+                ShiftBack(mark);
+                if (mark->children[0] != 0) {
+                    Vec3_Subtract_DestFirst(&travel, &pos, &mark->offset);
+                    Vec3_Copy(&mark->children[0]->pos, &pos);
+                    mark->children[0]->rot.x = Vec3_ToPitch(&travel);
+                    mark->children[0]->rot.y = Vec3_ToYaw(&travel);
+                    mark->children[0]->rot.z = Item_ProbeLateralGroundPitch(mark->children[0]->pos,
+                                                                         mark->children[0]->rot.y, 2.0f,
                                                                          1.0f);
-                    c->children[0]->scale = Vec3_Magnitude(&travel);
-                    c->children[0]->work.tireMark.drawn = 1;
+                    mark->children[0]->scale = Vec3_Magnitude(&travel);
+                    mark->children[0]->work.tireMark.drawn = 1;
                 }
                 for (i = 0; i < 5; i++) {
-                    if (c->children[i] != 0) {
-                        Vec3_Copy(&c->children[i]->slot.fixedPos, &pos);
+                    if (mark->children[i] != 0) {
+                        Vec3_Copy(&mark->children[i]->slot.fixedPos, &pos);
                     }
-                    c->children[i]->ChainBuildMatrix(mc);
-                    c->children[i]->ChainUpdateEnds();
+                    mark->children[i]->ChainBuildMatrix(mc);
+                    mark->children[i]->ChainUpdateEnds();
                 }
                 for (i = 4; i > 0; i--) {
-                    c->children[i]->ChainLink(c->children[i - 1]);
-                    if (c->children[i] != 0 && c->children[i - 1] != 0) {
-                        if (c->children[i]->work.tireMark.drawn == 0) {
-                            c->children[i - 1]->slot.flags |= SPRITE_ALWAYS_VISIBLE;
+                    mark->children[i]->ChainLink(mark->children[i - 1]);
+                    if (mark->children[i] != 0 && mark->children[i - 1] != 0) {
+                        if (mark->children[i]->work.tireMark.drawn == 0) {
+                            mark->children[i - 1]->slot.flags |= SPRITE_ALWAYS_VISIBLE;
                         } else {
-                            c->children[i - 1]->slot.flags &= ~SPRITE_ALWAYS_VISIBLE;
+                            mark->children[i - 1]->slot.flags &= ~SPRITE_ALWAYS_VISIBLE;
                         }
                     }
                 }
-                Vec3_Copy(&c->offset, &pos);
+                Vec3_Copy(&mark->offset, &pos);
             }
             Vec3_Copy(&self->pos, &pos);
-            Vec3_Subtract_DestFirst(&self->vel, &self->pos, &c->offset);
+            Vec3_Subtract_DestFirst(&self->vel, &self->pos, &mark->offset);
             self->scale = Vec3_Magnitude(&self->vel);
             self->rot.x = Vec3_ToPitch(&self->vel);
             self->rot.y = Vec3_ToYaw(&self->vel);
@@ -1346,13 +1346,13 @@ void KartFx_TireMark_Update(DrawEffect *self)
                                                          1.0f);
             self->ChainBuildMatrix(ms);
             self->ChainUpdateEnds();
-            c->children[0]->ChainLink(self);
+            mark->children[0]->ChainLink(self);
             Vec3_Copy(&self->slot.fixedPos, &pos);
         }
         if (self->finished == TIREMARK_DETACH) {
-            if (c->tireMark.place == 0) {
+            if (mark->tireMark.place == 0) {
                 for (i = 0; i < 5; i++) {
-                    DrawEffect_FinishAndClear(&c->children[i]);
+                    DrawEffect_FinishAndClear(&mark->children[i]);
                 }
             }
             self->state++;
@@ -1361,13 +1361,13 @@ void KartFx_TireMark_Update(DrawEffect *self)
         if (self->finished == TIREMARK_FADE) {
             self->slot.alpha -= 0.02f;
             for (i = 0; i < 5; i++) {
-                if (c->children[i] != 0) {
-                    c->children[i]->slot.alpha = self->slot.alpha;
+                if (mark->children[i] != 0) {
+                    mark->children[i]->slot.alpha = self->slot.alpha;
                 }
             }
             if (self->slot.alpha < 0.0f) {
                 for (i = 0; i < 5; i++) {
-                    DrawEffect_FreeIfAny(&c->children[i]);
+                    DrawEffect_FreeIfAny(&mark->children[i]);
                 }
                 self->Free();
                 return;
@@ -1382,10 +1382,10 @@ void KartFx_TireMark_Update(DrawEffect *self)
         break;
     }
 
-    if (c->tireMark.drawn) {
-        if (c->driver->effectsEnabled == 0) {
+    if (mark->tireMark.drawn) {
+        if (mark->driver->effectsEnabled == 0) {
             self->slot.visible = 0;
-        } else self->HideInFirstPerson(c->driver);
+        } else self->HideInFirstPerson(mark->driver);
     }
 }
 
@@ -3417,15 +3417,15 @@ enum KartTintStep { KARTTINT_START, KARTTINT_HOLD, KARTTINT_FADE };
 /* Tints the kart red (ITEMFX_ENRAKU), green (ITEMFX_ONARA) or blue
  * (ITEMFX_BIKUURI_BALL), fading in and out, and restores it at the end. */
 void KartFx_KartTint_Update(DrawEffect *self) {
-    ItemEffectBus *s = self->work.driver->itemBus;
+    ItemEffectBus *items = self->work.driver->itemBus;
     int red = 0;
-    if (s->HasFlag(ITEMFX_ENRAKU)) red = 1;
+    if (items->HasFlag(ITEMFX_ENRAKU)) red = 1;
     int green = 0;
-    if (s->HasFlag(ITEMFX_ONARA)) green = 1;
+    if (items->HasFlag(ITEMFX_ONARA)) green = 1;
     int blue = 0;
-    if (s->HasFlag(ITEMFX_BIKUURI_BALL)) blue = 1;
+    if (items->HasFlag(ITEMFX_BIKUURI_BALL)) blue = 1;
     int interrupt = 0;
-    if (s->HasFlag(ITEMFX_ITEM_STRUCK)) interrupt = 1;
+    if (items->HasFlag(ITEMFX_ITEM_STRUCK)) interrupt = 1;
     if (self->finished) { self->ResetShadow(); self->Free(); return; }
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -3582,34 +3582,34 @@ void KartFx_Curse_Update(DrawEffect *self) {
  * frame. */
 void Effect_KakukakuSpawner_Update(DrawEffect *self)
 {
-    DrawEffectWork *d = &self->work;
+    DrawEffectWork *group = &self->work;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        d->children[0] = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
-        d->children[1] = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
+        group->children[0] = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
+        group->children[1] = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
         self->slot.alpha = 0.0f;
-        d->kakukaku.angle = 0.0f;
-        d->kakukaku.speed = 0.0f;
-        d->timers[0] = 0;
+        group->kakukaku.angle = 0.0f;
+        group->kakukaku.speed = 0.0f;
+        group->timers[0] = 0;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
 
     if (self->finished) {
-        if (d->children[0] != 0) {
-            d->children[0]->finished = 1;
+        if (group->children[0] != 0) {
+            group->children[0]->finished = 1;
         }
-        if (d->children[1] != 0) {
-            d->children[1]->finished = 1;
+        if (group->children[1] != 0) {
+            group->children[1]->finished = 1;
         }
-        d->children[0] = 0;
-        d->children[1] = 0;
+        group->children[0] = 0;
+        group->children[1] = 0;
         self->Free();
         return;
     }
-    ItemEffectBus *st = d->driver->itemBus;
+    ItemEffectBus *st = group->driver->itemBus;
     int active = 0;
     if (st->HasFlag(ITEMFX_DEKATIBI_TIYA)) {
         active = 1;
@@ -3622,34 +3622,34 @@ void Effect_KakukakuSpawner_Update(DrawEffect *self)
     } else if (self->FadeStep(0.1f)) {
         self->slot.alpha = 0.0f;
     }
-    if (d->timers[0] == 0) {
-        d->kakukaku.speed = DEG_TO_RAD(Rand_RangeFloat(1.0f, 6.0f));
-        d->timers[0] = Rand_RangeInt(30, 60);
+    if (group->timers[0] == 0) {
+        group->kakukaku.speed = DEG_TO_RAD(Rand_RangeFloat(1.0f, 6.0f));
+        group->timers[0] = Rand_RangeInt(30, 60);
     }
-    Angle_Turn(d->kakukaku.angle, d->kakukaku.speed);
-    self->HideInFirstPerson(d->driver);
+    Angle_Turn(group->kakukaku.angle, group->kakukaku.speed);
+    self->HideInFirstPerson(group->driver);
     for (int i = 0; i < 2; i++) {
-        if (d->children[i] != 0) {
+        if (group->children[i] != 0) {
             Vec wheel;
             if (i == 0) {
-                d->driver->GetJointTranslation(KARTJOINT_TIRE_RL, &wheel);
+                group->driver->GetJointTranslation(KARTJOINT_TIRE_RL, &wheel);
             } else {
-                d->driver->GetJointTranslation(KARTJOINT_TIRE_RR, &wheel);
+                group->driver->GetJointTranslation(KARTJOINT_TIRE_RR, &wheel);
             }
             float offs[4] = { 0.0f, DEG_TO_RAD(270.0f), DEG_TO_RAD(90.0f), DEG_TO_RAD(180.0f) };
-            float pulse = 0.8f * ((1.0f + sinf(Angle_Wrap(d->kakukaku.angle + offs[i]))) / 2.0f) + 0.2f;
+            float pulse = 0.8f * ((1.0f + sinf(Angle_Wrap(group->kakukaku.angle + offs[i]))) / 2.0f) + 0.2f;
             if (self->slot.visible) {
-                d->children[i]->Kakukaku_FollowItem(wheel, 0.9f, self->slot.alpha * pulse);
+                group->children[i]->Kakukaku_FollowItem(wheel, 0.9f, self->slot.alpha * pulse);
             } else {
-                d->children[i]->Kakukaku_FollowItem(wheel, 0.9f, 0.0f);
+                group->children[i]->Kakukaku_FollowItem(wheel, 0.9f, 0.0f);
             }
-            d->children[i]->work.ramp.t += 1.0f / 140.0f;
-            if (1.0f < d->children[i]->work.ramp.t) {
-                d->children[i]->work.ramp.t -= 1.0f;
+            group->children[i]->work.ramp.t += 1.0f / 140.0f;
+            if (1.0f < group->children[i]->work.ramp.t) {
+                group->children[i]->work.ramp.t -= 1.0f;
             }
         }
     }
-    Timers_Tick(d->timers);
+    Timers_Tick(group->timers);
 }
 
 /* Spawns four curse puffs (Effect_CurseSmoke_Update) at each rear wheel
@@ -4028,12 +4028,12 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
         return;
     }
     if (self->work.timers[1] == 0) {
-        int n = 4;
+        int count = 4;
 
         if (self->work.spawner.count) {
-            n = 1;
+            count = 1;
         }
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < count; i++) {
             DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (smoke == 0) {
                 continue;

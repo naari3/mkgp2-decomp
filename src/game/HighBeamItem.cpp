@@ -207,17 +207,17 @@ static float HighBeam_Scale(ItemObject *self) {
 
 /* Scales the light on the wall, where the beam reaches it at reach of dist,
  * and fades it with the distance. */
-static inline void SetGlow(DrawEffect *e, ItemObject *self, float dist, float reach) {
-    if (e->scale < 0.2f) {
-        e->scale = 0.2f;
+static inline void SetGlow(DrawEffect *effect, ItemObject *self, float dist, float reach) {
+    if (effect->scale < 0.2f) {
+        effect->scale = 0.2f;
     }
-    if (1.0f < e->scale) {
-        e->scale = 1.0f;
+    if (1.0f < effect->scale) {
+        effect->scale = 1.0f;
     }
-    e->scale *= 0.2f * self->scale;
-    e->slot.alpha = (dist - reach) / dist;
-    if (1.0f < e->slot.alpha) {
-        e->slot.alpha = 1.0f;
+    effect->scale *= 0.2f * self->scale;
+    effect->slot.alpha = (dist - reach) / dist;
+    if (1.0f < effect->slot.alpha) {
+        effect->slot.alpha = 1.0f;
     }
 }
 

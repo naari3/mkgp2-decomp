@@ -86,18 +86,18 @@ struct RCQuadEdges {
     }
 };
 
-/* Whether p is inside g_reverseStartQuad seen from above. */
-static unsigned char RC_InsideStartQuad(Vec *p, const RCQuadEdges &edges) {
-    float dx = p->x - g_reverseStartQuad[1].x;
-    float dz = -(p->z - g_reverseStartQuad[1].y);
+/* Whether pos is inside g_reverseStartQuad seen from above. */
+static unsigned char RC_InsideStartQuad(Vec *pos, const RCQuadEdges &edges) {
+    float dx = pos->x - g_reverseStartQuad[1].x;
+    float dz = -(pos->z - g_reverseStartQuad[1].y);
     if (dz * edges.e[0].x + dx * edges.e[0].y > 0.0f) {
         return 0;
     }
     if (dz * edges.e[1].x + dx * edges.e[1].y > 0.0f) {
         return 0;
     }
-    dx = p->x - g_reverseStartQuad[3].x;
-    dz = -(p->z - g_reverseStartQuad[3].y);
+    dx = pos->x - g_reverseStartQuad[3].x;
+    dz = -(pos->z - g_reverseStartQuad[3].y);
     if (dz * edges.e[2].x + dx * edges.e[2].y > 0.0f) {
         return 0;
     }

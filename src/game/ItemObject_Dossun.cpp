@@ -96,11 +96,11 @@ void Item_Tick_Dossun(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
-static float Dossun_ClampPitch(float p) {
-    if (DEG_TO_RAD(10.0f) < Math_FAbs(p)) {
-        p = DEG_TO_RAD(10.0f) * (p / Math_FAbs(p));
+static float Dossun_ClampPitch(float pitch) {
+    if (DEG_TO_RAD(10.0f) < Math_FAbs(pitch)) {
+        pitch = DEG_TO_RAD(10.0f) * (pitch / Math_FAbs(pitch));
     }
-    return p;
+    return pitch;
 }
 
 /* The Dossun's (Thwomp's) steps after ITEM_STEP_HELD, and their sub steps
@@ -163,7 +163,7 @@ static inline void LiftOff(ItemObject *self, DossunWork *w) {
 /* The Dossun's active state (DossunStep). An item that hits it while it
  * rises sends it into the drop reaction, as does rising off the ground. */
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
-    Vec n;
+    Vec normal;
     Vec next;
     float gy;
 
@@ -205,8 +205,8 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->React(ITEM_REACT_ITEM_HIT);
             break;
         }
-        if (self->CheckWallCollision(&n)) {
-            Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_LAND, HITFX_LARGE);
+        if (self->CheckWallCollision(&normal)) {
+            Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_LAND, HITFX_LARGE);
         }
         Vec3_Add_DestFirst(&next, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(next, &gy)) {

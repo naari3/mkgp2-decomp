@@ -143,7 +143,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls (SE_ITEM_HIT), and turns into the reaction its collision gives. */
 void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
-    Vec n;
+    Vec normal;
     int hit;
 
     switch (self->step) {
@@ -203,8 +203,8 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n)) {
-            Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
+        if (self->CheckWallCollision(&normal)) {
+            Item_BounceOffWall(0.2f, 2.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             self->FaceVelocity();
             self->HitOffAndReact(ITEM_REACT_WALL);
             return;

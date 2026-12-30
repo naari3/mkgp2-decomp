@@ -115,9 +115,9 @@ static const ArrowLayout courseArrows[16] = {
         { 492.0f, 185.0f, -130.0f, 0.0f, 0.0f, 0.0f },
     };
 
-static inline void SetWhiteAlpha(ResCtrl *ctrl, float a) {
-    unsigned char alpha = (unsigned char)(255.0f*a);
-    ctrl->SetColor(0xFFFFFF00u|alpha);
+static inline void SetWhiteAlpha(ResCtrl *ctrl, float alpha) {
+    unsigned char bits = (unsigned char)(255.0f * alpha);
+    ctrl->SetColor(0xFFFFFF00u | bits);
 }
 
 inline void clFlowCourse::UpdatePreview(int track) {
@@ -166,14 +166,14 @@ inline void CoursePulse::FadeOut() {
         timer = 0;
     }
 }
-static inline void ShowPulse(CoursePulse *p) {
-    if (p) {
-        p->FadeIn();
+static inline void ShowPulse(CoursePulse *pulse) {
+    if (pulse) {
+        pulse->FadeIn();
     }
 }
-static inline void HidePulse(CoursePulse *p) {
-    if (p) {
-        p->FadeOut();
+static inline void HidePulse(CoursePulse *pulse) {
+    if (pulse) {
+        pulse->FadeOut();
     }
 }
 inline float CoursePulse::GetAlpha() {
@@ -213,9 +213,9 @@ inline CoursePulse::CoursePulse() {
     timer = 0;
     sprite = new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
 }
-inline CourseIcon::CourseIcon(int n) {
+inline CourseIcon::CourseIcon(int icon) {
     layer = 5;
-    index = n;
+    index = icon;
     ctrl.resId = (short)(index + RES_VS_ID_ICON_1);
     ctrl.Show(-300.0f, -300.0f, 1.0f);
     ctrl.SetColor(0xFFFFFF00);

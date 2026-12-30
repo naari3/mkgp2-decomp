@@ -163,7 +163,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
  * bouncing off walls (SE_ITEM_HIT), and turns into the reaction its
  * collision gives. */
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
-    Vec n;
+    Vec normal;
     int hit;
 
     switch (self->step) {
@@ -222,8 +222,8 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n)) {
-            Item_BounceOffWall(0.1f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
+        if (self->CheckWallCollision(&normal)) {
+            Item_BounceOffWall(0.1f, 2.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             self->HitOffAndReact(ITEM_REACT_WALL);
             return;
         }

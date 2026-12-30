@@ -1473,11 +1473,11 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         t = 80.0f + self->sprite.frame;
         Vec *sp = &scale;
         Vec_SetUniform(sp, self->scale);
-        ScaleCurve *c = &g_lightAttachmentScaleCurve;
+        ScaleCurve *curve = &g_lightAttachmentScaleCurve;
         for (int i = 0; i < 4; i++) {
-            if (c->t[i] <= t && t <= c->t[i + 1]) {
-                const ScaleCurve *key = c;
-                float blend = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
+            if (curve->t[i] <= t && t <= curve->t[i + 1]) {
+                const ScaleCurve *key = curve;
+                float blend = (1.0f / (curve->t[i + 1] - curve->t[i])) * (t - curve->t[i]);
                 sp->x *= blend * (key->x[i + 1] - key->x[i]) + key->x[i];
                 sp->y *= blend * (key->y[i + 1] - key->y[i]) + key->y[i];
                 sp->z *= blend * (key->z[i + 1] - key->z[i]) + key->z[i];

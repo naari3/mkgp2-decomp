@@ -281,21 +281,21 @@ void clItemViewer::LoadModel() {
         rot[2] = xf->rot.z;
         scale = xf->scale;
     } else {
-        const ViewerEntry *e = &g_itemViewerEntries[item - ITEM_NO_EQUIP];
-        size = 0.02f * e->xf.scale;
-        model = new clCSModel(e->file, 0);
+        const ViewerEntry *entry = &g_itemViewerEntries[item - ITEM_NO_EQUIP];
+        size = 0.02f * entry->xf.scale;
+        model = new clCSModel(entry->file, 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
-        model->SetPos(0.02f * e->xf.pos.x, 0.02f * e->xf.pos.y, 0.02f * e->xf.pos.z);
-        model->SetRotation(MTXDegToRad(e->xf.rot.x), MTXDegToRad(e->xf.rot.y), MTXDegToRad(e->xf.rot.z));
+        model->SetPos(0.02f * entry->xf.pos.x, 0.02f * entry->xf.pos.y, 0.02f * entry->xf.pos.z);
+        model->SetRotation(MTXDegToRad(entry->xf.rot.x), MTXDegToRad(entry->xf.rot.y), MTXDegToRad(entry->xf.rot.z));
         model->SetScale(size, size, size);
-        pos[0] = e->xf.pos.x;
-        pos[1] = e->xf.pos.y;
-        pos[2] = e->xf.pos.z;
-        rot[0] = e->xf.rot.x;
-        rot[1] = e->xf.rot.y;
-        rot[2] = e->xf.rot.z;
-        scale = e->xf.scale;
+        pos[0] = entry->xf.pos.x;
+        pos[1] = entry->xf.pos.y;
+        pos[2] = entry->xf.pos.z;
+        rot[0] = entry->xf.rot.x;
+        rot[1] = entry->xf.rot.y;
+        rot[2] = entry->xf.rot.z;
+        scale = entry->xf.scale;
     }
 }
 

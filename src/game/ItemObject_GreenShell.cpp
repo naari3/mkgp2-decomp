@@ -215,7 +215,7 @@ static inline void TickHeld(ItemObject *self, GreenShellWork *w) {
  * bouncing off walls a few times, until a kart hit, a wall stop, a fall or
  * a timeout. */
 void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
-    Vec n;
+    Vec normal;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -296,13 +296,13 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n)) {
+        if (self->CheckWallCollision(&normal)) {
             Item_UseBounce(w->bounces);
             if (w->bounces != 0) {
-                Item_BounceOffWall(0.8f, 0.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
+                Item_BounceOffWall(0.8f, 0.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             } else {
                 self->HitOff();
-                Item_BounceOffWall(0.8f, 0.0f, self, n, 0, HITFX_NONE);
+                Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, HITFX_NONE);
                 w->StopRollSE();
                 self->React(ITEM_REACT_WALL);
                 return;

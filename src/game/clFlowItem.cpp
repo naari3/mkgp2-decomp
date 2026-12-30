@@ -798,20 +798,20 @@ ItemSelectState::ItemSelectState() {
     PreloadResource(RES_HEAD_MARIO);
     PreloadResource(RES_ITEMSEL_OWN_ITEMS);
     PreloadResource(RES_ITEMSEL_BAR);
-    ResCtrl res;
-    res.resId = RES_ITEMSEL_PANEL;
-    res.centered = 1;
-    res.x = 322.0f;
-    res.y = 290.0f;
-    res.z = 1.0f;
-    sprites[SPRITE_PANEL] = res.CreateHandle(5);
-    res.Clear();
-    res.resId = CharacterOrder(g_characterId) + RES_HEAD_MARIO;
-    res.centered = 1;
-    res.x = 532.0f;
-    res.y = 186.0f;
-    res.z = 1.0f;
-    sprites[SPRITE_HEAD] = res.CreateHandle(6);
+    ResCtrl plate;
+    plate.resId = RES_ITEMSEL_PANEL;
+    plate.centered = 1;
+    plate.x = 322.0f;
+    plate.y = 290.0f;
+    plate.z = 1.0f;
+    sprites[SPRITE_PANEL] = plate.CreateHandle(5);
+    plate.Clear();
+    plate.resId = CharacterOrder(g_characterId) + RES_HEAD_MARIO;
+    plate.centered = 1;
+    plate.x = 532.0f;
+    plate.y = 186.0f;
+    plate.z = 1.0f;
+    sprites[SPRITE_HEAD] = plate.CreateHandle(6);
     for (int i = 0; i < SPRITE_COUNT; i++) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
@@ -840,25 +840,25 @@ ItemSelectState::ItemSelectState() {
             itemSprites[idx] = MakeCell(resource, &choiceY[row]);
         }
     }
-    res.Clear();
-    res.blendMode = GX_BM_BLEND;
-    res.blendSrc = GX_BL_ONE;
-    res.blendDst = GX_BL_ONE;
-    res.resId = RES_ITEMSEL_BAR;
-    res.centered = 1;
-    res.x = 320.0f;
-    res.y = 230.0f;
-    res.z = 1.0f;
-    res.scaleX = 1.1f;
-    res.scaleY = 1.0f;
-    sprites[SPRITE_BAR] = res.CreateHandle(6);
-    res.Clear();
-    res.resId = RES_ITEMSEL_OWN_ITEMS;
-    res.centered = 1;
-    res.x = 532.0f;
-    res.y = 207.0f;
-    res.z = 1.0f;
-    sprites[SPRITE_OWN_ITEMS] = res.CreateHandle(6);
+    plate.Clear();
+    plate.blendMode = GX_BM_BLEND;
+    plate.blendSrc = GX_BL_ONE;
+    plate.blendDst = GX_BL_ONE;
+    plate.resId = RES_ITEMSEL_BAR;
+    plate.centered = 1;
+    plate.x = 320.0f;
+    plate.y = 230.0f;
+    plate.z = 1.0f;
+    plate.scaleX = 1.1f;
+    plate.scaleY = 1.0f;
+    sprites[SPRITE_BAR] = plate.CreateHandle(6);
+    plate.Clear();
+    plate.resId = RES_ITEMSEL_OWN_ITEMS;
+    plate.centered = 1;
+    plate.x = 532.0f;
+    plate.y = 207.0f;
+    plate.z = 1.0f;
+    sprites[SPRITE_OWN_ITEMS] = plate.CreateHandle(6);
     {
         ResCtrl last;
         last.mode = RESCTRL_TEV_COLOR;
@@ -881,8 +881,8 @@ ItemSelectState::ItemSelectState() {
 
 /* The slots are read through the pointer, so the first item is loaded again
  * for the first ResolveUnlockedIdByIndex call, as in the target. */
-static void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s) {
-    for (int i = 0; i < 3; i++) p->selected[i] = s[i].item;
+static void StoreSelection(PlayerData *player, const ItemSelectState::Slot *slot) {
+    for (int i = 0; i < 3; i++) player->selected[i] = slot[i].item;
 }
 
 ItemSelectState::~ItemSelectState() {

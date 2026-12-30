@@ -268,7 +268,7 @@ static inline void Plant(ItemObject *self, PakkunFlowerWork *w) {
  * runs out and the return flight starts. A kart hit or a kick on either
  * object ends the flight. */
 void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w) {
-    Vec n;
+    Vec normal;
     int hit;
     int landed;
     float pitch;
@@ -301,8 +301,8 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
                 self->React(ITEM_REACT_ITEM_HIT);
                 break;
             }
-            if (self->CheckWallCollision(&n)) {
-                Item_BounceOffWall(0.2f, 0.0f, self, n, SE_ITEM_LAND, HITFX_SMALL);
+            if (self->CheckWallCollision(&normal)) {
+                Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_ITEM_LAND, HITFX_SMALL);
             }
             if (self->AdvanceFallingDrop(0.0f, &landed, 0)) {
                 if (landed != 0) {

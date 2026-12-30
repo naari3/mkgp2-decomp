@@ -1427,22 +1427,22 @@ static void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
     HSD_JObjSetScale(jobj, &scale);
 }
 
-/* Scales the four wheel joints to s (0 before the models are loaded). */
-int KartDriver::SetUniformScale_4Wheels(float s) {
+/* Scales the four wheel joints to scale (0 before the models are loaded). */
+int KartDriver::SetUniformScale_4Wheels(float scale) {
     if (model == 0 || driver == 0) {
         return 0;
     }
     if (wheel[0] != 0) {
-        HSD_JObjSetScaleUniform(wheel[0], s);
+        HSD_JObjSetScaleUniform(wheel[0], scale);
     }
     if (wheel[1] != 0) {
-        HSD_JObjSetScaleUniform(wheel[1], s);
+        HSD_JObjSetScaleUniform(wheel[1], scale);
     }
     if (wheel[2] != 0) {
-        HSD_JObjSetScaleUniform(wheel[2], s);
+        HSD_JObjSetScaleUniform(wheel[2], scale);
     }
     if (wheel[3] != 0) {
-        HSD_JObjSetScaleUniform(wheel[3], s);
+        HSD_JObjSetScaleUniform(wheel[3], scale);
     }
     return 1;
 }

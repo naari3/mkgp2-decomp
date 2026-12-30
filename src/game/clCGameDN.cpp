@@ -128,9 +128,9 @@ inline TimerDisplay::~TimerDisplay() {
     }
 }
 
-inline JDCamera::JDCamera(clCamera *s) {
+inline JDCamera::JDCamera(clCamera *scene) {
     state = 0;
-    cobj = s;
+    cobj = scene;
     pos.x = pos.y = pos.z = t = 0.0f;
     vel.x = vel.y = vel.z = 0.0f;
 }
@@ -679,14 +679,14 @@ struct TransitionEffect;
 class clItemBoxManager;
 class clDrawManager;
 
-inline void LandingGrid::DrawDigit(GridCell *g) {
-    GridCell *h = g;
-    markers[0]->SetScreenPos(h->x, g->y);
-    markers[0]->SetRotationY(MTXDegToRad(h->rot));
-    markers[0]->SetAlpha(h->alpha);
+inline void LandingGrid::DrawDigit(GridCell *cells) {
+    GridCell *part = cells;
+    markers[0]->SetScreenPos(part->x, cells->y);
+    markers[0]->SetRotationY(MTXDegToRad(part->rot));
+    markers[0]->SetAlpha(part->alpha);
     markers[0]->Draw();
     for (int i = 0; i < 5; i++) {
-        GridSlot *t = &h->slots[i];
+        GridSlot *t = &part->slots[i];
         if (t->age >= 0) {
             markers[1]->SetScreenPos(t->x, t->y);
             markers[1]->SetAlpha(1.0f - (float)t->age / 10.0f);
@@ -994,8 +994,8 @@ void clCGameDN::UpdateGameplay() {
     }
 }
 
-static float DistXZ(const Vec *a, const Vec *b) {
-    return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
+static float DistXZ(const Vec *from, const Vec *to) {
+    return sqrtf((from->x - to->x) * (from->x - to->x) + (from->z - to->z) * (from->z - to->z));
 }
 
 /* Expanded in both places of UpdateGameplay that call it; the

@@ -64,12 +64,12 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
     Vec place;
     DrawEffect *self;
     int count;
-    float spread2;
+    float waterSpread;
     float spread;
     float pitch;
     float roll;
     float speed;
-    float yaw2;
+    float waterYaw;
     float yaw;
 
     if (500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos)) {
@@ -169,29 +169,29 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             count = 8;
             break;
         }
-        yaw2 = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
-        spread2 = 0.5f * speed;
+        waterYaw = DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f));
+        waterSpread = 0.5f * speed;
         for (int i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &place);
-                Vec3_Set(&self->vel, 0.0f, 0.0f, spread2 * Rand_RangeFloat(0.8f, 1.2f));
+                Vec3_Set(&self->vel, 0.0f, 0.0f, waterSpread * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateX(&self->vel, &self->vel, DEG_TO_RAD(-45.0f));
                 Vec2_RotateY(&self->vel, &self->vel,
-                             Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + yaw2));
+                             Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)) + waterYaw));
                 TransformVelocity(&self->vel, m);
                 self->work.impact.strength = strength;
                 self->work.impact.ground = ground;
             }
             switch (strength) {
             case HITFX_SMALL:
-                Angle_TurnBy(yaw2, 90.0f);
+                Angle_TurnBy(waterYaw, 90.0f);
                 break;
             case HITFX_MEDIUM:
-                Angle_TurnBy(yaw2, 45.0f);
+                Angle_TurnBy(waterYaw, 45.0f);
                 break;
             case HITFX_LARGE:
-                Angle_TurnBy(yaw2, 45.0f);
+                Angle_TurnBy(waterYaw, 45.0f);
                 break;
             }
         }

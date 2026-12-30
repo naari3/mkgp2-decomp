@@ -116,16 +116,16 @@ void Item_Tick_RarryX(ItemObject *self) {
 /* Puffs the Rally-X smoke with SE_ITEM_BURST, then shrinks away. */
 static void Item_RarryX_Smoke(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
-    DrawEffect *e;
+    DrawEffect *smoke;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        e = DrawEffect_SpawnDirect(Effect_RallyXSmokeSpawner4Wheel_Update);
-        if (e != 0) {
-            e->variant = 0;
-            Vec3_Copy(&e->pos, &self->position);
-            e->scale = self->scale;
-            e->work.driver = w->target;
+        smoke = DrawEffect_SpawnDirect(Effect_RallyXSmokeSpawner4Wheel_Update);
+        if (smoke != 0) {
+            smoke->variant = 0;
+            Vec3_Copy(&smoke->pos, &self->position);
+            smoke->scale = self->scale;
+            smoke->work.driver = w->target;
         }
         SoundMgr_PlaySE_Positional(SE_ITEM_BURST, self->position);
         self->step++;

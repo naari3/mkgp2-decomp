@@ -124,7 +124,7 @@ void DrawEffect::OnchiSoundWave_FollowItem(Vec origin, float speed, float alpha)
  * frames. */
 void Effect_KlaxonNote_Update(DrawEffect *self) {
     float inv[4][4];
-    float inv2[4][4];
+    float invView[4][4];
     float root[4][4];
     Vec joint;
     Vec pos;
@@ -141,8 +141,8 @@ void Effect_KlaxonNote_Update(DrawEffect *self) {
         self->work.driver->GetRootMatrix44(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &joint);
-        self->work.driver->GetRootMatrix44(inv2, inv2);
-        Mtx44_TransformVec3(&joint, inv2, joint);
+        self->work.driver->GetRootMatrix44(invView, invView);
+        Mtx44_TransformVec3(&joint, invView, joint);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->work.offset);
         pitch =
             Angle_Wrap(Vec3_ToPitch(&self->vel) + DEG_TO_RAD(Rand_RangeFloat(-15.0f, 15.0f)));

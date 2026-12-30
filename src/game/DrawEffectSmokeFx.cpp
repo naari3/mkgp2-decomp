@@ -716,7 +716,7 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
     float lineFactor;
 
     if (this != 0) {
-        DrawEffectWork *d = &work;
+        DrawEffectWork *group = &work;
         Vec3_Subtract_DestFirst(&diff, &this->pos, &pos);
         float len = Vec3_Magnitude(&diff);
         if (0.1f < len) {
@@ -729,20 +729,20 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
         riseHeight = 3.0f * scale;
         slot.alpha = alpha;
         for (int i = 0; i < 3; i++) {
-            if (d->children[i] != 0) {
-                d->children[i]->slot.alpha = alpha;
+            if (group->children[i] != 0) {
+                group->children[i]->slot.alpha = alpha;
                 switch (variant) {
                 case 0:
-                    d->children[i]->scale = scale;
+                    group->children[i]->scale = scale;
                     break;
                 case ITEM_ONBORO_HANDLE:
-                    d->children[i]->scale = childScaleA;
+                    group->children[i]->scale = childScaleA;
                     break;
                 case ITEM_DEKATIBI_TIYA:
-                    d->children[i]->scale = childScaleB;
+                    group->children[i]->scale = childScaleB;
                     break;
                 case ITEM_KAKUKAKU_TIYA:
-                    d->children[i]->scale = childScaleB;
+                    group->children[i]->scale = childScaleB;
                     break;
                 }
                 switch (variant) {
@@ -759,26 +759,26 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
                 float offs[3] = { -1.0f, -1.0f, -1.0f };
                 Vec3_Subtract_DestFirst(&dir, &this->pos, &g_drawEffectCamera.eye);
                 len = 1.0f / Vec3_Magnitude(&dir);
-                Vec3_Scale(ChildLineScale(len, offs[i], d->children[i]->scale, lineFactor), &dir, &dir);
-                Vec3_Add_DestFirst(&d->children[i]->pos, &this->pos, &dir);
+                Vec3_Scale(ChildLineScale(len, offs[i], group->children[i]->scale, lineFactor), &dir, &dir);
+                Vec3_Add_DestFirst(&group->children[i]->pos, &this->pos, &dir);
                 if (i != 0) {
-                    float phase = d->children[i]->work.ramp.t;
+                    float phase = group->children[i]->work.ramp.t;
                     phase += 1.0f / 120.0f;
                     if (1.0f < phase) {
                         phase = 0.0f;
-                        d->children[i]->rot.z = Rand_Angle(-180.0f, 180.0f);
+                        group->children[i]->rot.z = Rand_Angle(-180.0f, 180.0f);
                     }
-                    d->children[i]->work.ramp.t = phase;
-                    d->children[i]->pos.y += riseHeight * phase + -1.0f;
-                    d->children[i]->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + d->children[i]->rot.z);
+                    group->children[i]->work.ramp.t = phase;
+                    group->children[i]->pos.y += riseHeight * phase + -1.0f;
+                    group->children[i]->rot.z = Angle_Wrap(DEG_TO_RAD(0.375f) + group->children[i]->rot.z);
                     float wave = sinf(DEG_TO_RAD(360.0f * phase + 270.0f));
-                    d->children[i]->slot.alpha *= (1.0f + wave) / 2.0f;
+                    group->children[i]->slot.alpha *= (1.0f + wave) / 2.0f;
                 }
                 if (i != 0) {
-                    d->children[i]->slot.alpha = 0.0f;
+                    group->children[i]->slot.alpha = 0.0f;
                 }
-                DrawEffect_PlaceChild(d->children[i]);
-                d->children[i]->slot.visible = 1;
+                DrawEffect_PlaceChild(group->children[i]);
+                group->children[i]->slot.visible = 1;
             }
         }
     }

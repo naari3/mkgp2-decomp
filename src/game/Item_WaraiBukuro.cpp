@@ -193,7 +193,7 @@ static inline void TickHeld(ItemObject *self, StickyItemWork *w) {
  * (speed 17 at 50cc, else 22) for up to 300 frames and reacts to a kart,
  * a block, an item, a push, a wall or a fall. */
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
-    Vec n;
+    Vec normal;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -255,9 +255,9 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n)) {
+        if (self->CheckWallCollision(&normal)) {
             self->HitOff();
-            Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_HIT, HITFX_MEDIUM);
+            Item_BounceOffWall(0.2f, 2.0f, self, normal, SE_ITEM_HIT, HITFX_MEDIUM);
             self->React(ITEM_REACT_WALL);
             return;
         }
@@ -324,10 +324,10 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     }
 }
 
-static float LerpF(float a, float b, float t) {
-    b = t * b;
+static float LerpF(float from, float to, float t) {
+    to = t * to;
     t = 1.0f - t;
-    t = a * t + b;
+    t = from * t + to;
     return t;
 }
 

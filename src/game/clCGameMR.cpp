@@ -319,17 +319,17 @@ clCGameMR::clCGameMR() {
     goalLine = new GoalSegment(-150.37912f, -195.0f, 752.06f, -184.21106f, -195.0f, 842.5418f);
     slots = new SuikaSlot[3];
     for (unsigned int i = 0; i < 3; i++) {
-        SuikaSlot *s = &slots[i];
-        s->objA = new clNormal3D(s_jointSets[i].model, 0);
-        s->objA->SetAnimLoop();
-        s->objB = new clNormal3D(s_jointSets[i].setModel, 0);
-        s->objB->SetAnimLoop();
-        s->count = s_jointSets[i].count;
-        s->bufA = new HSD_JObj *[s->count];
-        s->bufB = new HSD_JObj *[s->count];
-        for (int j = 0; j < s->count; j++) {
-            s->bufA[j] = s->objA->ResolveJointByName(s_jointSets[i].joints[j].model);
-            s->bufB[j] = s->objB->ResolveJointByName(s_jointSets[i].joints[j].set);
+        SuikaSlot *slot = &slots[i];
+        slot->objA = new clNormal3D(s_jointSets[i].model, 0);
+        slot->objA->SetAnimLoop();
+        slot->objB = new clNormal3D(s_jointSets[i].setModel, 0);
+        slot->objB->SetAnimLoop();
+        slot->count = s_jointSets[i].count;
+        slot->bufA = new HSD_JObj *[slot->count];
+        slot->bufB = new HSD_JObj *[slot->count];
+        for (int j = 0; j < slot->count; j++) {
+            slot->bufA[j] = slot->objA->ResolveJointByName(s_jointSets[i].joints[j].model);
+            slot->bufB[j] = slot->objB->ResolveJointByName(s_jointSets[i].joints[j].set);
         }
     }
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");

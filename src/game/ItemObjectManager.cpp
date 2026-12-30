@@ -49,33 +49,33 @@ ItemObjectManager g_itemObjectManager;
 int g_itemPoolCursor;
 
 /* The centre and radius of the item for the collision test. */
-inline void ItemObjectManager::PlaceCenter(ItemObject *a) {
-    if (a->inUse) {
-        const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.modelIndex];
+inline void ItemObjectManager::PlaceCenter(ItemObject *item) {
+    if (item->inUse) {
+        const ItemModelRow *desc = &g_itemDescriptorTable[item->sprite.modelIndex];
         if (desc->hasJoint) {
-            if (JointByName_GetWorldPosition(&a->center, &a->sprite, desc->joint) == 0) {
-                Vec3_Copy(&a->center, &a->position);
+            if (JointByName_GetWorldPosition(&item->center, &item->sprite, desc->joint) == 0) {
+                Vec3_Copy(&item->center, &item->position);
             }
         } else {
-            Vec3_Copy(&a->center, &a->position);
+            Vec3_Copy(&item->center, &item->position);
         }
-        a->radius = a->scale * g_itemDescriptorTable[a->sprite.modelIndex].radius;
-        if (a->radius < 0.0f) {
-            a->radius = 1.0f;
+        item->radius = item->scale * g_itemDescriptorTable[item->sprite.modelIndex].radius;
+        if (item->radius < 0.0f) {
+            item->radius = 1.0f;
         }
     }
 }
 
-inline void ItemObjectManager::TickItem(ItemObject *a) {
-    if (a->inUse) {
-        if (a->tick) {
-            a->tick(a);
+inline void ItemObjectManager::TickItem(ItemObject *item) {
+    if (item->inUse) {
+        if (item->tick) {
+            item->tick(item);
         }
-        if (!(a->sprite.flags & SPRITE_OWN_ANIM)) {
-            a->sprite.TickAnim();
+        if (!(item->sprite.flags & SPRITE_OWN_ANIM)) {
+            item->sprite.TickAnim();
         }
-        if (a->postTick) {
-            a->postTick(a);
+        if (item->postTick) {
+            item->postTick(item);
         }
     }
 }
@@ -340,7 +340,7 @@ unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNorm
 
 /* Sphere test between two item objects; on overlap the lower-priority one (or
  * both on a tie) is pushed out along the centre line and flagged as hit. */
-void ItemObject::CheckPairCollision(ItemObject *b) {
+void ItemObject::CheckPairCollision(ItemObject *other) {
     ItemObject *obj[2];
     Vec push;
     Vec pos[2];
@@ -348,12 +348,12 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
     int hit[2];
     int i;
 
-    if (this == 0 || b == 0) {
+    if (this == 0 || other == 0) {
         return;
     }
     obj[0] = this;
-    obj[1] = b;
-    if (hitPriority == ITEMPRI_FRAGILE && b->hitPriority == ITEMPRI_FRAGILE) {
+    obj[1] = other;
+    if (hitPriority == ITEMPRI_FRAGILE && other->hitPriority == ITEMPRI_FRAGILE) {
         return;
     }
 

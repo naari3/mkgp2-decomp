@@ -138,7 +138,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
  * 0xAE, wings open, at speed 17 (50cc) or 22 for up to 300 frames, at
  * twice its size, and reacts like the other thrown items. */
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
-    Vec n;
+    Vec normal;
     int hit;
 
     switch (self->step) {
@@ -204,8 +204,8 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n)) {
-            Item_BounceOffWall(0.2f, 0.0f, self, n, SE_PRINCESS_BIRD, HITFX_MEDIUM);
+        if (self->CheckWallCollision(&normal)) {
+            Item_BounceOffWall(0.2f, 0.0f, self, normal, SE_PRINCESS_BIRD, HITFX_MEDIUM);
             self->FaceVelocity();
             self->HitOffAndReact(ITEM_REACT_WALL);
             return;

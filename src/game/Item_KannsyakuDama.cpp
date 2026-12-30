@@ -193,7 +193,7 @@ static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
 /* Flies at its target near the ground, bouncing off walls, and turns into
  * the reaction its collision gives. */
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
-    Vec n;
+    Vec normal;
     float gy;
     int hit;
 
@@ -264,19 +264,19 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->subStep == ITEM_TOSS_FLY) {
-            if (self->CheckWallCollision(&n)) {
-                Item_BounceOffWall(0.2f, 0.0f, self, n, 0, HITFX_NONE);
+            if (self->CheckWallCollision(&normal)) {
+                Item_BounceOffWall(0.2f, 0.0f, self, normal, 0, HITFX_NONE);
                 self->FaceVelocity();
             }
-            if (ItemObject_GetGroundTypeAt(self->position, &gy, &n)) {
+            if (ItemObject_GetGroundTypeAt(self->position, &gy, &normal)) {
                 if (self->position.y < 1.5f * self->scale + gy) {
                     self->position.y = 1.5f * self->scale + gy;
                     float pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 1.0f,
                                                                1.5f * self->scale);
-                    Vec3_Set(&n, 0.0f, 1.0f, 0.0f);
-                    Vec2_RotateX(&n, &n, pitch);
-                    Vec2_RotateY(&n, &n, self->rotation.y);
-                    Vec3_ReflectKeepLength(&self->velocity, self->velocity, n);
+                    Vec3_Set(&normal, 0.0f, 1.0f, 0.0f);
+                    Vec2_RotateX(&normal, &normal, pitch);
+                    Vec2_RotateY(&normal, &normal, self->rotation.y);
+                    Vec3_ReflectKeepLength(&self->velocity, self->velocity, normal);
                     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
                     if (Vec3_Magnitude(&self->velocity) < 1.0f) {
                         self->Stop();

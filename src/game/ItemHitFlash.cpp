@@ -123,16 +123,16 @@ void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
         self->Free();
         return;
     }
-    int k = hitFlashKeyIdx[self->work.flashPart.bank][self->work.flashPart.role][self->work.flashPart.slot];
-    t0 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[0];
-    t1 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[1];
-    float t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k].time[2];
-    s0 = hitFlashKeys[k].scale[0];
-    s1 = hitFlashKeys[k].scale[1];
-    s2 = hitFlashKeys[k].scale[2];
-    a0 = hitFlashKeys[k].alpha[0];
-    a1 = hitFlashKeys[k].alpha[1];
-    a2 = hitFlashKeys[k].alpha[2];
+    int key = hitFlashKeyIdx[self->work.flashPart.bank][self->work.flashPart.role][self->work.flashPart.slot];
+    t0 = self->work.hitFlash.keyOffset + hitFlashKeys[key].time[0];
+    t1 = self->work.hitFlash.keyOffset + hitFlashKeys[key].time[1];
+    float t2 = self->work.hitFlash.keyOffset + hitFlashKeys[key].time[2];
+    s0 = hitFlashKeys[key].scale[0];
+    s1 = hitFlashKeys[key].scale[1];
+    s2 = hitFlashKeys[key].scale[2];
+    a0 = hitFlashKeys[key].alpha[0];
+    a1 = hitFlashKeys[key].alpha[1];
+    a2 = hitFlashKeys[key].alpha[2];
     if (phase < t0) {
         self->scale = 0.0f;
         self->slot.alpha = 0.0f;

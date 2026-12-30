@@ -220,7 +220,7 @@ static inline void EaseToFlightScale(ItemObject *self) {
  * else 22) nose along its velocity for up to 300 frames and reacts like the
  * other thrown items. */
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
-    Vec n;
+    Vec normal;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -316,12 +316,12 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->React(ITEM_REACT_PUSHED);
             return;
         }
-        if (self->CheckWallCollision(&n)) {
+        if (self->CheckWallCollision(&normal)) {
             self->HitOff();
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                Item_BounceOffWall(0.2f, 2.0f, self, n, SE_ITEM_LAND, HITFX_MEDIUM);
+                Item_BounceOffWall(0.2f, 2.0f, self, normal, SE_ITEM_LAND, HITFX_MEDIUM);
             } else {
-                Item_BounceOffWall(0.2f, 2.0f, self, n, SE_SEAL_MISSILE_WALL, HITFX_MEDIUM);
+                Item_BounceOffWall(0.2f, 2.0f, self, normal, SE_SEAL_MISSILE_WALL, HITFX_MEDIUM);
             }
             self->rotation.y = DEG_TO_RAD(180.0f) + Vec3_ToYaw(&self->velocity);
             self->React(ITEM_REACT_WALL);

@@ -128,13 +128,13 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     Timers_Tick(sub->timers);
 }
 
-static void PullToRadius(Vec *p, Vec *c, float d, float r) {
-    float dx = p->x - c->x;
-    float dz = p->z - c->z;
-    dx = r * (dx / d);
-    dz = r * (dz / d);
-    p->x = c->x + dx;
-    p->z = c->z + dz;
+static void PullToRadius(Vec *pos, Vec *centre, float distance, float radius) {
+    float dx = pos->x - centre->x;
+    float dz = pos->z - centre->z;
+    dx = radius * (dx / distance);
+    dz = radius * (dz / distance);
+    pos->x = centre->x + dx;
+    pos->z = centre->z + dz;
 }
 
 /* The mouse bomb let go: it slides on for 10 frames, then scurries around

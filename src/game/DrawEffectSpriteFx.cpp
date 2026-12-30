@@ -837,9 +837,9 @@ void Effect_OjamaFrameBoard_Draw(void *arg) {
 
 /* Item_OjamaScreen_Update's karts: the thrower and the kart it hit. */
 void Item_OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDriver *victim) {
-    Carrots *c = (Carrots *)self->work;
-    c->thrower = thrower;
-    c->victim = victim;
+    Carrots *carrots = (Carrots *)self->work;
+    carrots->thrower = thrower;
+    carrots->victim = victim;
 }
 
 static inline void TurnUpTo30(float &yaw) {
@@ -891,7 +891,7 @@ static inline void FreeName(int name) {
  * the timer runs out they leave the screen and the effect frees itself. Picks
  * the character voice lines on its first frame. */
 void Item_OjamaScreen_Update(ItemObject *self) {
-    Carrots *c = (Carrots *)self->work;
+    Carrots *carrots = (Carrots *)self->work;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
@@ -899,108 +899,108 @@ void Item_OjamaScreen_Update(ItemObject *self) {
         self->sprite.flags = SPRITE_ALWAYS_VISIBLE;
         self->draw = Item_OjamaScreen_AddDraw;
         self->drawArg = self;
-        NameSprites_Select(c->names, c->thrower);
-        c->timer = 600;
-        c->skipDelay = 3;
-        c->holdDelay = 3;
+        NameSprites_Select(carrots->names, carrots->thrower);
+        carrots->timer = 600;
+        carrots->skipDelay = 3;
+        carrots->holdDelay = 3;
         for (int i = 0; i < 3; i++) {
             float yaw[3] = { 0.0f, DEG_TO_RAD(120.0f), DEG_TO_RAD(240.0f) };
-            c->pos[i].x = 320.0f;
-            c->pos[i].y = 240.0f;
-            c->yaw[i] = yaw[i];
-            c->gone[i] = 0;
+            carrots->pos[i].x = 320.0f;
+            carrots->pos[i].y = 240.0f;
+            carrots->yaw[i] = yaw[i];
+            carrots->gone[i] = 0;
         }
-        c->se = -1;
+        carrots->se = -1;
         self->state++;
     }
     case ITEM_STATE_ACTIVE:
         break;
     }
 
-    if (c->se < 0) {
-        c->se = SoundMgr_FindFreeSEChannel(SE_OJAMA_SCREEN);
-        if (c->se >= 0) {
-            SoundMgr_PlaySE_Positional(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
+    if (carrots->se < 0) {
+        carrots->se = SoundMgr_FindFreeSEChannel(SE_OJAMA_SCREEN);
+        if (carrots->se >= 0) {
+            SoundMgr_PlaySE_Positional(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, carrots->se);
         }
     } else {
-        SoundMgr_SetPos_WithChannel(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, c->se);
+        SoundMgr_SetPos_WithChannel(SE_OJAMA_SCREEN, g_drawEffectCamera.eye, carrots->se);
     }
 
     for (int i = 0; i < 3; i++) {
-        if (c->gone[i]) {
+        if (carrots->gone[i]) {
             continue;
         }
-        c->pos[i].x += 10.0f * sinf(c->yaw[i]);
-        c->pos[i].y += 10.0f * cosf(c->yaw[i]);
-        if (c->timer != 0) {
+        carrots->pos[i].x += 10.0f * sinf(carrots->yaw[i]);
+        carrots->pos[i].y += 10.0f * cosf(carrots->yaw[i]);
+        if (carrots->timer != 0) {
             int hit = 0;
-            if (c->pos[i].x < 50.0f || 590.0f < c->pos[i].x) {
-                if (c->pos[i].x < 50.0f) {
-                    c->pos[i].x = 50.0f;
+            if (carrots->pos[i].x < 50.0f || 590.0f < carrots->pos[i].x) {
+                if (carrots->pos[i].x < 50.0f) {
+                    carrots->pos[i].x = 50.0f;
                 } else {
-                    c->pos[i].x = 590.0f;
+                    carrots->pos[i].x = 590.0f;
                 }
-                c->yaw[i] = Angle_Wrap(c->yaw[i]);
-                c->yaw[i] *= -1.0f;
-                c->yaw[i] = Angle_Wrap(c->yaw[i]);
+                carrots->yaw[i] = Angle_Wrap(carrots->yaw[i]);
+                carrots->yaw[i] *= -1.0f;
+                carrots->yaw[i] = Angle_Wrap(carrots->yaw[i]);
                 hit = 1;
             }
-            if (c->pos[i].y < 140.0f || 520.0f < c->pos[i].y) {
-                if (c->pos[i].y < 140.0f) {
-                    c->pos[i].y = 140.0f;
+            if (carrots->pos[i].y < 140.0f || 520.0f < carrots->pos[i].y) {
+                if (carrots->pos[i].y < 140.0f) {
+                    carrots->pos[i].y = 140.0f;
                 } else {
-                    c->pos[i].y = 520.0f;
+                    carrots->pos[i].y = 520.0f;
                 }
-                Angle_TurnBy(c->yaw[i], 90.0f);
-                c->yaw[i] *= -1.0f;
-                Angle_TurnBackBy(c->yaw[i], 90.0f);
+                Angle_TurnBy(carrots->yaw[i], 90.0f);
+                carrots->yaw[i] *= -1.0f;
+                Angle_TurnBackBy(carrots->yaw[i], 90.0f);
                 hit = 1;
             }
             if (hit) {
-                Veer(c->yaw[i]);
+                Veer(carrots->yaw[i]);
             }
         } else {
-            if (c->pos[i].x < -640.0f) {
-                c->gone[i] = 1;
+            if (carrots->pos[i].x < -640.0f) {
+                carrots->gone[i] = 1;
             }
-            if (c->pos[i].y < -480.0f) {
-                c->gone[i] = 1;
+            if (carrots->pos[i].y < -480.0f) {
+                carrots->gone[i] = 1;
             }
-            if (1280.0f < c->pos[i].x) {
-                c->gone[i] = 1;
+            if (1280.0f < carrots->pos[i].x) {
+                carrots->gone[i] = 1;
             }
-            if (960.0f < c->pos[i].y) {
-                c->gone[i] = 1;
+            if (960.0f < carrots->pos[i].y) {
+                carrots->gone[i] = 1;
             }
         }
     }
 
-    if (c->skipDelay == 0 && c->victim->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
-        c->timer = 0;
+    if (carrots->skipDelay == 0 && carrots->victim->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
+        carrots->timer = 0;
     }
-    if (c->holdDelay == 0 && !c->victim->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
-        c->timer = 0;
+    if (carrots->holdDelay == 0 && !carrots->victim->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
+        carrots->timer = 0;
     }
 
-    if (c->gone[0] && c->gone[1] && c->gone[2]) {
-        SoundMgr_EndSE(SE_OJAMA_SCREEN, c->se);
-        FreeName(c->names[0]);
-        FreeName(c->names[1]);
+    if (carrots->gone[0] && carrots->gone[1] && carrots->gone[2]) {
+        SoundMgr_EndSE(SE_OJAMA_SCREEN, carrots->se);
+        FreeName(carrots->names[0]);
+        FreeName(carrots->names[1]);
         self->FreeToPool();
         return;
     }
 
-    if (c->timer != 0) {
-        c->timer--;
+    if (carrots->timer != 0) {
+        carrots->timer--;
     }
-    if (c->skipDelay != 0) {
-        c->skipDelay--;
+    if (carrots->skipDelay != 0) {
+        carrots->skipDelay--;
     }
-    if (c->holdDelay != 0) {
-        c->holdDelay--;
+    if (carrots->holdDelay != 0) {
+        carrots->holdDelay--;
     }
-    if (c->counter != 0) {
-        c->counter--;
+    if (carrots->counter != 0) {
+        carrots->counter--;
     }
 }
 
@@ -1677,9 +1677,9 @@ void Effect_FireMovie_Update(DrawEffect *self)
 static void FadeToBlack(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        ResCtrl r;
-        FillScreenBlack(r);
-        self->work.handle[0] = r.CreateHandle(0);
+        ResCtrl sheet;
+        FillScreenBlack(sheet);
+        self->work.handle[0] = sheet.CreateHandle(0);
         self->work.fade.level = 0.0f;
         self->work.timers[0] = 22;
         ++self->state;
