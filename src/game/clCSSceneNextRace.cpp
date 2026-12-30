@@ -199,7 +199,8 @@ struct clCSSceneNextRace : clSceneInterface {
     float timer;
     unsigned char cardRw;  /* card reader usable: without it no reward item is picked or shown */
     int cup, round;  /* the next race (clRsInfomation) */
-    int course, variant;  /* from CupRoundTable; -1 without the table */
+    int longRound, variant;  /* from CupRoundTable: which of the cup's two courses (as
+                              * g_longRoundFlag) and its variant; -1 without the table */
     int item;
     clCSSceneNextRace();
 };
@@ -219,12 +220,12 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     }
     cup = RoundResult_GetInstance()->nextCup;
     round = RoundResult_GetInstance()->nextRound;
-    course = -1;
+    longRound = -1;
     variant = -1;
     item = 0;
     CupRoundTable *p = CupRoundTable::GetInstance();
     if (p != 0) {
-        course = p->GetLongRound(cup, round);
+        longRound = p->GetLongRound(cup, round);
         variant = p->GetVariant(cup, round);
         item = CardReward_Pick(cup, round);
         if (item <= 0 || item >= ITEM_COUNT) {
@@ -254,9 +255,9 @@ clCSSceneNextRace::~clCSSceneNextRace() {
  * the item the winner gets (its icon, a plus for the special items from 159,
  * and its name in its class colour). */
 inline void clCSSceneNextRace::DrawInfo(float alpha) {
-    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(cup, course, variant));
+    Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(cup, longRound, variant));
     Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(round, -1),
-                       Course_GetName(cup, course, -1));
+                       Course_GetName(cup, longRound, -1));
     if (cardRw && item != 0) {
         int special = (item >= ITEM_NO_EQUIP) ? 1 : 0;
         int descriptor = Item_GetTier(item);
