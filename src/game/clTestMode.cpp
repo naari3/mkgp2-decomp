@@ -2192,13 +2192,14 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
             const char *modes[2] = {"MIRROR", "PHOTO"};
             DrawLines(g_cameraTestItems, -1);
             DrawText(text, 280, 264, 7, 1.0f, "%s", modes[sub]);
-            unsigned char colX = 2;
-            unsigned char colY = 2;
+            /* Each value in colour 2 at its default (12, -16), else 4. */
+            unsigned char vColor = 2;
+            unsigned char hColor = 2;
             if (data->panel.namCamOffsetY != 12) {
-                colX = 4;
+                vColor = 4;
             }
             if (data->panel.namCamOffsetX != -16) {
-                colY = 4;
+                hColor = 4;
             }
             if (timer == -1) {
                 if (cursor != CAMERALINE_V_POSITION) {
@@ -2207,14 +2208,14 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                     DrawText(text, 42, 336, 7, 1.0f, "V POSITION");
                 }
                 DrawText(text, 42, 336, 7, 1.0f, "                UP    DOWN    [    ]");
-                DrawText(text, 42, 336, colX, 1.0f, "                               % 04d", -data->panel.namCamOffsetY);
+                DrawText(text, 42, 336, vColor, 1.0f, "                               % 04d", -data->panel.namCamOffsetY);
                 if (cursor != CAMERALINE_H_POSITION) {
                     DrawText(text, 42, 360, 7, 1.0f, "H POSITION");
                 } else if (blink <= BLINK_SHOWN) {
                     DrawText(text, 42, 360, 7, 1.0f, "H POSITION");
                 }
                 DrawText(text, 42, 360, 7, 1.0f, "                LEFT  RIGHT   [    ]");
-                DrawText(text, 42, 360, colY, 1.0f, "                               % 04d", data->panel.namCamOffsetX);
+                DrawText(text, 42, 360, hColor, 1.0f, "                               % 04d", data->panel.namCamOffsetX);
                 if (cursor != CAMERALINE_EXIT) {
                     DrawText(text, 42, 384, 7, 1.0f, "EXIT");
                 } else if (blink <= BLINK_SHOWN) {
@@ -2236,7 +2237,7 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                         DrawText(text, 42, 336, 7, 1.0f, "                      DOWN");
                     }
                 }
-                DrawText(text, 42, 336, colX, 1.0f, "                               % 04d", -data->panel.namCamOffsetY);
+                DrawText(text, 42, 336, vColor, 1.0f, "                               % 04d", -data->panel.namCamOffsetY);
                 DrawText(text, 42, 360, 7, 1.0f, "H POSITION                    [    ]");
                 if (cursor != CAMERALINE_H_POSITION) {
                     DrawText(text, 42, 360, 7, 1.0f, "                LEFT  RIGHT");
@@ -2252,7 +2253,7 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                         DrawText(text, 42, 360, 7, 1.0f, "                      RIGHT");
                     }
                 }
-                DrawText(text, 42, 360, colY, 1.0f, "                               % 04d", data->panel.namCamOffsetX);
+                DrawText(text, 42, 360, hColor, 1.0f, "                               % 04d", data->panel.namCamOffsetX);
                 DrawText(text, 42, 384, 7, 1.0f, "EXIT");
             }
             if (g_cameraTestImage != 0) {

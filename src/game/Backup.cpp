@@ -452,8 +452,8 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.brakeCalib = 0;
     g_backupData.panel.itemButtonBlue = 1;
     g_backupData.panel.itemButtonRed = 1;
-    g_backupData.panel.namCamOffsetY = 0x0C;
-    g_backupData.panel.namCamOffsetX = -0x10;
+    g_backupData.panel.namCamOffsetY = 12;
+    g_backupData.panel.namCamOffsetX = -16;
     g_backupData.freeCard.buy = 0;
     g_backupData.freeCard.renew = 0;
     g_backupData.freeCard.rewrite = 0;
