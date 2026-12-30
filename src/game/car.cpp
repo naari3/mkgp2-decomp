@@ -1042,7 +1042,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     brakeInput(0.0f), raceStarted(0), progressSnap(0.0f), hopping(0), drifting(0), driftTime(0.0f),
     airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(60), kartHitCooldown(0), coinCount(0),
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
-    boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
+    catchUpFrames(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
     rumbleCooldown(0), goalReached(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
     autoDrive(autoRunMode(pathId)), goalVoicePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
     if (isPlayer == 1 && keepWheelState == 0) {
@@ -1353,7 +1353,7 @@ void clCarObject::UpdateCoinBonus() {
         float outA;
         float outB;
         KartMovement_UpdateBoostVisualBlend(driver.get(), movement.get(), &outA, &outB,
-                                            &boostBlend);
+                                            &catchUpFrames);
         bonus += outA;
     }
     if (coinBonusSmoothed > bonus) {
