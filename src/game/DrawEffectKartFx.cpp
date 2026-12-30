@@ -248,12 +248,11 @@ struct ShieldChildCursor {
  * outside the challenge cups, and only for characters 0-14. */
 static inline int KartFx_GetCharacter(KartDriver *driver)
 {
-    int slot;
 
     if (driver == 0) {
         return -1;
     }
-    slot = driver->slot;
+    int slot = driver->slot;
     if (slot < 0 || slot > 3) {
         return -1;
     }
@@ -799,7 +798,6 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        float yaw;
         float (*view)[4];
 
         self->slot.BindResourceEx(FXMODEL_LAND_SMOKE);
@@ -814,7 +812,7 @@ void KartFx_LandSmoke_Update(DrawEffect *self)
             Vec3_Set(&self->slot.color, 0.7f, 0.6f, 0.3f);
             break;
         }
-        yaw = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-5.0f, 5.0f)) + self->work.driftRing.yaw);
+        float yaw = Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(-5.0f, 5.0f)) + self->work.driftRing.yaw);
         Vec3_Set(&dir, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&dir, &dir, yaw);
         Mtx44_TransformVec3(&dir, root, dir);
@@ -1809,12 +1807,11 @@ void KartFx_GrassBehind_Update(DrawEffect *self)
     if (self->work.driver != 0) {
         float x;
         float y;
-        float z;
 
         self->work.driver->GetRootMatrix44(root);
         x = 5.0f * self->work.offset.x;
         y = self->work.offset.y;
-        z = self->work.offset.z - 12.0f;
+        float z = self->work.offset.z - 12.0f;
         Matrix4_Identity(local);
         Matrix4_PreMultiplyTranslation(x, y, z, local, local);
         Matrix4_Multiply(root, local, root);
@@ -2222,7 +2219,6 @@ void KartFx_Shield_Update(DrawEffect *self) {
     Vec *camera;
     ShieldChildCursor *cursor;
     int i;
-    int ending;
     int character;
     float factor;
     float scale;
@@ -2230,7 +2226,7 @@ void KartFx_Shield_Update(DrawEffect *self) {
     if (self->variant == SHIELDFX_PLAIN && motion->HasFlag(ITEMFX_SHIELD)) active = 1;
     if (self->variant == SHIELDFX_PLAIN && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active = 0;
     if (self->variant != SHIELDFX_PLAIN && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active = 1;
-    ending = 0;
+    int ending = 0;
     if (motion->HasFlag(ITEMFX_HIT_BLOCKED)) ending = 1;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -2277,9 +2273,8 @@ void KartFx_Shield_Update(DrawEffect *self) {
         if (self->variant == SHIELDFX_PLAIN) self->work.charge.scale = 0.02f * sinf(self->work.charge.t) + 1.0f;
         if (self->variant == SHIELDFX_PLAIN) {
             if (0.5f <= owner->tireStrength) {
-                float lean;
                 Vec2_RotateY(&rotated, &owner->travel, -Mtx_GetYawOfPosZ(self->work.driver->GetKartRootMtx()));
-                lean = rotated.x / 10.0f;
+                float lean = rotated.x / 10.0f;
                 if (lean < -1.0f) lean = -1.0f;
                 if (1.0f < lean) lean = 1.0f;
                 self->rot.z = DEG_TO_RAD(90.0f) * lean;
@@ -3301,7 +3296,6 @@ void KartFx_Cream_Update(DrawEffect *self)
         { 0.63f, -0.55f, 0.06f }
     };
     Vec transformed;
-    float scale;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant == CREAM_BIG) self->slot.BindResourceEx(FXMODEL_CREAM_L);
@@ -3382,7 +3376,7 @@ void KartFx_Cream_Update(DrawEffect *self)
     transformed.z = 20.0f + self->pos.z;
     Mtx44_TransformVec3(&transformed, g_drawEffectCamera.world, transformed);
     self->slot.SetPositionFromVec(transformed);
-    scale = self->scale * self->work.streamer.grow;
+    float scale = self->scale * self->work.streamer.grow;
     if (self->variant == CREAM_BIG)
         self->slot.SetScaleVec3(scale, scale * self->work.streamer.stretchY, scale);
     else self->slot.SetScaleUniform(scale);
@@ -4168,7 +4162,6 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
     float root[4][4];
     Vec around;
     Vec pos;
-    float t;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -4201,7 +4194,7 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
     around.y += 10.0f * self->work.flash.t;
     Mtx44_TransformVec3(&self->pos, root, around);
     Angle_TurnBy(self->rot.z, 2.0f);
-    t = self->work.flash.t;
+    float t = self->work.flash.t;
     if (t < 0.2f) {
         swell = t / 0.2f;
     } else if (t < 0.8f) {
@@ -4225,7 +4218,6 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     Vec follow;
     Vec diff;
     Vec pos;
-    float t;
     float size;
 
     switch (self->state) {
@@ -4267,7 +4259,7 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
     self->work.starTrail.reach += 2.0f;
     self->StayByAnchor(follow);
     Angle_TurnBy(self->rot.z, 2.0f);
-    t = self->work.starTrail.t;
+    float t = self->work.starTrail.t;
     if (t < 0.2f) {
         size = 0.8f * (t / 0.2f);
     } else if (t < 0.8f) {

@@ -909,7 +909,6 @@ void RIRival::Tactics() {
     Vec nrm;
     float (*mtx)[4];
     RRPathFollower *path;
-    int lane;
 
     if (info == 0 || !IsRaceStarted() || holdFrames > 0) {
         return;
@@ -941,7 +940,7 @@ void RIRival::Tactics() {
 
     PickAccel(dist);
     path = follower;
-    lane = path->lane;
+    int lane = path->lane;
     if (dist > 300.0f || dist < -300.0f) {
         if (laneCooldown == 0) {
             RR_SetLane(path, 1);

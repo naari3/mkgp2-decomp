@@ -289,13 +289,12 @@ void Item_Pie_FlightAndLockOn(ItemObject *item, ItemWorkCommon *context)
                     }
                     break;
                 case PIE_FLIP: {
-                    float groundPitch;
                     item->position.y = angle * item->scale + height;
                     if (context->timers[1] == 0) {
                         DrawEffect_ItemHitOriented_Spawn(item->position, item->velocity, HITFX_MEDIUM);
                         context->timers[1] = 3;
                     }
-                    groundPitch = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, item->position.y - height));
+                    float groundPitch = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, item->position.y - height));
                     item->rotation.x = AngleStepForward_OrSnap(item->rotation.x, groundPitch, DEG_TO_RAD(10.0f));
                     if (item->rotation.x == groundPitch) {
                         SplashCream(item, context, PIESPLASH_FORWARD, 0.0f);

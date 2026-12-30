@@ -1020,11 +1020,10 @@ void clFlowCourse::UpdateRemoteIcons(float &pageX) {
                 int selected;
                 RowLayout *layout = PeerCourse(PcbSlot_GetByIndex(i), &selected);
                 pageX = layout->x;
-                float alpha;
                 if (selection >= 8) pageX -= 640.0f;
                 CourseIcon **slot = &icons[i];
                 CourseIcon *icon = *slot;
-                alpha = ShowPeerIcon(*icon, *layout, pageX);
+                float alpha = ShowPeerIcon(*icon, *layout, pageX);
                 /* hidden once the pick is shown, and while the page scrolls (98, 99) */
                 if (state >= STATE_VS_SHOW_PICK) alpha = 0.0f;
                 if (selection / 8 != selected / 8) alpha = 0.0f;

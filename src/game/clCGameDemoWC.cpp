@@ -72,7 +72,6 @@ inline void clCGameDemoWC::PlayEvent() {
  * 270 frames or when INPUT_CANCEL skips the demo, FLOWJUMP_STAY otherwise. */
 int clCGameDemoWC::Update() {
     Vec previous, current, delta, eye, target;
-    HSD_JObj *joint;
     if (first) {
         first = 0;
     } else if (270.0f <= (time += 1.0f)) {
@@ -85,7 +84,7 @@ int clCGameDemoWC::Update() {
     blossom->Update();
     Mtx_GetTranslation(&previous, matrix);
     PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
-    joint = this->joint;
+    HSD_JObj *joint = this->joint;
     HSD_JObjSetupMatrix(joint);
     PSMTXConcat(joint->mtx, matrix, matrix);
     Mtx_GetTranslation(&current, matrix);

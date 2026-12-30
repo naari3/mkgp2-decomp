@@ -235,7 +235,6 @@ clFlowRound::clFlowRound() {
     short cup;
     int i;
     int base;
-    int level;
 
     SpriteSystem_EnsureInit();
     cup = g_cupRoundResRow[g_cupId];
@@ -311,7 +310,7 @@ clFlowRound::clFlowRound() {
             break;
         }
     }
-    level = 0;
+    int level = 0;
     if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
         level = 1;
     }
@@ -642,13 +641,12 @@ int clFlowRound::CheckDecide() {
             {
                 int picked = this->round;
                 int base = 0;
-                CupCourseEntry *p;
 
                 if (mode == ROUNDS_URA) {
                     base = 4;
                 }
                 round = picked + base;
-                p = CupCourse_GetRoundEntry(round);
+                CupCourseEntry *p = CupCourse_GetRoundEntry(round);
                 g_roundIndex = round;
                 SetCourseParams(g_cupId, p->longRound, p->variant, p->reverse);
             }

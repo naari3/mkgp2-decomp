@@ -400,7 +400,6 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     float itemR;
     float y;
     float scale;
-    float radiusScale;
 
     if (this == 0 || item == 0) {
         return;
@@ -408,7 +407,7 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
 
     Vec3_Copy(&kartPos, &position);
     scale = this->scale;
-    radiusScale = kartCollision.radiusScale;
+    float radiusScale = kartCollision.radiusScale;
     height = 60.0f * scale;
     baseR = (10.0f * scale) * radiusScale;
     topR = (40.0f * scale) * radiusScale;

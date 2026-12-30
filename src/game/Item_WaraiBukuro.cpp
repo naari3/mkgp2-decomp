@@ -391,8 +391,7 @@ static inline void Swing(ItemObject *self, StickyItemWork *w) {
 static inline void SlideHome(ItemObject *self, StickyItemWork *w, Vec &home) {
     float mag;
     float startMag;
-    float t;
-    t = w->t;
+    float t = w->t;
     w->offset.y = Blend(w->offset.y, home.y, t);
     startMag = Vec3_HorizontalMagnitude(&w->offset);
     t = w->t;

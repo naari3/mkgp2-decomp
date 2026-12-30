@@ -239,7 +239,6 @@ unsigned char ResCtrl::IsOnScreen() {
     float sx;
     float hh;
     float x;
-    float y;
 
     int id = RES_PLAIN_QUAD;
     if (mode != RESCTRL_TEV_COLOR) {
@@ -253,7 +252,7 @@ unsigned char ResCtrl::IsOnScreen() {
         ResourceTable_GetSizeXY(id, &drawW, &drawH);
     }
     x = this->x;
-    y = this->y;
+    float y = this->y;
     float minX = x;
     float maxX = x;
     float minY = y;

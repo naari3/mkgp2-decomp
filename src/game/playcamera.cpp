@@ -622,7 +622,6 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             lineCam->LinePath_Step(out[0], x, y, hi - groundBump);
         } else {
             float x;
-            float y;
             ClearFade(courseCamWeight);
             Matrix44 m;
             Matrix44 m2;
@@ -653,7 +652,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             out[1][0] += sh.y;
             out[2][0] += sh.z;
             x = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
-            y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
+            float y = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
             float lo = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] + (5.0f / 6.0f) * (15.0f * saturation);
             float hi = FadedDistance(lo, (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + lo);
             lineCam->LinePath_Step(out[0], x, y, hi);

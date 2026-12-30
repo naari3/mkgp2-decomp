@@ -1056,11 +1056,10 @@ static int ClassifyHit(const KartDriver *kart)
 void ItemObject::PropagateHitToDriversInRadius(KartDriver *excluded)
 {
     Matrix44 matrix;
-    float radius;
     if (this == 0) {
         return;
     }
-    radius = scale * g_itemDescriptorTable[sprite.modelIndex].radius;
+    float radius = scale * g_itemDescriptorTable[sprite.modelIndex].radius;
     radius = 5.0f + radius;
     for (int i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);

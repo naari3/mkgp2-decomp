@@ -441,8 +441,7 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
         self->slot.drawArg = self;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
-        float edge;
-        edge = 50.0f;
+        float edge = 50.0f;
         for (i = 0; i < 36; i++) {
             if (self->work.particles[i].dead == 0) {
                 if (self->work.particles[i].delay != 0) {

@@ -120,11 +120,10 @@ static void TurnArrow(Sprite *&arrow, float deg);
  * the last cup unless the ura page is open, and on cup 6 while the last
  * cup is still locked. */
 inline void clFlowCup::UpdateSides() {
-    Sprite *spr;
 
     RefreshUnlocks(cursor);
     showArrowLeft = 0;
-    spr = arrowLeft;
+    Sprite *spr = arrowLeft;
     if (spr != 0) {
         spr->SetPos(g_cupArrowPositions[cursor].x0, g_cupArrowPositions[cursor].y0);
         TurnArrow(arrowLeft, g_cupArrowPositions[cursor].rot0);
@@ -527,7 +526,6 @@ int clFlowCup::Update() {
         break;
     case STATE_SELECT: {
         int prev = cursor;
-        int chosen;
 
         MoveCursor();
         if (prev != cursor) {
@@ -537,7 +535,7 @@ int clFlowCup::Update() {
             UpdateSides();
             PlaySelectChangeSE();
         }
-        chosen = nextScene;
+        int chosen = nextScene;
         switch (chosen) {
         case -1:
             CountDown();
@@ -581,7 +579,6 @@ int clFlowCup::Update() {
         }
         break;
     case STATE_PAGE_TURN: {
-        float base;
 
         if (mode == PAGE_SECOND) {
             cupSlideX = -640.0f * ((float)timer / 20.0f);
@@ -608,7 +605,7 @@ int clFlowCup::Update() {
                 SetSecondPage(pageBack, pageTitle, pageCaption);
             }
         }
-        base = 640.0f + cupSlideX;
+        float base = 640.0f + cupSlideX;
         if (mode == PAGE_FIRST) {
             base = -640.0f + cupSlideX;
         }
@@ -876,7 +873,6 @@ unsigned char clFlowCup::TickSlot(int index) {
 void clFlowCup::RefreshUnlocks(int) {
     unsigned char first;
     int i;
-    int offset;
     if (cursor == 0) {
         SetCourseParams(CUP_YI, 0, 0, 0);
     }
@@ -903,7 +899,7 @@ void clFlowCup::RefreshUnlocks(int) {
     }
     unlockedRounds = 0;
     first = 1;
-    offset = mode == PAGE_SECOND ? 4 : 0;
+    int offset = mode == PAGE_SECOND ? 4 : 0;
     for (i = 0; i < 4; i++) {
         if (g_playerData.RoundIsUnlocked(i + offset)) {
             roundState[i] = ROUND_MARK_OPEN;

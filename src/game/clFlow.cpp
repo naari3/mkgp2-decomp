@@ -460,8 +460,7 @@ static inline void TickCaption() {
             if (g_flowCaptionKind == FLOW_CUP) {
                 int frame = g_flowCaptionTimer;
                 float scale;
-                float y;
-                y = 1.8f * (float)frame;
+                float y = 1.8f * (float)frame;
                 scale = 0.01f * (float)frame;
                 g_flowCaptionSprite->y = 210.0f + y;
                 g_flowCaptionSprite->scaleY = 1.0f + scale;
@@ -933,7 +932,6 @@ int InitBGM(void) {
  * down it beeps once as each whole second is crossed, six beeps in all,
  * re-armed whenever the time is above 7 or hidden. */
 int FlowTimer_Set(float value) {
-    unsigned char crossed;
     if (100.0f <= value) return 0;
     if (value < 0.0f || 7.0f < value) g_flowTimerBeepsLeft = 6;
     if (value < 0.0f) {
@@ -944,7 +942,7 @@ int FlowTimer_Set(float value) {
         g_flowTimerValue = -1.0f;
         return 1;
     }
-    crossed = 0;
+    unsigned char crossed = 0;
     switch (g_flowTimerBeepsLeft) {
     case 6:
         if (6.0f >= value && value >= 5.9f) crossed = 1;
