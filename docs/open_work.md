@@ -189,6 +189,38 @@ their own line or above their block); every mark is its own reason.
 9. **Case-only file name**: RankLog.cpp would be ranklog.cpp (the name in
     its strings); left alone for Windows checkouts.
 
+## Source restoration: what is under 100 % (lane 3, 12-30 01:20Z)
+
+`python3 -I tools/restoration.py` and `left [--area ...]`. Three counts did
+not follow the source and were fixed in the tool: a name only a comment
+mentions was counted as a use (lbl_802EE028, clCSSceneGetRace_data_804EDF08),
+an asm label `@1` as a use of the compiler's `@1`, and nsEffectSpeed::clAction
+and nsEffectSteering::clAction as one type defined twice. A prototype run
+after an `extern "C" {` line now finds the comment above the run (acLib.cpp).
+
+Can still go down:
+- data names, 3 a source uses: Sci2CardRW.cpp `Sci2Card_bss_805AC5F0`
+  (card, lane 2), clGame.cpp `SetCourseParams_data_806CF10C` (lane 1),
+  triforce/amnet_priv.h `lbl_806DC934` (lane 1, outside src/game). Lane 3
+  named its three on 12-30 (`kFaceEffectUnusedPoints`, `g_enemyThinkFarDistance`,
+  `g_enemyThinkTurnAngle`).
+- initialised data with no C definition, 20 bytes: five 4-byte objects
+  outside every unit's range (`lbl_8036E21C`, `lbl_80378524`, `lbl_803C038C`
+  in .rodata, `lbl_803F9E14`, `lbl_8048E4E4` in .data); not looked into.
+- prototypes / extern data without a reason comment, none in lane 3's range:
+  ClSound.cpp 13 + 2 types (lane 1), clCSResultGP.cpp 2, clFlowTitle.cpp 1
+  (lane 2), clNormal3D.cpp 1, clCGameDK/KP/MR/WC.cpp one extern each (asm
+  thread), sysdolphin cobj.c 3, tobj.c 1, lobj.c 1 (lane 1).
+
+Stay, with a reason:
+- the one vtable whose class has no original name: clCounterInterface's
+  base list at 0x804EE898 is a local of clNameDisp.cpp (see its comment).
+- unk/field_ members (11 by the table, 14 by `left`): each has its comment.
+- 24 fakematch marks: a mark goes only when a natural form matches (USER
+  12-29); all have their reason.
+- byte-offset accesses (54), pragmas (16), types defined again in the SDK
+  (28): all in sdk/library code, each with its comment.
+
 ## Kinds of odd code left (lane 1, 12-29)
 
 From reading 60 functions picked at random across src/game (spread over
@@ -229,8 +261,8 @@ files), the range lane 3 reads.
 | enum name plus a number | 135 in 30 | 31 | settled: a series base plus an index (`RES_CARDINFO_CUP_CHALLENGE + 2 * cup`, `RES_CHARASEL_STAR + n`, `RES_VS_INFO_PANEL + 1..3`, `TACOL_TITLE + 10`) or a flow's second sync wait (`FLOW_X + 1`, see below); naming each member would only repeat the arithmetic |
 | members named unk/unused/field + offset | 109 in 50 | 10 | settled in lane 3's range: all `unusedNN` members no code reads (RsContinueTaskBT, clCSSceneChangeSingle, clCSSceneNextRaceBT, clMnBackTask, csSceneCoinMilage); they keep the layout |
 | `#include` after code | 59 in 25 | 9 (+9 in headers) | settled: see the first table, each move breaks the build or changes the object |
-| free function called with `this` | 44 in 17 | 8 | open: FlowCardCheck/card2 PlayerData_* (lane 2's card code), clEnemyThink, clEzMenu, clObjCollChecker, KartVariantBindings |
-| `typedef struct X {} X;` | 31 in 16 | 2 (+1 header) | open |
+| free function called with `this` | 44 in 17 | 8 | card2/FlowCardCheck PlayerData_* told to lane 2; the other 4 settled 12-30: EnemyFace_Request(kart, ..), DebugHook_EzMenuDone(menu) and EnemyParam_RollRandRange(think) are other modules' functions taking the object, clObjCollChecker's Col_GetType is an out-of-line static accessor the target has (with `type` read directly it goes) |
+| `typedef struct X {} X;` | 31 in 16 | 2 (+1 header), all 3 are plain `struct` since 12-30 (BoxParticle, AILapRule, OverlayView) | lane 1 for the rest |
 | `this` compared with 0 | 24 in 7 | 0 | settled: removing the test changes code (lane 1, below) |
 | enum variable vs bare number | 20 in 4 | 2 | settled: clEnemyParam `ccClass != -1` is "not set", unnamed |
 | bare number with the enum in a comment | 19 in 3 | 0 | settled: Draw2D.cpp/clMenuNode.h cannot include GXEnum.h |
