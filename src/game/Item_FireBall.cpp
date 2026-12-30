@@ -206,6 +206,22 @@ static inline void Pause(ItemObject *self, ThrownItemWork *w) {
     self->subStep = FIREBALL_PAUSE;
 }
 
+/* Sparks in the thrower's colour follow the ball. */
+static inline void StartTrail(ItemObject *self, ThrownItemWork *w) {
+    w->fx = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
+    if (w->fx != 0) {
+        switch (self->kind) {
+        case ITEM_FIRE_BALL_M:
+            w->fx->variant = GLOWTRAIL_MARIO_SPARK;
+            break;
+        case ITEM_FIRE_BALL_L:
+            w->fx->variant = GLOWTRAIL_LUIGI_SPARK;
+            break;
+        }
+        Vec3_Set(&w->fx->slot.color, 1.0f, 1.0f, 1.0f);
+    }
+}
+
 /* In the hand until thrown (ITEM_LAUNCH_RELEASE) or taken away
  * (ITEM_LAUNCH_DISCARD); thrown, it bounces on the ground and off walls up to
  * 8 times within 300 frames, with sparks at each bounce and
@@ -255,18 +271,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Vec3_Copy(&w->anchor, &self->velocity);
             self->sprite.SetSpeed(1.0f);
             Item_FireBall_SpawnHitSplash(self, w, SPLASH_THROW, 0.0f);
-            w->fx = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
-            if (w->fx != 0) {
-                switch (self->kind) {
-                case ITEM_FIRE_BALL_M:
-                    w->fx->variant = GLOWTRAIL_MARIO_SPARK;
-                    break;
-                case ITEM_FIRE_BALL_L:
-                    w->fx->variant = GLOWTRAIL_LUIGI_SPARK;
-                    break;
-                }
-                Vec3_Set(&w->fx->slot.color, 1.0f, 1.0f, 1.0f);
-            }
+            StartTrail(self, w);
             SoundMgr_PlaySE_Positional(SE_FIREBALL_THROW, self->position);
             self->subStep++;
         case FIREBALL_BOUNCE:
@@ -321,9 +326,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             if (self->CheckWallCollision(&n)) {
                 Item_BounceOffWall(1.0f, 0.0f, self, n, 0, HITFX_NONE);
                 self->rotation.y = Vec3_ToYaw(&n);
-                if (w->bounces != 0) {
-                    w->bounces--;
-                }
+                Item_UseBounce(w->bounces);
                 if (w->bounces != 0) {
                     if (w->timers[2] == 0) {
                         Item_FireBall_SpawnHitSplash(self, w, SPLASH_WALL_BOUNCE, self->rotation.y);

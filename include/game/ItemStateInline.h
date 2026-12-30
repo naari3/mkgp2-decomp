@@ -80,6 +80,14 @@ inline void ItemObject::NextSubStep()
     mode = 0;
 }
 
+/* One of the bounces an item has left before it breaks. */
+static inline void Item_UseBounce(unsigned char &bounces)
+{
+    if (bounces != 0) {
+        bounces--;
+    }
+}
+
 /* Jump to a given step of the current state, at its first sub-step. */
 inline void ItemObject::SetStep(int step)
 {
