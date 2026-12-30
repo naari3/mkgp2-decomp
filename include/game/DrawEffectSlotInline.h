@@ -187,14 +187,20 @@ inline void DrawEffect::FadeIn(float step)
     if (1.0f < slot.alpha) slot.alpha = 1.0f;
 }
 
+/* Moves `pos` as far as the kart went since it stood at `last`. */
+static inline void FollowKart(KartDriver *driver, Vec &pos, Vec &last, Vec &now, Vec &delta)
+{
+    driver->GetRootPosition(&now);
+    Vec3_Subtract_DestFirst(&delta, &now, &last);
+    Vec3_Add_DestFirst(&pos, &pos, &delta);
+    Vec3_Copy(&last, &now);
+}
+
 /* Moves the piece along with the kart it was thrown off; `work.offset` keeps
  * where that kart stood last. */
 inline void DrawEffect::MoveWithKart(Vec &now, Vec &delta)
 {
-    work.driver->GetRootPosition(&now);
-    Vec3_Subtract_DestFirst(&delta, &now, &work.offset);
-    Vec3_Add_DestFirst(&pos, &pos, &delta);
-    Vec3_Copy(&work.offset, &now);
+    FollowKart(work.driver, pos, work.offset, now, delta);
 }
 
 /* Frees the effect's three children. */

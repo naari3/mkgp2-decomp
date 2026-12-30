@@ -1387,10 +1387,7 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     if (work->target != 0) {
         Vec kartPos;
         Vec delta;
-        work->target->GetRootPosition(&kartPos);
-        Vec3_Subtract_DestFirst(&delta, &kartPos, &work->anchor);
-        Vec3_Add_DestFirst(&self->position, &self->position, &delta);
-        Vec3_Copy(&work->anchor, &kartPos);
+        FollowKart(work->target, self->position, work->anchor, kartPos, delta);
     }
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
