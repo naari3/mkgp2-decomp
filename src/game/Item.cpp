@@ -1186,10 +1186,7 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     float height = common.driver->GetVfxBindHeightOffset();
     Matrix4_PreMultiplyTranslation(offset.x * this->scale, offset.y * this->scale + height, offset.z * this->scale, local, local);
     Matrix4_Multiply(work, local, work);
-    Matrix4_FromScale(local, this->scale);
-    Matrix4_Multiply(work, local, work);
-    sprite.SetMatrix(work);
-    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
+    PlaceScaled(work, local);
 }
 
 /* ItemObject::HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
@@ -1208,7 +1205,7 @@ void ItemObject::HoldInHandEuler(Vec offset, Vec euler, int mode, float scale)
     }
     this->scale = scale * common.driver->GetHeldItemScale();
     sprite.BuildJoint12EulerTransform(common.driver, offset, euler, this->scale);
-    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
+    PositionFromMatrix();
 }
 
 /* Holds an item on the item-set hand model (attachment, see
@@ -1236,7 +1233,7 @@ void ItemObject::HoldOnItemSetHand(ItemObject *attachment, int mode, float heigh
     Matrix4_PreMultiplyTranslation(0.0f, height * this->scale, 0.0f, localTransform, localTransform);
     Matrix4_Multiply(attachmentTransform, localTransform, attachmentTransform);
     sprite.SetMatrix(attachmentTransform);
-    Mtx44_GetTranslation_RowMajor(&position, sprite.matrix);
+    PositionFromMatrix();
 }
 
 /* A launch velocity of `length` along yaw, following the slope of the ground 20
