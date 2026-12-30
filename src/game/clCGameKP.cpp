@@ -1162,6 +1162,23 @@ inline void BlackShell::Land() {
     }
 }
 
+/* The kart leaves the ground for the jump or the change of lane. */
+inline void clCGameKP::Hop() {
+    visual->SuppressTireEffect();
+    audio->PlaySE(SE_JUMP);
+    playerKart->AnimJump();
+}
+
+inline void clCGameKP::LandKart(float tireStrength) {
+    visual->ResumeTireEffect(tireStrength);
+    audio->PlaySE(SE_LAND);
+}
+
+inline void clCGameKP::StartLaneChange(int target) {
+    laneTarget = target;
+    laneT = 0.0f;
+}
+
 /* One frame of the Bowser challenge. Before the start the fog sound plays.
  * The kart stays in front of Bowser in one of five lanes: left and right on
  * the menu input hop it to the next lane, and an input pattern the command
@@ -1291,9 +1308,7 @@ int clCGameKP::Update() {
 
             if (!busy && cmd->GetDetectedFlag()) {
                 jumpT = 0.0f;
-                visual->SuppressTireEffect();
-                audio->PlaySE(SE_JUMP);
-                playerKart->AnimJump();
+                Hop();
                 busy = 1;
             }
             if (!busy) {
@@ -1302,20 +1317,16 @@ int clCGameKP::Update() {
                     dir = SINGLETON_INSTANCE(laneInput)->dir;
                     if (dir == 1) {
                         if (lane < 4) {
-                            laneTarget = lane + 1;
-                            laneT = 0.0f;
+                            StartLaneChange(lane + 1);
                         }
                     } else if (dir == -1) {
                         if (lane > 0) {
-                            laneTarget = lane - 1;
-                            laneT = 0.0f;
+                            StartLaneChange(lane - 1);
                         }
                     }
                     if (lane != laneTarget) {
                         blackShell->UpdateAim(s_laneTargets + laneTarget * 3);
-                        visual->SuppressTireEffect();
-                        audio->PlaySE(SE_JUMP);
-                        playerKart->AnimJump();
+                        Hop();
                     }
                 }
             }
@@ -1327,8 +1338,7 @@ int clCGameKP::Update() {
                 pos.y += 10.0f * LUT_Sin12Bit(6.0f * jumpT);
             }
             if (jumpT == 30.0f) {
-                visual->ResumeTireEffect(0.5f);
-                audio->PlaySE(SE_LAND);
+                LandKart(0.5f);
             } else if (jumpT > 35.0f) {
                 jumpT = -1.0f;
             }
@@ -1342,8 +1352,7 @@ int clCGameKP::Update() {
                 yaw = s_laneYaw[laneTarget];
             }
             if (laneT == 15.0f) {
-                visual->ResumeTireEffect(0.2f);
-                audio->PlaySE(SE_LAND);
+                LandKart(0.2f);
             } else if (laneT > 20.0f) {
                 lane = laneTarget;
             }
