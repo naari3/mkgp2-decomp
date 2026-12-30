@@ -39,3 +39,30 @@ when a natural form matches. The forms tried are in the comment at each mark.
 | `dnBress.cpp` smoke box | one struct, one array and other table borders were tried; the sizes must stay hidden |
 | `DrawEffectKartFx.cpp` shield parts | the loop compares the index with `SHIELD_WAVE`, so the parts are an array; the named steps of 12-30 are in the tries |
 | `TextRenderer_Draw.cpp` `draw` | register numbers only; parameter and glyph types unchanged |
+
+## Looked at again, lane 1, 2026-12-30 late
+
+From the assembly and the types first, then against the comments at the
+marks. Counted with the unit's own object against the target's (relocation
+names ignored), the marked form 0 lines.
+
+- `TextRenderer_Draw.cpp` `draw`: the body in a `static inline` helper
+  taking `(const TextManager *, int)`, `(int, const TextManager *)` or a
+  reference, so that the parameters become the helper's copies: the helper is
+  too large to be inlined and stays a call (225 to 226 lines). Both copies in
+  an inner block, `TextManager *const text`, the layer copied first: 54 each,
+  as the earlier orders. A pointer walking `glyphs` beside `i`: 115 (the
+  target's glyph cursor is the compiler's own, from `glyphs[i]`).
+- `RsContinue00.cpp` (and the three other gotos): in the target the success
+  block follows the `b` to the epilogue that ends the normal path, the
+  layout of the goto. Nothing new to try beyond the forms in the comments.
+- `clFlowClass.cpp`: the target deletes `sprites[2]`, `[1]`, `[0]` and then
+  `indicator` (offsets 56, 52, 48, 44) before `SpriteSystem_ReleaseResources`.
+  Members of a class with a destructor would be destroyed after the body, so
+  the deletes are statements of the body; no new form.
+- The other unrolled marks (`clCGameKP.cpp`, `FlowCardCheck.cpp`,
+  `miyazakishare.cpp`, `PreloadItemResources.cpp`) are the same shape: one
+  call per element, where every loop form stays a loop. The same files write
+  other runs of per-element calls out without a mark
+  (`SpriteGroup_CreateOrInit` in `clFlowCCDate::clFlowCCDate`,
+  `SpaceItemTexts`).
