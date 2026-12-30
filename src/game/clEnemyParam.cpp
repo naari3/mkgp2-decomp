@@ -69,14 +69,14 @@ extern int g_itemSuppressionCount;
 extern ItemSuppressionEntry g_itemSuppressionTable[];
 
 /* Lap speed bonus rules and their shared AI parameter pool. */
-typedef struct AILapRule {
+struct AILapRule {
     signed char cc, round, kart, remainingLaps;
     int minDifference;
     int maxDifference;
     signed char excludedRank;
     char reserved[3];
     float bonus;
-} AILapRule;
+};
 #include "game/AI_CalcLapSpeedBonus_pool.h"
 
 extern EnemyStartDash g_enemyStartDashes[];

@@ -110,10 +110,10 @@ struct OverlayRotation : RotData {
         values[0]=a_; values[1]=b_; values[2]=c_; values[3]=d_;
     }
 };
-typedef struct OverlayView {
+struct OverlayView {
     unsigned short x,y,width,height;
     float left,right,bottom,top;
-} OverlayView;
+};
 extern "C" {
 OverlayView g_overlayView;
 RotData g_overlayRotation;

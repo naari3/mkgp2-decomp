@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_DEBRISPARTICLE_H
 #define GAME_TYPES_DEBRISPARTICLE_H
 
-typedef struct BoxParticle {
+struct BoxParticle {
     float x, y, z;
     float vx, vy, vz;
     float acceleration;
@@ -11,6 +11,6 @@ typedef struct BoxParticle {
     float spin;
     BoxParticle();
     ~BoxParticle();
-} DebrisParticle;
+};
 
 #endif /* GAME_TYPES_DEBRISPARTICLE_H */
