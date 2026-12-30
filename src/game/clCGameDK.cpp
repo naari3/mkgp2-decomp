@@ -265,30 +265,30 @@ clCGameDK::~clCGameDK() {
 
 /* Out of time: the player lost. */
 inline void clCGameDK::CountTimeDown() {
-        if (g_raceTimeRemaining >= 0.0f) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                NokoNoko_StopAllAlive();
-                GetRender()->usesLeft = 0;
-                g_raceEnded = 1;
-            }
+    if (g_raceTimeRemaining >= 0.0f) {
+        g_raceTimeRemaining -= 1.0f / 60.0f;
+        if (g_raceTimeRemaining < 0.0f) {
+            g_raceTimeRemaining = 0.0f;
+            NokoNoko_StopAllAlive();
+            GetRender()->usesLeft = 0;
+            g_raceEnded = 1;
         }
+    }
 }
 
 /* The result with the number of NokoNoko beaten. */
 inline void clCGameDK::ShowResult() {
-                if (won) {
-                    hud->ShowChallengeResult(1, CalcResultText(1, 0),
-                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
-                    icons->exiting = 1;
-                    car->GetDriver()->ResetOnGoal();
-                } else {
-                    hud->ShowChallengeResult(0, CalcResultText(0, 0),
-                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
-                    icons->exiting = 1;
-                    car->GetDriver()->ResetOnTimeout();
-                }
+    if (won) {
+        hud->ShowChallengeResult(1, CalcResultText(1, 0),
+                                 Clamp<int>(NokoNoko_CountDefeated(), 0, count));
+        icons->exiting = 1;
+        car->GetDriver()->ResetOnGoal();
+    } else {
+        hud->ShowChallengeResult(0, CalcResultText(0, 0),
+                                 Clamp<int>(NokoNoko_CountDefeated(), 0, count));
+        icons->exiting = 1;
+        car->GetDriver()->ResetOnTimeout();
+    }
 }
 
 /* A coin for every few of the shells hit. */

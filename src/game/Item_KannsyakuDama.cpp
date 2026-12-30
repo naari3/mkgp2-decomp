@@ -72,6 +72,19 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *work);
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *work);
 void Item_KannsyakuDama_PieceTick(ItemObject *self);
 
+/* Thrown: breaks up into five pieces. */
+static inline void SpawnPieces(ItemWorkCommon *work) {
+    for (int i = 0; i < 5; i++) {
+        ItemObject *piece = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
+        if (piece) {
+            piece->variant = (signed char)i;
+            piece->common.SetAliasFrom(*work);
+            piece->common.SetUserFrom(*work);
+            Vec3_Copy(&piece->common.dir, &work->dir);
+        }
+    }
+}
+
 /* The firecracker bag in the hand: when used it throws five firecrackers
  * (Item_KannsyakuDama_PieceTick, variants 0..4) and is gone. */
 void Item_Tick_KannsyakuDama(ItemObject *self) {
@@ -99,15 +112,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         if (work->launch) {
             self->sprite.animated = 1;
             if (work->launch == ITEM_LAUNCH_RELEASE) {
-                for (int i = 0; i < 5; i++) {
-                    ItemObject *piece = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
-                    if (piece) {
-                        piece->variant = (signed char)i;
-                        piece->common.SetAliasFrom(*work);
-                        piece->common.SetUserFrom(*work);
-                        Vec3_Copy(&piece->common.dir, &work->dir);
-                    }
-                }
+                SpawnPieces(work);
             }
             Item_FreeAndClear(&work->child);
             work->launch = 0;

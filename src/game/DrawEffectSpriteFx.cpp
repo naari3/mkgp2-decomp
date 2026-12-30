@@ -623,9 +623,9 @@ void Effect_MagnetRing_Draw(void *arg) {
         cLNormal3DWrap_Slot *slot = actor->slot.slot;
         slot->SetColor(1.0f, 1.0f, 1.0f, self->slot.alpha);
         for (i = 0; i < 3; i++) {
-                      float m[4][4];
-                      float rowMajor[3][4];
-  float scale = 0.4f * fx->phases[i];
+            float m[4][4];
+            float rowMajor[3][4];
+            float scale = 0.4f * fx->phases[i];
             Matrix4_Identity(m);
             Matrix4_PreMultiplyTranslation(-3.0f, 0.0f, 0.0f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
@@ -1232,27 +1232,62 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     self->PlaceSlotUnturned();
 }
 
+/* Gives back the drip's animations and children once it has ended. */
+static inline void EndInkDrip(DrawEffect *self) {
+    if (self->finished || self->work.fade.level < 0.0f) {
+        if (self->work.animations[0] != 0) {
+            AnimStatePool_Free(self->work.animations[0]);
+        }
+        if (self->work.animations[1] != 0) {
+            AnimStatePool_Free(self->work.animations[1]);
+        }
+        self->work.children[0]->Free();
+        self->work.children[1]->Free();
+        self->Free();
+    } else {
+        self->TickTimers();
+    }
+}
+
+/* The drip ends with the first of its two animations. */
+static inline void StepInkDrip(DrawEffect *self, AnimState *anim) {
+    if (anim != 0 && self->work.animations[1] != 0) {
+        bool doneA = anim->Step();
+        bool doneB = self->work.animations[1]->Step();
+        if (doneA || doneB) {
+            self->finished = 1;
+        }
+    } else {
+        self->finished = 1;
+    }
+}
+
+/* The two sheets of ink that run down the driver's view. */
+static inline void StartInkDrip(DrawEffect *self) {
+    self->slot.flags = SPRITE_ALWAYS_VISIBLE;
+    self->work.children[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+    self->work.children[1] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+    self->work.children[1]->slot.BindResource(FXMODEL_POMP_INK_TARE);
+    self->work.children[0]->slot.visible = 0;
+    self->work.children[1]->slot.visible = 0;
+    self->work.animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);
+    self->work.animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
+    self->slot.draw = PompInkDrip_AddDraw;
+    self->slot.drawArg = self;
+    self->work.inkDrip.ending = 0;
+    self->work.fade.level = 1.0f;
+    self->work.timers[0] = 3;
+    self->work.timers[1] = 60;
+    self->state++;
+}
+
 /* The ink over a kart's screen after a pump shot hit it (FXMODEL_POMP_INK_TARE
  * and the twin overlay animations); fades when the kart is struck or after
  * 60 frames once ITEMFX_PUMP_HIT ends. */
 void Effect_PompInkDrip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
-        self->work.children[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-        self->work.children[1] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-        self->work.children[1]->slot.BindResource(FXMODEL_POMP_INK_TARE);
-        self->work.children[0]->slot.visible = 0;
-        self->work.children[1]->slot.visible = 0;
-        self->work.animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);
-        self->work.animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
-        self->slot.draw = PompInkDrip_AddDraw;
-        self->slot.drawArg = self;
-        self->work.inkDrip.ending = 0;
-        self->work.fade.level = 1.0f;
-        self->work.timers[0] = 3;
-        self->work.timers[1] = 60;
-        self->state++;
+        StartInkDrip(self);
     case DRAWEFFECT_STATE_RUN:
         break;
     }
@@ -1268,29 +1303,9 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
     }
 
     AnimState *anim = self->work.animations[0];
-    if (anim != 0 && self->work.animations[1] != 0) {
-        bool doneA = anim->Step();
-        bool doneB = self->work.animations[1]->Step();
-        if (doneA || doneB) {
-            self->finished = 1;
-        }
-    } else {
-        self->finished = 1;
-    }
+    StepInkDrip(self, anim);
 
-    if (self->finished || self->work.fade.level < 0.0f) {
-        if (self->work.animations[0] != 0) {
-            AnimStatePool_Free(self->work.animations[0]);
-        }
-        if (self->work.animations[1] != 0) {
-            AnimStatePool_Free(self->work.animations[1]);
-        }
-        self->work.children[0]->Free();
-        self->work.children[1]->Free();
-        self->Free();
-    } else {
-        self->TickTimers();
-    }
+    EndInkDrip(self);
 }
 
 void PompInkDrip_AddDraw(void *arg) {
@@ -1509,6 +1524,15 @@ static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128
 /* Effect_ToonSmoke_Update's third state: the delay is over. */
 enum { TOONSMOKE_PUFF = 2 };
 
+/* Places the puff and works out its speed from the table. */
+static inline void StartToonSmoke(DrawEffect *self) {
+    if (celebAnim[self->variant] == 0) {
+        self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE);
+    } else {
+        self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S);
+    }
+}
+
 /* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll
  * (DRAWFX_TOON_SMOKE): waits its delay, then grows, drifts from its start to
  * its end point and fades. Its per-pop tables are file statics, read from the
@@ -1517,11 +1541,7 @@ enum { TOONSMOKE_PUFF = 2 };
 void Effect_ToonSmoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (celebAnim[self->variant] == 0) {
-            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE);
-        } else {
-            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S);
-        }
+        StartToonSmoke(self);
         self->work.timers[0] = celebDelay[self->variant] - 1;
         self->slot.alpha = 1.0f;
         self->scale = 0.2f;

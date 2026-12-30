@@ -16186,6 +16186,10 @@ KeepAtLeast, KeepAtMost and KeepWithin. `python3 -I tools/helpers/limits.py
 same: 80 of about 120 in the item, effect, challenge and flow files. The
 others stay written out.
 
+`python3 -I tools/helpers/odd_indent.py [--write] FILE.cpp ...` lists lines whose
+indentation does not follow the braces and moves them (whitespace only). The
+places were left behind by blocks that were extracted or unwrapped by script.
+
 ## Naming locals (12-30)
 
 `tools/helpers/rename_local.py` reads lines `FILE LINE OLD NEW` and renames a

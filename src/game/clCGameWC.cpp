@@ -183,7 +183,7 @@ int clCGameWC::Update() {
         }
         float accel = pedal;
         float brake = input->GetBrake();
-    float     steer = input->GetSteering();
+        float steer = input->GetSteering();
         if (HandleBrakeInput(Challenge_HoldsBrake(pedal, brake)) == 1) {
             accel = 1.0f;
         }
@@ -227,8 +227,8 @@ int clCGameWC::Update() {
     prevPos = cur;
     CheckBanana(m, cur, delta);
     if (finished == 0) {
-               Vec p;
- car->GetDriver()->GetRootPosition(&p);
+        Vec p;
+        car->GetDriver()->GetRootPosition(&p);
         if (dirLine->IsPassed(&p)) {
             cleared = true;
             finished = 1;

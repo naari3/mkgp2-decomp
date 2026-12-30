@@ -300,8 +300,8 @@ inline void KoopaFireball::Draw() {
         if (flames[i].life < 0.0f) {
             continue;
         }
-    float     scale = flames[i].scale * g_koopaFlameOuterScale;
-    float     alpha = flames[i].alpha * g_koopaFlameOuterAlpha;
+        float scale = flames[i].scale * g_koopaFlameOuterScale;
+        float alpha = flames[i].alpha * g_koopaFlameOuterAlpha;
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
         PSMTXRotRad(rot, 'X', MTXDegToRad(-45.0f));
@@ -882,8 +882,8 @@ inline void KoopaFireball::Update() {
         mtx = HSD_JObjGetMtxPtr(jobj);
         for (int i = 0; i < 64; i++) {
             if (flames[i].life < 0.0f) {
-                                float m[3][4];
-Mtx_GetTranslation(&flames[i].pos, mtx);
+                float m[3][4];
+                Mtx_GetTranslation(&flames[i].pos, mtx);
                 Mtx_GetAxisZ(&flames[i].vel, mtx);
                 PSMTXRotRad(m, 'X', MTXDegToRad(angle));
                 PSMTXMultVec(m, &flames[i].vel, &flames[i].vel);
@@ -1196,20 +1196,20 @@ inline void clCGameKP::StartLaneChange(int target) {
 
 /* The race stops, and the result comes up. */
 inline void clCGameKP::ShowResult() {
-            if (defeated) {
-                StopKoopa(koopa);
-                hud->ShowChallengeResult(1, CalcResultText(1, 0), debris->CountActive());
-                SetCourseScene3D(defeatDemo->scene);
-                g_raceEnded = 1;
-                g_lakituStartAnimDone = 0;
-            } else {
-                StopKoopa(koopa);
-                playerKart->StartPose();
-                hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
-                scene->SetMode(CAMERA_ORBIT);
-                RaceSound_OnFinish(0);
-                g_lakituStartAnimDone = 0;
-            }
+    if (defeated) {
+        StopKoopa(koopa);
+        hud->ShowChallengeResult(1, CalcResultText(1, 0), debris->CountActive());
+        SetCourseScene3D(defeatDemo->scene);
+        g_raceEnded = 1;
+        g_lakituStartAnimDone = 0;
+    } else {
+        StopKoopa(koopa);
+        playerKart->StartPose();
+        hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
+        scene->SetMode(CAMERA_ORBIT);
+        RaceSound_OnFinish(0);
+        g_lakituStartAnimDone = 0;
+    }
 }
 
 /* Ends the game when all blocks are down or the time is over. */
@@ -1334,9 +1334,9 @@ int clCGameKP::Update() {
         bus->SnapshotAndFullReset();
         if (IsRaceStarted()) {
             unsigned char busy = 0;
-              int hit;
-                  Vec shellPos;
-    if (jumpT >= 0.0f || hitT >= 0.0f || lane != laneTarget) {
+            int hit;
+            Vec shellPos;
+            if (jumpT >= 0.0f || hitT >= 0.0f || lane != laneTarget) {
                 busy = 1;
             }
             float brake = pad->GetBrake();
@@ -1511,8 +1511,8 @@ int clCGameKP::Update() {
         }
         demoFrame++;
         if (demoFrame == 200 && defeated == true) {
-                     Vec coinPos;
-   defeatDemo->scene->GetInterest(&coinPos);
+            Vec coinPos;
+            defeatDemo->scene->GetInterest(&coinPos);
             particles->Spawn(COINSHOT_HIGH, coinPos, 10.0f);
             particles->Spawn(COINSHOT_HIGH, coinPos, 25.0f);
             particles->Spawn(COINSHOT_HIGH, coinPos, 50.0f);

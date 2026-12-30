@@ -283,48 +283,48 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
                 angle = 0.0f;
             alive = self->AdvanceFallingDrop(angle, &hitGround, &height);
             if (alive) switch (self->subStep) {
-                case PIE_FALL:
-                    PointAlongPath(self);
-                    if (hitGround) {
-                        SoundMgr_PlaySE_Positional(SE_PIE_HIT, self->position);
-                        work->groundY = Vec3_Magnitude(&self->velocity);
-                        SlideAhead(self, 0.5f * work->groundY);
-                        ++self->subStep;
-                        return;
-                    }
-                    break;
-                case PIE_FLIP: {
-                    self->position.y = angle * self->scale + height;
-                    if (work->timers[1] == 0) {
-                        DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
-                        work->timers[1] = 3;
-                    }
-                    float groundPitch = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - height));
-                    self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, groundPitch, DEG_TO_RAD(10.0f));
-                    if (self->rotation.x == groundPitch) {
-                        SplashCream(self, work, PIESPLASH_FORWARD, 0.0f);
-                        SlideAhead(self, 0.6f * work->groundY);
-                        ++self->subStep;
-                        return;
-                    }
-                    break;
+            case PIE_FALL:
+                PointAlongPath(self);
+                if (hitGround) {
+                    SoundMgr_PlaySE_Positional(SE_PIE_HIT, self->position);
+                    work->groundY = Vec3_Magnitude(&self->velocity);
+                    SlideAhead(self, 0.5f * work->groundY);
+                    ++self->subStep;
+                    return;
                 }
-                case PIE_SLIDE:
-                    self->position.y = height;
-                    if (work->timers[1] == 0) {
-                        DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
-                        work->timers[1] = 3;
-                    }
-                    self->rotation.x = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f));
-                    Vec3_Scale(0.85f, &self->velocity, &self->velocity);
-                    self->velocity.y = 0.0f;
-                    if (Vec3_Magnitude(&self->velocity) < 0.3f) {
-                        self->HitOffAndStop();
-                        PieItem_React(self, ITEM_REACT_LANDED);
-                        return;
-                    }
-                    break;
+                break;
+            case PIE_FLIP: {
+                self->position.y = angle * self->scale + height;
+                if (work->timers[1] == 0) {
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
+                    work->timers[1] = 3;
                 }
+                float groundPitch = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - height));
+                self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, groundPitch, DEG_TO_RAD(10.0f));
+                if (self->rotation.x == groundPitch) {
+                    SplashCream(self, work, PIESPLASH_FORWARD, 0.0f);
+                    SlideAhead(self, 0.6f * work->groundY);
+                    ++self->subStep;
+                    return;
+                }
+                break;
+            }
+            case PIE_SLIDE:
+                self->position.y = height;
+                if (work->timers[1] == 0) {
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
+                    work->timers[1] = 3;
+                }
+                self->rotation.x = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f));
+                Vec3_Scale(0.85f, &self->velocity, &self->velocity);
+                self->velocity.y = 0.0f;
+                if (Vec3_Magnitude(&self->velocity) < 0.3f) {
+                    self->HitOffAndStop();
+                    PieItem_React(self, ITEM_REACT_LANDED);
+                    return;
+                }
+                break;
+            }
         }
         if (!alive) {
             self->HitOff();

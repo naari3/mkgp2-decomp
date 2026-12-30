@@ -418,15 +418,8 @@ static inline void SpawnSide(DrawEffectCallback callback, KartFxState *fx, unsig
     }
 }
 
-/* While dashFx is on (KartVisual::SetDashFx: a speed boost, a warp run, a
- * short pulse after a coin): two flame tips at the mufflers; on the frame it turns
- * on also grains (ef_ch_a_02_tubu.dat) on both sides and the two bazooka
- * blasts, those two not for a remote kart in versus mode. */
-void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active) {
-    int edge = 0;
-    if (fx->previousDashFx == 0 && fx->dashFx != 0) edge = 1;
-    fx->previousDashFx = fx->dashFx;
-    if (fx->timer != 0) --fx->timer;
+/* The flames at both tips of the kart while it dashes. */
+static inline void SpawnTipFires(KartFxState *fx, int active) {
     if (active && fx->dashFx) {
         for (int i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TipFire_Update);
@@ -437,6 +430,18 @@ void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active)
             }
         }
     }
+}
+
+/* While dashFx is on (KartVisual::SetDashFx: a speed boost, a warp run, a
+ * short pulse after a coin): two flame tips at the mufflers; on the frame it turns
+ * on also grains (ef_ch_a_02_tubu.dat) on both sides and the two bazooka
+ * blasts, those two not for a remote kart in versus mode. */
+void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active) {
+    int edge = 0;
+    if (fx->previousDashFx == 0 && fx->dashFx != 0) edge = 1;
+    fx->previousDashFx = fx->dashFx;
+    if (fx->timer != 0) --fx->timer;
+    SpawnTipFires(fx, active);
     if (g_gameMode == GAMEMODE_VS && fx->kart->localPlayer == 0) return;
     if (active && edge) {
         for (int variant = 0; variant < 2; ++variant) {
@@ -734,27 +739,27 @@ void DrawEffect::DispatchLandingFx(KartFxState *fx, ItemEffectBus *bus, int acti
             angles[6] = Angle_Wrap(DEG_TO_RAD(205.0f));
             angles[7] = Angle_Wrap(DEG_TO_RAD(250.0f));
             {
-            float color[3] = { 0.5f, 1.0f, 1.6f };
-            int order[8] = { 1, 1 };
-            for (int i = 0; i < 2; ++i) {
-                int first = Rand_RangeInt(0, 2);
-                int second = first + Rand_RangeInt(1, 2);
-                if (second >= 3) second -= 3;
-                order[i * 3 + 2] = first;
-                order[i * 3 + 3] = second;
-                order[i * 3 + 4] = 3 - first - second;
-            }
-            for (int i = 0; i < 8; ++i) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_LandSmoke_Update);
-                if (effect) {
-                    effect->variant = (unsigned char)kind;
-                    effect->work.driver = fx->kart;
-                    effect->work.driftRing.yaw = angles[i];
-                    effect->work.driftRing.strength = strength;
-                    effect->work.driftRing.size = color[order[i]];
-                    effect->work.landSmoke.outer = i >= 2;
+                float color[3] = { 0.5f, 1.0f, 1.6f };
+                int order[8] = { 1, 1 };
+                for (int i = 0; i < 2; ++i) {
+                    int first = Rand_RangeInt(0, 2);
+                    int second = first + Rand_RangeInt(1, 2);
+                    if (second >= 3) second -= 3;
+                    order[i * 3 + 2] = first;
+                    order[i * 3 + 3] = second;
+                    order[i * 3 + 4] = 3 - first - second;
                 }
-            }
+                for (int i = 0; i < 8; ++i) {
+                    DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_LandSmoke_Update);
+                    if (effect) {
+                        effect->variant = (unsigned char)kind;
+                        effect->work.driver = fx->kart;
+                        effect->work.driftRing.yaw = angles[i];
+                        effect->work.driftRing.strength = strength;
+                        effect->work.driftRing.size = color[order[i]];
+                        effect->work.landSmoke.outer = i >= 2;
+                    }
+                }
             }
         }
         break;
@@ -1284,14 +1289,14 @@ void KartFx_TireMark_Update(DrawEffect *self)
         mark->tireMark.drawn = 0;
         if (mark->tireMark.place == 0) {
             Vec3_Copy(&mark->offset, &pos);
-    for (i = 0; i < 5; i++) {
-        mark->children[i] = DrawEffect_SpawnDirect(KartFx_TireMark_Update);
-        if (mark->children[i] != 0) {
-            mark->children[i]->work.tireMark.place = i + 1;
-            mark->children[i]->work.tireMark.ground = mark->tireMark.ground;
-            mark->children[i]->work.driver = mark->driver;
-        }
-    }
+            for (i = 0; i < 5; i++) {
+                mark->children[i] = DrawEffect_SpawnDirect(KartFx_TireMark_Update);
+                if (mark->children[i] != 0) {
+                    mark->children[i]->work.tireMark.place = i + 1;
+                    mark->children[i]->work.tireMark.ground = mark->tireMark.ground;
+                    mark->children[i]->work.driver = mark->driver;
+                }
+            }
         }
         int idx = KartFx_GetCharacter(mark->driver);
         if (idx < 0) {
@@ -1720,6 +1725,21 @@ void KartFx_Mud_Update(DrawEffect *self)
     self->HideInFirstPerson();
 }
 
+/* Fades in while a wheel is on grass, out otherwise. */
+static inline void ShowOnGrass(DrawEffect *self) {
+    if (self->work.children[0]->kartFx.terrain[0] == TERRAIN_GRASS ||
+        self->work.children[0]->kartFx.terrain[1] == TERRAIN_GRASS) {
+        self->FadeIn(0.1f);
+        self->slot.visible = 1;
+    } else if (self->FadeStep(0.1f)) {
+        self->slot.alpha = 0.0f;
+        self->slot.visible = 0;
+    }
+    float speed = Vec3_Magnitude(&self->work.children[0]->kartFx.travel) / 3.0f;
+    KeepWithin(speed, 0.0f, 3.0f);
+    self->slot.SetAnimSpeed(speed);
+}
+
 /* Grass thrown ahead (FXMODEL_GRASS_AHEAD) on the kart root, turned 180
  * degrees about Y. It fades in while a wheel is on grass and plays faster with
  * the kart's speed. */
@@ -1743,17 +1763,7 @@ void KartFx_GrassAhead_Update(DrawEffect *self)
     }
 
     if (self->work.children[0] != 0) {
-        if (self->work.children[0]->kartFx.terrain[0] == TERRAIN_GRASS ||
-            self->work.children[0]->kartFx.terrain[1] == TERRAIN_GRASS) {
-            self->FadeIn(0.1f);
-            self->slot.visible = 1;
-        } else if (self->FadeStep(0.1f)) {
-            self->slot.alpha = 0.0f;
-            self->slot.visible = 0;
-        }
-        float speed = Vec3_Magnitude(&self->work.children[0]->kartFx.travel) / 3.0f;
-        KeepWithin(speed, 0.0f, 3.0f);
-        self->slot.SetAnimSpeed(speed);
+        ShowOnGrass(self);
     }
 
     if (self->slot.alpha < 0.0f) {
@@ -2803,11 +2813,11 @@ void KartFx_ElecAura_Update(DrawEffect *self) {
     {
         Vec camera;
         Mtx44_TransformVec3(&camera, transform, g_drawEffectCamera.eye);
-    Matrix4_Identity(transform);
-    Mtx44_Scale_Uniform(1.6f, transform, transform);
-    Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 12.0f, transform, transform);
-    Matrix4_PreMultiplyRotY(Angle_Wrap(atan2f(camera.x, camera.z)), transform, transform);
-    Matrix4_Multiply(base, transform, base);
+        Matrix4_Identity(transform);
+        Mtx44_Scale_Uniform(1.6f, transform, transform);
+        Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 12.0f, transform, transform);
+        Matrix4_PreMultiplyRotY(Angle_Wrap(atan2f(camera.x, camera.z)), transform, transform);
+        Matrix4_Multiply(base, transform, base);
     }
     FollowMatrix(self, base);
     self->TickTimers();

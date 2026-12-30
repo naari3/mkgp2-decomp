@@ -723,8 +723,8 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
         slot.alpha = alpha;
         for (int i = 0; i < 3; i++) {
             if (group->children[i] != 0) {
-                                Vec dir;
-float lineFactor;
+                Vec dir;
+                float lineFactor;
                 group->children[i]->slot.alpha = alpha;
                 switch (variant) {
                 case 0:

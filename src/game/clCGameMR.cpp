@@ -391,15 +391,15 @@ inline void clCGameMR::PlayAmbience() {
 }
 
 inline void clCGameMR::ShowResult() {
-            if (goalReached) {
-                car->GetDriver()->ResetOnGoal();
-                hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
-                scene->SetMode(CAMERA_ORBIT);
-                SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
-            } else {
-                hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                scene->SetMode(CAMERA_ORBIT);
-            }
+    if (goalReached) {
+        car->GetDriver()->ResetOnGoal();
+        hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
+        scene->SetMode(CAMERA_ORBIT);
+        SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
+    } else {
+        hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
+        scene->SetMode(CAMERA_ORBIT);
+    }
 }
 
 /* A melon slows the kart down; it gets back to speed. */

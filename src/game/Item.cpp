@@ -385,8 +385,8 @@ inline void ItemObject::MoveToKartFront(KartDriver *target, Vec &out) {
         target->GetRootPosition(&kartCenter);
         kartCenter.y += 5.0f;
         Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
-    float     dist = Vec3_HorizontalMagnitude(&fromKart);
-    float     scale = 10.0f * target->GetBoostFxSizeFactor();
+        float dist = Vec3_HorizontalMagnitude(&fromKart);
+        float scale = 10.0f * target->GetBoostFxSizeFactor();
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
         KartDriver_GetJoint13_WorldPos(&kartCenter, target);

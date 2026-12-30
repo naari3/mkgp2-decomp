@@ -858,31 +858,31 @@ inline void RIRival::PickAccel(float dist) {
 
 /* A banana for a player behind, something to throw at one ahead. */
 inline void RIRival::PickItem(float dist) {
-        if (dist < -50.0f) {
-            item = ITEM_BANANA;
-        } else if (dist > 50.0f) {
-            if (dist < 500.0f) {
-                int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
-                    (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
-                if (roll < info->nearWeight[0]) {
-                    item = ITEM_BLACK_KOURA;
-                } else if (roll - info->nearWeight[0] < info->nearWeight[1]) {
-                    item = ITEM_BANANA_HOU_2;
-                } else {
-                    item = ITEM_MIDORI_KOURA;
-                }
+    if (dist < -50.0f) {
+        item = ITEM_BANANA;
+    } else if (dist > 50.0f) {
+        if (dist < 500.0f) {
+            int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
+                (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
+            if (roll < info->nearWeight[0]) {
+                item = ITEM_BLACK_KOURA;
+            } else if (roll - info->nearWeight[0] < info->nearWeight[1]) {
+                item = ITEM_BANANA_HOU_2;
             } else {
-                int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
-                    (info->farWeight[0] + info->farWeight[1] + info->farWeight[2]);
-                if (roll < info->farWeight[0]) {
-                    item = ITEM_BLACK_KOURA;
-                } else if (roll - info->farWeight[0] < info->farWeight[1]) {
-                    item = ITEM_BANANA_HOU_2;
-                } else {
-                    item = ITEM_MIDORI_KOURA;
-                }
+                item = ITEM_MIDORI_KOURA;
+            }
+        } else {
+            int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
+                (info->farWeight[0] + info->farWeight[1] + info->farWeight[2]);
+            if (roll < info->farWeight[0]) {
+                item = ITEM_BLACK_KOURA;
+            } else if (roll - info->farWeight[0] < info->farWeight[1]) {
+                item = ITEM_BANANA_HOU_2;
+            } else {
+                item = ITEM_MIDORI_KOURA;
             }
         }
+    }
 }
 
 /* The next item comes after a while. */

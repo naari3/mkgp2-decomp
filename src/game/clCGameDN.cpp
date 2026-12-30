@@ -660,7 +660,7 @@ int clCGameDN::Update() {
             endDelay--;
         } else {
             if (resultFrames == 0) {
-ShowResult();
+                ShowResult();
             } else if (hud->ResultOverlayDone()) {
                 return TransitionToResult();
             }
@@ -815,7 +815,7 @@ void clCGameDN::HandlePhysics() {
             accel = 1.0f;
         }
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
-    int     buttons = 0;
+        int buttons = 0;
         if (IsRaceStarted() == 1) {
             buttons = pad->GetPressed(INPUT_ANY);
             if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && car->GetDriver()->UseItem(0, 0)) {

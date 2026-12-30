@@ -75,6 +75,21 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
     self->EaseScale(5.0f);
 }
 
+/* Opens and shuts the eyes every 30 frames. */
+static inline void Blink(ItemObject *self, ItemWorkCommon *work) {
+    if (work->timers[0] == 0) {
+        work->blinking ^= 1;
+        if (work->blinking) {
+            self->sprite.ShowJoint("item_eye1_joint");
+            self->sprite.HideJoint("item_eye2_joint");
+        } else {
+            self->sprite.HideJoint("item_eye1_joint");
+            self->sprite.ShowJoint("item_eye2_joint");
+        }
+        work->timers[0] = 30;
+    }
+}
+
 /* The ghost's states, by the reaction its flight ends in. */
 void Item_Tick_PetitMonster(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
@@ -120,17 +135,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
         self->Dispose();
         return;
     }
-    if (work->timers[0] == 0) {
-        work->blinking ^= 1;
-        if (work->blinking) {
-            self->sprite.ShowJoint("item_eye1_joint");
-            self->sprite.HideJoint("item_eye2_joint");
-        } else {
-            self->sprite.HideJoint("item_eye1_joint");
-            self->sprite.ShowJoint("item_eye2_joint");
-        }
-        work->timers[0] = 30;
-    }
+    Blink(self, work);
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     Timers_Tick(work->timers);
