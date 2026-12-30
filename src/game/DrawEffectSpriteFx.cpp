@@ -1,7 +1,6 @@
-/* Effect callbacks, 0x800B0654..0x800B4C28: toon smoke, the character pop,
- * particle bursts, debris, the pump's ink, the ojama screen and frame, rising
- * text, the magnet ring and item models drawn on a kart (banana train, rabbit
- * ears). */
+/* Effect callbacks: toon smoke, the character pop, particle bursts, debris,
+ * the pump's ink, the ojama screen and frame, rising text, the magnet ring and
+ * item models drawn on a kart (banana train, rabbit ears). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -64,11 +63,9 @@
 #include "game/AngleTurnInline.h"
 #include "game/KeepWithin.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
-/* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
- * file's static tables are addressed from it. */
 
 /* .data: the rabbit ears offsets per character, the two AnimState descriptions
- * of PompInkDrip and the chara pop joint names. */
+ * of the ink drip and the chara pop joint names. */
 Vec g_usaMimiEarsOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 4.5f, 0.0f },
@@ -139,11 +136,9 @@ const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 
 void Effect_ToonSmoke_Update(DrawEffect *self);
 void Item_CharaPop_Part_Update(ItemObject *self);
 /*
- * PompInkDrip @ 0x800B1670..0x800B1C88.
- *
  * Two-sprite overlay effect: Update spawns two DrawEffect children and two
- * AnimState instances, registers AddDraw as the draw callback; AddDraw
- * queues Render in the sorted draw list; Render draws the child sprite
+ * AnimState instances, registers PompInkDrip_AddDraw as the draw callback;
+ * AddDraw queues Render in the sorted draw list; Render draws the child sprite
  * twice, billboarded towards the camera at two fixed screen offsets.
  */
 /* state.h leaves it out: the GX enum header does not go with every unit that
@@ -256,13 +251,11 @@ static int Ribbon_GetKind(int id) {
 }
 
 /*
- * ParticleBurst @ 0x800B4164..0x800B4804.
- *
  * A burst of 36 coloured quads: Update allocates the particle array, gives
- * each particle a random launch velocity/spin (the second half launches
- * with a per-particle delay), then integrates them with gravity until all
- * have left the screen; DrawCb queues Draw in the sorted draw list; Draw
- * emits one screen-space quad per live particle through the GX FIFO.
+ * each particle a random launch velocity/spin (the second half launches with a
+ * per-particle delay), then integrates them with gravity until all have left
+ * the screen; DrawCb queues Draw in the sorted draw list; Draw emits one
+ * screen-space quad per live particle through the GX FIFO.
  */
 struct BurstParticle {
     float x;      /* 0x00 */
@@ -280,7 +273,7 @@ struct BurstParticle {
 void Effect_ParticleBurst_Draw(void *arg);
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
-/* The rising text's tuning (.sdata 0x806CF2F8..0x806CF310). */
+/* The rising text's tuning. */
 unsigned int g_risingTextDuration = 15; /* boost frames */
 float g_risingTextVelocityY = -25.0f;   /* start velocity */
 float g_risingTextBoostAccel = 2.0f;
@@ -530,8 +523,8 @@ void Effect_ParticleBurst_Draw(void *arg) {
 }
 
 /* The rotating ring (ef_magnet_glow/_ring.dat) that follows the magnet item
- * (Item_Tick_Magnet.cpp), 0x800B3C8C..0x800B4164: a DrawEffect entry whose
- * work area is a MagnetRingWork (DrawEffect::ring). */
+ * (Item_Tick_Magnet.cpp): a DrawEffect entry whose work area is a
+ * MagnetRingWork (DrawEffect::ring). */
 void Effect_MagnetRing_Draw(void *arg);
 void Effect_MagnetRing_DrawCb(void *arg);
 
@@ -609,10 +602,10 @@ void Effect_MagnetRing_DrawCb(void *arg) {
     teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
-/* Effect_MagnetRing_Draw (0x800B3C8C size:0x1AC): draws the ring model's three
- * arms, two mirrored pieces each, scaled by their phases, on the ring's
- * matrix. Its callee-saved GPRs follow the declaration order (fx, i, slot ->
- * r30, r29, r28), and m must be declared before xf for the stack layout. */
+/* Effect_MagnetRing_Draw: draws the ring model's three arms, two mirrored
+ * pieces each, scaled by their phases, on the ring's matrix. Its callee-saved
+ * GPRs follow the declaration order (fx, i, slot -> r30, r29, r28), and m must
+ * be declared before xf for the stack layout. */
 void Effect_MagnetRing_Draw(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
 
@@ -1621,10 +1614,10 @@ const int g_fireMovieFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
-/* Effect_FireMovie_Update (0x800B08FC), DRAWFX_FIRE_MOVIE: plays the 68-frame
- * fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two
- * frames ahead and releasing the previous one, then fades in a full-screen
- * overlay after frame 110 and tears both sprites down after frame 190. */
+/* Effect_FireMovie_Update, DRAWFX_FIRE_MOVIE: plays the 68-frame fire movie
+ * (g_fireMovieFrames) full screen from frame 82 on, preloading two frames
+ * ahead and releasing the previous one, then fades in a full-screen overlay
+ * after frame 110 and tears both sprites down after frame 190. */
 void Effect_FireMovie_Update(DrawEffect *self)
 {
     switch (self->state) {

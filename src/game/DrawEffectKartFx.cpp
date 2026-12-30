@@ -1,11 +1,10 @@
-/* The kart effect controller, 0x800B510C..0x800C27D4: KartFx_Master_Update
- * (one DRAWFX_KART effect per kart, KartFxState in its work) and the effects
- * it spawns and drives: the dispatchers DrawEffect::Dispatch*Fx pick them by
- * the dash state, landings, the terrain under the tyres (TerrainType), the
- * item effect bus flags and the kart's state bits; each KartFx_X_Update /
- * Effect_X_Update below is one effect's per-frame callback. The tables
- * first: per-character scales (CHARA_* order) and the curves the effects
- * read. */
+/* The kart effect controller: KartFx_Master_Update (one DRAWFX_KART effect per
+ * kart, KartFxState in its work) and the effects it spawns and drives: the
+ * dispatchers DrawEffect::Dispatch*Fx pick them by the dash state, landings,
+ * the terrain under the tyres (TerrainType), the item effect bus flags and the
+ * kart's state bits; each KartFx_X_Update / Effect_X_Update below is one
+ * effect's per-frame callback. The tables first: per-character scales (CHARA_*
+ * order) and the curves the effects read. */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/RaceContextSlot.h"
@@ -1930,9 +1929,7 @@ static inline void DriftGlow_Setup(DrawEffect *self) {
     self->work.trail.charScale = character < 0 ? 1.0f : g_kartTrailCharScales[character];
 }
 
-/* KartFxExhaustRay + KartFx_DriftGlow_Update (0x800BD1BC..0x800BDD74).
- * One TU: both functions address the shared parameter pool (.rodata
- * 0x80329E20..) through one section anchor (regalloc_patterns 13). */
+/* The glow at the exhaust while the kart drifts. */
 void KartFx_DriftGlow_Update(DrawEffect *self)
 {
     float root[4][4];

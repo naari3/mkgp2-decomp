@@ -1,9 +1,8 @@
 /*
- * clItemViewer @ 0x80254398..0x80255000: debug item model viewer scene. The
- * pedals (accelerator minus brake) edit the selected field (position,
- * rotation, scale, background color, or the item number itself), the service
- * button picks the next field, the item button toggles the field list and
- * cancel leaves.
+ * clItemViewer: debug item model viewer scene. The pedals (accelerator minus
+ * brake) edit the selected field (position, rotation, scale, background color,
+ * or the item number itself), the service button picks the next field, the
+ * item button toggles the field list and cancel leaves.
  *
  * A real class: the compiler emits its base list, vtable (804F211C), RTTI
  * records and names. The base clSceneInterface keeps its table elsewhere

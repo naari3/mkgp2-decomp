@@ -1,10 +1,9 @@
 /* The onara and the high beam: Item_Tick_Onara, then the HighBeamItem
  * functions.
  *
- * Item_Tick_Onara (0x800FBBD4): the onara (ITEM_ONARA). Once used it
- * lights the kart wave glow and plays its sound at the kart; 10 frames later it
- * spawns the cloud (ITEM_ONARA_HIT, Item_Tick_SmokeCloud) by the kart and is
- * gone. */
+ * Item_Tick_Onara: the onara (ITEM_ONARA). Once used it lights the kart wave
+ * glow and plays its sound at the kart; 10 frames later it spawns the cloud
+ * (ITEM_ONARA_HIT, Item_Tick_SmokeCloud) by the kart and is gone. */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"

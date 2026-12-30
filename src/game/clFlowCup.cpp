@@ -22,8 +22,8 @@
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 
-/* clFlowCup (0x801C64DC..0x801C9288): the cup select page of the flow. Built
- * with -inline deferred: the functions are in reverse address order. */
+/* clFlowCup: the cup select page of the flow. Built with -inline deferred: the
+ * functions are in reverse address order. */
 
 /* The first trophy of each cup; the next trophy sheets are 8 and 16 on. */
 extern const short g_figureCupLabelIds[8] = {

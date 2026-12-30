@@ -1,8 +1,8 @@
-/* 0x800D8840..0x800DD5FC: the item code every item kind shares: homing,
- * collision with karts and the hit dispatch (ItemObject::CheckCollision,
- * ItemObject::DispatchHit), the held item's size and attach transform per
- * character, ground probes, launch and flight steps, wall bounces, hits
- * spread to the karts around, and the hit registry (ItemHitRegistry_*). */
+/* The item code every item kind shares: homing, collision with karts and the
+ * hit dispatch (ItemObject::CheckCollision, ItemObject::DispatchHit), the held
+ * item's size and attach transform per character, ground probes, launch and
+ * flight steps, wall bounces, hits spread to the karts around, and the hit
+ * registry (ItemHitRegistry_*). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -21,8 +21,8 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/types/KartDriver.h"
 #include "game/types/ItemKindDef.h"
-/* The shared speed curve table opens the unit's .rodata (0x8032D9C8); the
- * file is built with read-only strings (-rostr). */
+/* The shared speed curve table opens the unit's .rodata; the file is built
+ * with read-only strings (-rostr). */
 #include "game/speed_curves.h"
 #include "game/types/Vec.h"
 #include "game/RaceContext.h"
@@ -1671,10 +1671,10 @@ static inline void UncountHit(int &count, int group) {
     }
 }
 
-/* Marks entries whose item is gone (and drops them), and marks the oldest
- * ones while more than 3 are counted, so that their items go (RemoveEntry
- * then answers 1). Three tacks or Rally-X shots, or five firecrackers,
- * count as one. */
+/* Marks entries whose item is gone (and drops them), and marks the oldest ones
+ * while more than 3 are counted, so that their items go (RemoveHitEntry then
+ * answers 1). Three tacks or Rally-X shots, or five firecrackers, count as
+ * one. */
 void ItemHitRegistry_PruneStale(void) {
     for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
         ItemObject *other = g_itemHitRegistry[i].item;
@@ -1706,8 +1706,8 @@ void ItemHitRegistry_PruneStale(void) {
     }
 }
 
-/* The item kinds that are counted on the course (the registry below looks
- * a kind up here), 0x8032DE00. What params mean is not known. */
+/* The item kinds that are counted on the course (the registry below looks a
+ * kind up here). What params mean is not known. */
 const ItemKindDef g_itemHitKinds[24] = {
     { ITEM_HARISENBON, 1, 1, 2, 3, 1 },
     { ITEM_BANANA, 1, 1, 2, 3, -1 },

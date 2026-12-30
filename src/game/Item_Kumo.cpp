@@ -1,5 +1,4 @@
-/* 0x8010BF20..0x8010DA90: the cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO,
- * ITEM_AMA_GUMO). */
+/* The cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO, ITEM_AMA_GUMO). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -65,7 +64,6 @@ struct VecCurve5 {
     void GetKey(int i, Vec *out);
 };
 
-/* .rodata 0x80331698..0x80331BD8, after the shared speed table. */
 
 /* Defined below. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *work);

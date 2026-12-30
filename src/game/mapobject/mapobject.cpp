@@ -1,11 +1,11 @@
 /*
- * mapobject (0x8017AA80..0x8017CE1C): the course's placed models. The
- * clModelMgr that clMap builds picks this course's ModelEntry
- * table (by cup, course and round) and makes one clModelGroup per entry: a
- * clNormal3D and a list of clModel joints of it, of the kind each ModelDef
- * names (still, placed, placed and turned, or moving along a path). Update
- * advances their frames; Draw draws those whose zone mask includes the
- * camera's zone and whose bounding sphere is in view (see clModel::Draw).
+ * mapobject: the course's placed models. The clModelMgr that clMap builds
+ * picks this course's ModelEntry table (by cup, course and round) and makes
+ * one clModelGroup per entry: a clNormal3D and a list of clModel joints of it,
+ * of the kind each ModelDef names (still, placed, placed and turned, or moving
+ * along a path). Update advances their frames; Draw draws those whose zone
+ * mask includes the camera's zone and whose bounding sphere is in view (see
+ * clModel::Draw).
  */
 #include "game/DegToRad.h"
 #include "game/mapobject/mapobject.h"

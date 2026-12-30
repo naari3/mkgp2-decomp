@@ -1,5 +1,4 @@
-/* 0x80115474..0x80116120: the rabbit ears (ITEM_USA_MIMI,
- * it_w_02_rabbit_jump.dat). */
+/* The rabbit ears (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"

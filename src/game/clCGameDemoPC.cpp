@@ -1,6 +1,6 @@
 /*
- * 0x80127584..0x80127ECC: challenge demo where the kart hops at
- * frame 150 (SetAnimJump, tyre effects off) and lands at frame 190.
+ * Challenge demo where the kart hops at frame 150 (SetAnimJump, tyre effects
+ * off) and lands at frame 190.
  */
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"

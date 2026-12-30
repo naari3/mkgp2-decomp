@@ -1,5 +1,4 @@
-/* 0x8010A384..0x8010B664: the Boss Galaga item (ITEM_BOSS_GARAGA,
- * it_s_05_boss_gyaraga.dat). */
+/* The Boss Galaga item (ITEM_BOSS_GARAGA, it_s_05_boss_gyaraga.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"

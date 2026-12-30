@@ -1,6 +1,6 @@
-/* 0x800FA3D8..0x800FBBD4: the cream pie (ITEM_PIE, it_b_02_pie.dat).
- * Held until used, thrown it homes in on karts, falls, and on landing
- * flips face down and slides to a stop; a kart it hits gets it in the face. */
+/* The cream pie (ITEM_PIE, it_b_02_pie.dat). Held until used, thrown it homes
+ * in on karts, falls, and on landing flips face down and slides to a stop; a
+ * kart it hits gets it in the face. */
 #include "game/ItemLaunchInline.h"
 #include "game/ItemHitVoice.h"
 #include "game/ItemPlaceInline.h"

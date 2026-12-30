@@ -5,8 +5,8 @@
 #include "game/clDrawManager.h"
 #include "game/types/InputManager.h"
 #include "game/DrawManagerFrame.h"
-/* clCSScenePlayDemo (0x801634C4..0x8016504C): the attract play demo, a
- * one-kart DemoRace that replays recorded inputs (types/DemoRace.h). */
+/* clCSScenePlayDemo: the attract play demo, a one-kart DemoRace that replays
+ * recorded inputs (types/DemoRace.h). */
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"
@@ -51,11 +51,11 @@ static int *GetDemoItemList() {
     return GetEnemyParam()->GetItemList(mode, cup, round, 0);
 }
 
-/* 0x801634C4..0x8016504C: the attract part, the scene and the race they both
- * run. One file, built -inline deferred, so the source runs against the
- * addresses. The class names in .rodata show it: the first class generated
- * (clCSPartsPlayDemo) writes its names ahead of the code's strings, the next
- * one (clCSScenePlayDemo) behind them. */
+/* The attract part, the scene and the race they both run. One file, built
+ * -inline deferred, so the source runs against the addresses. The class names
+ * in .rodata show it: the first class generated (clCSPartsPlayDemo) writes its
+ * names ahead of the code's strings, the next one (clCSScenePlayDemo) behind
+ * them. */
 
 /* The demo camera's eye and interest, handed to the effects every frame. */
 Vec g_playDemoEye;

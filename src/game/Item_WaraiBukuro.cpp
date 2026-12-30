@@ -1,5 +1,4 @@
-/* 0x801046C4..0x80105CC4: the laughing bag item (ITEM_WARAI_BUKURO,
- * it_j_01_waraibukuro.dat). */
+/* The laughing bag item (ITEM_WARAI_BUKURO, it_j_01_waraibukuro.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"

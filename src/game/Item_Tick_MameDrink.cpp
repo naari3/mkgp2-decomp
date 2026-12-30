@@ -1,5 +1,4 @@
-/* 0x8011BE4C..0x8011C008: the mame drink (ITEM_MAME_DRINK,
- * it_v_04_mamedrink.dat) while held. */
+/* The mame drink (ITEM_MAME_DRINK, it_v_04_mamedrink.dat) while held. */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/types/ItemObject.h"
@@ -18,7 +17,6 @@
 #include "game/ItemTicks.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectFreeInline.h"
-/* The unit's initialised small data (.sdata 0x806CF440..0x806CF458). */
 int g_mameDrinkModelIndex = ITEMMODEL_IT_V_04_MAMEDRINK;
 float g_mameDrinkHandYaw = DEG_TO_RAD(160.0f);
 float g_mameDrinkHandScale = 0.8f;

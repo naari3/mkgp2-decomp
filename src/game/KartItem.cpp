@@ -1,10 +1,9 @@
-/* The kart driver's items and set-up, .text 0x8003DCD4..0x80045E20: the item
- * handlers and effect state, then KartDriver::InitFull's parts (item use,
- * reactions, joints, the per-frame item state machine, the constructor),
- * the destructor and the display block constructor. One unit: the parts
- * share one float literal pool (tools/float_pool_bounds.py).
- * The state machine calls KartDriver::TickKlaxon out of line: it is just too
- * heavy to auto-inline (see there). */
+/* The kart driver's items and set-up: the item handlers and effect state, then
+ * KartDriver::InitFull's parts (item use, reactions, joints, the per-frame
+ * item state machine, the constructor), the destructor and the display block
+ * constructor. One unit: the parts share one float literal pool
+ * (tools/float_pool_bounds.py). The state machine calls KartDriver::TickKlaxon
+ * out of line: it is just too heavy to auto-inline (see there). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/DegToRad.h"
@@ -68,7 +67,7 @@ enum { KLAXON_SE_STOPPED = 10000 };
 
 /* The model file tables. Their strings are literals: the compiler places an
  * initializer's literals in .rodata while it parses it, which is where the
- * target has them (0x802EA37C..0x802EAC60). */
+ * target has them. */
 /* 118 item kinds (ITEM_*) in an order of their own, green shell, banana,
  * tornado, ..., then two zeros. Nothing reads it. */
 static unsigned char s_unreadItemOrder[120] = {
@@ -1788,7 +1787,7 @@ int KartDriver::GetCurrentItemId() {
 }
 
 /*
- * Cancel the held item and queue the default animation, 0x8003F668..0x8003F77C.
+ * Cancel the held item and queue the default animation.
  */
 void KartDriver::CancelCurrentItem() {
     if (currentISESlot != -1) {
@@ -2196,7 +2195,7 @@ int KartDriver::RecordFinishRank(unsigned char finished) {
 }
 
 /*
- * Kart rank-slot registration, 0x8003F418..0x8003F518.
+ * Kart rank-slot registration.
  */
 int KartDriver::RecordRank() {
     if (rankFixed == 1) {
@@ -2237,7 +2236,7 @@ void KartDriver::SetRankIcon(int value) {
 }
 
 /*
- * Small field accessors, 0x8003F364..0x8003F418.
+ * Small field accessors.
  */
 void KartDriver::ToggleLapSegment(int segment) {
     if (segment == -1) {

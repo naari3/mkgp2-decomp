@@ -1,5 +1,4 @@
-/* 0x80100284..0x80100F64: the mushroom powder item (ITEM_KINOKO_NO_KONA,
- * it_q_03_kinoko_powder.dat). */
+/* The mushroom powder item (ITEM_KINOKO_NO_KONA, it_q_03_kinoko_powder.dat). */
 #include "game/ItemLaunchInline.h"
 #include "game/DegToRad.h"
 #include "game/voice/RaceVoice.h"

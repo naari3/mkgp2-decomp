@@ -1,7 +1,6 @@
-/* 0x800F2620..0x800F2D60: the heart (ITEM_HEART, it_m_05_heart.dat). It
- * bobs above the holder's hand until used; used, it sends six hearts around
- * every other kart that holds an item, takes those items 20 frames later
- * and rises away. */
+/* The heart (ITEM_HEART, it_m_05_heart.dat). It bobs above the holder's hand
+ * until used; used, it sends six hearts around every other kart that holds an
+ * item, takes those items 20 frames later and rises away. */
 #include "game/DegToRad.h"
 #include "game/AngleTurnInline.h"
 #include "game/types/DrawEffect.h"
@@ -32,7 +31,6 @@
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
 Vec g_heartCarryRot = { 0.0f, DEG_TO_RAD(165.0f), 0.0f };
-/* The unit's initialised small data (.sdata 0x806CF3C8..0x806CF3E0). */
 int g_heartCompoundModelIndex = ITEMMODEL_IT_M_05_HEART;
 float g_heartCarryScale = 0.5f;
 float g_heartCarryPhaseStep = DEG_TO_RAD(2.5f);

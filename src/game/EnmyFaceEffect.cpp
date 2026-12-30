@@ -1,16 +1,13 @@
 /*
- * 0x8022CE04..0x802300C8: clEFacePoly / clEFacePolyEffect, the item
- * reaction drawn over a rival's face icon (pen scribble, pencil, ...).
- * Source file name from the rodata strings: imamura/EnmyFaceEffect.cpp.
- * The TU owns .rodata 0x803DAB54..0x803DAE88 and .bss 0x80679CE0..0x80679DE8.
+ * clEFacePoly / clEFacePolyEffect, the item reaction drawn over a rival's face
+ * icon (pen scribble, pencil, ...). Source file name from the rodata strings:
+ * imamura/EnmyFaceEffect.cpp.
  *
  * Built with -inline deferred -RTTI on -rostr: each vtable and RTTI name is
  * emitted with its class's destructor, which puts __vt__11clEFacePoly before
  * the switch tables and __vt__17clEFacePolyEffect after them, as in the
- * target. The real TU probably starts earlier (EnemyFaceDraw at 0x8022BFA8
- * reads the pool 0x803DA710 that ends where this .rodata starts). The
- * .rodata keeps MWCC's 8-byte alignment; the linker's padding before it is
- * the zero word at 0x803DA70C after clEnemyFace.cpp's names.
+ * target. The real TU probably starts earlier (the function that draws a
+ * rival's face reads the pool that ends where this .rodata starts).
  */
 
 #include "game/types/Vec2.h"
@@ -33,7 +30,7 @@
 #include "game/clNormal3D.h"
 
 /* Shared float table of a common header: every TU that includes it carries a
- * copy at the start of its .rodata (here 0x803DA710, never referenced). */
+ * copy at the start of its .rodata (never referenced). */
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/kart_bounds.h"

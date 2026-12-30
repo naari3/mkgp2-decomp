@@ -1,9 +1,9 @@
-/* 0x800EADB4..0x800EBC00: the rolling egg (ITEM_GOROGOR_TAMAGO,
- * it_p_01_goro_egg.dat), a twin of the barrel and shell items. Held, then
- * thrown and rolling for 600 frames with its rolling sound (rollSeCh). A
- * kart hit rides along with the kart, hits it and breaks the egg into its
- * pieces (Item_ShellPile_Spawn); an item or a wall break it at once; a fall or
- * the end of its time make it tumble on and fade. */
+/* The rolling egg (ITEM_GOROGOR_TAMAGO, it_p_01_goro_egg.dat), a twin of the
+ * barrel and shell items. Held, then thrown and rolling for 600 frames with
+ * its rolling sound (rollSeCh). A kart hit rides along with the kart, hits it
+ * and breaks the egg into its pieces (Item_ShellPile_Spawn); an item or a wall
+ * break it at once; a fall or the end of its time make it tumble on and fade.
+ */
 
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"

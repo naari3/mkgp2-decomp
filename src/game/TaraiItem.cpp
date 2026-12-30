@@ -33,15 +33,15 @@
 #include "game/FloatStep.h"
 #include "game/AngleTurnInline.h"
 
-/* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
- * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins.
- * Held until used, then thrown (ITEMORIGIN_LOOSE: put straight on the road) and
- * homing for 300 frames (Item_Tarai_Active). The first kart within 30 units
- * and 45 degrees of its heading gets it on the head (Item_Tarai_DropOnKart):
- * it rises above the kart, spinning, and drops on it once (three times for
- * the gold one), then slides off and fades; a kart that catches it pulls it
- * in. An item, a wall, a fall or the end of its time make it fall and fade;
- * pushed, it circles the pusher. */
+/* The tarai and the gold tarai (ITEM_TARAI, it_b_03_tarai.dat;
+ * ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used, then
+ * thrown (ITEMORIGIN_LOOSE: put straight on the road) and homing for 300
+ * frames (Item_Tarai_Active). The first kart within 30 units and 45 degrees of
+ * its heading gets it on the head (Item_Tarai_DropOnKart): it rises above the
+ * kart, spinning, and drops on it once (three times for the gold one), then
+ * slides off and fades; a kart that catches it pulls it in. An item, a wall, a
+ * fall or the end of its time make it fall and fade; pushed, it circles the
+ * pusher. */
 
 /* Defined below. */
 static void TaraiItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
@@ -81,9 +81,9 @@ static void TaraiItem_FallAndFade(ItemObject *self, ItemWorkCommon *work)
     self->EaseScale(3.0f);
 }
 
-/* The tub's (and gold tub's) frame: TickActive while it is active; on a
- * kart it drops onto it, pushed it orbits back, anything else makes it
- * fall and fade. */
+/* The tub's (and gold tub's) frame: _Active while it is active; on a kart it
+ * drops onto it, pushed it orbits back, anything else makes it fall and fade.
+ */
 void Item_Tick_Tarai(ItemObject *self)
 {
     ItemWorkCommon *work = &self->common;

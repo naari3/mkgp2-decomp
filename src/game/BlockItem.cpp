@@ -1,8 +1,8 @@
 /* The L and M blocks (ITEM_BLOCK_L / ITEM_BLOCK_M, it_l_03_l_block.dat and
- * it_l_03_m_block.dat), 0x800F2D60..0x800F38F8: held in the hand, thrown
- * ahead, they home on a kart and bounce off walls; a kart or item hit breaks
- * them into pieces (Item_ShellPile_Spawn); at the end of their time they fade
- * out, and one that drops off the course falls on while it fades. */
+ * it_l_03_m_block.dat): held in the hand, thrown ahead, they home on a kart
+ * and bounce off walls; a kart or item hit breaks them into pieces
+ * (Item_ShellPile_Spawn); at the end of their time they fade out, and one that
+ * drops off the course falls on while it fades. */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemTimer.h"
@@ -32,7 +32,6 @@
 #include "game/ShellPile.h"
 #include "game/ItemHitVoice.h"
 
-/* This unit's .rodata, 0x8032F598..0x8032F994. */
 
 static void TetherToKart(ItemObject *self, ItemWorkCommon *work);
 static void TickExpiry(ItemObject *self, ItemWorkCommon *work, int reactMode);

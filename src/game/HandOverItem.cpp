@@ -1,5 +1,4 @@
-/* 0x800FCCAC..0x800FD784: the magic hand item (ITEM_MAGIC_HAND,
- * it_e_01_magic_hand.dat). */
+/* The magic hand item (ITEM_MAGIC_HAND, it_e_01_magic_hand.dat). */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/MathLib.h"

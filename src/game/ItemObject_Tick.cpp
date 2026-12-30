@@ -1,6 +1,5 @@
-/* 0x800DFF34..0x800E3C30: the ticks of the items held on or around the kart:
- * hammers, the thunder stick, the fake alarm, the monster shield, the fairy
- * and others. */
+/* The ticks of the items held on or around the kart: hammers, the thunder
+ * stick, the fake alarm, the monster shield, the fairy and others. */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -27,10 +26,10 @@
 #include "game/types/ShellHoldWork.h"
 #include "game/types/HammerPose.h"
 #include "game/ItemTracker.h"
-/* The shared speed curve table opens the unit's .rodata (0x8032E060); the
- * file is built with read-only strings (-rostr). The scale pulse of the
- * giant mushroom and the three rest vectors follow in .rodata in this
- * order, ahead of the joint names. */
+/* The shared speed curve table opens the unit's .rodata; the file is built
+ * with read-only strings (-rostr). The scale pulse of the giant mushroom and
+ * the three rest vectors follow in .rodata in this order, ahead of the joint
+ * names. */
 #include "game/speed_curves.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
@@ -123,7 +122,7 @@ enum PowerupKind {
     POWERUPKIND_USO_ALARM = 5
 };
 
-/* The hammers' held poses, by variant (.data 0x80420808..0x80420F28). */
+/* The hammers' held poses, by variant. */
 HammerPose g_hammerPoses[13][2] = {
     { { ITEMMODEL_IT_L_02_HUMMER_L, SE_HAMMER_KART_HIT, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } },
       { ITEMMODEL_IT_L_02_HUMMER_L, SE_HAMMER_KART_HIT, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } },

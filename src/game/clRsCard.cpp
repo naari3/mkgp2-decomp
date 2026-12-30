@@ -1,10 +1,9 @@
 /*
- * clRsCard and clRsCardT1 (0x80249E0C..0x8024BE64): the card setup scene. It
- * reads the card, then runs the card menus (save, name entry, the rewrite
- * of a GP 1 card, renew, print through clRsCardT1) and shows the result or
- * a notice. clRsCardT1 is the
- * card print screen. Built with -inline deferred: the functions are written
- * highest address first.
+ * clRsCard and clRsCardT1: the card setup scene. It reads the card, then runs
+ * the card menus (save, name entry, the rewrite of a GP 1 card, renew, print
+ * through clRsCardT1) and shows the result or a notice. clRsCardT1 is the card
+ * print screen. Built with -inline deferred: the functions are written highest
+ * address first.
  *
  * FAKEMATCH: clDroppedScene at the end of the file (see there).
  */

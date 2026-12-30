@@ -1,5 +1,4 @@
-/* 0x8010DA90..0x8010EA84: the item seal missile (ITEM_ITEM_FUUIN_MISILE,
- * it_e_00_item_seal.dat). */
+/* The item seal missile (ITEM_ITEM_FUUIN_MISILE, it_e_00_item_seal.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"

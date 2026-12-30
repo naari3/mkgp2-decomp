@@ -1,5 +1,4 @@
-/* 0x80105CC4..0x80107040: the fire balls (ITEM_FIRE_BALL_M,
- * ITEM_FIRE_BALL_L). */
+/* The fire balls (ITEM_FIRE_BALL_M, ITEM_FIRE_BALL_L). */
 #include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DrawEffectCallbacks.h"

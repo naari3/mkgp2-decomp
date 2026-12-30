@@ -1,5 +1,4 @@
-/* 0x800E5380..0x800E69E8: the harisenbon item (ITEM_HARISENBON,
- * it_c_04_harisenbon_A..C.dat). */
+/* The harisenbon item (ITEM_HARISENBON, it_c_04_harisenbon_A..C.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"

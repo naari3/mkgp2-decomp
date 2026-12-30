@@ -1,4 +1,4 @@
-/* 0x8011AD98..0x8011BE4C: the mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
+/* The mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"

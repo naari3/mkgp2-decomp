@@ -1,7 +1,7 @@
-/* Item_Tick_Klaxon (0x800E4F18): horn held in the character's hand. It fades
- * in and out with the hold state, hits drivers in range and spawns a blast
- * trail when triggered, and scales its two bell joints along keyframe curves
- * while the second animation plays. */
+/* Item_Tick_Klaxon: horn held in the character's hand. It fades in and out
+ * with the hold state, hits drivers in range and spawns a blast trail when
+ * triggered, and scales its two bell joints along keyframe curves while the
+ * second animation plays. */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemFinish.h"

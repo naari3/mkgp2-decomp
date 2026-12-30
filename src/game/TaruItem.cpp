@@ -1,4 +1,4 @@
-/* 0x800E9E94..0x800EADB4: the barrel item (ITEM_TARU, it_r_01_taru.dat). */
+/* The barrel item (ITEM_TARU, it_r_01_taru.dat). */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemReactInline.h"

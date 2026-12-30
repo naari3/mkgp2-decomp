@@ -1,5 +1,4 @@
-/* 0x801092B0..0x8010A384: the petit monster item (ITEM_PETIT_MONSTER,
- * it_t_01_petit_monster.dat). */
+/* The petit monster item (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"

@@ -1,5 +1,4 @@
-/* 0x800ED010..0x800EE120: the Dossun (Thwomp) item (ITEM_DOSSUN,
- * it_n_05_dosn.dat). */
+/* The Dossun (Thwomp) item (ITEM_DOSSUN, it_n_05_dosn.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"

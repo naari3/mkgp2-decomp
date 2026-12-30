@@ -1,5 +1,4 @@
-/* 0x8010EA84..0x8010F40C: Wario's nose bomb (ITEM_HANAKUSO_BAKUDAN,
- * it_o_01_hanakuso_bom.dat). */
+/* Wario's nose bomb (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/GameIds.h"

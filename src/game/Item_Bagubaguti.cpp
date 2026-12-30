@@ -1,5 +1,4 @@
-/* 0x8011D118..0x8011D890: the bagubaguti item (ITEM_BAGUBAGUTI,
- * it_v_03_bag.dat). */
+/* The bagubaguti item (ITEM_BAGUBAGUTI, it_v_03_bag.dat). */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"

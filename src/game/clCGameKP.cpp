@@ -1,6 +1,5 @@
-/* clCGameKP, 0x8012BF5C..0x801313D0: the Koopa coin challenge
- * (CUP_KP_CHALLENGE): the coin game, boss Koopa and his fireballs, the coin
- * shells and the coin particles. */
+/* clCGameKP: the Koopa coin challenge (CUP_KP_CHALLENGE): the coin game, boss
+ * Koopa and his fireballs, the coin shells and the coin particles. */
 #include "game/DegToRad.h"
 #include "game/InputButtons.h"
 #include "game/SoundIds.h"

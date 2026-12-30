@@ -1,9 +1,8 @@
 /*
- * 0x801B7B04..0x801BA1A4: clFlow, the menu flow, and clFlowProcess, the base
- * of the menu steps. One TU (the data puts the course tables, clFlow's table,
- * the jump tables and clFlowProcess's table in that order). -inline deferred,
- * so the functions are in reverse address order; the ==== markers give each
- * function's address.
+ * clFlow, the menu flow, and clFlowProcess, the base of the menu steps. One TU
+ * (the data puts the course tables, clFlow's table, the jump tables and
+ * clFlowProcess's table in that order). -inline deferred, so the functions are
+ * in reverse address order; the ==== markers give each function's address.
  */
 #include "game/SpriteAnimIds.h"
 #include "game/SoundIds.h"
@@ -179,8 +178,8 @@ enum FlowTimerRingStyle {
     RING_LAST5_LOOP = 3
 };
 
-/* The flow's zero data (.sbss 0x806D17F0..0x806D1860), in address order;
- * the continue flags are read by the continue scenes and the HUD. */
+/* The flow's zero data, in address order; the continue flags are read by the
+ * continue scenes and the HUD. */
 unsigned char g_continueChosen;
 unsigned char g_continueAsBattleGuest;
 unsigned char g_continueAfterGpClear;
@@ -338,7 +337,6 @@ clFlow::clFlow() {
     clButtonLamp::GetInstance()->SetStatus(1);
 }
 
-/* ==== clFlow::~clFlow (0x801B9740) ==== */
 clFlow::~clFlow() {
     ReleaseResource(RES_JOU_CAPTION_CANCEL);
     ReleaseResource(RES_JOU_CAPTION_CANCEL_WIDE);
@@ -383,7 +381,6 @@ clFlow::~clFlow() {
     ReleaseSceneResources();
 }
 
-/* ==== clFlow::Update (0x801B8EC0) ==== */
 int FlowTimer_UpdateDigits();
 
 /* Puts the guide text in its place at the top, once it has slid in. */
@@ -665,7 +662,6 @@ inline void clFlow::DrawScreenFade() {
     }
 }
 
-/* ==== clFlow::Draw (0x801B8BD8) ==== */
 void clFlow::Draw() {
     DrawSprite(g_flowBgSprite);
     DrawSprite(g_flowBannerSprite);
@@ -680,7 +676,6 @@ void clFlow::Draw() {
     SpriteHandle_DrawAllLayersThunk1();
 }
 
-/* ==== SetupBgSprites (0x801B8A80) ==== */
 int SetupBgSprites(unsigned char enable) {
     if (g_flowBannerState >= FLOWBANNER_OPENING && enable == 1) {
         return 0;
@@ -713,10 +708,8 @@ int SetupBgSprites(unsigned char enable) {
     return 1;
 }
 
-/* ==== FlowModeBanner_SetAnim (0x801B89C8) ==== */
-/* With flag, puts the banner on its alternate animation; without, puts
- * the background on the game mode's animation (the banner only has to
- * exist). */
+/* With flag, puts the banner on its alternate animation; without, puts the
+ * background on the game mode's animation (the banner only has to exist). */
 int FlowModeBanner_SetAnim(unsigned char flag) {
     Sprite *sprite = g_flowBannerSprite;
     if (sprite == 0) {
@@ -741,7 +734,6 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
     return 1;
 }
 
-/* ==== FlowGuide_Open (0x801B8918) ==== */
 int FlowGuide_Open(int value) {
     if (!g_flowActive) {
         return 0;
@@ -756,9 +748,8 @@ int FlowGuide_Open(int value) {
     return 1;
 }
 
-/* ==== FlowGuide_SetText (0x801B8874) ==== */
-/* Changes the open guide bar's text to title line value (the loop
- * animation); 0 when the bar is not open. */
+/* Changes the open guide bar's text to title line value (the loop animation);
+ * 0 when the bar is not open. */
 int FlowGuide_SetText(int value) {
     if (g_flowGuideSprite == 0) {
         return 0;
@@ -771,7 +762,6 @@ int FlowGuide_SetText(int value) {
     return 1;
 }
 
-/* ==== FlowGuide_Close (0x801B87D8) ==== */
 /* Starts the open guide bar's closing animation with its text (state 2). */
 int FlowGuide_Close(void) {
     if (g_flowGuideSprite == 0) {
@@ -789,7 +779,6 @@ int FlowGuide_Close(void) {
     return 1;
 }
 
-/* ==== FlowGuide_IsActive (0x801B87B0) ==== */
 unsigned char FlowGuide_IsActive(void) {
     if (g_flowGuideSprite != 0) {
         return 1;
@@ -797,7 +786,6 @@ unsigned char FlowGuide_IsActive(void) {
     return g_flowGuideState != GUIDE_OPENING;
 }
 
-/* ==== FlowCaption_Open (0x801B85DC) ==== */
 /* The plate behind the rounds or cups, of the normal or the ura page. */
 static inline void OpenCupPlate(unsigned char alt) {
     if (alt) {
@@ -841,9 +829,8 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
     return 1;
 }
 
-/* ==== FlowCaption_Decide (0x801B8540) ==== */
-/* Moves the open caption on (CAPTION_DECIDED); the character caption first shows
- * portrait value in its decide animation. */
+/* Moves the open caption on (CAPTION_DECIDED); the character caption first
+ * shows portrait value in its decide animation. */
 int FlowCaption_Decide(short value) {
     if (g_flowCaptionSprite == 0) {
         return 0;
@@ -861,7 +848,6 @@ int FlowCaption_Decide(short value) {
     return 1;
 }
 
-/* ==== FlowCaption_SetValue (0x801B84B4) ==== */
 int FlowCaption_SetValue(short value) {
     if (g_flowCaptionSprite == 0) {
         return 0;
@@ -876,7 +862,6 @@ int FlowCaption_SetValue(short value) {
     return 1;
 }
 
-/* ==== FlowCaption_Exit (0x801B8434) ==== */
 int FlowCaption_Exit(void) {
     if (g_flowCaptionSprite == 0) {
         return 0;
@@ -893,7 +878,6 @@ int FlowCaption_Exit(void) {
     return 1;
 }
 
-/* ==== FlowCaption_Close (0x801B8398) ==== */
 int FlowCaption_Close(short value) {
     if (g_flowCaptionSprite == 0) {
         return 0;
@@ -909,8 +893,6 @@ int FlowCaption_Close(short value) {
     return 1;
 }
 
-/* ==== InitBGM (0x801B833C) ==== */
-
 int InitBGM(void) {
     if (g_flowBgmStarted != 0) {
         return 0;
@@ -922,10 +904,9 @@ int InitBGM(void) {
     return 1;
 }
 
-/* ==== FlowTimer_Set (0x801B8154) ==== */
-/* Sets the menu countdown (below 100; negative hides it). From 6 seconds
- * down it beeps once as each whole second is crossed, six beeps in all,
- * re-armed whenever the time is above 7 or hidden. */
+/* Sets the menu countdown (below 100; negative hides it). From 6 seconds down
+ * it beeps once as each whole second is crossed, six beeps in all, re-armed
+ * whenever the time is above 7 or hidden. */
 int FlowTimer_Set(float value) {
     if (100.0f <= value) return 0;
     if (value < 0.0f || 7.0f < value) g_flowTimerBeepsLeft = 6;
@@ -966,9 +947,8 @@ int FlowTimer_Set(float value) {
     return 1;
 }
 
-/* ==== FlowTimer_UpdateDigits (0x801B7EF8) ==== */
-/* not <math.h>: MWCC takes it, but the host build's <math.h> then rejects
- * the modf call below (tried) */
+/* not <math.h>: MWCC takes it, but the host build's <math.h> then rejects the
+ * modf call below (tried) */
 extern "C" double modf(double, double *);
 
 /* Shows the countdown: two digits from 10 up, one big digit from 6 to 9

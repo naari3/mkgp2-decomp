@@ -1,8 +1,7 @@
-/* DrawEffect callbacks, 0x800CABEC..0x800CC1DC: what the karts' wheels throw
- * up (smoke rings, mud and water), trail dots, the item hit bursts and the
- * shell hit. One unit: DrawEffect_ItemHitBurst_Spawn reaches the ground
- * tints (.data 0x8041A4D0) through one pooled base, which CW only does for
- * objects its own unit defines. */
+/* DrawEffect callbacks: what the karts' wheels throw up (smoke rings, mud and
+ * water), trail dots, the item hit bursts and the shell hit. One unit:
+ * DrawEffect_ItemHitBurst_Spawn reaches the ground tints through one pooled
+ * base, which CW only does for objects its own unit defines. */
 #include "game/DegToRad.h"
 #include "game/TerrainFlags.h"
 #include "game/DrawEffectAccess.h"

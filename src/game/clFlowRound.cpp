@@ -1,7 +1,7 @@
-/* clFlowRound (0x801C9288..0x801CB620): the round (race 1-4) select flow of
- * a cup. A polymorphic class with RTTI: the ctor stores the vtable between
- * the clFlowProcess base ctor and the ResCtrl member ctors, and -inline
- * deferred makes CW pool the compiler-generated vtable with the TU's .data.
+/* clFlowRound: the round (race 1-4) select flow of a cup. A polymorphic class
+ * with RTTI: the ctor stores the vtable between the clFlowProcess base ctor
+ * and the ResCtrl member ctors, and -inline deferred makes CW pool the
+ * compiler-generated vtable with the TU's .data.
  */
 #include "game/SpriteAnimIds.h"
 #include "game/clFlow.h"
@@ -29,7 +29,6 @@
 #include "game/KeepWithin.h"
 #include "game/types/ReverseMark.h"
 
-/* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
     short selected;
     short normal;
@@ -119,10 +118,8 @@ short g_cupBannerRes[8] = {
     RES_CUP_LOGO_KP, RES_CUP_LOGO_RB
 };
 
-/* === .sdata 0x806CFDF0 (RTTI objects follow) === */
 short g_roundMirrorLabels[4] = { RES_ROUND_MIRROR_1, RES_ROUND_MIRROR_2, RES_ROUND_MIRROR_3, RES_ROUND_MIRROR_4 };
 
-/* === .rodata 0x8039B308..0x8039B3C8 (class names and the debug string follow) === */
 /* The arrows beside a round tile: left and right. */
 struct RoundArrow {
     float lx;

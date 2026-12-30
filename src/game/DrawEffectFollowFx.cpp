@@ -1,8 +1,7 @@
-/* DrawEffect callbacks, 0x800CC1DC..0x800CE4C4, mostly effects that follow an
- * item or a kart: the magnet rings (ef_9syu_*), the klaxon wave, the pooka
- * balloon, the star rings, the refresh standby glow, the boss garaga beam, the
- * guru swirl, the shield spheres, the uso alarm lights, the shell shards and
- * the ink splats. */
+/* DrawEffect callbacks, mostly effects that follow an item or a kart: the
+ * magnet rings (ef_9syu_*), the klaxon wave, the pooka balloon, the star
+ * rings, the refresh standby glow, the boss garaga beam, the guru swirl, the
+ * shield spheres, the uso alarm lights, the shell shards and the ink splats. */
 #include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -28,7 +27,7 @@
 #include "game/KeepWithin.h"
 
 /* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
- * first four at random (.sdata 0x806CF310..0x806CF320). */
+ * first four at random. */
 unsigned char g_greenShellShardResIds[6] = {
     FXMODEL_IT_A_00_GREEN_SHELL_PIECE1, FXMODEL_IT_A_00_GREEN_SHELL_PIECE2, FXMODEL_IT_A_00_GREEN_SHELL_PIECE3,
     FXMODEL_IT_A_00_GREEN_SHELL_PIECE4, FXMODEL_IT_A_00_GREEN_SHELL_PIECE5, 0

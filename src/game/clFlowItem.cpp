@@ -33,7 +33,7 @@
 #include <dolphin/gx/GXEnum.h>
 /* clFlowItem: the item-award flow scene (a clFlowProcess) and the item-select
    screen it owns: item grid choice cursor, three-item selection and the result
-   presentation. One original TU, 0x802379F8..0x8023B1A8: the clFlowItem
+   presentation. One original TU: the clFlowItem
    methods first, then ItemSelectState and ItemGridState. The RTTI names
    "clFlowItem"/"clFlowProcess" sit in this TU's .rodata pool between the
    tables and the two message strings, and its .sdata holds the sprite-group
@@ -42,8 +42,7 @@
    compiler emits the vtable, base list and RTTI, and generates the functions
    last to first, so they are defined below in reverse address order.
 
-   Every table and string below is in the .rodata pool (0x803DC0C0..
-   0x803DC318), reached off one section anchor. Split apart, the anchor
+   Every table and string below is in the .rodata pool, reached off one section anchor. Split apart, the anchor
    offsets turn into separate lis/addi pairs, and a pointer past the end of a
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    Update__15ItemSelectStateFv and the ItemSelectState ctor only match with the data owned
@@ -109,7 +108,7 @@ static const int choiceResources[3] = {RES_ITEM_TILE_NEW_N, RES_ITEM_TILE_NEW_E,
 
 clTimerDisp *g_timerDisp;
 
-// Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
+// Sprite-group descriptors, in address order.
 int sRefillChoiceGroup1Id = SPR_ANI_ITEMICON_SEL_LOOP;
 int sRefillChoiceGroup2Id = SPR_ANI_ITEMSEL_CURSOL_R;
 int sRefillChoiceGroup3Id = SPR_ANI_ITEMSEL_CURSOL_L;
@@ -342,7 +341,7 @@ int RefillChoice::AdvanceRow() {
 /* clFlowItem: the item-award flow scene that owns the selection.      */
 /* ------------------------------------------------------------------ */
 
-/* Each sub-object draw is its own inline (RefillChoice / ItemGrid / ItemSelect):
+/* Each sub-object draw is its own inline (RefillChoice and the others below):
  * the strength-reduced walker of a loop that is the last use of the inline's
  * parameter then reuses the parameter's register (no `mr` copy), as in the
  * target. Loop counters of later loops are separately scoped (`int k`): one
@@ -410,9 +409,9 @@ inline void ItemSelectState::Ready() {
 /* Function definitions in reverse address order: under -inline deferred
  * the compiler generates them last to first. */
 
-/* RefillChoice's constructor, the file's last function in the binary
- * (0x8023B1A8) and so its first definition: besides the fields it loads
- * the two texts of every item the player has unlocked. */
+/* RefillChoice's constructor, the file's last function in the binary and so
+ * its first definition: besides the fields it loads the two texts of every
+ * item the player has unlocked. */
 static int ChoiceCharacter() {
     int character = g_characterId;
     KeepAtLeast(character, 0);
@@ -1147,10 +1146,10 @@ clFlowItem::clFlowItem() {
     InitRumbleController(1);
 }
 
-/* clFlowItem::~clFlowItem @ 0x802381B8: shut the message window and item
- * display down, tear down every sprite resource. The selection is deleted
- * through its out-of-line dtor (one beq); the grid's inline dtor expands in
- * place, and its null check pairs with the guard (double beq on one cr0). */
+/* clFlowItem::~clFlowItem: shut the message window and item display down, tear
+ * down every sprite resource. The selection is deleted through its out-of-line
+ * dtor (one beq); the grid's inline dtor expands in place, and its null check
+ * pairs with the guard (double beq on one cr0). */
 clFlowItem::~clFlowItem() {
     DestroyRumbleController();
     TimerDisp_GetOrCreate()->prio = 4;

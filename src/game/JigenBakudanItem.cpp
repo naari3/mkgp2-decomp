@@ -1,6 +1,6 @@
-/* 0x800E69E8..0x800E8818: the two time bombs and the two viruses (steering
- * and dizziness): ITEM_JIGEN_BAKUDAN_SMALL .. ITEM_MEMAI_KIN
- * (it_d_00_time_bomb_*.dat, it_d_02_handle_virus_*.dat, ...). */
+/* The two time bombs and the two viruses (steering and dizziness):
+ * ITEM_JIGEN_BAKUDAN_SMALL .. ITEM_MEMAI_KIN (it_d_00_time_bomb_*.dat,
+ * it_d_02_handle_virus_*.dat, ...). */
 #include "game/ItemLaunchInline.h"
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
@@ -76,7 +76,6 @@ static void EaseToKindScale(ItemObject *self)
     }
 }
 
-/* This unit's .rodata, 0x8032EAB0..0x8032EEAC. */
 void Item_Tick_JigenBakudan(ItemObject *self)
 {
     unsigned int ones, tens;

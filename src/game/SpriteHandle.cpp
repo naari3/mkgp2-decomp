@@ -27,7 +27,7 @@
 #include <dolphin/gx/GXGet.h>
 
 /*
- * 0x8011D890..0x801223E8, sprite handles:
+ * Sprite handles:
  *   - ResourceSlot, a loaded texture palette (TPL) with one GXTexObj per
  *     texture, a GXTlutObj per CI texture and the TLUT slot it was assigned.
  *     Ids from RES_NAMCAM_PHOTO_0 up name display buffers instead of files.
@@ -413,12 +413,12 @@ unsigned char PreloadResource(int id) {
 }
 
 /*
- * ReleaseResource is a self-recursive inline: MWCC expands it into itself three
- * levels deep and only calls itself at the fourth. SpriteResId_Resolve (an
- * identity) and ResourceSlot::Release (the slot release, defined above) hit the
- * depth limit in the inner levels and are called there.
- * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
- * functions that -inline auto expands into themselves.
+ * ReleaseResource is a self-recursive inline: MWCC expands it into itself
+ * three levels deep and only calls itself at the fourth. SpriteResId_Resolve
+ * (an identity) and ResourceSlot::Release (the slot release, defined above)
+ * hit the depth limit in the inner levels and are called there.
+ * PreloadResource is the same pattern. Both are ordinary functions that
+ * -inline auto expands into themselves.
  */
 int ReleaseResource(int id) {
     int resolved = SpriteResId_Resolve(id);

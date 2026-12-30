@@ -1,10 +1,9 @@
 /*
- * 0x80210A50..0x802143E4: clCGameDN, the jump-distance minigame mode
- * (types/clCGameDN.h): drive off the ramp, and the distance flown past the
- * goal line is scored and paid out in coins. The constructor (0x80213210)
- * builds the player kart, camera, HUD, goal lines and landing-grid
- * objects; then Update, Draw, the per-frame physics, the gameplay states
- * and the landing prediction.
+ * clCGameDN, the jump-distance minigame mode (types/clCGameDN.h): drive off
+ * the ramp, and the distance flown past the goal line is scored and paid out
+ * in coins. The constructor builds the player kart, camera, HUD, goal lines
+ * and landing-grid objects; then Update, Draw, the per-frame physics, the
+ * gameplay states and the landing prediction.
  */
 #include "game/DegToRad.h"
 #include "game/ChallengeGoalLine.h"
@@ -89,7 +88,6 @@
 #include "game/InputMgr.h"
 #include "game/MtxTranslationInline.h"
 #include "game/KeepWithin.h"
-/* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
     { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
@@ -724,8 +722,7 @@ void clCGameDN::Draw() {
     }
 }
 
-/* Per-frame physics (0x80211550), gameplay state machine (0x80210CD4) and
- * landing prediction (0x80210A50). */
+/* Per-frame physics, gameplay state machine and landing prediction. */
 
 static float WrapAngle(float a) {
     while (a >= 360.0f) {

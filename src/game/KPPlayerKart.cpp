@@ -1,9 +1,8 @@
-/* KPPlayerKart, 0x8012A61C..0x8012BF5C: the player's kart of the Koopa coin
- * challenge (clCGameKP): its models, the animation requests (jump, cheer,
- * catch, throw, drop; each picks the next animation and fails while another
- * one is still pending), the per-frame update (steering lean, the animation
- * blends, the bobbing joints and the attachment bound to a driver joint) and
- * Draw. */
+/* KPPlayerKart: the player's kart of the Koopa coin challenge (clCGameKP): its
+ * models, the animation requests (jump, cheer, catch, throw, drop; each picks
+ * the next animation and fails while another one is still pending), the
+ * per-frame update (steering lean, the animation blends, the bobbing joints
+ * and the attachment bound to a driver joint) and Draw. */
 #include "game/FloatStep.h"
 #include "game/types/HSD_JObj.h"
 #include "game/clGame.h"

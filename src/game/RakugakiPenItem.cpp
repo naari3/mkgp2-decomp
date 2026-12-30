@@ -1,5 +1,4 @@
-/* 0x800FD784..0x800FEE8C: the scribble pen item (ITEM_RAKUGAKI_PEN,
- * it_j_00_rakugaki_pen.dat). */
+/* The scribble pen item (ITEM_RAKUGAKI_PEN, it_j_00_rakugaki_pen.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/ItemTimer.h"
@@ -55,7 +54,6 @@ enum RakugakiAnim {
     PENANIM_FINISH = 6
 };
 
-/* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 
 /* Defined below. */
 void Item_RakugakiPen_BoundToVictim(ItemObject *, ItemWorkCommon *);

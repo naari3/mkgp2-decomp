@@ -1,8 +1,7 @@
 
-/* 0x801313D0..0x801341E4: clCGameMR, the challenge game of the MARIO
- * STAGE (CUP_MR_CHALLENGE, MiniGame_CreateByCupId): push the watermelon
- * ball (MRO_suikaball.dat) through four checkpoints and over the goal
- * line, for coins. */
+/* clCGameMR, the challenge game of the MARIO STAGE (CUP_MR_CHALLENGE,
+ * MiniGame_CreateByCupId): push the watermelon ball (MRO_suikaball.dat)
+ * through four checkpoints and over the goal line, for coins. */
 
 #include "game/DegToRad.h"
 #include "game/ChallengeGoalLine.h"
@@ -107,7 +106,6 @@ Vec g_suikaCamInterest;
 #pragma section R ".extab_user"
 #pragma section R ".extabindex_user"
 
-/* .rodata pool 0x80357008..0x80357B00, defined before its first use */
 /* A coin's joint in the model and in the set model. */
 struct JointPair {
     const char *model;

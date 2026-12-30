@@ -1,4 +1,4 @@
-/* 0x8010F40C..0x8011040C: the Pooka item (ITEM_POOKA, it_s_01_pooka.dat). */
+/* The Pooka item (ITEM_POOKA, it_s_01_pooka.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"

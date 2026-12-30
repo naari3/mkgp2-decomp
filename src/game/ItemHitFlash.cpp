@@ -1,10 +1,9 @@
-/* 0x800B4C28..0x800B510C: the flash where an item hits a kart. DrawEffect
- * types 2, 3 and 4 (the item's g_itemClassTable effect column; Item.cpp
- * spawns them at the hit point) are the green, red and bio flashes.
- * Effect_ItemHitFlash_Spawn starts one part per non-zero
- * g_itemHitFlashResources[bank][role][slot] entry: role 0 is the coloured hit
- * burst (FXMODEL_GREEN_HIT, FXMODEL_RED_HIT, FXMODEL_BIO_HIT) with a
- * FXMODEL_GRAY_HIT puff, role 1 the FXMODEL_BELT_HIT rings, role 2 the
+/* The flash where an item hits a kart. DrawEffect types 2, 3 and 4 (the item's
+ * g_itemClassTable effect column; Item.cpp spawns them at the hit point) are
+ * the green, red and bio flashes. Effect_ItemHitFlash_Spawn starts one part
+ * per non-zero g_itemHitFlashResources[bank][role][slot] entry: role 0 is the
+ * coloured hit burst (FXMODEL_GREEN_HIT, FXMODEL_RED_HIT, FXMODEL_BIO_HIT)
+ * with a FXMODEL_GRAY_HIT puff, role 1 the FXMODEL_BELT_HIT rings, role 2 the
  * FXMODEL_SPARK_WHITE sparks. Each part scales and fades along its
  * hitFlashKeys row: three keys of time, scale and alpha, delayed by
  * hitFlashDelay. */

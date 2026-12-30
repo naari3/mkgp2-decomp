@@ -1,5 +1,4 @@
-/* 0x80108484..0x801092B0: the firecracker item (ITEM_KANNSYAKU_DAMA,
- * it_c_11_kansyakudama.dat). */
+/* The firecracker item (ITEM_KANNSYAKU_DAMA, it_c_11_kansyakudama.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -53,7 +52,6 @@ ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { DEG_TO_RAD(-2.5f), DEG_TO_RAD(-12.0f), 0.0f }
 };
 
-/* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
 unsigned char g_kannsyakuDamaModelIndex[] = { /* by variant */
     ITEMMODEL_IT_C_11_KANSYAKU_AKA,      /* red */
     ITEMMODEL_IT_C_11_KANSYAKU_KI,       /* yellow */

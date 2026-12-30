@@ -1,6 +1,6 @@
-/* 0x8013558C..0x801375D8: clCGameRB, the challenge game of the RAINBOW STAGE
- * (CUP_RB_CHALLENGE): a race against one computer rival (RIRival), which
- * follows fixed routes (RRPathFollower) and picks its tactics each frame. */
+/* clCGameRB, the challenge game of the RAINBOW STAGE (CUP_RB_CHALLENGE): a
+ * race against one computer rival (RIRival), which follows fixed routes
+ * (RRPathFollower) and picks its tactics each frame. */
 #include "game/Clamp.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/RaceSound.h"
@@ -101,7 +101,6 @@ struct RIRival {
     void PickItem(float dist);
 };
 
-/* This unit's .rodata, 0x803580F8..0x8035C23E. */
 extern const Vec g_rivalRoute0a[207] = {
     { 4090.0376f, 301.0f, -1079.1754f }, { 4086.0151f, 301.0f, -1035.2985f }, { 4083.388f, 301.0f, -966.2849f },
     { 4084.1116f, 301.0f, -890.7938f }, { 4084.7517f, 301.0f, -824.0132f }, { 4085.4475f, 301.0f, -751.4257f },

@@ -1,6 +1,6 @@
-/* DrawEffect callbacks, 0x800C27D4..0x800C4C30: hearts, the surprise ball,
- * star rings, Wario's gas, smoke clouds, sparkles (eff_kira2.dat), the oil
- * pool, the rakugaki pen's ink, the kakukaku smoke and Peach's feathers. */
+/* DrawEffect callbacks: hearts, the surprise ball, star rings, Wario's gas,
+ * smoke clouds, sparkles (eff_kira2.dat), the oil pool, the rakugaki pen's
+ * ink, the kakukaku smoke and Peach's feathers. */
 #include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"

@@ -19,7 +19,6 @@
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-/* This unit's .data, 0x804220C8..0x80422188. */
 char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
 
 /* The banana train (ITEM_BANANA_TRAIN, it_k_03_triple_banana.dat): three

@@ -1,6 +1,6 @@
-/* 0x80100F64..0x80103144: the jump seal missile (ITEM_JUMP_FUUIN_MISILE,
- * it_e_05_jump_seal.dat) and the cans (it_c_12_cans.dat), which clamp on a
- * kart, and the bounce of a dropped item. */
+/* The jump seal missile (ITEM_JUMP_FUUIN_MISILE, it_e_05_jump_seal.dat) and
+ * the cans (it_c_12_cans.dat), which clamp on a kart, and the bounce of a
+ * dropped item. */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"

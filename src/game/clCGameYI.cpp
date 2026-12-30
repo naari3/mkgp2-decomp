@@ -1,13 +1,12 @@
 /*
- * Coin challenge mini game (clCGameYI), .text 0x802143E4..0x802151C8.
- * One TU: Draw, Update, destructor, constructor; it owns the coin course
- * tables, the vtable and the RTTI of clCGameYI / clCGame / clJobRunner.
- * Flags: GC/2.6, -inline deferred (functions below are in reverse address
- * order), -RTTI on, -rostr.
- * It owns its whole .sdata2 pool. The 1.0f before 0.1f order comes from
- * Input_IsIdle: a 0.1f compared twice in Update's own body is CSE'd early and
- * created before 1.0f; inside an inline helper it is created after.
- * CoinIcons::CoinIcons is last in .text (0x802151C8..0x80215508).
+ * Coin challenge mini game (clCGameYI). One TU: Draw, Update, destructor,
+ * constructor; it owns the coin course tables, the vtable and the RTTI of
+ * clCGameYI / clCGame / clJobRunner. Flags: GC/2.6, -inline deferred
+ * (functions below are in reverse address order), -RTTI on, -rostr. It owns
+ * its whole .sdata2 pool. The 1.0f before 0.1f order comes from Input_IsIdle:
+ * a 0.1f compared twice in Update's own body is CSE'd early and created before
+ * 1.0f; inside an inline helper it is created after. CoinIcons::CoinIcons is
+ * last in .text.
  */
 #include "game/Clamp.h"
 #include "game/GameIds.h"
@@ -356,7 +355,7 @@ inline void CoinIcons::CreateScaledIcon(ResCtrl &rc, int i, int resId, float sca
 
 class clScreenEffect;
 
-/* Last in .text (0x802151C8), so first under -inline deferred. */
+/* Last in .text, so first under -inline deferred. */
 CoinIcons::CoinIcons(int n) {
     PreloadResource(RES_CH_COUNTER_PLATE);
     PreloadResource(RES_CH_COUNTER_SLASH);

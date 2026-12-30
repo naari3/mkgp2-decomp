@@ -1,6 +1,6 @@
 /*
- * 0x80126CC4..0x80127584: challenge demo that drives the kart past the
- * challenge object model (MH_challenge_obj.dat).
+ * Challenge demo that drives the kart past the challenge object model
+ * (MH_challenge_obj.dat).
  */
 #include "game/DemoKartScene.h"
 #include "game/clJobRunner.h"

@@ -1,8 +1,7 @@
 /*
- * 0x80125948..0x80126CC4: clCGameDemoKP, the Koopa challenge demo. A real
- * class like clCGameDemoRB (clCGameDemoRB.cpp): the unit emits its base
- * lists, vtable, RTTI and names. -inline deferred, so the members are in
- * reverse address order.
+ * clCGameDemoKP, the Koopa challenge demo. A real class like clCGameDemoRB
+ * (clCGameDemoRB.cpp): the unit emits its base lists, vtable, RTTI and names.
+ * -inline deferred, so the members are in reverse address order.
  */
 /* The scene classes under their real names; the inline clACamera dtor makes
  * the unit emit (and the linker fold) clACamera's table, leaving its names at
@@ -27,8 +26,8 @@
 #include "game/types/clCGameDemoKP.h"
 #include "game/JObjInline.h"
 #include "game/types/math_fns.h"
-/* .rodata 0x80355A58..0x80356070: this TU's pool. The constructor reaches
- * its string literals through the hoisted section base like the target. */
+/* This TU's pool. The constructor reaches its string literals through the
+ * hoisted section base like the target. */
 #include "game/speed_curves.h"
 #include "game/DemoSceneInline.h"
 #include "sysdolphin/baselib/jobj.h"

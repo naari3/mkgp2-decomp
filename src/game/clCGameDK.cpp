@@ -1,5 +1,5 @@
-/* 0x801287F8..0x8012A5AC: clCGameDK, the challenge game of the DK STAGE
- * (CUP_DK_CHALLENGE): the Noko Noko challenge and time trial scene. */
+/* clCGameDK, the challenge game of the DK STAGE (CUP_DK_CHALLENGE): the Noko
+ * Noko challenge and time trial scene. */
 
 #include "game/Clamp.h"
 #include "game/GameIds.h"
@@ -92,8 +92,6 @@ struct clCGameDKCoin;
 
 #pragma section R ".extabindex_user"
 
-/* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode
- * ctor). */
 struct IconPos { float x, y; };
 
 /* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no

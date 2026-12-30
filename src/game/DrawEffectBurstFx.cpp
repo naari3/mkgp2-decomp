@@ -1,6 +1,5 @@
-/* DrawEffect callbacks, 0x800C9BE8..0x800CABEC: course smoke and fog, water
- * rings, drops and splashes, the yellow aura, the ruins fire (isekifire.dat)
- * and falling feathers. */
+/* DrawEffect callbacks: course smoke and fog, water rings, drops and splashes,
+ * the yellow aura, the ruins fire (isekifire.dat) and falling feathers. */
 #include "game/DegToRad.h"
 #include "game/AngleTurnInline.h"
 #include "game/DrawEffectAccess.h"
@@ -22,8 +21,8 @@ void Effect_Fog_Update(DrawEffect *self);
 void Effect_WaterRing_Update(DrawEffect *self);
 void Effect_WaterTip_Update(DrawEffect *self);
 
-/* One-shot: a ring of eight water drops flung up and out (WaterTip), one
- * every 45 degrees with a little jitter, plus a water ring; then gone. */
+/* One-shot: a ring of eight water drops flung up and out, one every 45 degrees
+ * with a little jitter, plus a water ring; then gone. */
 void Effect_WaterSplash_Update(DrawEffect *self) {
     DrawEffect *drop;
     float base = 0.0f;
