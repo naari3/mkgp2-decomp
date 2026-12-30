@@ -19,7 +19,8 @@
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
 #include "game/ItemHitVoice.h"
-char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
+char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint",
+    "item_banana_yura1_joint" };
 
 /* The banana train (ITEM_BANANA_TRAIN, it_k_03_triple_banana.dat): three
  * bananas (ITEM_BANANA_TRAIN_CAR) on strings, held in the hand

@@ -203,7 +203,8 @@ void ItemAliasSprite::SetItem(int item) {
 }
 
 /* Gives one of the two sprites its picture, place, scale and colour (RGBA). */
-static inline void PlaceIcon(int &handle, int resource, float &x, float &y, float &scaleX, float &scaleY, unsigned int &rgba) {
+static inline void PlaceIcon(int &handle, int resource, float &x, float &y, float &scaleX,
+                             float &scaleY, unsigned int &rgba) {
     SpriteLayer_SetResource(handle, resource);
     SpriteHandle_SetPos(handle, x, y);
     SpriteHandle_SetScale(handle, scaleX, scaleY);

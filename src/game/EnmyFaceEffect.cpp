@@ -47,7 +47,10 @@
 #include "sysdolphin/baselib/cobj.h"
 
 /* Sprite ids: [0..8] item faces, [9] the crown (rank 1), [10] RES_CP_FACE_MARIO, [11] RES_CP_MARIO_CAP. */
-static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI, RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, RES_CP_MARIO_CAP, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN,
+    RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI,
+    RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, RES_CP_MARIO_CAP, 0x0, 0x0, 0x0, 0x0, 0x0,
+    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 /* Quads: two rows of four corners each (upper half, lower half). */
 static const Vec sQuadNormal[16] = {
     {-31.0f, 0.0f, 0.0f},

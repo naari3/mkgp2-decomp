@@ -285,7 +285,8 @@ clCGameDN::clCGameDN() {
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car =
-        new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 1, 7, 0, 0);
+        new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(),
+                        GetCcClass(), 0, 1, 7, 0, 0);
     car->SetPosition(&pos);
     ChallengeGame_MakeLocalKart(car);
     car->GetDriver()->EquipItem(ITEM_DASH_KINOKO);

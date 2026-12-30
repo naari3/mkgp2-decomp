@@ -135,7 +135,8 @@ SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
 
 static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id);
-static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut, unsigned int id);
+static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo,
+                                        unsigned int tlut, unsigned int id);
 
 /* ---- handle pool drawing ---- */
 
@@ -465,7 +466,8 @@ static ResourceSlot *FindSlot(int group)
 }
 
 /* The texture object of entry `index`, and its palette's when it has one. */
-static inline void GetTexture(ResourceSlot *slot, TEXDescriptor *texture, int index, GXTexObj *&texObj, GXTlutObj *&tlut) {
+static inline void GetTexture(ResourceSlot *slot, TEXDescriptor *texture, int index,
+                              GXTexObj *&texObj, GXTlutObj *&tlut) {
     texObj = &slot->texObjs[index];
     if (texture->clut != 0) {
         tlut = &slot->tlutObjs[index];
@@ -476,7 +478,8 @@ static inline void GetTexture(ResourceSlot *slot, TEXDescriptor *texture, int in
 
 /* A texture rectangle (u0, v0, u1, v1) from its corner in texels, already in
  * uv, and its size: perU and perV are 1 / the texture's width and height. */
-static inline void ScaleTexUV(float *uv, const float &perU, const float &perV, const float &width, const float &height) {
+static inline void ScaleTexUV(float *uv, const float &perU, const float &perV, const float &width,
+                              const float &height) {
     uv[0] = perU * uv[0];
     uv[1] = perV * uv[1];
     uv[2] = perU * (width - 1.0f) + uv[0];
@@ -684,8 +687,11 @@ static void SpriteHandle_End2D(void) {
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(GX_TRUE);
     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
-    GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
-    GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
+    GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1],
+                 g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
+    GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1],
+                  g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3],
+                  g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
     GXSetProjectionv(g_spriteSavedGXState.proj);
     GXSetCullMode(g_spriteSavedGXState.cullMode);
     HSD_StateInvalidate(HSD_STATE_ALL);
@@ -934,7 +940,8 @@ void SpriteHandle_Begin2D(unsigned char depthTest) {
     GXGetCullMode(&g_spriteSavedGXState.cullMode);
     GXGetProjectionv(g_spriteSavedGXState.proj);
     GXGetViewportv(g_spriteSavedGXState.viewport);
-    GXGetScissor(&g_spriteSavedGXState.scissor[0], &g_spriteSavedGXState.scissor[1], &g_spriteSavedGXState.scissor[2], &g_spriteSavedGXState.scissor[3]);
+    GXGetScissor(&g_spriteSavedGXState.scissor[0], &g_spriteSavedGXState.scissor[1],
+                 &g_spriteSavedGXState.scissor[2], &g_spriteSavedGXState.scissor[3]);
     GXSetCullMode(GX_CULL_NONE);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     if (!depthTest) {
@@ -1004,7 +1011,8 @@ void SpriteHandle::DrawDefault() {
     int useTex2 = 0;
     int modeChanged = 0;
     int tevChanged = 0;
-    int tbl[4][4][2] = { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } };
+    int tbl[4][4][2] = { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} },
+        { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } };
 
     if (g_spriteCachedDepthTest != depthTest) {
         modeChanged = 1;
@@ -1247,7 +1255,8 @@ static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj
         mipMap = 1;
     }
     GXInitTlutObj(tlo, desc->clut->data, desc->clut->format, desc->clut->numEntries);
-    GXInitTexObjCI(to, desc->tex->data, desc->tex->width, desc->tex->height, (GXCITexFmt)desc->tex->format, desc->tex->wrapS,
+    GXInitTexObjCI(to, desc->tex->data, desc->tex->width, desc->tex->height,
+                   (GXCITexFmt)desc->tex->format, desc->tex->wrapS,
                    desc->tex->wrapT, mipMap, tlut);
     GXInitTexObjLOD(to, desc->tex->minFilter, desc->tex->magFilter, desc->tex->minLOD, desc->tex->maxLOD,
                     desc->tex->lodBias, GX_FALSE, desc->tex->edgeLODEnable, GX_ANISO_1);
@@ -1263,7 +1272,8 @@ static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned in
     } else {
         mipMap = 1;
     }
-    GXInitTexObj(to, desc->tex->data, desc->tex->width, desc->tex->height, (GXTexFmt)desc->tex->format, desc->tex->wrapS,
+    GXInitTexObj(to, desc->tex->data, desc->tex->width, desc->tex->height,
+                 (GXTexFmt)desc->tex->format, desc->tex->wrapS,
                  desc->tex->wrapT, mipMap);
     GXInitTexObjLOD(to, desc->tex->minFilter, desc->tex->magFilter, desc->tex->minLOD, desc->tex->maxLOD,
                     desc->tex->lodBias, GX_FALSE, desc->tex->edgeLODEnable, GX_ANISO_1);

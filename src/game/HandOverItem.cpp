@@ -145,7 +145,8 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
                 ItemObject *other = &g_itemObjectManager.slots[i];
                 if (other->inUse && other->released == 0 && other != self && other->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)other->work;
-                    if (work->driver == isub->driver && other->state == ITEM_STATE_ACTIVE && other->step == ITEM_STEP_THROWN &&
+                    if (work->driver == isub->driver && other->state == ITEM_STATE_ACTIVE &&
+                        other->step == ITEM_STEP_THROWN &&
                         other->subStep == HANDOVER_SEARCH) {
                         isub->timers[0] = 0;
                     }

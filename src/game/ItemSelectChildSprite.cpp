@@ -309,7 +309,8 @@ inline void ItemSelectChildEffect::Draw(unsigned char shown) {
 }
 
 /* Places one of the overlay's sprites. */
-inline void ItemSelectChildOverlay::Place(int &handle, float size, std::auto_ptr<clIntCounter> &alpha, unsigned char shown) {
+inline void ItemSelectChildOverlay::Place(int &handle, float size,
+                                          std::auto_ptr<clIntCounter> &alpha, unsigned char shown) {
     SpriteHandle_SetPos(handle, x, y);
     SpriteHandle_SetScale(handle, size, size);
     SpriteHandle_SetCornerAlpha(handle, alpha->Value());

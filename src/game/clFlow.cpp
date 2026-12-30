@@ -669,8 +669,10 @@ void clFlow::Draw() {
     DrawSprite(g_flowCaptionSprite);
     if (child) child->Draw();
     DrawScreenFade();
-    if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle]) g_flowTimerRingSprites[g_flowTimerRingStyle]->Draw();
-    if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) g_flowTimerDigitSprites[g_flowTimerDigitStyle]->Draw();
+    if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle])
+        g_flowTimerRingSprites[g_flowTimerRingStyle]->Draw();
+    if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle])
+        g_flowTimerDigitSprites[g_flowTimerDigitStyle]->Draw();
     DrawSprite(g_flowCoinSprite);
     DrawHint();
     SpriteHandle_DrawAllLayersThunk1();

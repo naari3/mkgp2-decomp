@@ -354,7 +354,8 @@ static const ZoneSrc s_shellPathData = {
 };
 
 static const Vec s_shellStart = { 0.0f, 0.0f, 365.0f };
-static const float s_laneTargets[15] = { -70.5f, -55.0f, 70.5f, -43.5f, -55.0f, -4.0f, 0.0f, -55.0f, -4.0f, 40.0f, -55.0f, -5.5f, 68.5f, -55.0f, 72.0f };
+static const float s_laneTargets[15] = { -70.5f, -55.0f, 70.5f, -43.5f, -55.0f, -4.0f, 0.0f, -55.0f,
+    -4.0f, 40.0f, -55.0f, -5.5f, 68.5f, -55.0f, 72.0f };
 static const float s_laneYaw[5] = { 12.0f, 6.0f, 0.0f, -8.0f, -16.0f };
 /* The course parameters used when the mini game has none (KPCourseData). */
 static const KPCourseData s_defaultCourse = { 120, 5.0f, 20, 120, 1 };

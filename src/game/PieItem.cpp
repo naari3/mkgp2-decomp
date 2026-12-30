@@ -118,7 +118,9 @@ static inline void SplashCream(ItemObject *self, ItemWorkCommon *work, int direc
 
 static inline void PointAlongPath(ItemObject *self)
 {
-    self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, DEG_TO_RAD(90.0f) + Vec3_ToPitch(&self->velocity), DEG_TO_RAD(10.0f));
+    self->rotation.x = AngleStepTowards_Shortest(self->rotation.x,
+                                                 DEG_TO_RAD(90.0f) + Vec3_ToPitch(&self->velocity),
+                                                 DEG_TO_RAD(10.0f));
 }
 
 static inline void SlideAhead(ItemObject *self, float speed)
@@ -236,7 +238,8 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
         case ITEMCOLL_DEFLECTED:
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                            self->position, self->velocity);
             self->FaceVelocityOffTrack();
             work->timers[2] = 5;
             break;
@@ -300,7 +303,9 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     work->timers[1] = 3;
                 }
-                float groundPitch = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - height));
+                float groundPitch = Angle_Wrap(DEG_TO_RAD(180.0f) +
+                                               Item_ProbeForwardGroundPitch(self->position,
+                                               self->rotation.y, 5.0f, self->position.y - height));
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, groundPitch, DEG_TO_RAD(10.0f));
                 if (self->rotation.x == groundPitch) {
                     SplashCream(self, work, PIESPLASH_FORWARD, 0.0f);
@@ -316,7 +321,9 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, HITFX_MEDIUM);
                     work->timers[1] = 3;
                 }
-                self->rotation.x = Angle_Wrap(DEG_TO_RAD(180.0f) + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f));
+                self->rotation.x = Angle_Wrap(DEG_TO_RAD(180.0f) +
+                                              Item_ProbeForwardGroundPitch(self->position,
+                                              self->rotation.y, 5.0f, 0.0f));
                 Vec3_Scale(0.85f, &self->velocity, &self->velocity);
                 self->velocity.y = 0.0f;
                 if (Vec3_Magnitude(&self->velocity) < 0.3f) {

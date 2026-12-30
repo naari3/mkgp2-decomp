@@ -272,7 +272,8 @@ static ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
 static ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
 
-    if (id == ITEM_HONOO_NO_MOTO_HIT_ALIAS || (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == ITEM_HONOO_NO_MOTO_HIT_ALIAS)) {
+    if (id == ITEM_HONOO_NO_MOTO_HIT_ALIAS ||
+        (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == ITEM_HONOO_NO_MOTO_HIT_ALIAS)) {
         obj = ItemObject_Create(g_itemClassTable[ITEM_HONOO_NO_MOTO_HIT].tick);
         obj->kind = ITEM_HONOO_NO_MOTO_HIT;
         obj->common.aliased = 1;
@@ -432,7 +433,8 @@ void ItemObject::CheckKartCollision(ItemObject *self) {
         return;
     }
 
-    if (self->hitPriority == ITEMPRI_FRAGILE || self->hitPriority == ITEMPRI_LIGHT || self->hitPriority == ITEMPRI_MEDIUM) {
+    if (self->hitPriority == ITEMPRI_FRAGILE || self->hitPriority == ITEMPRI_LIGHT ||
+        self->hitPriority == ITEMPRI_MEDIUM) {
         self->hitState = ITEMHIT_HIT;
         self->hitSource = ITEMHIT_SRC_KART;
         Vec3_Set(&self->hitImpulse, 0.0f, 1.0f, 0.0f);

@@ -1183,7 +1183,8 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Matrix4_PreMultiplyRotZ(rotation.z, local, local);
     Matrix4_PreMultiplyRotY(rotation.y, local, local);
     float height = common.driver->GetVfxBindHeightOffset();
-    Matrix4_PreMultiplyTranslation(offset.x * this->scale, offset.y * this->scale + height, offset.z * this->scale, local, local);
+    Matrix4_PreMultiplyTranslation(offset.x * this->scale, offset.y * this->scale + height,
+                                   offset.z * this->scale, local, local);
     Matrix4_Multiply(work, local, work);
     PlaceScaled(work, local);
 }
@@ -1392,7 +1393,8 @@ int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
  * the horizontal part by horizontalScale, sets the vertical one to
  * verticalVelocity, and turns it back by what its heading is more than 60
  * degrees off the normal's reverse yaw. */
-void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *self, Vec normal, unsigned int sound, signed char effect)
+void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *self, Vec normal,
+                        unsigned int sound, signed char effect)
 {
     if (self == 0) {
         return;

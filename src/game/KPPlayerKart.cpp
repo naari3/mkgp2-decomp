@@ -81,7 +81,8 @@ inline void KPPlayerKart::SetAnim(int anim) {
 }
 
 /* Start an animation at its first frame, blended in and out by the steps. */
-inline void KPPlayerKart::StartAnim(int anim, const float &speed, const float &inStep, const float &outStep, const float &end) {
+inline void KPPlayerKart::StartAnim(int anim, const float &speed, const float &inStep,
+                                    const float &outStep, const float &end) {
     SetAnim(anim);
     this->speed = speed;
     inBlendStep = inStep;
@@ -97,7 +98,8 @@ inline void KPPlayerKart::PlayJumpAnim(int anim) {
 }
 
 int KPPlayerKart::AnimFireballHit() {
-    StartAnim(KARTANIM_DAMAGE, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageFrameEnd);
+    StartAnim(KARTANIM_DAMAGE, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn,
+              g_kartAnimDamageBlendOut, g_kartAnimDamageFrameEnd);
     return 1;
 }
 
@@ -137,7 +139,8 @@ unsigned char KPPlayerKart::AnimHoldShell() {
     if (animNext != 0) {
         return 0;
     }
-    StartAnim(KARTANIM_ITEM_HANDLE, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
+    StartAnim(KARTANIM_ITEM_HANDLE, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn,
+              g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
     animBase = HOLDPOSE_PA;
     handPose = HANDPOSE_PA;
     return 1;
@@ -149,7 +152,8 @@ unsigned char KPPlayerKart::AnimThrowShell() {
     if (animBase == 0) {
         return 0;
     }
-    StartAnim(KARTANIM_ITEM_ATTACK, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
+    StartAnim(KARTANIM_ITEM_ATTACK, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn,
+              g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
     animBase = 0;
     return 1;
 }

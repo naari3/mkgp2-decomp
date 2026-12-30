@@ -351,7 +351,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             if (result == ITEMCOLL_DEFLECTED) {
                 self->SayDeflected(work->driver);
             }
-            if ((work->phase == HARISENBON_PHASE_THROWN || work->phase == HARISENBON_PHASE_LUNGING) && result == ITEMCOLL_DEFLECTED) {
+            if ((work->phase == HARISENBON_PHASE_THROWN ||
+                 work->phase == HARISENBON_PHASE_LUNGING) && result == ITEMCOLL_DEFLECTED) {
                 work->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);

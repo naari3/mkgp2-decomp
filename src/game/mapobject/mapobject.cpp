@@ -462,7 +462,8 @@ static const ModelDef sDefs_DKA_kino_2[4] = {
 static const ModelParam sPlace_DKA_monkey_2_2 = { { 1004.685f, 19.0025f, 393.4964f }, 0.0f, -1.6099948f, 0.0f };
 static const ModelParam sPlace_DKA_monkey = { { 122.9054f, 115.9776f, 298.0747f }, 0.0f, -0.6799995f, 0.0f };
 static const ModelParam sPlace_DKA_monkey_2_3 = { { 1004.597f, 21.65f, 515.552f }, 0.0f, MTXDegToRad(-90.0f), 0.0f };
-static const ModelParam sPlace_DKA_monkey_2 = { { 126.7017f, 5.528f, 396.0356f }, -0.07607366f, MTXDegToRad(-50.0f), MTXDegToRad(5.0f) };
+static const ModelParam sPlace_DKA_monkey_2 = { { 126.7017f, 5.528f, 396.0356f }, -0.07607366f,
+    MTXDegToRad(-50.0f), MTXDegToRad(5.0f) };
 static const ModelDef sDefs_DKA_monkey[3] = {
     { "DKA_chara_monkey_B_joint", MODEL_POS_ROT, 20.0f, 100.0f,
       MODEL_ANIMATED | MODEL_CULL_UP, &sPlace_DKA_monkey, -1 },
@@ -523,7 +524,8 @@ static const ModelDef sDefs_map_chara_crane_A[3] = {
 };
 
 static const ModelParam sPlace_map_chara_tv_s_A = { { -276.391f, 0.0f, -4553.24f }, 0.0f, MTXDegToRad(60.0f), 0.0f };
-static const ModelParam sPlace_map_chara_tv_A = { { 3679.787f, 8.0f, -2630.81f }, -0.017674949f, 3.9829252f, 0.025658086f };
+static const ModelParam sPlace_map_chara_tv_A = { { 3679.787f, 8.0f, -2630.81f }, -0.017674949f,
+    3.9829252f, 0.025658086f };
 static const ModelDef sDefs_map_chara_tv_s_A[2] = {
     { 0, MODEL_POS_ROT, 130.0f, 120.0f,
       MODEL_ANIMATED | MODEL_WHOLE | MODEL_CULL_HALF_UP, &sPlace_map_chara_tv_s_A, -1 },
@@ -1100,10 +1102,14 @@ static const ModelParam sPlace_obj_geso_2_4 = { { -3190.2f, -3112.55f, 4308.61f 
 static const ModelParam sPlace_obj_geso_3_2 = { { -4238.25f, 41.0404f, 1308.0f }, 0.0f, MTXDegToRad(150.0f), 0.0f };
 static const ModelParam sPlace_obj_geso_3_3 = { { -3398.65f, 101.5633f, 2738.811f }, 0.0f, MTXDegToRad(240.0f), 0.0f };
 static const ModelParam sPlace_obj_geso_3_4 = { { -4236.25f, 103.2298f, 3668.012f }, 0.0f, MTXDegToRad(140.0f), 0.0f };
-static const ModelParam sPlace_obj_geso_unused = { { -4261.62f, -433.46f, 610.8665f }, 0.0f, MTXDegToRad(130.0f), 0.0f };
-static const ModelParam sPlace_obj_geso_unused_2 = { { -2995.97f, -1283.85f, 1211.873f }, 0.0f, MTXDegToRad(200.0f), 0.0f };
-static const ModelParam sPlace_obj_geso_unused_3 = { { -7055.93f, -2077.01f, 1679.653f }, 0.0f, MTXDegToRad(100.0f), 0.0f };
-static const ModelParam sPlace_obj_geso_unused_4 = { { -5146.07f, -450.817f, 572.424f }, 0.0f, MTXDegToRad(50.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_unused = { { -4261.62f, -433.46f, 610.8665f }, 0.0f,
+    MTXDegToRad(130.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_unused_2 = { { -2995.97f, -1283.85f, 1211.873f }, 0.0f,
+    MTXDegToRad(200.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_unused_3 = { { -7055.93f, -2077.01f, 1679.653f }, 0.0f,
+    MTXDegToRad(100.0f), 0.0f };
+static const ModelParam sPlace_obj_geso_unused_4 = { { -5146.07f, -450.817f, 572.424f }, 0.0f,
+    MTXDegToRad(50.0f), 0.0f };
 static const ModelParam sPlace_obj_geso_4 = { { -3514.5f, -609.82f, 2986.171f }, 0.0f, MTXDegToRad(-50.0f), 0.0f };
 static const ModelParam sPlace_obj_geso_4_2 = { { -3787.39f, -1831.55f, 1893.304f }, 0.0f, MTXDegToRad(220.0f), 0.0f };
 static const ModelParam sPlace_obj_geso_4_3 = { { -4055.43f, -2366.17f, 806.6243f }, 0.0f, MTXDegToRad(130.0f), 0.0f };
@@ -1159,12 +1165,18 @@ static const ModelDef sDefs_obj_geso_4[4] = {
     { 0, MODEL_END },
 };
 
-static const ModelParam sPlace_obj_utubo = { { -3774.02f, 444.9935f, 5895.402f }, 0.011835078f, -3.160704f, -0.19925725f };
-static const ModelParam sPlace_obj_utubo_2 = { { -4598.34f, 103.9875f, 178.5016f }, MTXDegToRad(-12.5f), -2.6006978f, 0.26074347f };
-static const ModelParam sPlace_obj_utubo_unused = { { -3447.12f, -2573.62f, 3433.146f }, -0.39673254f, -2.0587728f, 0.42558283f };
-static const ModelParam sPlace_obj_utubo_unused_2 = { { -5086.0f, -2564.47f, 3663.878f }, -3.1559217f, -3.9062562f, 3.1378732f };
-static const ModelParam sPlace_obj_utubo_2_2 = { { -3532.29f, -3123.44f, -1516.24f }, 0.019062487f, 0.80928123f, 0.12202469f };
-static const ModelParam sPlace_obj_utubo_2_3 = { { -2793.44f, -3053.88f, 15.4991f }, -3.1559217f, -1.1262627f, MTXDegToRad(180.0f) };
+static const ModelParam sPlace_obj_utubo = { { -3774.02f, 444.9935f, 5895.402f }, 0.011835078f,
+    -3.160704f, -0.19925725f };
+static const ModelParam sPlace_obj_utubo_2 = { { -4598.34f, 103.9875f, 178.5016f },
+    MTXDegToRad(-12.5f), -2.6006978f, 0.26074347f };
+static const ModelParam sPlace_obj_utubo_unused = { { -3447.12f, -2573.62f, 3433.146f },
+    -0.39673254f, -2.0587728f, 0.42558283f };
+static const ModelParam sPlace_obj_utubo_unused_2 = { { -5086.0f, -2564.47f, 3663.878f },
+    -3.1559217f, -3.9062562f, 3.1378732f };
+static const ModelParam sPlace_obj_utubo_2_2 = { { -3532.29f, -3123.44f, -1516.24f }, 0.019062487f,
+    0.80928123f, 0.12202469f };
+static const ModelParam sPlace_obj_utubo_2_3 = { { -2793.44f, -3053.88f, 15.4991f }, -3.1559217f,
+    -1.1262627f, MTXDegToRad(180.0f) };
 static const ModelDef sDefs_obj_utubo[3] = {
     { "obj_utubo_joint", MODEL_POS_ROT, 800.0f, 120.0f, MODEL_ANIMATED, &sPlace_obj_utubo, 0xE },
     { "obj_utubo_joint", MODEL_POS_ROT, 800.0f, 120.0f, MODEL_ANIMATED, &sPlace_obj_utubo_2, 0xE },
@@ -1645,7 +1657,8 @@ static inline void SelectList(const ModelEntry *&e, const ModelEntry *shortList,
 }
 
 /* The same with a list of its own for the long round run in reverse. */
-static inline void SelectList(const ModelEntry *&e, const ModelEntry *shortList, const ModelEntry *longList, const ModelEntry *longReverse) {
+static inline void SelectList(const ModelEntry *&e, const ModelEntry *shortList,
+                              const ModelEntry *longList, const ModelEntry *longReverse) {
     if (g_longRoundFlag == 0) {
         e = shortList;
     } else if (g_reverseRoundFlag == 0) {
@@ -1656,7 +1669,9 @@ static inline void SelectList(const ModelEntry *&e, const ModelEntry *shortList,
 }
 
 /* The same with one for each length and direction. */
-static inline void SelectList(const ModelEntry *&e, const ModelEntry *shortList, const ModelEntry *shortReverse, const ModelEntry *longList, const ModelEntry *longReverse) {
+static inline void SelectList(const ModelEntry *&e, const ModelEntry *shortList,
+                              const ModelEntry *shortReverse, const ModelEntry *longList,
+                              const ModelEntry *longReverse) {
     if (g_longRoundFlag == 0) {
         if (g_reverseRoundFlag == 0) {
             e = shortList;
