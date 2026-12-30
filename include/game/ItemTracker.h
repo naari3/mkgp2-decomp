@@ -6,7 +6,7 @@
 struct ItemObject;
 struct KartDriver;
 
-unsigned char ItemObject_GetWorkByte(ItemObject *item, int index);
+unsigned char ItemObject_GetWorkByte(ItemObject *self, int index);
 void ItemObject_SetLaunch(ItemObject *self, int value);
 void ItemObject_SetHomingTarget(ItemObject *self, KartDriver *target);
 void ItemObject_SetDirection(ItemObject *self, Vec direction);

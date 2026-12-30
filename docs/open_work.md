@@ -525,3 +525,7 @@ tried and does not keep the object, so try it again only in a new form:
 - SpriteHandle.cpp the TEV stages of DrawDefault (the texture generators, the
   channels and the vertex format do match as steps).
 - mapobject.cpp clModelPR's placed drawing.
+- The deflected item (`SayDeflected`, Item_ComputeYawRelativeApproach on its
+  own position and velocity, `FlyFreeFor`) in 30 item files: as a helper the
+  two Vec copies for the call change places on the stack (20 or more lines
+  everywhere, ten forms tried).
