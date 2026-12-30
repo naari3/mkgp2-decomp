@@ -469,7 +469,7 @@ static inline void TurnToBite(ItemObject *self, float yaw, float dist, ItemObjec
         hand->flowerReturn.step++;
     } else if (300.0f < dist || hand->common.timers[0] == 0) {
         hand->flowerReturn.state = PAKKUN_PICK;
-        hand->flowerReturn.step = 0;
+        hand->flowerReturn.step = PAKKUN_PICK_START;
     }
 }
 
@@ -488,7 +488,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *self, PakkunFlowerWork
     case PAKKUN_IDLE:
         hand->sprite.SetAnim(PAKKUNANIM_IDLE);
         hand->flowerReturn.state++;
-        hand->flowerReturn.step = 0;
+        hand->flowerReturn.step = PAKKUN_PICK_START;
     case PAKKUN_PICK: {
         switch (hand->flowerReturn.step) {
         case PAKKUN_PICK_START:
@@ -516,7 +516,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *self, PakkunFlowerWork
             }
             if (hand->common.target != 0) {
                 hand->flowerReturn.state++;
-                hand->flowerReturn.step = 0;
+                hand->flowerReturn.step = PAKKUN_BITE_START;
             }
             break;
         }

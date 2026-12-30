@@ -373,10 +373,10 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
 
 void EffectVfx_KartChild_SetRotQuatAndRender(void *arg);
 
-/* Queues the slot for sorted drawing at its position unless it is masked
- * (flag 2) or invisible. */
+/* Queues the slot for sorted drawing at its position unless it is hidden
+ * or fully transparent. */
 inline void VfxSlot::RenderIfUnmasked() {
-    switch (flags & 2) {
+    switch (flags & SPRITE_HIDDEN) {
     case 0: {
         Vec position;
         if (alpha <= 0.0f) return;
