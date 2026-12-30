@@ -430,12 +430,12 @@ void KartDriver::Init()
     steering = 0.0f;
     smoothSteering = 0.0f;
     turnBlend = 0.0f;
-    dt = 0.0f;
+    animSpeed = 0.0f;
     animStep = 1.0f;
-    blendStep = 0.0f;
-    stateBlend = 0.0f;
-    speed = 0.0f;
-    returnBlend = 0.0f;
+    inBlendStep = 0.0f;
+    inBlend = 0.0f;
+    outBlendStep = 0.0f;
+    outBlend = 0.0f;
     animFrame = 0.0f;
     frameEnd = 60.0f;
     currentState = KARTANIM_HANDLE;
@@ -943,17 +943,17 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 end = GetCharacterDataEntry(chara)->winAnimEnd;
             else
                 end = GetCharacterDataEntry(chara)->placedAnimEnd;
-            if ((animFrame += dt) >= end) animFrame = 0.0f;
+            if ((animFrame += animSpeed) >= end) animFrame = 0.0f;
         } else if (currentState == KARTANIM_ITEM_HANDLE) {
             ScopedTimer timer(METRIC_KART_MOTION);
             animation->DriveAnimAndSkin(neutralFrame, 0.0f, parts[holdPose]);
             if (localPlayer) {
                 other->DriveAnimAndSkin(-1.0f, 0.0f, parts[0]);
-                driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), returnBlend, driver->GetRootJObj());
+                driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), outBlend, driver->GetRootJObj());
             } else {
                 BlendRoots(driver->GetRootJObj());
             }
-            if ((returnBlend += speed) >= 1.0f) {
+            if ((outBlend += outBlendStep) >= 1.0f) {
                 currentState = KARTANIM_HANDLE;
                 animLoop = 1;
             }
@@ -961,11 +961,11 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             if (currentState != KARTANIM_NONE && animFrame < frameEnd) {
                 ScopedTimer timer(METRIC_KART_MOTION);
                 animation->DriveAnimAndSkin(animFrame, 0.0f, parts[currentState]);
-                animFrame += dt;
-                if (stateBlend < 1.0f) {
+                animFrame += animSpeed;
+                if (inBlend < 1.0f) {
                     ScopedTimer blendTimer(METRIC_KART_MOTION);
-                    BlendFromPart(previousState, stateBlend);
-                    stateBlend += blendStep;
+                    BlendFromPart(previousState, inBlend);
+                    inBlend += inBlendStep;
                 } else {
                     ScopedTimer copyTimer(METRIC_KART_MOTION);
                     parts[currentState]->Exec();
@@ -975,9 +975,9 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             } else {
                 ScopedTimer timer(METRIC_KART_MOTION);
                 animation->DriveAnimAndSkin(neutralFrame, 0.0f, parts[turnBank + holdPose]);
-                BlendFromPart(currentState, returnBlend);
-                returnBlend += speed;
-                if (returnBlend >= 1.0f) {
+                BlendFromPart(currentState, outBlend);
+                outBlend += outBlendStep;
+                if (outBlend >= 1.0f) {
                     currentState = KARTANIM_HANDLE;
                     animLoop = 1;
                 }
@@ -1567,13 +1567,13 @@ int KartDriver::ReactRear() {
     if (currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(KARTANIM_DAMAGE, 0, 1, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageWeight);
+    SetAnimState(KARTANIM_DAMAGE, 0, 1, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageFrameEnd);
     return 1;
 }
 
 /* A hit from the side, from the plain driving pose only. */
-inline int KartDriver::ReactSideHit(int anim, const float &speed, const float &blendIn, const float &blendOut,
-                                    const float &weight) {
+inline int KartDriver::ReactSideHit(int anim, const float &speed, const float &inStep, const float &outStep,
+                                    const float &frameEnd) {
     if (animLoop == 0) {
         return 0;
     }
@@ -1583,18 +1583,18 @@ inline int KartDriver::ReactSideHit(int anim, const float &speed, const float &b
     if (currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(anim, 0, 1, speed, blendIn, blendOut, weight);
+    SetAnimState(anim, 0, 1, speed, inStep, outStep, frameEnd);
     return 1;
 }
 
 int KartDriver::ReactHitL() {
     return ReactSideHit(KARTANIM_HIT_L, g_kartAnimHitLSpeed, g_kartAnimHitLBlendIn, g_kartAnimHitLBlendOut,
-                                   g_kartAnimHitLWeight);
+                                   g_kartAnimHitLFrameEnd);
 }
 
 int KartDriver::ReactHitR() {
     return ReactSideHit(KARTANIM_HIT_R, g_kartAnimHitRSpeed, g_kartAnimHitRBlendIn, g_kartAnimHitRBlendOut,
-                                   g_kartAnimHitRWeight);
+                                   g_kartAnimHitRFrameEnd);
 }
 
 /* The hop (car.cpp, clEnemyRunInterface, clCGameDemoPC): the jump pose of the
@@ -1604,13 +1604,13 @@ int KartDriver::SetAnimJump() {
         return 0;
     }
     if (holdPose == HOLDPOSE_EMPTY) {
-        SetAnimState(KARTANIM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+        SetAnimState(KARTANIM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
     } else if (holdPose == HOLDPOSE_FART) {
-        SetAnimState(KARTANIM_FART_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+        SetAnimState(KARTANIM_FART_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
     } else if (holdPose == HOLDPOSE_PICK) {
-        SetAnimState(KARTANIM_PICK_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+        SetAnimState(KARTANIM_PICK_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
     } else {
-        SetAnimState(KARTANIM_ITEM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+        SetAnimState(KARTANIM_ITEM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpFrameEnd);
     }
     return 1;
 }
@@ -1630,13 +1630,13 @@ int KartDriver::SurpriseB() {
         return 0;
     }
     if (holdPose == HOLDPOSE_EMPTY) {
-        SetAnimState(KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+        SetAnimState(KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
     } else if (holdPose == HOLDPOSE_FART) {
-        SetAnimState(KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+        SetAnimState(KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
     } else if (holdPose == HOLDPOSE_PICK) {
-        SetAnimState(KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+        SetAnimState(KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
     } else {
-        SetAnimState(KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+        SetAnimState(KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
     }
     animFrame = 0.0f;
     wallHitTimer = 60;
@@ -1655,13 +1655,13 @@ int KartDriver::SurpriseA() {
         return 0;
     }
     if (holdPose == HOLDPOSE_EMPTY) {
-        SetAnimState(KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
+        SetAnimState(KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseFrameEnd);
     } else if (holdPose == HOLDPOSE_FART) {
-        SetAnimState(KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+        SetAnimState(KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
     } else if (holdPose == HOLDPOSE_PICK) {
-        SetAnimState(KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+        SetAnimState(KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseFrameEnd);
     } else {
-        SetAnimState(KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
+        SetAnimState(KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseFrameEnd);
     }
     animFrame = 30.0f;
     wallHitTimer = 60;
@@ -1677,7 +1677,7 @@ int KartDriver::Cheer(int) {
     if (holdPose != HOLDPOSE_EMPTY) {
         return 0;
     }
-    SetAnimState(KARTANIM_JOY, 0, 1, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight);
+    SetAnimState(KARTANIM_JOY, 0, 1, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyFrameEnd);
     return 1;
 }
 
@@ -1716,7 +1716,7 @@ void KartDriver::ResetOnGoal() {
     currentState = KARTANIM_WIN;
     animLoop = 0;
     animFrame = 0.0f;
-    dt = 1.0f;
+    animSpeed = 1.0f;
     finished = 1;
     handPose = GetCharacterDataEntry(chara)->goalHandPose;
     ShowHead(headHappyJoint);
@@ -1730,7 +1730,7 @@ void KartDriver::ResetOnTimeout() {
     ClearCurrentItem();
     currentState = KARTANIM_LOSES;
     animFrame = 0.0f;
-    dt = 1.0f;
+    animSpeed = 1.0f;
     finished = 1;
     handPose = GetCharacterDataEntry(chara)->handPose;
     HideHead(headHappyJoint);
@@ -1830,7 +1830,7 @@ unsigned char KartDriver::EquipItem(int item) {
     a2BC = -1.0f;
     chargeIconPending = 0;
     seSlots[slot]->Init(this, this->slot, contextSlot, item);
-    SetAnimState(KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
+    SetAnimState(KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
     if (chara == CHARA_WARIO && currentItemId == ITEM_ONARA) {
         holdPose = HOLDPOSE_FART;
         handPose = HANDPOSE_GOO;
@@ -1949,25 +1949,25 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     } else if (currentItemId == ITEM_BERO) {
         SetAnimState(KARTANIM_BIYOYONPUNCH, itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
     } else if (throwBack == 1) {
-        SetAnimState(KARTANIM_ITEM_B_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(KARTANIM_ITEM_B_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
     } else if (currentItemId == ITEM_TARU) {
         SetAnimState(KARTANIM_BIYOYONPUNCH, itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (itemClass->category == ITEMCAT_THROW) {
-        SetAnimState(KARTANIM_ITEM_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(KARTANIM_ITEM_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
     } else if (itemClass->category == ITEMCAT_PIE) {
-        SetAnimState(KARTANIM_ITEM_B_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(KARTANIM_ITEM_B_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
     } else if (itemClass->category == ITEMCAT_DROP) {
-        SetAnimState(KARTANIM_ITEM_B_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(KARTANIM_ITEM_B_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
     } else if (itemClass->category == ITEMCAT_DASH) {
-        SetAnimState(KARTANIM_TURBO_LV1, itemClass, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn, g_kartAnimTurboBlendOut, g_kartAnimTurboWeight);
+        SetAnimState(KARTANIM_TURBO_LV1, itemClass, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn, g_kartAnimTurboBlendOut, g_kartAnimTurboFrameEnd);
     } else if (itemClass->category == ITEMCAT_HAMMER) {
-        SetAnimState(KARTANIM_HAMMER, itemClass, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn, g_kartAnimHammerBlendOut, g_kartAnimHammerWeight);
+        SetAnimState(KARTANIM_HAMMER, itemClass, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn, g_kartAnimHammerBlendOut, g_kartAnimHammerFrameEnd);
     } else if (itemClass->category == ITEMCAT_FOOD) {
-        SetAnimState(KARTANIM_ABSORPTION, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(KARTANIM_ABSORPTION, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
     } else if (itemClass->category == ITEMCAT_CANNON) {
-        SetAnimState(KARTANIM_BAZOOKA, itemClass, 0, g_kartAnimBazookaSpeed, g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaWeight);
+        SetAnimState(KARTANIM_BAZOOKA, itemClass, 0, g_kartAnimBazookaSpeed, g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaFrameEnd);
     } else {
-        SetAnimState(KARTANIM_ITEM_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(KARTANIM_ITEM_ATTACK, itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
     }
     if (currentItemId == ITEM_KLAXON) {
         if (starLocked == 1) {
@@ -2292,10 +2292,10 @@ int KartDriver::TickHammerAttack() {
         } else {
             scale = stageLength;
         }
-        animFrame = 20.0f * scale + dt;
+        animFrame = 20.0f * scale + animSpeed;
         StopItemSound();
     }
-    stageTimer += dt;
+    stageTimer += animSpeed;
     if (stageTimer >= 13.0f && stageArmed == 1) {
         stageArmed = 0;
         if (currentItemId == ITEM_PIKOPIKO_HAMMER || currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
@@ -2317,7 +2317,7 @@ int KartDriver::TickHammerAttack() {
 /* The rest of a stage: at frame `hit` one use is spent (the last one ends the
  * item), at `rearm` the next stage starts. */
 inline void KartDriver::TickStage(float hit, float rearm) {
-    stageTimer += dt;
+    stageTimer += animSpeed;
     if (stageTimer >= hit && stageArmed == 1) {
         stageArmed = 0;
         SpendUse();
@@ -2332,7 +2332,7 @@ inline void KartDriver::TickStage(float hit, float rearm) {
  * waits out the wind-up, then runs the stage timer like TickBeroAttack. */
 int KartDriver::TickBiyoyonPunch() {
     if (animFrame < 10.0f) {
-        animFrame += dt;
+        animFrame += animSpeed;
         if (animFrame >= 10.0f) {
             stageTimer = 0.0f;
         }
@@ -2355,7 +2355,7 @@ int KartDriver::TickBiyoyonPunch() {
         } else {
             scale = stageLength;
         }
-        animFrame = 20.0f * scale + 10.0f + dt;
+        animFrame = 20.0f * scale + 10.0f + animSpeed;
         StopItemSound();
     }
     TickStage(16.0f, 19.0f);
@@ -2377,7 +2377,7 @@ int KartDriver::TickBeroAttack() {
         } else {
             scale = stageLength;
         }
-        animFrame = 30.0f * scale + dt;
+        animFrame = 30.0f * scale + animSpeed;
         StopItemSound();
     }
     TickStage(26.0f, 29.0f);
@@ -2414,8 +2414,8 @@ int KartDriver::TickKlaxon(int buttons) {
 
 /* Switches to animation `state` (KARTANIM_*); the two attack animations bring
  * their own sound. */
-void KartDriver::SetAnimState(int state, ItemClassRow *item, unsigned char loop, float speed, float blendIn,
-                              float blendOut, float weight)
+void KartDriver::SetAnimState(int state, ItemClassRow *item, unsigned char loop, float speed, float inStep,
+                              float outStep, float frameEnd)
 {
     if (state != KARTANIM_NONE && parts[state] == 0) {
         return;
@@ -2430,12 +2430,12 @@ void KartDriver::SetAnimState(int state, ItemClassRow *item, unsigned char loop,
     }
     currentState = state;
     animLoop = loop;
-    dt = speed;
-    blendStep = blendIn;
-    this->speed = blendOut;
-    frameEnd = weight;
-    stateBlend = 0.0f;
-    returnBlend = 0.0f;
+    animSpeed = speed;
+    inBlendStep = inStep;
+    outBlendStep = outStep;
+    this->frameEnd = frameEnd;
+    inBlend = 0.0f;
+    outBlend = 0.0f;
     animFrame = 0.0f;
     animItem = item;
     stageTimer = 0.0f;
@@ -2502,7 +2502,7 @@ int KartDriver::UpdateEquipped() {
             ClearCurrentItem();
             currentState = KARTANIM_HANDLE;
             animLoop = 1;
-            returnBlend = 1.2f;
+            outBlend = 1.2f;
         }
         if (equipTimer == 30) {
             int id = 0;

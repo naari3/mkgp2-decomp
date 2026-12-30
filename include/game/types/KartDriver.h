@@ -97,12 +97,12 @@ struct KartDriver {
     /* 0x1C0 */ float steering;  /* 0x1C0..0x1F0: the animation state of KartDriver::ItemStateMachine (KartItem.cpp) */
     /* 0x1C4 */ float smoothSteering;
     /* 0x1C8 */ float turnBlend;
-    /* 0x1CC */ float dt;  /* added to the item timers each tick */
-    /* 0x1D0 */ float blendStep;
-    /* 0x1D4 */ float stateBlend;
-    /* 0x1D8 */ float speed;  /* the jump gauge scales it by its step (clCGameDN) */
-    /* 0x1DC */ float returnBlend;  /* set when the equip timer runs out (KartDriver::UpdateEquipped) */
-    /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle); the item effect stages advance it by dt */
+    /* 0x1CC */ float animSpeed;  /* added to the item timers each tick */
+    /* 0x1D0 */ float inBlendStep;
+    /* 0x1D4 */ float inBlend;
+    /* 0x1D8 */ float outBlendStep;  /* the jump gauge scales it by its step (clCGameDN) */
+    /* 0x1DC */ float outBlend;  /* set when the equip timer runs out (KartDriver::UpdateEquipped) */
+    /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle); the item effect stages advance it by animSpeed */
     /* 0x1E4 */ float frameEnd;  /* 60 at Init; animFrame + 2 when an item stage starts */
     /* 0x1E8 */ int visible;  /* -1 at Init */
     /* 0x1EC */ int previousState;  /* enum KartAnimId, the animation before currentState */
@@ -129,7 +129,7 @@ struct KartDriver {
     /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickHammerAttack) */
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
-    /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
+    /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by animSpeed */
     /* 0x2A4 */ int holdPose;  /* enum KartHoldPose (KartAnimId.h): how the held item is held, an offset into the KartAnimId groups */
     /* 0x2A8 */ signed char handPose;  /* HANDPOSE_*: which of the hand joints is shown */
     /* 0x2A9 */ signed char lastHandPose;  /* -1 at Init */
@@ -175,7 +175,7 @@ struct KartDriver {
     /* 0x370 */ int spinFrame;
     /* 0x374 */ int rubDispId;
     /* 0x378 */ struct clRubDisp *rubDisp;  /* drawn while rubDispId != -1 */
-    /* 0x37C */ float animStep;  /* set with dt by the jump gauge, reset to 1 on landing */
+    /* 0x37C */ float animStep;  /* set with animSpeed by the jump gauge, reset to 1 on landing */
     /* 0x380 */ struct clRubStar *rubStar;
     /* start is the start matrix. */
     KartDriver(int disp, int chara, float (*matrix)[4], int slot, int a22C, int kartType);
@@ -187,7 +187,7 @@ struct KartDriver {
     unsigned char IsGoalReached() const { return goalReached; }
     int GetSlot() const { return slot; }
     int GetRaceSlot() const { return raceSlot; }
-    float GetSpeed() const { return speed; }  /* clCGameDN jump gauge */
+    float GetOutBlendStep() const { return outBlendStep; }  /* clCGameDN jump gauge */
     int AddFrontTireSpin(float value);
     int AddTireSpin(float value);
     unsigned char IsHidden();
@@ -234,8 +234,8 @@ struct KartDriver {
     void SetLocalPlayer() { localPlayer = 1; }
     /* The slow motion of the jump challenge (JumpGauge). */
     void SetAnimStep(float step) { animStep = step; }
-    void SetTimeStep(float step) { dt = step; }
-    void SetSpeed(float v) { speed = v; }
+    void SetAnimSpeed(float speed) { animSpeed = speed; }
+    void SetOutBlendStep(float step) { outBlendStep = step; }
     void AddSway(float phase) { swayPhase += phase; }
     unsigned char UseItem(unsigned char force, unsigned char throwBack);
     unsigned char EquipItem(int item);
@@ -261,9 +261,9 @@ struct KartDriver {
     ItemEffectBus *GetItemBus() const { return itemBus; }
     void GetJointMatrixTransposed(int idx, float out[4][4]);
     float (*GetJointByIdx(int idx))[4]; /* a KARTJOINT_* joint's matrix, 0 when the kart has none */
-    void SetAnimState(int state, struct ItemClassRow *item, unsigned char loop, float speed, float blendIn, float blendOut, float weight);
+    void SetAnimState(int state, struct ItemClassRow *item, unsigned char loop, float speed, float inStep, float outStep, float frameEnd);
     int SetWheelTranslateY(int index, float y);
-    int ReactSideHit(int anim, const float &speed, const float &blendIn, const float &blendOut, const float &weight);
+    int ReactSideHit(int anim, const float &speed, const float &inStep, const float &outStep, const float &frameEnd);
     float (*GetKartRootMtx())[4];
     /* Where the kart is: the translation of its root matrix. */
     void GetRootPosition(struct Vec *out) { Mtx44_GetTranslation_RowMajor(out, GetKartRootMtx()); }

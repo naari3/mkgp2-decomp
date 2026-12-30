@@ -32,7 +32,7 @@ struct KPPlayerKart {
     /* 0x104 */ int leanSet;
     /* 0x108 */ float frame;
     /* 0x10C */ float speed;                /* g_kartAnim*Speed */
-    /* 0x110 */ float frameEnd;             /* g_kartAnim*Weight */
+    /* 0x110 */ float frameEnd;             /* g_kartAnim*FrameEnd */
     /* 0x114 */ float inBlend;
     /* 0x118 */ float inBlendStep;          /* g_kartAnim*BlendIn */
     /* 0x11C */ float outBlend;

@@ -5571,3 +5571,7 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
 - 2026-12-30 fakematch thread: `KartDriver::SetAnimState(int, int, ...)` -> `(int, ItemClassRow *, ...)`
   (symbol `SetAnimState__10KartDriverFiP12ItemClassRowUcffff`), `KartDriver::animParam` -> `animItem`,
   `ItemEffectBus::timer24` -> `unusedTimer`, `clCGameDemoWC::frame` -> `time`.
+- 2026-12-30 fakematch thread: data `g_kartAnim*Weight` -> `g_kartAnim*FrameEnd` (the frame an animation starts to
+  blend out at). `KartDriver` members as in `KPPlayerKart`: `dt` -> `animSpeed`, `blendStep` -> `inBlendStep`,
+  `stateBlend` -> `inBlend`, `speed` -> `outBlendStep`, `returnBlend` -> `outBlend`; `SetTimeStep` -> `SetAnimSpeed`,
+  `GetSpeed`/`SetSpeed` -> `GetOutBlendStep`/`SetOutBlendStep`.
