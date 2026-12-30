@@ -565,7 +565,8 @@ void CoinRows_Draw()
         }
     }
     {
-        GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), RENDER_XLU, 1);
+        GXChannel ch(g_coinSparkleModel->GetRootJObj(),
+                     HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), RENDER_XLU, 1);
         for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == COIN_COLLECT) {
                 for (int i = 0; i < COIN_SPARKS; i++) {

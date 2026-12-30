@@ -154,7 +154,8 @@ void clCSAnim::update(float x, float y, float alpha) {
                 float holdScaleX = key->scaleX;
                 float holdScaleY = key->scaleY;
                 res.SetScaleXY(holdScaleX, holdScaleY);
-                color = Color_PackRGBA((int)(255.0f * key->r), (int)(255.0f * key->g), (int)(255.0f * key->b), (int)(255.0f * key->a * alpha));
+                color = Color_PackRGBA((int)(255.0f * key->r), (int)(255.0f * key->g),
+                                       (int)(255.0f * key->b), (int)(255.0f * key->a * alpha));
                 res.SetColor(color);
                 return;
             } else {

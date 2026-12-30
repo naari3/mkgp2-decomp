@@ -276,7 +276,8 @@ HSD_JObj *clNormal3D::ResolveJointByName(const char *name)
     if (jobj == 0) {
         jobj = 0;
     }
-    HSD_JObj *result = HSD_JObjFindByJoint(HSD_ArchiveGetPublicAddress(archive, name), (*model->rows)->descriptor, jobj);
+    HSD_JObj *result = HSD_JObjFindByJoint(HSD_ArchiveGetPublicAddress(archive, name),
+                                           (*model->rows)->descriptor, jobj);
     if (result == root) {
         return 0;
     }
@@ -366,7 +367,8 @@ int clNormal3D::SetAnimLoop(float frame,
         }
     } else {
         if (frame >= 0.0f) source->frame = frame;
-        if (FirstAnimation(source->row->joint) || FirstAnimation(source->row->material) || FirstAnimation(source->row->shape)) {
+        if (FirstAnimation(source->row->joint) || FirstAnimation(source->row->material) ||
+            FirstAnimation(source->row->shape)) {
             {
                 ScopedTimer timer(METRIC_YAMANA);
                 Attach(source->row);
@@ -619,7 +621,8 @@ void clNormal3D::BlendOrCopy(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, floa
             BlendOrCopy(srcChild, dstChild, blendChild, weight);
         }
     } else {
-        for (srcChild = src->child, dstChild = dst->child; srcChild != 0; srcChild = srcChild->next, dstChild = dstChild->next) {
+        for (srcChild = src->child, dstChild = dst->child; srcChild != 0; srcChild = srcChild->next,
+             dstChild = dstChild->next) {
             BlendOrCopy(srcChild, dstChild, 0, 0.0f);
         }
     }

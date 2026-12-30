@@ -131,9 +131,11 @@ void SpriteSlot::RegisterDraw() {
     clNormal3D *object = this->object;
     object->GetJObjPositionVec(&pos);
     if (!(flags & SPRITE_ALWAYS_VISIBLE)) {
-        teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
+        teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(SpriteSlot_Render, object,
+            pos.x, pos.y, pos.z, 0.0f);
     } else {
-        teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
+        teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(SpriteSlot_Render, object,
+            pos.x, pos.y, pos.z, 0.0f);
     }
 }
 

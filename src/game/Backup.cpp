@@ -89,7 +89,8 @@ void GameBoot_Init(void) {
     memcpy(g_backupReadDesc.id, "MARIO KART", 8);
     g_backupReadDesc.size = 0x6a20;
     g_backupReadDesc.flags = 0x11;
-    if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 || g_backupData.version != 15 || g_backupData.w08 != 0) {
+    if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 ||
+        g_backupData.version != 15 || g_backupData.w08 != 0) {
         Backup_ClearAll();
         Backup_PublishShadowCopy_Inline();
         CreditMgr_ResetState(1);
@@ -276,7 +277,8 @@ int Backup_ClearBookkeeping(void)
 
 /* Inserts a finished time into the
  * current course's best-time list and, for a top-10 time, its name record. */
-int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time)
+int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam,
+                          unsigned char titleName, int kart, float time)
 {
     int cls = g_ccClass - 1;
     int cup = g_cupId;

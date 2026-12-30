@@ -604,7 +604,8 @@ void DetermineTitle(unsigned char mode) {
     int count = 0;
     TitleCheckFn pre = 0;
 
-    if (g_backupData.options.region == REGION_ENG || (g_backupData.options.region == REGION_ENG_A && g_backupData.options.cardRw == 0)) {
+    if (g_backupData.options.region == REGION_ENG ||
+        (g_backupData.options.region == REGION_ENG_A && g_backupData.options.cardRw == 0)) {
         SetTitle(0, 0);
         g_nameId = 0;
         return;

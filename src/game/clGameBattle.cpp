@@ -218,7 +218,9 @@ void VSMode_Init(void* self_)
             DebugPrintf("PCB%d : grid %d, p %d, chara %d\n", i, slot, i, peer->info.display.character);
             float x, z;
             GetStartPosition(slot, &x, 0, &z);
-            g_carObjects[i] = new clCarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), GetCcClass(), peer->info.classes.bytes.kart, human, -1, 1, 0);
+            g_carObjects[i] = new clCarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(),
+                                              GetCcClass(), peer->info.classes.bytes.kart, human,
+                                              -1, 1, 0);
             g_carObjects[i]->GetDriver()->SetPlayerName(peer->info.name);
             if (g_namCamPhotoTaken)
                 g_carObjects[i]->GetDriver()->SetRankIcon(cameraPeer);
@@ -858,7 +860,8 @@ int clGameBattle::Update()
     if (!g_isCommHost) {
         for (int i = 0; i < CAR_SLOTS; i++) {
             if (g_carObjects[i] != 0 && g_carObjects[i]->GetDriver()->goalReached == 0) {
-                g_itemSelects[i]->StartRouletteSpin(g_carObjects[i]->GetDriver(), 0, RingBuffer_GetKartSlot(i)->rouletteSlot);
+                g_itemSelects[i]->StartRouletteSpin(g_carObjects[i]->GetDriver(), 0,
+                                                    RingBuffer_GetKartSlot(i)->rouletteSlot);
             }
         }
     }

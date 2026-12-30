@@ -475,7 +475,8 @@ void Frame_UpdatePerFrameState(void)
 
 /* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
 GXTexObj *BackupBuffer_InitAsTexture(void) {
-    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, GX_TF_RGB565, GX_CLAMP,
+                 GX_CLAMP, GX_FALSE);
     GXInitTexObjLOD(&g_backupBufferTexObj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
     return &g_backupBufferTexObj;
 }

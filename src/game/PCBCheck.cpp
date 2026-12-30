@@ -231,7 +231,8 @@ static void PCBComm_Accept(void)
     if (g_pcbListener->Poll(0) != 1) return;
     unsigned int address = g_pcbListener->accepted.addr;
     for (int i = 0; i < LINK_PCBS; ++i) {
-        if (g_pcbLinkSlots[i].flags.byte.local != 1 && address == PcbIdToIp_GetCached(PCB_FLAGS16_ID(g_pcbLinkSlots[i].flags.value))) {
+        if (g_pcbLinkSlots[i].flags.byte.local != 1 &&
+            address == PcbIdToIp_GetCached(PCB_FLAGS16_ID(g_pcbLinkSlots[i].flags.value))) {
             if (g_pcbLinkSlots[i].secondary != 0) g_pcbLinkSlots[i].secondary->Close();
             g_pcbLinkSlots[i].secondary = g_pcbIncomingConns[i];
             int socket = g_pcbListener->TakeAcceptedSocket();
@@ -267,7 +268,10 @@ static void PCBComm_UpdateSync(void)
     }
     g_pcbSyncTable.ready = 1;
     for (i = 0; i < LINK_PCBS; ++i) {
-        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) != 0 && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) < FLOW_ENTRY && g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_NONE && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 3) {
+        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) != 0 &&
+            PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) < FLOW_ENTRY &&
+            g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_NONE &&
+            PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 3) {
             g_pcbSyncTable.ready = 0;
             break;
         }
@@ -306,7 +310,8 @@ int PCBComm_Process(unsigned char receive, unsigned char send)
     PCBCheck_RecvLinkData(receive);
     if (update && g_isCommHost == 1) {
         /* The newer snapshot moves down one place (two are kept). */
-        for (int n = 0; n < 1; n++) memcpy(&g_pcbHostSnapshots[n], &g_pcbHostSnapshots[n + 1], sizeof(g_pcbHostSnapshots[n]));
+        for (int n = 0; n < 1; n++)
+            memcpy(&g_pcbHostSnapshots[n], &g_pcbHostSnapshots[n + 1], sizeof(g_pcbHostSnapshots[n]));
     }
     return 1;
 }
@@ -368,12 +373,14 @@ void DebugOverlay_DumpPcbState(void)
                 int closeCount = primary->GetCloseCount();
                 int portCycle = primary->GetPortCycle();
                 const char *secondaryName = secondary->GetStateName();
-                OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%d) %s %d:%02d (%02d) E%+04d", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
+                OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%d) %s %d:%02d (%02d) E%+04d",
+                            PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                             g_pcbLinkSlots[i].primary->GetStateName(), portCycle, closeCount,
                             secondaryName, g_pcbLinkSlots[i].hdr.bytes.head.role,
                             PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word), pending, secondary->recvRetries);
             } else {
-                OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%02d) NO recv socket %d", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
+                OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%02d) NO recv socket %d",
+                            PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                             primary->GetStateName(), primary->portCycle,
                             primary->closeCount, g_pcbLinkSlots[i].secondary);
             }
@@ -411,7 +418,9 @@ unsigned char PcbSync_AllKartsInValidSelectState(void)
     }
     for (int i = 0; i < LINK_PCBS; i++) {
         unsigned int state = PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word);
-        if (state != 0 && state < FLOW_ENTRY && g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_NONE && state != SYNC_MOVIE_START && state != SYNC_NAMCAM_END) {
+        if (state != 0 && state < FLOW_ENTRY &&
+            g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_NONE && state != SYNC_MOVIE_START &&
+            state != SYNC_NAMCAM_END) {
             return 0;
         }
     }
@@ -436,7 +445,8 @@ int PcbSync_CountJoinedPcbsAdvancedKarts(void)
     int n = PcbSync_CountJoinedPcbs();
 
     for (int i = 0; i < LINK_PCBS; i++) {
-        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) && PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) >= FLOW_ENTRY + 1) {
+        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) &&
+            PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) >= FLOW_ENTRY + 1) {
             n--;
         }
     }
@@ -919,7 +929,8 @@ int PCBComm_UpdateSyncPhase1(void)
             ++roleCount;
             TakeTimerEvents(i, &truncate, &reset);
         } else {
-            if (g_pcbLinkSlots[i].hdr.bytes.state.creditChanged == 1 && g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_NONE) {
+            if (g_pcbLinkSlots[i].hdr.bytes.state.creditChanged == 1 &&
+                g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_NONE) {
                 g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
@@ -929,7 +940,8 @@ int PCBComm_UpdateSyncPhase1(void)
     if (sceneCount > 0 && roleCount == sceneCount) {
         for (int i = 0; i < LINK_PCBS; ++i) {
             if (roleCount >= 2) {
-                if (g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_ENTRY) g_pcbSyncTable.roles[i] = PCBROLE_GROUP + first;
+                if (g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_ENTRY)
+                    g_pcbSyncTable.roles[i] = PCBROLE_GROUP + first;
             } else {
                 if (g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_ENTRY) g_pcbSyncTable.roles[i] = PCBROLE_NONE;
             }
@@ -975,7 +987,8 @@ int PCBComm_UpdateSyncPhase5(void)
             ++roleCount;
             TakeTimerEvents(i, &truncate, &reset);
         } else {
-            if (g_pcbLinkSlots[i].hdr.bytes.state.creditChanged == 1 && g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_ENTRY_BT) {
+            if (g_pcbLinkSlots[i].hdr.bytes.state.creditChanged == 1 &&
+                g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_ENTRY_BT) {
                 g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
@@ -985,7 +998,8 @@ int PCBComm_UpdateSyncPhase5(void)
     if (sceneCount > 0 && roleCount == sceneCount) {
         for (int i = 0; i < LINK_PCBS; ++i) {
             if (roleCount >= 2) {
-                if (g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_ENTRY_BT) g_pcbSyncTable.roles[i] = PCBROLE_GROUP + first;
+                if (g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_ENTRY_BT)
+                    g_pcbSyncTable.roles[i] = PCBROLE_GROUP + first;
             } else {
                 if (g_pcbLinkSlots[i].hdr.bytes.head.role == PCBROLE_ENTRY_BT) g_pcbSyncTable.roles[i] = PCBROLE_NONE;
             }
@@ -1189,7 +1203,8 @@ int PCBComm_SendToAllPeers(void)
             peer->flags.byte.blocks--;
         }
         if (peer->flags.byte.cardPending != 0) {
-            peer->primary->EnqueueMessage(PCBMSG_CARD, sizeof(g_pcbCardSnapshots[0]), g_pcbCardSnapshots[g_myPcbId - 1]);
+            peer->primary->EnqueueMessage(PCBMSG_CARD, sizeof(g_pcbCardSnapshots[0]),
+                                          g_pcbCardSnapshots[g_myPcbId - 1]);
             peer->flags.byte.cardPending = 0;
         }
         peer->primary->PollSend();
