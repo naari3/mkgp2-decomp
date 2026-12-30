@@ -140,4 +140,17 @@ static inline void TurnAndMove(Vec &probe, float yaw, Vec &origin) {
     Vec3_Add_DestFirst(&probe, &probe, &origin);
 }
 
+/* A rolling item on a slope to the side (`tilt`) of more than 15 degrees
+ * turns downhill. */
+static inline void Item_TurnDownSlope(ItemObject *self, const float &tilt)
+{
+    if (DEG_TO_RAD(15.0f) < Math_FAbs(tilt)) {
+        if (0.0f < tilt) {
+            Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(tilt - DEG_TO_RAD(15.0f)));
+        } else {
+            Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + tilt));
+        }
+    }
+}
+
 #endif /* GAME_ITEMMOTIONINLINE_H */

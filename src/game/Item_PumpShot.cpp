@@ -279,6 +279,23 @@ enum PumpMountSubStep {
     PUMP_FADE_OUT = 5
 };
 
+/* The nozzle turns from side to side. */
+static inline void Swing(LauncherItemWork *sub) {
+    if (sub->swingRight) {
+        sub->swing += g_pumpSwingStep;
+        if (g_pumpSwingMax < sub->swing) {
+            sub->swing = g_pumpSwingMax;
+            sub->swingRight = 0;
+        }
+    } else {
+        sub->swing -= g_pumpSwingStep;
+        if (sub->swing < -g_pumpSwingMax) {
+            sub->swing = -g_pumpSwingMax;
+            sub->swingRight = 1;
+        }
+    }
+}
+
 /* The pump mounted on the kart for 600 frames (or until ITEMFX_PUMP
  * ends): swings left and right, and every cycle fires a shot (ITEM_PUMP_HIT)
  * at the nearest kart in the cone, with the nozzle splash and SE_PUMP_FIRE;
@@ -312,19 +329,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         self->sprite.SetAnim(PUMPANIM_READY);
         self->subStep++;
     case PUMP_SWING:
-        if (sub->swingRight) {
-            sub->swing += g_pumpSwingStep;
-            if (g_pumpSwingMax < sub->swing) {
-                sub->swing = g_pumpSwingMax;
-                sub->swingRight = 0;
-            }
-        } else {
-            sub->swing -= g_pumpSwingStep;
-            if (sub->swing < -g_pumpSwingMax) {
-                sub->swing = -g_pumpSwingMax;
-                sub->swingRight = 1;
-            }
-        }
+        Swing(sub);
         if (sub->timers[1] == 0) {
             float yaw = Mtx_GetYawOfPosZ(sub->driver->GetKartRootMtx());
             Angle_Turn(yaw, sub->swing);

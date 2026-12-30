@@ -183,9 +183,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         if (self->CheckWallCollision(&wallResult) != 0) {
-            if (sub->wallHitsLeft != 0) {
-                sub->wallHitsLeft--;
-            }
+            Item_UseBounce(sub->wallHitsLeft);
             if (sub->wallHitsLeft != 0) {
                 Item_BounceOffWall(0.5f, 0.0f, self, wallResult, SE_ITEM_HIT, HITFX_LARGE);
             } else {
@@ -206,13 +204,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->velocity.y *= -0.1f;
                 float pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                            self->position.y - groundY);
-                if (DEG_TO_RAD(15.0f) < Math_FAbs(pitch)) {
-                    if (0.0f < pitch) {
-                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - DEG_TO_RAD(15.0f)));
-                    } else {
-                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(DEG_TO_RAD(15.0f) + pitch));
-                    }
-                }
+                Item_TurnDownSlope(self, pitch);
                 SoundMgr_LoopSE(SE_EGG_ROLL, self->position, sub->rollSeCh);
             } else {
                 sub->StopRollSE();
