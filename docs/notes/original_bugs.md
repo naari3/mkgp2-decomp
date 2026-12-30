@@ -229,3 +229,4 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | `clDNFlash::clDNFlash` | clDNFlash.cpp | A flash point outside the 3 x 3 grid is skipped before `next` is advanced, so the loop would read the same joint forever. The course loads, so every point of DNA_cameraF_trans.dat must lie inside. | asm |
 | `g_popupTextEn` | clMnPopupText.cpp | Typing slips in the English texts: "GStart game with out ", "Game start with out"; `g_charNameTextEn` has "DONKY KONG". | asm |
 | `clDNStartDino::clDNStartDino` | clDNStartDino.cpp | The loop over the two fire mouths clears `freePuffs[0]` both times, never `freePuffs[1]`; `Update` fills both before the first use. | asm |
+| `clSound::updateVoices` | clsound/ClSound.cpp | Clamps the voice volume the same way whether the def's mode is 0 or not: both branches of the `mode == 0` test are alike. | asm |

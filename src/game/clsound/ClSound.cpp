@@ -1641,6 +1641,7 @@ void clSound::updateVoices(void) {
             if (voice->flags & CLVOICE_DIRTY_VOLUME) {
                 unsigned int volume;
                 unsigned char scaled = (voice->volume * voice->scale * g_soundSystemVolume) >> 14;
+                /* Both branches alike (docs/notes/original_bugs.md). */
                 if (g_soundDefs[id].mode == 0) {
                     volume = (unsigned char)Clamp<int>(scaled, 0, 127);
                 } else {
