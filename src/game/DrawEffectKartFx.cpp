@@ -2428,7 +2428,12 @@ void KartFx_Shield_Update(DrawEffect *self) {
      * `i = 1` or just above the loop, `i = 1` as a statement of its own, i++:
      * 2 off (the early `i = 1`); `i != 5` 3, `i <= 4` 4.
      * Fakematch thread, 12-29: `work` as a reference, a reference local for
-     * the child, 24 forms on top of Shield_HideInFirstPerson: 4 at best. */
+     * the child, 24 forms on top of Shield_HideInFirstPerson: 4 at best.
+     * 12-30: an inline that takes `&self->work` and i and returns the child
+     * by reference, alone or mixed with other accesses (200), and 100 loop
+     * forms: again only the early `i = 1`. A loop whose counter starts at 0
+     * (`for (int i = 0; ++i < 5;)`) puts the two in the target's order, but
+     * keeps the jump to the condition. */
     cursor = (ShieldChildCursor *)((unsigned char *)self + 0xD0);
     for (int i = 1; i < 5; ++i, cursor = (ShieldChildCursor *)((unsigned char *)cursor + 4)) {
         if (cursor->child) {
