@@ -38,9 +38,9 @@ public:
     float angularVelocity,yawBias,turnStep,slipStrength;
     unsigned char avoidanceEnabled,avoiding;
     int cooldown;
-    unsigned char spinAllowed; /* StartSpin starts a spin only when set (normal posture) */
-    unsigned char spinning;    /* set by clEnemyRunInterface::StartSpin */
-    Vec3c spinLift,spinFall; /* StartSpin hop: upward speed, and the fall that gravity adds each frame */
+    unsigned char jumpAllowed; /* StartJump starts a jump only when set (normal posture) */
+    unsigned char jumping;    /* set by clEnemyRunInterface::StartJump */
+    Vec3c jumpLift,jumpFall; /* StartJump hop: upward speed, and the fall that gravity adds each frame */
     int collisionTimer;
     int itemBoost;  /* 2: SetItemBoost(1) asked for a boost: boostTimer starts at 120 */
     int boostTimer; /* frames left; movement is scaled by 1 + 0.0125 * boostTimer */
@@ -63,14 +63,14 @@ public:
     int currentPath,previousPath;
     float pathBlend;
 
-    void StartSpin();
+    void StartJump();
     void SetDriving(unsigned char value);
     void SetSteering(unsigned char value);
     void AccelInterpolate(float minSpeed, float maxSpeed);
     void SetSpeedImmediate(float minSpeed, float maxSpeed);
     void SetYawBias(float v);
     void SetTurnStep(float v);
-    void SetSpinAllowed(unsigned char v);
+    void SetJumpAllowed(unsigned char v);
     void SetPosition(float *pos);
     void AddYaw(float v);
     void SetYaw(float v);

@@ -202,11 +202,11 @@ void clEnemyThink::Update() {
     physics->SetYawBias(this->drive->GetYawBias());
     physics = run.get();
     physics->SetTurnStep(this->drive->GetTurnStep());
-    unsigned char spinAllowed = 0;
-    if (posture->GetState() == POSTURE_NORMAL && !this->drive->IsNoSpin()) {
-        spinAllowed = 1;
+    unsigned char jumpAllowed = 0;
+    if (posture->GetState() == POSTURE_NORMAL && !this->drive->IsNoJump()) {
+        jumpAllowed = 1;
     }
-    run->SetSpinAllowed(spinAllowed);
+    run->SetJumpAllowed(jumpAllowed);
     run->SetWarped(0);
     WarpDashMgr *warp = WarpDashMgr_GetInstance(0);
     int zone = warp->FindWarpZone(position.x, position.y, position.z);
@@ -228,8 +228,8 @@ void clEnemyThink::Update() {
     posture->SetHold(run->IsColliding());
     this->posture->Update();
     this->drive->Update();
-    if (this->drive->ShouldSpin()) {
-        run->StartSpin();
+    if (this->drive->ShouldJump()) {
+        run->StartJump();
     }
     ItemEffectBus *bus = driver->GetItemBus();
     bus->SnapshotAndFullReset();

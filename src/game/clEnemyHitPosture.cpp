@@ -634,7 +634,7 @@ DriveBehavior::DriveBehavior(KartDriver *owner, KartVisual *visual) : queue(1) {
     EnemyItemTable::Get();
     direction = 0;
     itemLocked = 0;
-    noSpin = 0;
+    noJump = 0;
     yawBias = 0.0f;
     speedFactor = 1.0f;
     turnStep = g_enemyDriveTurnStep;
@@ -688,7 +688,7 @@ Matrix44 *DriveBehavior::GetMatrix() { return &mtx; }
 
 unsigned char DriveBehavior::IsItemLocked() { return itemLocked; }
 
-unsigned char DriveBehavior::IsNoSpin() { return noSpin; }
+unsigned char DriveBehavior::IsNoJump() { return noJump; }
 
 float DriveBehavior::GetYawBias() { return yawBias; }
 
@@ -696,7 +696,7 @@ float DriveBehavior::GetTurnStep() { return turnStep; }
 
 float DriveBehavior::GetSpeedFactor() { return speedFactor; }
 
-unsigned char DriveBehavior::ShouldSpin() { return spin; }
+unsigned char DriveBehavior::ShouldJump() { return jump; }
 
 /* Replaces the queue with two steps: a plain one lasting the posture's time
  * (kEnemyPostureDurations), then the item's drive type for its duration. */
@@ -751,7 +751,7 @@ inline float DriveBehavior::Weave(float limit, float step) {
     return step * direction + yawBias;
 }
 
-/* Sets this frame's yaw bias, scale matrix, item lock, no-spin and spin flags
+/* Sets this frame's yaw bias, scale matrix, item lock, no-jump and jump flags
  * and speed factor from the item's drive type. The yaw bias set when a step
  * starts is set again here every frame, to the same value for the veer steps
  * (the weave steps build on it). */
@@ -780,8 +780,8 @@ void DriveBehavior::ApplyDriveType(int item) {
     case DRIVE_ITEM_LOCK:
         itemLocked = 1;
         break;
-    case DRIVE_NO_SPIN:
-        noSpin = 1;
+    case DRIVE_NO_JUMP:
+        noJump = 1;
         break;
     case DRIVE_SHRINK:
         for (int i = 0; i < 3; i++) {
@@ -801,19 +801,19 @@ void DriveBehavior::ApplyDriveType(int item) {
         mtx.m[1][1] = wave;
         break;
     }
-    case DRIVE_SPIN:
-        if (!spin) {
-            spin = 1;
+    case DRIVE_JUMP:
+        if (!jump) {
+            jump = 1;
         }
         break;
     default:
         direction = 0;
         itemLocked = 0;
-        noSpin = 0;
+        noJump = 0;
         yawBias = 0.0f;
         this->turnStep = g_enemyDriveTurnStep;
-        if (spin) {
-            spin = 0;
+        if (jump) {
+            jump = 0;
         }
         break;
     }

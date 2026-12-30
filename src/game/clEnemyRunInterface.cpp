@@ -92,14 +92,14 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     turnStep = 0.0f;
     avoiding = 0;
     avoidanceEnabled = 0;
-    spinning = 0;
+    jumping = 0;
     collisionTimer = 0;
-    spinAllowed = 1;
+    jumpAllowed = 1;
     collision.Set(0.0f,0.0f,0.0f);
     push.Set(0.0f,0.0f,0.0f);
     unused12C.Set(0.0f,0.0f,0.0f);
-    spinLift.Set(0.0f,0.0f,0.0f);
-    spinFall.Set(0.0f,0.0f,0.0f);
+    jumpLift.Set(0.0f,0.0f,0.0f);
+    jumpFall.Set(0.0f,0.0f,0.0f);
     if (flag < 0 || flag >= 10)
         unusedFlag = 0;
     else
@@ -778,7 +778,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
 inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
     set_vector(*push, this->push.x, this->push.y, this->push.z);
 
-    if (spinning == 0) {
+    if (jumping == 0) {
         int timer;
         float scale;
         float dx;
@@ -859,17 +859,17 @@ void clEnemyRunInterface::ApplyCollisionForce() {
 
 /* Puts the kart on the ground: the four corners, turned by yaw, are dropped
  * onto the terrain (a deeper probe when the first misses, 0 when both do),
- * and the orientation is rebuilt from them. A spinning kart keeps its own
+ * and the orientation is rebuilt from them. A jumping kart keeps its own
  * lift and fall until it comes down to the ground, then is grounded with a
  * 20-frame collision pause; otherwise the kart falls by 0.12 a frame and
  * lands on the ground, or is marked airborne while above it. */
 void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, float yaw) {
     airborne = 0;
-    unsigned char wasAirborne = spinning;
+    unsigned char wasAirborne = jumping;
     float airborneHeight = position->y;
     if (wasAirborne) {
-        spinFall.y -= 24.5f / 60.0f;
-        airborneHeight += spinLift.y + spinFall.y;
+        jumpFall.y -= 24.5f / 60.0f;
+        airborneHeight += jumpLift.y + jumpFall.y;
     }
     if (collisionTimer > 0) --collisionTimer;
     else collisionTimer = 0;
@@ -917,8 +917,8 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
     Mtx34_Orthonormalize(orientation->m);
     if (wasAirborne) {
         if (airborneHeight <= groundHeight) {
-            spinning = 0;
-            spinLift.x = 0.0f; spinLift.y = 0.0f; spinLift.z = 0.0f; spinFall.x = 0.0f; spinFall.y = 0.0f; spinFall.z = 0.0f;
+            jumping = 0;
+            jumpLift.x = 0.0f; jumpLift.y = 0.0f; jumpLift.z = 0.0f; jumpFall.x = 0.0f; jumpFall.y = 0.0f; jumpFall.z = 0.0f;
             collisionTimer = 20;
             position->y = groundHeight;
         } else {
@@ -1120,18 +1120,18 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 }
 
 /* Starts a hop (upward speed 2.5, the jump animation) unless the kart is off
- * the ground, already hopping (spinning) or was just hit. */
-void clEnemyRunInterface::StartSpin() {
-    if (spinAllowed) {
+ * the ground, already hopping (jumping) or was just hit. */
+void clEnemyRunInterface::StartJump() {
+    if (jumpAllowed) {
         unsigned char busy = 0;
-        if (spinning || collisionTimer > 0) {
+        if (jumping || collisionTimer > 0) {
             busy = 1;
         }
         if (!busy) {
-            spinning = 1;
+            jumping = 1;
             owner->SetAnimJump();
-            spinLift.y = 2.5f;
-            spinFall.Set(0.0f, 0.0f, 0.0f);
+            jumpLift.y = 2.5f;
+            jumpFall.Set(0.0f, 0.0f, 0.0f);
         }
     }
 }
@@ -1230,7 +1230,7 @@ void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
 
 void clEnemyRunInterface::SetYawBias(float v) { yawBias = v; }
 void clEnemyRunInterface::SetTurnStep(float v) { turnStep = v; }
-void clEnemyRunInterface::SetSpinAllowed(unsigned char v) { spinAllowed = v; }
+void clEnemyRunInterface::SetJumpAllowed(unsigned char v) { jumpAllowed = v; }
 void clEnemyRunInterface::SetPosition(float *pos) {
     position.x = pos[0];
     position.y = pos[1];
@@ -1264,7 +1264,7 @@ void clEnemyRunInterface::AddPush(const float *v) {
 void clEnemyRunInterface::SetWarped(unsigned char v) { warped = v; }
 int clEnemyRunInterface::IsColliding() {
     int result = 0;
-    if (spinning != 0 || collisionTimer > 0) {
+    if (jumping != 0 || collisionTimer > 0) {
         result = 1;
     }
     return result;
