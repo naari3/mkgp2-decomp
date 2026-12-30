@@ -414,8 +414,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work) {
         }
         break;
     }
-    work->target->GetRootPosition(&kartPos);
-    Vec3_Add_DestFirst(&self->position, &kartPos, &work->offset);
+    Item_StayBesideKart(self, work->target, work->offset, kartPos);
     self->EaseScale(2.0f);
 }
 

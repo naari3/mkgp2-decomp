@@ -366,8 +366,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *work) {
             }
             if (items->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 DrawEffect_FinishAndClear(&work->fx);
-                work->target->GetRootPosition(&kartPos);
-                Vec3_Subtract_DestFirst(&work->anchor, &self->position, &kartPos);
+                Item_SetOffsetFromKart(self, work->target, work->anchor, kartPos);
                 Vec3_Set(&work->vel, 0.0f, 1.0f, 1.0f);
                 Vec2_RotateY(&work->vel, &work->vel, Angle_Wrap(DEG_TO_RAD(180.0f) + self->rotation.y));
                 self->SetStep(ITEM_CLING_KNOCKED_OFF);

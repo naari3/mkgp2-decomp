@@ -139,8 +139,7 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *work) {
         break;
     }
     Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
-    work->target->GetRootPosition(&t);
-    Vec3_Add_DestFirst(&self->position, &t, &work->vel);
+    Item_StayBesideKart(self, work->target, work->vel, t);
     if (work->timers[0] == 0) {
         self->HitIfDirect(work);
         Item_Explode(self, work);

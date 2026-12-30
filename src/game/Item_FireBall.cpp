@@ -103,8 +103,7 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *work) {
         self->Finish();
     }
     Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
-    work->target->GetRootPosition(&tip);
-    Vec3_Add_DestFirst(&self->position, &tip, &work->offset);
+    Item_StayBesideKart(self, work->target, work->offset, tip);
     self->EaseScale(1.2f);
 }
 

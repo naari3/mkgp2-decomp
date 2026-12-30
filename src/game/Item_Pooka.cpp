@@ -155,8 +155,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *work) {
     }
     Item_CheckOpenAnim(self);
     Vec3_AddNormalizedXZ(self, &work->vel, work->anchor);
-    work->target->GetRootPosition(&t);
-    Vec3_Add_DestFirst(&self->position, &t, &work->vel);
+    Item_StayBesideKart(self, work->target, work->vel, t);
     Item_GrowScale(self, work, &work->growRatio);
 }
 

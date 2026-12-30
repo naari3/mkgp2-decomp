@@ -153,4 +153,18 @@ static inline void Item_TurnDownSlope(ItemObject *self, const float &tilt)
     }
 }
 
+/* Where the item is as seen from the kart, for Item_StayBesideKart. */
+static inline void Item_SetOffsetFromKart(ItemObject *self, KartDriver *kart, Vec &offset, Vec &kartPos)
+{
+    kart->GetRootPosition(&kartPos);
+    Vec3_Subtract_DestFirst(&offset, &self->position, &kartPos);
+}
+
+/* Puts the item where it was beside the kart it hit: `offset` from the kart. */
+static inline void Item_StayBesideKart(ItemObject *self, KartDriver *kart, const Vec &offset, Vec &kartPos)
+{
+    kart->GetRootPosition(&kartPos);
+    Vec3_Add_DestFirst(&self->position, &kartPos, &offset);
+}
+
 #endif /* GAME_ITEMMOTIONINLINE_H */

@@ -3990,7 +3990,6 @@ void Effect_ItemSeal_Update(DrawEffect *self)
  * fades out otherwise. It is pulled 10 units towards the camera. */
 void Effect_OnchiSound_Update(DrawEffect *self)
 {
-    Vec toEye;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -4016,10 +4015,7 @@ void Effect_OnchiSound_Update(DrawEffect *self)
 
     self->scale = 2.0f * self->work.driver->GetFxSizeFactor();
     self->work.driver->GetJointTranslation(KARTJOINT_HEAD, &self->pos);
-    Vec3_Subtract_DestFirst(&toEye, &g_drawEffectCamera.eye, &self->pos);
-    Vec3_SetLength(&toEye, &toEye, 10.0f);
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &toEye);
-
+    self->MoveTowardCamera(10.0f);
     self->HideInFirstPerson();
     self->PlaceSlotUnturned();
 }
