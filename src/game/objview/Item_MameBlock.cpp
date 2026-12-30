@@ -206,7 +206,7 @@ enum MameBlockDropSubStep {
 
 /* The block flies over the target, 11 units above its joint 15 plus the
  * character's lift, waits 20 frames and drops on it; at the bottom the
- * hit is applied (voice, sound 0xCB, the ring effect on a hit). It drops
+ * hit is applied (voice, SE_ITEM_HIT, the ring effect on a hit). It drops
  * three times, unless one misses (ITEMCOLL_NO_HIT); then it falls away,
  * hopping up first after the third, and fades out after 10 frames. */
 void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {

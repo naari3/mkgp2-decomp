@@ -201,7 +201,7 @@ int HomingMarker::Start() {
 }
 
 /* Hides the reticle and, for the local player, stops the lock-on sound
- * (0x6B). */
+ * (SE_HOMING_LOCKED). */
 void HomingMarker::Stop() {
     if (reticle->id != HomingReticle::PHASE_OFF) {
         reticle->id = HomingReticle::PHASE_OFF;
@@ -230,8 +230,8 @@ void HomingMarker::SetTarget(KartDriver *kart) {
  * it eases onto the target over 30 frames (then activates the reticle) or,
  * without a target, eases back to the centre over 60 frames and wobbles
  * there in one of three patterns, a new one each second; locking and
- * locked follow the target. For a local player sound 0x6B loops while
- * locked. */
+ * locked follow the target. For a local player SE_HOMING_LOCKED loops
+ * while locked. */
 void HomingMarker::Update() {
 
     clCamera *scene = GetCourseScene3D();

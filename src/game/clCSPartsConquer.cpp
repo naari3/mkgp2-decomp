@@ -169,7 +169,7 @@ unsigned char clCSPartsConquer::IsDone() {
  * at 22 while the caption fades in; it spins 3 degrees a frame for 360
  * frames, shrinks into its cup's slot over 30, the stamp plays and the
  * slot shows the cup; 80 frames later (the last 10 fading) the sprites
- * are freed. The first call fades out sound 0x1F and starts 0x23. */
+ * are freed. The first call fades out SE_FANFARE and starts SE_CONQUER. */
 void clCSPartsConquer::Update() {
     SpriteAnimSample pos;
     float u;
