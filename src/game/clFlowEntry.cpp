@@ -29,10 +29,8 @@
 #include "game/MenuInputReset.h"
 #include "game/BootDispatcher.h"
 #include "game/PeerDigitAnims.h"
-extern "C" {
 
 unsigned char PCBComm_ConfirmHostLobby();
-}
 
 clFlowEntry::clFlowEntry() {
     SetSyncTarget(FLOW_ENTRY);

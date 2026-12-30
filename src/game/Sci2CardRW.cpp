@@ -39,7 +39,6 @@
  * unit has a static initializer that registers them for destruction. */
 #include "game/types/Stopwatch.h"
 #include "game/types/teSingleton.h"
-extern "C" {
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
 int Sci2Card_BuildScoreCardFaceLine(int line);
 int Sci2Card_BuildTestCardFaceLine(int line);
@@ -1818,5 +1817,4 @@ void CardPrint_TickResults(void)
         }
     }
 }
-} /* extern "C" */
 

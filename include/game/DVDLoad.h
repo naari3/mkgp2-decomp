@@ -6,10 +6,9 @@
 struct Archive;
 
 bool DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, long length, long offset, int stage);
-extern "C" {
 
 int DVDLoad_GetFileLength(const char *path);
-struct Archive *DVDLoad_OpenAllocReadRelocSync(const char *path);
+extern "C" struct Archive *DVDLoad_OpenAllocReadRelocSync(const char *path);
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage);
 void DVDLoad_RecordOpStart(unsigned int offset);
 int DVDLoad_WaitIfSamePage(unsigned int offset);
@@ -21,7 +20,5 @@ int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg);
 void TevStageHook_End(void);
 float DVDLoad_GetLastReadSec(void);
 float DVDLoad_GetMaxReadSec(void);
-
-}
 
 #endif /* GAME_DVDLOAD_H */

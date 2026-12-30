@@ -56,10 +56,6 @@ inline int PathCursor::Wrap(int delta)
 
 struct Waypoint;
 
-extern "C" {
-
 int Path_CountWaypointsAndSnapGround(Waypoint *list);
-
-}
 
 #endif

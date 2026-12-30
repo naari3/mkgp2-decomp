@@ -5,8 +5,6 @@
 
 #include "game/CreditIds.h"
 
-extern "C" {
-
 extern bool g_creditReadyAtTitle;
 extern bool g_testModeActive;
 
@@ -23,8 +21,6 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent);
 int CreditMgr_ResetState(int initialized);
 bool CreditMgr_SetActiveSlot(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
-
-}
 
 /* A coin put in starts the screen's timer again. */
 static inline void Menu_RestartTimerOnCoin(int &coins, int &timer, int start) {

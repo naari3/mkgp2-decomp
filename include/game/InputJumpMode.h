@@ -7,9 +7,7 @@ enum {
     JUMP_INPUT_DOUBLE_ACCEL
 };
 
-extern "C" {
 int InputCmd_GetJumpMode(void);
 void InputCmd_SetJumpMode(int jumpMode);
-}
 
 #endif /* GAME_INPUTJUMPMODE_H */

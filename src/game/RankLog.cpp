@@ -10,10 +10,12 @@
 #include "game/BootDispatcher.h"
 #include "game/CoinSystem.h"
 #include "game/car.h"
-extern "C" {
 #include "game/types/KartDriver.h"
-#include "game/PlayerData.h"
 #include "game/Debug.h"
+#include "game/types/BackupData.h"
+#include "game/Backup.h"
+extern "C" {
+#include "game/PlayerData.h"
 #include "game/types/str_fns.h"
 #include "game/types/mem_fns.h"
 #include "game/types/operator_new.h"
@@ -21,12 +23,10 @@ extern "C" {
 #include "game/speed_curves.h"
 #include "game/types/TitleName.h"
 #include <dolphin/os/OSTime.h>
-#include "game/types/BackupData.h"
 #include "game/RaceParamsGp.h"
 #include "game/RaceParamsVs.h"
 #include "game/RaceParamsTa.h"
 #include "game/PlayerDataCard.h"
-#include "game/Backup.h"
 }
 /* game/ranklog.cpp (the file name is in its own error strings),
  * 0x800A59F0..0x800A8D34: clRankLog, the per-race stat counters used to pick

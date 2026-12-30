@@ -8,10 +8,8 @@ struct CommCpuSlot;
 struct PcbLinkSlot;
 struct PcbSyncTable;
 
-extern "C" {
-
 int BootPCBCheck_Display(void);
-int BootPCBCheck_Init(void);
+extern "C" int BootPCBCheck_Init(void);
 void CommBroadcast_ClearTable(void);
 int DrawLinkErrorOverlay(void);
 int CountPeersInBattleWithRole(int role);
@@ -23,7 +21,7 @@ unsigned char PCBComm_ConfirmHostBattle(void);
 int PCBComm_Init(void);
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 int PCBComm_PromoteToClientConfirmed(void);
-int PCBComm_Process(unsigned char receive, unsigned char send);
+extern "C" int PCBComm_Process(unsigned char receive, unsigned char send);
 void PCBComm_SetEntryPressed(void);
 int PCBComm_Shutdown(void);
 void SyncSlot_Reset(void);
@@ -50,7 +48,7 @@ int PcbSync_CountJoinedPcbs(void);
 int PcbSync_CountConfirmedAtEntryOrFigure(void);
 int PcbSync_CountConfirmedAtEntryOrBattle(void);
 struct CommRingEntry *RingBuffer_GetEntryHead(void);
-struct CommKartSlot *RingBuffer_GetKartSlot(int kartIdx);
+extern "C" struct CommKartSlot *RingBuffer_GetKartSlot(int kartIdx);
 struct CommCpuSlot *RingBuffer_GetRankSlot(int kartIdx);
 
 extern unsigned char g_pcbSyncReady;
@@ -63,6 +61,5 @@ signed char CommBroadcast_GetKartLap(int kart);
 
 unsigned char PcbSync_AllKartsInValidSelectState(void);
 unsigned char PcbSync_AnyJoinedIsHost(void);
-}
 
 #endif /* GAME_PCBCHECK_H */

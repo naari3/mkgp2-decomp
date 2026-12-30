@@ -65,8 +65,6 @@ struct PcbBlockMessage {
 
 #define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.byte.sendUp && (s)->flags.byte.recvUp))
 
-extern "C" {
-
 /* .sbss 0x806D1188..0x806D11D0 */
 unsigned int g_pcbLastUpdateTick;      /* OSGetTick of the last PCBComm_Process update */
 signed char g_pcbSyncPhasePerPcb[LINK_PCBS];
@@ -280,7 +278,7 @@ static void PCBComm_UpdateSync(void)
  * 15 ms, it accepts connections, polls the links, runs the sync, fills the
  * sync snapshot and (with send) sends to every cabinet; every frame it
  * takes the others' input. Nothing after a link error. */
-int PCBComm_Process(unsigned char receive, unsigned char send)
+extern "C" int PCBComm_Process(unsigned char receive, unsigned char send)
 {
     if (g_pcbCommEnabled == 0) return 0;
     if (g_pcbLinkError == 1) return 0;
@@ -621,7 +619,7 @@ PcbLinkSlot *PcbSlot_GetByIndex(int index)
 }
 
 /* The host reads and writes entry 0, the clients the entry at g_ringReadIdx. */
-CommKartSlot *RingBuffer_GetKartSlot(int kartIdx) {
+extern "C" CommKartSlot *RingBuffer_GetKartSlot(int kartIdx) {
     if (kartIdx < 0 || kartIdx >= LINK_PCBS) {
         return 0;
     }
@@ -743,7 +741,7 @@ void PCBComm_SetEntryPressed(void) {
 }
 
 /* Shows the boot check for up to 60 seconds. */
-int BootPCBCheck_Init(void) {
+extern "C" int BootPCBCheck_Init(void) {
     if (g_bootPcbCheckDisplay != 0) {
         return 0;
     }
@@ -1440,5 +1438,4 @@ void PCBComm_BuildBroadcastSlot(void)
     int write = g_ringWriteIdx;
     while ((read + count) % 64 != write) ++count;
     slot->queued = count;
-}
 }

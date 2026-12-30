@@ -7,13 +7,9 @@
  * one clInputJAMMA; callers use it through its interface. */
 struct InputManager;
 
-extern "C" {
-
 InputManager *GetInputManager();
 
 void InputMgr_Init();
 void InputMgr_Shutdown();
-
-}
 
 #endif /* GAME_INPUTMGR_H */

@@ -26,10 +26,6 @@ struct OperationClockState {
     void Reset();
 };
 
-extern "C" {
-
 int DailyClock_GetCurrentSeconds(void *clock);
-
-}
 
 #endif /* GAME_OPERATIONCLOCKSTATE_H */

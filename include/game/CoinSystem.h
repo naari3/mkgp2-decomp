@@ -18,7 +18,6 @@ int CoinSystem_Init(const struct SpawnRow *table, int kind);
 void CoinSystem_Shutdown();
 void CoinSystem_TimedUpdate();
 void CoinRows_CollectAll();
-extern "C" {
 
 struct SpawnRow;
 
@@ -26,7 +25,5 @@ extern unsigned char g_coinChallengeBonusPending[8];
 extern int g_coinsCollectedBySlot[4];
 
 int CoinSystem_RemoveCoins(KartDriver *owner, int n);
-
-}
 
 #endif /* GAME_COINSYSTEM_H */
