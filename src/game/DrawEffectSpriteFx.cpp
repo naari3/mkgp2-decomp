@@ -1,7 +1,6 @@
-/* Effect callbacks, 0x800B0654..0x800B4C28: toon smoke, the character pop,
- * particle bursts, debris, the pump's ink, the ojama screen and frame, rising
- * text, the magnet ring and item models drawn on a kart (banana train, rabbit
- * ears). */
+/* Effect callbacks: toon smoke, the character pop, particle bursts, debris,
+ * the pump's ink, the ojama screen and frame, rising text, the magnet ring and
+ * item models drawn on a kart (banana train, rabbit ears). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -64,11 +63,9 @@
 #include "game/AngleTurnInline.h"
 #include "game/KeepWithin.h"
 #undef Mtx44_Translate /* PompInkDrip_Render passes an address */
-/* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
- * file's static tables are addressed from it. */
 
 /* .data: the rabbit ears offsets per character, the two AnimState descriptions
- * of PompInkDrip and the chara pop joint names. */
+ * of the ink drip and the chara pop joint names. */
 Vec g_usaMimiEarsOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 4.5f, 0.0f },
@@ -133,17 +130,13 @@ AnimEntry g_twinOverlayAnimB[6] = {
     { ANIMTRACK_END, 0 }
 };
 
-const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
+const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF,
+    0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
-/* Defined below. */
-void Effect_ToonSmoke_Update(DrawEffect *self);
-void Item_CharaPop_Part_Update(ItemObject *self);
 /*
- * PompInkDrip @ 0x800B1670..0x800B1C88.
- *
  * Two-sprite overlay effect: Update spawns two DrawEffect children and two
- * AnimState instances, registers AddDraw as the draw callback; AddDraw
- * queues Render in the sorted draw list; Render draws the child sprite
+ * AnimState instances, registers PompInkDrip_AddDraw as the draw callback;
+ * AddDraw queues Render in the sorted draw list; Render draws the child sprite
  * twice, billboarded towards the camera at two fixed screen offsets.
  */
 /* state.h leaves it out: the GX enum header does not go with every unit that
@@ -160,12 +153,12 @@ static unsigned char SpriteFx_SetupGX() {
     GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
     GXSetAlphaCompare(GX_GREATER, 0, GX_AOP_OR, GX_GREATER, 0);
-    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     HSD_StateSetCullMode(GX_CULL_NONE);
-    GXSetZMode(1, GX_LEQUAL, 1);
+    GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     GXSetNumChans(1);
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
@@ -203,6 +196,7 @@ static void Carrot_Billboard(float m[4][4]) {
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotY(yaw, m, m);
 }
+
 struct Carrots {
     KartDriver *thrower;   /* 0x00 */
     KartDriver *victim;    /* 0x04 the kart whose screen they cover */
@@ -216,6 +210,7 @@ struct Carrots {
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 };
+
 /* What a ribbon's front sprite shows. */
 enum { RIBBON_FACE = 0, RIBBON_CAP = 1, RIBBON_OTHER = 2 };
 static int Ribbon_GetKind(int id) {
@@ -256,13 +251,11 @@ static int Ribbon_GetKind(int id) {
 }
 
 /*
- * ParticleBurst @ 0x800B4164..0x800B4804.
- *
  * A burst of 36 coloured quads: Update allocates the particle array, gives
- * each particle a random launch velocity/spin (the second half launches
- * with a per-particle delay), then integrates them with gravity until all
- * have left the screen; DrawCb queues Draw in the sorted draw list; Draw
- * emits one screen-space quad per live particle through the GX FIFO.
+ * each particle a random launch velocity/spin (the second half launches with a
+ * per-particle delay), then integrates them with gravity until all have left
+ * the screen; DrawCb queues Draw in the sorted draw list; Draw emits one
+ * screen-space quad per live particle through the GX FIFO.
  */
 struct BurstParticle {
     float x;      /* 0x00 */
@@ -280,7 +273,7 @@ struct BurstParticle {
 void Effect_ParticleBurst_Draw(void *arg);
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
-/* The rising text's tuning (.sdata 0x806CF2F8..0x806CF310). */
+/* The rising text's tuning. */
 unsigned int g_risingTextDuration = 15; /* boost frames */
 float g_risingTextVelocityY = -25.0f;   /* start velocity */
 float g_risingTextBoostAccel = 2.0f;
@@ -493,7 +486,7 @@ void Effect_ParticleBurst_Draw(void *arg) {
 
     HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, RENDER_XLU | RENDER_VERTEX);
-    GXSetZMode(1, GX_LEQUAL, 1);
+    GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
     float lo = 0.02f;
     lo = -lo;
     for (int i = 0; i < 36; i++) {
@@ -530,8 +523,8 @@ void Effect_ParticleBurst_Draw(void *arg) {
 }
 
 /* The rotating ring (ef_magnet_glow/_ring.dat) that follows the magnet item
- * (Item_Tick_Magnet.cpp), 0x800B3C8C..0x800B4164: a DrawEffect entry whose
- * work area is a MagnetRingWork (DrawEffect::ring). */
+ * (Item_Tick_Magnet.cpp): a DrawEffect entry whose work area is a
+ * MagnetRingWork (DrawEffect::ring). */
 void Effect_MagnetRing_Draw(void *arg);
 void Effect_MagnetRing_DrawCb(void *arg);
 
@@ -606,13 +599,19 @@ void Effect_MagnetRing_DrawCb(void *arg) {
     Vec3_Subtract_DestFirst(&toCamera, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude(&toCamera), &toCamera, &toCamera);
     Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_MagnetRing_Draw, self,
+        pos.x, pos.y, pos.z, 0.0f);
 }
 
-/* Effect_MagnetRing_Draw (0x800B3C8C size:0x1AC): draws the ring model's three
- * arms, two mirrored pieces each, scaled by their phases, on the ring's
- * matrix. Its callee-saved GPRs follow the declaration order (fx, i, slot ->
- * r30, r29, r28), and m must be declared before xf for the stack layout. */
+/* Draws the model with the matrix `m`, which goes to `rowMajor` for it. */
+static inline void RenderAt(cLNormal3DWrap_Slot *slot, float (*m)[4], float (*rowMajor)[4]) {
+    Mtx_TransposeFromMtx44(rowMajor, m);
+    slot->SetMatrixSource(rowMajor);
+    slot->Render();
+}
+
+/* Draws the ring model's three arms, two mirrored pieces each, scaled by their
+ * phases, on the ring's matrix. */
 void Effect_MagnetRing_Draw(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
 
@@ -623,17 +622,15 @@ void Effect_MagnetRing_Draw(void *arg) {
         cLNormal3DWrap_Slot *slot = actor->slot.slot;
         slot->SetColor(1.0f, 1.0f, 1.0f, self->slot.alpha);
         for (i = 0; i < 3; i++) {
-                      float m[4][4];
-                      float rowMajor[3][4];
-  float scale = 0.4f * fx->phases[i];
+            float m[4][4];
+            float rowMajor[3][4];
+            float scale = 0.4f * fx->phases[i];
             Matrix4_Identity(m);
             Matrix4_PreMultiplyTranslation(-3.0f, 0.0f, 0.0f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(1.2f, 5.5f, -0.5f, m, m);
             Matrix4_Multiply(m, m, fx->mtx);
-            Mtx_TransposeFromMtx44(rowMajor, m);
-            slot->SetMatrixSource(rowMajor);
-            slot->Render();
+            RenderAt(slot, m, rowMajor);
 
             Matrix4_Identity(m);
             Matrix4_PreMultiplyTranslation(-3.0f, 0.0f, 0.0f, m, m);
@@ -641,9 +638,7 @@ void Effect_MagnetRing_Draw(void *arg) {
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(-1.2f, 5.5f, -0.5f, m, m);
             Matrix4_Multiply(m, m, fx->mtx);
-            Mtx_TransposeFromMtx44(rowMajor, m);
-            slot->SetMatrixSource(rowMajor);
-            slot->Render();
+            RenderAt(slot, m, rowMajor);
         }
     }
 }
@@ -671,7 +666,7 @@ static void NameSprites_Select(int *ids, KartDriver *driver) {
         ids[1] = lines[slot];
     }
     if (ids[0] == -1 && ids[1] == -1) {
-        ids[0] = FaceEffect_GetNameRes(6, driver->chara, 0);
+        ids[0] = FaceEffect_GetNameRes(RACESLOT_CPU_KART, driver->chara, 0);
         ids[1] = -1;
     }
     if (ids[0] != -1) {
@@ -1232,27 +1227,62 @@ void Effect_PompSquash_Update(DrawEffect *self) {
     self->PlaceSlotUnturned();
 }
 
+/* Gives back the drip's animations and children once it has ended. */
+static inline void EndInkDrip(DrawEffect *self) {
+    if (self->finished || self->work.fade.level < 0.0f) {
+        if (self->work.animations[0] != 0) {
+            AnimStatePool_Free(self->work.animations[0]);
+        }
+        if (self->work.animations[1] != 0) {
+            AnimStatePool_Free(self->work.animations[1]);
+        }
+        self->work.children[0]->Free();
+        self->work.children[1]->Free();
+        self->Free();
+    } else {
+        self->TickTimers();
+    }
+}
+
+/* The drip ends with the first of its two animations. */
+static inline void StepInkDrip(DrawEffect *self, AnimState *anim) {
+    if (anim != 0 && self->work.animations[1] != 0) {
+        bool doneA = anim->Step();
+        bool doneB = self->work.animations[1]->Step();
+        if (doneA || doneB) {
+            self->finished = 1;
+        }
+    } else {
+        self->finished = 1;
+    }
+}
+
+/* The two sheets of ink that run down the driver's view. */
+static inline void StartInkDrip(DrawEffect *self) {
+    self->slot.flags = SPRITE_ALWAYS_VISIBLE;
+    self->work.children[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+    self->work.children[1] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+    self->work.children[1]->slot.BindResource(FXMODEL_POMP_INK_TARE);
+    self->work.children[0]->slot.visible = 0;
+    self->work.children[1]->slot.visible = 0;
+    self->work.animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);
+    self->work.animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
+    self->slot.draw = PompInkDrip_AddDraw;
+    self->slot.drawArg = self;
+    self->work.inkDrip.ending = 0;
+    self->work.fade.level = 1.0f;
+    self->work.timers[0] = 3;
+    self->work.timers[1] = 60;
+    self->state++;
+}
+
 /* The ink over a kart's screen after a pump shot hit it (FXMODEL_POMP_INK_TARE
  * and the twin overlay animations); fades when the kart is struck or after
  * 60 frames once ITEMFX_PUMP_HIT ends. */
 void Effect_PompInkDrip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.flags = SPRITE_ALWAYS_VISIBLE;
-        self->work.children[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-        self->work.children[1] = DrawEffect_SpawnDirect(Effect_Noop_Update);
-        self->work.children[1]->slot.BindResource(FXMODEL_POMP_INK_TARE);
-        self->work.children[0]->slot.visible = 0;
-        self->work.children[1]->slot.visible = 0;
-        self->work.animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);
-        self->work.animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
-        self->slot.draw = PompInkDrip_AddDraw;
-        self->slot.drawArg = self;
-        self->work.inkDrip.ending = 0;
-        self->work.fade.level = 1.0f;
-        self->work.timers[0] = 3;
-        self->work.timers[1] = 60;
-        self->state++;
+        StartInkDrip(self);
     case DRAWEFFECT_STATE_RUN:
         break;
     }
@@ -1268,29 +1298,9 @@ void Effect_PompInkDrip_Update(DrawEffect *self) {
     }
 
     AnimState *anim = self->work.animations[0];
-    if (anim != 0 && self->work.animations[1] != 0) {
-        bool doneA = anim->Step();
-        bool doneB = self->work.animations[1]->Step();
-        if (doneA || doneB) {
-            self->finished = 1;
-        }
-    } else {
-        self->finished = 1;
-    }
+    StepInkDrip(self, anim);
 
-    if (self->finished || self->work.fade.level < 0.0f) {
-        if (self->work.animations[0] != 0) {
-            AnimStatePool_Free(self->work.animations[0]);
-        }
-        if (self->work.animations[1] != 0) {
-            AnimStatePool_Free(self->work.animations[1]);
-        }
-        self->work.children[0]->Free();
-        self->work.children[1]->Free();
-        self->Free();
-    } else {
-        self->TickTimers();
-    }
+    EndInkDrip(self);
 }
 
 void PompInkDrip_AddDraw(void *arg) {
@@ -1342,9 +1352,7 @@ void PompInkDrip_Render(void *arg) {
             Matrix4_PreMultiplyRotX(pitch, m, m);
             Matrix4_PreMultiplyRotY(yaw, m, m);
             Mtx44_Translate(m, m, pos);
-            Mtx_TransposeFromMtx44(rowMajor, m);
-            wrap->SetMatrixSource(rowMajor);
-            wrap->Render();
+            RenderAt(wrap, m, rowMajor);
         }
     }
 }
@@ -1370,11 +1378,9 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         break;
     }
 
-    if ((work->timers[0]) == 0) {
-        if (self->FadeStep(0.1f)) {
-            self->FreeToPool();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.1f)) {
+        self->FreeToPool();
+        return;
     }
     self->rotation.x = Angle_Wrap((DEG_TO_RAD(-10.0f)) + self->rotation.x);
     self->velocity.y += -0.1f;
@@ -1467,7 +1473,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         break;
     }
 
-    if ((work->timers[0]) == 0) {
+    if (work->timers[0] == 0) {
         self->FreeToPool();
         return;
     }
@@ -1509,6 +1515,15 @@ static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128
 /* Effect_ToonSmoke_Update's third state: the delay is over. */
 enum { TOONSMOKE_PUFF = 2 };
 
+/* Places the puff and works out its speed from the table. */
+static inline void StartToonSmoke(DrawEffect *self) {
+    if (celebAnim[self->variant] == 0) {
+        self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE);
+    } else {
+        self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S);
+    }
+}
+
 /* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll
  * (DRAWFX_TOON_SMOKE): waits its delay, then grows, drifts from its start to
  * its end point and fades. Its per-pop tables are file statics, read from the
@@ -1517,11 +1532,7 @@ enum { TOONSMOKE_PUFF = 2 };
 void Effect_ToonSmoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (celebAnim[self->variant] == 0) {
-            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE);
-        } else {
-            self->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE_S);
-        }
+        StartToonSmoke(self);
         self->work.timers[0] = celebDelay[self->variant] - 1;
         self->slot.alpha = 1.0f;
         self->scale = 0.2f;
@@ -1601,10 +1612,10 @@ const int g_fireMovieFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
-/* Effect_FireMovie_Update (0x800B08FC), DRAWFX_FIRE_MOVIE: plays the 68-frame
- * fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two
- * frames ahead and releasing the previous one, then fades in a full-screen
- * overlay after frame 110 and tears both sprites down after frame 190. */
+/* Effect_FireMovie_Update, DRAWFX_FIRE_MOVIE: plays the 68-frame fire movie
+ * (g_fireMovieFrames) full screen from frame 82 on, preloading two frames
+ * ahead and releasing the previous one, then fades in a full-screen overlay
+ * after frame 110 and tears both sprites down after frame 190. */
 void Effect_FireMovie_Update(DrawEffect *self)
 {
     switch (self->state) {

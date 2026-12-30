@@ -264,11 +264,9 @@ inline void RaceContextSlot::FollowSource() {
  * units or a CPU kart within 24. Then each slot's modeTimer runs down to
  * RACESLOT_PHASE_NONE. */
 void RaceContextArray::PerFrameUpdate() {
-    int type;
-    RaceContextSlot *slot;
 
     for (int k = 0; k < RACE_CONTEXT_SLOTS - 1; k++) {
-        slot = &slots[k];
+        RaceContextSlot *slot = &slots[k];
         if (slot->IsAlive() == 1) {
             slot->FollowSource();
         }
@@ -279,7 +277,7 @@ void RaceContextArray::PerFrameUpdate() {
     }
 
     for (int i = 0; i < RACE_CONTEXT_SLOTS - 1; i++) {
-        slot = &slots[i];
+        RaceContextSlot *slot = &slots[i];
         if (slot->IsAlive() == 1) {
             for (int j = 0; j < RACE_CONTEXT_SLOTS; j++) {
                 RaceContextSlot *other = &slots[j];
@@ -287,7 +285,7 @@ void RaceContextArray::PerFrameUpdate() {
                     continue;
                 }
                 int otherType = other->type;
-                type = slot->type;
+                int type = slot->type;
                 if (type >= RACESLOT_KART_FIRST && type <= RACESLOT_KART_LAST &&
                     otherType == RACESLOT_CPU_KART) {
                     slot->TryAcquireTarget(300.0f, 20.0f, i, j, other);

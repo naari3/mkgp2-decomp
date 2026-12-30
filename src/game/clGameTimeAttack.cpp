@@ -535,7 +535,6 @@ int clGameTimeAttack::Update()
     }
     float accel = 0.0f;
     float steer, brake;
-    signed char coins;
     clShadow *camera;
     signed char started;
     GetRaceContextPtr()->PerFrameUpdate();
@@ -582,7 +581,7 @@ int clGameTimeAttack::Update()
         g_carObjects[0]->ToggleFirstPersonView();
     CoinSystem_TimedUpdate();
     if (g_taGhostEnabled) {
-        coins = 0;
+        signed char coins = 0;
         if (g_taGhostFrame < g_taGhostFrameCount) {
             steer = g_taGhostCursor[g_taGhostFrame].steer;
             accel = g_taGhostCursor[g_taGhostFrame].accel;

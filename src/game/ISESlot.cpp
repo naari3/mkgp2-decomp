@@ -76,11 +76,10 @@ int ISESlot::Deactivate() {
 }
 
 int ISESlot::SetItemLaunch(char val) {
-    ItemObject *item;
     if (active == 0) {
         return 0;
     }
-    item = this->item;
+    ItemObject *item = this->item;
     if (item != 0) {
         ItemObject_SetLaunch(item, val);
     }
@@ -161,11 +160,10 @@ int ISESlot::RequestRelease(int mode) {
 
 /* Forward an equipment-slot command to the bound item's work bytes. */
 int ISESlot::StopEffect(int idx, unsigned char value) {
-    ItemObject *item;
     if (active == 0) {
         return 0;
     }
-    item = this->item;
+    ItemObject *item = this->item;
     if (item != 0) {
         ItemObject_SetWorkByte(item, idx, value);
     }

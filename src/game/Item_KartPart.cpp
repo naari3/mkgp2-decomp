@@ -1,5 +1,5 @@
-/* 0x80103144..0x801046C4: the thrown kart parts (ITEM_KAKUKAKU_TIYA,
- * ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE), which break into six pieces. */
+/* The thrown kart parts (ITEM_KAKUKAKU_TIYA, ITEM_DEKATIBI_TIYA,
+ * ITEM_ONBORO_HANDLE), which break into six pieces. */
 #include "game/DegToRad.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
@@ -324,12 +324,10 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->sprite.alpha = 0.0f;
-            self->SetState(ITEM_STATE_DONE);
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->sprite.alpha = 0.0f;
+        self->SetState(ITEM_STATE_DONE);
+        return;
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {

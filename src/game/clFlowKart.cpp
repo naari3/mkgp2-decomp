@@ -316,9 +316,6 @@ void clFlowKart::Draw() {
  * in a linked game, without a card or when the card keeps a photo, else the
  * cup or course choice. -1 until then. */
 int clFlowKart::HandleConfirm() {
-    PlayerData *pd;
-    unsigned char flag;
-
     if (result != -1) {
         return result;
     }
@@ -337,8 +334,8 @@ int clFlowKart::HandleConfirm() {
                 SetKartVariant(2);
             }
         }
-        pd = &g_playerData;
-        flag = 0;
+        PlayerData *pd = &g_playerData;
+        unsigned char flag = 0;
         if (g_gameMode != GAMEMODE_VS) {
             if (pd->cardUse == 0) {
                 flag = 1;

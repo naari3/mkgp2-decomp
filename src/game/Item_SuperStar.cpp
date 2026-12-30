@@ -1,5 +1,5 @@
-/* 0x80112BE4..0x80113114: the super star (ITEM_SUPER_STAR), a microphone
- * held in the hand (it_w_06_microphone.dat). */
+/* The super star (ITEM_SUPER_STAR), a microphone held in the hand
+ * (it_w_06_microphone.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemObject.h"
@@ -21,7 +21,6 @@
 #include "game/GameIds.h"
 #include "game/DrawEffectFreeInline.h"
 
-/* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarModelIndex = ITEMMODEL_IT_W_06_MICROPHONE;
 float g_superStarHandScale = 1.5f;
 float g_superStarSparkScale = 1.5f;
@@ -136,11 +135,9 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
     case SUPERSTAR_RISE:
         work->speed += g_superStarRiseAccel;
         work->height += work->speed;
-        if (g_superStarFadeHeight < work->phase) {
-            if (self->FadeStep(0.1f)) {
-                self->Finish();
-                return;
-            }
+        if (g_superStarFadeHeight < work->phase && self->FadeStep(0.1f)) {
+            self->Finish();
+            return;
         }
         break;
     }

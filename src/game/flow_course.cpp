@@ -1,9 +1,4 @@
-/* Course select flow (0x801CE800..0x801D1800): one TU.
- * The TU owns .data 0x8049B1E0..0x8049B4A8 (row layouts, row animations,
- * cup map ids, then the compiler's RTTI/vtable and jump tables), .rodata
- * 0x8039B990..0x8039BF88 and the RTTI .sdata. The constructor addresses
- * the row table and the vtable off one pooled .data base.
- */
+/* Course select flow: one TU. */
 #include "game/SpriteAnimIds.h"
 #include "game/types/Vec2.h"
 #include "game/InputButtons.h"
@@ -41,12 +36,12 @@ struct RowLayout {
     float x, y;
     float alternateY; /* selected, chosen or leaving */
 };
+
 /* A row state's animation, by RowState. */
 struct RowAnimation {
     int resource;
     float scale;
 };
-/* === .data 0x8049B1E0 === */
 RowLayout g_courseRowLayouts[18] = {
     {RES_COURSE_THUMB_YI_1, RES_COURSE_MAPSEL_YI_1, RES_COURSE_NAMESEL_YI_1, 92.0f, 260.0f, 245.0f},
     {RES_COURSE_THUMB_YI_2, RES_COURSE_MAPSEL_YI_2, RES_COURSE_NAMESEL_YI_2, 158.0f, 168.0f, 188.0f},
@@ -90,12 +85,14 @@ struct ArrowLayout {
     float x, y, angle;
     float x2, y2, angle2;
 };
+
 /* .rodata 8039B990..8039BF3C: the shared curves, then the tables below. */
 static const Vec2 iconOffsets[4] = { { -28.0f, -28.0f }, { 28.0f, -28.0f }, { -28.0f, 28.0f }, { 28.0f, 28.0f } };
 static const short animIds[8] = {
     RES_ROUND_BANNER_YI, RES_ROUND_BANNER_MR, RES_ROUND_BANNER_DN, RES_ROUND_BANNER_DK, RES_ROUND_BANNER_WC,
     RES_ROUND_BANNER_PC, RES_ROUND_BANNER_KP, RES_ROUND_BANNER_RB
 };
+
 static const ArrowLayout courseArrows[16] = {
         { 0.0f, 0.0f, 0.0f, 145.0f, 185.0f, -50.0f },
         { 115.0f, 225.0f, 130.0f, 205.0f, 225.0f, 50.0f },
@@ -123,6 +120,7 @@ inline void clFlowCourse::UpdatePreview(int track) {
     preview.resId = Course_GetNameSprite(FlowCourse_GetCup(cup), track % 2);
     preview.Show(265.0f, 388.0f, 1.0f);
 }
+
 /* Puts the two page arrows beside the selected course; the left one hides
  * on the first course, the right one on the last (or on course 7 when only
  * the first page can be picked). */
@@ -147,16 +145,19 @@ inline void clFlowCourse::UpdateArrows(const ArrowLayout *arrows) {
         if (firstHalfOnly == 1 && selection == 7) nextArrowShown = 0;
     }
 }
+
 static inline void ShowMark(ReverseMark *reverseMark) {
     if (reverseMark) {
         reverseMark->FadeIn();
     }
 }
+
 static inline void HideMark(ReverseMark *reverseMark) {
     if (reverseMark) {
         reverseMark->FadeOut();
     }
 }
+
 inline void clFlowCourse::SetupExitSprites() {
     if (left) left->SetupAnim(SPR_ANI_COURSESEL_EBG_END, 1, 0);
     if (right) right->SetupAnim(SPR_ANI_COURSESEL_HBG_END, 1, 0);
@@ -189,6 +190,7 @@ inline CourseIcon::CourseIcon(int icon) {
     ctrl.Show(-300.0f, -300.0f, 1.0f);
     ctrl.SetColor(0xFFFFFF00);
 }
+
 /* The "waiting for the other players" screen: a black backing, the bar and
  * its text, hidden. */
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
@@ -210,6 +212,7 @@ static inline void ScrollSprite(Sprite *&sprite, float x, const float &scroll) {
         sprite->x = x + scroll;
     }
 }
+
 /* With -inline deferred CW generates the functions at the end of the TU in
  * reverse source order, so they are defined here from last to first. */
 int FlowCourse_GetCup(int i) {
@@ -815,6 +818,7 @@ void clFlowCourse::Draw() {
         }
     }
 }
+
 /* Sets the row's thumbnail, map and name. */
 static inline void SetRowPictures(CourseSlot *row, RowLayout *layout) {
     row->sprite->SetAnimParam(RES_COURSE_THUMB_MR_1, layout->thumb);
@@ -845,10 +849,8 @@ int clFlowCourse::SetRowState(int index, int state) {
             if (row->state != ROW_NONE) {
                 return 0;
             }
-        } else {
-            if (row->state == ROW_NONE) {
-                return 0;
-            }
+        } else if (row->state == ROW_NONE) {
+            return 0;
         }
     }
     row->state = state;
@@ -960,6 +962,7 @@ int clFlowCourse::AdvanceRow(int index) {
 void clFlowCourse::SetCourse(int index) {
     UpdatePreview(index);
 }
+
 /* The other cabinets' cursors on the course rows. An ordinary function
  * defined last in the file: -inline deferred generates it first, so its
  * literals (640, 1, 0, 255) open the unit's float pool as in the target;

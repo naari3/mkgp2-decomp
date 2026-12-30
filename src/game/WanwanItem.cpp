@@ -1,4 +1,4 @@
-/* 0x800F7AFC..0x800F8FD8: the chomp item (ITEM_WANWAN, it_l_05_wanwan.dat). */
+/* The chomp item (ITEM_WANWAN, it_l_05_wanwan.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"

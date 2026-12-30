@@ -22,6 +22,7 @@
 
 #include <dolphin/mtx.h>
 #include "game/Lerp.h"
+#include "game/KeepWithin.h"
 
 static void Vec3_NormalizeInline(Vec *out, Vec v) {
     float mag = PSVECMag(&v);
@@ -103,18 +104,14 @@ float Rand_RangeFloat(float min, float max) {
 int Rand_RangeIntMax(int max) {
     int value = ((max + 1) * Rand15()) / 32767;
 
-    if (max < value) {
-        value = max;
-    }
+    KeepAtMost(value, max);
     return value;
 }
 
 /* Random int in [min, max], clamped the same way. */
 int Rand_RangeInt(int min, int max) {
     int value = min + ((max - min + 1) * Rand15()) / 32767;
-    if (max < value) {
-        value = max;
-    }
+    KeepAtMost(value, max);
     return value;
 }
 
@@ -360,11 +357,11 @@ void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
  * value). Leaves dst partially reduced if src is singular. */
 void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     Mtx44 gjm;
-    int k;
 
     PSMTX44Copy(src, gjm);
     PSMTX44Identity(inv);
     for (int i = 0; i < 4; i++) {
+        int k;
         float max = 0.0f;
         int swp = i;
 

@@ -1,7 +1,7 @@
-/* clFlowRound (0x801C9288..0x801CB620): the round (race 1-4) select flow of
- * a cup. A polymorphic class with RTTI: the ctor stores the vtable between
- * the clFlowProcess base ctor and the ResCtrl member ctors, and -inline
- * deferred makes CW pool the compiler-generated vtable with the TU's .data.
+/* clFlowRound: the round (race 1-4) select flow of a cup. A polymorphic class
+ * with RTTI: the ctor stores the vtable between the clFlowProcess base ctor
+ * and the ResCtrl member ctors, and -inline deferred makes CW pool the
+ * compiler-generated vtable with the TU's .data.
  */
 #include "game/SpriteAnimIds.h"
 #include "game/clFlow.h"
@@ -29,7 +29,6 @@
 #include "game/KeepWithin.h"
 #include "game/types/ReverseMark.h"
 
-/* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
     short selected;
     short normal;
@@ -43,6 +42,7 @@ RoundPos g_roundTilePos[4] = {
     { RES_ROUND_3_SELECTED, RES_ROUND_3, 323.0f, 200.0f },
     { RES_ROUND_4_SELECTED, RES_ROUND_4, 456.0f, 260.0f }
 };
+
 struct RoundResPair {
     short thumb;
     short map;
@@ -82,6 +82,7 @@ static RoundResPair s_roundRes[8][4] = {
       { RES_ROUND_THUMB_RB_1, RES_COURSE_MAPSEL_RB_1 },
       { RES_ROUND_THUMB_RB_2, RES_COURSE_MAPSEL_RB_2 } }
 };
+
 static int s_roundB0[4] = { 0, 0, 0, 0 };
 /* A tile's variant. */
 enum {
@@ -89,6 +90,7 @@ enum {
     ROUNDLOOK_NEXT, /* the first round not yet reached */
     ROUNDLOOK_LOCKED
 };
+
 /* The first animation of each look of a tile; a look has one per variant. */
 enum {
     ROUND_ANIM_IDLE = 0,
@@ -98,6 +100,7 @@ enum {
     ROUND_ANIM_DISMISS = 12,
     ROUND_ANIM_UNSELECTED = 15
 };
+
 static int s_roundAnim[18] = {
     SPR_TAB_C_ROUNDIMG_STD, SPR_TAB_ROUNDIMG_STD, SPR_TAB_N_ROUNDIMG_STD,
     SPR_ANI_C_ROUNDIMG_SEL_END, SPR_ANI_ROUNDIMG_SEL_END, SPR_ANI_C_ROUNDIMG_SEL_END,
@@ -106,6 +109,7 @@ static int s_roundAnim[18] = {
     SPR_ANI_C_ROUNDIMG_NONSEL_END, SPR_ANI_ROUNDIMG_NONSEL_END, SPR_ANI_N_ROUNDIMG_NONSEL_END,
     SPR_TAB_C_ROUNDIMG_NONSEL_LOOP, SPR_TAB_ROUNDIMG_NONSEL_LOOP, SPR_TAB_N_ROUNDIMG_NONSEL_LOOP
 };
+
 static short s_roundTitle[10] = {
     RES_ROUND_BANNER_YI, RES_ROUND_BANNER_MR, RES_ROUND_BANNER_DN, RES_ROUND_BANNER_DK, RES_ROUND_BANNER_WC,
     RES_ROUND_BANNER_PC, RES_ROUND_BANNER_KP, RES_ROUND_BANNER_RB, 0, 0
@@ -119,10 +123,8 @@ short g_cupBannerRes[8] = {
     RES_CUP_LOGO_KP, RES_CUP_LOGO_RB
 };
 
-/* === .sdata 0x806CFDF0 (RTTI objects follow) === */
 short g_roundMirrorLabels[4] = { RES_ROUND_MIRROR_1, RES_ROUND_MIRROR_2, RES_ROUND_MIRROR_3, RES_ROUND_MIRROR_4 };
 
-/* === .rodata 0x8039B308..0x8039B3C8 (class names and the debug string follow) === */
 /* The arrows beside a round tile: left and right. */
 struct RoundArrow {
     float lx;
@@ -132,6 +134,7 @@ struct RoundArrow {
     float ry;
     float rrot;
 };
+
 /* Cup panel resource per cup, by how far the cup is cleared (locked, unlocked, completed). */
 extern const short kCupPanelResIds[8][3] = {
     { RES_ROUND_CHALLENGE_MR_LOCKED, RES_ROUND_CHALLENGE_MR_OPEN, RES_ROUND_CHALLENGE_MR_CLEARED }, /* CUP_MR */
@@ -143,6 +146,7 @@ extern const short kCupPanelResIds[8][3] = {
     { RES_ROUND_CHALLENGE_YI_LOCKED, RES_ROUND_CHALLENGE_YI_OPEN, RES_ROUND_CHALLENGE_YI_CLEARED }, /* CUP_YI */
     { RES_ROUND_CHALLENGE_DN_LOCKED, RES_ROUND_CHALLENGE_DN_OPEN, RES_ROUND_CHALLENGE_DN_CLEARED } /* CUP_DN */
 };
+
 /* Left and right arrow position and angle around each round tile. */
 extern const RoundArrow kRoundArrows[4] = {
     { 0.0f, 0.0f, 0.0f, 144.0f, 204.0f, -40.0f }, { 124.0f, 195.0f, 150.0f, 260.0f, 195.0f, 40.0f },
@@ -403,10 +407,8 @@ int clFlowRound::Update() {
             timerOn = 1;
             nextPhase = 1;
             SetRumbleOutput(0, 1);
-            if (mode == ROUNDS_URA && this->round <= 1) {
-                if (reverseMark != 0) {
-                    reverseMark->FadeIn();
-                }
+            if (mode == ROUNDS_URA && this->round <= 1 && reverseMark != 0) {
+                reverseMark->FadeIn();
             }
         }
         break;
@@ -603,10 +605,8 @@ int clFlowRound::SetTileState(int index, int state) {
         if (slot->state != TILE_NONE) {
             return 0;
         }
-    } else {
-        if (slot->state == TILE_NONE) {
-            return 0;
-        }
+    } else if (slot->state == TILE_NONE) {
+        return 0;
     }
     slot->state = state;
     slot->step = 0;

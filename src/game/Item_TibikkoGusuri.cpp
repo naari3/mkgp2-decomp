@@ -1,5 +1,4 @@
-/* 0x8011C008..0x8011CC34: the shrinking medicine (ITEM_TIBIKKO_GUSURI,
- * it_v_05_chibi.dat). */
+/* The shrinking medicine (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemLaunchInline.h"
 #include "game/SoundIds.h"

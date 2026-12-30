@@ -1,5 +1,5 @@
-/* 0x801287F8..0x8012A5AC: clCGameDK, the challenge game of the DK STAGE
- * (CUP_DK_CHALLENGE): the Noko Noko challenge and time trial scene. */
+/* clCGameDK, the challenge game of the DK STAGE (CUP_DK_CHALLENGE): the Noko
+ * Noko challenge and time trial scene. */
 
 #include "game/Clamp.h"
 #include "game/GameIds.h"
@@ -92,8 +92,6 @@ struct clCGameDKCoin;
 
 #pragma section R ".extabindex_user"
 
-/* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode
- * ctor). */
 struct IconPos { float x, y; };
 
 /* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no
@@ -102,6 +100,7 @@ static const int sUnusedIds[10] = {
     RES_COIN_DIGIT_0, RES_COIN_DIGIT_0 + 1, RES_COIN_DIGIT_0 + 2, RES_COIN_DIGIT_0 + 3, RES_COIN_DIGIT_0 + 4,
     RES_COIN_DIGIT_0 + 5, RES_COIN_DIGIT_0 + 6, RES_COIN_DIGIT_0 + 7, RES_COIN_DIGIT_0 + 8, RES_COIN_DIGIT_0 + 9
 };
+
 /* The counter of shells kicked: the plate, a shell, "x", the count, "/" and
  * the number to reach. */
 enum CounterIcon {
@@ -115,6 +114,7 @@ enum CounterIcon {
     ICON_GOAL_ONES,
     ICON_COUNT
 };
+
 static const IconPos s_iconPos[ICON_COUNT] = {
     { 520.0f, 421.25f }, { 450.0f, 419.25f }, { 485.0f, 421.25f }, { 515.0f, 419.25f },
     { 545.0f, 419.25f }, { 565.0f, 426.25f }, { 580.0f, 433.25f }, { 598.0f, 433.25f },
@@ -265,30 +265,30 @@ clCGameDK::~clCGameDK() {
 
 /* Out of time: the player lost. */
 inline void clCGameDK::CountTimeDown() {
-        if (g_raceTimeRemaining >= 0.0f) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                NokoNoko_StopAllAlive();
-                GetRender()->usesLeft = 0;
-                g_raceEnded = 1;
-            }
+    if (g_raceTimeRemaining >= 0.0f) {
+        g_raceTimeRemaining -= 1.0f / 60.0f;
+        if (g_raceTimeRemaining < 0.0f) {
+            g_raceTimeRemaining = 0.0f;
+            NokoNoko_StopAllAlive();
+            GetRender()->usesLeft = 0;
+            g_raceEnded = 1;
         }
+    }
 }
 
 /* The result with the number of NokoNoko beaten. */
 inline void clCGameDK::ShowResult() {
-                if (won) {
-                    hud->ShowChallengeResult(1, CalcResultText(1, 0),
-                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
-                    icons->exiting = 1;
-                    car->GetDriver()->ResetOnGoal();
-                } else {
-                    hud->ShowChallengeResult(0, CalcResultText(0, 0),
-                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
-                    icons->exiting = 1;
-                    car->GetDriver()->ResetOnTimeout();
-                }
+    if (won) {
+        hud->ShowChallengeResult(1, CalcResultText(1, 0),
+                                 Clamp<int>(NokoNoko_CountDefeated(), 0, count));
+        icons->exiting = 1;
+        car->GetDriver()->ResetOnGoal();
+    } else {
+        hud->ShowChallengeResult(0, CalcResultText(0, 0),
+                                 Clamp<int>(NokoNoko_CountDefeated(), 0, count));
+        icons->exiting = 1;
+        car->GetDriver()->ResetOnTimeout();
+    }
 }
 
 /* A coin for every few of the shells hit. */

@@ -28,10 +28,9 @@ const unsigned int kYokomeDigitUnits[7] = {
  * (0) to the thousandths (6). An hour or more shows 59:59.999. */
 unsigned int RecTime_GetDigit(int pos, float time) {
     unsigned int r = 0;
-    unsigned int v;
 
     if ((pos | (6 - pos)) >= 0) {
-        v = 1000.0f * time;
+        unsigned int v = 1000.0f * time;
         if (v >= kYokomeDigitLimits[0]) {
             if (pos & ~2) {
                 r = 9;

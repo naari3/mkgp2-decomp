@@ -125,8 +125,6 @@ void Item_ShellPilePiece_Tick(ItemObject *self);
  * center. Not used in game mode 2. */
 void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     float root[4][4];
-    float m[4][4];
-    float scale[4][4];
     Vec center;
     ShellPileConfig *cfg;
 
@@ -178,6 +176,8 @@ void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     for (int i = 0; i < cfg->count; i++) {
         ItemObject *e = ItemObject_AllocFromPool(Item_ShellPilePiece_Tick);
         if (e != 0) {
+            float m[4][4];
+            float scale[4][4];
             e->common.kind = item->kind;
             e->variant = (unsigned char)i;
             Matrix4_Identity(m);

@@ -1,7 +1,7 @@
 /* Item models, their animation frame ranges, and effect models. */
 #include "game/ItemModelTables.h"
 
-/* Model and joint names (.rodata 0x8032A9F8..0x8032CB38). */
+/* Model and joint names. */
 
 SpriteAnimEntry g_itemAnimRanges[11] = {
     { 1, 0.0f, 0.0f },

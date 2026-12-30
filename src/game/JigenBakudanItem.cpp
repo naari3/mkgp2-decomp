@@ -1,6 +1,6 @@
-/* 0x800E69E8..0x800E8818: the two time bombs and the two viruses (steering
- * and dizziness): ITEM_JIGEN_BAKUDAN_SMALL .. ITEM_MEMAI_KIN
- * (it_d_00_time_bomb_*.dat, it_d_02_handle_virus_*.dat, ...). */
+/* The two time bombs and the two viruses (steering and dizziness):
+ * ITEM_JIGEN_BAKUDAN_SMALL .. ITEM_MEMAI_KIN (it_d_00_time_bomb_*.dat,
+ * it_d_02_handle_virus_*.dat, ...). */
 #include "game/ItemLaunchInline.h"
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
@@ -76,7 +76,6 @@ static void EaseToKindScale(ItemObject *self)
     }
 }
 
-/* This unit's .rodata, 0x8032EAB0..0x8032EEAC. */
 void Item_Tick_JigenBakudan(ItemObject *self)
 {
     unsigned int ones, tens;
@@ -201,9 +200,11 @@ void Item_Tick_JigenBakudan(ItemObject *self)
             }
         }
         if (work->effect) {
-            if (self->kind == ITEM_JIGEN_BAKUDAN_SMALL) JointByName_GetWorldPosition(&effectPosition, &self->sprite, "bom_small2_effect_joint");
+            if (self->kind == ITEM_JIGEN_BAKUDAN_SMALL)
+                JointByName_GetWorldPosition(&effectPosition, &self->sprite, "bom_small2_effect_joint");
             else JointByName_GetWorldPosition(&effectPosition, &self->sprite, "item_null2_joint");
-            if (self->sprite.animated) work->effect->TipSparkPair_FollowItem(effectPosition, self->scale, self->sprite.alpha);
+            if (self->sprite.animated)
+                work->effect->TipSparkPair_FollowItem(effectPosition, self->scale, self->sprite.alpha);
             else work->effect->TipSparkPair_FollowItem(effectPosition, self->scale, 0.0f);
         }
         break;
@@ -224,7 +225,9 @@ void Item_Tick_JigenBakudan(ItemObject *self)
             Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, &g_drawEffectCamera.eye);
             Vec3_SetLength(&cameraOffset, &cameraOffset, 2.0f, self->scale);
             Vec3_Add_DestFirst(&cameraEffectPosition, &cameraEffectPosition, &cameraOffset);
-            if (self->sprite.animated) work->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * self->scale, self->sprite.alpha);
+            if (self->sprite.animated)
+                work->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * self->scale,
+                                                   self->sprite.alpha);
             else work->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * self->scale, 0.0f);
         }
         break;
@@ -282,14 +285,25 @@ static inline void FaceWithKart(ItemObject *self, ItemWorkCommon *work, Vec &tar
     if (0.9f < (progress = work->t)) {
         float targetValue;
         switch (self->kind) {
-        case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx_GetYawOfPosZ(work->target->GetKartRootMtx()); break;
-        case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx_GetYawOfPosZ(work->target->GetKartRootMtx()); break;
-        case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(work->target->GetKartRootMtx())); break;
-        case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(work->target->GetKartRootMtx())); break;
+        case ITEM_JIGEN_BAKUDAN_SMALL:
+            targetValue = Mtx_GetYawOfPosZ(work->target->GetKartRootMtx());
+            break;
+        case ITEM_JIGEN_BAKUDAN_BIG:
+            targetValue = Mtx_GetYawOfPosZ(work->target->GetKartRootMtx());
+            break;
+        case ITEM_HANDLE_KIN:
+            targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) +
+                                     Mtx_GetYawOfPosZ(work->target->GetKartRootMtx()));
+            break;
+        case ITEM_MEMAI_KIN:
+            targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) +
+                                     Mtx_GetYawOfPosZ(work->target->GetKartRootMtx()));
+            break;
         }
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, targetValue, DEG_TO_RAD(5.0f));
     } else {
-        progress = (1.0f - progress) * self->rotation.y + progress * Vec3_HorizontalYawTo(&self->position, &targetPosition);
+        progress = (1.0f - progress) * self->rotation.y +
+            progress * Vec3_HorizontalYawTo(&self->position, &targetPosition);
         self->rotation.y = Angle_Wrap(progress);
     }
 }
@@ -381,7 +395,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
         case ITEMCOLL_DEFLECTED: {
             self->SayDeflected(work->driver);
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                            self->position, self->velocity);
             self->FlyFreeFor(&work->timers[2], 5);
             break;
         }
@@ -481,13 +496,14 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
                 if (self->kind == ITEM_MEMAI_KIN) bus->OrMask(ITEMFX_MEMAI_KIN);
                 if (self->kind == ITEM_HANDLE_KIN) bus->OrMask(ITEMFX_HANDLE_KIN);
                 bus->OrMask(ITEMFX_KIN_STUCK);
-                bus->heldItemType = self->kind;
+                bus->stuckItemKind = self->kind;
                 KartDriver *effectTarget = work->target;
                 SayWarning(self, work, effectTarget);
                 if (work->timers[0] == 0) {
                     if (self->kind == ITEM_JIGEN_BAKUDAN_SMALL || self->kind == ITEM_JIGEN_BAKUDAN_BIG) {
                         int state = work->target->GetItemCollision();
-                        if (state == ITEMCOLL_HIT || state == ITEMCOLL_BLOCKED) self->DispatchHit(0, &self->position, work->target);
+                        if (state == ITEMCOLL_HIT || state == ITEMCOLL_BLOCKED)
+                            self->DispatchHit(0, &self->position, work->target);
                     }
                     ClearStuck(self, work->target->itemBus);
                     Recover(self, ITEM_REACT_HIT_KART);
@@ -505,7 +521,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
                     GetPlaceOnHead(work, radii, &newPosition);
                     Vec3_Subtract_DestFirst(&work->anchor, &self->position, &newPosition);
                     work->target->GetRootPosition(&newPosition);
-                    float difference = Angle_Wrap(Vec3_HorizontalYawTo(&self->position, &newPosition) - self->rotation.y);
+                    float difference = Angle_Wrap(Vec3_HorizontalYawTo(&self->position,
+                        &newPosition) - self->rotation.y);
                     if (0.0f < difference) {
                         self->StartSpriteAnim(JIGENANIM_PASS_LEFT);
                     } else {
@@ -517,7 +534,8 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
                     self->StartSpriteAnim(JIGENANIM_DRIVER_IDLE);
                 }
             }
-            if ((self->kind == ITEM_JIGEN_BAKUDAN_SMALL || self->kind == ITEM_JIGEN_BAKUDAN_BIG) && work->timers[0] < 300) {
+            if ((self->kind == ITEM_JIGEN_BAKUDAN_SMALL || self->kind == ITEM_JIGEN_BAKUDAN_BIG) &&
+                work->timers[0] < 300) {
                 Blink(self, work);
             }
             break;
@@ -560,11 +578,9 @@ void Item_JigenBakudan_OnImpact(ItemObject *self, ItemWorkCommon *work)
     default:
         break;
     }
-    if (work->timers[1] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[1] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (!work->target) {
         float groundY;

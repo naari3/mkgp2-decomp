@@ -1,5 +1,4 @@
-/* 0x80105CC4..0x80107040: the fire balls (ITEM_FIRE_BALL_M,
- * ITEM_FIRE_BALL_L). */
+/* The fire balls (ITEM_FIRE_BALL_M, ITEM_FIRE_BALL_L). */
 #include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DrawEffectCallbacks.h"
@@ -389,11 +388,9 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->position.y -= self->velocity.y;
     if (self->AdvanceFallingDrop(0.6f, &landed, &groundY)) {

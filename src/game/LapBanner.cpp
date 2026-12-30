@@ -91,9 +91,6 @@ FinalLapBanner::~FinalLapBanner() {
  * kart. */
 int FinalLapBanner::UpdateAndDriveAnim() {
     float (*mtx)[4];
-    Vec at;
-    Vec eye;
-    Vec dir;
 
     if (obj == 0) {
         return 0;
@@ -115,6 +112,9 @@ int FinalLapBanner::UpdateAndDriveAnim() {
 
     clCamera *cobj = GetCourseScene3D();
     if (cobj != 0) {
+        Vec at;
+        Vec eye;
+        Vec dir;
         cobj->GetEyePosition(&eye);
         cobj->GetInterest(&at);
         PSVECSubtract(&at, &eye, &dir);

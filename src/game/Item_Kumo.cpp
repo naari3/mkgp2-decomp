@@ -1,5 +1,4 @@
-/* 0x8010BF20..0x8010DA90: the cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO,
- * ITEM_AMA_GUMO). */
+/* The cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO, ITEM_AMA_GUMO). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -50,6 +49,7 @@ enum KumoAnim {
     KUMOANIM_FLY = 2,
     KUMOANIM_OVER_KART = 3
 };
+
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];
@@ -65,7 +65,6 @@ struct VecCurve5 {
     void GetKey(int i, Vec *out);
 };
 
-/* .rodata 0x80331698..0x80331BD8, after the shared speed table. */
 
 /* Defined below. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *work);
@@ -290,11 +289,9 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {

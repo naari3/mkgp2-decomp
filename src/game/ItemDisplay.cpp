@@ -1,7 +1,6 @@
 /*
- * 0x8020AA98..0x8020AF08: the ItemDisplay singleton, the roulette sprite of
- * the item window (stop, hide, start, draw, per-frame update, destroy,
- * get-or-create).
+ * The ItemDisplay singleton, the roulette sprite of the item window (stop,
+ * hide, start, draw, per-frame update, destroy, get-or-create).
  */
 
 #include "game/SpriteAnimIds.h"

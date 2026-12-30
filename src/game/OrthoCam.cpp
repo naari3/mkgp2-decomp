@@ -35,10 +35,10 @@ CamView *g_orthoCamView;
  * perspective (fovy and aspect) at the near plane; inactive. */
 inline CamView::CamView() {
     float halfTan; /* first the fovy in degrees, then tan(fovy / 2) */
-    float aspect;
     active = 0;
     cobj = HSD_CObjLoadDesc(&g_orthoCamDesc);
     if (cobj) {
+        float aspect;
         HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
         float nearZ = HSD_CObjGetNear(cobj);
         halfTan = tanf(0.5f * (MTXDegToRad(halfTan)));

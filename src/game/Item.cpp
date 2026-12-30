@@ -1,8 +1,8 @@
-/* 0x800D8840..0x800DD5FC: the item code every item kind shares: homing,
- * collision with karts and the hit dispatch (ItemObject::CheckCollision,
- * ItemObject::DispatchHit), the held item's size and attach transform per
- * character, ground probes, launch and flight steps, wall bounces, hits
- * spread to the karts around, and the hit registry (ItemHitRegistry_*). */
+/* The item code every item kind shares: homing, collision with karts and the
+ * hit dispatch (ItemObject::CheckCollision, ItemObject::DispatchHit), the held
+ * item's size and attach transform per character, ground probes, launch and
+ * flight steps, wall bounces, hits spread to the karts around, and the hit
+ * registry (ItemHitRegistry_*). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -21,8 +21,8 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/types/KartDriver.h"
 #include "game/types/ItemKindDef.h"
-/* The shared speed curve table opens the unit's .rodata (0x8032D9C8); the
- * file is built with read-only strings (-rostr). */
+/* The shared speed curve table opens the unit's .rodata; the file is built
+ * with read-only strings (-rostr). */
 #include "game/speed_curves.h"
 #include "game/types/Vec.h"
 #include "game/RaceContext.h"
@@ -263,23 +263,19 @@ int ItemObject::CheckCollision()
             }
             break;
         case ITEMCOLL_HIT:
-            if (common.active == 0 || common.hitCooldown != 0) {
-                if (common.driver != 0) {
-                    int ownerSlot = common.driver->GetSlot();
-                    if (ownerSlot != kart->slot) {
-                        common.driver->Cheer(kart->raceSlot);
-                    }
-                    common.driver->hitReaction->PlayHitSE(kart, kind);
-                    LogHit(ownerSlot);
+            if ((common.active == 0 || common.hitCooldown != 0) && common.driver != 0) {
+                int ownerSlot = common.driver->GetSlot();
+                if (ownerSlot != kart->slot) {
+                    common.driver->Cheer(kart->raceSlot);
                 }
+                common.driver->hitReaction->PlayHitSE(kart, kind);
+                LogHit(ownerSlot);
             }
             break;
         }
     }
-    if (kart->goalReached != 0) {
-        if (kart->IsRacer()) {
-            return ITEMCOLL_BLOCKED;
-        }
+    if (kart->goalReached != 0 && kart->IsRacer()) {
+        return ITEMCOLL_BLOCKED;
     }
     return result;
 }
@@ -385,8 +381,8 @@ inline void ItemObject::MoveToKartFront(KartDriver *target, Vec &out) {
         target->GetRootPosition(&kartCenter);
         kartCenter.y += 5.0f;
         Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
-    float     dist = Vec3_HorizontalMagnitude(&fromKart);
-    float     scale = 10.0f * target->GetBoostFxSizeFactor();
+        float dist = Vec3_HorizontalMagnitude(&fromKart);
+        float scale = 10.0f * target->GetBoostFxSizeFactor();
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
         KartDriver_GetJoint13_WorldPos(&kartCenter, target);
@@ -1183,7 +1179,8 @@ void ItemObject::HoldInHand(Vec offset, Vec rotation, int mode, float baseScale)
     Matrix4_PreMultiplyRotZ(rotation.z, local, local);
     Matrix4_PreMultiplyRotY(rotation.y, local, local);
     float height = common.driver->GetVfxBindHeightOffset();
-    Matrix4_PreMultiplyTranslation(offset.x * this->scale, offset.y * this->scale + height, offset.z * this->scale, local, local);
+    Matrix4_PreMultiplyTranslation(offset.x * this->scale, offset.y * this->scale + height,
+                                   offset.z * this->scale, local, local);
     Matrix4_Multiply(work, local, work);
     PlaceScaled(work, local);
 }
@@ -1392,7 +1389,8 @@ int ItemObject::CheckWallCollision(Vec *outNormal, Vec *outHitPosition)
  * the horizontal part by horizontalScale, sets the vertical one to
  * verticalVelocity, and turns it back by what its heading is more than 60
  * degrees off the normal's reverse yaw. */
-void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *self, Vec normal, unsigned int sound, signed char effect)
+void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *self, Vec normal,
+                        unsigned int sound, signed char effect)
 {
     if (self == 0) {
         return;
@@ -1539,11 +1537,9 @@ int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float 
 #endif
     }
     int lost = hitBy->AdvanceTrackedHomingState(off, 1.0f);
-    if (lost || keep == 0) {
-        if (FadeStep(0.05f)) {
-            sprite.alpha = 0.0f;
-            return 1;
-        }
+    if ((lost || keep == 0) && FadeStep(0.05f)) {
+        sprite.alpha = 0.0f;
+        return 1;
     }
     Vec3_Add_DestFirst(&position, &hitBy->position, off);
     Angle_Turn(rotation.x, spinX);
@@ -1580,6 +1576,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
     Angle_Turn(self->rotation.y, spinY);
     return 0;
 }
+
 /* The item hit its target kart and rebounds: steps it back two frames, stops
  * it (its velocity goes to oldVelocity) and puts it 13 units from the kart, where
  * it slides for 6 frames (not on a CPU kart, nor in first person view). */
@@ -1671,10 +1668,10 @@ static inline void UncountHit(int &count, int group) {
     }
 }
 
-/* Marks entries whose item is gone (and drops them), and marks the oldest
- * ones while more than 3 are counted, so that their items go (RemoveEntry
- * then answers 1). Three tacks or Rally-X shots, or five firecrackers,
- * count as one. */
+/* Marks entries whose item is gone (and drops them), and marks the oldest ones
+ * while more than 3 are counted, so that their items go (RemoveHitEntry then
+ * answers 1). Three tacks or Rally-X shots, or five firecrackers, count as
+ * one. */
 void ItemHitRegistry_PruneStale(void) {
     for (int i = 0; i < ITEM_HIT_SLOTS; i++) {
         ItemObject *other = g_itemHitRegistry[i].item;
@@ -1683,10 +1680,8 @@ void ItemHitRegistry_PruneStale(void) {
             continue;
         }
         unsigned char stale = 1;
-        if (other->inUse != 0) {
-            if (other->kind == g_itemHitRegistry[i].kind) {
-                stale = 0;
-            }
+        if (other->inUse != 0 && other->kind == g_itemHitRegistry[i].kind) {
+            stale = 0;
         }
         if (g_itemHitTotal > 3 || stale == 1) {
             g_itemHitRegistry[i].flag = 1;
@@ -1706,8 +1701,8 @@ void ItemHitRegistry_PruneStale(void) {
     }
 }
 
-/* The item kinds that are counted on the course (the registry below looks
- * a kind up here), 0x8032DE00. What params mean is not known. */
+/* The item kinds that are counted on the course (the registry below looks a
+ * kind up here). What params mean is not known. */
 const ItemKindDef g_itemHitKinds[24] = {
     { ITEM_HARISENBON, 1, 1, 2, 3, 1 },
     { ITEM_BANANA, 1, 1, 2, 3, -1 },

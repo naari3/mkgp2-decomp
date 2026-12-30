@@ -27,6 +27,7 @@
 #include "game/types/mem_fns.h"
 #include "game/speed_curves.h"
 #include "game/PlayStats.h"
+#include "game/KeepWithin.h"
 
 /* The speed table of the shared header opens this file's .rodata
  * (0x80310DE0..0x803114C0), as in every unit that includes it. */
@@ -177,13 +178,13 @@ static int in_window(OSCalendarTime *time) {
  * at the first call and on g_scheduleGateReload), turns it off within the
  * scheduled time window and on again outside it. */
 void ServiceMode_UpdateScheduleGate(void) {
-    OSCalendarTime time;
 
     if (PcbSync_AlwaysZero_Stub() || g_scheduleGateReload != 0) {
         g_scheduleGateValue = CardRwOff_Get();
         g_scheduleGateReload = 0;
     }
     if (CardRwAvailable_Get() && g_scheduleGateValue != 1) {
+        OSCalendarTime time;
         OSTicksToCalendarTime(OSGetTime(), &time);
         CardRwOff_Set(in_window(&time));
     }
@@ -193,7 +194,7 @@ unsigned int OperationClock_GetLifetimeSeconds(void) {
     unsigned int seconds = g_backupData.stats.totalPlaySeconds;
     g_operationClock.RefreshCurrent();
     seconds += g_operationClock.currentSeconds;
-    if (seconds > 99999999U) seconds = 99999999U;
+    KeepAtMost(seconds, 99999999U);
     return seconds;
 }
 
@@ -222,7 +223,6 @@ void Backup_ClearAll(void)
  * Returns 0 when the backup is unavailable or busy. */
 int Backup_ClearHiScores(void)
 {
-    int course;
 
     if (g_backupAvailable == 0) {
         return 0;
@@ -231,7 +231,7 @@ int Backup_ClearHiScores(void)
         return 0;
     }
     for (int i = 0; i < 2; i++) {
-        for (course = 0; course < 9; course++) {
+        for (int course = 0; course < 9; course++) {
             for (int j = 0; j < 2; j++) {
                 for (int k = 0; k < 2; k++) {
                     HiScoreName *names = g_backupData.names[i][course][j][k];
@@ -284,8 +284,6 @@ int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned ch
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
     int i;
-    HiScoreName *names;
-    float *times;
 
     g_taLastInsertedRank = -1;
     if (g_ccClass == CCCLASS_50) return -1;
@@ -294,8 +292,8 @@ int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned ch
     if (longRound < 0 || longRound >= 2) return -1;
     if (reverse < 0 || reverse >= 2) return -1;
 
-    names = g_backupData.names[cls][cup][longRound][reverse];
-    times = g_backupData.times[cls][cup][longRound][reverse];
+    HiScoreName *names = g_backupData.names[cls][cup][longRound][reverse];
+    float *times = g_backupData.times[cls][cup][longRound][reverse];
     for (i = 0; i < 50; i++) {
         if (time < times[i]) {
             g_taLastInsertedRank = i;

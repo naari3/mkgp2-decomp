@@ -267,12 +267,11 @@ HSD_JObj *clNormal3D::GetRootJObj()
  * with no model, and 0 when the search lands on the root. */
 HSD_JObj *clNormal3D::ResolveJointByName(const char *name)
 {
-    void *archive;
 
     if (root == 0) {
         return 0;
     }
-    archive = this->archive->GetCurrent();
+    void *archive = this->archive->GetCurrent();
     HSD_JObj *jobj = root;
     AnimRows *model = jobj == 0 ? 0 : sceneData;
     if (jobj == 0) {
@@ -602,7 +601,6 @@ void clNormal3D::BlendOrCopy(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, floa
 {
     HSD_JObj *srcChild;
     HSD_JObj *dstChild;
-    HSD_JObj *blendChild;
 
     if (src == 0 || dst == 0) {
         return;
@@ -616,6 +614,7 @@ void clNormal3D::BlendOrCopy(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, floa
         return;
     }
     if (blend != 0) {
+        HSD_JObj *blendChild;
         for (srcChild = src->child, dstChild = dst->child, blendChild = blend->child; srcChild != 0;
              srcChild = srcChild->next, dstChild = dstChild->next, blendChild = blendChild->next) {
             BlendOrCopy(srcChild, dstChild, blendChild, weight);
@@ -628,12 +627,11 @@ void clNormal3D::BlendOrCopy(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, floa
 }
 
 float clNormal3D::GetAnimFrame() {
-    float frame;
 
     if (root == 0) {
         return 0.0f;
     }
-    frame = this->frame;
+    float frame = this->frame;
     if (frame < 0.0f) {
         return 0.0f;
     }

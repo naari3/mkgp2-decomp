@@ -21,7 +21,6 @@ void VfxSlot_RegisterDraw(void *arg);
  * noBillboard 0 (what every caller passes) the model turns to face the camera
  * (JOBJ_RBILLBOARD), as the sprite-like effects do. */
 void VfxSlot::BindResourceEx(unsigned char resource, int noBillboard) {
-    cLNormal3DWrap_Slot *slot;
 
     flags = 0;
     if (noBillboard == 0) {
@@ -31,7 +30,7 @@ void VfxSlot::BindResourceEx(unsigned char resource, int noBillboard) {
     }
     this->resource = resource;
     this->slot = g_normal3DWrapMgr->AcquireSlot(resource, 1);
-    slot = this->slot;
+    cLNormal3DWrap_Slot *slot = this->slot;
     if (noBillboard == 0) {
         slot->SetRenderFlags(JOBJ_RBILLBOARD);
     }

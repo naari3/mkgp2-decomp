@@ -6,6 +6,7 @@
  * ones (VoiceQueue_Push, Voice_LookupCharacterLine, VoiceQueue_PushSimple,
  * RaceVoice_FindEntryByPlayer, ...) are expanded. In a function whose expanded
  * size passes the total limit it leaves them as calls. */
+#include "game/KeepWithin.h"
 #include "game/VoiceIds.h"
 #include "game/FlatAxes.h"
 #include "game/types/math_fns.h"
@@ -1832,9 +1833,7 @@ int RaceVoice_Update(void) {
         if (entry->id != -1) {
             entry->lapsLeft = scalar - entry->kart->lap;
             entry->rank = entry->kart->rank;
-            if (entry->lapsLeft < -1) {
-                entry->lapsLeft = -1;
-            }
+            KeepAtLeast(entry->lapsLeft, -1);
             if (entry->rank < minRank && entry->participant) {
                 minRank = entry->rank;
                 minIndex = i;
@@ -2579,9 +2578,7 @@ void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {
     int midRaceCheckpoint[8] = { -1, -1, 0, 1, 2, -1, 3, 4 };
     if (g_voiceSystemInitDone) {
         g_voiceTotalLaps = totalLaps;
-        if (totalLaps > 7) {
-            totalLaps = 7;
-        }
+        KeepAtMost(totalLaps, 7);
         g_goalTriggerCheckpoint = g_voiceTotalLaps - 1;
         g_voiceFinalLapCheckpoint = finalLapCheckpoint[totalLaps];
         g_voiceMidRaceCheckpoint = midRaceCheckpoint[totalLaps];

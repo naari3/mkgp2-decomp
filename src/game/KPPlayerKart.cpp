@@ -1,9 +1,8 @@
-/* KPPlayerKart, 0x8012A61C..0x8012BF5C: the player's kart of the Koopa coin
- * challenge (clCGameKP): its models, the animation requests (jump, cheer,
- * catch, throw, drop; each picks the next animation and fails while another
- * one is still pending), the per-frame update (steering lean, the animation
- * blends, the bobbing joints and the attachment bound to a driver joint) and
- * Draw. */
+/* KPPlayerKart: the player's kart of the Koopa coin challenge (clCGameKP): its
+ * models, the animation requests (jump, cheer, catch, throw, drop; each picks
+ * the next animation and fails while another one is still pending), the
+ * per-frame update (steering lean, the animation blends, the bobbing joints
+ * and the attachment bound to a driver joint) and Draw. */
 #include "game/FloatStep.h"
 #include "game/types/HSD_JObj.h"
 #include "game/clGame.h"
@@ -82,7 +81,8 @@ inline void KPPlayerKart::SetAnim(int anim) {
 }
 
 /* Start an animation at its first frame, blended in and out by the steps. */
-inline void KPPlayerKart::StartAnim(int anim, const float &speed, const float &inStep, const float &outStep, const float &end) {
+inline void KPPlayerKart::StartAnim(int anim, const float &speed, const float &inStep,
+                                    const float &outStep, const float &end) {
     SetAnim(anim);
     this->speed = speed;
     inBlendStep = inStep;
@@ -98,7 +98,8 @@ inline void KPPlayerKart::PlayJumpAnim(int anim) {
 }
 
 int KPPlayerKart::AnimFireballHit() {
-    StartAnim(KARTANIM_DAMAGE, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageFrameEnd);
+    StartAnim(KARTANIM_DAMAGE, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn,
+              g_kartAnimDamageBlendOut, g_kartAnimDamageFrameEnd);
     return 1;
 }
 
@@ -138,7 +139,8 @@ unsigned char KPPlayerKart::AnimHoldShell() {
     if (animNext != 0) {
         return 0;
     }
-    StartAnim(KARTANIM_ITEM_HANDLE, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
+    StartAnim(KARTANIM_ITEM_HANDLE, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn,
+              g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
     animBase = HOLDPOSE_PA;
     handPose = HANDPOSE_PA;
     return 1;
@@ -150,7 +152,8 @@ unsigned char KPPlayerKart::AnimThrowShell() {
     if (animBase == 0) {
         return 0;
     }
-    StartAnim(KARTANIM_ITEM_ATTACK, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
+    StartAnim(KARTANIM_ITEM_ATTACK, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn,
+              g_kartAnimUseItemBlendOut, g_kartAnimUseItemFrameEnd);
     animBase = 0;
     return 1;
 }

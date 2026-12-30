@@ -1,10 +1,9 @@
 /*
- * 0x80210A50..0x802143E4: clCGameDN, the jump-distance minigame mode
- * (types/clCGameDN.h): drive off the ramp, and the distance flown past the
- * goal line is scored and paid out in coins. The constructor (0x80213210)
- * builds the player kart, camera, HUD, goal lines and landing-grid
- * objects; then Update, Draw, the per-frame physics, the gameplay states
- * and the landing prediction.
+ * clCGameDN, the jump-distance minigame mode (types/clCGameDN.h): drive off
+ * the ramp, and the distance flown past the goal line is scored and paid out
+ * in coins. The constructor builds the player kart, camera, HUD, goal lines
+ * and landing-grid objects; then Update, Draw, the per-frame physics, the
+ * gameplay states and the landing prediction.
  */
 #include "game/DegToRad.h"
 #include "game/ChallengeGoalLine.h"
@@ -89,15 +88,16 @@
 #include "game/InputMgr.h"
 #include "game/MtxTranslationInline.h"
 #include "game/KeepWithin.h"
-/* .rodata 0x803C3858..0x803C3DD8 (owned by this TU so the pool base matches) */
 static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
     { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
 };
+
 static const GoalLinePair sGoalLine1 = {
     { { 800.0f, 0.0f, -6500.0f }, { 400.0f, 0.0f, -6500.0f } },
     { { 400.0f, 0.0f, -1500.0f }, { 800.0f, 0.0f, -1500.0f } },
 };
+
 static const GoalLinePair sGoalLine2 = {
     { { 800.0f, 0.0f, -6850.0f }, { 400.0f, 0.0f, -6850.0f } },
     { { 400.0f, 0.0f, -1150.0f }, { 800.0f, 0.0f, -1150.0f } },
@@ -108,6 +108,7 @@ extern const Vec2 g_jumpDistanceHudPos[7] = {
     {330.0f, 63.25f}, {318.0f, 79.25f}, {358.0f, 79.25f}, {399.0f, 79.25f},
     {355.0f, 38.25f}, {380.0f, 38.25f}, {405.0f, 38.25f},
 };
+
 static const float s_gridX[5] = { 490.0f, 523.0f, 556.0f, 589.0f, 622.0f };
 static const float s_gridY[3] = { 43.0f, 78.0f, 113.0f };
 static const Vec s_markerPos = { 0.0f, 0.0f, -5.0f };
@@ -284,7 +285,8 @@ clCGameDN::clCGameDN() {
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car =
-        new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 1, 7, 0, 0);
+        new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(),
+                        GetCcClass(), 0, 1, 7, 0, 0);
     car->SetPosition(&pos);
     ChallengeGame_MakeLocalKart(car);
     car->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
@@ -660,7 +662,7 @@ int clCGameDN::Update() {
             endDelay--;
         } else {
             if (resultFrames == 0) {
-ShowResult();
+                ShowResult();
             } else if (hud->ResultOverlayDone()) {
                 return TransitionToResult();
             }
@@ -724,8 +726,7 @@ void clCGameDN::Draw() {
     }
 }
 
-/* Per-frame physics (0x80211550), gameplay state machine (0x80210CD4) and
- * landing prediction (0x80210A50). */
+/* Per-frame physics, gameplay state machine and landing prediction. */
 
 static float WrapAngle(float a) {
     while (a >= 360.0f) {
@@ -815,7 +816,7 @@ void clCGameDN::HandlePhysics() {
             accel = 1.0f;
         }
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
-    int     buttons = 0;
+        int buttons = 0;
         if (IsRaceStarted() == 1) {
             buttons = pad->GetPressed(INPUT_ANY);
             if (Input_IsItemButtonPressed(pad->GetPressed(INPUT_ANY_BUT_CANCEL)) && car->GetDriver()->UseItem(0, 0)) {
@@ -938,13 +939,9 @@ void clCGameDN::UpdateGameplay() {
             if (IsLeaving() != 1) {
                 CheckLeap();
             }
-        } else {
-            if (pastGoal == 0) {
-                if (HasPassed(lines[0], car->GetDriver()) == 1) {
-                    if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
-                        StartFlight();
-                    }
-                }
+        } else if (pastGoal == 0 && HasPassed(lines[0], car->GetDriver()) == 1) {
+            if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
+                StartFlight();
             }
         }
         break;
@@ -956,11 +953,9 @@ void clCGameDN::UpdateGameplay() {
             launchTimer = 0.0f;
             state = STATE_DRIVE;
         }
-        if (pastGoal == 0) {
-            if (HasPassed(lines[0], car->GetDriver()) == 1) {
-                if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
-                    StartFlight();
-                }
+        if (pastGoal == 0 && HasPassed(lines[0], car->GetDriver()) == 1) {
+            if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
+                StartFlight();
             }
         }
         break;

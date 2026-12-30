@@ -1,6 +1,6 @@
 /*
- * 0x8020AF08..0x8020B4F8: item showcase (spinning item model / shell
- * effect with a sparkle animation set) shown on the item get screen.
+ * Item showcase (spinning item model / shell effect with a sparkle animation
+ * set) shown on the item get screen.
  */
 
 #include "game/DegToRad.h"

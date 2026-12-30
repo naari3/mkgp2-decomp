@@ -1,12 +1,12 @@
-/* 0x800F4C28..0x800F5B7C: the rolling mushrooms. ITEM_DOKU_KINOKO
- * (it_q_01_poison_kinoko.dat) and ITEM_GENKAKU_KINOKO
- * (it_q_05_magic_kinoko.dat) are held over the kart's item-set effect, then
- * thrown ahead (speed 10) and roll for 300 frames, the genkaku one homing
- * and slower. ITEM_KINOKO_HOU_2_HIT (it_f_00_dash_kinoko.dat, the dash
- * mushroom cannon's shot) starts already rolling, homing and slowing as it
- * nears its kart. A kart hit rides along with the kart and hits it
- * (Item_DokuKinoko_ReboundOrCarry); an item, a wall, a fall or the end of
- * its time make it fall and fade; pushed, it circles the pusher. */
+/* The rolling mushrooms. ITEM_DOKU_KINOKO (it_q_01_poison_kinoko.dat) and
+ * ITEM_GENKAKU_KINOKO (it_q_05_magic_kinoko.dat) are held over the kart's
+ * item-set effect, then thrown ahead (speed 10) and roll for 300 frames, the
+ * genkaku one homing and slower. ITEM_KINOKO_HOU_2_HIT
+ * (it_f_00_dash_kinoko.dat, the dash mushroom cannon's shot) starts already
+ * rolling, homing and slowing as it nears its kart. A kart hit rides along
+ * with the kart and hits it (Item_DokuKinoko_ReboundOrCarry); an item, a wall,
+ * a fall or the end of its time make it fall and fade; pushed, it circles the
+ * pusher. */
 
 #include "game/ItemLaunchInline.h"
 #include "game/DrawEffectCallbacks.h"
@@ -279,11 +279,9 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (self->mode != ITEM_REACT_TIMEOUT) {
         DokuKinokoItem_Fall(&self->velocity.y, -0.1f);
@@ -344,11 +342,9 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *work) {
         }
         DokuKinokoItem_Fall(&work->anchor.y, -0.1f);
         Vec3_Add_DestFirst(&work->vel, &work->vel, &work->anchor);
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+            self->Finish();
+            return;
         }
         break;
     }

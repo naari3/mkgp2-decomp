@@ -1,10 +1,9 @@
-/* The kart driver's items and set-up, .text 0x8003DCD4..0x80045E20: the item
- * handlers and effect state, then KartDriver::InitFull's parts (item use,
- * reactions, joints, the per-frame item state machine, the constructor),
- * the destructor and the display block constructor. One unit: the parts
- * share one float literal pool (tools/float_pool_bounds.py).
- * The state machine calls KartDriver::TickKlaxon out of line: it is just too
- * heavy to auto-inline (see there). */
+/* The kart driver's items and set-up: the item handlers and effect state, then
+ * KartDriver::InitFull's parts (item use, reactions, joints, the per-frame
+ * item state machine, the constructor), the destructor and the display block
+ * constructor. One unit: the parts share one float literal pool
+ * (tools/float_pool_bounds.py). The state machine calls KartDriver::TickKlaxon
+ * out of line: it is just too heavy to auto-inline (see there). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/DegToRad.h"
@@ -68,7 +67,7 @@ enum { KLAXON_SE_STOPPED = 10000 };
 
 /* The model file tables. Their strings are literals: the compiler places an
  * initializer's literals in .rodata while it parses it, which is where the
- * target has them (0x802EA37C..0x802EAC60). */
+ * target has them. */
 /* 118 item kinds (ITEM_*) in an order of their own, green shell, banana,
  * tornado, ..., then two zeros. Nothing reads it. */
 static unsigned char s_unreadItemOrder[120] = {
@@ -94,6 +93,7 @@ static unsigned char s_unreadItemOrder[120] = {
     ITEM_ENRAKU_HIT, ITEM_NEBANEBA_OIL_HIT, ITEM_PAKKUN_FLOWER_HIT, ITEM_HONOO_NO_MOTO_HIT, ITEM_KILLER_2_HIT,
     ITEM_ONARA_HIT, ITEM_KINOKO_NO_KONA_HIT, ITEM_RARRY_X_HIT, ITEM_BIKUURI_BALL_HIT, ITEM_BOMB_EXPLOSION,
 };
+
 /* Each character's shadow model, and the one of its original kart. */
 static const char *sShadowFiles[CHARA_COUNT] = {
     "mario_shadow.dat",
@@ -110,6 +110,7 @@ static const char *sShadowFiles[CHARA_COUNT] = {
     "waluigi_shadow.dat",
     "mametch_shadow.dat"
 };
+
 static const char *sSpShadowFiles[CHARA_COUNT] = {
     "mario_sp_shadow.dat",
     "luigi_sp_shadow.dat",
@@ -236,6 +237,7 @@ static const char *sRoboMarioMotionFiles[49] = {
     0,
     0
 };
+
 static CharacterData s_specialCharacterEntries[2] = {
     { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, 0.0f, 0 },
     { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, sRoboMarioMotionFiles, 0.0f, 0, 0.0f, 0 },
@@ -1022,7 +1024,8 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             animation->DriveAnimAndSkin(neutralFrame, 0.0f, parts[holdPose]);
             if (localPlayer) {
                 other->DriveAnimAndSkin(-1.0f, 0.0f, parts[0]);
-                driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), outBlend, driver->GetRootJObj());
+                driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), outBlend,
+                                         driver->GetRootJObj());
             } else {
                 BlendRoots(driver->GetRootJObj());
             }
@@ -1101,7 +1104,8 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 ScopedTimer blendTimer(METRIC_KART_MOTION);
                 if (localPlayer) {
                     other->DriveAnimAndSkin(-1.0f, 0.0f, parts[turnBank + holdPose]);
-                    driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(), 1.0f - turnTransition, driver->GetRootJObj());
+                    driver->BlendOrCopyTimed(other->GetRootJObj(), animation->GetRootJObj(),
+                                             1.0f - turnTransition, driver->GetRootJObj());
                 } else {
                     ApplyPose();
                 }
@@ -1125,7 +1129,8 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     }
     driver->DriveAnimMatrix();
     ShowHand();
-    if (currentState != KARTANIM_WIN && currentState != KARTANIM_LOSES && holdPose == HOLDPOSE_EMPTY) handPose = HANDPOSE_GOO;
+    if (currentState != KARTANIM_WIN && currentState != KARTANIM_LOSES && holdPose == HOLDPOSE_EMPTY)
+        handPose = HANDPOSE_GOO;
     swayPhase += 98.67f;
     float swayY = 0.2f * (sway * LUT_Sin12Bit(swayPhase));
     steering = swayY + engineRestY;
@@ -1310,10 +1315,8 @@ int KartDriver::Render(int mode, int context) {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
             model->RenderJObjTree(7);
         }
-        if (mode == KART_RENDER_ALL || mode == KART_RENDER_TIRES) {
-            if (tireFX != 0) {
-                tireFX->ApplyAndRender();
-            }
+        if ((mode == KART_RENDER_ALL || mode == KART_RENDER_TIRES) && tireFX != 0) {
+            tireFX->ApplyAndRender();
         }
     }
     RenderDriver(mode);
@@ -1589,7 +1592,8 @@ int KartDriver::ReactRear() {
     if (currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(KARTANIM_DAMAGE, 0, 1, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageFrameEnd);
+    SetAnimState(KARTANIM_DAMAGE, 0, 1, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn,
+                 g_kartAnimDamageBlendOut, g_kartAnimDamageFrameEnd);
     return 1;
 }
 
@@ -1722,7 +1726,8 @@ int KartDriver::Cheer(int) {
     if (holdPose != HOLDPOSE_EMPTY) {
         return 0;
     }
-    SetAnimState(KARTANIM_JOY, 0, 1, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyFrameEnd);
+    SetAnimState(KARTANIM_JOY, 0, 1, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn,
+                 g_kartAnimJoyBlendOut, g_kartAnimJoyFrameEnd);
     return 1;
 }
 
@@ -1788,7 +1793,7 @@ int KartDriver::GetCurrentItemId() {
 }
 
 /*
- * Cancel the held item and queue the default animation, 0x8003F668..0x8003F77C.
+ * Cancel the held item and queue the default animation.
  */
 void KartDriver::CancelCurrentItem() {
     if (currentISESlot != -1) {
@@ -1929,7 +1934,8 @@ unsigned char KartDriver::EquipItem(int item) {
     a2BC = -1.0f;
     chargeIconPending = 0;
     seSlots[slot]->Init(this, this->slot, contextSlot, item);
-    SetAnimState(KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
+    SetAnimState(KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn,
+                 g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellFrameEnd);
     SelectHoldPose();
     LoadCannon();
     spinFrame = -1;
@@ -2076,13 +2082,16 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     } else if (itemClass->category == ITEMCAT_DROP) {
         PlayItemAnim(KARTANIM_ITEM_B_ATTACK, itemClass);
     } else if (itemClass->category == ITEMCAT_DASH) {
-        SetAnimState(KARTANIM_TURBO_LV1, itemClass, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn, g_kartAnimTurboBlendOut, g_kartAnimTurboFrameEnd);
+        SetAnimState(KARTANIM_TURBO_LV1, itemClass, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn,
+                     g_kartAnimTurboBlendOut, g_kartAnimTurboFrameEnd);
     } else if (itemClass->category == ITEMCAT_HAMMER) {
-        SetAnimState(KARTANIM_HAMMER, itemClass, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn, g_kartAnimHammerBlendOut, g_kartAnimHammerFrameEnd);
+        SetAnimState(KARTANIM_HAMMER, itemClass, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn,
+                     g_kartAnimHammerBlendOut, g_kartAnimHammerFrameEnd);
     } else if (itemClass->category == ITEMCAT_FOOD) {
         PlayItemAnim(KARTANIM_ABSORPTION, itemClass);
     } else if (itemClass->category == ITEMCAT_CANNON) {
-        SetAnimState(KARTANIM_BAZOOKA, itemClass, 0, g_kartAnimBazookaSpeed, g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaFrameEnd);
+        SetAnimState(KARTANIM_BAZOOKA, itemClass, 0, g_kartAnimBazookaSpeed,
+                     g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaFrameEnd);
     } else {
         PlayItemAnim(KARTANIM_ITEM_ATTACK, itemClass);
     }
@@ -2196,7 +2205,7 @@ int KartDriver::RecordFinishRank(unsigned char finished) {
 }
 
 /*
- * Kart rank-slot registration, 0x8003F418..0x8003F518.
+ * Kart rank-slot registration.
  */
 int KartDriver::RecordRank() {
     if (rankFixed == 1) {
@@ -2237,7 +2246,7 @@ void KartDriver::SetRankIcon(int value) {
 }
 
 /*
- * Small field accessors, 0x8003F364..0x8003F418.
+ * Small field accessors.
  */
 void KartDriver::ToggleLapSegment(int segment) {
     if (segment == -1) {

@@ -1,5 +1,4 @@
-/* 0x80111124..0x80111D8C: the princess bird (ITEM_PRINCESS_BIRD,
- * it_m_01_princess_bird.dat). */
+/* The princess bird (ITEM_PRINCESS_BIRD, it_m_01_princess_bird.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -263,11 +262,9 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *work) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+            self->Finish();
+            return;
         }
         self->velocity.y += 0.1f;
         break;

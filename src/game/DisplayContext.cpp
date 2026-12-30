@@ -71,9 +71,9 @@ DisplayContext::~DisplayContext() {
  * less than it has room for (count < DISPLAY_TEXT_ENTRIES - 1). */
 void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {
     char buf[sizeof(ctx->current.text)];
-    va_list args;
 
     if (ctx->count < DISPLAY_TEXT_ENTRIES - 1) {
+        va_list args;
         int enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(buf, fmt, args);
@@ -93,12 +93,11 @@ void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const c
  * first and setting them back after. */
 void DisplayContext::Flush()
 {
-    Mtx texture;
-    Mtx position;
-    Mtx44 projection;
-    OSFontHeader *font;
-
     if (count > 0) {
+        OSFontHeader *font;
+        Mtx texture;
+        Mtx position;
+        Mtx44 projection;
         /* DisplayContext.h keeps cull and scissor as int / unsigned int: the
          * GX enum header there would bring the SDK's libc into every unit
          * that includes it, and some of them build with MSL's. */
@@ -154,7 +153,6 @@ void DisplayContext::Flush()
  * drawn as a glyph (original_bugs.md). */
 void DisplayContext::DrawEntry(TextEntry *entry)
 {
-    GXTexObj texture;
     void *image;
     int s, t, width;
     char *text;
@@ -169,6 +167,7 @@ void DisplayContext::DrawEntry(TextEntry *entry)
     dy = 0;
     void *loaded = 0;
     while (*text) {
+        GXTexObj texture;
         switch (*text) {
         case '\n':
             dx = 0;

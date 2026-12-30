@@ -1,8 +1,8 @@
 #include "game/GameIds.h"
 #include "game/ItemSelectAllowed.h"
 
-/* .rodata 0x803DC378..0x803DC530: per cup/round item slots, the default
- * slots and the two debug strings, pooled off one base. */
+/* Per cup/round item slots, the default slots and the two debug strings,
+ * pooled off one base. */
 const int g_roundItemTable[8][4][3] = {
     { /* CUP_MR */
         { ITEM_KAKUKAKU_TIYA, ITEM_TERESA, ITEM_TARAI },

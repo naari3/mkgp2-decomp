@@ -1,7 +1,7 @@
-/* DrawEffect callbacks, 0x800C64A8..0x800C9BE8, the items' own effects: item
- * smoke, Koopa fire, the dossun press, the onchi speaker's sound wave, klaxon
- * notes, flame tips, the dengeki stick glow, the Rally-X smoke, bomb rings,
- * explosions, bazooka blasts, rain and snow and the thunder. */
+/* DrawEffect callbacks, the items' own effects: item smoke, Koopa fire, the
+ * dossun press, the onchi speaker's sound wave, klaxon notes, flame tips, the
+ * dengeki stick glow, the Rally-X smoke, bomb rings, explosions, bazooka
+ * blasts, rain and snow and the thunder. */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/DrawEffectAccess.h"
@@ -233,11 +233,9 @@ void Effect_DossunPressPuff_Update(DrawEffect *self) {
         break;
     }
     self->Move();
-    if (self->work.timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->HideAndFree();
-            return;
-        }
+    if (self->work.timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->HideAndFree();
+        return;
     }
     self->slot.SetPositionFromVec(self->pos);
     self->TickTimers();
@@ -994,11 +992,9 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (!self->work.timers[0]) {
-        if (self->FadeStepToZero(0.03f)) {
-            self->Free();
-            return;
-        }
+    if (!self->work.timers[0] && self->FadeStepToZero(0.03f)) {
+        self->Free();
+        return;
     }
     self->work.scaled.grow += 0.1f;
     self->scale = 3.0f * (self->work.scaled.base * self->work.scaled.grow);
@@ -1085,11 +1081,9 @@ void Effect_TipFire_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (!self->work.timers[0]) {
-        if (self->FadeStep(0.05f)) {
-            self->Free();
-            return;
-        }
+    if (!self->work.timers[0] && self->FadeStep(0.05f)) {
+        self->Free();
+        return;
     }
     self->vel.y -= 0.15f;
     self->Move();
@@ -1254,11 +1248,9 @@ void Effect_BombRing_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (!self->work.timers[0]) {
-        if (self->FadeStep(0.2f)) {
-            self->Free();
-            return;
-        }
+    if (!self->work.timers[0] && self->FadeStep(0.2f)) {
+        self->Free();
+        return;
     }
     self->work.ramp.t += 0.3f;
     self->StayByAnchor(root);

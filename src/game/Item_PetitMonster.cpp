@@ -1,5 +1,4 @@
-/* 0x801092B0..0x8010A384: the petit monster item (ITEM_PETIT_MONSTER,
- * it_t_01_petit_monster.dat). */
+/* The petit monster item (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
@@ -61,11 +60,9 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[1] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[1] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
@@ -73,6 +70,21 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
     }
     Angle_TurnBy(self->rotation.y, 20.0f);
     self->EaseScale(5.0f);
+}
+
+/* Opens and shuts the eyes every 30 frames. */
+static inline void Blink(ItemObject *self, ItemWorkCommon *work) {
+    if (work->timers[0] == 0) {
+        work->blinking ^= 1;
+        if (work->blinking) {
+            self->sprite.ShowJoint("item_eye1_joint");
+            self->sprite.HideJoint("item_eye2_joint");
+        } else {
+            self->sprite.HideJoint("item_eye1_joint");
+            self->sprite.ShowJoint("item_eye2_joint");
+        }
+        work->timers[0] = 30;
+    }
 }
 
 /* The ghost's states, by the reaction its flight ends in. */
@@ -120,17 +132,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
         self->Dispose();
         return;
     }
-    if (work->timers[0] == 0) {
-        work->blinking ^= 1;
-        if (work->blinking) {
-            self->sprite.ShowJoint("item_eye1_joint");
-            self->sprite.HideJoint("item_eye2_joint");
-        } else {
-            self->sprite.HideJoint("item_eye1_joint");
-            self->sprite.ShowJoint("item_eye2_joint");
-        }
-        work->timers[0] = 30;
-    }
+    Blink(self, work);
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     Timers_Tick(work->timers);
@@ -269,11 +271,9 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *work) {
         }
         work->anchor.y += -0.1f;
         Vec3_Add_DestFirst(&work->vel, &work->vel, &work->anchor);
-        if (work->timers[1] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[1] == 0 && self->FadeStep(0.05f)) {
+            self->Finish();
+            return;
         }
         break;
     }

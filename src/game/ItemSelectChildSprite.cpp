@@ -1,4 +1,4 @@
-/* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
+/* Item roulette child sprite. */
 #include "game/SoundIds.h"
 #include "game/types/Vec2.h"
 #include "game/RaceSound.h"
@@ -309,7 +309,8 @@ inline void ItemSelectChildEffect::Draw(unsigned char shown) {
 }
 
 /* Places one of the overlay's sprites. */
-inline void ItemSelectChildOverlay::Place(int &handle, float size, std::auto_ptr<clIntCounter> &alpha, unsigned char shown) {
+inline void ItemSelectChildOverlay::Place(int &handle, float size,
+                                          std::auto_ptr<clIntCounter> &alpha, unsigned char shown) {
     SpriteHandle_SetPos(handle, x, y);
     SpriteHandle_SetScale(handle, size, size);
     SpriteHandle_SetCornerAlpha(handle, alpha->Value());

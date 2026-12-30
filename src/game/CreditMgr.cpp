@@ -17,6 +17,7 @@
 #include "game/SpriteHandle.h"
 #include "game/PlayStats.h"
 #include "game/types/math_fns.h"
+#include "game/KeepWithin.h"
 /* Defined at the end of the file: they follow the banner's statics. */
 extern int g_creditActiveSlot;
 extern int g_creditQueriedSlot;
@@ -187,9 +188,7 @@ int CreditMgr_GetCoinsNeeded(int slot) {
     } else {
         r = st[0].perCredit * count - st[0].coin;
     }
-    if (r > 99) {
-        r = 99;
-    }
+    KeepAtMost(r, 99);
     return r;
 }
 
@@ -221,9 +220,7 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     } else {
         n = st[0].perCredit * cfg.startCost[slot];
     }
-    if (n > 99) {
-        n = 99;
-    }
+    KeepAtMost(n, 99);
     return n;
 }
 

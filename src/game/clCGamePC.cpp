@@ -1,6 +1,6 @@
-/* 0x801341E4..0x8013558C: clCGamePC, the challenge game of the PAC-MAN STAGE
- * (CUP_PC_CHALLENGE, MiniGame_CreateByCupId): a run to the finish line through
- * obstacle gates, some with electric (biribiri) poles. */
+/* clCGamePC, the challenge game of the PAC-MAN STAGE (CUP_PC_CHALLENGE,
+ * MiniGame_CreateByCupId): a run to the finish line through obstacle gates,
+ * some with electric (biribiri) poles. */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/RaceSound.h"
@@ -72,6 +72,7 @@ struct BiribiriObstacle {
     unsigned char hit;
     unsigned char pad[3];
 };
+
 /* The course's electric (biribiri) obstacles. */
 enum { BIRIBIRI_OBSTACLES = 9 };
 struct BiribiriObstacles {
@@ -95,7 +96,6 @@ struct BiribiriObstacleDesc {
     unsigned char glow;
 };
 
-/* This unit's .rodata, 0x80357B00..0x803580F8. */
 
 /* The obstacles' model archives (the table is .data). */
 extern const char *g_biribiriObjFiles[7] = {
@@ -208,8 +208,8 @@ inline BiribiriObstacles::BiribiriObstacles() {
  * the class names land here in .rodata, in front of the Lakitu archive name,
  * as in the target (docs/notes/rtti_classes.md, clCGameDK precedent). It
  * stands ahead of Draw, the first function generated: "clCGame", the one name
- * short enough for .sdata2, is the first object of the unit's pool
- * (0x806D7318), ahead of Draw's 0x806D7320. */
+ * short enough for .sdata2, is the first object of the unit's pool, ahead of
+ * Draw's literals. */
 static clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
     return dynamic_cast<clCGamePC *>(p);
 }

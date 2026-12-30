@@ -23,6 +23,7 @@
 #include "game/types/WarpAutoRun.h"
 #include "game/types/WarpZone.h"
 #include "game/WarpDashMgr.h"
+#include "game/KeepWithin.h"
 extern "C" {
 /* Course-side warp node: four ground corners plus entry/exit points. */
 struct WarpNode {
@@ -229,9 +230,8 @@ void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, floa
 /* The auto-run's velocity for this frame: one unit more along yawTarget,
  * capped at length 100, and the current heading. 0 when no zone is set. */
 int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
-    int zone;
 
-    zone = this->zone;
+    int zone = this->zone;
     if (zone == -1) {
         return 0;
     }
@@ -257,7 +257,6 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
  * `yaw` 5% of the way to the dash zone's exit yaw per frame. Returns the
  * WARPRUN_* state (ENDED on the frame driving stops). */
 int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
-    float step;
     WarpDashMgr *mgr = WarpDashMgr_GetInstance(mgrId);
     if (mgr == 0 || timer <= 0.0f || zone == -1) {
         vel.Set(0.0f, 0.0f, 0.0f);
@@ -288,13 +287,11 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
         diff += 360.0f;
     }
     if (diff > 0.0f) {
-        step = (float)__fabs(diff) * 0.05f;
+        float step = (float)__fabs(diff) * 0.05f;
         angle += step;
-        if (this->yaw < angle) {
-            angle = this->yaw;
-        }
+        KeepAtMost(angle, this->yaw);
     } else {
-        step = (float)__fabs(diff) * 0.05f;
+        float step = (float)__fabs(diff) * 0.05f;
         angle -= step;
         if (this->yaw > angle) {
             angle = this->yaw;

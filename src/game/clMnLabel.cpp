@@ -183,28 +183,28 @@ void clMnLabel::run() {
     slideIn->Step();
     scale->Step();
     if (slideOut->Done()) {
-        float v = slideOut->Value();
-        if (v == 50.0f) {
+        float reached = slideOut->Value();
+        if (reached == 50.0f) {
             slideOut->Set(50.0f, -117.0f, 6);
             scale->Set(0.94f, 1.0f, 6);
-        } else if (v == -117.0f) {
+        } else if (reached == -117.0f) {
             slideOut->Set(-117.0f, -309.0f, 4);
             HoldOne(scale.get());
-        } else if (v == -309.0f) {
+        } else if (reached == -309.0f) {
             slideOut->Set(-309.0f, -640.0f, 3);
-        } else if (v == -640.0f) {
+        } else if (reached == -640.0f) {
             slideOut->Set(-640.0f, -641.0f, 10);
-        } else if (v == -641.0f) {
+        } else if (reached == -641.0f) {
             HoldZero(slideOut.get());
         }
     }
     if (slideIn->Done()) {
-        float v = slideIn->Value();
-        if (v == 640.0f) {
+        float reached = slideIn->Value();
+        if (reached == 640.0f) {
             slideIn->Set(640.0f, -20.0f, 15);
-        } else if (v == -20.0f) {
+        } else if (reached == -20.0f) {
             slideIn->Set(-2.0f, 0.1f, 5);
-        } else if (v == 0.1f) {
+        } else if (reached == 0.1f) {
             HoldZero(slideIn.get());
             prev = cur;
         }

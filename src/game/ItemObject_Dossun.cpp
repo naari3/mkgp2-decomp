@@ -1,5 +1,4 @@
-/* 0x800ED010..0x800EE120: the Dossun (Thwomp) item (ITEM_DOSSUN,
- * it_n_05_dosn.dat). */
+/* The Dossun (Thwomp) item (ITEM_DOSSUN, it_n_05_dosn.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -424,11 +423,9 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *work) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.1f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.1f)) {
+            self->Finish();
+            return;
         }
         break;
     }

@@ -89,6 +89,7 @@ static const int kGPRankParams[4][2] = {{RES_CARDINFO_ROUND_STAR_1, 0x2467}, {RE
 static const int kGPCupAnim[8] = {RES_CARDINFO_CUP_CHALLENGE, RES_CARDINFO_CUP_CHALLENGE + 2, RES_CARDINFO_CUP_CHALLENGE + 4, RES_CARDINFO_CUP_CHALLENGE + 6,
                                 RES_CARDINFO_CUP_CHALLENGE + 8, RES_CARDINFO_CUP_CHALLENGE + 10, RES_CARDINFO_CUP_CHALLENGE + 12, RES_CARDINFO_CUP_CHALLENGE + 14};
 #include "game/CupOrder.h"
+#include "game/KeepWithin.h"
 static const Vec2 kBattleGrpPos[3] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {-640.0f, -240.0f}};
 static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f, 380.0f}, {213.0f, 380.0f}, {366.0f, 380.0f}, {512.0f, 380.0f}, {455.0f, 104.0f}};
 
@@ -1019,9 +1020,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     for (i = 0; i < 8; i++) {
         if (kCupOrder[i] != CUP_RB || g_allCupsComplete[this->cc] != 0) {
             int rank = pd->GetCupRank(this->cc, kCupOrder[i]) - sub;
-            if (rank < -1) {
-                rank = -1;
-            }
+            KeepAtLeast(rank, -1);
             int idx = i + 1;
             int j;
             for (j = 3; j > rank; j--) {

@@ -6,8 +6,17 @@ void TireSprite_Load();
 void TireSprite_Release();
 void TireSprite_Queue(void *arg);
 
+/* The picture in the 2x4 atlas: the left half for a mark that goes on, the
+ * right half for its end. */
+enum TireSpriteCell {
+    TIRECELL_ROAD = 0,
+    TIRECELL_END = 1, /* added to the ground's cell */
+    TIRECELL_MUD = 2,
+    TIRECELL_SAND = 4
+};
+
 struct TireSprite {
-    signed char cell; /* the picture in the 2x4 atlas: bit 0 right half, bit 1 row 2, bit 2 row 3 */
+    signed char cell; /* TireSpriteCell; a tyre mark keeps it in its slot's flags */
     char pad01[0x14 - 1];
     signed char visible;
     float alpha;

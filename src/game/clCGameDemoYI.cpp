@@ -1,9 +1,9 @@
 /*
- * 0x80210078..0x80210A50: clCGameDemoYI, the demo scene of the coin
- * challenge minigame (clCGameYI; challenge_demo_YI.dat): the player's kart
- * on the course with collision and a line of coins. A real class like clCGameDemoDN
- * (clCGameDemoDN.cpp): the unit emits its base lists, vtable, RTTI and
- * names. -inline deferred, so the members are in reverse address order.
+ * clCGameDemoYI, the demo scene of the coin challenge minigame (clCGameYI;
+ * challenge_demo_YI.dat): the player's kart on the course with collision and a
+ * line of coins. A real class like clCGameDemoDN (clCGameDemoDN.cpp): the unit
+ * emits its base lists, vtable, RTTI and names. -inline deferred, so the
+ * members are in reverse address order.
  */
 
 #include "game/DemoKartScene.h"
@@ -65,9 +65,9 @@ clCGameDemoYI::clCGameDemoYI() {
             coins[i].y = 0.0f;
             coins[i].z = 0.0f;
         }
-        coins[i].flags = 1;
+        coins[i].flags = SPAWN_ON_GROUND;
     }
-    coins[50].flags = 2;
+    coins[50].flags = SPAWN_END;
     CoinSystem_Init(coins, COIN_KIND_ITEM);
     CoinRows_CollectAll();
 }

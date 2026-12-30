@@ -1,6 +1,5 @@
-/* DrawEffect callbacks, 0x800C4C30..0x800C64A8: sparks, star bursts, glow
- * trails, spark sprays, the sparks circling a kart, smoke pieces and hit
- * splashes. */
+/* DrawEffect callbacks: sparks, star bursts, glow trails, spark sprays, the
+ * sparks circling a kart, smoke pieces and hit splashes. */
 #include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTimer.h"
@@ -535,6 +534,28 @@ static inline void HitSplash_Setup(DrawEffect *self) {
     ++self->state;
 }
 
+/* Stays at the item that made the splash. */
+static inline void FollowHitItem(DrawEffect *self) {
+    if (self->work.item) {
+        if (self->work.item->AdvanceTrackedHomingState(&self->work.offset,
+                                           self->work.hitBurst.homing) == 1) {
+            self->work.timers[0] = 0;
+        }
+        Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
+    }
+}
+
+/* The stretch goes back to 0 by 0.01 a frame. */
+static inline void EaseStretch(DrawEffect *self) {
+    if (Math_FAbs(self->work.hitBurst.stretch) < 0.01f) {
+        self->work.hitBurst.stretch = 0.0f;
+    } else if (self->work.hitBurst.stretch < 0.0f) {
+        self->work.hitBurst.stretch += 0.01f;
+    } else {
+        self->work.hitBurst.stretch -= 0.01f;
+    }
+}
+
 /* One splash piece of a hit (HitSplashVariant; three times the size with
  * work.hitSplash.big), spinning, thrown out along vel and moving with the kart it belongs to. */
 void Effect_HitSplash_Update(DrawEffect *self) {
@@ -556,26 +577,14 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     self->vel.x *= 0.99f;
     self->vel.z *= 0.99f;
     Angle_Turn(self->rot.z, self->work.hitBurst.spin);
-    if (Math_FAbs(self->work.hitBurst.stretch) < 0.01f) {
-        self->work.hitBurst.stretch = 0.0f;
-    } else if (self->work.hitBurst.stretch < 0.0f) {
-        self->work.hitBurst.stretch += 0.01f;
-    } else {
-        self->work.hitBurst.stretch -= 0.01f;
-    }
+    EaseStretch(self);
     self->Move();
     if (self->work.driver) {
         Vec translation;
         Vec delta;
         self->MoveWithKart(translation, delta);
     }
-    if (self->work.item) {
-        if (self->work.item->AdvanceTrackedHomingState(&self->work.offset,
-                                           self->work.hitBurst.homing) == 1) {
-            self->work.timers[0] = 0;
-        }
-        Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
-    }
+    FollowHitItem(self);
     self->scale = self->work.hitBurst.size * self->work.hitBurst.life;
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationZ(self->rot.z);

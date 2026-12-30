@@ -178,10 +178,10 @@ void clMrrItem::Update() {
     flash->Step();
     offset->Step();
     if (zoom->Done()) {
-        float v = zoom->Value();
+        float reached = zoom->Value();
         switch (state) {
         case STATE_APPEAR: {
-            if (v == 1.5f) {
+            if (reached == 1.5f) {
                 zoom->Set(1.5f, 1.0f, 8);
                 size->Set(1.5f, 1.0f, 8);
             } else {
@@ -192,7 +192,7 @@ void clMrrItem::Update() {
             break;
         }
         case STATE_POP: {
-            if (v == 1.5f) {
+            if (reached == 1.5f) {
                 switch (category) {
                 case USE_THROWN:
                     zoom->Set(1.5f, 1.0f, 10);
@@ -240,7 +240,7 @@ void clMrrItem::Update() {
         case STATE_GONE:
             break;
         case STATE_PULSE:
-            if (v == 1.2f) {
+            if (reached == 1.2f) {
                 zoom->Set(1.2f, 1.0f, 10);
                 size->Set(1.2f, 1.0f, 10);
                 flash->Set(255, 0, 10);
@@ -253,8 +253,8 @@ void clMrrItem::Update() {
         }
     }
     if (alpha->Done()) {
-        int v = alpha->Value();
-        if (state == STATE_POP && category == USE_DROPPED && v == 255) {
+        int reached = alpha->Value();
+        if (state == STATE_POP && category == USE_DROPPED && reached == 255) {
             alpha->Set(255, 0, 3);
         }
     }
@@ -491,7 +491,6 @@ clMrrDisp2 *clMrrDisp2_Create(int layer) { return new clMrrDisp2(layer); }
  * computer karts' five item lists for this round. */
 void clMrrDisp2_Load(void) {
     int round, cup, mode;
-    int *items;
     PreloadResource(RES_CP_FACE_MARIO);
     PreloadResource(RES_CP_MARK_DOWN);
     PreloadResource(RES_CP_ROUND_FRAME);
@@ -503,7 +502,7 @@ void clMrrDisp2_Load(void) {
             round = g_roundIndex;
             cup = g_cupId;
             mode = g_gameMode;
-            items = GetEnemyParam()->GetItemList(mode, cup, round, i);
+            int *items = GetEnemyParam()->GetItemList(mode, cup, round, i);
             while (*items != -1) {
                 PreloadResource(Item_GetResourceId(*items));
                 ++items;
@@ -674,16 +673,16 @@ static float RotatedAngle(float ax, float az, float bx, float bz, double angle) 
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     PathManager *path = GetPath();
     int next = (index + 1) % path->cursor.GetTotalCount();
-    Waypoint *a = path->cursor.GetWaypointPtr(index);
-    Waypoint *b = path->cursor.GetWaypointPtr(next);
-    if (!a || !b) {
+    Waypoint *from = path->cursor.GetWaypointPtr(index);
+    Waypoint *to = path->cursor.GetWaypointPtr(next);
+    if (!from || !to) {
         DebugPrintf("clMrrDisp2::calcCenter error.\n");
         return 0.0f;
     }
-    float angle = RotatedAngle(a->x, a->z, b->x, b->z, 0.0);
-    float side = RotatedAngle(a->x, a->z, position->x, position->z, angle);
-    RivalVector end(b->x, b->y, b->z);
-    RivalVector start(a->x, a->y, a->z);
+    float angle = RotatedAngle(from->x, from->z, to->x, to->z, 0.0);
+    float side = RotatedAngle(from->x, from->z, position->x, position->z, angle);
+    RivalVector end(to->x, to->y, to->z);
+    RivalVector start(from->x, from->y, from->z);
     RivalVector point(position->x, position->y, position->z);
     end.Sub(start);
     point.Sub(start);

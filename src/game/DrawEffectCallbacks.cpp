@@ -1,8 +1,7 @@
-/* DrawEffect callbacks, 0x800CABEC..0x800CC1DC: what the karts' wheels throw
- * up (smoke rings, mud and water), trail dots, the item hit bursts and the
- * shell hit. One unit: DrawEffect_ItemHitBurst_Spawn reaches the ground
- * tints (.data 0x8041A4D0) through one pooled base, which CW only does for
- * objects its own unit defines. */
+/* DrawEffect callbacks: what the karts' wheels throw up (smoke rings, mud and
+ * water), trail dots, the item hit bursts and the shell hit. One unit:
+ * DrawEffect_ItemHitBurst_Spawn reaches the ground tints through one pooled
+ * base, which CW only does for objects its own unit defines. */
 #include "game/DegToRad.h"
 #include "game/TerrainFlags.h"
 #include "game/DrawEffectAccess.h"
@@ -43,14 +42,12 @@ static void TransformVelocity(Vec *v, float m[4][4]) {
  * from the wall normal `dir`, only within 500 of the camera; vel is unused. */
 void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
 {
-    if (kind != 0) {
-        if (!(500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos))) {
-            DrawEffect *flash = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
-            if (flash != 0) {
-                Vec3_Copy(&flash->pos, &pos);
-                flash->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&dir));
-                flash->work.impact.strength = kind;
-            }
+    if (kind != 0 && !(500.0f < Vec3_Distance(&g_drawEffectCamera.eye, &pos))) {
+        DrawEffect *flash = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
+        if (flash != 0) {
+            Vec3_Copy(&flash->pos, &pos);
+            flash->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&dir));
+            flash->work.impact.strength = kind;
         }
     }
 }
@@ -476,11 +473,9 @@ void Effect_WaterRingTimed_Update(DrawEffect *self) {
         }
         self->state++;
     case DRAWEFFECT_STATE_OUT:
-        if (self->work.timers[0] == 0) {
-            if (self->FadeStep(1.0f / self->work.scaledFade.fadeFrames)) {
-                self->HideAndFree();
-                return;
-            }
+        if (self->work.timers[0] == 0 && self->FadeStep(1.0f / self->work.scaledFade.fadeFrames)) {
+            self->HideAndFree();
+            return;
         }
         self->work.scaledFade.grow += 0.1f;
         self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;

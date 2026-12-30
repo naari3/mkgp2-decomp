@@ -1,5 +1,4 @@
-/* 0x800E5380..0x800E69E8: the harisenbon item (ITEM_HARISENBON,
- * it_c_04_harisenbon_A..C.dat). */
+/* The harisenbon item (ITEM_HARISENBON, it_c_04_harisenbon_A..C.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -74,11 +73,9 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->EaseScale(1.0f);
     if (self->mode == ITEM_REACT_TIMEOUT) {
@@ -352,7 +349,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             if (result == ITEMCOLL_DEFLECTED) {
                 self->SayDeflected(work->driver);
             }
-            if ((work->phase == HARISENBON_PHASE_THROWN || work->phase == HARISENBON_PHASE_LUNGING) && result == ITEMCOLL_DEFLECTED) {
+            if ((work->phase == HARISENBON_PHASE_THROWN ||
+                 work->phase == HARISENBON_PHASE_LUNGING) && result == ITEMCOLL_DEFLECTED) {
                 work->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -421,13 +419,11 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 return;
             }
         }
-        if (work->phase == HARISENBON_PHASE_PLANTED) {
-            if (self->RemoveHitEntry(work->timers[0])) {
-                self->HitOff();
-                DrawEffect_FinishAndClear(&work->smoke);
-                self->SetState(ITEM_STATE_DONE);
-                self->mode = ITEM_REACT_TIMEOUT;
-            }
+        if (work->phase == HARISENBON_PHASE_PLANTED && self->RemoveHitEntry(work->timers[0])) {
+            self->HitOff();
+            DrawEffect_FinishAndClear(&work->smoke);
+            self->SetState(ITEM_STATE_DONE);
+            self->mode = ITEM_REACT_TIMEOUT;
         }
         break;
     }
@@ -475,11 +471,9 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         case ITEM_STEP_RUN:
             break;
         }
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+            self->Finish();
+            return;
         }
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->offset, &work->offset, &work->vel);

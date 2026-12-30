@@ -28,6 +28,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/SoundOnceInline.h"
 #include "game/KartPosition.h"
+#include "game/KeepWithin.h"
 unsigned char g_raceSoundFirstUpdate = 1;
 RaceSound *g_raceSound;
 /* the two BGM streams of each cup */
@@ -382,9 +383,7 @@ void RaceSound::Command(unsigned int cmd, int on) {
             level++;
         } else {
             level--;
-            if (level < 0) {
-                level = 0;
-            }
+            KeepAtLeast(level, 0);
         }
         break;
     }
@@ -504,9 +503,7 @@ void RaceSound::Update() {
                 SoundMgr_SetVolume(SE_SPEAKER_LOOP, 127.0f * speakerLoopFade);
             } else {
                 speakerLoopFade -= 0.02f;
-                if (speakerLoopFade < 0.0f) {
-                    speakerLoopFade = 0.0f;
-                }
+                KeepAtLeast(speakerLoopFade, 0.0f);
                 if (SoundMgr_IsActive(SE_SPEAKER_LOOP)) {
                     SoundMgr_SetVolume(SE_SPEAKER_LOOP, 127.0f * speakerLoopFade);
                     if (speakerLoopFade == 0.0f) {
@@ -522,9 +519,7 @@ void RaceSound::Update() {
                 SoundMgr_PlayIfStopped(SE_POWERUP_LOOP);
             } else {
                 powerUpLoopFade -= 0.02f;
-                if (powerUpLoopFade < 0.0f) {
-                    powerUpLoopFade = 0.0f;
-                }
+                KeepAtLeast(powerUpLoopFade, 0.0f);
                 SoundMgr_StopIfPlaying(SE_POWERUP_LOOP);
             }
             if (level > 0) {

@@ -77,14 +77,13 @@ inline void nsWakeup::clInterface::Init() {}
  * An abort goes to test mode; after the last check, done 60 frames later. */
 int BootCheckManager::Tick() {
     int state;
-    clInterface *task;
 
     frame++;
     if (current >= count) {
         linger--;
         return linger <= 0 ? (int)BOOTRUN_DONE : BOOTRUN_RUNNING;
     }
-    task = entries[current].task;
+    clInterface *task = entries[current].task;
     task->state = task->Tick();
     state = task->state;
     if (state == CHECK_OK || state == CHECK_NG || state == CHECK_ABORT) {

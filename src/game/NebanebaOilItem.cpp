@@ -1,5 +1,4 @@
-/* 0x800F5B7C..0x800F6F54: the sticky oil (ITEM_NEBANEBA_OIL,
- * it_c_07_neba_oil.dat). */
+/* The sticky oil (ITEM_NEBANEBA_OIL, it_c_07_neba_oil.dat). */
 
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
@@ -70,9 +69,9 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* The oil's states: held, thrown and flying (TickActive), then its
- * reaction: a kart hit, an item hit, a fall or a time-out end in
- * TickHitResolve; pushed, it circles the pusher. */
+/* The oil's states: held, thrown and flying (_Active), then its reaction: a
+ * kart hit, an item hit, a fall or a time-out end in _HitResolve; pushed, it
+ * circles the pusher. */
 void Item_Tick_NebanebaOil(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
@@ -396,11 +395,9 @@ void Item_NebanebaOil_HitResolve(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->EaseScale(3.0f);
     switch (self->mode) {

@@ -1,11 +1,11 @@
-/* Mini-game setup (.text 0x80122BB0..0x8012347C): the per-course tables and
- * their lookups, the mini-game base class clCGame, the factory
- * MiniGame_CreateByCupId and the timer lookup. One translation unit: its
- * static initializer (__sinit_clCGame_cpp, the last function) fills the last
- * entry of the 24 step tables, which sit between the first and the second
- * pointer table of this file's .data. Compiled with -inline deferred (base
- * list and vtable come before the factory's jump table in .data), so the
- * functions are written from the last address to the first. */
+/* Mini-game setup: the per-course tables and their lookups, the mini-game base
+ * class clCGame, the factory MiniGame_CreateByCupId and the timer lookup. One
+ * translation unit: its static initializer (__sinit_clCGame_cpp, the last
+ * function) fills the last entry of the 24 step tables, which sit between the
+ * first and the second pointer table of this file's .data. Compiled with
+ * -inline deferred (base list and vtable come before the factory's jump table
+ * in .data), so the functions are written from the last address to the first.
+ */
 #include "game/MiniGame.h"
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
@@ -36,10 +36,9 @@
 extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
 
-/* The four end markers (.sdata2 0x806D6E18..0x806D6E38). Copying one into the
- * last element of a table is not a constant initializer in this compiler, so
- * the 24 tables below live in .data and get their last element from the
- * static initializer. */
+/* The four end markers. Copying one into the last element of a table is not a
+ * constant initializer in this compiler, so the 24 tables below live in .data
+ * and get their last element from the static initializer. */
 extern const MiniGameStep g_miniGameStepEnd0 = { -1, -1 };
 extern const MiniGameStep g_miniGameStepEnd1 = { -1, -1 };
 extern const MiniGameStep g_miniGameStepEnd2 = { -1, -1 };
@@ -71,8 +70,7 @@ extern const MiniGameStep g_miniGameCoinStepsD3[];
 extern const MiniGameStep g_miniGameCoinStepsD4[];
 extern const MiniGameStep g_miniGameCoinStepsD5[];
 
-/* .rodata 0x80355078..0x80355840: the timer, card and coin tables the lookups
- * below index. */
+/* The timer, card and coin tables the lookups below index. */
 /* Per-course parameter records, typed by their readers (DKCourseData,
  * KPCourseData, RIRivalInfo, MRCourseData in game/MiniGame.h). */
 
@@ -281,7 +279,6 @@ const float g_mgCourseDN[6] = {
     70.0f
 };
 
-/* .data 0x8048DAA8..0x8048E138 */
 const void *g_miniGameCardCourseData[8][3][2] = {
     {
         { &g_mgCardMR_cc0h0, &g_mgCardMR_cc0h1 },
@@ -328,30 +325,54 @@ const void *g_miniGameCardCourseData[8][3][2] = {
 /* Coin step tables, {threshold, coins} pairs ending in a {-1, -1} sentinel,
  * reached through g_miniGameCoinTables. The four groups A-D hold six copies
  * each of the same thresholds. */
-extern const MiniGameStep g_miniGameCoinStepsA0[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA1[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA2[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA3[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA4[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA5[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsB0[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB1[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB2[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB3[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB4[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB5[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsC0[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC1[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC2[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC3[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC4[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC5[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsD0[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD1[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD2[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD3[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD4[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD5[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsA0[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 },
+    { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA1[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 },
+    { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA2[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 },
+    { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA3[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 },
+    { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA4[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 },
+    { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA5[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 },
+    { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsB0[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 },
+    g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB1[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 },
+    g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB2[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 },
+    g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB3[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 },
+    g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB4[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 },
+    g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB5[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 },
+    g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsC0[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 },
+    g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC1[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 },
+    g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC2[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 },
+    g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC3[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 },
+    g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC4[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 },
+    g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC5[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 },
+    g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsD0[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 },
+    { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD1[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 },
+    { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD2[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 },
+    { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD3[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 },
+    { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD4[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 },
+    { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD5[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 },
+    { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
 const void *g_miniGameCoinTables[8][3][2] = {
     {
         { &g_mgCoinMR[0], &g_mgCoinMR[1] },
@@ -558,11 +579,10 @@ union CoinTable *MiniGame_GetCoinTable() {
 /* card2.cpp; no header declares it */
 extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update);
 
-/* The challenge helpers at the start of the file's .text
- * (0x80122BB0..0x80122E80), written last because of -inline deferred: the
- * result handlers, the scene transition and the brake-hold timer every
- * mini-game uses. The timer's literals (.sdata2 0x806D6E40..0x806D6E4C)
- * follow the four end markers above, which puts the timer in this file. */
+/* The challenge helpers at the start of the file's .text, written last because
+ * of -inline deferred: the result handlers, the scene transition and the
+ * brake-hold timer every mini-game uses. The timer's literals follow the four
+ * end markers above, which puts the timer in this file. */
 int clCGame::TransitionToResult() {
     SetSyncTarget(SYNC_PLAY_END);
     return SCENE_RESULT;
@@ -623,7 +643,7 @@ int clCGame::CalcResultText(unsigned char goal, int text) {
     return result;
 }
 
-/* Win and lose voice per character (.rodata 0x80355840..0x803558A8). */
+/* Win and lose voice per character. */
 const int g_miniGameResultSounds[CHARA_COUNT][2] = {
     { 234, 219 }, /* CHARA_MARIO */
     { 255, 249 }, /* CHARA_LUIGI */

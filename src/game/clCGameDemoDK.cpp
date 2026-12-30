@@ -1,7 +1,7 @@
-/* 0x80124F2C..0x80125948: clCGameDemoDK, the DK STAGE challenge demo (260
- * frames): the kart, holding the 10-ton hammer, uses it at frame 100, and a
- * green hit flash goes off at each Noko Noko shell on the frames in
- * sShellHitFrames. INPUT_CANCEL skips it. */
+/* clCGameDemoDK, the DK STAGE challenge demo (260 frames): the kart, holding
+ * the 10-ton hammer, uses it at frame 100, and a green hit flash goes off at
+ * each Noko Noko shell on the frames in sShellHitFrames. INPUT_CANCEL skips
+ * it. */
 #include "game/GameIds.h"
 #include "game/DemoKartScene.h"
 #include "game/clJobRunner.h"

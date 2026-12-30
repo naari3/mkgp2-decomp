@@ -105,14 +105,13 @@ void clDNStartCamera::Update() {
     }
     hidden = 1;
     const float (*m)[4] = k->GetKartRootMtx();
-    float a;
     float x = m[0][3];
     float z = m[2][3];
     if (x >= kDnStartGateArea.minX && x <= kDnStartGateArea.maxX && z >= kDnStartGateArea.minZ &&
         z <= kDnStartGateArea.maxZ) {
         hidden = 0;
         for (int i = 0; i < 10; i++) {
-            a = HSD_JObjGetTranslationX(men[i]) - x;
+            float a = HSD_JObjGetTranslationX(men[i]) - x;
             a = atan2f(a, HSD_JObjGetTranslationZ(men[i]) - z);
             HSD_JObjSetRotationY(men[i], DEG_TO_RAD(180.0f) + a);
         }
@@ -129,8 +128,6 @@ void clDNStartCamera::Update() {
 /* Draws the camera model, then its six flashes as copies of the flash
  * model at their owners' positions. */
 void clDNStartCamera::Draw() {
-    Mtx m;
-
     if (hidden == 1) {
         return;
     }
@@ -138,6 +135,7 @@ void clDNStartCamera::Draw() {
     GXChannel ch(flash->GetRootJObj(), HSD_JObjGetDObj(flash->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 6; i++) {
         if (flashes[i].fp.active) {
+            Mtx m;
             PSMTXScale(m, flashes[i].fp.scale, flashes[i].fp.scale, flashes[i].fp.scale);
             Mtx_SetTranslation(m, flashes[i].fp.owner->pos);
             flash->SetColorAlphaOnly(flashes[i].fp.alpha);

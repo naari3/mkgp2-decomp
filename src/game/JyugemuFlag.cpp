@@ -36,7 +36,6 @@ JyugemuFlag::~JyugemuFlag() {
 /* The target keeps `this` live across the setters the way an inlined
  * member does, so the work sits in an inline member. */
 inline int JyugemuFlag::Update() {
-    clCamera *scene;
     float(*matrix)[4];
     if (!model) {
         return 0;
@@ -44,7 +43,7 @@ inline int JyugemuFlag::Update() {
     if (!driver) {
         return 0;
     }
-    scene = this->scene;
+    clCamera *scene = this->scene;
     matrix = driver->GetKartRootMtx();
     HSD_JObjSetTranslateX(model->GetRootJObj(), scene->offsetX + matrix[0][3]);
     HSD_JObjSetTranslateY(model->GetRootJObj(), scene->offsetY + matrix[1][3]);

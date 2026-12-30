@@ -1,8 +1,7 @@
 
-/* 0x801313D0..0x801341E4: clCGameMR, the challenge game of the MARIO
- * STAGE (CUP_MR_CHALLENGE, MiniGame_CreateByCupId): push the watermelon
- * ball (MRO_suikaball.dat) through four checkpoints and over the goal
- * line, for coins. */
+/* clCGameMR, the challenge game of the MARIO STAGE (CUP_MR_CHALLENGE,
+ * MiniGame_CreateByCupId): push the watermelon ball (MRO_suikaball.dat)
+ * through four checkpoints and over the goal line, for coins. */
 
 #include "game/DegToRad.h"
 #include "game/ChallengeGoalLine.h"
@@ -107,12 +106,12 @@ Vec g_suikaCamInterest;
 #pragma section R ".extab_user"
 #pragma section R ".extabindex_user"
 
-/* .rodata pool 0x80357008..0x80357B00, defined before its first use */
 /* A coin's joint in the model and in the set model. */
 struct JointPair {
     const char *model;
     const char *set;
 };
+
 struct JointSetDesc {
     const char *model;
     const char *setModel;
@@ -149,6 +148,7 @@ extern const JointPair g_poihanaJointNames[8] = {
     { "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d2_joint" },
     { "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d3_joint" },
 };
+
 static const JointSetDesc s_jointSets[3] = {
     { "MH_challenge_kinopio.dat", "MH_challenge_kinopio_set.dat", g_kinopioJointNames, 10 },
     { "MH_challenge_monte.dat", "MH_challenge_monte_set.dat", g_monteJointNames, 6 },
@@ -177,7 +177,7 @@ static inline void DrawCheckpointBands() {
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
-    GXSetZMode(1, GX_LEQUAL, 1);
+    GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     HSD_CObj *cobj = HSD_CObjGetCurrent();
     if (cobj != 0) {
@@ -231,6 +231,7 @@ struct GoalSegment {
     float Side(Vec *pos);
     bool IsPassed(Vec *pos);
 };
+
 struct GoalLineSet {
     GoalSegment *lines[4];
     int next;
@@ -391,15 +392,15 @@ inline void clCGameMR::PlayAmbience() {
 }
 
 inline void clCGameMR::ShowResult() {
-            if (goalReached) {
-                car->GetDriver()->ResetOnGoal();
-                hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
-                scene->SetMode(CAMERA_ORBIT);
-                SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
-            } else {
-                hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                scene->SetMode(CAMERA_ORBIT);
-            }
+    if (goalReached) {
+        car->GetDriver()->ResetOnGoal();
+        hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
+        scene->SetMode(CAMERA_ORBIT);
+        SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
+    } else {
+        hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
+        scene->SetMode(CAMERA_ORBIT);
+    }
 }
 
 /* A melon slows the kart down; it gets back to speed. */

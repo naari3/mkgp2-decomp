@@ -1,5 +1,4 @@
-/* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
- * shot. */
+/* The pump (ITEM_PUMP, it_w_09_pump.dat) and its shot. */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/AngleTurnInline.h"
@@ -61,7 +60,6 @@ enum PumpAnim {
  * (Item_PumpShot_InkSplat), bursts sideways at a wall, fades at the end of
  * its time and, pushed, circles the pusher. */
 
-/* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
 int g_pumpModelIndex = ITEMMODEL_IT_W_09_PUMP;
 float g_pumpHandHeight = 1.0f;
 float g_pumpHandYaw = DEG_TO_RAD(-150.0f);
@@ -77,7 +75,6 @@ extern Vec g_pumpMountOffsets[CHARA_COUNT];
 static const char sNozzleJoint[] = "item_jnt26_1_joint";
 static const char sBodyJoint[] = "item_jnt25_1_joint";
 
-/* This unit's .data, 0x80421DC8..0x80421F20. */
 int g_pumpAnimACh8Keys[4] = { 0, 9, 15, -2 };
 float g_pumpAnimACh8Values[3] = { 1.0f, 1.3f, 1.0f };
 int g_pumpAnimACh9Keys[5] = { 0, 4, 10, 15, -2 };

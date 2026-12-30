@@ -306,12 +306,11 @@ int DVDLoad_WaitIfSamePage(unsigned int offset)
 int DVDLoad_GetFileLength(const char *path)
 {
     DVDFileInfo info;
-    int length;
 
     if (DVDOpen(path, &info) == 0) {
         return -1;
     }
-    length = info.length;
+    int length = info.length;
     DVDClose(&info);
     return length;
 }

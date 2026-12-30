@@ -317,11 +317,9 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
     clSound::playBgm(BGM_SYS_SLT);
     list->AddInitialTask();
     int id = state;
-    int mode;
-    int chara;
     if (task == 0) {
-        mode = clMnSetting_GetInstance()->mode;
-        chara = clMnSetting_GetInstance()->chara;
+        int mode = clMnSetting_GetInstance()->mode;
+        int chara = clMnSetting_GetInstance()->chara;
         Factory(id, mode, chara);
     }
 }
@@ -422,11 +420,9 @@ void clMnSystem01Single::Update() {
             done = true;
         } else {
             int id = state;
-            int mode;
-            int chara;
             if (task == 0) {
-                mode = clMnSetting_GetInstance()->mode;
-                chara = clMnSetting_GetInstance()->chara;
+                int mode = clMnSetting_GetInstance()->mode;
+                int chara = clMnSetting_GetInstance()->chara;
                 Factory(id, mode, chara);
             }
         }

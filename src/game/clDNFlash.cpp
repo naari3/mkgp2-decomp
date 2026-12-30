@@ -365,14 +365,13 @@ unsigned char clDNFlash::Check() {
 /* Draws each of the 20 live flashes as a copy of the effect model at its
  * owner's position, scaled and faded. */
 void clDNFlash::Draw() {
-    Mtx m;
-
     if (fx == 0) {
         return;
     }
     GXChannel ch(fx->GetRootJObj(), HSD_JObjGetDObj(fx->GetRootJObj()), RENDER_XLU, 1);
     for (int i = 0; i < 20; i++) {
         if (parts[i].active && parts[i].owner) {
+            Mtx m;
             PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);
             Mtx_SetTranslation(m, parts[i].owner->pos);
             fx->SetColorAlphaOnly(parts[i].alpha);

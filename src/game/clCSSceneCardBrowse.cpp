@@ -32,6 +32,7 @@
 #include "game/types/teSingleton.h"
 #include "game/speed_curves.h"
 #include "game/shared_param_table.h"
+#include "game/KeepWithin.h"
 
 /* What a cup's line of the grand prix page shows as cleared. */
 enum {
@@ -225,9 +226,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     if (character >= CHARA_COUNT) {
         character = 0;
     }
-    if (character < 0) {
-        character = 0;
-    }
+    KeepAtLeast(character, 0);
     driver = new clCSKartModel(character, 1);
     extraItem = new clCSPartsHandle(1);
     lastItem = player->lastGetItem;

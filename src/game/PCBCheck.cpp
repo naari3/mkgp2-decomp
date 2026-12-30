@@ -49,7 +49,7 @@
 struct PcbBroadcast {
     PcbLinkHeader hdr;
     PcbLinkInfo info;
-    /* 0x2C */ float steering, accelerator, brake;
+               float steering, accelerator, brake;
     /* 0x38 */ unsigned int buttons;
     /* 0x3C */ unsigned char pad3C[0x12];
     /* 0x4E */ unsigned char queued; /* ring entries not yet used */
@@ -344,11 +344,6 @@ int DrawLinkErrorOverlay(void)
  * role, step and queued input frames; and the disc read times. */
 void DebugOverlay_DumpPcbState(void)
 {
-    TCPConn *primary;
-    TCPConn *secondary;
-    int i;
-    int pending;
-    int r;
 
     if (g_pcbCommEnabled == 0) {
         return;
@@ -357,8 +352,9 @@ void DebugOverlay_DumpPcbState(void)
         OverlayText(1, 0, 1, "S PCB %d : %s (port%d)", g_myPcbId,
                     g_pcbListener->GetStateName(), g_pcbListener->portCycle);
     }
-    for (i = 0; i < LINK_PCBS; i++) {
-        r = g_pcbLinkSlots[i].readIndex;
+    for (int i = 0; i < LINK_PCBS; i++) {
+        int pending;
+        int r = g_pcbLinkSlots[i].readIndex;
         int w = g_pcbLinkSlots[i].writeIndex;
         for (pending = 0; w != r % 64; r++, pending++) {
         }
@@ -366,7 +362,8 @@ void DebugOverlay_DumpPcbState(void)
             OverlayText(1, 0, i + 2, "C PCB %d : MY      %d : %02d (%2d)", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                         g_pcbLinkSlots[i].hdr.bytes.head.role, PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word), pending);
         } else {
-            primary = g_pcbLinkSlots[i].primary;
+            TCPConn *secondary;
+            TCPConn *primary = g_pcbLinkSlots[i].primary;
             if (primary != 0 && (secondary = g_pcbLinkSlots[i].secondary) != 0) {
                 int closeCount = primary->GetCloseCount();
                 int portCycle = primary->GetPortCycle();
@@ -1072,10 +1069,6 @@ static void MarkUsedCharacters(PcbLinkSlot *peer, unsigned char *used, int role)
  * snapshot to fill. */
 int PCBComm_ComputeSyncState(void)
 {
-    int trackVotes[16];
-    int classVotes[3];
-    int reverseVotes[2];
-    unsigned char usedPositions[LINK_PCBS];
     PcbLinkSlot *firstPeer;
     PcbSyncSnapshot *out = SyncSlot_GetHostSend();
     int winner;
@@ -1089,6 +1082,7 @@ int PCBComm_ComputeSyncState(void)
     if (ready == 1) out->scene = g_currentSceneState;
 
     if ((int)out->scene == FLOW_CLASS + 1) {
+        int classVotes[3];
         CountClassVotes(g_pcbLinkSlots, classVotes, g_localPcbRole);
         winner = 0;
         for (int i = 1; i < 3; ++i)
@@ -1101,6 +1095,7 @@ int PCBComm_ComputeSyncState(void)
         out->commonItem = -1;
     }
     if ((int)out->scene == FLOW_COURSE_BT + 1) {
+        int trackVotes[16];
         int winner = 0;
         CountTrackVotes(g_pcbLinkSlots, trackVotes, g_localPcbRole);
         for (int i = 0; i < 16; ++i)
@@ -1108,6 +1103,7 @@ int PCBComm_ComputeSyncState(void)
         PCB_CHOICE_SET_TRACK(out->choice, winner);
     }
     if ((int)out->scene == FLOW_COURSE_BT + 1) {
+        int reverseVotes[2];
         int winner = 0;
         CountReverseVotes(g_pcbLinkSlots, reverseVotes, g_localPcbRole);
         for (int i = 0; i < 2; ++i)
@@ -1115,6 +1111,7 @@ int PCBComm_ComputeSyncState(void)
         out->choice.bytes.reverse = winner;
     }
     if ((int)out->scene == FLOW_COURSE_BT + 1 && out->commonItem == -1) {
+        unsigned char usedPositions[LINK_PCBS];
         CardRow *cards[LINK_PCBS] = { 0, 0, 0, 0 };
         unsigned char usedCharacters[CHARA_COUNT];
         firstPeer = g_pcbLinkSlots;
@@ -1203,13 +1200,13 @@ int PCBComm_SendToAllPeers(void)
 /* Takes every message waiting on cabinet i's connection. No symbol. */
 static void PCBCheck_HandleMessages(int i)
 {
-    unsigned char *payload;
-    unsigned short type;
     if (i < 0 || i >= LINK_PCBS) return;
     PcbLinkSlot *slot = &g_pcbLinkSlots[i];
     if (slot->secondary == 0) return;
     slot->flags.byte.received = 1;
     do {
+        unsigned short type;
+        unsigned char *payload;
         if (slot->secondary->PeekRxMessage(&type, &payload) != 0) {
             if (type == PCBMSG_BROADCAST) {
                 PcbBroadcast *packet = (PcbBroadcast *)payload;

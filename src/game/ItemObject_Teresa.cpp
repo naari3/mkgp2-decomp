@@ -1,5 +1,4 @@
-/* 0x800E3C30..0x800E4F18: the Teresa (Boo) item (ITEM_TERESA,
- * it_c_00_teresa.dat). */
+/* The Teresa (Boo) item (ITEM_TERESA, it_c_00_teresa.dat). */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -272,11 +271,9 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *work) {
         }
         break;
     case TERESA_BOUND_FADE:
-        if (work->timers[1] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[1] == 0 && self->FadeStep(0.05f)) {
+            self->Finish();
+            return;
         }
         break;
     }

@@ -1,7 +1,6 @@
-/* Item objects: collision, spawning with an alias, and the object manager
- * (0x800D78FC..0x800D8840): one TU, the pieces share one float pool.
- * clNormal3D is the C++ class; it is declared before the C part so the C
- * headers see the same tag. */
+/* Item objects: collision, spawning with an alias, and the object manager: one
+ * TU, the pieces share one float pool. clNormal3D is the C++ class; it is
+ * declared before the C part so the C headers see the same tag. */
 #include "game/DegToRad.h"
 #include "game/clNormal3D.h"
 #include "game/AnimState.h"
@@ -273,7 +272,8 @@ static ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
 static ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
 
-    if (id == ITEM_HONOO_NO_MOTO_HIT_ALIAS || (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == ITEM_HONOO_NO_MOTO_HIT_ALIAS)) {
+    if (id == ITEM_HONOO_NO_MOTO_HIT_ALIAS ||
+        (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == ITEM_HONOO_NO_MOTO_HIT_ALIAS)) {
         obj = ItemObject_Create(g_itemClassTable[ITEM_HONOO_NO_MOTO_HIT].tick);
         obj->kind = ITEM_HONOO_NO_MOTO_HIT;
         obj->common.aliased = 1;
@@ -384,10 +384,10 @@ void ItemObject::CheckPairCollision(ItemObject *other) {
     }
 }
 
-/* 0x800D78FC->CheckKartCollision(): item sphere vs kart cone hull. The kart
- * is a vertical cone of height 60*scale whose radius blends from 10*scale*k
- * at the base to 40*scale*k at the top. On contact, items of ITEMPRI_FRAGILE
- * to _MEDIUM are knocked upward and remember the kart; _HEAVY stops the kart. */
+/* Item sphere against the kart's cone. The kart is a vertical cone of height
+ * 60*scale whose radius blends from 10*scale*k at the base to 40*scale*k at
+ * the top. On contact, items of ITEMPRI_FRAGILE to _MEDIUM are knocked upward
+ * and remember the kart; _HEAVY stops the kart. */
 void ItemObject::CheckKartCollision(ItemObject *self) {
     Vec kartPos;
     Vec itemPos;
@@ -433,7 +433,8 @@ void ItemObject::CheckKartCollision(ItemObject *self) {
         return;
     }
 
-    if (self->hitPriority == ITEMPRI_FRAGILE || self->hitPriority == ITEMPRI_LIGHT || self->hitPriority == ITEMPRI_MEDIUM) {
+    if (self->hitPriority == ITEMPRI_FRAGILE || self->hitPriority == ITEMPRI_LIGHT ||
+        self->hitPriority == ITEMPRI_MEDIUM) {
         self->hitState = ITEMHIT_HIT;
         self->hitSource = ITEMHIT_SRC_KART;
         Vec3_Set(&self->hitImpulse, 0.0f, 1.0f, 0.0f);

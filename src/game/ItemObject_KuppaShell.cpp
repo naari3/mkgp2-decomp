@@ -1,5 +1,5 @@
-/* 0x800F17F4..0x800F2620: the Kuppa (Bowser) shell item
- * (ITEM_KUPPA_NO_KOURA, it_n_01_koopa_shell.dat). */
+/* The Kuppa (Bowser) shell item (ITEM_KUPPA_NO_KOURA,
+ * it_n_01_koopa_shell.dat). */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -226,11 +226,9 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->velocity.y += -0.2f;
     self->AccelForClass(12.0f, 17.0f);

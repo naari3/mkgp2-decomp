@@ -121,9 +121,8 @@ clCGameDemoWC::~clCGameDemoWC() {
     DemoScene_ReleaseManagers();
 }
 
-/* Empty debug hooks (called from clEzMenu with arguments); the original
- * bodies were compiled out. Last in the file, so -inline deferred emits
- * them first, at 0x800ADDA0. */
+/* Empty debug hooks (called from clEzMenu with arguments); the original bodies
+ * were compiled out. Last in the file, so -inline deferred emits them first. */
 void DebugHook_SetPhase(int phase) {
 }
 

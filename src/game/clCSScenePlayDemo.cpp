@@ -5,8 +5,8 @@
 #include "game/clDrawManager.h"
 #include "game/types/InputManager.h"
 #include "game/DrawManagerFrame.h"
-/* clCSScenePlayDemo (0x801634C4..0x8016504C): the attract play demo, a
- * one-kart DemoRace that replays recorded inputs (types/DemoRace.h). */
+/* clCSScenePlayDemo: the attract play demo, a one-kart DemoRace that replays
+ * recorded inputs (types/DemoRace.h). */
 #include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"
@@ -51,11 +51,11 @@ static int *GetDemoItemList() {
     return GetEnemyParam()->GetItemList(mode, cup, round, 0);
 }
 
-/* 0x801634C4..0x8016504C: the attract part, the scene and the race they both
- * run. One file, built -inline deferred, so the source runs against the
- * addresses. The class names in .rodata show it: the first class generated
- * (clCSPartsPlayDemo) writes its names ahead of the code's strings, the next
- * one (clCSScenePlayDemo) behind them. */
+/* The attract part, the scene and the race they both run. One file, built
+ * -inline deferred, so the source runs against the addresses. The class names
+ * in .rodata show it: the first class generated (clCSPartsPlayDemo) writes its
+ * names ahead of the code's strings, the next one (clCSScenePlayDemo) behind
+ * them. */
 
 /* The demo camera's eye and interest, handed to the effects every frame. */
 Vec g_playDemoEye;
@@ -204,7 +204,7 @@ DemoRace::DemoRace(int demo, int record) {
     if (g_cupId == CUP_RB && g_roundIndex == ROUND_INDEX_FIRST) clItemBoxManager_GetOrCreate(0);
     else clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
     ProcessSystemTick(0);
-    CoinSystem_Init(0, 2);
+    CoinSystem_Init(0, COIN_KIND_MARIO);
     ProcessSystemTick(0);
     slot = GetKartStartSlot(0);
     g_kartStartSlot = slot;
@@ -221,7 +221,8 @@ DemoRace::DemoRace(int demo, int record) {
     ProcessSystemTick(0);
     float *matrix = g_carObjects[0]->GetTransformMatrix();
     SceneFlow_SetPlayDemoActive(1);
-    paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
+    paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0],
+                            g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(slot))->full);
     float nearPlane, farPlane;
     scene->GetPerspective(&nearPlane, &farPlane);
@@ -304,13 +305,11 @@ inline void DemoRace::CheckLap() {
 }
 
 inline void DemoRace::CountTimeDown() {
-    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded) {
-        if (g_raceTimeRemaining > 0.0f) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                if (time > 60.0f) time = 60.0f;
-            }
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded && g_raceTimeRemaining > 0.0f) {
+        g_raceTimeRemaining -= 1.0f / 60.0f;
+        if (g_raceTimeRemaining < 0.0f) {
+            g_raceTimeRemaining = 0.0f;
+            if (time > 60.0f) time = 60.0f;
         }
     }
 }

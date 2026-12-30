@@ -33,21 +33,8 @@
 #include <dolphin/gx/GXEnum.h>
 /* clFlowItem: the item-award flow scene (a clFlowProcess) and the item-select
    screen it owns: item grid choice cursor, three-item selection and the result
-   presentation. One original TU, 0x802379F8..0x8023B1A8: the clFlowItem
-   methods first, then ItemSelectState and ItemGridState. The RTTI names
-   "clFlowItem"/"clFlowProcess" sit in this TU's .rodata pool between the
-   tables and the two message strings, and its .sdata holds the sprite-group
-   descriptors of both halves followed by the two RTTI records, so the halves
-   were one file. Built with -RTTI on -rostr -inline deferred,auto: the
-   compiler emits the vtable, base list and RTTI, and generates the functions
-   last to first, so they are defined below in reverse address order.
-
-   Every table and string below is in the .rodata pool (0x803DC0C0..
-   0x803DC318), reached off one section anchor. Split apart, the anchor
-   offsets turn into separate lis/addi pairs, and a pointer past the end of a
-   sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
-   Update__15ItemSelectStateFv and the ItemSelectState ctor only match with the data owned
-   here. */
+   presentation. Built with -inline deferred,auto, which generates the functions
+   last to first. */
 
 /* The question before the item table: choose new items (selected 0) or use
  * the last ones again (1), which are shown on three cards. */
@@ -103,13 +90,15 @@ extern const int g_itemGridIds[6][10] = {
     {24, 31, 35, 34, 33, 18, 37, 16, 47, 51},
     {46, 54, 48, 50, 53, 57, 55, 56, 49, 52},
 };
-static const float choiceX[11] = {102.0f, 144.0f, 185.0f, 227.0f, 269.0f, 310.0f, 352.0f, 394.0f, 435.0f, 477.0f, 532.0f};
+
+static const float choiceX[11] = {102.0f, 144.0f, 185.0f, 227.0f, 269.0f, 310.0f, 352.0f, 394.0f,
+    435.0f, 477.0f, 532.0f};
 static const float choiceY[6] = {230.0f, 261.0f, 292.0f, 323.0f, 354.0f, 385.0f};
 static const int choiceResources[3] = {RES_ITEM_TILE_NEW_N, RES_ITEM_TILE_NEW_E, RES_ITEM_TILE_NEW_W};
 
 clTimerDisp *g_timerDisp;
 
-// Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
+// Sprite-group descriptors, in address order.
 int sRefillChoiceGroup1Id = SPR_ANI_ITEMICON_SEL_LOOP;
 int sRefillChoiceGroup2Id = SPR_ANI_ITEMSEL_CURSOL_R;
 int sRefillChoiceGroup3Id = SPR_ANI_ITEMSEL_CURSOL_L;
@@ -342,11 +331,6 @@ int RefillChoice::AdvanceRow() {
 /* clFlowItem: the item-award flow scene that owns the selection.      */
 /* ------------------------------------------------------------------ */
 
-/* Each sub-object draw is its own inline (RefillChoice / ItemGrid / ItemSelect):
- * the strength-reduced walker of a loop that is the last use of the inline's
- * parameter then reuses the parameter's register (no `mr` copy), as in the
- * target. Loop counters of later loops are separately scoped (`int k`): one
- * shared `i` merges their webs and shifts the callee-saved coloring. */
 inline void RefillChoice::Draw() {
     if (count < 3) {
         for (int i = 0; i < 4; i++) {
@@ -367,10 +351,8 @@ inline void ItemGridState::DrawGrid() {
     int j;
 
     for (int i = 0; i < GRID_GROUPS; i++) {
-        if (groups[i]) {
-            if (groups[i]->sprite->alpha > 0.0f) {
-                groups[i]->sprite->Draw();
-            }
+        if (groups[i] && groups[i]->sprite->alpha > 0.0f) {
+            groups[i]->sprite->Draw();
         }
     }
     TextRenderer *text = TextRenderer::GetInstance();
@@ -410,15 +392,16 @@ inline void ItemSelectState::Ready() {
 /* Function definitions in reverse address order: under -inline deferred
  * the compiler generates them last to first. */
 
-/* RefillChoice's constructor, the file's last function in the binary
- * (0x8023B1A8) and so its first definition: besides the fields it loads
- * the two texts of every item the player has unlocked. */
+/* RefillChoice's constructor, the file's last function in the binary and so
+ * its first definition: besides the fields it loads the two texts of every
+ * item the player has unlocked. */
 static int ChoiceCharacter() {
     int character = g_characterId;
     KeepAtLeast(character, 0);
     if (character >= CHARA_COUNT) character = 0;
     return character;
 }
+
 RefillChoice::RefillChoice() {
     phase = 0;
     timer = 0;
@@ -895,9 +878,9 @@ ItemSelectState::~ItemSelectState() {
     }
     for (int i = 0; i < SELECT_GROUPS; i++)
         if (groups[i]) {
-            delete groups[i];
-            groups[i] = 0;
-        }
+        delete groups[i];
+        groups[i] = 0;
+    }
     for (int i = 0; i < 66; i++) {
         SpriteHandle_Destroy(itemSprites[i]);
         ReleaseResource(Item_GetIconSprite(player->ResolveUnlockedIdByIndex(GridItem(g_itemGridIds, i % 11, i / 11))));
@@ -977,24 +960,22 @@ void ItemSelectState::Update() {
         SetSpriteAlpha(sprites[SPRITE_DIM], fadeAlpha);
         break;
     case ItemSelectState::PHASE_PICK: {
-        if (input->held == MENUCMD_DECIDE) {
-            if (refill->selected == 0 && refill->done == 1) {
-                i = refill->GetColumn();
-                row = refill->row;
-                slots[slotIndex].col = i;
-                slots[slotIndex].row = row;
-                slots[slotIndex].item = GridItem(g_itemGridIds, i, row);
-                refill->SelectChoice(slotIndex, choiceResources);
-                int item = Item_GetIconSprite(playerData->ResolveUnlockedIdByIndex(slots[slotIndex].item));
-                groups[SELECT_PICK + slotIndex]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
-                Sprite *sprite = groups[SELECT_PICK + slotIndex]->sprite;
-                sprite->SetPos(choiceX[i], choiceY[row]);
-                SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
-                groups[SELECT_PACK]->SetAnimParamCached(NewTile(slotIndex), item);
-                ++slotIndex;
-                if (slotIndex > 2) UiSE_Decide();
-                UiSE_KeyPress();
-            }
+        if (input->held == MENUCMD_DECIDE && refill->selected == 0 && refill->done == 1) {
+            i = refill->GetColumn();
+            row = refill->row;
+            slots[slotIndex].col = i;
+            slots[slotIndex].row = row;
+            slots[slotIndex].item = GridItem(g_itemGridIds, i, row);
+            refill->SelectChoice(slotIndex, choiceResources);
+            int item = Item_GetIconSprite(playerData->ResolveUnlockedIdByIndex(slots[slotIndex].item));
+            groups[SELECT_PICK + slotIndex]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
+            Sprite *sprite = groups[SELECT_PICK + slotIndex]->sprite;
+            sprite->SetPos(choiceX[i], choiceY[row]);
+            SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
+            groups[SELECT_PACK]->SetAnimParamCached(NewTile(slotIndex), item);
+            ++slotIndex;
+            if (slotIndex > 2) UiSE_Decide();
+            UiSE_KeyPress();
         }
         if (slotIndex > 2) {
             phase = ItemSelectState::PHASE_PICKED;
@@ -1040,7 +1021,7 @@ inline void RefillChoice::Init() {
         groups[i]->sprite->layer = 6;
     }
     groups[CHOICE_INFO]->sprite->layer = 6;
-    if (g_playerData.HasItem(63) == 1) {
+    if (g_playerData.HasItem(ITEM_GOLD_KOURA) == 1) {
         groups[CHOICE_ICON]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_GOLD_KOURA);
         resource = RES_ITEM_TILE_GOLD_KOURA;
     }
@@ -1147,10 +1128,10 @@ clFlowItem::clFlowItem() {
     InitRumbleController(1);
 }
 
-/* clFlowItem::~clFlowItem @ 0x802381B8: shut the message window and item
- * display down, tear down every sprite resource. The selection is deleted
- * through its out-of-line dtor (one beq); the grid's inline dtor expands in
- * place, and its null check pairs with the guard (double beq on one cr0). */
+/* clFlowItem::~clFlowItem: shut the message window and item display down, tear
+ * down every sprite resource. The selection is deleted through its out-of-line
+ * dtor (one beq); the grid's inline dtor expands in place, and its null check
+ * pairs with the guard (double beq on one cr0). */
 clFlowItem::~clFlowItem() {
     DestroyRumbleController();
     TimerDisp_GetOrCreate()->prio = 4;

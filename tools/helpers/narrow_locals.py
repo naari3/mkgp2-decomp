@@ -16,6 +16,8 @@ unit, and kept when the object stays the same:
 passes repeat until nothing moves. A local that goes into a loop body and
 is read there before it is written would lose its value between two rounds; the
 compiler gives the same code for it, so the script refuses such a move itself.
+Functions with a goto are left out: clang (tools/host_check.py) refuses a jump
+past a declaration with a value.
 Look at the diff all the same, and build before committing.
 """
 import difflib
@@ -56,7 +58,8 @@ def locals_of(c):
             continue
         i, end = m.end(), block_end(c, m.end())
         uses = [i + u.start() for u in re.finditer(r'(?<![\w.])(?<!->)%s\b' % m[4], c[i:end])]
-        if uses:
+        whole = c[c.rfind('\n}', 0, m.start()) + 1:c.find('\n}', i)]
+        if uses and not re.search(r'\bgoto\b', whole):
             yield m, i, end, uses
 
 

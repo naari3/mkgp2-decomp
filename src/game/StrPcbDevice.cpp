@@ -165,8 +165,8 @@ void StrPcb::DrainInputBuffer() {
 
 /* Throws away what the UART has received. */
 static void DrainUart() {
-    long count;
     for (int i = 0; i < 20; i++) {
+        long count;
         if (AmUart_GetRxCount(0, &count) == 0 && count > 0) {
             while (count-- > 0) {
                 AmUart_GetByte(0);

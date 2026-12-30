@@ -9,10 +9,10 @@
 /* Formats into a stack buffer with interrupts off and reports it, while
  * the debug display option is on. */
 void DebugPrintf(const char *fmt, ...) {
-    char buf[1028];
-    va_list args;
 
     if (g_backupData.options.debugDisplay != 0) {
+        va_list args;
+        char buf[1028];
         int enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(buf, fmt, args);

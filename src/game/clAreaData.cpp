@@ -12,6 +12,7 @@
 #include "game/types/Vec.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/operator_new.h"
+#include "game/KeepWithin.h"
 
 #include <dolphin/mtx.h>
 
@@ -77,7 +78,6 @@ struct clAreaDataExact : clAreaData {
     float minX, minZ;
     virtual ~clAreaDataExact() {}
     virtual unsigned char Contains(Vec *pos) {
-        Vec d;
         if (pos->x < minX || pos->x > maxX || pos->z < minZ || pos->z > maxZ) {
             return 0;
         }
@@ -88,6 +88,7 @@ struct clAreaDataExact : clAreaData {
             return 0;
         }
         for (int i = 0; i < 4; i++) {
+            Vec d;
             PSVECSubtract(pos, &p[i], &d);
             if (PSVECDotProduct(&n[i], &d) < 0.0f) {
                 return 0;
@@ -141,15 +142,11 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
             minX = maxX = p[i].x;
             minZ = maxZ = p[i].z;
         } else {
-            if (p[i].x < minX) {
-                minX = p[i].x;
-            }
+            KeepAtMost(minX, p[i].x);
             if (p[i].x > maxX) {
                 maxX = p[i].x;
             }
-            if (p[i].z < minZ) {
-                minZ = p[i].z;
-            }
+            KeepAtMost(minZ, p[i].z);
             if (p[i].z > maxZ) {
                 maxZ = p[i].z;
             }
@@ -159,15 +156,11 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
 
 /* Grows the x/z bounds to take in p. */
 inline void clAreaDataSimple::Extend(const Vec *p) {
-    if (p->x < minX) {
-        minX = p->x;
-    }
+    KeepAtMost(minX, p->x);
     if (p->x > maxX) {
         maxX = p->x;
     }
-    if (p->z < minZ) {
-        minZ = p->z;
-    }
+    KeepAtMost(minZ, p->z);
     if (p->z > maxZ) {
         maxZ = p->z;
     }

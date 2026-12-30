@@ -1,4 +1,4 @@
-/* 0x8010F40C..0x8011040C: the Pooka item (ITEM_POOKA, it_s_01_pooka.dat). */
+/* The Pooka item (ITEM_POOKA, it_s_01_pooka.dat). */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -282,11 +282,9 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->FallUnlessTimeout(-0.1f);
     if (work->directHit != 0) {

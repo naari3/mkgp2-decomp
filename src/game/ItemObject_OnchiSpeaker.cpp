@@ -1,5 +1,5 @@
-/* 0x800EE120..0x800EF2DC: the tone-deaf speaker item (ITEM_ONCHI_SPEAKER,
- * it_j_02_onchi_speaker.dat). */
+/* The tone-deaf speaker item (ITEM_ONCHI_SPEAKER, it_j_02_onchi_speaker.dat).
+ */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
@@ -247,11 +247,9 @@ void Item_OnchiSpeaker_StickAndFade(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->EaseScale(3.0f);
     switch (self->mode) {

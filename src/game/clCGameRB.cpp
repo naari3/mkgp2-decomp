@@ -1,6 +1,6 @@
-/* 0x8013558C..0x801375D8: clCGameRB, the challenge game of the RAINBOW STAGE
- * (CUP_RB_CHALLENGE): a race against one computer rival (RIRival), which
- * follows fixed routes (RRPathFollower) and picks its tactics each frame. */
+/* clCGameRB, the challenge game of the RAINBOW STAGE (CUP_RB_CHALLENGE): a
+ * race against one computer rival (RIRival), which follows fixed routes
+ * (RRPathFollower) and picks its tactics each frame. */
 #include "game/Clamp.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/RaceSound.h"
@@ -101,7 +101,6 @@ struct RIRival {
     void PickItem(float dist);
 };
 
-/* This unit's .rodata, 0x803580F8..0x8035C23E. */
 extern const Vec g_rivalRoute0a[207] = {
     { 4090.0376f, 301.0f, -1079.1754f }, { 4086.0151f, 301.0f, -1035.2985f }, { 4083.388f, 301.0f, -966.2849f },
     { 4084.1116f, 301.0f, -890.7938f }, { 4084.7517f, 301.0f, -824.0132f }, { 4085.4475f, 301.0f, -751.4257f },
@@ -577,6 +576,7 @@ extern const Vec g_rivalRoute2b[228] = {
     { -4030.356f, -198.9996f, 5257.438f }, { -4099.585f, -198.9996f, 5249.789f }, { -4175.017f, -199.0002f, 5246.8804f },
     { -4247.6f, -199.0002f, 5245.916f }, { -4328.893f, -199.0002f, 5244.836f }, { -4410.186f, -199.0002f, 5243.756f }
 };
+
 struct RRPathRoute {
     const Vec *pts;
     int count;
@@ -619,9 +619,11 @@ RIRival::RIRival(PathManager *paths, int startSlot, const RIRivalInfo *course) {
     path = paths;
     GetStartPosition(startSlot, &pos.x, &pos.y, &pos.z);
     if (g_ccClass == CCCLASS_150) {
-        car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, 5, 0, 0);
+        car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(),
+                              GetCcClass(), 0, 0, 5, 0, 0);
     } else {
-        car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, -1, 0, 0);
+        car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(),
+                              GetCcClass(), 0, 0, -1, 0, 0);
     }
     car->SetPosition(&pos);
     car->GetDriver()->itemBus->OrMask(ITEMFX_UNHITTABLE);
@@ -858,31 +860,31 @@ inline void RIRival::PickAccel(float dist) {
 
 /* A banana for a player behind, something to throw at one ahead. */
 inline void RIRival::PickItem(float dist) {
-        if (dist < -50.0f) {
-            item = ITEM_BANANA;
-        } else if (dist > 50.0f) {
-            if (dist < 500.0f) {
-                int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
-                    (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
-                if (roll < info->nearWeight[0]) {
-                    item = ITEM_BLACK_KOURA;
-                } else if (roll - info->nearWeight[0] < info->nearWeight[1]) {
-                    item = ITEM_BANANA_HOU_2;
-                } else {
-                    item = ITEM_MIDORI_KOURA;
-                }
+    if (dist < -50.0f) {
+        item = ITEM_BANANA;
+    } else if (dist > 50.0f) {
+        if (dist < 500.0f) {
+            int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
+                (info->nearWeight[0] + info->nearWeight[1] + info->nearWeight[2]);
+            if (roll < info->nearWeight[0]) {
+                item = ITEM_BLACK_KOURA;
+            } else if (roll - info->nearWeight[0] < info->nearWeight[1]) {
+                item = ITEM_BANANA_HOU_2;
             } else {
-                int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
-                    (info->farWeight[0] + info->farWeight[1] + info->farWeight[2]);
-                if (roll < info->farWeight[0]) {
-                    item = ITEM_BLACK_KOURA;
-                } else if (roll - info->farWeight[0] < info->farWeight[1]) {
-                    item = ITEM_BANANA_HOU_2;
-                } else {
-                    item = ITEM_MIDORI_KOURA;
-                }
+                item = ITEM_MIDORI_KOURA;
+            }
+        } else {
+            int roll = (int)OSTicksToMilliseconds(OSGetTick()) %
+                (info->farWeight[0] + info->farWeight[1] + info->farWeight[2]);
+            if (roll < info->farWeight[0]) {
+                item = ITEM_BLACK_KOURA;
+            } else if (roll - info->farWeight[0] < info->farWeight[1]) {
+                item = ITEM_BANANA_HOU_2;
+            } else {
+                item = ITEM_MIDORI_KOURA;
             }
         }
+    }
 }
 
 /* The next item comes after a while. */
@@ -907,10 +909,8 @@ void RIRival::Tactics() {
     if (info == 0 || !IsRaceStarted() || holdFrames > 0) {
         return;
     }
-    if (fast) {
-        if (car->ApplyBoost(SPEEDCLASS_ROCKET_START, info->driftBoost)) {
-            fast = 0;
-        }
+    if (fast && car->ApplyBoost(SPEEDCLASS_ROCKET_START, info->driftBoost)) {
+        fast = 0;
     }
     aim = follower->target;
     dir = follower->dir;

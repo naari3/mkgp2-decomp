@@ -1,5 +1,5 @@
-/* 0x8011CC34..0x8011D118: the sea urchin (ITEM_UNIBO, it_u_05_uni.dat) and
- * the urchin stuck on a kart. */
+/* The sea urchin (ITEM_UNIBO, it_u_05_uni.dat) and the urchin stuck on a kart.
+ */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/ItemFinish.h"
@@ -98,18 +98,14 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         work->timers[1] = 5;
     }
     self->BackOnTrackAfter(work->timers[1]);
-    if (work->timers[3] == 0) {
-        if (!work->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
-            work->timers[0] = 0;
-        }
+    if (work->timers[3] == 0 && !work->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
+        work->timers[0] = 0;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.1f)) {
-            SoundMgr_EndSE(SE_UNIBO_LOOP, work->seCh);
-            ItemTracker_ReleaseLock(self);
-            self->FreeToPool();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.1f)) {
+        SoundMgr_EndSE(SE_UNIBO_LOOP, work->seCh);
+        ItemTracker_ReleaseLock(self);
+        self->FreeToPool();
+        return;
     }
     Float_StepUp(&work->t, 0.05f, 1.0f);
     Angle_TurnBy(work->phase, -5.0f);

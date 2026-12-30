@@ -1,4 +1,4 @@
-/* ItemSelect, 0x8006012C..0x80061054: a kart's item roulette. */
+/* ItemSelect: a kart's item roulette. */
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
 #include "game/SoundIds.h"

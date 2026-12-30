@@ -197,8 +197,6 @@ bool AnimState::Step() {
     signed char i;
     signed char valueCount;
     signed char key;
-    signed char n;
-    float t;
 
     if (entries == 0) {
         return false;
@@ -213,7 +211,9 @@ bool AnimState::Step() {
     valueCount = 0;
     signed char res = -1;
     while (e->type != ANIMTRACK_END) {
+        float t;
         if (e->type == ANIMTRACK_KEYS) {
+            signed char n;
             switch (timerOn[i]) {
             case ANIMTIMER_OFF:
                 t = 0.0f;

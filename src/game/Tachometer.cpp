@@ -196,9 +196,6 @@ static int Tach_GlyphRes(int glyph) {
 /* The speed's three digits, the unit and the panel, placed and scaled (not in VS). */
 int Tachometer_RenderDigits() {
     float onesY;
-    float onesX;
-    float tensX;
-    float hundredsX;
 
     if (!g_tachometer_isInitialized) {
         return 0;
@@ -206,19 +203,19 @@ int Tachometer_RenderDigits() {
     if (g_gameMode != GAMEMODE_VS) {
         int speed = Tach_GetDigitSpeed();
 
-        onesX = g_tachometer_offsetX + s_tachPos[2].x - g_tachometer_slideX;
+        float onesX = g_tachometer_offsetX + s_tachPos[2].x - g_tachometer_slideX;
         onesY = g_tachometer_offsetY + s_tachPos[2].y;
         SpriteLayer_SetResource(g_tachSprites[TACHSPR_ONES], Tach_GlyphRes(s_tachGlyph[speed % 10]));
         SpriteHandle_SetPos(g_tachSprites[TACHSPR_ONES], onesX, onesY);
         SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_ONES], 1);
 
-        tensX = g_tachometer_offsetX + s_tachPos[1].x - g_tachometer_slideX;
+        float tensX = g_tachometer_offsetX + s_tachPos[1].x - g_tachometer_slideX;
         float tensY = g_tachometer_offsetY + s_tachPos[1].y;
         SpriteLayer_SetResource(g_tachSprites[TACHSPR_TENS], Tach_GlyphRes(s_tachGlyph[speed / 10 % 10]));
         SpriteHandle_SetPos(g_tachSprites[TACHSPR_TENS], tensX, tensY);
         SpriteHandle_SetActiveFlag(g_tachSprites[TACHSPR_TENS], 1);
 
-        hundredsX = g_tachometer_offsetX + s_tachPos[0].x - g_tachometer_slideX;
+        float hundredsX = g_tachometer_offsetX + s_tachPos[0].x - g_tachometer_slideX;
         float hundredsY = g_tachometer_offsetY + s_tachPos[0].y;
         SpriteLayer_SetResource(g_tachSprites[TACHSPR_HUNDREDS], Tach_GlyphRes(s_tachGlyph[speed / 100 % 10]));
         SpriteHandle_SetPos(g_tachSprites[TACHSPR_HUNDREDS], hundredsX, hundredsY);

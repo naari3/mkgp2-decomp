@@ -204,9 +204,9 @@ void clEzMenu::Draw() {
 
 /* Fades the title (sprites 0..6) in from black like TickSelectFadeIn. */
 void clEzMenu::TickTitleFadeIn() {
-    unsigned int v = fade->Value();
+    unsigned int brightness = fade->Value();
     for (int i = 0; i < 6; ++i) {
-        sprites[i].SetColor((v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255);
+        sprites[i].SetColor((brightness << 24) | ((brightness & 255) << 16) | ((brightness & 255) << 8) | 255);
     }
     fade->Step();
     if (fade->Done()) {
@@ -228,9 +228,9 @@ void clEzMenu::DrawTitle() { DrawFirstSprites(); }
 /* Fades the title (sprites 0..6) out and the choices (12..19) in, then
  * resets the steering board's commands and waits on the page. */
 void clEzMenu::TickTitleToSelect() {
-    unsigned char v = fade->Value();
-    SetColorRange(0, 6, WithAlpha(0xFFFFFF00, v));
-    SetAlphaRange(12, 19, 255 - v);
+    unsigned char brightness = fade->Value();
+    SetColorRange(0, 6, WithAlpha(0xFFFFFF00, brightness));
+    SetAlphaRange(12, 19, 255 - brightness);
     fade->Step();
     if (fade->Done()) {
         SetColorRange(0, 6, 0xFFFFFF00);
@@ -244,9 +244,9 @@ void clEzMenu::TickTitleToSelect() {
 
 /* The reverse of TickTitleToSelect, back to waiting on the title. */
 void clEzMenu::TickSelectToTitle() {
-    unsigned char v = fade->Value();
-    SetColorRange(0, 6, WithAlpha(0xFFFFFF00, (unsigned char)(255 - v)));
-    SetAlphaRange(12, 19, v);
+    unsigned char brightness = fade->Value();
+    SetColorRange(0, 6, WithAlpha(0xFFFFFF00, (unsigned char)(255 - brightness)));
+    SetAlphaRange(12, 19, brightness);
     fade->Step();
     if (fade->Done()) {
         SetColorRange(0, 6, 0xFFFFFFFF);
@@ -264,9 +264,9 @@ void clEzMenu::DrawTitleAndSelect() {
  * the brightness, the sprites stay opaque); then resets the steering
  * board's commands and waits on the page. */
 void clEzMenu::TickSelectFadeIn() {
-    unsigned int v = fade->Value();
+    unsigned int brightness = fade->Value();
     for (int i = 6; i < 19; ++i) {
-        sprites[i].SetColor((v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255);
+        sprites[i].SetColor((brightness << 24) | ((brightness & 255) << 16) | ((brightness & 255) << 8) | 255);
     }
     fade->Step();
     if (fade->Done()) {
@@ -307,9 +307,9 @@ void clEzMenu::DrawSelect() {
 }
 
 void clEzMenu::TickSelectToOption() {
-    unsigned char v = fade->Value();
-    SetColorRange(12, 19, WithAlpha(0xFFFFFF00, (unsigned char)(255 - v)));
-    SetAlphaRange(19, 26, v);
+    unsigned char brightness = fade->Value();
+    SetColorRange(12, 19, WithAlpha(0xFFFFFF00, (unsigned char)(255 - brightness)));
+    SetAlphaRange(19, 26, brightness);
     fade->Step();
     if (fade->Done()) {
         SetColorRange(12, 26, 0xFFFFFFFF);
@@ -318,9 +318,9 @@ void clEzMenu::TickSelectToOption() {
 }
 
 void clEzMenu::TickOptionToSelect() {
-    unsigned char v = fade->Value();
-    SetColorRange(12, 19, WithAlpha(0xFFFFFF00, v));
-    SetAlphaRange(19, 26, 255 - v);
+    unsigned char brightness = fade->Value();
+    SetColorRange(12, 19, WithAlpha(0xFFFFFF00, brightness));
+    SetAlphaRange(19, 26, 255 - brightness);
     fade->Step();
     if (fade->Done()) {
         SetColorRange(12, 26, 0xFFFFFFFF);
@@ -366,11 +366,11 @@ void clEzMenu::DrawOption() {
 void clEzMenu::TickOptionToLevel() {
     unsigned int c;
     unsigned int c2;
-    unsigned char v = fade->Value();
-    c = 0xFFFFFF00 | (unsigned char)(255 - v);
+    unsigned char brightness = fade->Value();
+    c = 0xFFFFFF00 | (unsigned char)(255 - brightness);
     SetColorRange(6, 12, c);
     SetColorRange(19, 26, c);
-    c2 = 0xFFFFFF00 | v;
+    c2 = 0xFFFFFF00 | brightness;
     SetColorRange(26, 32, c2);
     SetColorRange(32, 35, c2);
     fade->Step();
@@ -387,11 +387,11 @@ void clEzMenu::TickOptionToLevel() {
 void clEzMenu::TickLevelToOption() {
     unsigned int c;
     unsigned int c2;
-    unsigned char v = fade->Value();
-    c = 0xFFFFFF00 | v;
+    unsigned char brightness = fade->Value();
+    c = 0xFFFFFF00 | brightness;
     SetColorRange(6, 12, c);
     SetColorRange(19, 26, c);
-    c2 = 0xFFFFFF00 | (unsigned char)(255 - v);
+    c2 = 0xFFFFFF00 | (unsigned char)(255 - brightness);
     SetColorRange(26, 32, c2);
     SetColorRange(32, 35, c2);
     fade->Step();
@@ -414,18 +414,18 @@ void clEzMenu::DrawOptionAndLevel() {
  * confirms and fades out. */
 void clEzMenu::TickLevel() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
-    float v = input->GetSteering();
-    if (v >= -1.0f && v <= -0.6666f) {
+    float steering = input->GetSteering();
+    if (steering >= -1.0f && steering <= -0.6666f) {
         level = 0;
-    } else if (v > (-0.6666f) && v <= -0.3333f) {
+    } else if (steering > (-0.6666f) && steering <= -0.3333f) {
         level = 1;
-    } else if (v > (-0.3333f) && v <= 0.0f) {
+    } else if (steering > (-0.3333f) && steering <= 0.0f) {
         level = 2;
-    } else if (v > 0.0f && v <= 0.3333f) {
+    } else if (steering > 0.0f && steering <= 0.3333f) {
         level = 3;
-    } else if (v > 0.3333f && v <= 0.6666f) {
+    } else if (steering > 0.3333f && steering <= 0.6666f) {
         level = 4;
-    } else if (v > 0.6666f && v <= 1.0f) {
+    } else if (steering > 0.6666f && steering <= 1.0f) {
         level = 5;
     }
     sprites[32].SetRect(&menuLevelLabel[level], 0, 0);
@@ -451,12 +451,12 @@ void clEzMenu::DrawLevel() {
 /* The grey is written out in each call; a local holding the packed colour
  * changes which saved register the loop offset gets. */
 void clEzMenu::TickLevelFadeOut() {
-    unsigned int v = fade->Value();
+    unsigned int brightness = fade->Value();
     for (int i = 26; i < 32; ++i) {
-        sprites[i].SetColor(Color_PackRGBA(v, v, v, 255));
+        sprites[i].SetColor(Color_PackRGBA(brightness, brightness, brightness, 255));
     }
     for (int i = 32; i < 35; ++i) {
-        sprites[i].SetColor(Color_PackRGBA(v, v, v, 255));
+        sprites[i].SetColor(Color_PackRGBA(brightness, brightness, brightness, 255));
     }
     fade->Step();
     if (fade->Done()) {

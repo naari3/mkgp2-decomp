@@ -20,6 +20,7 @@
 #include "game/StrPcbDevice.h"
 #include "game/types/clEffectSteering.h"
 #include "game/Debug.h"
+#include "game/KeepWithin.h"
 
 namespace nsEffectSteering {
 /* The steering actions' base; ef_speed.cpp's clAction is another class,
@@ -35,7 +36,7 @@ struct clAction {
 struct ESRing {
     ESRing(int n) : count(n)
     {
-        if (count < 3) count = 3;
+        KeepAtLeast(count, 3);
         count++;
         samples = 0;
         samples = new float[count];
@@ -435,11 +436,10 @@ int clEffectSteering::InitForSplit(int value, float duration) {
 /* Rocks the wheel back and forth by value a frame, turning every 2 x cycle
  * seconds (the first time after cycle), with force final_value. */
 int clEffectSteering::InitForShake(float duration, float value, float cycle, float final_value) {
-    clActionShake *shake;
     if (!initStandard(ESINPUT_SHAKE, duration)) {
         return 0;
     }
-    shake = this->shake.get();
+    clActionShake *shake = this->shake.get();
     shake->Reset();
     shake->amp = value;
     shake->out = final_value;

@@ -1,16 +1,13 @@
 /*
- * 0x8022CE04..0x802300C8: clEFacePoly / clEFacePolyEffect, the item
- * reaction drawn over a rival's face icon (pen scribble, pencil, ...).
- * Source file name from the rodata strings: imamura/EnmyFaceEffect.cpp.
- * The TU owns .rodata 0x803DAB54..0x803DAE88 and .bss 0x80679CE0..0x80679DE8.
+ * clEFacePoly / clEFacePolyEffect, the item reaction drawn over a rival's face
+ * icon (pen scribble, pencil, ...). Source file name from the rodata strings:
+ * imamura/EnmyFaceEffect.cpp.
  *
  * Built with -inline deferred -RTTI on -rostr: each vtable and RTTI name is
  * emitted with its class's destructor, which puts __vt__11clEFacePoly before
  * the switch tables and __vt__17clEFacePolyEffect after them, as in the
- * target. The real TU probably starts earlier (EnemyFaceDraw at 0x8022BFA8
- * reads the pool 0x803DA710 that ends where this .rodata starts). The
- * .rodata keeps MWCC's 8-byte alignment; the linker's padding before it is
- * the zero word at 0x803DA70C after clEnemyFace.cpp's names.
+ * target. The real TU probably starts earlier (the function that draws a
+ * rival's face reads the pool that ends where this .rodata starts).
  */
 
 #include "game/types/Vec2.h"
@@ -33,7 +30,7 @@
 #include "game/clNormal3D.h"
 
 /* Shared float table of a common header: every TU that includes it carries a
- * copy at the start of its .rodata (here 0x803DA710, never referenced). */
+ * copy at the start of its .rodata (never referenced). */
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/kart_bounds.h"
@@ -50,7 +47,10 @@
 #include "sysdolphin/baselib/cobj.h"
 
 /* Sprite ids: [0..8] item faces, [9] the crown (rank 1), [10] RES_CP_FACE_MARIO, [11] RES_CP_MARIO_CAP. */
-static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI, RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, RES_CP_MARIO_CAP, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN,
+    RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI,
+    RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, RES_CP_MARIO_CAP, 0x0, 0x0, 0x0, 0x0, 0x0,
+    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 /* Quads: two rows of four corners each (upper half, lower half). */
 static const Vec sQuadNormal[16] = {
     {-31.0f, 0.0f, 0.0f},
@@ -70,6 +70,7 @@ static const Vec sQuadNormal[16] = {
     {35.649998f, 0.0f, 0.0f},
     {-35.649998f, 0.0f, 0.0f}
 };
+
 static const Vec sQuadStandard[8] = {
     {-35.649998f, 0.0f, 0.0f},
     {35.649998f, 0.0f, 0.0f},
@@ -80,6 +81,7 @@ static const Vec sQuadStandard[8] = {
     {35.649998f, 0.0f, 0.0f},
     {-35.649998f, 0.0f, 0.0f}
 };
+
 static const Vec sQuadRight[8] = {
     {-35.649998f, 0.0f, 0.0f},
     {35.649998f, 0.0f, 0.0f},
@@ -90,6 +92,7 @@ static const Vec sQuadRight[8] = {
     {35.649998f, 0.0f, 0.0f},
     {-35.649998f, 0.0f, 0.0f}
 };
+
 static const Vec sQuadWide[8] = {
     {-50.70222f, 0.0f, 0.0f},
     {50.70222f, 0.0f, 0.0f},
@@ -100,6 +103,7 @@ static const Vec sQuadWide[8] = {
     {50.70222f, 0.0f, 0.0f},
     {-50.70222f, 0.0f, 0.0f}
 };
+
 static const Vec sQuadTop[4] = {
     {-31.0f, 20.0f, 0.0f},
     {31.0f, 20.0f, 0.0f},
@@ -227,7 +231,7 @@ void clEFacePolyEffect::Start(int item) {
         break;
     }
     ItemEffectBus items = *owner->itemBus;
-    if (items.HasFlag(4) == 1) {
+    if (items.HasFlag(ITEMFX_SQUASH) == 1) {
         UpdSquash();
     }
     switch (item) {
@@ -627,7 +631,7 @@ void clEFacePolyEffect::UpdSquash() {
             rot.z -= 360.0f;
         }
         ItemEffectBus items = *owner->itemBus;
-        if (!items.HasFlag(4) && rot.z <= 8.0f) {
+        if (!items.HasFlag(ITEMFX_SQUASH) && rot.z <= 8.0f) {
             Clear();
         }
         return;
@@ -1204,13 +1208,13 @@ void clEFacePoly::DrawPoly() {
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     GXSetNumChans(1);
-    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetNumTevStages(1);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
     GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     GXSetCurrentMtx(GX_PNMTX0);
     HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj, view);
     GXLoadPosMtxImm(view, GX_PNMTX0);

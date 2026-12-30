@@ -1,5 +1,4 @@
-/* 0x80108484..0x801092B0: the firecracker item (ITEM_KANNSYAKU_DAMA,
- * it_c_11_kansyakudama.dat). */
+/* The firecracker item (ITEM_KANNSYAKU_DAMA, it_c_11_kansyakudama.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -53,7 +52,6 @@ ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { DEG_TO_RAD(-2.5f), DEG_TO_RAD(-12.0f), 0.0f }
 };
 
-/* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
 unsigned char g_kannsyakuDamaModelIndex[] = { /* by variant */
     ITEMMODEL_IT_C_11_KANSYAKU_AKA,      /* red */
     ITEMMODEL_IT_C_11_KANSYAKU_KI,       /* yellow */
@@ -71,6 +69,19 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *work);
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *work);
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *work);
 void Item_KannsyakuDama_PieceTick(ItemObject *self);
+
+/* Thrown: breaks up into five pieces. */
+static inline void SpawnPieces(ItemWorkCommon *work) {
+    for (int i = 0; i < 5; i++) {
+        ItemObject *piece = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
+        if (piece) {
+            piece->variant = (signed char)i;
+            piece->common.SetAliasFrom(*work);
+            piece->common.SetUserFrom(*work);
+            Vec3_Copy(&piece->common.dir, &work->dir);
+        }
+    }
+}
 
 /* The firecracker bag in the hand: when used it throws five firecrackers
  * (Item_KannsyakuDama_PieceTick, variants 0..4) and is gone. */
@@ -99,15 +110,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         if (work->launch) {
             self->sprite.animated = 1;
             if (work->launch == ITEM_LAUNCH_RELEASE) {
-                for (int i = 0; i < 5; i++) {
-                    ItemObject *piece = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
-                    if (piece) {
-                        piece->variant = (signed char)i;
-                        piece->common.SetAliasFrom(*work);
-                        piece->common.SetUserFrom(*work);
-                        Vec3_Copy(&piece->common.dir, &work->dir);
-                    }
-                }
+                SpawnPieces(work);
             }
             Item_FreeAndClear(&work->child);
             work->launch = 0;
@@ -304,11 +307,9 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->FallUnlessTimeout(-0.1f);
     self->EaseScale(2.0f);

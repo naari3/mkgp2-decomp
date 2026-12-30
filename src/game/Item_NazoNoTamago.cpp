@@ -1,5 +1,4 @@
-/* 0x8011040C..0x80111124: the mystery egg (ITEM_NAZO_NO_TAMAGO,
- * it_p_03_mystery_egg.dat). */
+/* The mystery egg (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat). */
 #include "game/SoundIds.h"
 #include "game/DegToRad.h"
 #include "game/voice/RaceVoice.h"
@@ -256,11 +255,9 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (self->mode == ITEM_REACT_FELL) {
         self->velocity.y += -0.1f;

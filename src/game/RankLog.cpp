@@ -544,11 +544,10 @@ int DateTitle_GetHourSlot(void)
 {
     OSCalendarTime td;
     long long now;
-    int hour;
 
     now = OSGetTime();
     OSTicksToCalendarTime(now, &td);
-    hour = td.hour;
+    int hour = td.hour;
     if (hour < 5 || hour >= 22) {
         return 13;
     }
@@ -1052,7 +1051,6 @@ clRankLog::~clRankLog() {}
  * slowed below half speed in (and counts each zone it left without), and
  * marks the item boxes it hit. */
 void clRankLog::UpdatePerFrame() {
-    int coins;
     int rank;
 
     clCarObject *car = GetPlayerCarObject();
@@ -1066,7 +1064,7 @@ void clRankLog::UpdatePerFrame() {
         return;
     }
     rank = car->GetDriver()->rank;
-    coins = car->GetDriver()->coins;
+    int coins = car->GetDriver()->coins;
     float (*m)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos = {0.0f, 0.0f, 0.0f};
     Mtx_GetTranslation(&pos, m);

@@ -64,8 +64,7 @@ SuikaBallObj::~SuikaBallObj() {
  * kept on the ground (bounced), rolled, and slowed by goal, ground or air
  * drag; gravity. */
 void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float radius) {
-    Mtx kick_rotation;
-    Vec contact, normal, delta, work, center, right, forward;
+    Vec contact, normal, delta, work;
     float ground;
     hit = 0;
     float distance = radius + this->radius;
@@ -73,12 +72,14 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
     float old_y = pos.y;
     float old_z = pos.z;
     if (kart && kart_velocity) {
+        Vec center;
+        Vec right;
+        Vec forward;
         Mtx_GetAxisX(&right, kart);
         Mtx_GetAxisZ(&forward, kart);
         Mtx_GetTranslation(&center, kart);
         PSVECSubtract(&pos, &center, &delta);
         if (PSVECMag(&delta) < distance) {
-            float side_abs;
             hit = 1;
             PSVECNormalize(&delta, &delta);
             pos.x = delta.x * distance + center.x;
@@ -94,6 +95,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
             work.z = delta.z * radius;
             float forward_dot = PSVECDotProduct(&work, &forward);
             if (forward_dot) {
+                float side_abs;
                 float side = PSVECDotProduct(&work, &right);
                 if (side < 0.0f) {
                     side_abs = -side;
@@ -107,6 +109,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
                     velocity.z += 2.0f * (kart[2][2] * speed);
                     spin = 0.0f;
                 } else if (side_abs <= this->radius * (inner + outer)) {
+                    Mtx kick_rotation;
                     float ratio = (side_abs - this->radius * inner) / (this->radius * outer);
                     if (side < 0.0f) {
                         ratio *= -1.0f;
@@ -154,7 +157,6 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
     old_points[3].y = old_y;
     old_points[3].z = old_z - this->radius;
     Vec new_points[4] = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
-    Mtx rolling_rotation;
     new_points[0].x = pos.x + this->radius;
     new_points[0].y = pos.y;
     new_points[0].z = pos.z;
@@ -199,6 +201,7 @@ void SuikaBallObj::UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float rad
         }
     }
     if (obj) {
+        Mtx rolling_rotation;
         if (spin != 0.0f) {
             PSMTXRotAxisRad(rolling_rotation, &spinAxis, 0.01f * (MTXDegToRad(180.0f) * spin));
             PSMTXConcat(rolling_rotation, mtx, mtx);

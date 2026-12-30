@@ -141,10 +141,9 @@ void clCrsDisp::SetPath(PathManager *pm) {
         return;
     }
     path = pm;
-    PathEntry *e;
     int n = 0;
     for (int i = 0; i < 8; i++) {
-        e = pm->GetEntry(i);
+        PathEntry *e = pm->GetEntry(i);
         if (e == 0 || e->node == -1) {
             continue;
         }
@@ -223,14 +222,11 @@ static void SetMarkerVisible(int sprite, int showAll, bool sameSegment) {
 void clCrsDisp::UpdateMarkers() {
     float px = 0.0f;
     float pz = 0.0f;
-    PathEntry *e;
     struct {
         int mySegment;
         int showAll;
         int playerId;
     } marker;
-    int i;
-    int slot;
     int me = GetDisplayBufferIndex();
     marker.mySegment = self->lapSegment;
     if (g_cupId == CUP_YI) {
@@ -238,12 +234,12 @@ void clCrsDisp::UpdateMarkers() {
     } else {
         marker.showAll = 0;
     }
-    for (i = 7; i >= 0; i--) {
+    for (int i = 7; i >= 0; i--) {
         if (order[i] == -1) {
             continue;
         }
-        e = path->GetEntry(i);
-        slot = i + 3;
+        PathEntry *e = path->GetEntry(i);
+        int slot = i + 3;
         marker.playerId = e->kart->slot;
         if (marker.playerId >= 0 && marker.playerId <= 3) {
             if (marker.playerId == me) {

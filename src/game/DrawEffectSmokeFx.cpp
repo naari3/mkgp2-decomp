@@ -1,6 +1,6 @@
-/* DrawEffect callbacks, 0x800C27D4..0x800C4C30: hearts, the surprise ball,
- * star rings, Wario's gas, smoke clouds, sparkles (eff_kira2.dat), the oil
- * pool, the rakugaki pen's ink, the kakukaku smoke and Peach's feathers. */
+/* DrawEffect callbacks: hearts, the surprise ball, star rings, Wario's gas,
+ * smoke clouds, sparkles (eff_kira2.dat), the oil pool, the rakugaki pen's
+ * ink, the kakukaku smoke and Peach's feathers. */
 #include "game/GameIds.h"
 #include "game/DegToRad.h"
 #include "game/DrawEffectAccess.h"
@@ -723,8 +723,8 @@ void DrawEffect::Kakukaku_FollowItem(Vec pos, float scale, float alpha) {
         slot.alpha = alpha;
         for (int i = 0; i < 3; i++) {
             if (group->children[i] != 0) {
-                                Vec dir;
-float lineFactor;
+                Vec dir;
+                float lineFactor;
                 group->children[i]->slot.alpha = alpha;
                 switch (variant) {
                 case 0:
@@ -805,11 +805,9 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         self->work.tumble.fall = Rand_RangeFloat(0.5f, 1.5f);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
-        if (self->work.timers[0] == 0) {
-            if (self->FadeStepToZero(0.05f)) {
-                self->Free();
-                return;
-            }
+        if (self->work.timers[0] == 0 && self->FadeStepToZero(0.05f)) {
+            self->Free();
+            return;
         }
         break;
     }

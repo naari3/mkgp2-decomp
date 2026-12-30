@@ -1,5 +1,4 @@
-/* 0x80119234..0x801193F4: the magnet (ITEM_MAGNET, it_w_07_magnet.dat) while
- * held. */
+/* The magnet (ITEM_MAGNET, it_w_07_magnet.dat) while held. */
 #include "game/types/ItemObject.h"
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"

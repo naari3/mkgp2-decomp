@@ -21,6 +21,7 @@
 #include "game/KartPosition.h"
 #include "game/SafeDelete.h"
 #include "game/speed_curves.h"
+#include "game/KeepWithin.h"
 
 extern "C" {
 /* a sysdolphin helper no header in include/ declares */
@@ -121,9 +122,7 @@ clKPTrap::clKPTrap() {
             if (e->faceCount) {
                 e->faces = new SpecialFaceSource[e->faceCount];
                 int n = DList_GetWorldFaces(a, pobj, e->faces, e->faceCount);
-                if (n < e->faceCount) {
-                    e->faceCount = n;
-                }
+                KeepAtMost(e->faceCount, n);
             }
             Vec pos;
             GetTranslation(e->jobj, &pos);

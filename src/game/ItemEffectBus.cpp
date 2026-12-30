@@ -1,6 +1,5 @@
-/* 0x8009107C..0x80091FD4: ItemEffectBus, the item effects a kart is under
- * (KartDriver::itemBus) and what starting and ending them does to the
- * driver. */
+/* ItemEffectBus, the item effects a kart is under (KartDriver::itemBus) and
+ * what starting and ending them does to the driver. */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/GameIds.h"
 #include "game/types/KartDriver.h"
@@ -574,7 +573,7 @@ ItemEffectBus::ItemEffectBus(KartDriver *driver) {
     unusedTimer = 0.0f;
     slipYawRate = 0.0f;
     lean = 0.0f;
-    heldItemType = 0;
+    stuckItemKind = 0;
     struckFrames = 0;
 }
 

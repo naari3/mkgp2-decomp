@@ -1,5 +1,4 @@
-/* 0x800FEE8C..0x80100284: the Piranha Plant item (ITEM_PAKKUN_FLOWER,
- * it_m_03_peach_pakun.dat). */
+/* The Piranha Plant item (ITEM_PAKKUN_FLOWER, it_m_03_peach_pakun.dat). */
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
 #include "game/types/PakkunFlowerWork.h"
@@ -439,11 +438,9 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->FallUnlessTimeout(-0.1f);
     self->EaseScale(4.5f);
@@ -470,7 +467,7 @@ static inline void TurnToBite(ItemObject *self, float yaw, float dist, ItemObjec
         hand->flowerReturn.step++;
     } else if (300.0f < dist || hand->common.timers[0] == 0) {
         hand->flowerReturn.state = PAKKUN_PICK;
-        hand->flowerReturn.step = 0;
+        hand->flowerReturn.step = PAKKUN_PICK_START;
     }
 }
 
@@ -489,7 +486,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *self, PakkunFlowerWork
     case PAKKUN_IDLE:
         hand->sprite.SetAnim(PAKKUNANIM_IDLE);
         hand->flowerReturn.state++;
-        hand->flowerReturn.step = 0;
+        hand->flowerReturn.step = PAKKUN_PICK_START;
     case PAKKUN_PICK: {
         switch (hand->flowerReturn.step) {
         case PAKKUN_PICK_START:
@@ -517,7 +514,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *self, PakkunFlowerWork
             }
             if (hand->common.target != 0) {
                 hand->flowerReturn.state++;
-                hand->flowerReturn.step = 0;
+                hand->flowerReturn.step = PAKKUN_BITE_START;
             }
             break;
         }

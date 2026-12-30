@@ -223,11 +223,11 @@ inline void RecordBanner::Update() {
     clMenuInput *in = GetInput();
     switch (state) {
     case RECORDBANNER_OPENING: {
-        int a = 128.0f * (timer / 6.0f);
-        if (a >= 128) {
-            a = 128;
+        int alpha = 128.0f * (timer / 6.0f);
+        if (alpha >= 128) {
+            alpha = 128;
         }
-        back->SetAlpha(a);
+        back->SetAlpha(alpha);
         if (!flash.get()->IsPlaying()) {
             state++;
             glow->SetActive(1);
@@ -239,9 +239,9 @@ inline void RecordBanner::Update() {
     }
     case RECORDBANNER_SHOWN:
         if (timer <= 10) {
-            unsigned char a = 255.0f * (timer / 10.0f);
-            rows[0].SetAlpha(a);
-            rows[1].SetAlpha(a);
+            unsigned char alpha = 255.0f * (timer / 10.0f);
+            rows[0].SetAlpha(alpha);
+            rows[1].SetAlpha(alpha);
         }
         if (in->held == MENUCMD_DECIDE || timer >= 240) {
             state++;
@@ -253,15 +253,15 @@ inline void RecordBanner::Update() {
         break;
     case RECORDBANNER_CLOSING: {
         if (timer <= 10) {
-            unsigned char a = 255.0f * (1.0f - timer / 10.0f);
-            rows[0].SetAlpha(a);
-            rows[1].SetAlpha(a);
+            unsigned char alpha = 255.0f * (1.0f - timer / 10.0f);
+            rows[0].SetAlpha(alpha);
+            rows[1].SetAlpha(alpha);
         }
-        int a = 128.0f * (1.0f - timer / 6.0f);
-        if (a < 0) {
-            a = 0;
+        int alpha = 128.0f * (1.0f - timer / 6.0f);
+        if (alpha < 0) {
+            alpha = 0;
         }
-        back->SetAlpha(a);
+        back->SetAlpha(alpha);
         if (!flash.get()->IsPlaying()) {
             state++;
             timer = 0;

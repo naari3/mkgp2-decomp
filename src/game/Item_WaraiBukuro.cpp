@@ -1,5 +1,4 @@
-/* 0x801046C4..0x80105CC4: the laughing bag item (ITEM_WARAI_BUKURO,
- * it_j_01_waraibukuro.dat). */
+/* The laughing bag item (ITEM_WARAI_BUKURO, it_j_01_waraibukuro.dat). */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
@@ -289,11 +288,9 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *work) {
         break;
     }
 
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (work->target == 0) {
         float groundY;
@@ -479,11 +476,9 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *work) {
             }
             break;
         }
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.05f)) {
-                EndCling(self, work);
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+            EndCling(self, work);
+            return;
         }
         Swing(self, work);
         Vec2_RotateY(&rot, &work->offset, work->amplitude * sinf(work->angle));
@@ -510,11 +505,9 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *work) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.05f)) {
-                EndCling(self, work);
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+            EndCling(self, work);
+            return;
         }
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->offset, &work->offset, &work->vel);

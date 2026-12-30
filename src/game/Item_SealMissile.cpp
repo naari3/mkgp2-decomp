@@ -1,6 +1,6 @@
-/* 0x80100F64..0x80103144: the jump seal missile (ITEM_JUMP_FUUIN_MISILE,
- * it_e_05_jump_seal.dat) and the cans (it_c_12_cans.dat), which clamp on a
- * kart, and the bounce of a dropped item. */
+/* The jump seal missile (ITEM_JUMP_FUUIN_MISILE, it_e_05_jump_seal.dat) and
+ * the cans (it_c_12_cans.dat), which clamp on a kart, and the bounce of a
+ * dropped item. */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -356,11 +356,9 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *work) {
         break;
     }
 
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (work->target == 0) {
         float groundY;
@@ -504,11 +502,9 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
             self->subStep++;
         case ITEM_STEP_RUN:
             SealMissile_SwingOff(self, work, rootPos);
-            if (work->timers[0] == 0) {
-                if (self->FadeStep(0.05f)) {
-                    self->Finish();
-                    return;
-                }
+            if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+                self->Finish();
+                return;
             }
             break;
         }
@@ -685,11 +681,9 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
             self->subStep++;
         case ITEM_STEP_RUN:
             SealMissile_SwingOff(self, work, rootPos);
-            if (work->timers[0] == 0) {
-                if (self->FadeStep(0.05f)) {
-                    self->Finish();
-                    return;
-                }
+            if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+                self->Finish();
+                return;
             }
             break;
         }

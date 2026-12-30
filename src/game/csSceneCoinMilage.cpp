@@ -703,13 +703,13 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         coins[i].rot = rand() % 360;
         coins[i].bounced = 0;
         coins[i].vx = 0.0f;
-        float v = 0.01f * (rand() % 1600 - 800);
-        if (v >= 0.0f) {
-            v += 1.0f;
+        float spin = 0.01f * (rand() % 1600 - 800);
+        if (spin >= 0.0f) {
+            spin += 1.0f;
         } else {
-            v -= 1.0f;
+            spin -= 1.0f;
         }
-        coins[i].vrot = v;
+        coins[i].vrot = spin;
     }
     int c = GetCoinMilageBeforeRace();
     counter = c;
@@ -746,22 +746,22 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     itemIndex = CoinMilestone_FindIndex(startMilage);
     wnd = new ItemWnd;
     next = new NextWnd;
-    TextManager tmp;
-    tmp.font = 1;
-    tmp.SetTexture(GetLangText(LANG_COINS_RECEIVED));
-    TexMgr_Apply(&tmp);
-    tmp.SetTexture(GetLangText(LANG_PERFECT));
-    TexMgr_Apply(&tmp);
+    TextManager glyphs;
+    glyphs.font = 1;
+    glyphs.SetTexture(GetLangText(LANG_COINS_RECEIVED));
+    TexMgr_Apply(&glyphs);
+    glyphs.SetTexture(GetLangText(LANG_PERFECT));
+    TexMgr_Apply(&glyphs);
     if (g_gameMode == GAMEMODE_TA) {
-        tmp.SetTexture(GetLangText(LANG_GHOST_BONUS));
-        TexMgr_Apply(&tmp);
-        tmp.SetTexture(GetLangText(LANG_TIME_BONUS));
-        TexMgr_Apply(&tmp);
+        glyphs.SetTexture(GetLangText(LANG_GHOST_BONUS));
+        TexMgr_Apply(&glyphs);
+        glyphs.SetTexture(GetLangText(LANG_TIME_BONUS));
+        TexMgr_Apply(&glyphs);
     } else {
-        tmp.SetTexture(GetLangText(LANG_RANK_BONUS));
-        TexMgr_Apply(&tmp);
-        tmp.SetTexture(GetLangText(LANG_CHALLENGE_BONUS));
-        TexMgr_Apply(&tmp);
+        glyphs.SetTexture(GetLangText(LANG_RANK_BONUS));
+        TexMgr_Apply(&glyphs);
+        glyphs.SetTexture(GetLangText(LANG_CHALLENGE_BONUS));
+        TexMgr_Apply(&glyphs);
     }
     InitRumbleController(1);
     SetRumbleOutput(0, 1);

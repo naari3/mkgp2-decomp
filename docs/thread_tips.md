@@ -16186,6 +16186,28 @@ KeepAtLeast, KeepAtMost and KeepWithin. `python3 -I tools/helpers/limits.py
 same: 80 of about 120 in the item, effect, challenge and flow files. The
 others stay written out.
 
+`python3 -I tools/helpers/odd_indent.py [--write] FILE.cpp ...` lists lines whose
+indentation does not follow the braces and moves them (whitespace only). The
+places were left behind by blocks that were extracted or unwrapped by script.
+
+`python3 -I tools/helpers/rewrap_comments.py [--base REV] FILE.cpp ...` fills the
+comment paragraphs again that a script edit left with uneven lines.
+
+Comments in src/game do not give addresses: config/GNLJ82/splits.txt and
+symbols.txt have them, and they do not go stale.
+
+`python3 -I tools/helpers/bare_ids.py [FILES]` lists plain numbers where the same
+argument or member gets a named constant elsewhere in src/game. Zeros are mostly
+plain resets; look at the others first (`| grep -v ': 0$'`).
+
+`python3 -I tools/helpers/wrap_long.py [--write] FILE.cpp ...` breaks code lines over
+120 columns and puts the body of a long one-line `if` on its own line.
+
+`python3 -I tools/helpers/merge_ifs.py [--write] FILE.cpp ...` joins an `if` that
+holds only another `if` (`if (a && b)`) where the object stays the same: 84 of
+95 in the item, effect, challenge and flow files. Joining `case` labels
+with equal bodies never matched there (77 tried): the source wrote them out.
+
 ## Naming locals (12-30)
 
 `tools/helpers/rename_local.py` reads lines `FILE LINE OLD NEW` and renames a

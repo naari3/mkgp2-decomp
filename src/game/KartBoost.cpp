@@ -9,6 +9,7 @@
 #include "game/TransitionEffect.h"
 
 #include "game/types/clScreenEffect.h"
+#include "game/KeepWithin.h"
 
 KartBoost::KartBoost(KartMovement *kart, KartVisual *body, clPlayCamera *camera, unsigned char isPlayer) {
     this->isPlayer = isPlayer;
@@ -30,9 +31,7 @@ unsigned int KartBoost::GetLevel() {
 
 inline void KartMovement::SetLevel(int level, float minTimer) {
     if (level >= 0 && level < speedCurve.numSpeedCurves) {
-        if (speedCurve.progress < minTimer) {
-            speedCurve.progress = minTimer;
-        }
+        KeepAtLeast(speedCurve.progress, minTimer);
         speedCurve.speedClass = level;
     }
 }
@@ -77,9 +76,7 @@ void KartBoost::Tick() {
 
             KartMovement *owner = kart;
             if (owner->speedCurve.numSpeedCurves > 0) {
-                if (owner->speedCurve.progress < 0.0f) {
-                    owner->speedCurve.progress = 0.0f;
-                }
+                KeepAtLeast(owner->speedCurve.progress, 0.0f);
                 owner->speedCurve.speedClass = SPEEDCLASS_NORMAL;
             }
             body->SetDashFx(0);

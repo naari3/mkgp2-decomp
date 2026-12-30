@@ -26,6 +26,7 @@
 #include "game/Item.h"
 #include "game/clDrawManager.h"
 #include "game/types/teSingleton.h"
+#include "game/KeepWithin.h"
 
 /* Whether the item being set is the one already shown; the tests on it read
  * it once and keep it, as an enum does. The names are ours. */
@@ -578,7 +579,7 @@ void KartVisual::Tick(int display) {
         shadowAreaFrames--;
     }
     if (st->HasOrHadFlag(ITEMFX_KIN_STUCK) == 1) {
-        driver->ReportStuckItem(st->heldItemType);
+        driver->ReportStuckItem(st->stuckItemKind);
     } else {
         driver->ReportStuckItem(-1);
     }
@@ -603,9 +604,7 @@ void KartVisual::Tick(int display) {
     case WHEELSCALE_NORMAL:
         if (old > 1.0f) {
             wheelScale -= 0.1f;
-            if (wheelScale < 1.0f) {
-                wheelScale = 1.0f;
-            }
+            KeepAtLeast(wheelScale, 1.0f);
         } else {
             wheelScale += 0.1f;
             if (wheelScale > 1.0f) {
@@ -793,9 +792,9 @@ void KartVisual::Tick(int display) {
 /* Queues KartVisual_RenderCallback at the effect's joint position unless the
  * race is seen from this kart's driver seat. */
 void KartVisual::SubmitRender() {
-    Vec pos;
 
     if (driver->IsFirstPersonViewer() == 0 && renderFrames > 0) {
+        Vec pos;
         model->GetJObjPositionVec(&pos);
         teSingleton<clDrawManager>::GetInstance()
             ->AddSorted(KartVisual_RenderCallback, model, pos.x, pos.y, pos.z, 30.0f);

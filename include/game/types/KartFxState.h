@@ -7,12 +7,11 @@ struct DrawEffect;
 struct KartDriver;
 
 /* The kart effect controller: a DrawEffect (KartFx_Master_Update) whose bytes
- * from 0xCC on hold this state (DrawEffect::kartFx). KartFx_Master_Update passes it to the
- * dispatch groups (KartFxDispatchA/B, DrawEffect::DispatchStateBitFx, D, E),
- * which spawn the kart's effects into these slots;
- * DrawEffect::ReleaseCallbackResources ends them all. KartVisual fills
- * terrain, drawSpecial, tireStrength, dashFx and pendingTireStrength
- * through the DrawEffect setters of the same names. */
+ * from 0xCC on hold this state (DrawEffect::kartFx). KartFx_Master_Update
+ * passes it to the dispatch groups (DrawEffect::Dispatch*Fx), which spawn the
+ * kart's effects into these slots; DrawEffect::ReleaseCallbackResources ends
+ * them all. KartVisual fills terrain, drawSpecial, tireStrength, dashFx and
+ * pendingTireStrength through the DrawEffect setters of the same names. */
 struct KartFxState {
     /* 0x000 */ KartDriver *kart;
     /* 0x004 */ unsigned char pad_004[0x4];
@@ -28,7 +27,7 @@ struct KartFxState {
     /* 0x044 */ float pendingTireStrength;  /* SetPendingTireStrength; the ring burst reads and clears it */
     /* 0x048 */ float sparkAccum;  /* drift spark spawn accumulator */
     /* 0x04C */ DrawEffect *spin;
-    /* 0x050 */ DrawEffect *elec;   /* KartFx_ElecTick: dengeki stick or thunder strike */
+    /* 0x050 */ DrawEffect *elec;   /* KartFx_ElecAura_Update: dengeki stick or thunder strike */
     /* 0x054 */ unsigned char flashDelay;
     /* 0x055 */ unsigned char flashIndex;
     /* 0x056 */ unsigned char landDelay;

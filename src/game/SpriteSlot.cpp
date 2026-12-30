@@ -18,6 +18,7 @@
 #include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
 #include "game/SafeDelete.h"
+#include "game/KeepWithin.h"
 
 /* The animation row the slot plays. */
 inline SpriteAnimEntry *SpriteSlot::GetAnim() {
@@ -118,7 +119,6 @@ void SpriteSlot_Render(void *object) {
  * object for sorted drawing. Flag bits: 1 = no depth bias, 2 = hidden. */
 void SpriteSlot::RegisterDraw() {
     Vec pos;
-    clNormal3D *object;
 
     if (this->object == 0 || !animated || (flags & SPRITE_HIDDEN)) {
         return;
@@ -128,7 +128,7 @@ void SpriteSlot::RegisterDraw() {
     }
     this->object->SetColorRGBA(0, color.x, color.y, color.z, alpha);
     this->object->TranslateAndMul(translate_dx, translate_dy, 0);
-    object = this->object;
+    clNormal3D *object = this->object;
     object->GetJObjPositionVec(&pos);
     if (!(flags & SPRITE_ALWAYS_VISIBLE)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
@@ -314,9 +314,7 @@ void SpriteSlot::SetAnim(signed char anim, float frame) {
     }
     this->anim = anim;
     float t = frame + g_itemDescriptorTable[modelIndex].anims[this->anim].start;
-    if (g_itemDescriptorTable[modelIndex].anims[this->anim].end < t) {
-        t = g_itemDescriptorTable[modelIndex].anims[this->anim].end;
-    }
+    KeepAtMost(t, g_itemDescriptorTable[modelIndex].anims[this->anim].end);
     state = SPRITE_ANIM_PLAYING;
     this->frame = t - g_itemDescriptorTable[modelIndex].anims[this->anim].start;
     object->SetAnimLoop(GetFrame());

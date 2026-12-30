@@ -77,7 +77,7 @@ inline void ItemObject::FlyFreeFor(unsigned int *timer, unsigned int frames)
     *timer = frames;
 }
 
-/* The other end of Item_FlyFreeFor: puts the item back on the track once
+/* The other end of FlyFreeFor: puts the item back on the track once
  * `timer` has run out. */
 inline void ItemObject::BackOnTrackAfter(unsigned int timer)
 {

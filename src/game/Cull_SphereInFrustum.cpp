@@ -18,6 +18,7 @@
 #include "game/DObjNav.h"
 #include "game/PObjNav.h"
 #include "game/types/Vec3c.h"
+#include "game/KeepWithin.h"
 struct OccluderShape {
     Vec pts[4];
     float zmax;
@@ -58,15 +59,9 @@ static inline void Vec_Max(Vec *v, const Vec *p) {
 }
 
 static inline void Vec_Min(Vec *v, const Vec *p) {
-    if (p->x < v->x) {
-        v->x = p->x;
-    }
-    if (p->y < v->y) {
-        v->y = p->y;
-    }
-    if (p->z < v->z) {
-        v->z = p->z;
-    }
+    KeepAtMost(v->x, p->x);
+    KeepAtMost(v->y, p->y);
+    KeepAtMost(v->z, p->z);
 }
 
 /* Occluder from four corner points: stores the quad and a bounding sphere
@@ -122,10 +117,10 @@ static inline void MirrorX(Vec &mirrored, Vec &corner) {
 /* The view-space frustum of a camera with vertical field of view fovy
  * (radians): the clip distances and the four side planes through the eye. */
 void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
-    Vec origin;
-    Vec farCorner;
-    Vec mirroredCorner;
     if (this != 0) {
+        Vec mirroredCorner;
+        Vec farCorner;
+        Vec origin;
         nearZ = -znear;
         farZ = -zfar;
         float tanHalfFovY = tanf(0.5f * fovy);
@@ -152,7 +147,6 @@ void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
  * descending into instances) to g_occluders. */
 void Occluder_CollectFromJObj(HSD_JObj *root)
 {
-    Vec quad[4];
 
     if (root) {
         HSD_JObj *jobj;
@@ -162,6 +156,7 @@ void Occluder_CollectFromJObj(HSD_JObj *root)
         for (jobj = root; jobj; jobj = next) {
             for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 for (HSD_PObj *pobj = HSD_DObjGetPObj(dobj); pobj; pobj = HSD_PObjGetNext(pobj)) {
+                    Vec quad[4];
                     if (DList_GetWorldQuad(jobj, pobj, &quad[0], &quad[1], &quad[2], &quad[3])) {
                         Occluder *o = new Occluder(&quad[0], &quad[1], &quad[2], &quad[3]);
                         Occluder *p;

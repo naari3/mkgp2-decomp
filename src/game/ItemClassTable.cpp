@@ -2,7 +2,7 @@
 #include "game/ItemClassTable.h"
 #include "game/GameIds.h"
 
-/* Item names for the debug menus (.rodata 0x8032D370..0x8032D9C8). */
+/* Item names for the debug menus. */
 
 #include "game/ItemAlias.h"
 #include "game/ItemTicks.h"

@@ -662,10 +662,10 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
     int nearest = path->FindNearest(0, candidate.position.x, candidate.position.y, candidate.position.z, 600.0f);
     float yaw;
     if (nearest >= 0) {
-        Waypoint *a = path->GetWaypointPtr(nearest);
-        Waypoint *b = path->GetWaypointPtr((nearest + 1) % path->GetTotalCount());
-        if (b->flag < 0) b = path->GetWaypointPtr(0);
-        yaw = a->SegmentYaw(b);
+        Waypoint *from = path->GetWaypointPtr(nearest);
+        Waypoint *to = path->GetWaypointPtr((nearest + 1) % path->GetTotalCount());
+        if (to->flag < 0) to = path->GetWaypointPtr(0);
+        yaw = from->SegmentYaw(to);
     } else
         yaw = GetCourseStartYaw();
     yaw = MTXDegToRad(90.0f) + yaw;
@@ -772,14 +772,14 @@ void clEnemyRunInterface::ApplyMovementForce() {
 
 /* Moves the kart by the push, damped to 0.6 and, while collisionTimer runs, eased in. */
 inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
-    float dx;
-    float dy;
-    float dz;
-    float scale;
-    int timer;
     set_vector(*push, this->push.x, this->push.y, this->push.z);
 
     if (spinning == 0) {
+        int timer;
+        float scale;
+        float dx;
+        float dy;
+        float dz;
         /* Original damping is one ULP below 0.6f. */
         scale = 0.59999996f;
         dx = push->x * scale;
@@ -803,11 +803,7 @@ inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
  * a frame) and a push that grows with how far the heading is turned from the
  * motion (capped, decaying by 0.88). */
 void clEnemyRunInterface::ApplyCollisionForce() {
-    float gain;
-    float turn;
     Vec3c offset;
-    Vec callVec;
-    Vec push;
     float scale;
 
     float len = collision.Length();
@@ -832,8 +828,9 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     offset.Set(dx, dy, dz);
 
     if (0.0f < angleDelta) {
-        turn = 1.1f + angleDelta;
-        gain = 0.009f;
+        Vec callVec;
+        float turn = 1.1f + angleDelta;
+        float gain = 0.009f;
         turn *= turn;
         set_vector(callVec, dx, dy, dz);
         PSVECScale(&callVec, &callVec, turn * gain);
@@ -848,6 +845,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     }
 
     if (active != 0) {
+        Vec push;
         ApplyPush(&push);
     }
 
@@ -1114,10 +1112,8 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 /* Starts a hop (upward speed 2.5, the jump animation) unless the kart is off
  * the ground, already hopping (spinning) or was just hit. */
 void clEnemyRunInterface::StartSpin() {
-    unsigned char busy;
-
     if (grounded) {
-        busy = 0;
+        unsigned char busy = 0;
         if (spinning || collisionTimer > 0) {
             busy = 1;
         }
@@ -1170,11 +1166,10 @@ void clEnemyRunInterface::TravelForward() {
 /* Picks the kart's start dash, if any: its frames and its speed (the
  * table's value divided by 60 three times). */
 void clEnemyRunInterface::PickStartDash() {
-    float value;
     int id = EnemyStartDash_Pick(kartId);
     if (id != -1) {
         startDashFrames = EnemyStartDash_GetFrames(id);
-        value = EnemyStartDash_GetSpeed(id);
+        float value = EnemyStartDash_GetSpeed(id);
         startDashSpeed = ((value / 60.0f) / 60.0f) / 60.0f;
     }
 }

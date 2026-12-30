@@ -78,9 +78,9 @@ void KartAudioChannel_DebugPrint(float en, float et, float sn, float st) {
 
 /* The item an alias stands for; ids from 0x115 on have none. */
 static int GetSourceItemId(int itemId) {
-    signed char aliasScratch;
 
     if (itemId < ITEM_COUNT) {
+        signed char aliasScratch;
         return ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     }
     return itemId;
@@ -285,13 +285,13 @@ void KartAudioChannel::PlayVoice(int line)
  * vector through one hoisted base (table, then +0x34 / +0xB4), which CW
  * emits only for objects defined in the same file: the tables at the top. */
 void KartAudioChannel::PlayItemHitVoice(int itemId) {
-    signed char aliasScratch;
     int srcId;
 
     if (!IsVoicedItem(itemId)) {
         return;
     }
     if (itemId < ITEM_COUNT) {
+        signed char aliasScratch;
         srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     } else {
         srcId = itemId;

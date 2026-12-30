@@ -264,20 +264,11 @@ inline void Coin::Rise() {
 }
 
 void CoinSystem_UpdateAll() {
-    Vec toKart;
-    float distSq;
-    Vec toKartHoming;
-    Vec dir;
-    Vec eye;
-    Vec at;
     Coin *c;
-    Vec toKartNear;
-    float remaining;
-    /* a and b are reused across the loops and switch cases (range, phase,
-     * homing target x/y); the saved FPRs only match with this sharing. */
+    /* a is shared by the pickup loop (the range) and the switch cases (a
+     * homing target coordinate); the saved FPRs only match with this
+     * sharing. */
     float a;
-    float b;
-    Mtx m;
 
     if (g_coinRowCount == 0) {
         return;
@@ -289,6 +280,7 @@ void CoinSystem_UpdateAll() {
             continue;
         }
         for (Coin *p = g_coinRows; p < g_coinRows + g_coinRowCount; p++) {
+            Vec toKart;
             if (kart->coins >= 99) {
                 break;
             }
@@ -323,6 +315,15 @@ void CoinSystem_UpdateAll() {
     }
 
     for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
+        Mtx m;
+        float b;
+        float remaining;
+        Vec toKartHoming;
+        Vec dir;
+        Vec eye;
+        Vec at;
+        Vec toKartNear;
+        float distSq;
         switch (c->state) {
         case COIN_RESPAWN_WAIT:
             c->WaitRespawn();
