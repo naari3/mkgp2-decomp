@@ -747,7 +747,7 @@ config.libs = [
             Object(Matching, "game/TaruItem.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clCGameWC.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/ItemObject_OnchiSpeaker.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/BananaTriple.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
+            Object(Matching, "game/BananaItem.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/PCBCheck.cpp", extra_cflags=["-inline deferred"], extab_padding=b""),
             Object(Matching, "game/clTestMode.cpp", extab_padding=b"", extra_cflags=["-sym off", "-inline deferred", "-i include/libc"]),
             Object(Matching, "game/BananaField.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),

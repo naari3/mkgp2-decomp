@@ -5682,3 +5682,4 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `CountFlagged__21clCSPartsContPlayerBTFv` -> `CountPreparing`; `clFlowEntryBT::active` -> `asking`, `finished` -> `askDone`.
   `FaceEffect_IsEmblemId` -> `FaceEffect_IsWigRes`, `FaceEffect_EmblemIndex` -> `FaceEffect_WigIndex`, `FaceEffect_GetEmblemId` -> `FaceEffect_GetWigRes`, `FaceEffect_GetEmblemRes` -> `FaceEffect_GetSlotFrameRes` (it is the coloured frame of the slot, and the "emblems" are wigs).
   `clRsContinueTask` and `clRsContinueTaskBT`: `Cancel` -> `ChooseYes`, `Confirm` -> `ChooseNo` (they move the choice to yes and to no, as in clMnCardRenew); members `detail` -> `choice`, `started` -> `readyShown`, `retries` -> `timerRestarts`.
+- File: `src/game/BananaTriple.cpp` -> `src/game/BananaItem.cpp` (it holds every banana item, not only the triple one).
