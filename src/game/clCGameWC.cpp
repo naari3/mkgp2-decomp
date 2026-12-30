@@ -127,7 +127,7 @@ clCGameWC::clCGameWC() {
     finished = 0;
     cleared = false;
     resultFrame = 0;
-    x48 = 0;
+    unused48 = 0;
     banana = new BananaField(IsUraCourseFromSubMode());
     prevPos.x = 0.0f;
     prevPos.y = 0.0f;

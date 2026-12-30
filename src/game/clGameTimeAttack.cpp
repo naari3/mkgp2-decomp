@@ -635,7 +635,7 @@ int clGameTimeAttack::Update()
             scene->SetEyePosition(&direction);
             scene->SetInterest(&book->target);
         }
-        camera = g_raceCamera;
+        camera = g_raceShadow;
         camera->SetViewport(
             g_carObjects[0]->GetTransformMatrix()[12],
             g_carObjects[0]->GetTransformMatrix()[13],

@@ -302,7 +302,7 @@ SpawnRow g_coinChallengeCoinsClass2[76] = {
     {0.0f, 0.0f, 0.0f, 2}
 };
 
-/* per cc class: the coin table for the short and the long round (the same one) */
+/* per cc class: the coin table for the normal and the ura course (the same one) */
 SpawnRow *g_coinChallengeCoinSets[3][2] = {
     {g_coinChallengeCoinsClass0, g_coinChallengeCoinsClass0},
     {g_coinChallengeCoinsClass1, g_coinChallengeCoinsClass1},
@@ -311,17 +311,28 @@ SpawnRow *g_coinChallengeCoinSets[3][2] = {
 
 typedef clInputInterface InputPlayer;
 
-/* Construction views: the kart and the scene are built in place by their
- * init functions, without a vtable store of their own. */
+/* The coin counter's sprites: CoinIcons::icons and g_coinChallengeHudPos. */
+enum CoinIcon {
+    COINICON_PLATE,
+    COINICON_COIN,
+    COINICON_CAPTION,
+    COINICON_TIMES,
+    COINICON_TENS,
+    COINICON_ONES,
+    COINICON_SLASH,
+    COINICON_GOAL_TENS,
+    COINICON_GOAL_ONES,
+    COINICON_COUNT
+};
 
-/* Coin counter sprites: [4] tens digit, [5] ones digit. */
+/* The coin counter: coins taken / coins to take. */
 struct CoinIcons {
-    int icons[9];
+    int icons[COINICON_COUNT];
     unsigned char exiting;
     float slide;
     CoinIcons(int goal);
     ~CoinIcons() {
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < COINICON_COUNT; i++) {
             SpriteHandle_Destroy(icons[i]);
         }
         SpriteHandle_ResetAll();
@@ -333,9 +344,8 @@ struct CoinIcons {
     void UpdateIcons();
 };
 
-/* The screen positions of CoinIcons' nine sprites, in icons[] order. Read
- * by CoinIcons::CoinIcons and UpdateIcons below. */
-extern const Vec2 g_coinChallengeHudPos[9] = {
+/* The screen position of each sprite. */
+extern const Vec2 g_coinChallengeHudPos[COINICON_COUNT] = {
     {320.0f, 71.25f}, {250.0f, 69.25f}, {320.0f, 33.25f}, {285.0f, 71.25f}, {315.0f, 69.25f},
     {345.0f, 69.25f}, {365.0f, 76.25f}, {380.0f, 83.25f}, {398.0f, 83.25f}
 };
@@ -361,31 +371,31 @@ CoinIcons::CoinIcons(int n) {
     PreloadResource(RES_CH_COUNTER_SLASH);
     PreloadResource(RES_CHALLENGE_COIN);
     ResCtrl sheet;
-    CreateIcon(sheet, 0, RES_CH_COUNTER_PLATE);
+    CreateIcon(sheet, COINICON_PLATE, RES_CH_COUNTER_PLATE);
     sheet.Clear();
-    CreateIcon(sheet, 1, RES_CHALLENGE_COIN);
+    CreateIcon(sheet, COINICON_COIN, RES_CHALLENGE_COIN);
     sheet.Clear();
-    CreateIcon(sheet, 2, RES_CH_COUNTER_COIN_CAPTION);
+    CreateIcon(sheet, COINICON_CAPTION, RES_CH_COUNTER_COIN_CAPTION);
     sheet.Clear();
-    CreateIcon(sheet, 3, RES_CH_COUNTER_TIMES);
+    CreateIcon(sheet, COINICON_TIMES, RES_CH_COUNTER_TIMES);
     sheet.Clear();
-    CreateIcon(sheet, 4, RES_COIN_DIGIT_0);
+    CreateIcon(sheet, COINICON_TENS, RES_COIN_DIGIT_0);
     sheet.Clear();
-    CreateIcon(sheet, 5, RES_COIN_DIGIT_0);
+    CreateIcon(sheet, COINICON_ONES, RES_COIN_DIGIT_0);
     sheet.Clear();
-    CreateScaledIcon(sheet, 6, RES_CH_COUNTER_SLASH, 0.8f);
+    CreateScaledIcon(sheet, COINICON_SLASH, RES_CH_COUNTER_SLASH, 0.8f);
     sheet.Clear();
-    CreateScaledIcon(sheet, 7, n / 10 + RES_COIN_DIGIT_0, 0.6f);
+    CreateScaledIcon(sheet, COINICON_GOAL_TENS, n / 10 + RES_COIN_DIGIT_0, 0.6f);
     sheet.Clear();
-    CreateScaledIcon(sheet, 8, n % 10 + RES_COIN_DIGIT_0, 0.6f);
+    CreateScaledIcon(sheet, COINICON_GOAL_ONES, n % 10 + RES_COIN_DIGIT_0, 0.6f);
     exiting = 0;
     slide = 0.0f;
 }
 
 /* Shows a count of 0. */
 inline void CoinIcons::Reset() {
-    SpriteLayer_SetResource(icons[5], RES_COIN_DIGIT_0);
-    SpriteLayer_SetResource(icons[4], RES_BLANK);
+    SpriteLayer_SetResource(icons[COINICON_ONES], RES_COIN_DIGIT_0);
+    SpriteLayer_SetResource(icons[COINICON_TENS], RES_BLANK);
 }
 
 /* -inline deferred: functions are emitted in reverse source order. */
@@ -437,10 +447,10 @@ clCGameYI::~clCGameYI() {
 inline void CoinIcons::SetIcons(int shown) {
     KeepAtMost(shown, 99);
     int tens = shown / 10;
-    SpriteLayer_SetResource(icons[5], shown % 10 + RES_COIN_DIGIT_0);
+    SpriteLayer_SetResource(icons[COINICON_ONES], shown % 10 + RES_COIN_DIGIT_0);
     short tensResource = RES_BLANK;
     if (tens > 0) tensResource = tens + RES_COIN_DIGIT_0;
-    SpriteLayer_SetResource(icons[4], tensResource);
+    SpriteLayer_SetResource(icons[COINICON_TENS], tensResource);
 }
 
 /* On the way out the nine icons slide 640 to the right in ten frames. */
@@ -448,11 +458,11 @@ inline void CoinIcons::UpdateIcons() {
     if (exiting != 0) {
         if (slide >= 1.0f) return;
         slide += 0.1f;
-        for (int j = 0; j < 9; ++j) {
+        for (int j = 0; j < COINICON_COUNT; ++j) {
             SpriteHandle_SetPos(icons[j], 640.0f * slide + g_coinChallengeHudPos[j].x, g_coinChallengeHudPos[j].y);
         }
     }
-    for (int i = 0; i < 9; ++i)
+    for (int i = 0; i < COINICON_COUNT; ++i)
         SpriteHandle_RecomputeCull(icons[i]);
 }
 
@@ -460,13 +470,13 @@ inline void CoinIcons::UpdateIcons() {
 inline void clCGameYI::ShowResult() {
     SetChallengeCoins(awards);
     if (won) {
-        hud->ShowChallengeResult(1, CalcResultText(1, 0), car->GetDriver()->coins);
+        hud->ShowChallengeResult(1, RecordResult(1, 0), car->GetDriver()->coins);
         car->GetDriver()->ResetOnGoal();
     } else {
-        hud->ShowChallengeResult(0, CalcResultText(0, 0), car->GetDriver()->coins);
+        hud->ShowChallengeResult(0, RecordResult(0, 0), car->GetDriver()->coins);
         car->GetDriver()->ResetOnTimeout();
     }
-    SaveResult(awards, won);
+    PlayResultSounds(awards, won);
     icons->exiting = 1;
     scene->SetMode(CAMERA_ORBIT);
     g_lakituStartAnimDone = 0;

@@ -16,7 +16,7 @@ struct clCGameDemoDK : clCGameDemo {
     float time;
     clACamera *scene;
     int lightsOwner;
-    clNormal3D *normal;
+    clNormal3D *map;
     clNormal3D *shells;
     KartDriver *driver;
     KartVisual *visual;

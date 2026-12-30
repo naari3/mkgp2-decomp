@@ -40,22 +40,22 @@ clCGameDemoYI::clCGameDemoYI() {
     time = 0.0f;
     scene = 0;
     lightsOwner = -1;
-    normal = 0;
+    map = 0;
     driver = 0;
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_Load(scene, normal, g_demoYIDatName);
+    DemoScene_Load(scene, map, g_demoYIDatName);
     collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(collision->collision, 0);
     DemoScene_CreateKart(driver, visual, matrix, 0);
-    joint = normal->ResolveJointByName(g_demoYIPlayerJointName);
+    joint = map->ResolveJointByName(g_demoYIPlayerJointName);
     ProcessSystemTick(0);
-    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
+    DemoScene_FinishSetup(&scene, &map, &lightsOwner);
     for (int i = 0; i < 50; i++) {
         char name[0x40];
         sprintf(name, "%s_%d_joint", g_demoYICoinJointPrefix, i);
-        HSD_JObj *jobj = normal->ResolveJointByName(name);
+        HSD_JObj *jobj = map->ResolveJointByName(name);
         if (jobj) {
             coins[i].x = HSD_JObjGetTranslationX(jobj);
             coins[i].y = HSD_JObjGetTranslationY(jobj);
@@ -82,7 +82,7 @@ clCGameDemoYI::~clCGameDemoYI() {
     SetCourseScene3D(0);
     delete scene;
     delete collision;
-    delete normal;
+    delete map;
     delete visual;
     delete driver;
     DemoScene_ReleaseManagers();
@@ -96,7 +96,7 @@ int clCGameDemoYI::Update() {
     } else if ((time += 1.0f) >= 300.0f) {
         return SCENE_CHALLENGE;
     }
-    DemoScene_Seek(normal, scene, time);
+    DemoScene_Seek(map, scene, time);
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     DemoScene_PlaceOnJoint(joint, matrix, 1.45f);
@@ -138,7 +138,7 @@ void clCGameDemoYI::Draw() {
         for (int k = 0; k < 4; k++) (&frustum.top.x)[k] += 20.0f;
         Cull_BeginFrame(scene->GetViewMatrix_Cached(), &frustum);
         SceneFog_Apply();
-        normal->RenderJObjTree(7);
+        map->RenderJObjTree(7);
         driver->RenderTimed(KART_RENDER_ALL, 1);
         CoinRows_DrawTimed();
         Scene_DrawItemsAndFlush();

@@ -625,13 +625,13 @@ inline void clCGameDN::ShowResult() {
     int ok = MiniGame_GetTargetDistance();
     ok = distance >= (float)ok;
     if (reached) {
-        hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
+        hud->ShowChallengeResult(1, RecordResult(1, ok), (int)distance);
         car->GetDriver()->ResetOnGoal();
     } else {
-        hud->ShowChallengeResult(0, CalcResultText(0, ok), (int)distance);
+        hud->ShowChallengeResult(0, RecordResult(0, ok), (int)distance);
         car->GetDriver()->ResetOnTimeout();
     }
-    SaveResult(coinCount, reached);
+    PlayResultSounds(coinCount, reached);
     timer->Exit();
     scene->SetMode(CAMERA_ORBIT);
     g_lakituStartAnimDone = 0;

@@ -339,14 +339,14 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
       src(src_), firstPersonView(firstPersonView_), snapNext(1),
       view(new (__FILE__, 142) Matrix44),
       fade(0.0f), fadeStep(0.0f), fadeMode(CAMFADE_NONE), holdMode(CAMHOLD_FOLLOW),
-      targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
+      targetSpeedPull(0.0f), speedPull(0.0f), introLeft(0.0f), heightOffset(0.0f), groundBump(0.0f) {
     if (isPlayer == 1) {
-        introFade = 1.0f;
+        introLeft = 1.0f;
     }
     view.m->Identity();
     RotateByYaw(180.0f + yaw);
     mtx.Identity();
-    courseCamWeight = 0.0f;
+    blackAlpha = 0.0f;
     courseCam = -1;
     if (isPlayer == 1) {
         int round;
@@ -371,12 +371,12 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
             if ((e->gameMode == CAM_ANY || g_gameMode == e->gameMode) && (e->cupId == CAM_ANY || cup == e->cupId) &&
                 (e->ccClass == CAM_ANY || cc == e->ccClass) && (e->roundType == CAM_ANY || round == e->roundType)) {
                 courseCam = i;
-                courseCamWeight = 1.0f;
+                blackAlpha = 1.0f;
                 break;
             }
         }
         if (courseCam == -1) {
-            introFade = 0.0f;
+            introLeft = 0.0f;
         }
     }
 }
@@ -388,7 +388,7 @@ void clPlayCamera::RotateByYaw(float yaw) {
     view.m->RotateY(DEG_TO_RAD_D(yaw));
 }
 
-void clPlayCamera::BeginBoostScale() {
+void clPlayCamera::BeginPullBack() {
     if (fadeMode == CAMFADE_TO_FAR) {
         return;
     }
@@ -397,7 +397,7 @@ void clPlayCamera::BeginBoostScale() {
     fadeMode = CAMFADE_TO_FAR;
 }
 
-void clPlayCamera::BeginFadeCleanup() {
+void clPlayCamera::BeginReturn() {
     if (fadeMode == CAMFADE_TO_NEAR) {
         return;
     }
@@ -419,8 +419,8 @@ int clPlayCamera::TriggerSpinFlash() {
     return 1;
 }
 
-void clPlayCamera::SetTargetSaturation(float value) {
-    targetSaturation = value;
+void clPlayCamera::SetTargetSpeedPull(float value) {
+    targetSpeedPull = value;
 }
 
 /* Tick's zero vector (the last .rodata before the file name). */
@@ -503,14 +503,14 @@ static double PlayCam_fabsd(double x) {
 }
 
 /* Takes the course camera's black fade off the screen. */
-static inline void ClearFade(float &weight) {
-    if (weight) {
+static inline void ClearFade(float &alpha) {
+    if (alpha) {
         teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
-        weight = 0.0f;
+        alpha = 0.0f;
     }
 }
 
-/* The camera swings out to one side and back. */
+/* The camera tips over the kart (by up to 70 degrees) and back. */
 inline void clPlayCamera::StepSpin() {
     if (spin.on != 0) {
         spin.angle += spin.step;
@@ -526,16 +526,16 @@ inline void clPlayCamera::StepSpin() {
     }
 }
 
-/* A twentieth of the way to targetSaturation in each frame. */
-inline void clPlayCamera::EaseSaturation() {
-    float step = 0.05f * (float)PlayCam_fabsd(targetSaturation - saturation);
-    if (targetSaturation > saturation) {
-        saturation += step;
-        KeepAtMost(saturation, targetSaturation);
+/* A twentieth of the way to targetSpeedPull in each frame. */
+inline void clPlayCamera::EaseSpeedPull() {
+    float step = 0.05f * (float)PlayCam_fabsd(targetSpeedPull - speedPull);
+    if (targetSpeedPull > speedPull) {
+        speedPull += step;
+        KeepAtMost(speedPull, targetSpeedPull);
     } else {
-        saturation -= step;
-        if (targetSaturation > saturation) {
-            saturation = targetSaturation;
+        speedPull -= step;
+        if (targetSpeedPull > speedPull) {
+            speedPull = targetSpeedPull;
         }
     }
 }
@@ -553,20 +553,20 @@ inline void clPlayCamera::EaseView(Matrix44 &m2) {
 
 /* Fades in over the first 20 frames of a shot of the course and out over its
  * last 20. */
-inline void clPlayCamera::FadeAtCut(int rem) {
-    if (rem < 20) {
-        Float_StepDown(&courseCamWeight, 0.05f, 0.0f);
+inline void clPlayCamera::FadeAtCut(int shotFrame) {
+    if (shotFrame < 20) {
+        Float_StepDown(&blackAlpha, 0.05f, 0.0f);
         teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f,
-            0.0f, courseCamWeight);
-    } else if (100.0f < (float)rem) {
-        Float_StepUp(&courseCamWeight, 0.05f, 1.0f);
+            0.0f, blackAlpha);
+    } else if (100.0f < (float)shotFrame) {
+        Float_StepUp(&blackAlpha, 0.05f, 1.0f);
         teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f,
-            0.0f, courseCamWeight);
+            0.0f, blackAlpha);
     }
 }
 
-/* The normal camera step: the spin and shake, the speed-effect saturation
- * eased towards its target, then the chase camera (the course camera blend
+/* The normal camera step: the spin and shake, the pull back at speed
+ * (speedPull) eased towards its target, then the chase camera (the shots of the course
  * during the intro, the first-person view, ground bumps, the spin's tilt)
  * and the world camera. */
 void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
@@ -575,24 +575,24 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
         shake.Step();
     }
 
-    EaseSaturation();
+    EaseSpeedPull();
     if (lineCam != 0) {
-        if (introFade > 0.0f) {
-            Float_StepDown(&introFade, 1.0f / 360.0f, 0.0f);
-            int t = (int)(360.0f - 360.0f * introFade);
+        if (introLeft > 0.0f) {
+            Float_StepDown(&introLeft, 1.0f / 360.0f, 0.0f);
+            int t = (int)(360.0f - 360.0f * introLeft);
             int idx = (int)((float)t / 120.0f);
             KeepWithin(idx, 0, 2);
-            int rem = (int)((float)t - 120.0f * (float)idx);
+            int shotFrame = (int)((float)t - 120.0f * (float)idx);
             Vec out;
             Vec at;
             Vec3_Lerp(&out, g_pcCourseCams[courseCam].seg[idx].b,
-                        g_pcCourseCams[courseCam].seg[idx].a, (float)rem / 120.0f);
+                        g_pcCourseCams[courseCam].seg[idx].a, (float)shotFrame / 120.0f);
             lineCam->SetEyePosition(&out);
             Vec3_Copy(&at, &g_pcCourseCams[courseCam].seg[idx].c);
             lineCam->SetInterest(&at);
-            FadeAtCut(rem);
+            FadeAtCut(shotFrame);
         } else if (firstPersonView == 0) {
-            ClearFade(courseCamWeight);
+            ClearFade(blackAlpha);
             HSD_CObj *cobj = lineCam->cobj;
             if (cobj != 0) {
                 HSD_CObjClearViewMtx(cobj);
@@ -603,7 +603,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float lookHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             float eyeHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
             float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] +
-                (5.0f / 6.0f) * (15.0f * saturation);
+                (5.0f / 6.0f) * (15.0f * speedPull);
             float dist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + nearDist;
             dist = FadedDistance(nearDist, dist);
             Matrix44 m;
@@ -632,7 +632,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             eyeHeight += groundBump;
             lineCam->LinePath_Step(out[0], lookHeight, eyeHeight, dist - groundBump);
         } else {
-            ClearFade(courseCamWeight);
+            ClearFade(blackAlpha);
             Matrix44 m;
             Matrix44 m2;
             float out[3][4];
@@ -658,7 +658,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float lookHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             float eyeHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
             float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] +
-                (5.0f / 6.0f) * (15.0f * saturation);
+                (5.0f / 6.0f) * (15.0f * speedPull);
             float dist = FadedDistance(nearDist, (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + nearDist);
             lineCam->LinePath_Step(out[0], lookHeight, eyeHeight, dist);
             PSMTXInverse(out, out);
@@ -737,9 +737,9 @@ void clPlayCamera::SetFixedPosition(const Vec *v)
     fixedPosition.Set(v->x, v->y, v->z);
 }
 
-unsigned char clPlayCamera::IsRenderReady()
+unsigned char clPlayCamera::IsIntroPlaying()
 {
-    return introFade > 0.0f;
+    return introLeft > 0.0f;
 }
 
 /* Small setters. */
@@ -787,7 +787,8 @@ inline Vec PlayCamShake::GetOffset() const {
     return none;
 }
 
-/* One shake frame: the offset alternates left and right along the view's x
+/* Nothing in the game starts a shake (timer stays 0), so this never runs.
+ * One shake frame: the offset alternates left and right along the view's x
  * axis every two frames. As written the shake then ends at once (timer and
  * offset cleared while the timer is still positive). */
 void PlayCamShake::Step() {

@@ -17,15 +17,15 @@ struct clCGameDemoKP : clCGameDemo {
     float time;
     clACamera *scene;
     int lightsOwner;
-    clNormal3D *normal;
-    clNormal3D *extra;
+    clNormal3D *map;
+    clNormal3D *boss;
     clNormal3D *effect;
-    HSD_JObj *joint;
+    HSD_JObj *bossJoint;
     HSD_JObj *effectJoints[5];
     KartDriver *driver;
     KartVisual *visual;
     Mtx matrix;
-    HSD_JObj *anchor;
+    HSD_JObj *playerJoint;
     DemoVfx *vfx;
     HSD_JObj *sceneJoints[5]; /* the three lava flows (texture scroll), the sky dome and the clouds */
     float skyDomeYaw;

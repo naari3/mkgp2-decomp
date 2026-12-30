@@ -91,11 +91,13 @@
 #include "game/CGameCoin.hpp"
 #include "game/RaceBeginInline.h"
 
-struct SuikaSlot {
-    clNormal3D *objA;
-    clNormal3D *objB;
-    HSD_JObj **bufA;
-    HSD_JObj **bufB;
+/* One group of figures beside the course (Toads, Monty Moles, Poihanas): each
+ * joint of `model` is drawn in the pose of its joint in `setModel`. */
+struct FigureSet {
+    clNormal3D *model;
+    clNormal3D *setModel;
+    HSD_JObj **joints;
+    HSD_JObj **setJoints;
     int count;
 };
 
@@ -106,7 +108,7 @@ Vec g_suikaCamInterest;
 #pragma section R ".extab_user"
 #pragma section R ".extabindex_user"
 
-/* A coin's joint in the model and in the set model. */
+/* A figure's joint in the model and in the set model. */
 struct JointPair {
     const char *model;
     const char *set;
@@ -204,9 +206,6 @@ static inline void DrawCheckpointBands() {
 
 /* A goal or checkpoint line: two end points, the direction between them
  * and its normal in the ground plane. */
-/* The goal line's end points and the ball's start height and depth stay
- * named: the pool has the first end point before the second, while the
- * literals of these by-value arguments are numbered last argument first. */
 struct GoalSegment {
     Vec p0, p1, dir, normal;
     GoalSegment(Vec a, Vec b) { Set(a, b); }
@@ -276,9 +275,9 @@ inline bool GoalLineSet::UpdateGates(Vec *pos) {
     return false;
 }
 
-inline void clCGameMR::AddBallToCamera(clShadow *cam) {
-    if (cam != 0 && suikaBall->obj != 0) {
-        cam->AddObject(suikaBall->obj->GetRootJObj());
+inline void clCGameMR::AddBallToShadow(clShadow *shadow) {
+    if (shadow != 0 && suikaBall->obj != 0) {
+        shadow->AddObject(suikaBall->obj->GetRootJObj());
     }
 }
 
@@ -286,7 +285,7 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
 inline void clCGameMR::CreateSuikaBall() {
     if ((suikaBall = new SuikaBallObj("MRO_suikaball.dat")) != 0) {
         suikaBall->SetPos(1950.6f, -195.0f, 539.1f);
-        AddBallToCamera(g_raceCamera);
+        AddBallToShadow(g_raceShadow);
         if (courseData != 0) {
             suikaBall->SetParams(courseData->inner, courseData->outer, courseData->restitution,
                                  courseData->gravity, courseData->airDrag, courseData->groundDrag);
@@ -314,8 +313,8 @@ clCGameMR::clCGameMR() {
     active = 0;
     finished = 0;
     goalReached = false;
-    state = 0;
-    bgmOn = 0;
+    resultFrame = 0;
+    ambienceOn = 0;
     speedScale = 1.0f;
     prevPos.x = 0.0f;
     prevPos.y = 0.0f;
@@ -324,19 +323,19 @@ clCGameMR::clCGameMR() {
     sea = new clSea;
     ripple = new clRipple;
     goalLine = new GoalSegment(-150.37912f, -195.0f, 752.06f, -184.21106f, -195.0f, 842.5418f);
-    slots = new SuikaSlot[3];
+    figures = new FigureSet[3];
     for (unsigned int i = 0; i < 3; i++) {
-        SuikaSlot *slot = &slots[i];
-        slot->objA = new clNormal3D(s_jointSets[i].model, 0);
-        slot->objA->SetAnimLoop();
-        slot->objB = new clNormal3D(s_jointSets[i].setModel, 0);
-        slot->objB->SetAnimLoop();
+        FigureSet *slot = &figures[i];
+        slot->model = new clNormal3D(s_jointSets[i].model, 0);
+        slot->model->SetAnimLoop();
+        slot->setModel = new clNormal3D(s_jointSets[i].setModel, 0);
+        slot->setModel->SetAnimLoop();
         slot->count = s_jointSets[i].count;
-        slot->bufA = new HSD_JObj *[slot->count];
-        slot->bufB = new HSD_JObj *[slot->count];
+        slot->joints = new HSD_JObj *[slot->count];
+        slot->setJoints = new HSD_JObj *[slot->count];
         for (int j = 0; j < slot->count; j++) {
-            slot->bufA[j] = slot->objA->ResolveJointByName(s_jointSets[i].joints[j].model);
-            slot->bufB[j] = slot->objB->ResolveJointByName(s_jointSets[i].joints[j].set);
+            slot->joints[j] = slot->model->ResolveJointByName(s_jointSets[i].joints[j].model);
+            slot->setJoints[j] = slot->setModel->ResolveJointByName(s_jointSets[i].joints[j].set);
         }
     }
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
@@ -363,22 +362,22 @@ clCGameMR::~clCGameMR() {
     }
     delete sea;
     delete ripple;
-    if (slots != 0) {
+    if (figures != 0) {
         for (unsigned int i = 0; i < 3; i++) {
-            if (slots[i].bufA != 0) {
-                delete[] slots[i].bufA;
+            if (figures[i].joints != 0) {
+                delete[] figures[i].joints;
             }
-            if (slots[i].bufB != 0) {
-                delete[] slots[i].bufB;
+            if (figures[i].setJoints != 0) {
+                delete[] figures[i].setJoints;
             }
-            if (slots[i].objA != 0) {
-                delete slots[i].objA;
+            if (figures[i].model != 0) {
+                delete figures[i].model;
             }
-            if (slots[i].objB != 0) {
-                delete slots[i].objB;
+            if (figures[i].setModel != 0) {
+                delete figures[i].setModel;
             }
         }
-        delete[] slots;
+        delete[] figures;
     }
     ChallengeGame_ReleaseAll();
 }
@@ -386,15 +385,15 @@ clCGameMR::~clCGameMR() {
 /* The course's sounds play until the start. */
 inline void clCGameMR::PlayAmbience() {
     if (!IsRaceStarted()) {
-        if (bgmOn == 0) {
+        if (ambienceOn == 0) {
             SoundMgr_Play(SE_AMBIENCE_MR);
             SoundMgr_Play(SE_MR_CHALLENGE_LOOP);
-            bgmOn = 1;
+            ambienceOn = 1;
         }
-    } else if (bgmOn == 1) {
+    } else if (ambienceOn == 1) {
         clSound::fadeOut(SE_AMBIENCE_MR, 1);
         clSound::fadeOut(SE_MR_CHALLENGE_LOOP, 1);
-        bgmOn = 0;
+        ambienceOn = 0;
     }
 }
 
@@ -402,11 +401,11 @@ inline void clCGameMR::PlayAmbience() {
 inline void clCGameMR::ShowResult() {
     if (goalReached) {
         car->GetDriver()->ResetOnGoal();
-        hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
+        hud->ShowChallengeResult(1, RecordResult(1, 0), 0);
         scene->SetMode(CAMERA_ORBIT);
         SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);
     } else {
-        hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
+        hud->ShowChallengeResult(0, RecordResult(0, 0), 0);
         scene->SetMode(CAMERA_ORBIT);
     }
 }
@@ -425,7 +424,7 @@ inline void clCGameMR::ReactToMelon() {
     }
 }
 
-/* One frame: course music before the start, drives the kart and pushes the
+/* One frame: the course's sounds before the start, drives the kart and pushes the
  * ball with it (a bump slows the kart to 0.3, SE_MR_WATERMELON_HIT), pays 2
  * coins for each of the first three checkpoints and 4 for the fourth, 5 for
  * the goal, counts the time down and shows the result. */
@@ -440,7 +439,7 @@ int clCGameMR::Update() {
     PlayAmbience();
     GetRaceContextPtr()->PerFrameUpdate();
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
-    if (g_raceEnded != 1 && state >= 0) {
+    if (g_raceEnded != 1 && resultFrame >= 0) {
         float accel = Challenge_Accelerator(pad);
         float brake = pad->GetBrake();
         if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
@@ -449,7 +448,7 @@ int clCGameMR::Update() {
         car->ApplyInput(pad->GetSteering(), accel, brake, IsRaceStarted());
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
-    } else if (state < 0) {
+    } else if (resultFrame < 0) {
         Challenge_CoastKart(car, 0.5f);
         car->UpdateCamera(scene, 0);
     } else {
@@ -476,7 +475,7 @@ int clCGameMR::Update() {
             suikaBall->goal = 1;
             goalReached = true;
             finished = 1;
-            state = -50;
+            resultFrame = -50;
             coins += 5;
             coinBurst->Launch(&pos, kartX, kartZ, 0.0f);
             coinBurst->Launch(&pos, kartX, kartZ, DEG_TO_RAD(30.0f));
@@ -500,9 +499,9 @@ int clCGameMR::Update() {
     }
 
     for (unsigned int i = 0; i < 3; i++) {
-        SuikaSlot *slot = &slots[i];
-        slot->objA->Exec();
-        slot->objB->Exec();
+        FigureSet *slot = &figures[i];
+        slot->model->Exec();
+        slot->setModel->Exec();
     }
     coinBurst->Update();
     scene->GetEyePosition(&g_suikaCamEye);
@@ -515,15 +514,15 @@ int clCGameMR::Update() {
     Challenge_UpdateHud(hud, car);
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished != 0) {
-        if (state == 0) {
+        if (resultFrame == 0) {
             SetChallengeCoins(coins);
             clSound::fadeOut(SE_MR_CHALLENGE_LOOP, 2);
             ShowResult();
             EndRace(coins, goalReached);
-        } else if (state > 0 && hud->ResultOverlayDone()) {
+        } else if (resultFrame > 0 && hud->ResultOverlayDone()) {
             return TransitionToResult();
         }
-        state++;
+        resultFrame++;
     }
     RaceSound_UpdateFrame();
     return FLOWJUMP_STAY;
@@ -544,18 +543,18 @@ void clCGameMR::Draw() {
         sea->Draw();
         ripple->Draw();
         for (unsigned int i = 0; i < 3; i++) {
-            SuikaSlot *slot = &slots[i];
+            FigureSet *slot = &figures[i];
             for (int j = 0; j < slot->count; j++) {
-                if (slot->bufB[j] != 0 && slot->bufA[j] != 0) {
+                if (slot->setJoints[j] != 0 && slot->joints[j] != 0) {
                     Vec value;
                     Quat q;
-                    HSD_JObjGetTranslation(slot->bufB[j], &value);
-                    HSD_JObjSetTranslate(slot->bufA[j], &value);
-                    HSD_JObjGetRotation(slot->bufB[j], &q);
-                    HSD_JObjSetRotation(slot->bufA[j], &q);
-                    HSD_JObjGetScale(slot->bufB[j], &value);
-                    HSD_JObjSetScale(slot->bufA[j], &value);
-                    slot->objA->RenderJObjEx(slot->bufA[j], 7);
+                    HSD_JObjGetTranslation(slot->setJoints[j], &value);
+                    HSD_JObjSetTranslate(slot->joints[j], &value);
+                    HSD_JObjGetRotation(slot->setJoints[j], &q);
+                    HSD_JObjSetRotation(slot->joints[j], &q);
+                    HSD_JObjGetScale(slot->setJoints[j], &value);
+                    HSD_JObjSetScale(slot->joints[j], &value);
+                    slot->model->RenderJObjEx(slot->joints[j], 7);
                 }
             }
         }

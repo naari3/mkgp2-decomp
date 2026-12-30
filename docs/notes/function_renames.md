@@ -5589,3 +5589,13 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `ItemSelectChildSprite`: `phase` -> `blink`, `fade` -> `grow` (added to the scale, not an alpha), `countdown` ->
   `growStep`. `LandingGrid` (clCGameDN): `cells`/`cells2` -> `rising`/`settled`, `markers` -> `models`, `GridCell` ->
   `GridCoin`, `GridSlot` -> `CoinSpark`, `DrawDigit` -> `DrawCoin`.
+- 2026-12-30 (fable thread), challenge games and race camera re-read: `g_raceCamera` -> `g_raceShadow` (it is the
+  `clShadow` of the race). `clCGame::SaveResult` -> `PlayResultSounds` (saves nothing), `clCGame::CalcResultText` ->
+  `RecordResult` (records the result on the card). `clPlayCamera`: `IsRenderReady` -> `IsIntroPlaying`,
+  `BeginBoostScale` -> `BeginPullBack`, `BeginFadeCleanup` -> `BeginReturn`, `SetTargetSaturation` ->
+  `SetTargetSpeedPull`; members `saturation` -> `speedPull`, `introFade` -> `introLeft`, `courseCamWeight` ->
+  `blackAlpha`. Data: `g_biribiriGlowYOffset` -> `g_biribiriUfoYOffset`, `g_miniGameCoinStepsA/B/C/D<n>` ->
+  `g_miniGameCoinStepsMR/WC/PC/DN<n>`. Members: clCGameMR `slots` -> `figures`, `state` -> `resultFrame`, `bgmOn` ->
+  `ambienceOn`; clCGamePC `visible` -> `started`, `resultTimer` -> `resultFrame`; `RIRivalInfo::driftBoost` ->
+  `startBoost`; clCGameDemo* `normal` -> `map`; clCGameDemoKP `extra` -> `boss`, `joint` -> `bossJoint`, `anchor` ->
+  `playerJoint`.

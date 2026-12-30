@@ -109,7 +109,7 @@ extern int g_pcbSlotMode;
 extern signed char g_isPcbHost; /* 1 on the cabinet that hosts the PCB link */
 extern unsigned char g_playConfirmed;
 extern struct KartDriver *g_playerRenderObj;
-extern struct clShadow *g_raceCamera;
+extern struct clShadow *g_raceShadow;
 extern int g_raceCounter;
 extern unsigned char g_raceEnded;
 extern unsigned char g_raceTimerOn;

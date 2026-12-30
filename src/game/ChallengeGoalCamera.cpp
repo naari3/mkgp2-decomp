@@ -26,7 +26,7 @@ ChallengeGoalCamera::~ChallengeGoalCamera() {
 
 /* One frame of the goal camera: its animation (frame t, held at 298) is
  * played in the space of `mtx` (axes normalised), and `cam` takes its eye
- * and interest; the race shadow (g_raceCamera) is aimed from mtx too. */
+ * and interest; the race shadow (g_raceShadow) is aimed from mtx too. */
 void ChallengeGoalCamera::Update(clCamera *cam, float (*mtx)[4]) {
     Vec interest;
     Vec eye;
@@ -47,8 +47,8 @@ void ChallengeGoalCamera::Update(clCamera *cam, float (*mtx)[4]) {
     PSMTXMultVec(m, &interest, &interest);
     cam->SetEyePosition(&eye);
     cam->SetInterest(&interest);
-    if (g_raceCamera != 0) {
-        g_raceCamera->SetViewport(m[0][3], m[1][3], m[2][3], m[0][1], m[1][1], m[2][1]);
+    if (g_raceShadow != 0) {
+        g_raceShadow->SetViewport(m[0][3], m[1][3], m[2][3], m[0][1], m[1][1], m[2][1]);
     }
     if ((this->t += 1.0f) > 298.0f) {
         this->t = 298.0f;

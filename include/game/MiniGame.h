@@ -33,7 +33,7 @@ struct KPCourseData {
  * rest). */
 struct RIRivalInfo {
     int holdFrames;     /* 0x00 */
-    float driftBoost;   /* 0x04: > 0 makes the rival a fast one */
+    float startBoost;   /* 0x04: length of the rival's rocket start; 0: none */
     float accelAhead;   /* 0x08: the acceleration while ahead of the player, */
     float accelLevel;   /* 0x0C: level with them */
     float accelBehind;  /* 0x10: and behind */

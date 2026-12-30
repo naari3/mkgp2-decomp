@@ -492,9 +492,9 @@ void KartDriver::Init()
 
 inline void KartDriver::DetachModel()
 {
-    clShadow *camera = g_raceCamera;
-    if (camera != 0 && shadow != 0) {
-        camera->DeleteObject(shadow->GetRootJObj());
+    clShadow *raceShadow = g_raceShadow;
+    if (raceShadow != 0 && shadow != 0) {
+        raceShadow->DeleteObject(shadow->GetRootJObj());
     }
 }
 
@@ -770,13 +770,13 @@ int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, 
     FindDriverJoints(characterId, special);
     itemBus = new ItemEffectBus(this);
     FindSpecialJoints(characterId, kartType);
-    if (g_raceCamera) {
+    if (g_raceShadow) {
         if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED)
             shadow = new clNormal3D(sSpShadowFiles[characterId], 0);
         else
             shadow = new clNormal3D(sShadowFiles[characterId], 0);
-        clShadow *camera = g_raceCamera;
-        camera->AddObject(shadow->GetRootJObj());
+        clShadow *raceShadow = g_raceShadow;
+        raceShadow->AddObject(shadow->GetRootJObj());
     } else
         shadow = 0;
     accessory = new clNormal3D(sBazookaModelFile, 0);
@@ -860,10 +860,10 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     FindHandJoints(characterId);
     itemBus = new ItemEffectBus(this);
     FindSpecialJoints(characterId, kartType);
-    if (g_raceCamera) {
+    if (g_raceShadow) {
         shadow = new clNormal3D(sShadowFiles[characterId], 0);
-        clShadow *camera = g_raceCamera;
-        camera->AddObject(shadow->GetRootJObj());
+        clShadow *raceShadow = g_raceShadow;
+        raceShadow->AddObject(shadow->GetRootJObj());
     } else
         shadow = 0;
     accessory = 0;

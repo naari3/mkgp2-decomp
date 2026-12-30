@@ -112,7 +112,7 @@ extern float g_koopaFlameScaleRange;
 extern float g_koopaFlameVelScale;
 extern float g_koopaFlameGrowMin;
 extern float g_koopaFlameGrowRange;
-int g_koopaFireballCooldown;
+int g_koopaFireballCooldown; /* nothing sets it: with 0 the cooldown never runs */
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
 
@@ -145,7 +145,7 @@ struct DefeatDemo {
 };
 
 struct KoopaFlame {
-    float life;
+    float age;   /* frames since it left the mouth; -1: free */
     Vec vel;
     Vec pos;
     float scale;
@@ -178,7 +178,7 @@ struct KoopaFireball {
         dir.y = 0.0f;
         dir.z = 0.0f;
         for (int i = 0; i < 64; i++) {
-            flames[i].life = -1.0f;
+            flames[i].age = -1.0f;
         }
         model = new clNormal3D(modelPath, 1);
     }
@@ -254,8 +254,8 @@ struct BlackShell {
     float speed;
     BlackShell(HSD_JObj *hand, float spd); /* hand: the driver's right-hand null joint */
     ~BlackShell();
-    void Aim(const float *target);
-    void Arm(const float *target);
+    void Aim(const Vec &target);
+    void Arm(const Vec &target);
     void Draw();
     void Appear();
     void Land();
@@ -266,7 +266,7 @@ struct BlackShell {
     unsigned char IsReady();
     void Launch();
     void LaunchFromJoint();
-    void UpdateAim(const float *target);
+    void UpdateAim(const Vec &target);
     void AttachToJoint();
     void UpdateRolling();
 
@@ -289,8 +289,8 @@ inline void BlackShell::Draw() {
 }
 
 /* Draws each live flame twice, an outer and an inner billboard, scaled
- * and faded by g_koopaFlameOuter* / Inner*; the inner one fades out over its
- * last 10 frames. */
+ * and faded by g_koopaFlameOuter* / Inner*; the inner one fades in over the
+ * first 10 frames. */
 inline void KoopaFireball::Draw() {
     float(*proj)[4];
 
@@ -302,7 +302,7 @@ inline void KoopaFireball::Draw() {
     for (int i = 0; i < 64; i++) {
         float m[3][4];
         float rot[3][4];
-        if (flames[i].life < 0.0f) {
+        if (flames[i].age < 0.0f) {
             continue;
         }
         float scale = flames[i].scale * g_koopaFlameOuterScale;
@@ -316,8 +316,8 @@ inline void KoopaFireball::Draw() {
         channel.PushTransform(m);
         scale = flames[i].scale * g_koopaFlameInnerScale;
         alpha = flames[i].alpha * g_koopaFlameInnerAlpha;
-        if (flames[i].life < 10.0f) {
-            alpha *= 0.1f * flames[i].life;
+        if (flames[i].age < 10.0f) {
+            alpha *= 0.1f * flames[i].age;
         }
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
@@ -359,8 +359,11 @@ static const ZoneSrc s_shellPathData = {
 };
 
 static const Vec s_shellStart = { 0.0f, 0.0f, 365.0f };
-static const float s_laneTargets[15] = { -70.5f, -55.0f, 70.5f, -43.5f, -55.0f, -4.0f, 0.0f, -55.0f,
-    -4.0f, 40.0f, -55.0f, -5.5f, 68.5f, -55.0f, 72.0f };
+/* Per lane: where the shell thrown from it goes. */
+static const Vec s_laneTargets[5] = {
+    { -70.5f, -55.0f, 70.5f }, { -43.5f, -55.0f, -4.0f }, { 0.0f, -55.0f, -4.0f },
+    { 40.0f, -55.0f, -5.5f }, { 68.5f, -55.0f, 72.0f }
+};
 static const float s_laneYaw[5] = { 12.0f, 6.0f, 0.0f, -8.0f, -16.0f };
 /* The course parameters used when the mini game has none (KPCourseData). */
 static const KPCourseData s_defaultCourse = { 120, 5.0f, 20, 120, 1 };
@@ -419,28 +422,30 @@ inline unsigned char BlackShell::IsFlying() {
     return 0;
 }
 
-static int CoinHitIsNear(int hit) {
-    unsigned char near = 1;
-    if (!(hit == 0 || hit == 1)) {
-        near = 0;
+/* How the coins fly out of the castle block hit: COINSHOT_FLAT from the first
+ * two, COINSHOT_SLOW from the others. */
+static int CoinShotKindFor(int block) {
+    unsigned char flat = 1;
+    if (!(block == 0 || block == 1)) {
+        flat = 0;
     }
-    return near != 0;
+    return flat != 0;
 }
 
-inline void BlackShell::Aim(const float *target) {
-    aim.x = target[0];
-    aim.y = target[1];
-    aim.z = target[2];
+inline void BlackShell::Aim(const Vec &target) {
+    aim.x = target.x;
+    aim.y = target.y;
+    aim.z = target.z;
     effect->SetPosition(&aim);
 }
 
-inline void BlackShell::UpdateAim(const float *target) {
+inline void BlackShell::UpdateAim(const Vec &target) {
     if (state == BlackShell::SHELL_HELD) {
         Aim(target);
     }
 }
 
-inline void BlackShell::Arm(const float *target) {
+inline void BlackShell::Arm(const Vec &target) {
     if (state == BlackShell::SHELL_LANDED) {
         Aim(target);
         effect->Arm();
@@ -452,11 +457,12 @@ inline void BlackShell::Arm(const float *target) {
 }
 
 /* Whether a live flame is within 20 of pos across the ground. The height
- * test reads d.y after it was zeroed, so it compares pos.y itself with 5. */
+ * test reads offset.y after it was zeroed, so it compares pos.y itself with 5
+ * and the height of the flame does not count (docs/notes/original_bugs.md). */
 inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
     for (int i = 0; i < 64; i++) {
         Vec offset;
-        if (flames[i].life < 0.0f) {
+        if (flames[i].age < 0.0f) {
             continue;
         }
         PSVECSubtract(&pos, &flames[i].pos, &offset);
@@ -760,7 +766,7 @@ clCGameKP::clCGameKP() {
     env = new clMap;
     coinVObj = 0;
     lights = 0;
-    g_raceCamera = 0;
+    g_raceShadow = 0;
     ProcessSystemTick(0);
     cmd = new InputCmd(60);
     GetRaceContextPtr()->ClearSlots();
@@ -814,7 +820,7 @@ clCGameKP::~clCGameKP() {
     delete audio;
     delete playerKart;
     delete cmd;
-    g_raceCamera = 0;
+    g_raceShadow = 0;
     if (coinVObj != 0) {
         delete coinVObj;
     }
@@ -880,7 +886,7 @@ inline void BlackShell::Update() {
 /* Moves the flames up and makes them grow until their 64 frames are over. */
 inline void KoopaFireball::MoveFlames() {
     for (int i = 0; i < 64; i++) {
-        if (flames[i].life >= 0.0f) {
+        if (flames[i].age >= 0.0f) {
             flames[i].pos.x += flames[i].vel.x * g_koopaFlameVelScale;
             flames[i].pos.y += flames[i].vel.y * g_koopaFlameVelScale;
             flames[i].pos.z += flames[i].vel.z * g_koopaFlameVelScale;
@@ -891,8 +897,8 @@ inline void KoopaFireball::MoveFlames() {
                 }
             }
             flames[i].scale += flames[i].grow;
-            if ((flames[i].life += 1.0f) >= 64.0f) {
-                flames[i].life = -1.0f;
+            if ((flames[i].age += 1.0f) >= 64.0f) {
+                flames[i].age = -1.0f;
             }
         }
     }
@@ -900,8 +906,8 @@ inline void KoopaFireball::MoveFlames() {
 
 /* The fire breath: while live, one of the 64 flames starts each frame at
  * the mouth joint, aimed by `angle`, at a random size, growth and alpha
- * (half alpha during the cooldown, which starts once the breath's
- * direction holds still). Every flame drifts along its velocity, rising
+ * (half alpha during the cooldown, which would start once the breath's
+ * direction holds still, but g_koopaFireballCooldown is 0). Every flame drifts along its velocity, rising
  * a little more each frame, grows, and dies after 64 frames. */
 inline void KoopaFireball::Update() {
     float(*mtx)[4];
@@ -915,7 +921,7 @@ inline void KoopaFireball::Update() {
     if (active) {
         mtx = HSD_JObjGetMtxPtr(jobj);
         for (int i = 0; i < 64; i++) {
-            if (flames[i].life < 0.0f) {
+            if (flames[i].age < 0.0f) {
                 float m[3][4];
                 Mtx_GetTranslation(&flames[i].pos, mtx);
                 Mtx_GetAxisZ(&flames[i].vel, mtx);
@@ -927,7 +933,7 @@ inline void KoopaFireball::Update() {
                 if (cooldown != 0) {
                     flames[i].alpha *= 0.5f;
                 }
-                flames[i].life = 0.0f;
+                flames[i].age = 0.0f;
                 if (cooldown == 0) {
                     if (first) {
                         cooldown = g_koopaFireballCooldown;
@@ -1011,7 +1017,7 @@ inline void BossKoopa::TickFlame() {
     }
 }
 
-/* Waits, then picks one of the attacks. */
+/* Bowser's idle animation, 60 frames, over and over. */
 inline void BossKoopa::TickIdle() {
     if (timer >= 60.0f) {
         timer = 0.0f;
@@ -1206,14 +1212,14 @@ inline void clCGameKP::StartLaneChange(int target) {
 inline void clCGameKP::ShowResult() {
     if (defeated) {
         StopKoopa(koopa);
-        hud->ShowChallengeResult(1, CalcResultText(1, 0), debris->CountActive());
+        hud->ShowChallengeResult(1, RecordResult(1, 0), debris->CountActive());
         SetCourseScene3D(defeatDemo->scene);
         g_raceEnded = 1;
         g_lakituStartAnimDone = 0;
     } else {
         StopKoopa(koopa);
         playerKart->StartPose();
-        hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
+        hud->ShowChallengeResult(0, RecordResult(0, 0), debris->CountActive());
         scene->SetMode(CAMERA_ORBIT);
         RaceSound_OnFinish(0);
         g_lakituStartAnimDone = 0;
@@ -1249,7 +1255,8 @@ inline void clCGameKP::TickBurn() {
     }
 }
 
-/* The fireball reached the kart: the shell is lost and the kart burns. */
+/* The fireball reached the kart: the shell in its hands is lost, when the
+ * course says so. */
 inline void clCGameKP::HitByFlame() {
     if (blackShell->IsHeld() && course->loseShellOnHit) {
         StopRumble();
@@ -1276,7 +1283,8 @@ inline void clCGameKP::TickLaneChange(Vec &pos) {
     }
 }
 
-/* The hop of a lane change: 30 frames up and down, then the landing. */
+/* The jump on the spot (cmd): 30 frames up and down, then the landing. The hop
+ * of a lane change is in TickLaneChange. */
 inline void clCGameKP::TickHop(Vec &pos) {
     if (jumpT >= 0.0f && demoMode == 0) {
         jumpT += 1.0f;
@@ -1386,7 +1394,7 @@ int clCGameKP::Update() {
                 break;
             case BlackShell::SHELL_LANDED:
                 if (playerKart->AnimHoldShell()) {
-                    blackShell->Arm(s_laneTargets + laneTarget * 3);
+                    blackShell->Arm(s_laneTargets[laneTarget]);
                     shellWait = course->shellWait;
                     SetRumbleOutput(0, 1);
                     SetRumbleOutput(1, 1);
@@ -1419,10 +1427,10 @@ int clCGameKP::Update() {
                     playerKart->AnimShellHit();
                     if (debris->CountActive() < 4) {
                         DebugPrintf("Hit No = %d\n", hit);
-                        int particleKind = CoinHitIsNear(hit);
-                        particles->Spawn(particleKind, shellPos, 30.0f);
-                        particles->Spawn(particleKind, shellPos, 0.0f);
-                        particles->Spawn(particleKind, shellPos, -30.0f);
+                        int shotKind = CoinShotKindFor(hit);
+                        particles->Spawn(shotKind, shellPos, 30.0f);
+                        particles->Spawn(shotKind, shellPos, 0.0f);
+                        particles->Spawn(shotKind, shellPos, -30.0f);
                     }
                 }
                 break;
@@ -1447,7 +1455,7 @@ int clCGameKP::Update() {
                         }
                     }
                     if (lane != laneTarget) {
-                        blackShell->UpdateAim(s_laneTargets + laneTarget * 3);
+                        blackShell->UpdateAim(s_laneTargets[laneTarget]);
                         Hop();
                     }
                 }
@@ -1519,7 +1527,7 @@ int clCGameKP::Update() {
                 SetChallengeCoins(coins);
             }
             ShowResult();
-            SaveResult(coins, defeated);
+            PlayResultSounds(coins, defeated);
         } else if (defeated) {
             defeatDemo->Update();
         }

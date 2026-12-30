@@ -70,7 +70,7 @@ static inline void ChallengeGame_CreateHud(HudManager **hud)
 /* Deletes what ChallengeGame_CreateCourse made. */
 static inline void ChallengeGame_DeleteCourse(clMap *&environment, HSD_LObj *&lights, clShadow *&shadow)
 {
-    g_raceCamera = 0;
+    g_raceShadow = 0;
     if (shadow != 0) {
         delete shadow;
     }

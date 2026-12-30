@@ -280,19 +280,19 @@ inline void clCGameDK::CountTimeDown() {
 /* The result with the number of NokoNoko beaten. */
 inline void clCGameDK::ShowResult() {
     if (won) {
-        hud->ShowChallengeResult(1, CalcResultText(1, 0),
+        hud->ShowChallengeResult(1, RecordResult(1, 0),
                                  Clamp<int>(NokoNoko_CountDefeated(), 0, count));
         icons->exiting = 1;
         car->GetDriver()->ResetOnGoal();
     } else {
-        hud->ShowChallengeResult(0, CalcResultText(0, 0),
+        hud->ShowChallengeResult(0, RecordResult(0, 0),
                                  Clamp<int>(NokoNoko_CountDefeated(), 0, count));
         icons->exiting = 1;
         car->GetDriver()->ResetOnTimeout();
     }
 }
 
-/* A coin for every few of the shells hit. */
+/* A coin for every few of the Koopa Troopas hit. */
 inline void clCGameDK::EndGame() {
     int coins = 0;
     CoinTable *divisor = MiniGame_GetCoinTable();
@@ -305,7 +305,7 @@ inline void clCGameDK::EndGame() {
         SetChallengeCoins(coins);
     }
     ShowResult();
-    SaveResult(coins, won);
+    PlayResultSounds(coins, won);
     scene->SetMode(CAMERA_ORBIT);
     g_lakituStartAnimDone = 0;
 }

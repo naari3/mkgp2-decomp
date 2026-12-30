@@ -89,7 +89,7 @@ static inline void Race_FreePlayerAndCoins()
     SetPlayerCarObject(0);
     teSingleton<clItemBoxManager>::DeleteInstance();
     CoinSystem_Shutdown();
-    g_raceCamera = 0;
+    g_raceShadow = 0;
 }
 
 /* Lakitu's flag and wrong-way sign, the lap banner and the course's objects. */

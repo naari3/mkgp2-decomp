@@ -44,7 +44,7 @@ template <class Camera>
 inline void RaceGame_StartWithCamera(Camera **shadow)
 {
     Frame_SetHook(0, *shadow);
-    g_raceCamera = *shadow;
+    g_raceShadow = *shadow;
     RaceGame_StartRace();
 }
 

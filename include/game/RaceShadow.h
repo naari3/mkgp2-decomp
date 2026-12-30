@@ -14,7 +14,7 @@ static inline void Race_CreateShadow(HSD_LObj *&light, clShadow *&shadow, int si
     light = HSD_LObjLoadDesc(GetCourseLightDesc());
     shadow = new clShadow(1000.0f, 0.1f, size, size, light);
     Frame_SetHook(0, shadow);
-    g_raceCamera = shadow;
+    g_raceShadow = shadow;
 }
 
 #endif /* GAME_RACESHADOW_H */

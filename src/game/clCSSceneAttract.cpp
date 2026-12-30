@@ -3562,7 +3562,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     if (env != 0) {
         delete env;
     }
-    g_raceCamera = 0;
+    g_raceShadow = 0;
     Frame_SetHook(0, 0);
     if (camera != 0) {
         delete camera;
@@ -3622,7 +3622,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
             delete env;
         }
         env = 0;
-        g_raceCamera = 0;
+        g_raceShadow = 0;
         Frame_SetHook(0, 0);
         if (camera != 0) {
             delete camera;

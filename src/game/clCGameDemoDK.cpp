@@ -31,26 +31,26 @@ clCGameDemoDK::clCGameDemoDK() {
     time = 0.0f;
     scene = 0;
     lightsOwner = -1;
-    normal = 0;
+    map = 0;
     driver = 0;
     visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
-    DemoScene_Load(scene, normal, g_challengeDemoDKFile);
+    DemoScene_Load(scene, map, g_challengeDemoDKFile);
     DemoScene_CreateKart(driver, visual, matrix, 0);
-    joint = normal->ResolveJointByName(g_challengeDemoDKPlayerJoint);
+    joint = map->ResolveJointByName(g_challengeDemoDKPlayerJoint);
     driver->EquipItem(ITEM_10T_HAMMER);
     ProcessSystemTick(0);
     shells = new clNormal3D("challenge_demo_nokonoko.dat", 0);
     shells->SetAnimLoop();
-    DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
+    DemoScene_FinishSetup(&scene, &map, &lightsOwner);
 }
 
 /* Frees the scene, kart and shells. */
 clCGameDemoDK::~clCGameDemoDK() {
     DemoScene_Detach(lightsOwner);
     delete scene;
-    delete normal;
+    delete map;
     delete shells;
     delete visual;
     delete driver;
@@ -67,7 +67,7 @@ int clCGameDemoDK::Update() {
     } else if ((time += 1.0f) >= 260.0f) {
         return SCENE_CHALLENGE;
     }
-    DemoScene_Seek(normal, scene, time);
+    DemoScene_Seek(map, scene, time);
     shells->SetAnimFrame(time);
     shells->Exec();
     Vec prev;
@@ -124,7 +124,7 @@ int clCGameDemoDK::Update() {
 void clCGameDemoDK::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
-        normal->RenderJObjTree(7);
+        map->RenderJObjTree(7);
         shells->RenderJObjTree(7);
         if (time >= 100.0f) {
             driver->RenderTimed(KART_RENDER_ALL, 1);

@@ -977,8 +977,8 @@ int clCarObject::GetBoostLevel() const {
     return boost->GetLevel();
 }
 
-/* The chase camera: simple during body damage; otherwise its saturation
- * target grows with the coins (full at 15), capped by the speed against
+/* The chase camera: simple during body damage; otherwise its pull back
+ * grows with the coins (full at 15), capped by the speed against
  * the top speed, and 1.5 more on the banana train; then the race camera's
  * viewport follows the kart. */
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) {
@@ -994,9 +994,9 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) {
         if (bus->HasFlag(ITEMFX_BANANA_TRAIN) == 1) {
             trainBonus = 1.5f;
         }
-        camera->SetTargetSaturation(Saturate<float>(trainBonus + (float)coinCount / 15.0f, 0.0f, ratio + trainBonus));
+        camera->SetTargetSpeedPull(Saturate<float>(trainBonus + (float)coinCount / 15.0f, 0.0f, ratio + trainBonus));
         camera->Tick(lineCam, worldObj);
-        g_raceCamera->SetViewport(movement->orientation.m[3][0], movement->orientation.m[3][1],
+        g_raceShadow->SetViewport(movement->orientation.m[3][0], movement->orientation.m[3][1],
                                   movement->orientation.m[3][2], movement->orientation.m[2][0],
                                   movement->orientation.m[2][1], movement->orientation.m[2][2]);
     }
@@ -1644,10 +1644,11 @@ void clCarObject::Tick() {
 }
 
 /* Draws driver, kart (with the reflection scroll on the better karts) and
- * tyres, unless the player's first-person view is not ready; the TA ghost
+ * tyres; in the player's first-person view only during the intro shots. The
+ * TA ghost
  * is made invisible first. */
 void clCarObject::Render(int) {
-    if (firstPersonView == 0 || isPlayer == 0 || camera->IsRenderReady() == 1) {
+    if (firstPersonView == 0 || isPlayer == 0 || camera->IsIntroPlaying() == 1) {
         if (kartSlot == RACESLOT_TA_GHOST) {
             visual->SetSecondaryVisualState(KARTVIS_INVISIBLE, 0);
         }

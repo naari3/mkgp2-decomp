@@ -180,7 +180,7 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("light", heap);
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_raceLight);
     Frame_SetHook(0, camera);
-    g_raceCamera = camera;
+    g_raceShadow = camera;
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
     ProcessSystemTick("OK shadow!");
     GetRaceContextPtr()->ClearSlots();
