@@ -7,7 +7,10 @@
 #include "triforce/dikey.h"
 
 /* The two 640x480 modes AmBoot_GetRenderMode offers: double-field and
- * single-field. BootDispatcher picks one by baseboard status bit 5. */
+ * single-field. BootDispatcher picks one by baseboard status bit 5. Their
+ * TV modes 24 and 26 are VI_TVMODE(6, VI_INTERLACE) and
+ * VI_TVMODE(6, VI_PROGRESSIVE), a video format this SDK's vitypes.h does
+ * not name. */
 static const GXRenderModeObj Mode0 = {
     24, 640, 480, 480, 40, 0, 640, 480, VI_XFBMODE_DF, GX_FALSE, GX_FALSE,
     {{6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}},
