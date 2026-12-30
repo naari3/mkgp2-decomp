@@ -125,7 +125,7 @@ struct KartDriver {
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
     /* 0x24C */ int lapSegment;  /* which of the two alternating paths (CUP_YI) the kart is on; KartDriver::ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
-    /* 0x290 */ int usesLeft;  /* how often the held item can still be used, set by UseItem and counted down by the item's stages; -1 no limit; 1 once the bero (ITEM_BERO) caught a kart. For the klaxon KLAXON_SE_STOPPED plus the frames its sound goes on */
+    /* 0x290 */ int usesLeft;  /* how often the held item can still be used, set by UseItem and counted down by the item's stages; -1 no limit; 1 once the bero (ITEM_BERO) caught a kart. For the klaxon KLAXON_HONK_AT plus the frames until it honks */
     /* 0x294 */ float attackSide;  /* the side the hammer, the spring punch and the tongue strike to, as RearTarget::side: 0 straight or behind, 1 right, 2 left; -1 takes the locked target's */
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
@@ -339,7 +339,7 @@ struct KartDriver {
     void SwingPonytail();
     void StepTransition();
     int IsRaceKart();
-    inline void StopItemSound(); /* KartItem.cpp */
+    inline void FireHeldItem(); /* KartItem.cpp */
     int EffectsEnabled();
     unsigned char InFirstPersonView();
     bool IsFirstPersonViewer();

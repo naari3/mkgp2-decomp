@@ -157,8 +157,9 @@ int ISESlot::RequestRelease(int mode) {
     return 1;
 }
 
-/* Forward an equipment-slot command to the bound item's work bytes. */
-int ISESlot::StopEffect(int idx, unsigned char value) {
+/* Sets work byte idx (0..3) of the slot's item: byte 0 makes it blast or
+ * swing (KartDriver::FireHeldItem). */
+int ISESlot::SetItemWorkByte(int idx, unsigned char value) {
     if (active == 0) {
         return 0;
     }

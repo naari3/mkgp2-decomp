@@ -25,7 +25,7 @@ struct ISESlot {
     ISESlot();
     ~ISESlot();
     int SetHomingTarget(KartDriver *target, KartDriver *kart);
-    int StopEffect(int idx, unsigned char value);
+    int SetItemWorkByte(int idx, unsigned char value);
     int RequestRelease(int mode);
     unsigned char IsActive();
     int FrameUpdate();
