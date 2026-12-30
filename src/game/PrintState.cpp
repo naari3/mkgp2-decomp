@@ -1,9 +1,9 @@
 /*
- * PrintState, the card printer's cleaning job, 0x8008F074..0x8008F5D4: the
- * state handlers and cleaning screen, the state-call thunk, the destructor,
- * the cleaning start and the constructor, in source order. The file name is
- * a guess from the class name. CardPrinterChecker_Draw.cpp, which follows,
- * is a file of its own (its .sdata2 repeats a constant this one pools).
+ * PrintState, the card printer's cleaning job: the state handlers and cleaning
+ * screen, the state-call thunk, the destructor, the cleaning start and the
+ * constructor, in source order. The file name is a guess from the class name.
+ * CardPrinterChecker_Draw.cpp, which follows, is a file of its own (its
+ * .sdata2 repeats a constant this one pools).
  */
 #include "game/types/PrintState.h"
 #include "game/types/BackupData.h"

@@ -1,7 +1,7 @@
-/* The JVS I/O board's samples (0x80039780..0x80039A78): the four players'
- * buttons, the operator buttons, the analog channels and the coin counters,
- * polled once a frame. clInputJAMMA turns them into axes and button masks;
- * the card, calibration and backup screens read them directly.
+/* The JVS I/O board's samples: the four players' buttons, the operator
+ * buttons, the analog channels and the coin counters, polled once a frame.
+ * clInputJAMMA turns them into axes and button masks; the card, calibration
+ * and backup screens read them directly.
  *
  * A file of its own: clInputJAMMA::Initialize calls JvsInput_ClearBuffers,
  * which automatic inlining would expand if it stood in the same file, and

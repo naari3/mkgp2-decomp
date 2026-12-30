@@ -6,12 +6,8 @@
 #include "game/types/FinalLapBanner.h"
 #include "game/KartItem.h"
 /*
- * The final-lap banner (FinalLapBanner, types/FinalLapBanner.h),
- * 0x800882B8..0x80088700:
- *   0x800882B8 FinalLapBanner::TriggerBannerAnim  (0x4C)
- *   0x80088304 FinalLapBanner::RenderIfActive     (0x54)
- *   0x80088358 FinalLapBanner::UpdateAndDriveAnim (0x348)
- *   0x800886A0 FinalLapBanner::~FinalLapBanner    (0x60)
+ * The final-lap banner (FinalLapBanner, types/FinalLapBanner.h):
+ * TriggerBannerAnim, RenderIfActive, UpdateAndDriveAnim and the destructor.
  *
  * The JObj setter idiom (assert line numbers 0x3B8/0x3C6/0x3D4/0x2B8/0x2B9/
  * 0x25D) is the one of clNormal3D::SetJObjRotationX/Y/Z (clNormal3D.cpp).

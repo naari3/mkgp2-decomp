@@ -1,10 +1,9 @@
-/* The 2D resource table, 0x801223E8..0x80122BB0: kResourcePathTable (the tpl
- * file names) and one ResourceTableEntry per RES_* id with its file, rectangle,
- * offset, scale and chain; IsValidResourceId and the ResourceTable_Get*
- * lookups. */
+/* The 2D resource table: kResourcePathTable (the tpl file names) and one
+ * ResourceTableEntry per RES_* id with its file, rectangle, offset, scale and
+ * chain; IsValidResourceId and the ResourceTable_Get* lookups. */
 #include "game/ResourceTable.h"
 #include "game/types/SpriteAnchor.h"
-/* This unit's .rodata, 0x80332678..0x80355078. */
+/* This unit's .rodata. */
 const char *const kResourcePathTable[4804] = {
     "adjust.tpl",
     "at_sp_aouver.tpl",
@@ -4827,7 +4826,7 @@ const char *const g_namcamPhotoNames[4] = {
     "namcam_photo4"
 };
 
-/* This unit's .data, 0x80422208..0x8048DAA8. */
+/* This unit's .data. */
 /* One sprite/texture resource record (stride 0x28). Field meanings from the
  * accessors below. */
 struct ResourceTableEntry {
@@ -15867,10 +15866,10 @@ ResourceTableEntry kResourceTableExt[4] = {
     { 11011, 0, 0.0f, 0.0f, 128.0f, 128.0f, 0, 4808, -1, 0, 1.0f, 1.0f, 4, { 0, 0, 0 } }
 };
 
-/* The getters (0x801223E8..): every one looks an id up through
- * ResourceTable_Find below, which caches the last hit. */
+/* The getters: every one looks an id up through ResourceTable_Find below,
+ * which caches the last hit. */
 
-/* The unit's initialised small data (.sdata 0x806CF458..0x806CF460). */
+/* The unit's initialised small data. */
 unsigned int gResTableCacheKey = 0xFFFFFFFF;
 unsigned int gResTableCacheIdx = 0xFFFFFFFF;
 

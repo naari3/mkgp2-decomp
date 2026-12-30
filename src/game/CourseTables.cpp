@@ -1,10 +1,9 @@
 /*
- * Static course/texture parameter tables and their lookups
- * (0x8013BE98..0x8013C2D4). The unit owns its .rodata (0x8035C6B8..0x803600E0)
- * and .sdata2 (0x806D74C0..0x806D7670): the Japanese and English label texts
- * are string literals of g_langTexts (short ones land in .sdata2), followed
- * by the challenge text rows and the parameter tables. Sits right before
- * GetLangText, which uses the same tables.
+ * Static course/texture parameter tables and their lookups. The unit owns its
+ * .rodata and .sdata2: the Japanese and English label texts are string
+ * literals of g_langTexts (short ones land in .sdata2), followed by the
+ * challenge text rows and the parameter tables. Sits right before GetLangText,
+ * which uses the same tables.
  */
 
 #include "game/CourseTables.h"
@@ -551,7 +550,7 @@ const int g_charaIconIds[CHARA_COUNT] = {
 const char *g_langTextFallback = g_emptyString;
 
 /* g_langTexts by (id, lang); an id past the table gives the fallback, a
- * negative lang the machine's language (0 = JP, 1 = EN). (0x8013C2D4.) */
+ * negative lang the machine's language (0 = JP, 1 = EN). */
 const char *GetLangText(unsigned int id, int lang) {
     if (id >= 0xA0) {
         return g_langTextFallback;

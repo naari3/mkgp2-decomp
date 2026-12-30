@@ -1,6 +1,6 @@
 /*
- * A unit of its own between DrawNamCamImage.cpp and extlib.cpp,
- * 0x8007D0D4..0x8007D11C. Its original name is not known. What shows it:
+ * A unit of its own between DrawNamCamImage.cpp and extlib.cpp.
+ * Its original name is not known. What shows it:
  * - extlib.cpp and texPalette.cpp read g_lightingSetupFlags and
  *   g_texPaletteCompressed from memory. Defined in the file that reads them,
  *   a constant is folded into the code, so another file defines them, and

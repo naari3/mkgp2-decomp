@@ -1,4 +1,4 @@
-/* Auto drive, 0x80064D28..0x80064F58: the steering and accelerator that
+/* Auto drive: the steering and accelerator that
  * drive a kart along the course path (the attract demo, a finished kart in
  * VS, the TA ghost), and the load and release of the course's
  * *_Auto.bin path file. (The file name is the old one; the mkgp2-pc port
@@ -18,9 +18,9 @@
 int g_autoDriveLookahead = 6;
 int g_autoDriveLastSegment = -1;
 int g_autoDrivePathEmptyEntries; /* .sbss: leading empty entries */
-Waypoint *g_autoDriveTarget;     /* .sbss 0x806D10E4 */
-int *g_autoDrivePath;            /* .sbss 0x806D10E8 */
-int *g_autoDrivePathCopy;        /* .sbss 0x806D10EC: the same pointer again */
+Waypoint *g_autoDriveTarget;     /* .sbss */
+int *g_autoDrivePath;            /* .sbss */
+int *g_autoDrivePathCopy;        /* The same pointer again */
 
 /* Load the course auto drive path and count its leading empty 16-byte
  * entries; without a file the pointers are cleared. Resets the lookahead

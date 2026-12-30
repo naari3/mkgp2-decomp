@@ -1,6 +1,6 @@
-/* The kart's sound channel, 0x80058DE8..0x8005AA04: engine, surface, item and
- * voice sounds of one kart (eight split units joined). The file's tables
- * stand at its top, in .rodata order. */
+/* The kart's sound channel: engine, surface, item and voice sounds of one kart
+ * (eight split units joined). The file's tables stand at its top, in .rodata
+ * order. */
 #include "game/SoundIds.h"
 #include "game/Clamp.h"
 #include "game/GameIds.h"
@@ -40,7 +40,7 @@ typedef struct SurfaceSE {
     int se;
 } SurfaceSE;
 
-/* .rodata 0x802EDC70..0x802EDD54 */
+/* This unit's .rodata. */
 /* The first voice of each character. */
 const int kCharVoiceSeBase[CHARA_COUNT] = {
     SE_VOICE_MARIO, /* CHARA_MARIO */

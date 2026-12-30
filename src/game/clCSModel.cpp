@@ -1,10 +1,10 @@
-/* clCSKartModel, clCSModel and PreviewModel: one TU (0x8013C4A4..0x8013DD38),
- * they share one float pool. -inline deferred emits the functions in reverse
- * source order, so PreviewModel (the later addresses) comes first. */
+/* clCSKartModel, clCSModel and PreviewModel: one TU, they share one float
+ * pool. -inline deferred emits the functions in reverse source order, so
+ * PreviewModel (the later addresses) comes first. */
 #include <list>
 #include "game/GameIds.h"
 #include "game/PreviewModel.h"
-/* clCSModel and the eight preview layers (0x8013D4B0..0x8013DD38).
+/* clCSModel and the eight preview layers.
  * -inline deferred: the definitions are in reverse address order.
  * The layers are std::list<clCSModelInterface *>. Under -sym on the headers'
  * .text follows the file's (clCSModelInterface's inline destructor and Draw,
@@ -218,9 +218,9 @@ void clCSModel::SetAlpha(float a) {
 }
 
 /*
- * Kart/driver preview model shown on the select screens
- * (0x8013C4A4..0x8013D4B0): model wrapper setters, render, anim, dtor
- * and ctor. The preview light set lives in PreviewLight.cpp.
+ * Kart/driver preview model shown on the select screens: model wrapper
+ * setters, render, anim, dtor and ctor. The preview light set lives in
+ * PreviewLight.cpp.
  *
  * The model setters and the render function start with
  * `if (kart == 0 || driver == 0) return;`, which is what produces the
@@ -231,8 +231,8 @@ void clCSModel::SetAlpha(float a) {
  * above.
  */
 
-/* .rodata 0x803600E0..0x80360440 (TU-owned): these anim ids, then the
- * model and joint name literals of the constructor. */
+/* The TU's own .rodata: these anim ids, then the model and joint name literals
+ * of the constructor. */
 /* Character name stems of the preview model files (.data). */
 const char *g_kartPreviewCharaNames[CHARA_COUNT] = {
     "mario",

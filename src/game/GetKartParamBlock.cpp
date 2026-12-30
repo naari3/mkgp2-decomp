@@ -1,6 +1,5 @@
-/* GetKartParamBlock (0x80090FF0) and its tables at .rodata
- * 0x80317680..0x80317948: the parameter set of a kart, by character, cc class
- * and kart variant, or by an explicit cc variant. */
+/* GetKartParamBlock and its tables: the parameter set of a kart, by character,
+ * cc class and kart variant, or by an explicit cc variant. */
 #include "game/KartParamSets.h"
 
 static const KartParamSet *const sKartParams_Mario[3][3] = {

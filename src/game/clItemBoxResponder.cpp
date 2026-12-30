@@ -1,6 +1,6 @@
-/* 0x8005FFBC..0x8006012C: clItemBoxResponder, the base of everything that can
- * break item boxes (clCarObject, clEnemyThink): it registers its position with
- * clItemBoxManager and keeps a 60-frame cooldown between pickups. */
+/* clItemBoxResponder, the base of everything that can break item boxes
+ * (clCarObject, clEnemyThink): it registers its position with clItemBoxManager
+ * and keeps a 60-frame cooldown between pickups. */
 #include "game/clItemBoxManager.h"
 
 #include "game/types/clItemBoxResponder.h"

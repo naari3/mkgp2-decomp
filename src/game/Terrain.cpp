@@ -1,5 +1,5 @@
-/* The course collision grid (0x80035268..0x800369C4): ground height queries,
- * the wall raycast and the stepper it walks the grid with.
+/* The course collision grid: ground height queries, the wall raycast and the
+ * stepper it walks the grid with.
  *
  * Built with -inline deferred, which generates the functions from the last to
  * the first, so the source runs against the addresses and ~TerrainStepper, the
@@ -21,8 +21,8 @@
 
 struct clPlaneHitManager;
 
-/* The course's collision data. An aggregate initialised with zeros, which
- * is why it lies in .sdata (0x806CED58) and not in .sbss. */
+/* The course's collision data. An aggregate initialised with zeros, which is
+ * why it lies in .sdata and not in .sbss. */
 CollisionGlobals g_collisionData = { 0, 0 };
 
 TerrainStepper::~TerrainStepper() {}
@@ -453,10 +453,10 @@ unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, float *outH
     return found;
 }
 
-/* ASSUMED: a function the linker dropped. The file's pool (0x806D2380) starts
- * with 2.0f, 0.0f, 1.0f and a ScopedTimer's constants (1e6f and 2^52), which
- * no function that survives uses in that order; the function in front of them
- * did. Its name and the rest of its body are not known. */
+/* ASSUMED: a function the linker dropped. The file's pool starts with 2.0f,
+ * 0.0f, 1.0f and a ScopedTimer's constants (1e6f and 2^52), which no function
+ * that survives uses in that order; the function in front of them did. Its
+ * name and the rest of its body are not known. */
 void Terrain_Unused(TerrainStepper *stepper)
 {
     ScopedTimer timer(METRIC_GRCHK);

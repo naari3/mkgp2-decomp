@@ -1,11 +1,10 @@
-/* 0x8005F65C..0x8005FFBC: clItemBoxManager, the teSingleton that owns the
- * course's item boxes. -inline deferred: the functions are in reverse
- * address order. The two lists are std::list (MSL); their template
- * functions follow the unit's own code, and teSingleton's destructor
- * (-sym on: its header's section) comes last.
- * The constructor is not inline. The compiler inlines it into
- * clItemBoxManager_GetOrCreate and the linker drops the copy, but that
- * copy is what places the two list destructors behind ~clItemBoxManager. */
+/* clItemBoxManager, the teSingleton that owns the course's item boxes. -inline
+ * deferred: the functions are in reverse address order. The two lists are
+ * std::list (MSL); their template functions follow the unit's own code, and
+ * teSingleton's destructor (-sym on: its header's section) comes last. The
+ * constructor is not inline. The compiler inlines it into
+ * clItemBoxManager_GetOrCreate and the linker drops the copy, but that copy is
+ * what places the two list destructors behind ~clItemBoxManager. */
 #include "game/clItemBoxManager.h"
 #include "game/mapeffect/clItemboxCheck.h"
 #include "game/clItemBox.h"

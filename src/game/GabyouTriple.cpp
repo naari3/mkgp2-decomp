@@ -1,7 +1,7 @@
 /*
- * GabyouTriple (0x800F3B20..0x800F4C28): ITEM_TRIPLE_GABYOU, three tacks
- * (it_c_06_gabyou.dat) held over the kart and thrown in a spread, each an
- * ITEM_GABYOU (Item_Tick_GabyouTriple at the end of the text).
+ * GabyouTriple: ITEM_TRIPLE_GABYOU, three tacks (it_c_06_gabyou.dat) held over
+ * the kart and thrown in a spread, each an ITEM_GABYOU (Item_Tick_GabyouTriple
+ * at the end of the text).
  *
  * The thrown tack (Item_GabyouTripleChild_Update): per-frame state machines
  * for the homing phase (TickActive), the post-hit / anchored-follow resolve
@@ -215,7 +215,7 @@ enum GabyouSubStep {
 };
 
 /*
- * The empty `case 2: break;` in the state_ca switch gives the target's
+ * The empty `case 2: break;` in the step switch gives the target's
  * second (dead) `b` after the compare tree. The hit callback is one call
  * with the args evaluated right to left (flag, remap, kart), which gives
  * hit/remap their target registers; `!!` makes the bool flag.

@@ -176,7 +176,7 @@ enum ClearLine {
     CLEARLINE_EXIT
 };
 
-/* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
+/* The test menu pages' texts and tables. */
 
 struct TestMenuLine g_gameTestItems[16] = {
     {3, 1, "               GAME TEST        "},
@@ -1344,12 +1344,12 @@ extern unsigned int AmJvs_GetBaseStatus(void);
 /* The three entry points of the service menu close the unit's .text. */
 void Sci2Card_StartTestCardFace(void)
 {
-    Sci2Card_PrintCardFace_StartFlow(3, 1, 1);
+    Sci2Card_PrintCardFace_StartFlow(CARDFACE_FULL, 1, 1);
 }
 
 void Sci2Card_StartFullCardFace(void)
 {
-    Sci2Card_PrintCardFace_StartFlow(3, 1, 0);
+    Sci2Card_PrintCardFace_StartFlow(CARDFACE_FULL, 1, 0);
 }
 
 clJobRunner *OpenFullServiceMenu(void)

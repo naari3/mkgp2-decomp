@@ -1,19 +1,11 @@
 /*
- * The scene light pool, 0x80065990..0x8006609C (the file name is an old
- * guess; SceneDrawList.cpp holds the rest). A slot table
- * (g_sceneLightSlots, 32 slots of 0x14 bytes in .bss) holds the lights
- * that SceneLights_RegisterArchive copied out of scene archives, each as an
- * HSD light (SceneLightEntry). Each frame SceneLights_SelectNearest makes
- * the current HSD lights: the state 0 light (the ambient one), the first
- * state 1 light, then up to 7 of the state 2-4 lights nearest the camera
- * in XZ.
- *
- * Functions:
- *   0x80065990 SceneLightEntry::Init        (0x1E4)
- *   0x80065B74 SceneLightEntry::~SceneLightEntry      (0xE8)
- *   0x80065C5C SceneLightEntry::SceneLightEntry       (0x40)
- *   0x80065C9C SceneLights_SelectNearest  (0x33C)
- *   0x80065FD8 SceneLights_RemoveByOwner    (0xC4)
+ * The scene light pool (the file name is an old guess; SceneDrawList.cpp holds
+ * the rest). A slot table (g_sceneLightSlots, 32 slots of 0x14 bytes in .bss)
+ * holds the lights that SceneLights_RegisterArchive copied out of scene
+ * archives, each as an HSD light (SceneLightEntry). Each frame
+ * SceneLights_SelectNearest makes the current HSD lights: the state 0 light
+ * (the ambient one), the first state 1 light, then up to 7 of the state 2-4
+ * lights nearest the camera in XZ.
  */
 
 #include "game/TransparentDraw.h"

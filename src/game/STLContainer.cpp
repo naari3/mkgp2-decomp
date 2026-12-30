@@ -1,5 +1,5 @@
 /*
- * 0x80038824..0x80038F84: a unit whose one global is a std::map.
+ * A unit whose one global is a std::map.
  *
  * All that the image keeps of it is the static initializer, the pieces of
  * MSL's tree it needs (constructor, destructor, the recursive node disposal

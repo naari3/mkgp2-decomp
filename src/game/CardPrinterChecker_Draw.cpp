@@ -3,9 +3,8 @@
 #include "game/types/TextManager.h"
 #include "game/BootDispatcher.h"
 #include "game/CardPrinterChecker_Draw.h"
-/* The card printer check's text (0x8008F5D4..0x8008FA2C): formatted text
- * helpers and the status drawing, with the error labels E51..E55 and the
- * reader's status bytes.
+/* The card printer check's text: formatted text helpers and the status
+ * drawing, with the error labels E51..E55 and the reader's status bytes.
  *
  * C++ with exceptions: the TextManager local has an empty inline destructor,
  * so the normal path calls nothing and only the unwind action names it (the
@@ -17,7 +16,7 @@
 #include "game/CardRwResult.h"
 #include "libc/string.h"
 extern "C" {
-/* This unit's .rodata, 0x803134C0..0x80313648. */
+/* This unit's .rodata. */
 /* [error code - 1][isEnglishVersion() == 0 ? Japanese : English][line] */
 const char *const g_printerErrorLabels[6][2][2] = {
     { { "リーダライタの接続を確認してください", "E５１" }, { "Please confirm card R/W connections.", "E５１" } },

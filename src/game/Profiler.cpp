@@ -1,11 +1,10 @@
-/* Debug text output, 0x8002FD4C..0x8002FFB8: the two printf-style entries,
- * the counters set at boot, and a global object whose class has a
- * destructor: the file's static initializer registers it for destruction at
- * exit and the (inline) destructor follows it. Nothing else refers to the
- * object.
- * One unit: its .bss holds the destructor record, g_profilerBuf and the
- * format buffer in that order, which two units linked one after the other
- * cannot give (the format buffer's functions come first in .text). */
+/* Debug text output: the two printf-style entries, the counters set at boot,
+ * and a global object whose class has a destructor: the file's static
+ * initializer registers it for destruction at exit and the (inline) destructor
+ * follows it. Nothing else refers to the object. One unit: its .bss holds the
+ * destructor record, g_profilerBuf and the format buffer in that order, which
+ * two units linked one after the other cannot give (the format buffer's
+ * functions come first in .text). */
 #include "game/Profiler.h"
 #include "game/types/BackupData.h"
 #include "game/Debug.h"

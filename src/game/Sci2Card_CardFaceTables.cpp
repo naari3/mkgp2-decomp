@@ -1,10 +1,9 @@
 #include "game/Sci2Card_CardFaceTables.h"
 /*
- * 0x80099958..0x80099994: the card printer's tables: the card-face strings
- * (printer escape sequences, 24 entries of 13 bytes) and the 24x24 font
- * pages of the characters the printer has no glyph for.
- * Its own TU: it follows the static initializer of the card flow unit
- * (Sci2CardRW.cpp), which is the last function of that TU.
+ * The card printer's tables: the card-face strings (printer escape sequences,
+ * 24 entries of 13 bytes) and the 24x24 font pages of the characters the
+ * printer has no glyph for. Its own TU: it follows the static initializer of
+ * the card flow unit (Sci2CardRW.cpp), which is the last function of that TU.
  */
 /* Each string is two to four printer escapes ESC 'g' n, which print the font
  * page n that SendCmdRegisterFont registered (the glyphs below): two-glyph

@@ -1,7 +1,7 @@
 /* clInputJAMMA : clInputInterface, the player input object read from the
- * cabinet's JVS I/O board (0x80039154..0x80039780): the virtual readers, the
- * per-frame conversion of the raw JVS samples into axes and button masks and
- * the analog calibration. The samples are taken in JvsInput.cpp.
+ * cabinet's JVS I/O board: the virtual readers, the per-frame conversion of
+ * the raw JVS samples into axes and button masks and the analog calibration.
+ * The samples are taken in JvsInput.cpp.
  *
  * Compiled with `-inline deferred,auto`: the class name strings lead `.rodata`
  * and the functions are generated in reverse source order, so the

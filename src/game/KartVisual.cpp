@@ -1,5 +1,5 @@
 /* The kart's visual controller (KartVisual): wheel and tire effects, the
- * tornado model and its draw effect, .text 0x80056CB0..0x80058DE8.
+ * tornado model and its draw effect.
  *
  * The file is built with -inline deferred: the whole file is read first and
  * the functions are generated from the last one to the first. They therefore
@@ -870,6 +870,6 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     model->SetJObjScaleXYZ(1.0f, 3.0f, 1.0f);
 }
 
-/* .sbss 0x806D10A8..0x806D10B0, last definition first. The draw
- * manager pointer stands in this file's data, 4 bytes behind the counter. */
+/* This file's .sbss, last definition first. The draw manager pointer stands in
+ * this file's data, 4 bytes behind the counter. */
 unsigned int g_kartVisualSecondaryCount;

@@ -1,5 +1,5 @@
-/* The game's math library, 0x800D2C28..0x800D6568: random numbers, Vec3 and
- * Vec2 operations, Matrix4 / Mtx44 builders and conversions, angle helpers.
+/* The game's math library: random numbers, Vec3 and Vec2 operations, Matrix4 /
+ * Mtx44 builders and conversions, angle helpers.
  *
  * The unit is built `-inline deferred`, which generates the functions last
  * definition first: the file starts with the leaf operations (Rand_*,

@@ -316,10 +316,9 @@ int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *o
 int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 
-/* .rodata 0x802EBA18..0x802EDB20 is owned by this TU: the tables are
- * file-local, so functions that touch two or more of them address them off
- * one section anchor (lis/addi rBase, then addi rX, rBase, off), as
- * ItemStateBlock::TryStartByCategory does. */
+/* This TU owns its .rodata: the tables are file-local, so functions that touch
+ * two or more of them address them off one section anchor (lis/addi rBase,
+ * then addi rX, rBase, off), as ItemStateBlock::TryStartByCategory does. */
 struct BoostVisualBlend {
     float visual, speed, accel, grip;
 };

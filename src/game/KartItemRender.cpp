@@ -1,9 +1,8 @@
-/* The kart item flash material and its TEV render callbacks,
- * 0x80056388..0x80056CB0. One file built with -inline deferred: the functions
- * are generated last to first, so the callbacks are defined before the
- * dispatcher that passes them on, and the colour constants come out in source
- * order (.sdata2 0x806D28A8..0x806D28C8). */
-/* This unit's .data, 0x803F7798..0x803F984C. */
+/* The kart item flash material and its TEV render callbacks. One file built
+ * with -inline deferred: the functions are generated last to first, so the
+ * callbacks are defined before the dispatcher that passes them on, and the
+ * colour constants come out in source order. */
+/* This unit's .data. */
 #include "game/types/DrawEffect.h"
 #include "game/types/hsd_desc.h"
 #include <dolphin/gx/GXStruct.h>
@@ -16,8 +15,8 @@
 
 #include <dolphin/gx/GXTev.h>
 extern "C" {
-/* The image is a GX texture: 32-byte aligned, which makes the unit's
- * .data start on a 32-byte boundary (0x803F7780). */
+/* The image is a GX texture: 32-byte aligned, which makes the unit's .data
+ * start on a 32-byte boundary. */
 extern unsigned char g_kartItemFlashImage[] __attribute__((aligned(32)));
 /* The flash material: a 128x128 CMPR image and its HSD descriptors. */
 HSD_ImageDesc g_kartItemFlashImageDesc
@@ -526,9 +525,9 @@ HSD_MObjDesc g_kartItemFadeMObjDesc = {
 };
 
 /*
- * KartItem render-callback scheduling, 0x80056388..0x800566D4: the kart's
- * visual controller (KartVisual) picks the flash or fade material and
- * the TEV callbacks from its visual states.
+ * KartItem render-callback scheduling: the kart's visual controller
+ * (KartVisual) picks the flash or fade material and the TEV callbacks from its
+ * visual states.
  */
 
 /* The callbacks take nothing (Pre), the TEV stage (Post) or the stage and

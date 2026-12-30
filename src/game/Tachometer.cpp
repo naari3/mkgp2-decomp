@@ -1,6 +1,5 @@
-/* 0x800AB17C..0x800AB958: the speedometer of the race HUD: the panel,
- * the unit ("KM" or "MPH", by the operator's speed setting, g_tachUnit) and
- * the speed's digits. */
+/* The speedometer of the race HUD: the panel, the unit ("KM" or "MPH", by the
+ * operator's speed setting, g_tachUnit) and the speed's digits. */
 #include "game/Tachometer.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"

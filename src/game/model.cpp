@@ -1,5 +1,5 @@
 /* model.c (the name is in its assert): this game's HSD subclasses for
- * models, 0x8003A154..0x8003A71C. MJObj is a JObj with an RGBA colour at
+ * models. MJObj is a JObj with an RGBA colour at
  * 0x88, the model MObj remembers the MJObj it was loaded for at 0x20, and
  * MObj1 multiplies that colour into the TEV stages. */
 #include "game/types/MJObj.h"
@@ -39,8 +39,8 @@ void model_jobj_ClassInit();
 void MObj_ClassInit();
 void MObj1_ClassInit();
 
-/* The three classes, .data 0x803F57E0..0x803F58DC. Each record starts with
- * the function that fills it in on first use. */
+/* The three classes. Each record starts with the function that fills it in on
+ * first use. */
 HSD_JObjInfo g_mjobjClassInfo = { model_jobj_ClassInit };
 MObjClassView g_modelMObjClassInfo = { MObj_ClassInit };
 MObjClassView g_mobj1ClassInfo = { MObj1_ClassInit };

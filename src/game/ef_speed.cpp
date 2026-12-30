@@ -1,7 +1,7 @@
-/* ef_speed.cpp (the name is in its allocation tags), 0x80064F58..0x800657D8:
- * clEffectSpeed, the timed speed scale or grip ("mue", the friction
- * coefficient) scale an item effect puts on a kart. Stop also commits the
- * kart's item bus mask again (ClearMask(0) clears no bit). */
+/* ef_speed.cpp (the name is in its allocation tags): clEffectSpeed, the timed
+ * speed scale or grip ("mue", the friction coefficient) scale an item effect
+ * puts on a kart. Stop also commits the kart's item bus mask again
+ * (ClearMask(0) clears no bit). */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/operator_new.h"
 #include "game/types/clEffectSpeed.h"
@@ -98,7 +98,7 @@ clEffectSpeed::clEffectSpeed(clCarObject *p) :
     Stop();
 }
 
-/* 0x80064F58: the first function of the file in the binary. */
+/* The first function of the file in the binary. */
 clEffectSpeed::~clEffectSpeed() {}
 
 /* ASSUMED: a function the linker dropped. The file is generated last

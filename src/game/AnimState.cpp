@@ -1,5 +1,4 @@
-/* AnimState (0x800AE724..0x800AF4F8): keyframed parameter tracks, their pool
- * of 32, and the accessors.
+/* AnimState: keyframed parameter tracks, their pool of 32, and the accessors.
  *
  * Built with -inline deferred,auto: the functions stand in the reverse of
  * their address order. AnimState::Init has over 30 statements and stays a call;

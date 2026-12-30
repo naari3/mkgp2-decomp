@@ -1,6 +1,6 @@
-/* The scene light pool's slots, 0x8006609C..0x80066350 (the file name is an
- * old guess): set up, cleared, and filled with the lights of an archive's
- * scene_data. TransparentDraw.cpp makes them current each frame. */
+/* The scene light pool's slots (the file name is an old guess): set up,
+ * cleared, and filled with the lights of an archive's scene_data.
+ * TransparentDraw.cpp makes them current each frame. */
 #include "game/SceneDrawList.h"
 #include "game/types/SceneLightEntry.h"
 #include "game/types/SceneLightSlot.h"
@@ -9,9 +9,9 @@
 #include "sysdolphin/baselib/archive.h"
 
 extern "C" {
-/* The list's zero data: .sbss 0x806D10F0 and the slot table at .bss
- * 0x805987E0. TransparentDraw.cpp (the entry class and the sort) uses the
- * table, the flag and the chain head from here. */
+/* The list's zero data: the flag in .sbss and the slot table in .bss.
+ * TransparentDraw.cpp (the entry class and the sort) uses the table, the flag
+ * and the chain head from here. */
 unsigned char g_sceneLightsActive;
 int g_sceneLightsNextId;
 HSD_LObj *g_sceneLightsHead;

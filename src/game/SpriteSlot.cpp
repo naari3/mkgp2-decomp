@@ -1,5 +1,5 @@
-/* Sprite slots (types/SpriteSlot.h), 0x800D6568..0x800D748C: an item or
- * effect model with its animation, scale and draw flags. */
+/* Sprite slots (types/SpriteSlot.h): an item or effect model with its
+ * animation, scale and draw flags. */
 #include "game/GameIds.h"
 #include "game/MathLib.h"
 #include "game/clNormal3D.h"

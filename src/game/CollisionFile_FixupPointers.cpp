@@ -1,7 +1,7 @@
-/* CollisionFile_FixupPointers (0x80035220..0x80035268): turns the file
- * offsets of a loaded course collision file into addresses (the cell table
- * and each cell's triangle and wall lists), in place; CollisionFile.cpp calls
- * it after the load. A cell with no triangles ends the table. */
+/* CollisionFile_FixupPointers: turns the file offsets of a loaded course
+ * collision file into addresses (the cell table and each cell's triangle and
+ * wall lists), in place; CollisionFile.cpp calls it after the load. A cell
+ * with no triangles ends the table. */
 #include "game/types/size_t.h"
 #include "game/CollisionFile_FixupPointers.h"
 

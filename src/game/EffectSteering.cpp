@@ -1,8 +1,8 @@
-/* clEffectSteering and its actions, 0x8005B118..0x8005D954: the effects a
- * kart's clEffectSteering (types/clEffectSteering.h) plays on the cabinet's
- * steering wheel. Each clAction drives the wheel's force, damper or vibration
- * through clCarObject (scaled by StrPcbDevice's intensity), or reshapes the
- * steering input the kart reads (delay, scale, split, lock).
+/* clEffectSteering and its actions: the effects a kart's clEffectSteering
+ * (types/clEffectSteering.h) plays on the cabinet's steering wheel. Each
+ * clAction drives the wheel's force, damper or vibration through clCarObject
+ * (scaled by StrPcbDevice's intensity), or reshapes the steering input the
+ * kart reads (delay, scale, split, lock).
  *
  * clEffectSteering owns one action per effect type through std::auto_ptr<T>;
  * each action takes the steering wheel over in its own way while it is

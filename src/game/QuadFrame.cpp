@@ -1,7 +1,7 @@
 /* Frames from four corners. Built with -inline deferred: the functions are
  * generated from the last to the first, so the source runs against the
- * addresses. The copy of Vec3c's inline destructor (0x80036E40) is the first
- * in link order; every other unit's is dropped by the linker. */
+ * addresses. The copy of Vec3c's inline destructor is the first in link order;
+ * every other unit's is dropped by the linker. */
 #include "game/QuadFrame.h"
 #include "game/types/Vec3c.h"
 #include "dolphin/mtx.h"

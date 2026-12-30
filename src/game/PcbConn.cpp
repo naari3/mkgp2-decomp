@@ -283,8 +283,7 @@ int TCPConn::PollSend()
 
 /* ---- TCPConnPoll: steps ---- */
 
-/* Wait for and consume a pending TCP acknowledgement,
- * 0x80086CCC..0x80086D6C. */
+/* Wait for and consume a pending TCP acknowledgement. */
 int TCPConn::TryReceiveAck()
 {
     if (sendPending == 0) {

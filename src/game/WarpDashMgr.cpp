@@ -1,12 +1,11 @@
 /*
- * Warp/dash manager (0x800A8D34..0x800AA888): the per-course zone tables and
- * the manager constructor, the zone queries, the auto-run after a warp, and
- * the zone constructor. The two zone lists are std::vector<WarpZone>; the
- * vector functions the constructor needs (insert, reserve, ...) are
- * instantiated here and follow the file's own functions (-sym on gives each
- * header its own .text, in the order of the first function it emits), and
- * their strings and the RTTI names of the std exceptions follow the unit's
- * own strings in .rodata.
+ * Warp/dash manager: the per-course zone tables and the manager constructor,
+ * the zone queries, the auto-run after a warp, and the zone constructor. The
+ * two zone lists are std::vector<WarpZone>; the vector functions the
+ * constructor needs (insert, reserve, ...) are instantiated here and follow
+ * the file's own functions (-sym on gives each header its own .text, in the
+ * order of the first function it emits), and their strings and the RTTI names
+ * of the std exceptions follow the unit's own strings in .rodata.
  *
  * Order of the four zone functions: each of them is the first to use some
  * std::vector member, so the compiler holds all four back until the members
@@ -39,8 +38,8 @@ struct WarpNode {
 extern "C" WarpDashMgr *g_warpDashMgrs[2] = { 0, 0 };
 #pragma explicit_zero_data reset
 
-/* .rodata 0x80326CB0..0x803284C0: per-course warp/dash zone tables. The
- * constructor addresses them from the section anchor, so they live here. */
+/* Per-course warp/dash zone tables. The constructor addresses them from the
+ * section anchor, so they live here. */
 /* Named by cup and round as the test mode labels them: _S short, _SR short
  * reverse, _L long, _LR long reverse (the index the constructor computes).
  * The Ghost sets are manager 1's, the time trial ghost's (clWarpAutoRun);

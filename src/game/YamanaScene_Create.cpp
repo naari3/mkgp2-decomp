@@ -1,5 +1,5 @@
-/* 0x8004893C..0x8004895C: YamanaScene_Create, and the menu input singleton
- * that shares this unit's .sbss. */
+/* YamanaScene_Create, and the menu input singleton that shares this unit's
+ * .sbss. */
 #include "game/clFlow.h"
 #include "game/SceneCreators.h"
 #include "game/types/teSingleton.h"

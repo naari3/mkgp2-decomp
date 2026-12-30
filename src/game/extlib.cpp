@@ -1,7 +1,7 @@
 /*
  * extlib.cpp (the original name, from the __assert in
  * GXChannel_PushChannelColors): game-side copies of sysdolphin helpers
- * (HSD_TExpSetReg) and the GXChannel object, 0x8007D11C..0x8007DC08.
+ * (HSD_TExpSetReg) and the GXChannel object.
  */
 #include "game/extlib.h"
 #include "game/types/GXChannel.h"

@@ -1,7 +1,7 @@
-/* clCab (0x80039E10..0x8003A154): the operator menu's volume calibration
- * page. It follows the raw JVS analog channels (wheel, accelerator, brake),
- * records each one's lowest and highest value, and when the page closes
- * hands the calibration to the JVS input layer and the backup block.
+/* clCab: the operator menu's volume calibration page. It follows the raw JVS
+ * analog channels (wheel, accelerator, brake), records each one's lowest and
+ * highest value, and when the page closes hands the calibration to the JVS
+ * input layer and the backup block.
  *
  * Built with RTTI: the type_info of clJobRunner and clCab, the vtable and
  * the file's strings (pedal names, "clJobRunner", the page's formats) are

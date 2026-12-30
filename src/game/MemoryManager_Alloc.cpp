@@ -1,8 +1,7 @@
 /*
- * The game's operator new and operator delete, 0x8003ADFC..0x8003B2D8.
- * Every one of them times itself with a ScopedTimer (profiler slot 0x13)
- * and hangs after a message when the manager is not ready or the heap is
- * empty.
+ * The game's operator new and operator delete. Every one of them times itself
+ * with a ScopedTimer (profiler slot 0x13) and hangs after a message when the
+ * manager is not ready or the heap is empty.
  *
  * The file is compiled with -inline deferred, so the functions are written
  * here in the reverse of their order in the binary. What that explains:
@@ -12,8 +11,8 @@
  *    except inside operator delete (one level is still expanded there).
  *  - The messages sit in .rodata in the order of code generation.
  *
- * The messages of the two plain operator new are swapped in the original:
- * the one every `new` expression calls (0x8003B1FC) says "operator new[]".
+ * The messages of the two plain operator new are swapped in the original: the
+ * one every `new` expression calls says "operator new[]".
  *
  * .rodata goes on behind "operator new[]" with six messages no code refers
  * to (" broken before memory", " broken tail memory", "broken memory",

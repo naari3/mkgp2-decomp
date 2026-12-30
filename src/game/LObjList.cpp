@@ -1,11 +1,11 @@
-/* LObjList, 0x80076370..0x8007660C: a scene archive's lights. */
+/* LObjList: a scene archive's lights. */
 #include "game/LObjList.h"
 #include "game/types/hsd_desc.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
 extern "C" {
-/* The head of the scene's light list (.sbss 0x806D1130). */
+/* The head of the scene's light list. */
 HSD_LObj *g_sceneLights;
 }
 

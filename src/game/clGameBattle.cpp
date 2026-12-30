@@ -1,6 +1,4 @@
-/* clGameBattle: the linked versus race, GAMEMODE_VS (.text
- * 0x8009E0D4..0x800A06D0, .rodata 0x80320960..0x80321178, .data
- * 0x8040E728..0x8040E780, .sdata 0x806CF150..0x806CF160).
+/* clGameBattle: the linked versus race, GAMEMODE_VS.
  *
  * Original layout, read off the data: a keyed class (clGameBattle, key = the
  * destructor) and a keyless pure base (clGameWorld). The file is compiled in
@@ -8,7 +6,7 @@
  * class action of clGameBattle runs first (base list, vtable, names
  * "clGameBattle" then "clGameWorld"), then every function (their strings,
  * VSMode_Init's jump table), then clGameWorld's table and its inline
- * destructor (0x800A0688), queued by the constructor's base vtable store. */
+ * destructor, queued by the constructor's base vtable store. */
 #include "game/CoinMilestone.h"
 #include "game/RaceSound.h"
 #include "game/clItemBoxManager.h"
@@ -24,7 +22,7 @@
 #include "game/types/LakituStart.h"
 #include "game/PlayerData.h"
 
-/* 0x80320960: per-cup / per-class race parameter rows and a few vectors */
+/* Per-cup / per-class race parameter rows and a few vectors */
 #include "game/speed_curves.h"
 /* the race code's vectors are the game's 3-float vector */
 #include "game/types/Vec.h"
@@ -104,12 +102,12 @@
 
 class clScreenEffect;
 
-/* the unit's .bss block at 0x805D2AA8 */
+/* the unit's .bss block */
 static long long s_vsIdleSince[CAR_SLOTS];
 static Vec s_vsCamEye;
 static Vec s_vsCamInterest;
 
-/* This file's link state, .sdata 0x806CF140..0x806CF150. */
+/* This file's link state. */
 int g_vsMyPcb = -1;
 int g_vsMasterPcb = -1;
 unsigned char g_vsFirstFinishPending = 1;
@@ -196,7 +194,7 @@ void VSMode_Init(void* self_)
     PcbSyncSnapshot *packet = SyncSlot_GetRecv();
     peers = 4 - peers;
     for (i = 0; i < peers; ++i)
-        RaceSlot_InitSlot(i, 6, packet->randomCharacter[i], 1, 0);
+        RaceSlot_InitSlot(i, RACESLOT_CPU_KART, packet->randomCharacter[i], 1, 0);
     for (i = 0; i < 4; ++i)
         if (table[i].hdr.bytes.head.role ==
             table[g_vsMyPcb].hdr.bytes.head.role && i == g_vsMyPcb)
@@ -448,11 +446,11 @@ clGameBattle::~clGameBattle() {
 }
 
 /*
- * clGameBattle::Update (0x8009E0D4, vtable slot 3). VS mode per-frame
- * update: the net-play version of clGameSingle::Update (same file layout as
- * src/game/clGameSingle.cpp). The host simulates all karts from the
- * inputs in the ring buffer and publishes positions / ranks / time; clients
- * apply them. Returns the next scene id (SCENE_RESULT after the result sync,
+ * clGameBattle::Update (vtable slot 3). VS mode per-frame update: the net-play
+ * version of clGameSingle::Update (same file layout as
+ * src/game/clGameSingle.cpp). The host simulates all karts from the inputs in
+ * the ring buffer and publishes positions / ranks / time; clients apply them.
+ * Returns the next scene id (SCENE_RESULT after the result sync,
  * SCENE_GAME_MAIN on the debug exit button) or FLOWJUMP_STAY.
  */
 extern int g_vsNoInputFrames;
@@ -994,7 +992,7 @@ int clGameBattle::Update()
 #undef self
 #undef VfxSlotMgr_Update
 
-/* The unit's small zero data, 0x806D12E8..0x806D1320, in address order. */
+/* The unit's small zero data, in address order. */
 unsigned char g_vsFirstFrameDone;
 int g_vsKartSlot;
 unsigned char g_vsRandSeed[CAR_SLOTS];

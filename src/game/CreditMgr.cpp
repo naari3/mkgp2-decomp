@@ -1,6 +1,6 @@
 /*
- * Credit manager: coin/credit banner, queries and acceptor polling,
- * 0x80081184..0x8008299C. -inline deferred: the functions are written in
+ * Credit manager: coin/credit banner, queries and acceptor polling.
+ * -inline deferred: the functions are written in
  * reverse address order.
  */
 #include "game/GameIds.h"

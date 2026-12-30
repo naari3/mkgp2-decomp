@@ -1,7 +1,6 @@
-/* clNormal3D: a model loaded from a .dat archive, 0x80030D24..0x80034A3C.
- * One file: its float and short-string pool (.sdata2 0x806D2340..0x806D2380)
- * and its strings (.rodata 0x802E9780..0x802E9800) come out in the target's
- * order only when every function below is compiled together. */
+/* clNormal3D: a model loaded from a .dat archive. One file: its float and
+ * short-string pool and its strings come out in the target's order only when
+ * every function below is compiled together. */
 #include "game/types/HSD_JObj.h"
 #include "game/types/AnimRow.h"
 #include "game/clNormal3D.h"
@@ -229,8 +228,8 @@ int clNormal3D::SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj)
     return 1;
 }
 
-/* Object JObj binding helpers, 0x80033F10..0x80034508: animation/matrix
- * source binding, JObj display, and the per-frame matrix drive (timed). */
+/* Object JObj binding helpers: animation/matrix source binding, JObj display,
+ * and the per-frame matrix drive (timed). */
 static void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
 {
     HSD_JOBJ_ASSERT(1199, jobj);

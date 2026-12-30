@@ -1,4 +1,4 @@
-/* clGameRuleSelector (0x800A5578..0x800A58A0): the debug stage/type/player
+/* clGameRuleSelector: the debug stage/type/player
  * selector job that runs before a VS race. Destroying it applies the chosen
  * course and seats the chosen player. Built with RTTI, so the class names
  * of the selector and its clJobRunner base lead the file's .rodata; with

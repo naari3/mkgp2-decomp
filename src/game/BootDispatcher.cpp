@@ -1,8 +1,7 @@
-/* The boot file, 0x8002CFB8..0x8002F9B4. It starts with the setting flag
- * accessors for the card reader, the camera and the service menu (their
- * bytes stand between the boot variables in .sbss, so they are this
- * file's), then ServiceButton_Handler, the camera and
- * BackupBuffer_InitAsTexture. */
+/* The boot file. It starts with the setting flag accessors for the card
+ * reader, the camera and the service menu (their bytes stand between the boot
+ * variables in .sbss, so they are this file's), then ServiceButton_Handler,
+ * the camera and BackupBuffer_InitAsTexture. */
 #include "game/InputButtons.h"
 #include "game/BootDispatcher.h"
 #include <dolphin/os.h>
@@ -61,7 +60,7 @@ extern "C" unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsig
 extern "C" void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 
 unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h form) the caller changes */
-extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */
+extern void (*g_dvdLoadCallback)(); /* .sbss, a stretch no unit owns yet: no owner header */
 
 static const char *g_bootNoticeLines[10] = {
     "             NOTICE", "", " THIS GAME IS FOR USE EXCLUSIVELY", "IN JAPAN.",
@@ -70,8 +69,7 @@ static const char *g_bootNoticeLines[10] = {
 };
 #include "game/types/NamCamCapture.h"
 #include "game/speed_curves.h"
-/* The file's zero data, in address order (.bss 0x804FE060, .sbss
- * 0x806D0F88). */
+/* The file's zero data, in address order (.bss, then .sbss). */
 GXTexObj g_backupBufferTexObj;
 /* One 640x480 RGB565 frame. */
 char g_backupBufferTexture[640 * 480 * 2];
@@ -422,7 +420,7 @@ void Frame_PostDraw_BackupBuffer(void)
             DebugPrintf(sBackupBufferAlignError);
             return;
         }
-        if (GXGetTexBufferSize(640,480,4,0,0)>0x96000) {
+        if (GXGetTexBufferSize(640, 480, GX_TF_RGB565, GX_FALSE, 0)>0x96000) {
             DebugPrintf(sBackupBufferSizeError);
             return;
         }
@@ -477,8 +475,8 @@ void Frame_UpdatePerFrameState(void)
 
 /* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
 GXTexObj *BackupBuffer_InitAsTexture(void) {
-    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, 0);
-    GXInitTexObjLOD(&g_backupBufferTexObj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
+    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&g_backupBufferTexObj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
     return &g_backupBufferTexObj;
 }
 

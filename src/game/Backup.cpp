@@ -1,9 +1,8 @@
-/* The backup record (g_backupData, published as g_backupShadowCopy),
- * 0x80073F6C..0x80076370: the PCB id to IP address table lookups, factory
- * defaults, publishing, the card capture stamp, the time attack records, the
- * clear commands of the test mode, the operation clock, the opening-hours
- * gate, the per-frame delayed write, the shutdown commit and the boot-time
- * load. */
+/* The backup record (g_backupData, published as g_backupShadowCopy), the PCB
+ * id to IP address table lookups, factory defaults, publishing, the card
+ * capture stamp, the time attack records, the clear commands of the test mode,
+ * the operation clock, the opening-hours gate, the per-frame delayed write,
+ * the shutdown commit and the boot-time load. */
 
 #include "dolphin/os.h"
 #include "libc/wchar.h"
@@ -29,8 +28,8 @@
 #include "game/PlayStats.h"
 #include "game/KeepWithin.h"
 
-/* The speed table of the shared header opens this file's .rodata
- * (0x80310DE0..0x803114C0), as in every unit that includes it. */
+/* The speed table of the shared header opens this file's .rodata, as in every
+ * unit that includes it. */
 
 /* Each cabinet's own address and the address of its peer. */
 PcbIpEntry g_pcbIpTable[4] = {
@@ -42,7 +41,7 @@ PcbIpEntry g_pcbIpTable[4] = {
 
 typedef wchar_t wchar;
 
-/* The unit's small zero data, 0x806D1110..0x806D1130, in address order. */
+/* The unit's small zero data, in address order. */
 int g_frameCounter;
 int g_bootCountdownFrames; /* 1800 frames (30 s) from boot; the I/O test page keeps CAMERA CHECK shut until it reaches 0 */
 const char *g_buildTime; /* __TIME__ of the build */

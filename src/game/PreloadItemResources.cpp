@@ -1,4 +1,4 @@
-/* Item and resource-set dependencies, 0x800DD940..0x800DF56C. */
+/* Item and resource-set dependencies. */
 #include "game/ItemModelTables.h"
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"

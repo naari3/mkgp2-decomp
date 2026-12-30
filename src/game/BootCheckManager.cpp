@@ -1,6 +1,6 @@
-/* BootCheckManager (0x80089C58..0x8008C930): the start-up device checks that
- * BootDispatcher runs as nsWakeup tasks (the steering handle, the buttons,
- * the card reader and the camera), with the CHECKING / OK / NG overlay. */
+/* BootCheckManager: the start-up device checks that BootDispatcher runs as
+ * nsWakeup tasks (the steering handle, the buttons, the card reader and the
+ * camera), with the CHECKING / OK / NG overlay. */
 #include "game/types/nsWakeup.h"
 #include "game/types/BootCheckEntry.h"
 #include "game/types/BootCheckManager.h"

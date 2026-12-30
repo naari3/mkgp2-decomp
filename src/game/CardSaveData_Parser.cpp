@@ -1,8 +1,8 @@
-/* CardSaveData_Parser.cpp: the legacy card records. The parameter tables
- * (.rodata 0x80315378..), the record schemas and their field names, the two
- * decoders (v0 records through UnpackV1, v1 through CardSaveData_Parser),
- * the checksum check, the dispatcher, the item aliases and the defaults of a
- * fresh card. The decoders and the checksum keep C linkage. */
+/* CardSaveData_Parser.cpp: the legacy card records. The parameter tables, the
+ * record schemas and their field names, the two decoders (v0 records through
+ * UnpackV1, v1 through CardSaveData_Parser), the checksum check, the
+ * dispatcher, the item aliases and the defaults of a fresh card. The decoders
+ * and the checksum keep C linkage. */
 #include "game/GameIds.h"
 #include "game/CardTrack.h"
 #include "game/PlayerData.h"

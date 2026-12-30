@@ -1,7 +1,7 @@
 /*
- * Game-side copy of the Dolphin OS heap allocator, 0x8008E9A0..0x8008F07C.
- * Same layout as the SDK OSAlloc.c, but OSAllocFromHeap is best-fit and
- * OSCheckHeap reports through DebugPrintf.
+ * Game-side copy of the Dolphin OS heap allocator. Same layout as the SDK
+ * OSAlloc.c, but OSAllocFromHeap is best-fit and OSCheckHeap reports through
+ * DebugPrintf.
  */
 #include "libc/stddef.h"
 #include "game/OSAlloc_Game.h"
@@ -298,8 +298,8 @@ unsigned int TEXPalette_GetTotalLoadedSize()
     return g_texPaletteTotalLoadedSize;
 }
 
-/* The heap state, .sbss 0x806D1200..0x806D1210. .sbss definitions
- * are emitted last first, so they stand here in reverse. */
+/* The heap state. .sbss definitions are emitted last first, so they stand here
+ * in reverse. */
 HeapDesc *HeapArray;
 int NumHeaps;
 void *ArenaStart;

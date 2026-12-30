@@ -1,9 +1,9 @@
-/* Operator play statistics (game/PlayStats.h), 0x8008CB3C..0x8008E3E0: the
- * play session clock, the coin, card and play counters, the milestone counters
- * and the totals added up after each race. g_playStats is the working copy of
- * g_backupData.stats. A counter saturates at 99999999 (PLAYSTATS_MAX), the
- * per-course and per-character ones at 999999. The functions stand in the
- * reverse of their address order (-inline deferred). */
+/* Operator play statistics (game/PlayStats.h): the play session clock, the
+ * coin, card and play counters, the milestone counters and the totals added up
+ * after each race. g_playStats is the working copy of g_backupData.stats. A
+ * counter saturates at 99999999 (PLAYSTATS_MAX), the per-course and
+ * per-character ones at 999999. The functions stand in the reverse of their
+ * address order (-inline deferred). */
 #include "game/PlayStats.h"
 #include "game/PCBCheck.h"
 #include "game/PlayerData.h"
