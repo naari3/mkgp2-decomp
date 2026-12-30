@@ -12,6 +12,7 @@
 #include "game/types/clCDispInterface.h"
 #include "game/SpriteShowInline.h"
 #include "game/CounterPop.h"
+#include "game/KeepWithin.h"
 
 /* Each digit starts where the one before it ends, so the x offsets after the
  * first are computed at startup (the static initializer). */
@@ -303,9 +304,7 @@ void clRecDisp::SetLapTime(int lap, float input) {
     if (lap >= g_totalLaps) {
         return;
     }
-    if (value < 0.0f) {
-        value = 0.0f;
-    }
+    KeepAtLeast(value, 0.0f);
     if (value > 599.999f) {
         value = 599.999f;
     }
@@ -443,9 +442,7 @@ void clRecDisp::Update() {
         for (; node != end; ++node) {
             total += *node;
         }
-        if (total < 0.0f) {
-            total = 0.0f;
-        }
+        KeepAtLeast(total, 0.0f);
         if (total > 599.999f) {
             total = 599.999f;
         }
@@ -456,9 +453,7 @@ void clRecDisp::Update() {
     for (int i = 0; i < 5; i++, ++node) {
         if (lapPanels[i].get()) {
             float value = *node;
-            if (value < 0.0f) {
-                value = 0.0f;
-            }
+            KeepAtLeast(value, 0.0f);
             if (value > 599.999f) {
                 value = 599.999f;
             }

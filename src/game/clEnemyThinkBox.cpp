@@ -40,6 +40,7 @@
 #include "game/Rand.h"
 #include "MSL_C/arith.h"
 #include "game/ItemUnlockGrid.h"
+#include "game/KeepWithin.h"
 class clEnemyThinkBoxInterface {
 public:
     clEnemyThinkBoxInterface();
@@ -431,7 +432,7 @@ static void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *riva
 inline void clEnemyThinkBoxInterface::CountFrame() {
     int maxFrames = g_aiStartPhaseFrames;
     ++frame;
-    if (maxFrames < frame) frame = maxFrames;
+    KeepAtMost(frame, maxFrames);
 }
 
 /* Once a frame in GP, against the last-placed player kart (car): starts the
@@ -483,7 +484,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
         } else {
             for (int i = 0; i < 8; ++i) {
                 AIPairRecord *p = &g_aiPairRecords[i];
-                if (p->nearPlayerTimer > 0) p->nearPlayerTimer = 0;
+                KeepAtMost(p->nearPlayerTimer, 0);
                 p->nearPlayerDistSq = 0.0f;
             }
         }

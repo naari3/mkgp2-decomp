@@ -14,6 +14,7 @@
 #include "game/SpriteShowInline.h"
 #include "game/SafeDelete.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/KeepWithin.h"
 
 extern "C" const Vec2 g_faceRankHudPos[2] = {
     {64.399994f, 372.8f},
@@ -241,9 +242,7 @@ void clFRnkDisp::Draw() {
 }
 
 void clFRnkDisp::Start(int delay) {
-    if (phase < PHASE_SLIDE_OUT) {
-        phase = PHASE_SLIDE_OUT;
-    }
+    KeepAtLeast(phase, PHASE_SLIDE_OUT);
 }
 
 /* Keep the bus test and the reaction check in the same inline operation. */

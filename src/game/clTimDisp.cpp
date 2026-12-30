@@ -20,6 +20,7 @@
 #include "game/clFloatCntScheduler.h"
 #include "game/SpriteShowInline.h"
 #include "game/CounterPop.h"
+#include "game/KeepWithin.h"
 
 /* The display's resources: the icon in front of the digits (another one in
  * the last six seconds) and the first of the ten digits of each size. */
@@ -144,9 +145,7 @@ void clTimDisp::SetTimeLeft(float v) {
     if (v > 999.0f) {
         v = 999.0f;
     }
-    if (v < 0.0f) {
-        v = 0.0f;
-    }
+    KeepAtLeast(v, 0.0f);
     timeLeft = v;
 }
 

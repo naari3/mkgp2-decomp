@@ -29,6 +29,7 @@
 #include "game/types/FlowPanelOffset.h"
 #include "game/SafeDelete.h"
 #include "game/sprite/OptionalSprite.h"
+#include "game/KeepWithin.h"
 
 struct TextManager;
 static inline FlowPanelOffset operator+(const FlowPanelOffset &a, const FlowPanelOffset &b) {
@@ -191,9 +192,7 @@ void FlowPanel::Update(bool pressed) {
             alpha = (int)(128.0f * (1.0f - timer / 15.0f));
         }
         float t = 1.0f - timer / 15.0f;
-        if (t < 0.0f) {
-            t = 0.0f;
-        }
+        KeepAtLeast(t, 0.0f);
         unsigned int c = (int)(255.0f * t);
         c = 0xFFFFFF00 | (c & 0xFF);
         SetTextColor(c);

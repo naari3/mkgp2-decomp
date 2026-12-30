@@ -67,6 +67,7 @@
 #include "game/BootDispatcher.h"
 #include "game/PreviewModel.h"
 #include "game/sprite/OptionalSprite.h"
+#include "game/KeepWithin.h"
 
 extern "C++" {
 }
@@ -505,9 +506,7 @@ void clGetCoinSum::Layout() {
         } else if (timer <= 60) {
             a = (int)(300.0f * (1.0f - (timer - 40) / 20.0f));
         }
-        if (a > 0xFF) {
-            a = 0xFF;
-        }
+        KeepAtMost(a, 0xFF);
         for (int i = 0; i < 5; i++) {
             glow[i] = digits[i];
             glow[i].mode = RESCTRL_TEV_TINT;
@@ -1528,9 +1527,7 @@ inline void clGetCoinLine::Flash(int &a) {
     } else if (flashTimer <= 19) {
         float f = (flashTimer - 12) / 7.0f;
         int v = (int)(300.0f * f);
-        if (v > 0xFF) {
-            v = 0xFF;
-        }
+        KeepAtMost(v, 0xFF);
         a = v & 255;
         SetDigitScale(0.4f * f + 0.8f);
     } else if (flashTimer <= 23) {
@@ -1539,9 +1536,7 @@ inline void clGetCoinLine::Flash(int &a) {
     } else if (flashTimer <= 30) {
         float f = (flashTimer - 23) / 7.0f;
         int v = (int)(300.0f * (1.0f - f));
-        if (v > 0xFF) {
-            v = 0xFF;
-        }
+        KeepAtMost(v, 0xFF);
         a = v & 255;
         SetDigitScale(0.2f * (1.0f - f) + 0.8f);
     }
