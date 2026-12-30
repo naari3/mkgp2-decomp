@@ -26,10 +26,10 @@ extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "game/JObjInline.h"
 #include "sysdolphin/baselib/tobj.h"
-}
 #include "game/JObjNav.h"
 #include "game/DObjNav.h"
 #include "game/types/operator_new.h"
+}
 void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, float a);
 /* model.cpp has no header of its own. */
 /* quatlib.c (sysdolphin) has no header here; it takes Vec3 and Quaternion,
