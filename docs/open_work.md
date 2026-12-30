@@ -519,6 +519,26 @@ in Item.cpp (Item_OrbitAnchorKart) and KartItem.cpp (ItemHandler_Star): any
 `return (int)self;`).
 
 
+## Marks tried again after bitpack_init (12-30)
+
+bitpack_init matched once an inline took `&self->schema[i]`. The same idea,
+an inline whose parameter becomes the user variable, does not help these:
+
+- TextRenderer::Draw (`draw.text` / `draw.layer`): accessors by value, by
+  reference and by pointer for the glyph, block inlines for drawing and
+  advancing, 900 random mixes of declaration order, types and loop form: 25
+  lines, only registers (24 with a `short` layer, which adds an extsh). The
+  whole body as an inline taking text and layer: 90 and more.
+- clEzNamCam2::TickCountdown (`voiceTime`): 50 helpers around the decrement
+  and the digit placement. When `--timer` itself is the argument, also in a
+  helper that takes the timer or the scene, every register is right and only
+  the reload is missing (5 lines); with the reload it is 45.
+- DrawEffectKartFx shield loop: see the comment there (2 lines, order only).
+- clFlowBtPlease `rankingMirrorX`: the [8][2] form is still 8 lines off at
+  best (row and entry getters: 10 and 26), so the mark stays. The flat index
+  is now `CourseIndex` (CourseUiTables.h), shared with
+  Course_GetRecordCursorX.
+
 ## Shared steps in the item, effect, menu and challenge files (12-30)
 
 `extract_blocks.py find` over every function of 45 lines or more in these

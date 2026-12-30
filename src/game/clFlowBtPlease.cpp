@@ -136,12 +136,13 @@ static const short rankingResources[15] = {
     RES_CP_FACE_ROBO_WHITE
 };
 
-/* By cup and round length: [(cup - 1) * 2 + long round].
+/* By cup and round length: one entry per course (CourseIndex).
  * fakematch (flat index): natural: `rankingMirrorX[g_cupId - 1][g_longRoundFlag]`
  * on a [8][2] table, which changes the code (24 lines; 8 at best through an
- * inline that takes the row first; about 110 forms, 12-29). The target
- * adds the round to twice the cup before it scales by the entry's size, as
- * Course_GetRecordCursorX does with its flat table of 17. */
+ * inline that takes the row first; about 110 forms, 12-29; 10 and 26 with
+ * row and entry getters, 12-30). The target adds the round to twice the cup
+ * before it scales by the entry's size, as Course_GetRecordCursorX does with
+ * its flat table of 17. */
 static const float rankingMirrorX[16] = {
     450.0f, 440.0f, /* cup 1 */
     445.0f, 440.0f, /* cup 2 */
@@ -381,7 +382,7 @@ clFlowBtPlease::clFlowBtPlease() {
     nsMenuUtil::clMenuNode *entry;
     if (g_reverseRoundFlag == 1) {
         Sprite *mirror =
-            new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, rankingMirrorX[(g_cupId - 1) * 2 + g_longRoundFlag], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            new Sprite(SPR_ANI_SP_REVERSE_ICON, 1, rankingMirrorX[CourseIndex(g_cupId, g_longRoundFlag)], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         mirror->layer = 6;
         entry = new nsMenuUtil::clMenuNode(mirror, 20);
         entry->tracks[0].SetTrack(0.0f, 1.0f, 0.1f);
