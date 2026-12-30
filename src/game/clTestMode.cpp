@@ -1154,6 +1154,20 @@ enum CardCreatePhase {
     CARDCREATE_WRITE = 2, /* card_rw_state_machine until it is done */
     CARDCREATE_DONE = 3
 };
+/* CardCreateState::cursor: the lines of the debug card page, top down. */
+enum CardCreateLine {
+    CCLINE_CHARACTER,
+    CCLINE_50CC,
+    CCLINE_100CC,
+    CCLINE_150CC,
+    CCLINE_USED,
+    CCLINE_GOLD,
+    CCLINE_LOCATION_TEST,
+    CCLINE_WINS,
+    CCLINE_MILAGE,
+    CCLINE_NORMAL_ITEM,
+    CCLINE_EXIT
+};
 struct CardCreateState {
     int phase; /* enum CardCreatePhase */
     int cursor;
@@ -3683,40 +3697,40 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
         st = createState;
         if (st->phase == CARDCREATE_EDIT) {
             if (up == 1) {
-                st->cursor = WrapInRange(st->cursor + 1, 0, 10);
+                st->cursor = WrapInRange(st->cursor + 1, 0, CCLINE_EXIT);
             } else if (ok == 1) {
                 switch (st->cursor) {
-                case 0:
+                case CCLINE_CHARACTER:
                     st->character = WrapInRange(st->character + 1, 0, 12);
                     break;
-                case 1:
+                case CCLINE_50CC:
                     st->cc[0] = WrapInRange(st->cc[0] + 1, 0, 2);
                     break;
-                case 2:
+                case CCLINE_100CC:
                     st->cc[1] = WrapInRange(st->cc[1] + 1, 0, 2);
                     break;
-                case 3:
+                case CCLINE_150CC:
                     st->cc[2] = WrapInRange(st->cc[2] + 1, 0, 2);
                     break;
-                case 4:
+                case CCLINE_USED:
                     st->flag[0] = st->flag[0] != 1;
                     break;
-                case 5:
+                case CCLINE_GOLD:
                     st->flag[1] = st->flag[1] != 1;
                     break;
-                case 6:
+                case CCLINE_LOCATION_TEST:
                     st->flag[2] = st->flag[2] != 1;
                     break;
-                case 7:
+                case CCLINE_WINS:
                     st->rank = WrapInRange(st->rank + 1, 0, 16);
                     break;
-                case 8:
+                case CCLINE_MILAGE:
                     st->coins = WrapInRange(st->coins + 1, 0, 40);
                     break;
-                case 9:
+                case CCLINE_NORMAL_ITEM:
                     st->extra = st->extra != 1;
                     break;
-                case 10:
+                case CCLINE_EXIT:
                     ShownCoins(st, coins);
                     g_playerData.Construct(st->character, st->cc[0], st->cc[1], st->cc[2],
                         st->flag[0], st->flag[1], st->flag[2], sDebugCardWins[st->rank],
@@ -3760,7 +3774,7 @@ int clTestMode::CardCreate_Page(int phase, int startCursor)
             DrawText(text, 28, 264, 7, 1.0f, "MILAGE        %d", coins);
             DrawText(text, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sDebugCardItemNames[st->extra != 0]);
             DrawText(text, 28, 312, 7, 1.0f, "EXIT");
-            if (st->cursor == 10) {
+            if (st->cursor == CCLINE_EXIT) {
                 y = 312;
             } else {
                 y = (st->cursor + 3) * 24;
