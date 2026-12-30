@@ -35,7 +35,7 @@
 /* Defined below. */
 extern void Item_Bomb_Active(ItemObject *, BombWork *);
 
-static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work);
+static void BombItem_Whirl(ItemObject *item, ItemWorkCommon *work);
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work);
 static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work);
 
@@ -46,7 +46,7 @@ static void BombItem_Explode(ItemObject *item, ItemWorkCommon *work)
 }
 
 /* The bob-omb's tick: held and thrown, then its reaction (explode on a kart
- * or an item, circle back when pushed, else fade). */
+ * or an item, whirl round a tornado, else fade). */
 void Item_Tick_Bomb(ItemObject *item) {
     ItemWorkCommon *work = &item->common;
     Vec joint;
@@ -71,8 +71,8 @@ void Item_Tick_Bomb(ItemObject *item) {
         case ITEM_REACT_ITEM_HIT:
             BombItem_Explode(item, work);
             break;
-        case ITEM_REACT_PUSHED:
-            BombItem_OrbitBack(item, work);
+        case ITEM_REACT_TORNADO:
+            BombItem_Whirl(item, work);
             break;
         case ITEM_REACT_FELL:
             BombItem_UpdateFade(item, work);
@@ -240,6 +240,6 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
 
 /* Plain static helpers of Item_Tick_Bomb, inlined there: defined here, their
  * constants open the unit's pool. */
-static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
-    item->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+static void BombItem_Whirl(ItemObject *item, ItemWorkCommon *work) {
+    item->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

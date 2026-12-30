@@ -58,7 +58,7 @@ enum PumpAnim {
  * it_w_09_pump_ball.dat), then fades. A ball flies
  * homing for 300 frames; it splats ink on a kart or an item it hits
  * (Item_PumpShot_InkSplat), bursts sideways at a wall, fades at the end of
- * its time and, pushed, circles the pusher. */
+ * its time and, caught by a tornado, whirls round it. */
 
 int g_pumpModelIndex = ITEMMODEL_IT_W_09_PUMP;
 float g_pumpHandHeight = 1.0f;
@@ -118,7 +118,7 @@ Vec g_pumpMountOffsets[CHARA_COUNT] = {
 /* Defined below. */
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *work);
 static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *work);
-static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_PumpShot_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *work);
 void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *work);
 void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work);
@@ -418,7 +418,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work) {
 }
 
 /* One pump shot (ITEM_PUMP_HIT, it_w_09_pump_ball.dat): homes in, and
- * splashes on a kart or an item, bounces round the kart that pushed it,
+ * splashes on a kart or an item, whirls round a tornado that catches it,
  * bursts on a wall or sinks when its time is up. */
 void Item_Tick_PumpShot(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
@@ -441,8 +441,8 @@ void Item_Tick_PumpShot(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_PumpShot_InkSplat(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_PumpShot_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_PumpShot_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_PumpShot_SideBurst(self, work);
@@ -521,7 +521,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        self->React(ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_TORNADO);
         return;
     }
     if (self->CheckWallCollision(&wallN, &wallPos) != 0) {
@@ -562,8 +562,8 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *work) {
     self->state = ITEM_STATE_DONE;
 }
 
-/* Pushed by a kart: splashes and circles that kart for 30 frames. */
-static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+/* Caught by a tornado: splashes and whirls round it for 30 frames. */
+static void Item_PumpShot_Whirl(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP: {
         for (int i = 0; i < 5; i++) {
@@ -574,14 +574,14 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
                 splash->work.item = self->hitBy;
             }
         }
-        self->BeginOrbitHitterFor(&work->anchor, &work->timers[0], 30);
+        self->BeginWhirlFor(&work->anchor, &work->timers[0], 30);
         self->step++;
     }
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(3.0f);
-    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(30.0f), DEG_TO_RAD(15.0f));
 }
 
 /* On a wall: five ink blots flung back from it and an ink mark on the

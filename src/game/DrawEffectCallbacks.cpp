@@ -557,7 +557,7 @@ void Effect_ItemDust_Update(DrawEffect *self) {
         break;
     }
 
-    if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
+    if (self->work.item->AdvanceWhirl(&self->work.offset, 1.0f) == 1 ||
         self->work.timers[0] == 0) {
         self->work.scaled.grow += 0.1f;
         if (self->FadeStep(0.1f)) {
@@ -585,9 +585,9 @@ static inline void BindSplashModel(DrawEffect *self) {
 }
 
 /* Mud (FXMODEL_DORO_L/_S) or water (FXMODEL_TIP_WATER1/2, on
- * TERRAIN_WATER_SPLASH ground, work.spray.ground) trailing a tracked item at a
- * random offset; it fades once the item stops homing or its 10..40-frame
- * timer runs out. */
+ * TERRAIN_WATER_SPLASH ground, work.spray.ground) whirled up by a tornado
+ * (work.item) from a random offset; it fades once the tornado is ending or its
+ * 10 to 40 frames run out. */
 void Effect_MudOrWater_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -614,7 +614,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
         break;
     }
 
-    if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
+    if (self->work.item->AdvanceWhirl(&self->work.offset, 1.0f) == 1 ||
         self->work.timers[0] == 0) {
         if (self->FadeStep(0.2f)) {
             self->HideAndFree();

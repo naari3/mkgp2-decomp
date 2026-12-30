@@ -57,7 +57,7 @@ enum JigenAnim {
 
 /* Defined below. */
 void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work);
-static void JigenBakudanItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void JigenBakudanItem_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void JigenBakudanItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_JigenBakudan_GoOff(ItemObject *self, ItemWorkCommon *work);
 void Item_JigenBakudan_FallAndFade(ItemObject *self, ItemWorkCommon *work);
@@ -126,7 +126,7 @@ void Item_Tick_JigenBakudan(ItemObject *self)
         case ITEM_REACT_BLOCKED: Item_JigenBakudan_GoOff(self, work); break;
         case ITEM_REACT_TETHER: JigenBakudanItem_TetherToKart(self, work); break;
         case ITEM_REACT_ITEM_HIT: Item_JigenBakudan_GoOff(self, work); break;
-        case ITEM_REACT_PUSHED: JigenBakudanItem_OrbitBack(self, work); break;
+        case ITEM_REACT_TORNADO: JigenBakudanItem_Whirl(self, work); break;
         case ITEM_REACT_WALL: Item_JigenBakudan_GoOff(self, work); break;
         case ITEM_REACT_FELL: Item_JigenBakudan_FallAndFade(self, work); break;
         case ITEM_REACT_TIMEOUT: Item_JigenBakudan_FallAndFade(self, work); break;
@@ -639,19 +639,19 @@ static void JigenBakudanItem_TetherToKart(ItemObject *self, ItemWorkCommon *work
     self->ReturnToOwner(&work->angle, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart: it stays beside that kart, spinning, and fades out
- * once its timer (30) runs out (ItemObject::OrbitAnchorKart). */
-static void JigenBakudanItem_OrbitBack(ItemObject *self, ItemWorkCommon *work)
+/* Caught by a tornado: whirls round it for 30 frames, spinning, and fades
+ * out. */
+static void JigenBakudanItem_Whirl(ItemObject *self, ItemWorkCommon *work)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->BeginOrbitHitterFor(&work->anchor, &work->timers[0], 30);
+        self->BeginWhirlFor(&work->anchor, &work->timers[0], 30);
         ++self->step;
         break;
     case ITEM_STEP_RUN: break;
     }
     self->EaseScale(1.0f);
-    if (self->OrbitAnchorKart(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
+    if (self->WhirlInTornado(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         self->Finish();
         return;
     }

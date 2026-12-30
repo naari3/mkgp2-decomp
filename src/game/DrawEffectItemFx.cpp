@@ -588,7 +588,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
         case DRAWEFFECT_STATE_RUN:
             break;
         }
-        if (self->work.item->AdvanceTrackedHomingState(&self->work.offset, 1.0f) == 1 ||
+        if (self->work.item->AdvanceWhirl(&self->work.offset, 1.0f) == 1 ||
             self->work.timers[0] == 0) {
             self->work.orb.alpha -= 0.05f;
             if (self->work.orb.alpha < 0.0f) {

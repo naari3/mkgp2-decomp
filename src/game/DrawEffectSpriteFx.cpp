@@ -1389,10 +1389,10 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* A car of the banana train that stays with the kart the train hit
- * (Item_Tick_BananaTrain): it circles that kart around the offset it had when
- * it was hit, and is freed when the orbit ends. */
-void Item_BananaTrainOrbit_Update(ItemObject *self) {
+/* A car of the banana train caught by a tornado (Item_Tick_BananaTrain): it
+ * whirls round the tornado from the offset it had when it was caught, and is
+ * freed when that ends. */
+void Item_BananaTrainWhirl_Update(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
@@ -1404,7 +1404,7 @@ void Item_BananaTrainOrbit_Update(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    if (self->OrbitAnchorKart(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
+    if (self->WhirlInTornado(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         self->FreeToPool();
         return;
     }

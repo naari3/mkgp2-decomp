@@ -54,7 +54,7 @@ enum OnchiAnim {
 };
 
 /* Defined below. */
-static void OnchiSpeaker_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void OnchiSpeaker_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void OnchiSpeaker_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_OnchiSpeaker_HauntHitKart(ItemObject *self, ItemWorkCommon *work);
 void Item_OnchiSpeaker_StickAndFade(ItemObject *self, ItemWorkCommon *work);
@@ -75,8 +75,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_OnchiSpeaker_StickAndFade(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        OnchiSpeaker_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        OnchiSpeaker_Whirl(self, work);
         break;
     case ITEM_REACT_WALL:
         Item_OnchiSpeaker_StickAndFade(self, work);
@@ -90,9 +90,9 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* The speaker's states: held, then thrown and homing; on the kart it hits
- * it stays and blares (Item_OnchiSpeaker_HauntHitKart), pushed it circles the
- * pusher, and else it fades (Item_OnchiSpeaker_StickAndFade). */
+/* The speaker's states: held, then thrown and homing; on the kart it hits it
+ * stays and blares (Item_OnchiSpeaker_HauntHitKart), caught by a tornado it
+ * whirls round it, and else it fades (Item_OnchiSpeaker_StickAndFade). */
 void Item_Tick_OnchiSpeaker(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     switch (self->state) {
@@ -210,7 +210,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
                 self->KnockUp(0.2f);
                 self->React(ITEM_REACT_ITEM_HIT);
             } else {
-                self->React(ITEM_REACT_PUSHED);
+                self->React(ITEM_REACT_TORNADO);
             }
             return;
         }
@@ -384,8 +384,8 @@ static void OnchiSpeaker_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
     self->ReturnToOwnerStopAnim(&work->height, &work->lift, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void OnchiSpeaker_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void OnchiSpeaker_Whirl(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StopNoShadow();
@@ -398,5 +398,5 @@ static void OnchiSpeaker_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
         break;
     }
     self->EaseScale(3.0f);
-    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

@@ -56,7 +56,7 @@ enum WaraiAnim {
  * (Effect_WaraiLine_Update), for 480 frames (660 with longLife;
  * Item_WaraiBukuro_ClingToKart); an item striking that kart knocks it off. A
  * blocking kart, an item, a wall, a fall or the end of its time make it
- * settle on the ground and fade; pushed, it circles the pusher. */
+ * settle on the ground and fade; caught by a tornado, it whirls round it. */
 
 /* Scale keyframes of the two laugh-bag animations (.data, ahead of the
  * jump tables of the functions below). */
@@ -70,7 +70,7 @@ WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
 };
 
 /* Defined below. */
-static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *work);
+static void Item_WaraiBukuro_Whirl(ItemObject *self, StickyItemWork *work);
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *work);
 void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *work);
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *work);
@@ -91,8 +91,8 @@ static inline void TickReact(ItemObject *self, StickyItemWork *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_WaraiBukuro_SettleOnGround(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        Item_WaraiBukuro_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        Item_WaraiBukuro_Whirl(self, work);
         break;
     case ITEM_REACT_WALL:
         Item_WaraiBukuro_SettleOnGround(self, work);
@@ -107,7 +107,7 @@ static inline void TickReact(ItemObject *self, StickyItemWork *work) {
 }
 
 /* The laughing bag's tick: held and thrown, then its reaction (clings to a
- * kart it hits, circles back when pushed, else settles on the ground);
+ * kart it hits, whirls round a tornado, else settles on the ground);
  * moves it, scales its chain joint from the key table while animation 1
  * plays, and keeps its laughing effect at the effect joint. */
 void Item_Tick_WaraiBukuro(ItemObject *self) {
@@ -188,7 +188,7 @@ static inline void TickHeld(ItemObject *self, StickyItemWork *work) {
 
 /* In the hand until thrown or discarded; then it homes along the ground
  * (speed 17 at 50cc, else 22) for up to 300 frames and reacts to a kart,
- * a block, an item, a push, a wall or a fall. */
+ * a block, an item, a tornado, a wall or a fall. */
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *work) {
     Vec normal;
 
@@ -249,7 +249,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *work) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->CheckWallCollision(&normal)) {
@@ -524,11 +524,11 @@ static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *work
     self->ReturnToOwnerAnim(&work->tether, &work->tetherScale, 0, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *work) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_WaraiBukuro_Whirl(ItemObject *self, StickyItemWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->BeginOrbitHitter(&work->offset);
+        self->BeginWhirl(&work->offset);
         work->timers[0] = 30;
         self->StartSpriteAnim(WARAIANIM_IDLE);
         self->step++;
@@ -536,5 +536,5 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *work) {
         break;
     }
     self->EaseScale(1.0f);
-    self->OrbitThenFinish(&work->offset, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->offset, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

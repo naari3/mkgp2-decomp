@@ -40,7 +40,7 @@
 /* Defined below. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver);
 static void NebanebaOilItem_SpawnDrops(Vec pos, ItemObject *self);
-static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void NebanebaOilItem_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_NebanebaOil_FallAndFade(ItemObject *self, ItemWorkCommon *work);
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work);
@@ -57,8 +57,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_NebanebaOil_FallAndFade(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        NebanebaOilItem_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        NebanebaOilItem_Whirl(self, work);
         break;
     case ITEM_REACT_FELL:
         Item_NebanebaOil_FallAndFade(self, work);
@@ -70,8 +70,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* The oil's states: held, thrown and flying (_Active), then its reaction: a
- * kart hit, an item hit, a fall or a time-out end in _HitResolve; pushed, it
- * circles the pusher. */
+ * kart hit, an item hit, a fall or a time-out end in _HitResolve; caught by a
+ * tornado, it whirls round it. */
 void Item_Tick_NebanebaOil(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
@@ -208,9 +208,9 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* In the hand until thrown or dropped; thrown, it falls to the ground
- * (bouncing off walls, SE_OIL_HIT), shows its pool there and lies for the
- * rest of its 900 frames. A kart that touches the blob is hit and ends it. */
+/* In the hand until thrown or dropped; thrown, it falls to the ground (bouncing
+ * off walls, SE_OIL_HIT), shows its pool there and lies until the hit registry
+ * drops it. A kart that touches the blob is hit and ends it. */
 void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
     int hit;
     ItemObject *child;
@@ -301,7 +301,7 @@ void Item_NebanebaOil_Active(ItemObject *self, ItemWorkCommon *work) {
                 return;
             }
             NebanebaOilItem_SpawnDrops(self->position, self->hitBy);
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->subStep != NEBANEBA_POOL && self->CheckWallCollision(&wallNormal) != 0) {
@@ -437,9 +437,9 @@ static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *work)
     self->ReturnToOwner(&work->t, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void NebanebaOilItem_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* The oil drop burst of NebanebaOilItem_SpawnHitSplash (below), held on

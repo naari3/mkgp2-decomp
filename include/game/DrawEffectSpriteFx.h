@@ -17,7 +17,7 @@ void Item_OjamaScreen_Update(ItemObject *self);
 void Item_UsaMimiEars_Update(ItemObject *self);
 void Effect_ToonSmoke_SpawnAll(DrawEffect *parent);
 void Effect_CharaPop_SpawnParts(DrawEffect *self);
-void Item_BananaTrainOrbit_Update(ItemObject *self);
+void Item_BananaTrainWhirl_Update(ItemObject *self);
 void Item_BananaTrainScatter_Update(ItemObject *self);
 void Effect_PompSplat_Spawn(DrawEffect *self);
 void Effect_OjamaFrameBoard_Update(DrawEffect *self);

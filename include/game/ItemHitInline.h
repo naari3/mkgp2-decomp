@@ -34,8 +34,8 @@ inline void ItemObject::HitOnWithShadow()
     sprite.castShadow = 1;
 }
 
-/* A dropped item starts to slide: hits from now on, for 900 frames, the first
- * 10 of them moving. */
+/* A dropped item starts to slide, for 10 frames, and hits from now on until
+ * the hit registry drops it (the 900 it sets is never tested). */
 template <class Work>
 inline void ItemObject::BeginSlide(Work *&work)
 {
@@ -92,7 +92,7 @@ inline void ItemObject::ReactToHit()
     if (hitSource == ITEMHIT_SRC_ITEM) {
         React(ITEM_REACT_ITEM_HIT);
     } else {
-        React(ITEM_REACT_PUSHED);
+        React(ITEM_REACT_TORNADO);
     }
 }
 
@@ -104,7 +104,7 @@ inline void ItemObject::ReactToHitStopping()
         React(ITEM_REACT_ITEM_HIT);
         return;
     }
-    React(ITEM_REACT_PUSHED);
+    React(ITEM_REACT_TORNADO);
 }
 
 /* The hit is over: keep the kart the tracker was locked on in `target`,

@@ -30,8 +30,8 @@
  * (Item_BikuuriBall_HeldThrown). Whatever it meets (a kart, an item, a wall,
  * the ground) or the end of its time make it burst into its cloud
  * (ITEM_BIKUURI_BALL_HIT, Item_Tick_BikuuriBallBurst in Item_Explosion.cpp);
- * pushed, it circles the pusher. */
-static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+ * caught by a tornado, it whirls round it. */
+static void Item_BikuuriBall_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *work);
 
@@ -42,8 +42,8 @@ static void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *work) {
     self->Finish();
 }
 
-/* The surprise ball's tick: held and thrown, then its reaction (circle back
- * when pushed, else burst). */
+/* The surprise ball's tick: held and thrown, then its reaction (whirl round a
+ * tornado, else burst). */
 void Item_Tick_BikuuriBall(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
@@ -66,8 +66,8 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             BikuuriBall_Burst(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_BikuuriBall_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_BikuuriBall_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             BikuuriBall_Burst(self, work);
@@ -110,7 +110,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* In the hand until thrown (or discarded); then it falls homing for up to
- * 60 frames and reacts to karts, items, pushes, walls and landing. */
+ * 60 frames and reacts to karts, items, tornadoes, walls and landing. */
 void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
     int landed;
     int collision;
@@ -189,7 +189,7 @@ static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *work
     self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_BikuuriBall_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 1.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

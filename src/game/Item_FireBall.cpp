@@ -40,12 +40,12 @@
 #include "game/DrawEffectFreeInline.h"
 
 /* The fire balls (ITEM_FIRE_BALL_M, ITEM_FIRE_BALL_L). Held until used, then
- * thrown with a glow trail; for 300 frames the ball hops along the ground
- * and bounces off walls, eight times at most, with a splash at each bounce
- * (Item_FireBall_HeldThrown). On a kart it rides along it and delivers the
- * hit at the end of the rebound (`bounces` is 1 there when it struck); a
- * blocking kart, an item or the last wall put it out with a splash; pushed,
- * it circles the pusher; a fall or its time running out make it fade on the
+ * thrown with a glow trail; for 300 frames the ball hops along the ground and
+ * bounces off walls, eight times at most, with a splash at each bounce
+ * (Item_FireBall_HeldThrown). On a kart it rides along it and delivers the hit
+ * at the end of the rebound (`bounces` is 1 there when it struck); a blocking
+ * kart, an item or the last wall put it out with a splash; caught by a tornado,
+ * it whirls round it; a fall or its time running out make it fade on the
  * ground. */
 
 /* What the ball did when Item_FireBall_SpawnHitSplash sprays its sparks. */
@@ -56,12 +56,12 @@ enum FireBallSplash {
     SPLASH_BLOCKED = 3, /* or rebound; this and the next two are the end bursts */
     SPLASH_ITEM_HIT = 4,
     SPLASH_WALL_END = 5,
-    SPLASH_PUSHED = 6
+    SPLASH_TORNADO = 6
 };
 
 /* Defined below. */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw);
-static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *work);
+static void Item_FireBall_Whirl(ItemObject *self, ThrownItemWork *work);
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *work);
 static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *work);
 void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *work);
@@ -148,8 +148,8 @@ void Item_Tick_FireBall(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_FireBall_Finish(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_FireBall_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_FireBall_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_FireBall_Finish(self, work);
@@ -326,7 +326,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *work) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->subStep == FIREBALL_BOUNCE) {
@@ -412,23 +412,23 @@ static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *work) {
     self->ReturnToOwner(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart: sparks and circles it for 30 frames. */
-static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *work) {
+/* Caught by a tornado: sparks and whirls round it for 30 frames. */
+static void Item_FireBall_Whirl(ItemObject *self, ThrownItemWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->BeginOrbitHitterFor(&work->anchor, &work->timers[0], 30);
-        Item_FireBall_SpawnHitSplash(self, work, SPLASH_PUSHED, 0.0f);
+        self->BeginWhirlFor(&work->anchor, &work->timers[0], 30);
+        Item_FireBall_SpawnHitSplash(self, work, SPLASH_TORNADO, 0.0f);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(1.2f);
-    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
-/* Eight sparks in the ball's colour (Effect_HitSplash_Update), sprayed up
- * and round, back from a wall at yaw (SPLASH_WALL_*) or held on the kart that
- * pushed it (SPLASH_PUSHED). */
+/* Eight sparks in the ball's colour (Effect_HitSplash_Update), sprayed up and
+ * round, back from a wall at yaw (SPLASH_WALL_*) or whirling with the tornado
+ * that caught it (SPLASH_TORNADO). */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
 
     for (int i = 0; i < 8; i++) {
@@ -456,7 +456,7 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
                 Vec2_RotateY(&dir, &dir,
                              Angle_Wrap(DEG_TO_RAD(Rand_RangeFloat(90.0f, 270.0f)) + yaw));
                 break;
-            case SPLASH_PUSHED:
+            case SPLASH_TORNADO:
                 Vec3_Set(&dir, 0.0f, 0.0f, 0.0f);
                 break;
             }
@@ -466,7 +466,7 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
             } else {
                 splash->work.driver = work->target;
             }
-            if (type == SPLASH_PUSHED) {
+            if (type == SPLASH_TORNADO) {
                 splash->work.item = src->hitBy;
             }
             if (type == SPLASH_BLOCKED || type == SPLASH_ITEM_HIT || type == SPLASH_WALL_END) {

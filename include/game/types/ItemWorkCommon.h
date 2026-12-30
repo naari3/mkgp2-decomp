@@ -71,7 +71,7 @@ struct ItemWorkCommon {
         float gravity;  /* that hop: vertical speed */
     };
     /* 0x020 */ union {
-        float gain;    /* tracked homing: steering gain */
+        float tornadoWidth;  /* tornado: factor on its radius */
         float wobble;  /* swing phase (TaraiItem) */
     };
     /* 0x024 */ int seCh;  /* looping SE channel, -1 = none */

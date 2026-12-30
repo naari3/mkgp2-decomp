@@ -40,7 +40,7 @@ enum NezumiAnim {
 
 void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *work);
 
-static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *work);
+static void Item_NezumiBakudan_Whirl(ItemObject *self, OrbitItemWork *work);
 
 /* Leaves a small explosion where the item is. */
 static void SpawnSmallExplosion(ItemObject *self, OrbitItemWork *work) {
@@ -73,8 +73,8 @@ static inline void TickReact(ItemObject *self, OrbitItemWork *work) {
         SpawnSmallExplosion(self, work);
         self->Finish();
         break;
-    case ITEM_REACT_PUSHED:
-        Item_NezumiBakudan_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        Item_NezumiBakudan_Whirl(self, work);
         break;
     case ITEM_REACT_TIMEOUT:
         SpawnSmallExplosion(self, work);
@@ -221,7 +221,7 @@ void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *work)
     }
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_NezumiBakudan_Whirl(ItemObject *self, OrbitItemWork *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

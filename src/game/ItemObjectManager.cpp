@@ -1,6 +1,6 @@
-/* Item objects: collision, spawning with an alias, and the object manager: one
- * TU, the pieces share one float pool. clNormal3D is the C++ class; it is
- * declared before the C part so the C headers see the same tag. */
+/* The item objects: their manager (tick, collision between items, drawing with
+ * ground shadows) and their pool, spawning an item id with its alias, and the
+ * ground and wall probes the items use. */
 #include "game/DegToRad.h"
 #include "game/clNormal3D.h"
 #include "game/AnimState.h"
@@ -23,9 +23,7 @@
 #include "game/ItemObjectManager.h"
 
 /* Looking an item id up in the alias table (g_itemAliasTable, 155 rows).
- * In its own header so that only its users carry the inline. */
-
-/* The source item of alias `id`, with *found (when given) set to whether
+ * The source item of alias `id`, with *found (when given) set to whether
  * `id` is an alias; `id` itself when it is not. */
 static inline int ItemAlias_FindSource(int id, signed char *found)
 {
@@ -80,10 +78,10 @@ inline void ItemObjectManager::TickItem(ItemObject *self) {
     }
 }
 
-/* Per-frame update of the 256 item objects: run each live item's tick
- * callbacks and sprite anim, refresh its world position (optionally from a
- * named joint) and collision radius, then test every live pair once for
- * item/item or item/kart hits. */
+/* Per-frame update of the 256 item objects: run each live item's tick callbacks
+ * and sprite anim, refresh its world position (optionally from a named joint)
+ * and collision radius, then test every live pair once: item against item, or
+ * against a tornado. */
 void ItemObjectManager::TickActiveItems() {
 
     for (int i = 0; i < ITEM_OBJECT_SLOTS; i++) {
@@ -96,7 +94,7 @@ void ItemObjectManager::TickActiveItems() {
         PlaceCenter(item);
     }
 
-    for (int i = 0; i < 255; i++) {
+    for (int i = 0; i < ITEM_OBJECT_SLOTS - 1; i++) {
         ItemObject *item = &slots[i];
         if (!item->inUse || !item->hitPriority || !item->hitState) {
             continue;
@@ -112,7 +110,7 @@ void ItemObjectManager::TickActiveItems() {
             if (item->parent != 0 && item->parent == other->parent) {
                 continue;
             }
-            if (item->hitPriority == ITEMPRI_KART && other->hitPriority == ITEMPRI_KART) {
+            if (item->hitPriority == ITEMPRI_TORNADO && other->hitPriority == ITEMPRI_TORNADO) {
                 continue;
             }
             if (item->kind == ITEM_KANNSYAKU_DAMA && other->kind == ITEM_KANNSYAKU_DAMA) {
@@ -121,10 +119,10 @@ void ItemObjectManager::TickActiveItems() {
             if (item->kind == ITEM_GABYOU && other->kind == ITEM_GABYOU) {
                 continue;
             }
-            if (item->hitPriority == ITEMPRI_KART) {
-                item->CheckKartCollision(other);
-            } else if (other->hitPriority == ITEMPRI_KART) {
-                other->CheckKartCollision(item);
+            if (item->hitPriority == ITEMPRI_TORNADO) {
+                item->CheckTornadoCollision(other);
+            } else if (other->hitPriority == ITEMPRI_TORNADO) {
+                other->CheckTornadoCollision(item);
             } else {
                 item->CheckPairCollision(other);
             }
@@ -140,7 +138,7 @@ static signed char ItemGround_RenderType(Vec pos, float *height) {
     return ItemObject_GetGroundTypeAt(pos, height);
 }
 
-/* Ground pitch along the slot's forward and lateral axes. */
+/* The slope of the ground under the item along world z and along world x. */
 inline float ItemObject::ProbeForward() {
     return Item_ProbeForwardGroundPitch(center, 0.0f, 5.0f, 0.0f);
 }
@@ -387,62 +385,62 @@ void ItemObject::CheckPairCollision(ItemObject *other) {
     }
 }
 
-/* Item sphere against the kart's cone. The kart is a vertical cone of height
- * 60*scale whose radius blends from 10*scale*k at the base to 40*scale*k at
- * the top. On contact, items of ITEMPRI_FRAGILE to _MEDIUM are knocked upward
- * and remember the kart; _HEAVY stops the kart. */
-void ItemObject::CheckKartCollision(ItemObject *self) {
-    Vec kartPos;
+/* This tornado against an item's sphere. The tornado is a vertical cone of
+ * height 60*scale whose radius goes from 10*scale*width at the base to
+ * 40*scale*width at the top. On contact it catches items of ITEMPRI_FRAGILE to
+ * _MEDIUM (hitBy); one of _HEAVY ends the tornado. */
+void ItemObject::CheckTornadoCollision(ItemObject *item) {
+    Vec basePos;
     Vec itemPos;
-    float kartY;
+    float baseY;
     float height;
     float baseR;
     float topR;
     float itemR;
     float y;
 
-    if (this == 0 || self == 0) {
+    if (this == 0 || item == 0) {
         return;
     }
 
-    Vec3_Copy(&kartPos, &position);
+    Vec3_Copy(&basePos, &position);
     float scale = this->scale;
-    float radiusScale = kartCollision.radiusScale;
+    float width = common.tornadoWidth;
     height = 60.0f * scale;
-    baseR = (10.0f * scale) * radiusScale;
-    topR = (40.0f * scale) * radiusScale;
-    Vec3_Copy(&itemPos, &self->center);
+    baseR = (10.0f * scale) * width;
+    topR = (40.0f * scale) * width;
+    Vec3_Copy(&itemPos, &item->center);
 
-    kartY = kartPos.y;
-    itemR = self->radius;
+    baseY = basePos.y;
+    itemR = item->radius;
     float itemY = itemPos.y;
-    float top = kartY + height;
+    float top = baseY + height;
     if (top < itemY - itemR) {
         return;
     }
-    if (itemY + itemR < kartY) {
+    if (itemY + itemR < baseY) {
         return;
     }
     if (top < itemY) {
         y = top;
-    } else if (itemY < kartY) {
-        y = kartY;
+    } else if (itemY < baseY) {
+        y = baseY;
     } else {
         y = itemY;
     }
 
-    float dist = Vec3_HorizontalDistance(&kartPos, &itemPos);
-    if (0.0f < dist - ((topR - baseR) / height * (y - kartY) + baseR) - itemR) {
+    float dist = Vec3_HorizontalDistance(&basePos, &itemPos);
+    if (0.0f < dist - ((topR - baseR) / height * (y - baseY) + baseR) - itemR) {
         return;
     }
 
-    if (self->hitPriority == ITEMPRI_FRAGILE || self->hitPriority == ITEMPRI_LIGHT ||
-        self->hitPriority == ITEMPRI_MEDIUM) {
-        self->hitState = ITEMHIT_HIT;
-        self->hitSource = ITEMHIT_SRC_KART;
-        Vec3_Set(&self->hitImpulse, 0.0f, 1.0f, 0.0f);
-        self->hitBy = this;
-    } else if (self->hitPriority == ITEMPRI_HEAVY) {
+    if (item->hitPriority == ITEMPRI_FRAGILE || item->hitPriority == ITEMPRI_LIGHT ||
+        item->hitPriority == ITEMPRI_MEDIUM) {
+        item->hitState = ITEMHIT_HIT;
+        item->hitSource = ITEMHIT_SRC_TORNADO;
+        Vec3_Set(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
+        item->hitBy = this;
+    } else if (item->hitPriority == ITEMPRI_HEAVY) {
         hitState = ITEMHIT_HIT;
         hitSource = ITEMHIT_SRC_ITEM;
         Vec3_Set(&hitImpulse, 0.0f, 0.0f, 0.0f);

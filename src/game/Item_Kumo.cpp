@@ -68,7 +68,7 @@ struct VecCurve5 {
 
 /* Defined below. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *work);
-static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *work);
+static void Item_Kumo_Whirl(ItemObject *self, CloudItemWork *work);
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *work);
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *work);
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *work);
@@ -93,7 +93,7 @@ static inline void Spawn(ItemObject *self) {
 
 /* The cloud missile: held and thrown, then by its reaction it follows the
  * kart it hit, bursts on a block, item or wall, is caught (tether),
- * circles the kart that pushed it, or falls and fades. */
+ * whirls round the tornado that caught it, or falls and fades. */
 void Item_Tick_Kumo(ItemObject *self) {
     CloudItemWork *work = (CloudItemWork *)self->work;
 
@@ -119,8 +119,8 @@ void Item_Tick_Kumo(ItemObject *self) {
             Item_Kumo_Burst(self, work);
             self->Finish();
             break;
-        case ITEM_REACT_PUSHED:
-            Item_Kumo_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_Kumo_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_Kumo_Burst(self, work);
@@ -570,19 +570,19 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *work) {
     self->ReturnToOwnerAnimFirst(&work->grow, &work->tetherScale, 2, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart: circles it for 30 frames. */
-static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *work) {
+/* Caught by a tornado: whirls round it for 30 frames. */
+static void Item_Kumo_Whirl(ItemObject *self, CloudItemWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StartSpriteAnim(KUMOANIM_FLY);
-        self->BeginOrbitHitter(&work->offset);
+        self->BeginWhirl(&work->offset);
         work->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(3.0f);
-    self->OrbitThenFinish(&work->offset, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->offset, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Bursts into four puffs of smoke tinted for the kind, with SE_ITEM_BURST. */

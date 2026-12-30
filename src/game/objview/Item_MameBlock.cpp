@@ -45,14 +45,14 @@ float g_mameBlockHeldScale = 2.0f;
 struct SpriteSlot;
 
 static void Drop(ItemObject *self, ItemWorkCommon *state);
-static void Orbit(ItemObject *self, ItemWorkCommon *state);
+static void Whirl(ItemObject *self, ItemWorkCommon *state);
 static void Fade(ItemObject *self, ItemWorkCommon *state);
 void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state);
 void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state);
 static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state);
 
 /* Held, then thrown (Seek); in ITEM_STATE_REACT the mode picks HitKart,
- * Fade, Orbit or Drop. Moves the block by its velocity every frame. */
+ * Fade, Whirl or Drop. Moves the block by its velocity every frame. */
 void Item_Tick_MameBlock(ItemObject *self) {
     ItemWorkCommon *state = &self->common;
     switch (self->state) {
@@ -83,8 +83,8 @@ void Item_Tick_MameBlock(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Fade(self, state);
             break;
-        case ITEM_REACT_PUSHED:
-            Orbit(self, state);
+        case ITEM_REACT_TORNADO:
+            Whirl(self, state);
             break;
         case ITEM_REACT_WALL:
             Fade(self, state);
@@ -134,12 +134,12 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     }
 }
 
-/* The thrown block speeds up to the class's cap and follows the ground for
- * up to 300 frames. When a kart other than the thrower is within 30 units
- * and 45 degrees of its heading, it goes on to Item_MameBlock_HitKart.
- * Otherwise how it ends is ItemObject::mode in ITEM_STATE_REACT
- * (ItemReaction): knocked away by another item (Fade), pushed by a kart
- * (Orbit), bounced off a wall (Fade) or timed out (Drop). */
+/* The thrown block speeds up to the class's cap and follows the ground for up
+ * to 300 frames. When a kart other than the thrower is within 30 units and 45
+ * degrees of its heading, it goes on to Item_MameBlock_HitKart. Otherwise how
+ * it ends is ItemObject::mode in ITEM_STATE_REACT (ItemReaction): knocked away
+ * by another item (Fade), caught by a tornado (Whirl), bounced off a wall
+ * (Fade) or timed out (Drop). */
 void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     Vec wall;
     switch (self->subStep) {
@@ -175,7 +175,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        self->React(ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_TORNADO);
         return;
     }
     if (self->CheckWallCollision(&wall)) {
@@ -333,10 +333,10 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
     }
 }
 
-static void Orbit(ItemObject *self, ItemWorkCommon *state) {
+static void Whirl(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->BeginOrbitHitter(&state->anchor);
+        self->BeginWhirl(&state->anchor);
         state->timers[0] = 30;
         self->step++;
         break;
@@ -344,7 +344,7 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
         break;
     }
     self->EaseScale(2.0f);
-    if (self->OrbitAnchorKart(&state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
+    if (self->WhirlInTornado(&state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
         self->sprite.animated = 0;
         self->SetState(ITEM_STATE_DONE);
     }
@@ -353,7 +353,7 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
 /* Phases 5, 6 and the fade of phases 1, 4 and 7 are static functions that
  * Item_Tick_MameBlock expands. Their stand-alone copies come first in the
  * object and are dropped by the linker; they are why the float pool starts
- * with 2, 7, 1, 0.1, 0 (Drop), 0.2618 (Orbit) and 0.785, -0.1 (Fade) ahead
+ * with 2, 7, 1, 0.1, 0 (Drop), 0.2618 (Whirl) and 0.785, -0.1 (Fade) ahead
  * of HitKart's 11. The split into these three functions is ASSUMED. */
 static void Drop(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {

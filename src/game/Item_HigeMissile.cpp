@@ -39,18 +39,18 @@
 #include "game/ItemSmokeInline.h"
 #include "game/ItemHitVoice.h"
 
-/* The hige missile (ITEM_HIGE_MISSILE, it_u_01_hige.dat). Held up by the
- * kart until used (Item_HigeMissile_Launch); used, it leaves in a puff of
- * smoke and flies with a fire trail, steering by ItemObject::HomingScanAndSteer
- * (Item_HigeMissile_Homing), for 300 frames at the height it started at
- * over the ground. A kart, an item or a wall makes it burst in smoke
- * (Item_Explode); pushed it circles the pusher; when its time is up, or
+/* The hige missile (ITEM_HIGE_MISSILE, it_u_01_hige.dat). Held up by the kart
+ * until used (Item_HigeMissile_Launch); used, it leaves in a puff of smoke and
+ * flies with a fire trail, steering by ItemObject::HomingScanAndSteer
+ * (Item_HigeMissile_Homing), for 300 frames at the height it started at over
+ * the ground. A kart, an item or a wall makes it burst in smoke (Item_Explode);
+ * caught by a tornado it whirls round it; when its time is up, or
  * Item_AdvanceProjectileSimple gives up, it sinks and fades (Item_TickFall). */
 
 /* Defined below. */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *work);
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *work);
-static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_HigeMissile_Whirl(ItemObject *self, ItemWorkCommon *work);
 void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *work);
 void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *work);
 static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *work);
@@ -58,7 +58,7 @@ static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *work);
 static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *work);
 
 /* The moustache missile: launched and homing; it rebounds off the kart it
- * hits, bursts on an item or a wall, circles a kart that pushes it, or
+ * hits, bursts on an item or a wall, whirls round a tornado that catches it, or
  * falls when its time is up. */
 void Item_Tick_HigeMissile(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
@@ -86,8 +86,8 @@ void Item_Tick_HigeMissile(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_HigeMissile_HitByItem(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_HigeMissile_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_HigeMissile_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_HigeMissile_HitWall(self, work);
@@ -246,9 +246,9 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *work) {
     self->HitOffAndReact(ITEM_REACT_TIMEOUT);
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_HigeMissile_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: stops, follows the ground and fades. */

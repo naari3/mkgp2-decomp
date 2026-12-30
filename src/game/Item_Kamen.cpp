@@ -54,10 +54,10 @@ enum KamenAnim {
  * flying for 300 frames (Item_Kamen_Homing). On a kart it slides to a spot 20
  * up and 10 ahead of it, shows its animation, then drops onto the kart and
  * bursts in smoke as the hit (Item_Kamen_StickToKart). A blocking kart, an item
- * or a wall make it drop; pushed, it circles the pusher; its time up, it fades
- * on the ground. */
+ * or a wall make it drop; caught by a tornado, it whirls round it; its time up,
+ * it fades on the ground. */
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *work);
-static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_Kamen_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_Kamen_SpinDown(ItemObject *self, ItemWorkCommon *work);
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *work);
@@ -88,10 +88,10 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* The mask's states: one of three masks (always the first in versus), held
- * and thrown at speed 5, then homing; it sticks to the kart it hits,
- * drops when blocked, hit by an item or against a wall, and circles the kart
- * that pushes it. */
+/* The mask's states: one of three masks (always the first in versus), held and
+ * thrown at speed 5, then homing; it sticks to the kart it hits, drops when
+ * blocked, hit by an item or against a wall, and whirls round a tornado that
+ * catches it. */
 void Item_Tick_Kamen(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     Mtx44 m;
@@ -138,8 +138,8 @@ void Item_Tick_Kamen(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_Kamen_SpinDown(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_Kamen_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_Kamen_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_Kamen_SpinDown(self, work);
@@ -213,7 +213,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        self->React(ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_TORNADO);
         return;
     }
     if (self->CheckWallCollision(&wallResult) != 0) {
@@ -335,9 +335,9 @@ static void Item_Kamen_SpinDown(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_Kamen_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: drops to the ground and fades. */

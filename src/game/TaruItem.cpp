@@ -66,7 +66,7 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
         break;
     case ITEM_REACT_BLOCKED:
     case ITEM_REACT_UNUSED:
-    case ITEM_REACT_PUSHED:
+    case ITEM_REACT_TORNADO:
     case ITEM_REACT_LANDED:
         break;
     }

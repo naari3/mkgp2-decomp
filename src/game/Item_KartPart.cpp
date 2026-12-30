@@ -61,7 +61,7 @@ KartPartScaleKeys g_kartPartScaleKeys[3] = {
 };
 
 static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *work);
-static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *work);
+static void Item_KartPart_Whirl(ItemObject *self, ThrownItemWork *work);
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *work);
 static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work);
 static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work);
@@ -116,10 +116,10 @@ static inline void TickWheelFrame(ItemObject *self, ThrownItemWork *work) {
     }
 }
 
-/* A thrown kart part: held and thrown at its target; it rebounds off the
- * kart it hits, breaks up on an item or a wall, circles a kart that pushes
- * it, or falls and fades. Its effects (Effect_Kakukaku_SpawnChildren and,
- * once thrown, a glow trail) are placed at the part's joint. */
+/* A thrown kart part: held and thrown at its target; it rebounds off the kart
+ * it hits, breaks up on an item or a wall, whirls round a tornado that catches
+ * it, or falls and fades. Its effects (Effect_Kakukaku_SpawnChildren and, once
+ * thrown, a glow trail) are placed at the part's joint. */
 void Item_Tick_KartPart(ItemObject *self) {
     ThrownItemWork *work = (ThrownItemWork *)self->work;
 
@@ -140,8 +140,8 @@ void Item_Tick_KartPart(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_KartPart_Explode(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_KartPart_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_KartPart_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_KartPart_Explode(self, work);
@@ -434,9 +434,9 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *work) {
     self->ReturnToOwner(&work->groundY, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_KartPart_Whirl(ItemObject *self, ThrownItemWork *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *work) {

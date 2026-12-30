@@ -72,7 +72,7 @@ struct DrawEffectParams_hitBurst {
     float life;     /* 1 down to 0 once the timer ran out; scale = size * life */
     float stretch;  /* x / y scale skew, eases back to 0 */
     float spin;     /* added to rot.z each frame */
-    float homing;   /* rate for ItemObject::AdvanceTrackedHomingState */
+    float whirlRate; /* step for ItemObject::AdvanceWhirl */
 };  /* Effect_HitSplash_Update */
 struct DrawEffectParams_clock {
     float time;  /* counts up in half steps (to 11 or 7); picks the curve stage of the children */

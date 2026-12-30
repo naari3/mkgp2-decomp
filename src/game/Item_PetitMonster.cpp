@@ -36,13 +36,13 @@
 
 /* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a small
  * ghost that blinks (two eye joints, every 30 frames). Held until used, then
- * thrown (speed 5); it spins along for 300 frames at the height it started
- * at over the ground (Item_PetitMonster_HeldThrown). On a kart it rides
- * along it and, when the rebound ends, delivers the hit if it struck
- * directly, then pops up and fades (Item_PetitMonster_HitRebound). Pushed,
- * it circles the pusher; an item, a wall, a fall or its time running out
- * make it drop and fade. */
-static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+ * thrown (speed 5); it spins along for 300 frames at the height it started at
+ * over the ground (Item_PetitMonster_HeldThrown). On a kart it rides along it
+ * and, when the rebound ends, delivers the hit if it struck directly, then pops
+ * up and fades (Item_PetitMonster_HitRebound). Caught by a tornado, it whirls
+ * round it; an item, a wall, a fall or its time running out make it drop and
+ * fade. */
+static void PetitMonster_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *work);
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *work);
@@ -114,8 +114,8 @@ void Item_Tick_PetitMonster(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_TickFallFade(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            PetitMonster_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            PetitMonster_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_TickFallFade(self, work);
@@ -221,7 +221,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->CheckWallCollision(&normal)) {
@@ -288,15 +288,15 @@ static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *work) {
     self->ReturnToOwner(&work->tether, &work->tetherScale, 0.0f, DEG_TO_RAD(20.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void PetitMonster_Whirl(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->BeginOrbitHitterFor(&work->anchor, &work->timers[1], 30);
+        self->BeginWhirlFor(&work->anchor, &work->timers[1], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(5.0f);
-    self->OrbitThenFinish(&work->anchor, work->timers[1], 0.0f, DEG_TO_RAD(20.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[1], 0.0f, DEG_TO_RAD(20.0f));
 }

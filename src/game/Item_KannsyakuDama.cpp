@@ -40,9 +40,8 @@
  * kart's hand joint (KARTJOINT_HAND) with its own bend
  * (g_kannsyakuDamaPieceBends), falling and steering by
  * ItemObject::HomingScanAndSteer. A piece that hits a kart or an item bursts
- * (Effect_Kansyakudama_Update); pushed, it circles the pusher; a fall makes it
- * fall and fade; when its 900 frames are up or the hit registry drops it, it
- * is just gone. */
+ * (Effect_Kansyakudama_Update); caught by a tornado, it whirls round it; a fall
+ * makes it fall and fade; when the hit registry drops it, it is just gone. */
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { DEG_TO_RAD(-7.0f), DEG_TO_RAD(12.0f), 0.0f },
     { DEG_TO_RAD(-8.5f), DEG_TO_RAD(8.0f), 0.0f },
@@ -64,7 +63,7 @@ unsigned char g_kannsyakuDamaModelIndex[] = { /* by variant */
 };
 
 /* Defined below. */
-static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_KannsyakuDama_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *work);
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *work);
@@ -133,8 +132,8 @@ static inline void Vanish(ItemObject *self) {
     self->FreeToPool();
 }
 
-/* One firecracker: flies and homes; a kart or an item makes it pop, a push
- * makes it circle the pusher, a fall makes it fall and fade. */
+/* One firecracker: flies and homes; a kart or an item makes it pop, a tornado
+ * whirls it round, a fall makes it fall and fade. */
 void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     int cb;
@@ -159,8 +158,8 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_KannsyakuDama_Burst(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_KannsyakuDama_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_KannsyakuDama_Whirl(self, work);
             break;
         case ITEM_REACT_FELL:
             Item_KannsyakuDama_Fall(self, work);
@@ -320,7 +319,7 @@ static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *wo
     self->ReturnToOwner(&work->tether, &work->tetherScale, 0.0f, 0.0f);
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, 0.0f, 0.0f);
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_KannsyakuDama_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, 0.0f, 0.0f);
 }

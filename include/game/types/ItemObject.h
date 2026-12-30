@@ -24,8 +24,8 @@ enum ItemHitPriority {
     ITEMPRI_FRAGILE = 1, /* explosions; two of them pass through each other */
     ITEMPRI_LIGHT = 2,
     ITEMPRI_MEDIUM = 3,
-    ITEMPRI_HEAVY = 4,   /* not moved by an ITEMPRI_KART item, which it stops */
-    ITEMPRI_KART = 5     /* the tornado: tested against the others as a kart is */
+    ITEMPRI_HEAVY = 4,   /* not moved by the tornado, which it ends */
+    ITEMPRI_TORNADO = 5  /* the tornado: tested as a cone (CheckTornadoCollision) */
 };
 
 /* ItemObject::hitState. ItemObjectManager's pair test skips an item whose
@@ -41,7 +41,7 @@ enum ItemHitState {
  * item hit. */
 enum ItemHitSource {
     ITEMHIT_SRC_ITEM = 1, /* another item */
-    ITEMHIT_SRC_KART = 2  /* a kart's collision cone (CheckKartCollision) */
+    ITEMHIT_SRC_TORNADO = 2  /* the tornado (CheckTornadoCollision) */
 };
 
 struct KartDriver;
@@ -61,7 +61,7 @@ struct ItemObject {
     /* 0x08E */ char hitSource;  /* ItemHitSource */
     /* 0x08F */ unsigned char pad_08F[0x1];
     /* 0x090 */ Vec hitImpulse;
-    /* 0x09C */ ItemObject *hitBy;
+    /* 0x09C */ ItemObject *hitBy;  /* the tornado that caught the item */
     /* 0x0A0 */ Vec position;
     /* 0x0AC */ Vec rotation;
     /* 0x0B8 */ Vec velocity;
@@ -82,16 +82,12 @@ struct ItemObject {
         ItemWorkCommon common;
         PakkunFlowerWork pakkunFlower;
         struct PakkunFlowerHunt flowerHunt;  /* head of the pakkun flower, ITEM_PAKKUN_FLOWER_HIT */
-        struct {
-            unsigned char pad_00[0x20];
-            float radiusScale;  /* scales both ends of the kart collision cone */
-        } kartCollision;
     };
-    void CheckKartCollision(ItemObject *self);
+    void CheckTornadoCollision(ItemObject *item);
     void CheckPairCollision(ItemObject *b);
     float HomingSteerAngle(const Vec *origin, float currentYaw, int scanEnabled);
     void LogHit(int ownerSlot);
-    float GetGain();
+    float GetTornadoWidth();
     void SetVelocityAlongGround(const Vec *origin, float yaw);
     ItemObject *FindStuckOnTarget(KartDriver *target);
     void FadeIn(float rate);
@@ -103,12 +99,12 @@ struct ItemObject {
     void HomingScanAndSteer(float *yaw, int scanEnabled);
     int AdvanceFallingDrop(float clearance, int *landed, float *outGroundY);
     void AccelClampVelocity(float maxSpeed, float increment);
-    int OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float spinY);
+    int WhirlInTornado(Vec *off, unsigned int keep, float spinX, float spinY);
     void PrepareHitRebound(Vec *offset, Vec *oldVelocity, unsigned int *slideTimer);
     void HoldInHand(Vec offset, Vec rotation, int mode, float baseScale);
     void HoldInHandEuler(Vec offset, Vec euler, int mode, float scale);
     void HoldOnItemSetHand(ItemObject *attachment, int mode, float height, float yaw, float scale);
-    int AdvanceTrackedHomingState(Vec *velocity, float step);
+    int AdvanceWhirl(Vec *offset, float step);
     int AdvanceProjectileGravity(float *height, float targetHeight, float heightStep, float gravity);
     void PropagateHitToAllDrivers(KartDriver *excluded);
     void PropagateHitToDriversInRadius(KartDriver *excluded);
@@ -117,7 +113,7 @@ struct ItemObject {
     void DecrementCategoryBudget();
     int CheckCollision();
     int IsContactActive();
-    void DispatchHit(signed char kind, Vec *pos, KartDriver *kart);
+    void DispatchHit(signed char noEffect, Vec *pos, KartDriver *kart);
     void GetCenter(Vec &itemPos);
     void MoveToKartFront(KartDriver *target, Vec &out);
     KartDriver *GetContactKart();
@@ -206,13 +202,13 @@ struct ItemObject {
     void PlaceTurned(float (*work)[4], float pitch, float yaw);
     /* game/ItemOrbitInline.h */
     void StopNoShadow();
-    void BeginOrbitHitter(Vec *anchor);
-    void BeginOrbitHitterFor(Vec *anchor, unsigned int *timer, unsigned int frames);
+    void BeginWhirl(Vec *anchor);
+    void BeginWhirlFor(Vec *anchor, unsigned int *timer, unsigned int frames);
     void BeginReturnToOwner(float *tether, float *tetherScale);
     /* game/ItemReactInline.h */
-    void OrbitThenFinish(Vec *anchor, unsigned int keep, float spinX, float spinY);
+    void WhirlThenFinish(Vec *anchor, unsigned int keep, float spinX, float spinY);
     void PullBackThenFinish(float *tether, float tetherScale, float spinX, float spinY);
-    void OrbitHitter(Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY);
+    void WhirlReaction(Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY);
     void ReturnToOwner(float *tether, float *tetherScale, float spinX, float spinY);
     void ReturnToOwnerAnim(float *tether, float *tetherScale, int anim, float spinX, float spinY);
     void ReturnToOwnerAnimFirst(float *tether, float *tetherScale, int anim, float spinX, float spinY);
@@ -276,7 +272,7 @@ enum ItemReaction {
     ITEM_REACT_TETHER = 3,   /* ITEMCOLL_HELD, so never: the item would shrink into the kart, which gets it (*_TetherToKart) */
     ITEM_REACT_ITEM_HIT = 4, /* hit by another item (ITEMHIT_SRC_ITEM) */
     ITEM_REACT_TIMEOUT = 5,  /* the item's life timer ran out */
-    ITEM_REACT_PUSHED = 6,   /* pushed by a kart (ITEMHIT_SRC_KART); orbits back (*_OrbitBack) */
+    ITEM_REACT_TORNADO = 6,  /* caught by a tornado (ITEMHIT_SRC_TORNADO); whirls round it (*_Whirl) */
     ITEM_REACT_WALL = 7,     /* hit a wall with no bounces left */
     ITEM_REACT_LANDED = 8,   /* a dropped item came to rest on the ground */
     ITEM_REACT_FELL = 9      /* left the ground (no floor below) */
@@ -342,8 +338,8 @@ enum ItemChaseSubStep {
     ITEM_CHASE_RUN = 2
 };
 
-/* The sub steps of a thrown item that lies where it lands until its hit
- * registry entry (900 frames) runs out. */
+/* The sub steps of a thrown item that lies where it lands until the hit
+ * registry drops it. */
 enum ItemTossSubStep {
     ITEM_TOSS_FLY = 1,
     ITEM_TOSS_LANDED = 2

@@ -182,7 +182,8 @@ static inline void PreloadTextures() {
     PreloadResource(RES_JOU_PEDALS_GLOW);
 }
 
-/* The state before the screen opens; the ura page is first once it is unlocked. */
+/* The state before the screen opens; the ura page is first once it is
+ * unlocked. */
 inline void clFlowCup::ResetState() {
     cursor = 0;
     nextScene = -1;
@@ -225,7 +226,8 @@ inline void clFlowCup::CreateRoundMarks() {
     }
 }
 
-/* The page's title and caption, and the ones that slide in when it is turned. */
+/* The page's title and caption, and the ones that slide in when it is
+ * turned. */
 inline void clFlowCup::CreatePage() {
     switchBack = new Sprite(SPR_TAB_CUPSEL_U_LINE, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     switchTitle = new Sprite(SPR_TAB_CUPSEL_UBG, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -435,7 +437,7 @@ inline void clFlowCup::CheckDecide() {
     }
 }
 
-/* The lever moves the cursor; past either end the page turns. */
+/* The wheel moves the cursor; past either end the page turns. */
 inline void clFlowCup::MoveCursor() {
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
@@ -767,7 +769,8 @@ void clFlowCup::Draw() {
     }
 }
 
-/* -inline deferred emits functions in reverse order of definition: these two come first in .text. */
+/* -inline deferred emits functions in reverse order of definition: these two
+ * come first in .text. */
 
 /* Plain helpers (not inline): each is generated on its own (in reverse source
  * order under -inline deferred), which is what puts their constants in the
@@ -803,7 +806,7 @@ inline void clFlowCup::ShowTile(CupSlot *slot, int index, int anim, float dy) {
 }
 
 /* Sets a cup tile's state (see TILE_*) and starts its animation; the
- * selected and chosen tiles stand 15 higher at full size. Returns 0 when
+ * selected and chosen tiles stand 15 lower at full size. Returns 0 when
  * the tile is in the wrong state for it. */
 int clFlowCup::SetTileState(int index, int state) {
     CupSlot *slot = &slots[index];
@@ -859,7 +862,7 @@ inline void CupSlot::Free() {
 }
 
 /* Steps a cup tile: APPEAR goes on to the idle loop, DISMISS frees it,
- * CHOSEN raises it and then moves it to the middle (320, 260) over 12
+ * CHOSEN stops its animation and then moves it to the middle (320, 260) over 12
  * frames, LEAVE slides it off to the left over 12. */
 unsigned char clFlowCup::TickSlot(int index) {
     CupSlot *slot = &slots[index];

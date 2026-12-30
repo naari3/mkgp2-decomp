@@ -535,16 +535,16 @@ static inline void HitSplash_Setup(DrawEffect *self) {
         Rand_RangeFloat(-5.0f, 5.0f);
         Rand_RangeFloat(-5.0f, 5.0f);
         Rand_RangeFloat(-5.0f, 5.0f);
-        self->work.hitBurst.homing = Rand_RangeFloat(0.5f, 1.5f);
+        self->work.hitBurst.whirlRate = Rand_RangeFloat(0.5f, 1.5f);
     }
     ++self->state;
 }
 
-/* Stays at the item that made the splash. */
+/* Whirls with the tornado that made the splash. */
 static inline void FollowHitItem(DrawEffect *self) {
     if (self->work.item) {
-        if (self->work.item->AdvanceTrackedHomingState(&self->work.offset,
-                                           self->work.hitBurst.homing) == 1) {
+        if (self->work.item->AdvanceWhirl(&self->work.offset,
+                                           self->work.hitBurst.whirlRate) == 1) {
             self->work.timers[0] = 0;
         }
         Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);

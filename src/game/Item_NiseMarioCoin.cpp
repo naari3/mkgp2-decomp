@@ -30,12 +30,12 @@
 void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *work);
 
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *work);
-static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *work);
+static void Item_NiseMarioCoin_Whirl(ItemObject *self, BobItemWork *work);
 void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *work);
 
-/* The fake coin's tick: held, then dropped and bobbing in place; a kart or
- * an item that touches it sets off a bomb explosion there (owned by the
- * dropper); pushed it circles back, at its time-out it fades. */
+/* The fake coin's tick: held, then dropped and bobbing in place; a kart or an
+ * item that touches it sets off a bomb explosion there (owned by the dropper);
+ * caught by a tornado it whirls round it, at its time-out it fades. */
 void Item_Tick_NiseMarioCoin(ItemObject *self) {
     BobItemWork *work = (BobItemWork *)self->work;
 
@@ -64,8 +64,8 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
             self->LeaveItem(ITEM_BOMB_EXPLOSION, *work);
             self->Finish();
             break;
-        case ITEM_REACT_PUSHED:
-            Item_NiseMarioCoin_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_NiseMarioCoin_Whirl(self, work);
             break;
         case ITEM_REACT_TIMEOUT:
             Item_NiseMarioCoin_BobFade(self, work);
@@ -217,9 +217,9 @@ void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *work)
     }
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 0.8f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_NiseMarioCoin_Whirl(ItemObject *self, BobItemWork *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 0.8f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Keeps bobbing and swaying at 0.8 of its size while it fades out. */

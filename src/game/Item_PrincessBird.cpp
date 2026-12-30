@@ -43,15 +43,15 @@ enum BirdAnim {
     BIRDANIM_HELD = 2
 };
 
-/* The princess bird (ITEM_PRINCESS_BIRD, it_m_01_princess_bird.dat).
- * Held until used, then thrown (speed 5); after its take-off animation it
- * flies on for 300 frames at the height it started at over the ground,
- * slower at 50 cc (Item_PrincessBird_HeldThrown). Whatever stops it ends in
- * Item_PrincessBird_HitRebound: with a kart hit it rides along that kart
- * and delivers the hit at the end of the rebound if it struck directly;
- * then it flies up in a burst of feathers and fades. Pushed, it circles the
- * pusher. */
-static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+/* The princess bird (ITEM_PRINCESS_BIRD, it_m_01_princess_bird.dat). Held until
+ * used, then thrown (speed 5); after its take-off animation it flies on for 300
+ * frames at the height it started at over the ground, slower at 50 cc
+ * (Item_PrincessBird_HeldThrown). Whatever stops it ends in
+ * Item_PrincessBird_HitRebound: with a kart hit it rides along that kart and
+ * delivers the hit at the end of the rebound if it struck directly; then it
+ * flies up in a burst of feathers and fades. Caught by a tornado, it whirls
+ * round it. */
+static void Item_PrincessBird_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *work);
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *work);
@@ -68,8 +68,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_PrincessBird_HitRebound(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        Item_PrincessBird_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        Item_PrincessBird_Whirl(self, work);
         break;
     case ITEM_REACT_WALL:
         Item_PrincessBird_HitRebound(self, work);
@@ -83,8 +83,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* The princess bird's tick: held and thrown, then its reaction (circle
- * back when pushed, else the hit rebound); moves and places the sprite. */
+/* The princess bird's tick: held and thrown, then its reaction (whirl round a
+ * tornado, else the hit rebound); moves and places the sprite. */
 void Item_Tick_PrincessBird(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
@@ -200,7 +200,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->CheckWallCollision(&normal)) {
@@ -277,16 +277,16 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *wor
     self->ReturnToOwnerAnimFirst(&work->tether, &work->tetherScale, 1, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_PrincessBird_Whirl(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StartSpriteAnim(BIRDANIM_FLY);
-        self->BeginOrbitHitterFor(&work->anchor, &work->timers[0], 30);
+        self->BeginWhirlFor(&work->anchor, &work->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     self->EaseScale(2.0f);
-    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

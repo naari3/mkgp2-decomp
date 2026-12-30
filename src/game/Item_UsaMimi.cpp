@@ -44,15 +44,15 @@ enum UsaMimiAnim {
     USAMIMIANIM_HOP = 1
 };
 
-/* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears.
- * Held in the hand until used, then thrown (speed 10) and flying for 300
- * frames, steering by ItemObject::HomingScanAndSteer (Item_UsaMimi_Homing).
- * On a kart it rides along it; when the rebound ends it gives the hit and
- * puts the rabbit ears on the driver's head (Item_UsaMimiEars_Update) if it
- * struck directly, puffs smoke at the head and fades
- * (Item_UsaMimi_HitRebound). A blocking kart, an item, a wall or its time
- * running out make it drop and fade; pushed, it circles the pusher. */
-static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+/* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears. Held
+ * in the hand until used, then thrown (speed 10) and flying for 300 frames,
+ * steering by ItemObject::HomingScanAndSteer (Item_UsaMimi_Homing). On a kart
+ * it rides along it; when the rebound ends it gives the hit and puts the rabbit
+ * ears on the driver's head (Item_UsaMimiEars_Update) if it struck directly,
+ * puffs smoke at the head and fades (Item_UsaMimi_HitRebound). A blocking kart,
+ * an item, a wall or its time running out make it drop and fade; caught by a
+ * tornado, it whirls round it. */
+static void Item_UsaMimi_Whirl(ItemObject *self, ItemWorkCommon *work);
 void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *work);
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *work);
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *work);
@@ -83,8 +83,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_UsaMimi_DropAndFade(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        Item_UsaMimi_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        Item_UsaMimi_Whirl(self, work);
         break;
     case ITEM_REACT_WALL:
         Item_UsaMimi_DropAndFade(self, work);
@@ -179,7 +179,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        self->React(ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_TORNADO);
         return;
     }
     if (self->CheckWallCollision(&wallResult) != 0) {
@@ -310,7 +310,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *work) {
     self->EaseScale(2.0f);
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_UsaMimi_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

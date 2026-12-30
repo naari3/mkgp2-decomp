@@ -135,7 +135,7 @@ static inline void TurnWithMotion(ItemObject *self, SealMissileWork *work, const
     Vec3_Copy(&work->motion, &fwd);
 }
 
-static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *work);
+static void Item_SealMissile_Whirl(ItemObject *self, SealMissileWork *work);
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *work);
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work);
 void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work);
@@ -161,8 +161,8 @@ static inline void TickReact(ItemObject *self, SealMissileWork *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_SealMissile_BounceSettle(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        Item_SealMissile_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        Item_SealMissile_Whirl(self, work);
         break;
     case ITEM_REACT_WALL:
         Item_SealMissile_BounceSettle(self, work);
@@ -177,7 +177,7 @@ static inline void TickReact(ItemObject *self, SealMissileWork *work) {
 }
 
 /* The jump seal missile's and the cans' tick: held and launched, then
- * their reaction (clamp on the kart they hit, circle back when pushed, else
+ * their reaction (clamp on the kart they hit, whirl round a tornado, else
  * bounce and settle); moves and places the sprite. */
 void Item_Tick_SealMissile(ItemObject *self) {
     SealMissileWork *work = (SealMissileWork *)self->work;
@@ -310,7 +310,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *work) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->CheckWallCollision(&normal)) {
@@ -700,17 +700,17 @@ static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *wor
     self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *work) {
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_SealMissile_Whirl(ItemObject *self, SealMissileWork *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->StartSpriteAnim(SEALANIM_FLY);
-        self->BeginOrbitHitter(&work->anchor);
+        self->BeginWhirl(&work->anchor);
         work->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
     EaseToFlightScale(self);
-    self->OrbitThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+    self->WhirlThenFinish(&work->anchor, work->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

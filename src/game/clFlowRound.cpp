@@ -135,7 +135,8 @@ struct RoundArrow {
     float rrot;
 };
 
-/* Cup panel resource per cup, by how far the cup is cleared (locked, unlocked, completed). */
+/* Cup panel resource per cup, by how far the cup is cleared (locked, unlocked,
+ * completed). */
 extern const short kCupPanelResIds[8][3] = {
     { RES_ROUND_CHALLENGE_MR_LOCKED, RES_ROUND_CHALLENGE_MR_OPEN, RES_ROUND_CHALLENGE_MR_CLEARED }, /* CUP_MR */
     { RES_ROUND_CHALLENGE_DK_LOCKED, RES_ROUND_CHALLENGE_DK_OPEN, RES_ROUND_CHALLENGE_DK_CLEARED }, /* CUP_DK */
@@ -377,7 +378,7 @@ inline void clFlowRound::UpdateReverseMark() {
     }
 }
 
-/* The lever moves the selection. */
+/* The wheel moves the selection. */
 inline void clFlowRound::MoveSelection() {
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
@@ -680,7 +681,7 @@ int clFlowRound::SetTileState(int index, int state) {
 }
 
 /* (Re)creates tile j's sprite with animation base (+ the tile's variant)
- * and puts the round number and course map in it, dy above its place. */
+ * and puts the round number and course map in it, dy below its place. */
 void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
     RoundSlot *slot = &slots[j];
     RoundPos *pos = &g_roundTilePos[j];
@@ -724,8 +725,8 @@ inline void RoundSlot::Free() {
     spr = 0;
 }
 
-/* Steps a tile: APPEAR slides it in from the right over 12 frames, CHOSEN
- * goes on to the raised loop, DISMISS and LEAVE free it at the end. */
+/* Steps a tile: APPEAR slides it in from the right over 12 frames, CHOSEN goes
+ * on to its loop, DISMISS and LEAVE free it at the end. */
 void clFlowRound::UpdateTile(int j) {
     RoundSlot *slot = &slots[j];
 

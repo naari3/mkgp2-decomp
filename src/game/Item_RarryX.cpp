@@ -137,9 +137,9 @@ static void Item_RarryX_Smoke(ItemObject *self) {
     }
 }
 
-/* ITEM_RARRY_X_HIT (no row tick): the smoke Item_Tick_RarryX drops three
- * times, 30 frames apart, between the kart's mufflers; it stays 900
- * frames as a hit area (compare Effect_RallyXSmoke_Update, the driver's
+/* ITEM_RARRY_X_HIT (no row tick): the smoke Item_Tick_RarryX drops three times,
+ * 30 frames apart, between the kart's mufflers; it stays as a hit area until
+ * the hit registry drops it (compare Effect_RallyXSmoke_Update, the driver's
  * Rally-X smoke). */
 void Item_Tick_RarryXSmoke(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
@@ -208,8 +208,8 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_RarryX_Smoke(self);
             break;
-        case ITEM_REACT_PUSHED:
-            self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, 0.0f, 0.0f);
+        case ITEM_REACT_TORNADO:
+            self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, 0.0f, 0.0f);
             break;
         case ITEM_REACT_TIMEOUT:
             Item_RarryX_Smoke(self);

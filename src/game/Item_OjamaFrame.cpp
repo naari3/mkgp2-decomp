@@ -45,7 +45,7 @@
 
 /* Defined below. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *work);
-static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_OjamaFrame_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_OjamaFrame_SpinDown(ItemObject *self, ItemWorkCommon *work);
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *work);
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *work);
@@ -125,8 +125,8 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
         case ITEM_REACT_ITEM_HIT:
             Item_OjamaFrame_SpinDown(self, work);
             break;
-        case ITEM_REACT_PUSHED:
-            Item_OjamaFrame_OrbitBack(self, work);
+        case ITEM_REACT_TORNADO:
+            Item_OjamaFrame_Whirl(self, work);
             break;
         case ITEM_REACT_WALL:
             Item_OjamaFrame_SpinDown(self, work);
@@ -214,7 +214,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *work) {
             self->React(ITEM_REACT_ITEM_HIT);
             return;
         }
-        self->React(ITEM_REACT_PUSHED);
+        self->React(ITEM_REACT_TORNADO);
         return;
     }
     if (self->CheckWallCollision(&wallResult) != 0) {
@@ -279,7 +279,8 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
     self->EaseScale(2.0f);
 }
 
-/* Blocked, hit by an item or pushed: spins and fades after 10 frames. */
+/* Blocked, hit by an item or caught by a tornado: spins and fades after 10
+ * frames. */
 static void Item_OjamaFrame_SpinDown(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -296,9 +297,9 @@ static void Item_OjamaFrame_SpinDown(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_OjamaFrame_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 2.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
 /* Out of time: settles on the ground and fades. */

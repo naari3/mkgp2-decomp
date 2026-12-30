@@ -46,14 +46,14 @@
 
 /* Held until used, then thrown (speed 5) and flying for 300 frames
  * (Item_BossGaraga_HeldThrown). A kart it hits is captured
- * (Item_BossGaraga_CaptureKart): the boss flies to 25 units above it with
- * its tractor beam (Effect_BossGaraga_Update) and holds it while the kart
- * spins and carries ITEMFX_BOSS_GARAGA, then lets go and fades; an item
- * striking the kart knocks it off. A blocking kart, an item, a wall, a fall
- * or the end of its time make it fade; pushed, it circles the pusher. */
+ * (Item_BossGaraga_CaptureKart): the boss flies to 25 units above it with its
+ * tractor beam (Effect_BossGaraga_Update) and holds it while the kart spins and
+ * carries ITEMFX_BOSS_GARAGA, then lets go and fades; an item striking the kart
+ * knocks it off. A blocking kart, an item, a wall, a fall or the end of its
+ * time make it fade; caught by a tornado, it whirls round it. */
 
 /* Defined below. */
-static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *work);
+static void Item_BossGaraga_Whirl(ItemObject *self, ItemWorkCommon *work);
 static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *work);
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *work);
@@ -74,8 +74,8 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_REACT_ITEM_HIT:
         Item_BossGaraga_StickAndFade(self, work);
         break;
-    case ITEM_REACT_PUSHED:
-        Item_BossGaraga_OrbitBack(self, work);
+    case ITEM_REACT_TORNADO:
+        Item_BossGaraga_Whirl(self, work);
         break;
     case ITEM_REACT_WALL:
         Item_BossGaraga_StickAndFade(self, work);
@@ -197,7 +197,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->CheckWallCollision(&wallNormal)) {
@@ -395,7 +395,7 @@ static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *work)
     self->ReturnToOwner(&work->tether, &work->tetherScale, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
 }
 
-/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
-static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *work) {
-    self->OrbitHitter(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
+/* Caught by a tornado (ITEM_REACT_TORNADO): whirls round it for 30 frames. */
+static void Item_BossGaraga_Whirl(ItemObject *self, ItemWorkCommon *work) {
+    self->WhirlReaction(&work->anchor, &work->timers[0], 3.0f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }

@@ -87,7 +87,7 @@ void Item_Tick_Explosion(ItemObject *self) {
 }
 
 /* The smoke goes on without the item: it blows away, is drawn to the kart
- * that holds it off, or follows the item that pushed it. */
+ * that holds it off, or whirls round the tornado that caught it. */
 static inline void PassOnSmoke(ItemObject *self, ItemWorkCommon *work) {
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:
@@ -104,7 +104,7 @@ static inline void PassOnSmoke(ItemObject *self, ItemWorkCommon *work) {
         work->fx = 0;
         self->sprite.alpha = 0.0f;
         break;
-    case ITEM_REACT_PUSHED:
+    case ITEM_REACT_TORNADO:
         work->fx->work.item = self->hitBy;
         work->fx->finished = ITEMSMOKE_END_WITH_ITEM;
         work->fx = 0;
@@ -206,7 +206,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
                 self->React(ITEM_REACT_ITEM_HIT);
                 return;
             }
-            self->React(ITEM_REACT_PUSHED);
+            self->React(ITEM_REACT_TORNADO);
             return;
         }
         if (self->RemoveHitEntry(work->timers[0])) {
