@@ -230,3 +230,4 @@ distances, so it reads and writes the same neighbours and behaves the same.
 | `g_popupTextEn` | clMnPopupText.cpp | Typing slips in the English texts: "GStart game with out ", "Game start with out"; `g_charNameTextEn` has "DONKY KONG". | asm |
 | `clDNStartDino::clDNStartDino` | clDNStartDino.cpp | The loop over the two fire mouths clears `freePuffs[0]` both times, never `freePuffs[1]`; `Update` fills both before the first use. | asm |
 | `clSound::updateVoices` | clsound/ClSound.cpp | Clamps the voice volume the same way whether the def's mode is 0 or not: both branches of the `mode == 0` test are alike. | asm |
+| `clStream::fade`, `stop`, `setVolume`, `setPan`, `setSpeed`, `isActive` | clstream/ClStream.cpp | Reject an index with `> 5` (`cmplwi 5`, `bgt`), but there are five streams, so index 5 would read and write one past `g_ClStreams`. The callers pass only the indexes the play functions return (0-4, or -1, which as unsigned is rejected). | asm |
