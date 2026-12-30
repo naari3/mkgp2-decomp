@@ -228,6 +228,7 @@ enum SceneSprite {
     RES_CEREMONY_WREATH = 0x8C9,
     RES_CEREMONY_ARROW = 0x8CD,
     RES_RESULT_RANK_0 = 0x96B,           /* the small "1st"; place n is + n */
+    RES_RESULT_TIME_DIGIT_0 = 0x998,     /* + Time_GetClockDigit: 0-9, then ' and " */
     RES_RESULT_TIME = 0x9A4,             /* "TIME" */
     /* Races (tpl2_cp_namCAM*.tpl, tpl2_Nam_target_a.tpl, tpl2_goal.tpl,
      * tpl2_*_itD_pop.tpl) */
