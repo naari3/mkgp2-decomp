@@ -263,23 +263,19 @@ int ItemObject::CheckCollision()
             }
             break;
         case ITEMCOLL_HIT:
-            if (common.active == 0 || common.hitCooldown != 0) {
-                if (common.driver != 0) {
-                    int ownerSlot = common.driver->GetSlot();
-                    if (ownerSlot != kart->slot) {
-                        common.driver->Cheer(kart->raceSlot);
-                    }
-                    common.driver->hitReaction->PlayHitSE(kart, kind);
-                    LogHit(ownerSlot);
+            if ((common.active == 0 || common.hitCooldown != 0) && common.driver != 0) {
+                int ownerSlot = common.driver->GetSlot();
+                if (ownerSlot != kart->slot) {
+                    common.driver->Cheer(kart->raceSlot);
                 }
+                common.driver->hitReaction->PlayHitSE(kart, kind);
+                LogHit(ownerSlot);
             }
             break;
         }
     }
-    if (kart->goalReached != 0) {
-        if (kart->IsRacer()) {
-            return ITEMCOLL_BLOCKED;
-        }
+    if (kart->goalReached != 0 && kart->IsRacer()) {
+        return ITEMCOLL_BLOCKED;
     }
     return result;
 }
@@ -1541,11 +1537,9 @@ int ItemObject::OrbitAnchorKart(Vec *off, unsigned int keep, float spinX, float 
 #endif
     }
     int lost = hitBy->AdvanceTrackedHomingState(off, 1.0f);
-    if (lost || keep == 0) {
-        if (FadeStep(0.05f)) {
-            sprite.alpha = 0.0f;
-            return 1;
-        }
+    if ((lost || keep == 0) && FadeStep(0.05f)) {
+        sprite.alpha = 0.0f;
+        return 1;
     }
     Vec3_Add_DestFirst(&position, &hitBy->position, off);
     Angle_Turn(rotation.x, spinX);
@@ -1686,10 +1680,8 @@ void ItemHitRegistry_PruneStale(void) {
             continue;
         }
         unsigned char stale = 1;
-        if (other->inUse != 0) {
-            if (other->kind == g_itemHitRegistry[i].kind) {
-                stale = 0;
-            }
+        if (other->inUse != 0 && other->kind == g_itemHitRegistry[i].kind) {
+            stale = 0;
         }
         if (g_itemHitTotal > 3 || stale == 1) {
             g_itemHitRegistry[i].flag = 1;

@@ -57,11 +57,9 @@ static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
@@ -251,11 +249,9 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *work) {
         }
         work->anchor.y += -0.1f;
         Vec3_Add_DestFirst(&work->vel, &work->vel, &work->anchor);
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+            self->Finish();
+            return;
         }
         break;
     }

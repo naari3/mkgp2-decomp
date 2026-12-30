@@ -366,11 +366,9 @@ void Item_Pie_FallRecovery(ItemObject *self, ItemWorkCommon *work)
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (!work->target) {
         float height;
@@ -435,11 +433,9 @@ void Item_Pie_SplatOnFace(ItemObject *self, ItemWorkCommon *work)
     float radius[11] = { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f };
     Vec3_Scale((1.0f / Vec3_Magnitude(&work->anchor)) *
         radius[work->target->GetCharaIndex()], &work->anchor, &work->anchor);
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->EaseScale(work->target->GetItemSizeFactor());
     Mtx44_TransformVec3(&self->position, world.m, work->anchor);
@@ -473,11 +469,9 @@ static void PieItem_SpinDown(ItemObject *self, ItemWorkCommon *work)
         break;
     case ITEM_STEP_RUN: break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     work->turnRate *= 0.8f;
     self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, DEG_TO_RAD(90.0f), DEG_TO_RAD(10.0f));

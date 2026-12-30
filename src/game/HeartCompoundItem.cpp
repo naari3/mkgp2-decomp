@@ -220,11 +220,9 @@ void Item_HeartCompound_ReleasePhase(ItemObject *self, ItemWorkCommon *work) {
     }
     work->height += self->velocity.y;
     work->phase += DEG_TO_RAD(40.0f);
-    if (work->timers[1] == 0) {
-        if (self->FadeStep(0.1f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[1] == 0 && self->FadeStep(0.1f)) {
+        self->Finish();
+        return;
     }
     self->EaseScale(0.8f);
     StayAtKart(self, work);

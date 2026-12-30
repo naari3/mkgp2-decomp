@@ -351,10 +351,8 @@ inline void ItemGridState::DrawGrid() {
     int j;
 
     for (int i = 0; i < GRID_GROUPS; i++) {
-        if (groups[i]) {
-            if (groups[i]->sprite->alpha > 0.0f) {
-                groups[i]->sprite->Draw();
-            }
+        if (groups[i] && groups[i]->sprite->alpha > 0.0f) {
+            groups[i]->sprite->Draw();
         }
     }
     TextRenderer *text = TextRenderer::GetInstance();
@@ -962,24 +960,22 @@ void ItemSelectState::Update() {
         SetSpriteAlpha(sprites[SPRITE_DIM], fadeAlpha);
         break;
     case ItemSelectState::PHASE_PICK: {
-        if (input->held == MENUCMD_DECIDE) {
-            if (refill->selected == 0 && refill->done == 1) {
-                i = refill->GetColumn();
-                row = refill->row;
-                slots[slotIndex].col = i;
-                slots[slotIndex].row = row;
-                slots[slotIndex].item = GridItem(g_itemGridIds, i, row);
-                refill->SelectChoice(slotIndex, choiceResources);
-                int item = Item_GetIconSprite(playerData->ResolveUnlockedIdByIndex(slots[slotIndex].item));
-                groups[SELECT_PICK + slotIndex]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
-                Sprite *sprite = groups[SELECT_PICK + slotIndex]->sprite;
-                sprite->SetPos(choiceX[i], choiceY[row]);
-                SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
-                groups[SELECT_PACK]->SetAnimParamCached(NewTile(slotIndex), item);
-                ++slotIndex;
-                if (slotIndex > 2) UiSE_Decide();
-                UiSE_KeyPress();
-            }
+        if (input->held == MENUCMD_DECIDE && refill->selected == 0 && refill->done == 1) {
+            i = refill->GetColumn();
+            row = refill->row;
+            slots[slotIndex].col = i;
+            slots[slotIndex].row = row;
+            slots[slotIndex].item = GridItem(g_itemGridIds, i, row);
+            refill->SelectChoice(slotIndex, choiceResources);
+            int item = Item_GetIconSprite(playerData->ResolveUnlockedIdByIndex(slots[slotIndex].item));
+            groups[SELECT_PICK + slotIndex]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
+            Sprite *sprite = groups[SELECT_PICK + slotIndex]->sprite;
+            sprite->SetPos(choiceX[i], choiceY[row]);
+            SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
+            groups[SELECT_PACK]->SetAnimParamCached(NewTile(slotIndex), item);
+            ++slotIndex;
+            if (slotIndex > 2) UiSE_Decide();
+            UiSE_KeyPress();
         }
         if (slotIndex > 2) {
             phase = ItemSelectState::PHASE_PICKED;

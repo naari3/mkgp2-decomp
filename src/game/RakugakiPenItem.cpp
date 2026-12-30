@@ -291,11 +291,9 @@ void Item_RakugakiPen_FallRecovery(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (work->target == 0) {
         float ground;
@@ -390,11 +388,9 @@ void Item_RakugakiPen_BoundToVictim(ItemObject *self, ItemWorkCommon *work) {
             }
             break;
         case RAKUGAKI_FINISH:
-            if (work->timers[0] == 0) {
-                if (self->FadeStep(0.05f)) {
-                    self->Finish();
-                    return;
-                }
+            if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+                self->Finish();
+                return;
             }
             break;
         }
@@ -479,11 +475,9 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *self, ItemWorkCommon *work)
         break;
     case RAKUGAKI_TIP_OVER:
         work->turnRate -= DEG_TO_RAD(0.15f);
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.1f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.1f)) {
+            self->Finish();
+            return;
         }
         break;
     }

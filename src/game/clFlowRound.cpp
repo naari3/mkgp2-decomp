@@ -407,10 +407,8 @@ int clFlowRound::Update() {
             timerOn = 1;
             nextPhase = 1;
             SetRumbleOutput(0, 1);
-            if (mode == ROUNDS_URA && this->round <= 1) {
-                if (reverseMark != 0) {
-                    reverseMark->FadeIn();
-                }
+            if (mode == ROUNDS_URA && this->round <= 1 && reverseMark != 0) {
+                reverseMark->FadeIn();
             }
         }
         break;

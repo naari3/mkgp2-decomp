@@ -423,11 +423,9 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *work) {
         case ITEM_STEP_RUN:
             break;
         }
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.1f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.1f)) {
+            self->Finish();
+            return;
         }
         break;
     }

@@ -507,13 +507,11 @@ int clCGameYI::Update() {
     scene->GetInterest(&interest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, interest);
-    if (IsRaceStarted() == 1 && g_raceEnded != 1) {
-        if (g_raceTimeRemaining >= 0.0f) {
-            g_raceTimeRemaining -= (1.0f / 60.0f);
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                g_raceEnded = 1;
-            }
+    if (IsRaceStarted() == 1 && g_raceEnded != 1 && g_raceTimeRemaining >= 0.0f) {
+        g_raceTimeRemaining -= (1.0f / 60.0f);
+        if (g_raceTimeRemaining < 0.0f) {
+            g_raceTimeRemaining = 0.0f;
+            g_raceEnded = 1;
         }
     }
     Challenge_UpdateHud(hud, car);

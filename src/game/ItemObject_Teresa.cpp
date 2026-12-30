@@ -271,11 +271,9 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *work) {
         }
         break;
     case TERESA_BOUND_FADE:
-        if (work->timers[1] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[1] == 0 && self->FadeStep(0.05f)) {
+            self->Finish();
+            return;
         }
         break;
     }

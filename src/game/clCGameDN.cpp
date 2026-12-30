@@ -940,11 +940,9 @@ void clCGameDN::UpdateGameplay() {
                 CheckLeap();
             }
         } else {
-            if (pastGoal == 0) {
-                if (HasPassed(lines[0], car->GetDriver()) == 1) {
-                    if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
-                        StartFlight();
-                    }
+            if (pastGoal == 0 && HasPassed(lines[0], car->GetDriver()) == 1) {
+                if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
+                    StartFlight();
                 }
             }
         }
@@ -957,11 +955,9 @@ void clCGameDN::UpdateGameplay() {
             launchTimer = 0.0f;
             state = STATE_DRIVE;
         }
-        if (pastGoal == 0) {
-            if (HasPassed(lines[0], car->GetDriver()) == 1) {
-                if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
-                    StartFlight();
-                }
+        if (pastGoal == 0 && HasPassed(lines[0], car->GetDriver()) == 1) {
+            if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
+                StartFlight();
             }
         }
         break;

@@ -333,11 +333,9 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->FallUnlessTimeout(-0.2f);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {

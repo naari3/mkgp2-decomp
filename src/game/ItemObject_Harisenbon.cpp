@@ -73,11 +73,9 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->EaseScale(1.0f);
     if (self->mode == ITEM_REACT_TIMEOUT) {
@@ -421,13 +419,11 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 return;
             }
         }
-        if (work->phase == HARISENBON_PHASE_PLANTED) {
-            if (self->RemoveHitEntry(work->timers[0])) {
-                self->HitOff();
-                DrawEffect_FinishAndClear(&work->smoke);
-                self->SetState(ITEM_STATE_DONE);
-                self->mode = ITEM_REACT_TIMEOUT;
-            }
+        if (work->phase == HARISENBON_PHASE_PLANTED && self->RemoveHitEntry(work->timers[0])) {
+            self->HitOff();
+            DrawEffect_FinishAndClear(&work->smoke);
+            self->SetState(ITEM_STATE_DONE);
+            self->mode = ITEM_REACT_TIMEOUT;
         }
         break;
     }
@@ -475,11 +471,9 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         case ITEM_STEP_RUN:
             break;
         }
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+            self->Finish();
+            return;
         }
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->offset, &work->offset, &work->vel);

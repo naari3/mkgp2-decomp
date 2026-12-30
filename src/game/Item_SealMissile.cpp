@@ -356,11 +356,9 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *work) {
         break;
     }
 
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (work->target == 0) {
         float groundY;
@@ -504,11 +502,9 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
             self->subStep++;
         case ITEM_STEP_RUN:
             SealMissile_SwingOff(self, work, rootPos);
-            if (work->timers[0] == 0) {
-                if (self->FadeStep(0.05f)) {
-                    self->Finish();
-                    return;
-                }
+            if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+                self->Finish();
+                return;
             }
             break;
         }
@@ -685,11 +681,9 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
             self->subStep++;
         case ITEM_STEP_RUN:
             SealMissile_SwingOff(self, work, rootPos);
-            if (work->timers[0] == 0) {
-                if (self->FadeStep(0.05f)) {
-                    self->Finish();
-                    return;
-                }
+            if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+                self->Finish();
+                return;
             }
             break;
         }

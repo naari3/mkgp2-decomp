@@ -805,11 +805,9 @@ void Effect_PeachFeather_Update(DrawEffect *self) {
         self->work.tumble.fall = Rand_RangeFloat(0.5f, 1.5f);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
-        if (self->work.timers[0] == 0) {
-            if (self->FadeStepToZero(0.05f)) {
-                self->Free();
-                return;
-            }
+        if (self->work.timers[0] == 0 && self->FadeStepToZero(0.05f)) {
+            self->Free();
+            return;
         }
         break;
     }

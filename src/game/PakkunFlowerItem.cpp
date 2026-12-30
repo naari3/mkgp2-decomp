@@ -438,11 +438,9 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->FallUnlessTimeout(-0.1f);
     self->EaseScale(4.5f);

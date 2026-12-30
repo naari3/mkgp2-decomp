@@ -135,11 +135,9 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
     case SUPERSTAR_RISE:
         work->speed += g_superStarRiseAccel;
         work->height += work->speed;
-        if (g_superStarFadeHeight < work->phase) {
-            if (self->FadeStep(0.1f)) {
-                self->Finish();
-                return;
-            }
+        if (g_superStarFadeHeight < work->phase && self->FadeStep(0.1f)) {
+            self->Finish();
+            return;
         }
         break;
     }

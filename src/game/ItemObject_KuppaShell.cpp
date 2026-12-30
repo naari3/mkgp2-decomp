@@ -226,11 +226,9 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     self->velocity.y += -0.2f;
     self->AccelForClass(12.0f, 17.0f);

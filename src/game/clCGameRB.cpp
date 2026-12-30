@@ -909,10 +909,8 @@ void RIRival::Tactics() {
     if (info == 0 || !IsRaceStarted() || holdFrames > 0) {
         return;
     }
-    if (fast) {
-        if (car->ApplyBoost(SPEEDCLASS_ROCKET_START, info->driftBoost)) {
-            fast = 0;
-        }
+    if (fast && car->ApplyBoost(SPEEDCLASS_ROCKET_START, info->driftBoost)) {
+        fast = 0;
     }
     aim = follower->target;
     dir = follower->dir;

@@ -1164,11 +1164,9 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *work) {
         break;
     }
     work->speed -= 0.2f;
-    if (work->speed < 0.0f) {
-        if (self->FadeStep(0.1f)) {
-            self->Finish();
-            return;
-        }
+    if (work->speed < 0.0f && self->FadeStep(0.1f)) {
+        self->Finish();
+        return;
     }
     work->offset.y += work->speed;
     Angle_TurnBy(self->rotation.y, 20.0f);

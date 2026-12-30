@@ -305,13 +305,11 @@ inline void DemoRace::CheckLap() {
 }
 
 inline void DemoRace::CountTimeDown() {
-    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded) {
-        if (g_raceTimeRemaining > 0.0f) {
-            g_raceTimeRemaining -= 1.0f / 60.0f;
-            if (g_raceTimeRemaining < 0.0f) {
-                g_raceTimeRemaining = 0.0f;
-                if (time > 60.0f) time = 60.0f;
-            }
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded && g_raceTimeRemaining > 0.0f) {
+        g_raceTimeRemaining -= 1.0f / 60.0f;
+        if (g_raceTimeRemaining < 0.0f) {
+            g_raceTimeRemaining = 0.0f;
+            if (time > 60.0f) time = 60.0f;
         }
     }
 }

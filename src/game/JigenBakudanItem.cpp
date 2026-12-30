@@ -578,11 +578,9 @@ void Item_JigenBakudan_OnImpact(ItemObject *self, ItemWorkCommon *work)
     default:
         break;
     }
-    if (work->timers[1] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[1] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (!work->target) {
         float groundY;

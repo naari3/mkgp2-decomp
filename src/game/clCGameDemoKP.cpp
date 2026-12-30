@@ -177,12 +177,10 @@ int clCGameDemoKP::Update() {
             JObjTree_TranslateTObjs(effectJoints[2], g_demoKPEffectTexU, g_demoKPEffectTexV);
         }
     }
-    if (effectJoints[3] && effectJoints[4]) {
-        if (time >= 90.0f || time <= 125.0f) {
-            unsigned char level = 255.0f * Saturate<float>((time - 120.0f) / 5.0f, 0.0f, 1.0f);
-            JObjTree_SetAdjustColorAlpha(effectJoints[3], 255 - level);
-            JObjTree_SetAdjustColorAlpha(effectJoints[4], 255 - level);
-        }
+    if (effectJoints[3] && effectJoints[4] && (time >= 90.0f || time <= 125.0f)) {
+        unsigned char level = 255.0f * Saturate<float>((time - 120.0f) / 5.0f, 0.0f, 1.0f);
+        JObjTree_SetAdjustColorAlpha(effectJoints[3], 255 - level);
+        JObjTree_SetAdjustColorAlpha(effectJoints[4], 255 - level);
     }
     JObjTree_TranslateTObjs(sceneJoints[0], 0.0f, 0.002f);
     JObjTree_TranslateTObjs(sceneJoints[1], 0.0f, -0.002f);

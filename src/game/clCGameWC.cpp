@@ -239,10 +239,8 @@ int clCGameWC::Update() {
     scene->GetInterest(&g_reverseChallengeCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
-    if (IsRaceStarted() && finished == 0) {
-        if (0.0f <= g_raceTimeRemaining) {
-            Challenge_CountDown(finished, car);
-        }
+    if (IsRaceStarted() && finished == 0 && 0.0f <= g_raceTimeRemaining) {
+        Challenge_CountDown(finished, car);
     }
     Challenge_UpdateHud(hud, car);
     teSingleton<clScreenEffect>::GetInstance()->Tick();

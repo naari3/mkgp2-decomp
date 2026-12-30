@@ -255,11 +255,9 @@ static void TickExpiry(ItemObject *self, ItemWorkCommon *work, int reactMode) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (DecayLifetime(self, 0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && DecayLifetime(self, 0.05f)) {
+        self->Finish();
+        return;
     }
     self->EaseScale(3.0f);
     if (self->mode == ITEM_REACT_FELL) {

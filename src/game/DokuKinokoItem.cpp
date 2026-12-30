@@ -279,11 +279,9 @@ void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_RUN:
         break;
     }
-    if (work->timers[0] == 0) {
-        if (self->FadeStep(0.05f)) {
-            self->Finish();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+        self->Finish();
+        return;
     }
     if (self->mode != ITEM_REACT_TIMEOUT) {
         DokuKinokoItem_Fall(&self->velocity.y, -0.1f);
@@ -344,11 +342,9 @@ void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *work) {
         }
         DokuKinokoItem_Fall(&work->anchor.y, -0.1f);
         Vec3_Add_DestFirst(&work->vel, &work->vel, &work->anchor);
-        if (work->timers[0] == 0) {
-            if (self->FadeStep(0.05f)) {
-                self->Finish();
-                return;
-            }
+        if (work->timers[0] == 0 && self->FadeStep(0.05f)) {
+            self->Finish();
+            return;
         }
         break;
     }

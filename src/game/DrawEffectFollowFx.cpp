@@ -206,11 +206,9 @@ void Effect_KlaxonWave_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (self->work.timers[0] == 0) {
-        if (self->FadeStep(0.4f)) {
-            self->Free();
-            return;
-        }
+    if (self->work.timers[0] == 0 && self->FadeStep(0.4f)) {
+        self->Free();
+        return;
     }
     Mtx44_TransformVec3(&self->pos, root, self->work.offset);
     if (ItemObject_GetGroundTypeAt(self->pos, &self->pos.y)) {
@@ -684,11 +682,9 @@ void Effect_ShellShard_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (!self->work.timers[0]) {
-        if (self->FadeStep(0.03f)) {
-            self->Free();
-            return;
-        }
+    if (!self->work.timers[0] && self->FadeStep(0.03f)) {
+        self->Free();
+        return;
     }
     Angle_Turn(self->rot.z, self->work.roll.step);
     self->vel.y -= 0.1f;

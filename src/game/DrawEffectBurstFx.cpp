@@ -60,11 +60,9 @@ void Effect_WaterTip_Update(DrawEffect *self) {
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         self->vel.y -= 0.09f;
-        if (self->work.timers[0] == 0) {
-            if (self->FadeStep(0.2f)) {
-                self->Free();
-                return;
-            }
+        if (self->work.timers[0] == 0 && self->FadeStep(0.2f)) {
+            self->Free();
+            return;
         }
         break;
     }
@@ -85,11 +83,9 @@ void Effect_WaterRing_Update(DrawEffect *self) {
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         self->scale += 0.1f;
-        if (self->work.timers[0] == 0) {
-            if (self->FadeStep(0.1f)) {
-                self->Free();
-                return;
-            }
+        if (self->work.timers[0] == 0 && self->FadeStep(0.1f)) {
+            self->Free();
+            return;
         }
         break;
     }
@@ -180,11 +176,9 @@ void Effect_Fog_Update(DrawEffect *self) {
         break;
     case DRAWEFFECT_STATE_OUT:
         self->work.scaled.grow += 0.01f;
-        if (self->work.timers[0] == 0) {
-            if (self->FadeStepToZero(1.0f / 15.0f)) {
-                self->Free();
-                return;
-            }
+        if (self->work.timers[0] == 0 && self->FadeStepToZero(1.0f / 15.0f)) {
+            self->Free();
+            return;
         }
         break;
     }
@@ -240,11 +234,9 @@ void Effect_Feather_Update(DrawEffect *self) {
         self->work.spin.y = Rand_Angle(-10.0f, 10.0f);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
-        if (self->work.timers[0] == 0) {
-            if (self->FadeStepToZero(0.05f)) {
-                self->Free();
-                return;
-            }
+        if (self->work.timers[0] == 0 && self->FadeStepToZero(0.05f)) {
+            self->Free();
+            return;
         }
         break;
     }

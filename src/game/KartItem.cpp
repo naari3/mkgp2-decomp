@@ -1315,10 +1315,8 @@ int KartDriver::Render(int mode, int context) {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
             model->RenderJObjTree(7);
         }
-        if (mode == KART_RENDER_ALL || mode == KART_RENDER_TIRES) {
-            if (tireFX != 0) {
-                tireFX->ApplyAndRender();
-            }
+        if ((mode == KART_RENDER_ALL || mode == KART_RENDER_TIRES) && tireFX != 0) {
+            tireFX->ApplyAndRender();
         }
     }
     RenderDriver(mode);

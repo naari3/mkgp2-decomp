@@ -16203,6 +16203,11 @@ plain resets; look at the others first (`| grep -v ': 0$'`).
 `python3 -I tools/helpers/wrap_long.py [--write] FILE.cpp ...` breaks code lines over
 120 columns and puts the body of a long one-line `if` on its own line.
 
+`python3 -I tools/helpers/merge_ifs.py [--write] FILE.cpp ...` joins an `if` that
+holds only another `if` (`if (a && b)`) where the object stays the same: 82 of
+about 110 in the item, effect, challenge and flow files. Joining `case` labels
+with equal bodies never matched there (44 tried): the source wrote them out.
+
 ## Naming locals (12-30)
 
 `tools/helpers/rename_local.py` reads lines `FILE LINE OLD NEW` and renames a

@@ -1378,11 +1378,9 @@ void Item_BananaTrainScatter_Update(ItemObject *self) {
         break;
     }
 
-    if ((work->timers[0]) == 0) {
-        if (self->FadeStep(0.1f)) {
-            self->FreeToPool();
-            return;
-        }
+    if (work->timers[0] == 0 && self->FadeStep(0.1f)) {
+        self->FreeToPool();
+        return;
     }
     self->rotation.x = Angle_Wrap((DEG_TO_RAD(-10.0f)) + self->rotation.x);
     self->velocity.y += -0.1f;
@@ -1475,7 +1473,7 @@ void Item_CharaPop_Part_Update(ItemObject *self) {
         break;
     }
 
-    if ((work->timers[0]) == 0) {
+    if (work->timers[0] == 0) {
         self->FreeToPool();
         return;
     }

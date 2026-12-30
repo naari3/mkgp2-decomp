@@ -623,11 +623,9 @@ void KartFx_Tubu_Update(DrawEffect *self)
         if (!self->work.grain.towardCamera) {
             self->vel.y -= 0.07f;
         }
-        if (self->work.timers[0] == 0) {
-            if (self->FadeStep(0.1f)) {
-                self->Free();
-                return;
-            }
+        if (self->work.timers[0] == 0 && self->FadeStep(0.1f)) {
+            self->Free();
+            return;
         }
         break;
     }
@@ -934,11 +932,9 @@ void KartFx_WaterTip_Update(DrawEffect *self)
         break;
     }
 
-    if (self->work.timers[0] == 0) {
-        if (self->FadeStep(0.2f)) {
-            self->Free();
-            return;
-        }
+    if (self->work.timers[0] == 0 && self->FadeStep(0.2f)) {
+        self->Free();
+        return;
     }
     self->vel.y -= 0.09f;
     self->MoveOffset();
@@ -2614,10 +2610,8 @@ static inline void SpawnFlame(KartFxState *fx) {
  * item effect bus flags. The flags and latches are independent: callbacks can
  * mutate kart state, so later dispatches deliberately reload their flags. */
 void DrawEffect::DispatchBusFlagFx(KartFxState *fx, ItemEffectBus *bus, int active) {
-    if (active) {
-        if (Math_FAbs(bus->slipYawRate) && !fx->spin) {
-            StartAtKart(fx->spin, KartFx_Spin_Update, fx);
-        }
+    if (active && Math_FAbs(bus->slipYawRate) && !fx->spin) {
+        StartAtKart(fx->spin, KartFx_Spin_Update, fx);
     }
     if (active && (bus->HasFlag(ITEMFX_DENGEKI_STICK) ||
                     bus->HasFlag(ITEMFX_THUNDER_SHOCK)) && !fx->elec) {
@@ -2749,11 +2743,9 @@ void KartFx_Spin_Update(DrawEffect *self) {
         }
         self->work.timers[0] = 10;
     } else {
-        if (self->work.timers[0] == 0) {
-            if (self->FadeStep(0.1f)) {
-                self->slot.alpha = 0.0f;
-                SoundMgr_EndSE(SE_KART_SPIN, self->work.loopSe.channel);
-            }
+        if (self->work.timers[0] == 0 && self->FadeStep(0.1f)) {
+            self->slot.alpha = 0.0f;
+            SoundMgr_EndSE(SE_KART_SPIN, self->work.loopSe.channel);
         }
         Angle_Turn(self->rot.y, self->work.steer.spin);
     }
@@ -2965,11 +2957,9 @@ void KartFx_SmokePiece_Update(DrawEffect *self) {
     }
     case DRAWEFFECT_STATE_RUN: break;
     }
-    if (self->work.timers[0] == 0) {
-        if (self->FadeStepToZero(0.3f / 20.0f)) {
-            self->Free();
-            return;
-        }
+    if (self->work.timers[0] == 0 && self->FadeStepToZero(0.3f / 20.0f)) {
+        self->Free();
+        return;
     }
     self->MoveOffset();
     self->StandByKart(root);
@@ -4071,10 +4061,8 @@ void Effect_SmokePieceSpawner_Update(DrawEffect *self)
  * shields) for the state bits set in the kart's 64-bit flag word. */
 void DrawEffect::DispatchStateBitFx(KartFxState *fx, ItemEffectBus *bus, int active)
 {
-    if (active) {
-        if (bus->HasFlag(ITEMFX_CHANGE_SMOKE_1) || bus->HasFlag(ITEMFX_CHANGE_SMOKE_2)) {
-            SpawnAtKart(Effect_ChangeSmoke_Update, fx);
-        }
+    if (active && (bus->HasFlag(ITEMFX_CHANGE_SMOKE_1) || bus->HasFlag(ITEMFX_CHANGE_SMOKE_2))) {
+        SpawnAtKart(Effect_ChangeSmoke_Update, fx);
     }
     if (active && bus->HasFlag(ITEMFX_INVINCIBLE) && fx->mutekiCooldown == 0) {
         for (int i = 0; i < 2; i++) {

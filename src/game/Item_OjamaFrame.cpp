@@ -254,15 +254,11 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
     default:
         break;
     }
-    if (work->timers[1] == 0) {
-        if (work->target->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
-            work->timers[0] = 0;
-        }
+    if (work->timers[1] == 0 && work->target->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
+        work->timers[0] = 0;
     }
-    if (work->timers[2] == 0) {
-        if (!work->target->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
-            work->timers[0] = 0;
-        }
+    if (work->timers[2] == 0 && !work->target->itemBus->HasFlag(ITEMFX_OJAMA_FRAME)) {
+        work->timers[0] = 0;
     }
     if (work->timers[0] == 0) {
         self->sprite.alpha -= 0.1f;
