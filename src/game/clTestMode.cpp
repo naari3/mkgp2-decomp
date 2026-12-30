@@ -2089,6 +2089,26 @@ int clTestMode::LampTestIndiv_Page(int phase, int startCursor)
     return 1;
 }
 
+/* SERVICE while V or H POSITION is being edited: one step UP/LEFT
+ * (timer 0) or DOWN/RIGHT (timer 1), within -12..12 and -16..16. */
+inline void clTestMode::StepCameraOffset() {
+    if (cursor == CAMERALINE_V_POSITION) {
+        if (timer == 0) {
+            if (--data->panel.namCamOffsetY < -12) {
+                data->panel.namCamOffsetY = -12;
+            }
+        } else if (++data->panel.namCamOffsetY > 12) {
+            data->panel.namCamOffsetY = 12;
+        }
+    } else if (timer == 0) {
+        if (--data->panel.namCamOffsetX < -16) {
+            data->panel.namCamOffsetX = -16;
+        }
+    } else if (++data->panel.namCamOffsetX > 16) {
+        data->panel.namCamOffsetX = 16;
+    }
+}
+
 /* Test mode: the camera picture. Until the cabinet number is on the
  * outputs it shows "CAMERA IP INITIALIZE WAIT"; then it starts a capture
  * and draws each new image, ITEM switches between MIRROR (live) and PHOTO
@@ -2159,21 +2179,7 @@ int clTestMode::CameraTest_Page(int phase, int startCursor)
                 }
             }
             if (pl->IsPressed(INPUT_SERVICE)) {
-                if (cursor == CAMERALINE_V_POSITION) {
-                    if (timer == 0) {
-                        if (--data->panel.namCamOffsetY < -12) {
-                            data->panel.namCamOffsetY = -12;
-                        }
-                    } else if (++data->panel.namCamOffsetY > 12) {
-                        data->panel.namCamOffsetY = 12;
-                    }
-                } else if (timer == 0) {
-                    if (--data->panel.namCamOffsetX < -16) {
-                        data->panel.namCamOffsetX = -16;
-                    }
-                } else if (++data->panel.namCamOffsetX > 16) {
-                    data->panel.namCamOffsetX = 16;
-                }
+                StepCameraOffset();
             }
         }
     }
@@ -2311,6 +2317,15 @@ int clTestMode::MonitorTest_Page(int phase, int startCursor)
     return 1;
 }
 
+/* Sets the volumes and stream buses the page shows, for the test sound. */
+inline void clTestMode::ApplySoundSettings() {
+    clSound::setSystemVolume((data->sound.volume << 7) / 15);
+    clSound::setGameVolume((data->sound.volume << 7) / 15);
+    clSound::setAttractVolume((data->sound.attractVolume << 7) / 15);
+    clStream::setBus0Volume(data->sound.soundMode);
+    clStream::setBus1Volume(data->sound.soundOption);
+}
+
 /* Test mode: the sound page. TEST steps the GAME and ATTRACT volumes
  * (0..15, the defaults 12 and 8 drawn green) and saves on EXIT. REQUEST:
  * SERVICE picks a test sound (0 none, 1 the speaker check, played as
@@ -2365,11 +2380,7 @@ int clTestMode::SpeakerTest_Page(int phase, int startCursor)
             }
             if (pl->IsPressed(INPUT_TEST)) {
                 if (sub != 0) {
-                    clSound::setSystemVolume((data->sound.volume << 7) / 15);
-                    clSound::setGameVolume((data->sound.volume << 7) / 15);
-                    clSound::setAttractVolume((data->sound.attractVolume << 7) / 15);
-                    clStream::setBus0Volume(data->sound.soundMode);
-                    clStream::setBus1Volume(data->sound.soundOption);
+                    ApplySoundSettings();
                     if (sub == 3) {
                         clSound::setAttractMode(1);
                     } else {
@@ -4410,6 +4421,36 @@ int clTestMode::Bookkeeping_CharacterPage(int phase, int startCursor)
     return 1;
 }
 
+/* One line of the initialize page: the line's name, blinking on the
+ * cursor; on the cursor during the question its NO or YES answer blinks
+ * after it, and after a YES it says COMPLETE!. */
+inline void clTestMode::DrawClearLine(int line, int y, const char *name, const char *no, const char *ask,
+                                      const char *yes, const char *done) {
+    if (cursor == line) {
+        if (sub == 0) {
+            if (blink <= BLINK_SHOWN) {
+                DrawText(text, 42, y, 7, 1.0f, name);
+            }
+        } else if (sub == 1) {
+            if (blink <= BLINK_SHOWN) {
+                DrawText(text, 42, y, 7, 1.0f, no);
+            } else {
+                DrawText(text, 42, y, 7, 1.0f, ask);
+            }
+        } else if (sub == 2) {
+            if (blink <= BLINK_SHOWN) {
+                DrawText(text, 42, y, 7, 1.0f, yes);
+            } else {
+                DrawText(text, 42, y, 7, 1.0f, ask);
+            }
+        } else {
+            DrawText(text, 42, y, 7, 1.0f, done);
+        }
+    } else {
+        DrawText(text, 42, y, 7, 1.0f, name);
+    }
+}
+
 /* Test mode: clears the high scores, the bookkeeping or the whole backup
  * after a NO / YES question (sub 1 NO, 2 YES, then COMPLETE! shown for
  * 1.5 seconds), and saves. */
@@ -4468,75 +4509,12 @@ int clTestMode::BackupMemoryInitialize_Page(int phase, int startCursor)
     if (phase == TESTPHASE_DRAW) {
         DrawLines(g_backupInitItems, -1);
         if (text != 0) {
-            if (cursor == CLEARLINE_HI_SCORE) {
-                if (sub == 0) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE");
-                    }
-                } else if (sub == 1) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE?  NO");
-                    } else {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE?");
-                    }
-                } else if (sub == 2) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE?  YES");
-                    } else {
-                        DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE?");
-                    }
-                } else {
-                    DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE   COMPLETE!");
-                }
-            } else {
-                DrawText(text, 42, 72, 7, 1.0f, "HI-SCORE INITIALIZE");
-            }
-            if (cursor == CLEARLINE_BOOKKEEPING) {
-                if (sub == 0) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE");
-                    }
-                } else if (sub == 1) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE?  NO");
-                    } else {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE?");
-                    }
-                } else if (sub == 2) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE?  YES");
-                    } else {
-                        DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE?");
-                    }
-                } else {
-                    DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE   COMPLETE!");
-                }
-            } else {
-                DrawText(text, 42, 120, 7, 1.0f, "BOOKKEEPING INITIALIZE");
-            }
-            if (cursor == CLEARLINE_ALL) {
-                if (sub == 0) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE");
-                    }
-                } else if (sub == 1) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE?  NO");
-                    } else {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE?");
-                    }
-                } else if (sub == 2) {
-                    if (blink <= BLINK_SHOWN) {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE?  YES");
-                    } else {
-                        DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE?");
-                    }
-                } else {
-                    DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE   COMPLETE!");
-                }
-            } else {
-                DrawText(text, 42, 168, 7, 1.0f, "BACKUP MEMORY INITIALIZE");
-            }
+            DrawClearLine(CLEARLINE_HI_SCORE, 72, "HI-SCORE INITIALIZE", "HI-SCORE INITIALIZE?  NO", "HI-SCORE INITIALIZE?",
+                          "HI-SCORE INITIALIZE?  YES", "HI-SCORE INITIALIZE   COMPLETE!");
+            DrawClearLine(CLEARLINE_BOOKKEEPING, 120, "BOOKKEEPING INITIALIZE", "BOOKKEEPING INITIALIZE?  NO", "BOOKKEEPING INITIALIZE?",
+                          "BOOKKEEPING INITIALIZE?  YES", "BOOKKEEPING INITIALIZE   COMPLETE!");
+            DrawClearLine(CLEARLINE_ALL, 168, "BACKUP MEMORY INITIALIZE", "BACKUP MEMORY INITIALIZE?  NO", "BACKUP MEMORY INITIALIZE?",
+                          "BACKUP MEMORY INITIALIZE?  YES", "BACKUP MEMORY INITIALIZE   COMPLETE!");
             if (cursor == CLEARLINE_EXIT) {
                 if (blink <= BLINK_SHOWN) {
                     DrawText(text, 42, 240, 7, 1.0f, "EXIT");
