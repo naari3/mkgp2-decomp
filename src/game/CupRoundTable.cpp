@@ -1,7 +1,7 @@
-/* The cup round table, 0x801F9820..0x801F98E8: its course/variant/reverse
- * getters over CupRoundParamTable, then the singleton release/get pair that
- * ends the unit. It has no state of its own: it lives in a static byte,
- * which the destructor clears. */
+/* The cup round table: its course/variant/reverse getters over
+ * CupRoundParamTable, then the singleton release/get pair that ends the unit.
+ * It has no state of its own: it lives in a static byte, which the destructor
+ * clears. */
 #include "game/CupRoundTable.h"
 #include "game/types/CupRoundParams.h"
 

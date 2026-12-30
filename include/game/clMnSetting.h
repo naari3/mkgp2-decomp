@@ -3,6 +3,7 @@
 #include "game/Debug.h"
 #include "game/CupRoundTable.h"
 #include "game/clYokome.h"
+#include "game/GameIds.h"
 
 class clInputInterface;
 struct clMnSetting;
@@ -61,12 +62,12 @@ struct clMnSetting : clMnCardInfo {
     int pad184;
     int items[3];
     unsigned char standalone;  /* clMnSystem skips the link and runs as role 0 */
-    unsigned char flag195;
-    unsigned char flag196;
+    unsigned char unused195; /* unused195, unused196: cleared by the constructor, never read */
+    unsigned char unused196;
     unsigned char classChosen; /* the GP menu took the class from the card */
     int GetMode() const { return mode; }
     int GetChara() const { return chara; }
-    clMnSetting() : standalone(0), flag195(0), flag196(0), classChosen(0) {
+    clMnSetting() : standalone(0), unused195(0), unused196(0), classChosen(0) {
         DebugPrintf("clMnSetting _ct\n");
         CupRoundTable::GetInstance();
         JobRunner_GetInstance();
@@ -77,12 +78,12 @@ struct clMnSetting : clMnCardInfo {
         longRound = 0;
         reverse = 0;
         variant = 0;
-        items[0] = 0x2B;
-        items[1] = 0x2D;
-        items[2] = 0x32;
+        items[0] = ITEM_TERESA;
+        items[1] = ITEM_HARISENBON;
+        items[2] = ITEM_BANANA;
     }
     virtual ~clMnSetting();
-    void SetCup(int value);  /* defined in UISeHelpers.cpp */
+    void SetCup(int value);
 };
 
 #endif /* GAME_CLMNSETTING_H */
