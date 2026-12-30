@@ -92,8 +92,7 @@ void Item_Tick_Taru(ItemObject *item) {
     }
     item->Move();
     if (state->matrixEnabled) {
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(item->scale, matrix, matrix);
+        Matrix4_FromScale(matrix, item->scale);
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
         Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);

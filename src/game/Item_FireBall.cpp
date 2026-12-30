@@ -231,8 +231,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             case ITEM_LAUNCH_RELEASE:
                 self->LetGo(&w->launch);
                 w->applyTransform = 0;
-                Item_InitLaunchFromKart(10.0f, 0.0f, self, &w->anchor);
-                self->NextStep();
+                self->Launch(10.0f, 0.0f, w->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
                 self->Discard(&w->launch);

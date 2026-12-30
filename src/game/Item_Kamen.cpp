@@ -1,5 +1,6 @@
 /* 0x8011AD98..0x8011BE4C: the mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
 #include "game/DrawEffectCallbacks.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
 #include "game/DegToRad.h"
 #include "game/SoundIds.h"
@@ -97,8 +98,7 @@ void Item_Tick_Kamen(ItemObject *self) {
                 case ITEM_LAUNCH_RELEASE:
                     self->BeginFadeIn();
                     sub->launch = 0;
-                    Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                    self->NextStep();
+                    self->Launch(5.0f, 0.0f, sub->anchor);
                     break;
                 case ITEM_LAUNCH_DISCARD:
                     self->Discard(&sub->launch);

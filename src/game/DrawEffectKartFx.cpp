@@ -957,8 +957,7 @@ void KartFx_WaterRing_Update(DrawEffect *self)
     self->work.swell.grow += self->work.swell.rate;
     self->scale = self->work.swell.base * self->work.swell.grow;
     self->work.driver->GetRootMatrix44(root);
-    Matrix4_Identity(local);
-    Mtx44_Scale_Uniform(self->scale, local, local);
+    Matrix4_FromScale(local, self->scale);
     Matrix4_PreMultiplyTranslation(0.0f, 2.0f, 0.0f, local, local);
     Matrix4_Multiply(root, local, root);
     FollowMatrix(self, root);
@@ -1510,8 +1509,7 @@ void KartFx_WaterRingWake_Update(DrawEffect *self)
         self->work.swell.grow += self->work.swell.rate;
         self->scale = self->work.swell.base * self->work.swell.grow;
         self->MoveOffset();
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_FromScale(m, self->scale);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 5.0f, m, m);
         Matrix4_Multiply(m, m, kart);
         Matrix4_Identity(t);

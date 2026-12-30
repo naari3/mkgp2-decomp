@@ -72,6 +72,12 @@ inline void Vec3_SetLength(Vec *dst, const Vec *src, float length) {
 inline void Vec3_SetLength(Vec *dst, const Vec *src, float length, const float &scale) {
     Vec3_Scale(length * (1.0f / Vec3_Magnitude(src)) * scale, dst, src);
 }
+
+/* The matrix that only scales. */
+inline void Matrix4_FromScale(float (*matrix)[4], const float &scale) {
+    Matrix4_Identity(matrix);
+    Mtx44_Scale_Uniform(scale, matrix, matrix);
+}
 #endif
 
 #ifdef __cplusplus

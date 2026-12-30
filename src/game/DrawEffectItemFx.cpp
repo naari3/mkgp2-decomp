@@ -996,8 +996,7 @@ void Effect_ExplosionRing_Update(DrawEffect *self) {
     }
     self->work.scaled.grow += 0.1f;
     self->scale = 3.0f * (self->work.scaled.base * self->work.scaled.grow);
-    Matrix4_Identity(matrix);
-    Mtx44_Scale_Uniform(self->scale, matrix, matrix);
+    Matrix4_FromScale(matrix, self->scale);
     self->LayOnGround(matrix);
     self->TickTimers();
 }
@@ -1034,8 +1033,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *self) {
         self->rot.z = Item_ProbeLateralGroundPitch(self->pos, 0.0f, 10.0f, 0.0f);
         self->pos.y += 2.0f;
         self->scale = 3.0f * self->scale;
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(self->scale, matrix, matrix);
+        Matrix4_FromScale(matrix, self->scale);
         self->LayOnGround(matrix);
         self->work.ramp.t = 0.0f;
         self->work.jointChain.shown = -1;

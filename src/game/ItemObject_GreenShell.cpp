@@ -181,8 +181,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
                 self->LetGo(&w->launch);
                 Item_FreeAndClear(&w->setEffect);
                 w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
-                self->NextStep();
+                self->Launch(5.0f, 0.0f, w->launchPos);
                 break;
             case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;

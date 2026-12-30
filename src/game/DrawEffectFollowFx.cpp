@@ -436,8 +436,7 @@ void DrawEffect::RefreshStandby_FollowItem(Vec position, float scale, float alph
         slot.visible = 1;
         Angle_TurnBy(work.turn.yaw, 6.0f);
         float yaw = Angle_Wrap(DEG_TO_RAD(-30.0f) + Vec3_HorizontalYawTo(&pos, camera));
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(this->scale, matrix, matrix);
+        Matrix4_FromScale(matrix, this->scale);
         Matrix4_PreMultiplyRotY(work.turn.yaw, matrix, matrix);
         Matrix4_PreMultiplyRotX(DEG_TO_RAD(30.0f), matrix, matrix);
         Matrix4_PreMultiplyRotY(yaw, matrix, matrix);

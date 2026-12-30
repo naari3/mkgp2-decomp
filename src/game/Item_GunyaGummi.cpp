@@ -335,9 +335,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
         self->step++;
     case ITEM_REBOUND_SLIDE:
         if (sub->timers[0] == 0) {
-            if (sub->directHit) {
-                self->DispatchHit(0, &self->position, sub->target);
-            }
+            self->HitIfDirect(sub);
             sub->target->GetRootPosition(&kpos);
             for (int i = 0; i < 3; i++) {
                 DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);

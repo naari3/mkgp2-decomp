@@ -157,6 +157,7 @@ struct ItemObject {
     void HitOrBlockedHere(struct KartDriver *&driver, int hit);
     template <class Work> void HitKart(Work *&work);
     template <class Work> void EndKartHit(Work *&work, int hit);
+    template <class Work> void HitIfDirect(Work *&work);
     template <class Work> void SayBlockedHitOff(Work *&work);
     template <class Work> void TetherToKart(Work *&work);
     template <class Work> void StopRolling(Work *&work, int reaction);
@@ -173,6 +174,7 @@ struct ItemObject {
     void DetachAndLaunch(float distance, float bend, const Vec *origin);
     void LetGo(signed char *launch);
     void Throw(signed char *launch, float distance, float bend, const Vec *origin);
+    void Launch(float distance, float bend, Vec &origin);
     /* game/ItemMotionInline.h */
     void Stop();
     void Move();

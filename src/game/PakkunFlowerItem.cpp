@@ -138,8 +138,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
     }
     self->Move();
     if (w->thrown != 0) {
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_FromScale(m, self->scale);
         Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
         self->sprite.SetMatrix(m);

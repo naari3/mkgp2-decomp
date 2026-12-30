@@ -54,6 +54,15 @@ inline void ItemObject::HitKart(Work *&work)
     HitOffAndReact(ITEM_REACT_HIT_KART);
 }
 
+/* After EndHit: the kart it struck itself takes the hit. */
+template <class Work>
+inline void ItemObject::HitIfDirect(Work *&work)
+{
+    if (work->directHit != 0) {
+        DispatchHit(0, &position, work->target);
+    }
+}
+
 /* The end of a hit on a kart, taken by it or by its shield: the item keeps
  * whom it struck and goes to its reaction. */
 template <class Work>

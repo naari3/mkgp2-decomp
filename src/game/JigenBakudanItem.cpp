@@ -289,8 +289,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 item->LetGo(&context->launch);
                 item->sprite.alpha = 1.0f;
                 if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.gate.on = 0;
-                Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->anchor);
-                item->NextStep();
+                item->Launch(5.0f, 0.0f, context->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
                 context->launch = 0;

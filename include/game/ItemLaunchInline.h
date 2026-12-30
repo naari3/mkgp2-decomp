@@ -35,4 +35,12 @@ inline void ItemObject::Throw(signed char *launch, float distance, float bend, c
     NextStep();
 }
 
+/* Launches the item, which is free of the kart already, and goes on to the
+ * next step. */
+inline void ItemObject::Launch(float distance, float bend, Vec &origin)
+{
+    Item_InitLaunchFromKart(distance, bend, this, &origin);
+    NextStep();
+}
+
 #endif /* GAME_ITEMLAUNCHINLINE_H */

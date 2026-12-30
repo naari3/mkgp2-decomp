@@ -1,6 +1,7 @@
 /* 0x80103144..0x801046C4: the thrown kart parts (ITEM_KAKUKAKU_TIYA,
  * ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE), which break into six pieces. */
 #include "game/DegToRad.h"
+#include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
 #include "game/voice/RaceVoice.h"
@@ -135,8 +136,7 @@ void Item_Tick_KartPart(ItemObject *self) {
     }
     self->Move();
     if (w->applyTransform) {
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_FromScale(m, self->scale);
         Matrix4_RotateZXY(m, self->rotation);
         Mtx44_Translate(m, m, self->position);
         self->sprite.SetMatrix(m);
@@ -224,8 +224,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
-                self->NextStep();
+                self->Launch(5.0f, 0.0f, w->anchor);
                 break;
             case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;

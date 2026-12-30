@@ -1,6 +1,7 @@
 /* 0x8011C008..0x8011CC34: the shrinking medicine (ITEM_TIBIKKO_GUSURI,
  * it_v_05_chibi.dat). */
 #include "game/DegToRad.h"
+#include "game/ItemLaunchInline.h"
 #include "game/SoundIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemMotionInline.h"
@@ -92,8 +93,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                     self->sprite.SetMatrixSourceEnabled(0);
                     self->sprite.alpha = 0.0f;
                     sub->launch = 0;
-                    Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
-                    self->NextStep();
+                    self->Launch(5.0f, 0.0f, sub->anchor);
                     break;
                 case ITEM_LAUNCH_DISCARD:
                     self->Discard(&sub->launch);

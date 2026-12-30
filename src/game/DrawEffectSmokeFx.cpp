@@ -619,8 +619,7 @@ void Effect_OilPool_Update(DrawEffect *self) {
     }
 
     if (dirty) {
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_FromScale(m, self->scale);
         self->LayOnGround(m);
     }
     self->TickTimers();

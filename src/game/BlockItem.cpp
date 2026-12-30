@@ -91,8 +91,7 @@ void Item_Tick_Block(ItemObject *item) {
     }
     item->Move();
     if (context->matrixEnabled != 0) {
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(item->scale, matrix, matrix);
+        Matrix4_FromScale(matrix, item->scale);
         Matrix4_RotateZXY(matrix, item->rotation);
         Mtx44_Translate(matrix, matrix, item->position);
         item->sprite.SetMatrix(matrix);

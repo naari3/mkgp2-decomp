@@ -149,9 +149,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        if (sub->directHit != 0) {
-            self->DispatchHit(0, &self->position, sub->target);
-        }
+        self->HitIfDirect(sub);
         Item_Pooka_Burst(self, sub);
         return;
     }

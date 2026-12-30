@@ -139,8 +139,7 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *sub) {
             case ITEM_LAUNCH_RELEASE:
                 self->LetGo(&sub->launch);
                 Item_FreeAndClear(&sub->child);
-                Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
-                self->NextStep();
+                self->Launch(10.0f, 0.0f, sub->anchor);
                 return;
             case ITEM_LAUNCH_DISCARD:
                 sub->launch = 0;

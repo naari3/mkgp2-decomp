@@ -32,7 +32,7 @@ int clCGameDemo::Update() {}
  * kart on the map's player joint. */
 clCGameDemoWC::clCGameDemoWC() {
     first = 1;
-    frame = 0.0f;
+    time = 0.0f;
     scene = 0;
     lightsOwner = -1;
     normal = 0;
@@ -48,7 +48,7 @@ clCGameDemoWC::clCGameDemoWC() {
     DemoScene_FinishSetup(&scene, &normal, &lightsOwner);
 }
 
-/* One frame: the map, camera and blossoms at frame `frame`, the kart on the
+/* One frame: the map, camera and blossoms at frame `time`, the kart on the
  * joint with the hand pose due at this frame. Returns SCENE_CHALLENGE after
  * 270 frames or when INPUT_CANCEL skips the demo, FLOWJUMP_STAY otherwise. */
 int clCGameDemoWC::Update() {
@@ -56,12 +56,12 @@ int clCGameDemoWC::Update() {
     HSD_JObj *joint;
     if (first) {
         first = 0;
-    } else if (270.0f <= (frame += 1.0f)) {
+    } else if (270.0f <= (time += 1.0f)) {
         return SCENE_CHALLENGE;
     }
-    normal->SetAnimFrame(frame);
+    normal->SetAnimFrame(time);
     normal->Exec();
-    scene->SetFrame(frame);
+    scene->SetFrame(time);
     scene->Tick(-1.0f);
     blossom->Update();
     Mtx_GetTranslation(&previous, matrix);
@@ -72,7 +72,7 @@ int clCGameDemoWC::Update() {
     Mtx_GetTranslation(&current, matrix);
     PSVECSubtract(&current, &previous, &delta);
     float distance = -1.0f * PSVECMag(&delta);
-    if (0.0f <= g_demoWCEventFrames[event] && g_demoWCEventFrames[event] <= frame) {
+    if (0.0f <= g_demoWCEventFrames[event] && g_demoWCEventFrames[event] <= time) {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[event]) {
         case DEMOWC_HANDS_DOWN:
@@ -103,7 +103,7 @@ void clCGameDemoWC::Draw() {
         driver->RenderTimed(KART_RENDER_ALL, 1);
         blossom->Draw();
         Scene_DrawItemsAndFlush();
-        DemoScene_EndDraw(scene, frame, 270.0f);
+        DemoScene_EndDraw(scene, time, 270.0f);
     }
 }
 

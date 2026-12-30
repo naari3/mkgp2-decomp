@@ -35,8 +35,7 @@ void Item_Tick_Magnet(ItemObject *self) {
         cam = &g_drawEffectCamera.eye;
         self->rotation.x = Vec3_PitchTo(cam, &self->position);
         self->rotation.y = Vec3_HorizontalYawTo(cam, &self->position);
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_FromScale(m, self->scale);
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
