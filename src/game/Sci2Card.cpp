@@ -47,6 +47,9 @@ void Sci2Card::ResetRetryCount()
     m_retry = 8;
 }
 
+/* The reply's three status bytes are ASCII digits and letters. The tests
+ * compare them with integer values (written as hex here): with character
+ * literals C++ compares signed (`cmpwi`) where the target has `cmplwi`. */
 /* status 2 '0' (no error) and status 3 neither '2' (no card) nor '5' (card
  * empty) */
 unsigned char Sci2Card::IsReplyOk()
@@ -126,9 +129,6 @@ unsigned char Sci2Card::IsNoCard()
     return m_status[0] == 0x30;
 }
 
-/* The reply's three status bytes are ASCII digits and letters. The tests
- * compare them with integer values (written as hex here): with character
- * literals C++ compares signed (`cmpwi`) where the target has `cmplwi`. */
 /* status 3 '0': the command finished ('3' is busy: Tick asks again) */
 unsigned char Sci2Card::IsCommandDone()
 {
