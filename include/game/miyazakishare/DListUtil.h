@@ -18,7 +18,6 @@ void JObj_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char alpha);
 int MObjDefaultClass_Override(void);
 void MObjDefaultClass_Restore(void);
 void JObjTree_SetMObjBuffers(struct HSD_JObj *jobj, struct HSD_PEDesc *src);
-extern "C" {
 
 struct HSD_JObj;
 struct HSD_MObj;
@@ -95,7 +94,6 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
 
 extern float g_randTable48[];
 extern float g_randTable64[64];
-}
 
 /* To the next place in one of the two tables, back to the start at the end. */
 inline void StepRand64(int &index) {

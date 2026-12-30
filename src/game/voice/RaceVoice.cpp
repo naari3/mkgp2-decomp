@@ -34,6 +34,10 @@
 #include "game/types/BackupData.h"
 #include "game/voice/RaceVoice.h"
 extern "C" {
+#include "MSL_C/cstdint"
+#include <stddef.h>
+#include <stdint.h>
+}
 static short g_charGoalVoices[14] = {
     VOICE_LIVE_S001, VOICE_LIVE_S002, VOICE_LIVE_S005, VOICE_LIVE_S003,
     VOICE_LIVE_S007, VOICE_LIVE_S008, VOICE_LIVE_S006, VOICE_LIVE_S004,
@@ -1133,10 +1137,7 @@ typedef struct Seg {
     float z2;
 } Seg;
 #ifdef __MWERKS__
-#include "MSL_C/cstdint"
 #else
-#include <stddef.h>
-#include <stdint.h>
 #endif
 
 /* RaceEntry::state: what the kart's item last did (Item.cpp's wall test, and
@@ -5483,4 +5484,3 @@ short RaceVoice_SingleItemOf(short item) {
     }
     return item;
 }
-} /* extern "C" */

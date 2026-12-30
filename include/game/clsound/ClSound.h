@@ -7,8 +7,6 @@
  * MusyX voices addressed by sound id, their 3D placement against the
  * camera listener, the BGM stream slots and the volume settings. */
 
-extern "C" {
-
 struct Vec;
 
 void *SoundHeap_Alloc(unsigned long size);
@@ -17,8 +15,6 @@ void SoundHeap_Free(void *ptr);
  * when all 32 voices are busy, else 1 (also when the id is still in its
  * replay delay, and is left playing). */
 unsigned char SoundMgr_Play(unsigned int id);
-
-}
 
 /* The game logs name the class and its members: "clSound::playStream( %d )
  * return false.", "clSound::setSystemVolume( %d )". */

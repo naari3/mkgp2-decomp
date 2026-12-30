@@ -23,8 +23,6 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/DObjNav.h"
 
-extern "C" {
-
 /* This file's own counters and functions, defined below; the clone and
  * free walks call each other and the counters before their definitions. */
 extern int g_shadowJObjCount, g_shadowDObjCount;
@@ -39,7 +37,6 @@ static inline void ShadowSetupMatrix(HSD_JObj *j) {
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
 int g_shadowJObjCount;
 int g_shadowDObjCount;
-}
 
 struct Proxy {
     Proxy *next;

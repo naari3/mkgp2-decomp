@@ -13,8 +13,6 @@
  * did not start.
  */
 
-extern "C" {
-
 struct KartDriver;
 
 /* System lifetime and per-race setup. */
@@ -58,6 +56,5 @@ int RaceVoice_OnItemHitWall(struct KartDriver *kart);
 
 struct PathManager;
 extern struct PathManager *g_raceRankingPathObject;
-}
 
 #endif /* GAME_VOICE_RACEVOICE_H */

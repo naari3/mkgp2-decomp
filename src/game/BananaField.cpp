@@ -15,7 +15,6 @@
 #include "game/Terrain.h"
 #include "game/types/SpawnRow.h"
 #include <dolphin/mtx.h>
-extern "C" {
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
 
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox
@@ -35,7 +34,6 @@ const Vec g_bananaKartHalfExtents[CHARA_COUNT] = {
     { 10.0f, 10.0f, 6.0f }, /* CHARA_WALUIGI */
     { 10.0f, 10.0f, 6.0f } /* CHARA_MAMETCH */
 };
-}
 
 /* Where the bananas lie on the two courses that have them (.data); a row
  * with flags 2 ends a table (SpawnRow::IsEnd). */

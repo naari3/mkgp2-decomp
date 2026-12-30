@@ -10,7 +10,6 @@
 #include "game/SpriteHandle.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/SprMgr.h"
-extern "C" {
 
 /* The resources that SprSlot_Create draws additively. */
 int g_sprSlotSpecialIds[24] = {
@@ -30,10 +29,9 @@ int g_spriteAnimDataRefCount;
 SprMgr g_sprSlotState; /* the sprite being built by the SprSlot_ calls */
 int g_sprSlotHandles[200];
 short g_spritePreloadIds[50];
-}
 
-extern "C" void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);
-extern "C" int SprFile_Relocate(SpriteAnimData *f, short *params);
+void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);
+int SprFile_Relocate(SpriteAnimData *f, short *params);
 
 /* Starts a preload list (g_spriteSystemInited counts its entries, -1 for
  * none), so that the sprites a screen loads keep their resources until

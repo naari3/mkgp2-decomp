@@ -19,11 +19,8 @@ struct clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int valu
 struct clSceneInterface *clEzNamCam2_Create(int player, int mode);
 struct clSceneInterface *clMnCard_Create(void);
 struct clSceneInterface *clRsContinueGP_Create(void);
-extern "C" {
 
 struct clSceneInterface *clCSSceneEnding_Create(int cup);
 struct clSceneInterface *clCSSceneGetTitle_Create(void);
-
-}
 
 #endif /* GAME_CLCSSCENECREATORS_H */

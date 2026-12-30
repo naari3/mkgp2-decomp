@@ -34,13 +34,12 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
 #include <dolphin/gx/GXEnum.h>
-#include "game/Debug.h"
 #include <dolphin/mtx.h>
+}
+#include "game/Debug.h"
 #include "game/types/HSD_PObj.h"
 #include "game/types/Vec3c.h"
-}
 void AdjustColorMObj_InitClass(void);
-extern "C" {
 
 /* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
  * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. */
@@ -669,22 +668,18 @@ float g_randTable48[49] = {
 /* defined at the end of the file; the class record below points at it */
 MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
-}
 /* the material class (baselib/mobj.c), read through this unit's own
  * MObjClassView of its method table rather than baselib's class type */
 extern "C" MObjClassView hsdMObj;
-extern "C" {
 VtxAttrEntry g_dlistVtxAttrs[22];
 unsigned int g_dlistVtxSize;
 void *g_savedMObjDefaultClass;
-}
 typedef struct HSD_TExp HSD_TExp;
 /* this file's own class methods, defined further down */
-extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
-extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
+int AdjustColorMObj_Load(MObjView *mobj, void *desc);
+void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
 #include "game/DObjNav.h"
 void DObjsTranslate(HSD_DObj *dobj, float x, float y);
-extern "C" {
 /* 1 when the vertex layout read by DList_SetupVtxLayout has attribute attr (a
  * GXAttr). */
 static unsigned char HasAttr__DList_Indices(int attr) {
@@ -1571,7 +1566,6 @@ unsigned char DList_SetSequentialIndices(HSD_PObj *pobj, int attr) {
     }
     return 1;
 }
-}
 
 /* Shift the texture matrices of one texture object, of a display-object
  * list, and of a whole joint tree.
@@ -1623,9 +1617,7 @@ void TObjTranslate(HSD_TObj *tobj, float x, float y) {
  * statements: with `if (jobj != 0 && src != 0)` JObjTree_SetMObjBuffers expands
  * itself deeper than the target's three levels. */
 /* baselib/class.h does not declare hsdAllocMemPiece (class.c defines it). */
-extern "C" {
-void *hsdAllocMemPiece(unsigned int size);
-}
+extern "C" void *hsdAllocMemPiece(unsigned int size);
 void MObj_SetBuffer(HSD_MObj *mobj, HSD_PEDesc *src);
 void JObj_SetMObjBuffers(HSD_JObj *jobj, HSD_PEDesc *src);
 static HSD_PEDesc *GetSrc(int mode) {
@@ -1683,11 +1675,9 @@ void MObj_SetBuffer(HSD_MObj *mobj, HSD_PEDesc *src) {
     }
     memcpy(mobj->pe, src, sizeof(HSD_PEDesc));
 }
-extern "C" {
 #pragma pop
 
 /* ---- DebugDrawMObj (0x80181790..0x80182684) ---- */
-}
 
 /* The AdjustColorMObj material class (an HSD_MObj subclass with a constant
  * colour of its own) and the helpers that install it and set its alpha over
@@ -1760,7 +1750,7 @@ void AdjustColorMObj_InitClass(void) {
 }
 
 /* Loads the material as usual and starts its adjust colour black, opaque. */
-extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
+int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
     int r = hsdMObj.load(mobj, desc);
     if (r != 0) {
         return r;
@@ -1774,7 +1764,7 @@ extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc) {
 
 /* Adds a TEV stage after the material's own that mixes its result with the
  * adjust colour and alpha. */
-extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list) {
+void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list) {
     HSD_TExp *t = (HSD_TExp *)hsdMObj.setupTev(mobj, tobjTop, list);
     HSD_TExp *c1 = HSD_TExpCnst(&mobj->ext.color[0], 1, 0, (HSD_TExp **)list);
     HSD_TExp *c2 = HSD_TExpCnst(&mobj->ext.color[3], 6, 0, (HSD_TExp **)list);
