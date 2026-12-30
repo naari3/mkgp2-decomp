@@ -12,7 +12,7 @@ struct RankSlot {
     /* 0x002 */ unsigned short name[7];  /* up to 5 characters, 0-terminated */
     /* 0x010 */ int slot;      /* the player's cabinet slot (0..3), 6 for a CPU kart */
     /* 0x014 */ int character;
-    /* 0x018 */ unsigned char flag18;
+    /* 0x018 */ unsigned char flag18;  /* flag18, flag19, value20, value24: every caller passes 0; nothing reads them */
     /* 0x019 */ unsigned char flag19;
     /* 0x01C */ int icon;  /* the name-camera photo, RES_NAMCAM_PHOTO_0 + icon; -1 for none */
     /* 0x020 */ float value20;
