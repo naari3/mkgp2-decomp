@@ -169,7 +169,7 @@ inline void clRBBubble::UpdateParticles() {
 
 /* Each vent within 1500 units of the camera releases a bubble of a random
  * size every 10 frames, then rests 60 frames after 15. Its speed, scale
- * and sway vary by up to 10 percent from the size's. Sound 0x38 plays
+ * and sway vary by up to 10 percent from the size's. SE_RB_BUBBLE plays
  * from the vent nearest the camera. */
 void clRBBubble::Update() {
     Vec eye, pos, delta;
