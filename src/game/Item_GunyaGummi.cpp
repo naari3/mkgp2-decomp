@@ -43,6 +43,12 @@
 #include "game/ItemHitVoice.h"
 #include "game/AngleTurnInline.h"
 
+/* The animations of the gummi's model that the item uses. */
+enum GummiAnim {
+    GUMMIANIM_HELD = 0,
+    GUMMIANIM_BOUNCE = 1
+};
+
 /* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
  * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
  * homing for 300 frames (Item_GunyaGummi_Thrown); off a wall it bounces on
@@ -157,7 +163,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnim(0);
+        self->sprite.SetAnim(GUMMIANIM_HELD);
         self->sprite.SetMatrixSourceEnabled(1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
         w->anim->SetSpeed(1.5f);
@@ -270,7 +276,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnim(1);
+        self->sprite.SetAnim(GUMMIANIM_BOUNCE);
         self->BeginTracking();
         self->sprite.castShadow = 1;
         w->timers[1] = 0;
