@@ -695,7 +695,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
             effect->sprite.SetAnim(0);
         }
         effect->sprite.SetSpeed(78.0f * (1.0f / 60.0f));
-        effect->sprite.animated = 0;
+        effect->sprite.shown = 0;
         effect->common.frame = 0.0f;
         effect->state = ITEM_STATE_ACTIVE;
     }
@@ -781,9 +781,9 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *self, KartDr
         }
         self->common.frame = frame;
     }
-    self->sprite.animated = 1;
+    self->sprite.shown = 1;
     self->sprite.TickAnim();
-    self->sprite.animated = 0;
+    self->sprite.shown = 0;
     JointByName_GetMatrix4x4Transposed(dst, &self->sprite, "gabyou_motion_EX_center_joint");
 }
 

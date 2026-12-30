@@ -93,7 +93,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
     if (work->fx) {
         Vec pos;
         Vec3_Add_DestFirst(&pos, &self->position, &offsets->spark);
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->fx->SparkSpray_PlaceChildren(pos, self->scale * g_superStarSparkScale,
                                             self->sprite.alpha);
         } else {

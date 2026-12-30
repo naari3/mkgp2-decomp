@@ -497,7 +497,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
     case SEALMISSILE_DROP:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             LetGo(self, work, rootPos, "item_kase_joint");
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -680,7 +680,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
     case SEALMISSILE_DROP:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.flags = 0;
             LetGo(self, work, rootPos, "item_null2_joint");

@@ -157,7 +157,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
         JointByName_GetWorldPosition(&work->head->position, &self->sprite, "item_top_joint");
         work->head->scale = self->scale * work->headScale;
         work->head->sprite.alpha = self->sprite.alpha;
-        work->head->sprite.animated = self->sprite.animated;
+        work->head->sprite.shown = self->sprite.shown;
         work->head->sprite.SetTransform(work->head->position, work->head->rotation, work->head->scale);
     }
     Timers_Tick(work->timers);
@@ -230,7 +230,7 @@ static inline void TickHeld(ItemObject *self, PakkunFlowerWork *work) {
         self->HideInFirstPerson(work->driver);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             work->thrown = 1;
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);

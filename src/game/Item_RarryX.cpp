@@ -49,7 +49,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_S_03_RARRY_X);
         self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 0.0f;
         self->SetState(ITEM_STATE_ACTIVE);
@@ -63,9 +63,9 @@ void Item_Tick_RarryX(ItemObject *self) {
             self->HideInFirstPerson(work->driver);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
+                self->sprite.shown = 1;
                 work->launch = 0;
-                self->sprite.animated = 0;
+                self->sprite.shown = 0;
                 self->SetStep(ITEM_STEP_RUN);
                 break;
             case ITEM_LAUNCH_DISCARD:

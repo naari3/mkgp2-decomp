@@ -290,7 +290,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *work) {
         if (work->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
+                self->sprite.shown = 0;
                 self->state = ITEM_STATE_DONE;
                 self->step = ITEM_STEP_SETUP;
                 return;
@@ -301,7 +301,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *work) {
         self->velocity.y += -0.1f;
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->state = ITEM_STATE_DONE;
             self->step = ITEM_STEP_SETUP;
             return;

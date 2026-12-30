@@ -186,7 +186,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         Vec3_Copy(&work->fx->pos, &self->position);
         work->fx->scale = self->scale;
         work->fx->slot.alpha = self->sprite.alpha;
-        work->fx->slot.SetVisible(self->sprite.animated);
+        work->fx->slot.SetVisible(self->sprite.shown);
         work->fx->work.param[1] = self->sprite.frame / 15.0f;
     }
     Timers_Tick(work->timers);

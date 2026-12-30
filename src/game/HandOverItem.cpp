@@ -191,7 +191,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *work) {
         GetPlaceAboveHand(work->driver, pb);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->blend = 0.0f;
             self->NextSubStep();
         case HANDOVER_REACH:

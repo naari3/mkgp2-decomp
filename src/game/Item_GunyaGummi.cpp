@@ -189,7 +189,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *work) {
         self->HideInFirstPerson(work->driver);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             FreeAnim(work);
             self->DetachAndLaunch(5.0f, 0.0f, &work->anchor);

@@ -50,7 +50,7 @@ struct ItemObject {
     /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ void (*tick)(ItemObject *self);
     /* 0x008 */ int kind;  /* ItemId */
-    /* 0x00C */ int released;
+    /* 0x00C */ int released;  /* name is a guess: only ever set to 0 (on creation and by the high beam), and the tests for 0 always pass */
     /* 0x010 */ int variant;  /* which look or which of a set (each item's own enum), or ItemOrigin */
     /* 0x014 */ SpriteSlot sprite;
     /* 0x078 */ void (*draw)(void *arg);  /* replaces SpriteSlot::RegisterDraw */
@@ -242,7 +242,7 @@ struct ItemObject {
 /* ItemObject::state, as every item's tick dispatches it: 0 binds the sprite
  * and moves to 1; 1 runs the item's own behaviour (held, thrown, placed);
  * 2 runs the reaction that `mode` selects, set by the hit handlers; 3 is
- * set with sprite.animated = 0 when the item is finished, and is not ticked. */
+ * set with sprite.shown = 0 when the item is finished, and is not ticked. */
 enum ItemState {
     ITEM_STATE_SPAWN = 0,
     ITEM_STATE_ACTIVE = 1,

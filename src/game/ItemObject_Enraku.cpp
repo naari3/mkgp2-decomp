@@ -99,7 +99,7 @@ void Item_Tick_Enraku(ItemObject *self) {
         JointByName_GetWorldPosition(&jointPos, &self->sprite, "enmaku_effect_joint");
         Vec3_Subtract_DestFirst(&drift, &jointPos, &self->position);
         Vec3_Scale(1.0f / Vec3_Magnitude(&drift), &drift, &drift);
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->eff->SmokeCloud_DriveSubslots(jointPos, drift, self->sprite.alpha);
         } else {
             work->eff->SmokeCloud_DriveSubslots(jointPos, drift, 0.0f);
@@ -141,7 +141,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *work) {
                 break;
             case ITEM_LAUNCH_DISCARD:
                 work->launch = 0;
-                self->sprite.animated = 0;
+                self->sprite.shown = 0;
                 work->KillSmoke();
                 self->SetState(ITEM_STATE_DONE);
                 break;

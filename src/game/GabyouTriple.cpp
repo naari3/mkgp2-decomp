@@ -93,7 +93,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
         self->HideInFirstPerson(sub->driver);
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
-                sub->items[i]->sprite.animated = self->sprite.animated;
+                sub->items[i]->sprite.shown = self->sprite.shown;
                 sub->items[i]->sprite.alpha = self->sprite.alpha;
                 Mtx_Copy(sub->items[i]->sprite.matrix, self->sprite.matrix);
                 Vec3_Copy(&sub->items[i]->position, &self->position);
@@ -237,7 +237,7 @@ void Item_GabyouTripleChild_Active(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         self->sprite.alpha = 1.0f;
         self->NextStep();
         /* fall through */

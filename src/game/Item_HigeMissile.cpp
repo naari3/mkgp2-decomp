@@ -162,7 +162,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *work) {
     self->HideInFirstPerson(work->driver);
     switch (work->launch) {
     case ITEM_LAUNCH_RELEASE:
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         work->launch = 0;
         Item_FreeAndClear(&work->child);
         for (int i = 0; i < 6; i++) {

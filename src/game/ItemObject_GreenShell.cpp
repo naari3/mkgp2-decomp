@@ -126,10 +126,10 @@ void Item_Tick_Shell(ItemObject *self) {
         Vec3_Copy(&work->trail->pos, &self->position);
         work->trail->scale = 0.7f * self->scale;
         work->trail->slot.alpha = self->sprite.alpha;
-        work->trail->slot.SetVisible(self->sprite.animated);
+        work->trail->slot.SetVisible(self->sprite.shown);
     }
     if (work->spark != 0) {
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, self->sprite.alpha);
         } else {
             work->spark->SparkSpray_PlaceChildren(self->position, 3.0f * self->scale, 0.0f);
@@ -225,7 +225,7 @@ void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work) {
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->SetStep(ITEM_STEP_THROWN);
             break;
         }

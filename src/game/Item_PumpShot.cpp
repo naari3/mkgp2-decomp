@@ -198,9 +198,9 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *work) {
         break;
     }
     if (work->driver->IsFirstPersonViewer()) {
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
     } else {
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
     }
     Matrix4_Identity(rotMtx);
     Matrix4_PreMultiplyRotY(DEG_TO_RAD(90.0f), rotMtx, rotMtx);
@@ -212,7 +212,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *work) {
         Mtx_Copy(work->child->sprite.matrix, self->sprite.matrix);
         ItemObject *shot = work->child;
         shot->PositionFromMatrix();
-        work->child->sprite.animated = self->sprite.animated;
+        work->child->sprite.shown = self->sprite.shown;
         work->child->sprite.alpha = self->sprite.alpha;
     }
 }
@@ -376,7 +376,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work) {
     if (work->child != 0) {
         work->child->sprite.SetMatrix(m);
         work->child->PositionFromMatrix();
-        work->child->sprite.animated = self->sprite.animated;
+        work->child->sprite.shown = self->sprite.shown;
         work->child->sprite.alpha = self->sprite.alpha;
     }
 
@@ -401,14 +401,14 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work) {
         ScaleJointsByAnim(self, a, b);
     }
 
-    int visible = self->sprite.animated;
-    self->sprite.animated = 1;
+    int visible = self->sprite.shown;
+    self->sprite.shown = 1;
     self->sprite.TickAnim();
-    self->sprite.animated = visible;
+    self->sprite.shown = visible;
 
     if (work->fire) {
         FireShot(self, work);
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             SplashAtNozzle(self, work);
         }
         SoundMgr_PlaySE_Positional(SE_PUMP_FIRE, self->position);
@@ -535,7 +535,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *work) {
     }
     if (Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &work->groundY) == 0) {
         self->HitOff();
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         self->state = ITEM_STATE_DONE;
         return;
     }
@@ -557,7 +557,7 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *work) {
             splat->work.driver = work->target;
         }
     }
-    self->sprite.animated = 0;
+    self->sprite.shown = 0;
     self->state = ITEM_STATE_DONE;
 }
 
@@ -604,7 +604,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *work) {
         Vec3_Copy(&splat->pos, &self->position);
         Vec3_Set(&splat->rot, 0.0f, DEG_TO_RAD(180.0f) + self->rotation.y, 0.0f);
     }
-    self->sprite.animated = 0;
+    self->sprite.shown = 0;
     self->state = ITEM_STATE_DONE;
 }
 

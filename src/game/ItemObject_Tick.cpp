@@ -355,7 +355,7 @@ void Item_Tick_Hammer(ItemObject *self) {
     }
     KeepAtMost(work->swing, 1.0f);
     if (work->swing < 1.0f) {
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
     } else self->HideInFirstPerson(work->driver);
     self->scale =
         g_hammerPoses[self->variant][0].scale * work->driver->GetItemSizeFactor() * work->driver->GetHeldItemScale();
@@ -377,7 +377,7 @@ void Item_Tick_Hammer(ItemObject *self) {
         self->sprite.SetSpeed(0.0f);
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->trail->DengekiStickGlow_FollowItem(self->sprite.matrix, self->sprite.alpha);
         } else {
             work->trail->DengekiStickGlow_FollowItem(self->sprite.matrix, 0.0f);
@@ -545,7 +545,7 @@ void Item_Tick_Food(ItemObject *self) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->fx->MutekiRings_FollowItem(v, size, self->sprite.alpha);
         } else {
             work->fx->MutekiRings_FollowItem(v, size, 0.0f);
@@ -557,7 +557,7 @@ void Item_Tick_Food(ItemObject *self) {
     case ITEM_MELON:
     case ITEM_OISII_BANANA:
     case ITEM_NIKU:
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->fx->RefreshStandby_FollowItem(v, size, self->sprite.alpha);
         } else {
             work->fx->RefreshStandby_FollowItem(v, size, 0.0f);
@@ -703,7 +703,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
     case ITEM_MIRACLE_KINOKO:
         if (work->fx != 0) {
             JointByName_GetWorldPosition(&v, &self->sprite, "it_q_00_center_joint");
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, self->sprite.alpha);
             } else {
                 work->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, 0.0f);
@@ -713,7 +713,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
     case ITEM_GENKI_KINOKO:
         if (work->fx != 0) {
             JointByName_GetWorldPosition(&itemCenter, &self->sprite, "item_center_joint");
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->RefreshStandby_FollowItem(itemCenter, 2.5f * self->scale, self->sprite.alpha);
             } else {
                 work->fx->RefreshStandby_FollowItem(itemCenter, 2.5f * self->scale, 0.0f);
@@ -723,7 +723,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
     case ITEM_KYUUSYUU_KINOKO:
         if (work->fx != 0) {
             JointByName_GetWorldPosition(&f01Center, &self->sprite, "it_f_01_center_joint");
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->Kyuusyuu_FollowItem(f01Center, 0.7f * self->scale, self->sprite.alpha);
             } else {
                 work->fx->Kyuusyuu_FollowItem(f01Center, 0.7f * self->scale, 0.0f);
@@ -736,7 +736,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
             Vec3_Copy(&work->child->position, &self->position);
             Vec3_Copy(&work->child->rotation, &self->rotation);
             work->child->scale = self->scale;
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->child->sprite.alpha = self->sprite.alpha;
             } else {
                 work->child->sprite.alpha = 0.0f;
@@ -858,14 +858,14 @@ void Item_Tick_KartGear(ItemObject *self) {
         case ITEM_WARIO_CAR:
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, self->sprite.alpha);
             } else {
                 work->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, 0.0f);
             }
             break;
         case ITEM_SHELL_BODY:
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->MutekiRings_FollowItem(self->position, 2.6f * self->scale,
                                                      self->sprite.alpha);
             } else {
@@ -875,7 +875,7 @@ void Item_Tick_KartGear(ItemObject *self) {
         case ITEM_TAMAGO_BODY:
             Vec3_Set(&v, 0.0f, 4.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->MutekiRings_FollowItem(v, 1.1f * (4.0f * self->scale),
                                                      self->sprite.alpha);
             } else {
@@ -884,7 +884,7 @@ void Item_Tick_KartGear(ItemObject *self) {
             break;
         case ITEM_SHIELD:
         case ITEM_HANSYA_SHIELD:
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->ShieldSphere_FollowItem(self->position, 1.3 * self->scale, self->sprite.alpha);
             } else {
                 work->fx->ShieldSphere_FollowItem(self->position, 1.3 * self->scale, 0.0f);
@@ -1057,7 +1057,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         case ITEM_STAR:
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, self->sprite.alpha);
             } else {
                 work->fx->MutekiRings_FollowItem(v, 2.0f * self->scale, 0.0f);
@@ -1067,7 +1067,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         case ITEM_SPECIAL_COIN_M:
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->RefreshStandby_FollowItem(v, 2.5f * self->scale, self->sprite.alpha);
             } else {
                 work->fx->RefreshStandby_FollowItem(v, 2.5f * self->scale, 0.0f);
@@ -1076,7 +1076,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         case ITEM_FAIRY:
             Vec3_Set(&v, 0.0f, 1.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->RefreshStandby_FollowItem(v, 1.3f * self->scale, self->sprite.alpha);
             } else {
                 work->fx->RefreshStandby_FollowItem(v, 1.3f * self->scale, 0.0f);
@@ -1085,7 +1085,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         case ITEM_MONSTER_SHIELD:
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->MutekiRings_FollowItem(v, self->scale, self->sprite.alpha);
             } else {
                 work->fx->MutekiRings_FollowItem(v, self->scale, 0.0f);
@@ -1093,7 +1093,7 @@ void Item_Tick_Powerup(ItemObject *self) {
             break;
         case ITEM_USO_ALARM:
             JointByName_GetMatrix4x4Transposed(joint, &self->sprite, "item_light_joint");
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->UsoAlarmLights_FollowItem(joint, self->sprite.alpha);
             } else {
                 work->fx->UsoAlarmLights_FollowItem(joint, 0.0f);
@@ -1122,7 +1122,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     if (work->timers[0] == 0) {
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->SetState(ITEM_STATE_DONE);
             return;
         }
@@ -1142,9 +1142,9 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     }
 
     if (work->driver->IsFirstPersonViewer()) {
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
     } else {
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
     }
 
     if (work->timers[1] == 0) {
@@ -1302,7 +1302,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *work) {
     Vec2_RotateY(&work->offset, &work->offset, DEG_TO_RAD(12.0f));
     work->angle -= DEG_TO_RAD(12.0f);
     if (work->angle < 0.0f) {
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         self->SetState(ITEM_STATE_DONE);
         return;
     }
@@ -1389,7 +1389,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         if (work->timers[0] != 0) {
             self->FadeIn(0.1f);
         } else if (self->FadeStep(0.1f)) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->FreeToPool();
             return;
         }
@@ -1450,7 +1450,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *work) {
     case USOALARM_FADE_OUT:
         if (self->FadeStep(0.1f)) {
             DrawEffect_FinishAndClear(&work->fx);
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->SetState(ITEM_STATE_DONE);
             return;
         }
@@ -1501,7 +1501,7 @@ static inline void StopCongaLoop(HornWork *work) {
 /* Ends the conga item. */
 static inline void EndConga(ItemObject *self, HornWork *work) {
     StopCongaLoop(work);
-    self->sprite.animated = 0;
+    self->sprite.shown = 0;
     self->Dispose();
 }
 
@@ -1592,7 +1592,7 @@ void Item_Tick_Conga(ItemObject *self) {
                 if (self->FadeStep(0.1f)) {
                     StopCongaLoop(work);
                     self->sprite.alpha = 0.0f;
-                    self->sprite.animated = 0;
+                    self->sprite.shown = 0;
                     self->Dispose();
                     return;
                 }

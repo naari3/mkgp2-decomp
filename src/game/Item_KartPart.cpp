@@ -201,7 +201,7 @@ void Item_Tick_KartPart(ItemObject *self) {
                 work->fx->work.ramp.t -= 1.0f;
             }
         }
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->fx->Kakukaku_FollowItem(jointPos, self->scale, self->sprite.alpha);
         } else {
             work->fx->Kakukaku_FollowItem(jointPos, self->scale, 0.0f);
@@ -228,7 +228,7 @@ static inline void TickHeld(ItemObject *self, ThrownItemWork *work) {
         self->HideInFirstPerson(work->driver);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             work->applyTransform = 1;
             self->Launch(5.0f, 0.0f, work->anchor);
@@ -391,7 +391,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
 }
 
 static void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *work) {
-    self->sprite.animated = 0;
+    self->sprite.shown = 0;
     Item_KartPart_SpawnPieces(self, work);
 }
 

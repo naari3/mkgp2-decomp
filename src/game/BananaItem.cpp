@@ -169,7 +169,7 @@ void Item_Tick_Banana(ItemObject *item) {
     if (item->kind == ITEM_GOLD_BANANA) {
         Vec position;
         JointByName_GetWorldPosition(&position, &item->sprite, "it_a_01_banana_banana_atari_joint");
-        if (item->sprite.animated) {
+        if (item->sprite.shown) {
             state->chained->SparkSpray_PlaceChildren(position, 1.5f * item->scale, item->sprite.alpha);
         } else {
             state->chained->SparkSpray_PlaceChildren(position, 1.5f * item->scale, 0.0f);
@@ -215,7 +215,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             }
             self->scale = 2.5f;
             self->sprite.alpha = 1.0f;
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->SetStep(ITEM_STEP_THROWN);
             break;
         }
@@ -248,7 +248,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
             self->HideInFirstPerson(w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
+                self->sprite.shown = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
@@ -264,7 +264,7 @@ void Item_Banana_HeldThrown(ItemObject *self, BananaWork *w) {
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->HitOnWithShadow();
             self->sprite.SetJointVisibilityByName(g_bananaJointNames[w->variant][0], JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName(g_bananaJointNames[w->variant][1], JOBJ_HIDDEN, 1);

@@ -195,7 +195,7 @@ void ItemObjectManager::RenderImpl() {
                 slot->sprite.RegisterDraw();
             }
         }
-        if (shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
+        if (shadowObj != 0 && slot->visible && slot->sprite.shown && slot->sprite.castShadow) {
             float y = slot->center.y;
             if (ItemGround_RenderType(slot->center, &slot->center.y)) {
                 scale = 0.5f * slot->radius * ((200.0f - (y - slot->center.y)) / 200.0f);

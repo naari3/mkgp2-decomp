@@ -131,7 +131,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *work) {
         self->HideInFirstPerson(work->driver);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             self->sprite.SetMatrixSourceEnabled(0);
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);

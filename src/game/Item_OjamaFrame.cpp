@@ -81,7 +81,7 @@ static inline void PlaceBoard(ItemObject *self, ItemWorkCommon *work) {
     if (work->fx != 0) {
         Vec3_Copy(&work->fx->pos, &self->position);
         Mtx_Copy(work->fx->slot.mtx, self->sprite.matrix);
-        if (self->sprite.animated != 0) {
+        if (self->sprite.shown != 0) {
             work->fx->slot.alpha = self->sprite.alpha;
         } else {
             work->fx->slot.alpha = 0.0f;
@@ -266,7 +266,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
     if (work->timers[0] == 0) {
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->state = ITEM_STATE_DONE;
             self->step = ITEM_STEP_SETUP;
             return;

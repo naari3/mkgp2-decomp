@@ -744,7 +744,7 @@ void clGameTimeAttack::Draw()
                     /* the ghost's held item stays hidden until the start */
                     ItemObject *item = g_taGhostCar->GetDriver()->GetCurrentISESlot()->item;
                     if (item != 0) {
-                        item->sprite.animated = 0;
+                        item->sprite.shown = 0;
                     }
                 }
                 g_taGhostCar->Render(0);

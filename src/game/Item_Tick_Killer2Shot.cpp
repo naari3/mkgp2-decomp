@@ -131,7 +131,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *work) {
         speed = (g_ccClass == CCCLASS_50) ? 30.0f : 40.0f;
         mag = 1.0f / Vec3_Magnitude(&self->velocity);
         Vec3_Scale(mag * speed, &self->velocity, &self->velocity);
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 1.5f;
         ItemObject_GetGroundTypeAt(self->position, &work->groundY);

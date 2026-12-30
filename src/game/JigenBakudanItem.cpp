@@ -195,7 +195,7 @@ void Item_Tick_JigenBakudan(ItemObject *self)
                 Vec3_Copy(&work->children[childIndex]->position, &self->position);
                 work->children[childIndex]->scale = self->scale;
                 work->children[childIndex]->sprite.alpha = self->sprite.alpha;
-                work->children[childIndex]->sprite.animated = self->sprite.animated;
+                work->children[childIndex]->sprite.shown = self->sprite.shown;
                 work->children[childIndex]->sprite.TickAnim();
             }
         }
@@ -203,7 +203,7 @@ void Item_Tick_JigenBakudan(ItemObject *self)
             if (self->kind == ITEM_JIGEN_BAKUDAN_SMALL)
                 JointByName_GetWorldPosition(&effectPosition, &self->sprite, "bom_small2_effect_joint");
             else JointByName_GetWorldPosition(&effectPosition, &self->sprite, "item_null2_joint");
-            if (self->sprite.animated)
+            if (self->sprite.shown)
                 work->effect->TipSparkPair_FollowItem(effectPosition, self->scale, self->sprite.alpha);
             else work->effect->TipSparkPair_FollowItem(effectPosition, self->scale, 0.0f);
         }
@@ -215,7 +215,7 @@ void Item_Tick_JigenBakudan(ItemObject *self)
             Vec3_Copy(&work->children[0]->position, &self->position);
             work->children[0]->scale = self->scale;
             work->children[0]->sprite.alpha = self->sprite.alpha;
-            work->children[0]->sprite.animated = self->sprite.animated;
+            work->children[0]->sprite.shown = self->sprite.shown;
             work->children[0]->sprite.TickAnim();
         }
         break;
@@ -225,7 +225,7 @@ void Item_Tick_JigenBakudan(ItemObject *self)
             Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, &g_drawEffectCamera.eye);
             Vec3_SetLength(&cameraOffset, &cameraOffset, 2.0f, self->scale);
             Vec3_Add_DestFirst(&cameraEffectPosition, &cameraEffectPosition, &cameraOffset);
-            if (self->sprite.animated)
+            if (self->sprite.shown)
                 work->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * self->scale,
                                                    self->sprite.alpha);
             else work->effect->GuruSwirl_FollowItem(cameraEffectPosition, 1.2f * self->scale, 0.0f);
@@ -353,7 +353,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
                 break;
             case ITEM_LAUNCH_DISCARD:
                 work->launch = 0;
-                self->sprite.animated = 0;
+                self->sprite.shown = 0;
                 self->state = ITEM_STATE_DONE;
                 return;
             }
@@ -481,7 +481,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *self, ItemWorkCommon *work)
             FaceWithKart(self, work, targetPosition);
             if (work->t == 1.0f) {
                 self->HideInFirstPerson(work->target);
-            } else self->sprite.animated = 1;
+            } else self->sprite.shown = 1;
             if (work->t == 1.0f) {
                 if (work->attached == 0) {
                     work->attached = 1;

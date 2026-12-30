@@ -45,7 +45,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
         Vec3_Set(&pos, 0.0f, g_mameDrinkFxHeight, 0.0f);
         self->GetMatrix44(m);
         Mtx44_TransformVec3(&pos, m, pos);
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->fx->RefreshStandby_FollowItem(pos, self->scale * g_mameDrinkFxScale, self->sprite.alpha);
         } else {
             work->fx->RefreshStandby_FollowItem(pos, self->scale * g_mameDrinkFxScale, 0.0f);

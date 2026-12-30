@@ -47,7 +47,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.SetAnim(3);
         self->sprite.flags = SPRITE_OWN_ANIM;
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             work->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR);
             if (work->items[i] != 0) {
@@ -113,9 +113,9 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *work) {
         self->subStep++;
     case ITEM_STEP_RUN:
         Item_BuildLocalTransformFromHandJoint(0.0f, DEG_TO_RAD(170.0f), 1.0f, self, ITEMHOLD_FADE_IN);
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         self->sprite.TickAnim();
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         self->HideInFirstPerson(work->driver);
         for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (work->items[i] != 0) {
@@ -123,7 +123,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *work) {
                                               g_bananaTrainJointNames[i]);
                 Mtx44_GetTranslation_RowMajor(&work->items[i]->position, work->items[i]->sprite.matrix);
                 work->items[i]->sprite.alpha = self->sprite.alpha;
-                work->items[i]->sprite.animated = self->sprite.animated;
+                work->items[i]->sprite.shown = self->sprite.shown;
             }
         }
         switch (work->launch) {
@@ -168,7 +168,7 @@ static inline void PlaceAt(ItemObject *&item, ItemObject *&banana) {
 static inline void DropBanana(ItemObject *&banana) {
     ItemTracker_ReleaseLock(banana);
     banana->hitState = ITEMHIT_OFF;
-    banana->sprite.animated = 0;
+    banana->sprite.shown = 0;
 }
 
 static inline void EndTrain(ItemObject *self, GabyouTripleWork *work) {
@@ -212,7 +212,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work) {
         if (work->items[i] == 0) {
             continue;
         }
-        work->items[i]->sprite.animated = self->sprite.animated;
+        work->items[i]->sprite.shown = self->sprite.shown;
         int hit = work->items[i]->CheckCollision();
         switch (hit) {
         case ITEMCOLL_HIT:

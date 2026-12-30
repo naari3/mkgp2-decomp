@@ -137,7 +137,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
                 }
                 work->children[i]->sprite.flags = SPRITE_OWN_ANIM;
                 work->children[i]->sprite.SetMatrixSourceEnabled(1);
-                work->children[i]->sprite.animated = 0;
+                work->children[i]->sprite.shown = 0;
             }
         }
         self->StartActiveWithPriority(ITEMPRI_MEDIUM);
@@ -181,8 +181,8 @@ void Item_Tick_Harisenbon(ItemObject *self) {
     JointByName_GetMatrix4x4Transposed(m, &self->sprite, "item_null_joint_joint");
     for (i = 0; i < 2; i++) {
         if (work->children[i] != 0) {
-            work->children[i]->sprite.animated = self->sprite.animated;
-            if (work->children[i]->sprite.animated) {
+            work->children[i]->sprite.shown = self->sprite.shown;
+            if (work->children[i]->sprite.shown) {
                 float scaled[4][4];
                 HarisenbonScaleKey *k = &g_harisenbonScaleKeys[i];
                 float size = 1.0f;

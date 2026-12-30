@@ -108,13 +108,13 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         }
         self->HideInFirstPerson(work->driver);
         if (work->launch) {
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             if (work->launch == ITEM_LAUNCH_RELEASE) {
                 SpawnPieces(work);
             }
             Item_FreeAndClear(&work->child);
             work->launch = 0;
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->FreeToPool();
             return;
         }
@@ -207,7 +207,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *work) {
 
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 0.8f * work->driver->GetItemSizeFactor();
             work->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);

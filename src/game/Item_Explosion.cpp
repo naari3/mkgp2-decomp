@@ -140,7 +140,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
     case ITEM_STATE_SPAWN: {
         self->sprite.modelIndex = ITEMMODEL_NONE_9B;
         work->active = 1;
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         self->sprite.alpha = 1.0f;
         self->sprite.castShadow = 1;
         self->BeginTracking();
@@ -223,7 +223,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
             self->step++;
         case ITEM_STEP_RUN:
             if (self->FadeStep(0.1f)) {
-                self->sprite.animated = 0;
+                self->sprite.shown = 0;
                 self->state = ITEM_STATE_DONE;
                 return;
             }

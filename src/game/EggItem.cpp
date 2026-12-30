@@ -124,7 +124,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *work) {
             self->HoldOnHandJoint(work->driver, 3.0f, 0.0f, 1.2f);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
-                self->sprite.animated = 1;
+                self->sprite.shown = 1;
                 work->launch = 0;
                 self->DetachAndLaunch(5.0f, DEG_TO_RAD(-10.0f), &work->anchor);
                 self->NextStep();

@@ -130,7 +130,7 @@ static inline void TickHeld(ItemObject *self, DossunWork *work) {
         self->HoldOnHandJoint(work->driver, -1.0f, DEG_TO_RAD(165.0f), 1.0f);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             work->buildMtx = 1;
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);

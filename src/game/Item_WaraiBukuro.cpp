@@ -154,7 +154,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         Vec jointPos;
         JointByName_GetWorldPosition(&jointPos, &self->sprite, "item_warai_effect_joint");
         if (self->sprite.anim == WARAIANIM_LAUGH || self->sprite.anim == WARAIANIM_LAUGH_LOUD) {
-            vis = self->sprite.animated;
+            vis = self->sprite.shown;
         } else {
             vis = 0;
         }
@@ -336,7 +336,7 @@ enum WaraiClingSubStep {
 enum WaraiLaugh { LAUGH_NONE, LAUGH_RANK_LOST, LAUGH_BONK };
 
 static inline void EndCling(ItemObject *self, StickyItemWork *work) {
-    self->sprite.animated = 0;
+    self->sprite.shown = 0;
     DrawEffect_FreeAndClear(&work->fx);
     self->SetState(ITEM_STATE_DONE);
 }

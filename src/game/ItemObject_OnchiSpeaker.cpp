@@ -113,7 +113,7 @@ void Item_Tick_OnchiSpeaker(ItemObject *self) {
     self->Move();
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
-    if (self->sprite.animated) {
+    if (self->sprite.shown) {
         work->effect->OnchiSoundWave_FollowItem(self->position, self->scale, self->sprite.alpha);
     } else {
         work->effect->OnchiSoundWave_FollowItem(self->position, self->scale, 0.0f);
@@ -314,7 +314,7 @@ void Item_OnchiSpeaker_HauntHitKart(ItemObject *self, ItemWorkCommon *work) {
         self->HideInFirstPerson(work->target);
         if (work->timers[0] == 0) {
             if (self->FadeStep(0.05f)) {
-                self->sprite.animated = 0;
+                self->sprite.shown = 0;
                 DrawEffect_FreeAndClear(&work->effect);
                 self->SetState(ITEM_STATE_DONE);
                 break;

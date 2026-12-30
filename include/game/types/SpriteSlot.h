@@ -37,7 +37,7 @@ struct SpriteSlot {
     /* 0x00A */ signed char state;  /* SpriteAnimState */
     /* 0x00C */ float frame;
     /* 0x010 */ float speed;
-    /* 0x014 */ signed char animated;
+    /* 0x014 */ signed char shown;  /* 0: the model is neither animated nor drawn (VfxSlot::visible) */
     /* 0x018 */ float alpha;
     /* 0x01C */ Vec color;  /* red, green, blue; 1 is the model's own */
     /* 0x028 */ signed char castShadow;  /* item objects: draw the ground shadow */

@@ -194,7 +194,7 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
         self->HoldOnHandJoint(work->driver, 1.2f, DEG_TO_RAD(-15.0f), 2.0f);
         switch (work->launch) {
         case ITEM_LAUNCH_RELEASE:
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             work->launch = 0;
             work->matrixEnabled = 1;
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);

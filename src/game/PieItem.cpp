@@ -170,7 +170,7 @@ void Item_Pie_FlightAndLockOn(ItemObject *self, ItemWorkCommon *work)
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, work->driver);
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->SetStep(ITEM_STEP_THROWN);
             return;
         }

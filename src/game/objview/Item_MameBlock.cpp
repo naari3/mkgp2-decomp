@@ -116,7 +116,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     self->HideInFirstPerson(state->driver);
     switch (state->launch) {
     case ITEM_LAUNCH_RELEASE:
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         self->sprite.SetMatrixSourceEnabled(0);
         self->sprite.alpha = 1.0f;
         state->launch = 0;
@@ -125,7 +125,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
         break;
     case ITEM_LAUNCH_DISCARD:
         state->launch = 0;
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         self->SetState(ITEM_STATE_DONE);
         break;
     default:
@@ -187,7 +187,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     }
     if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->groundY)) {
         self->HitOff();
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         self->SetState(ITEM_STATE_DONE);
         return;
     }
@@ -303,7 +303,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             break;
         }
         if (state->timers[0] == 0 && self->FadeStep(0.05f)) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->SetState(ITEM_STATE_DONE);
             return;
         }
@@ -326,7 +326,7 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
         self->velocity.y += -0.1f;
         self->EaseScale(2.0f);
         if (state->timers[0] == 0 && self->FadeStep(0.1f)) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->SetState(ITEM_STATE_DONE);
         }
         break;
@@ -345,7 +345,7 @@ static void Whirl(ItemObject *self, ItemWorkCommon *state) {
     }
     self->EaseScale(2.0f);
     if (self->WhirlInTornado(&state->anchor, state->timers[0], DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f))) {
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         self->SetState(ITEM_STATE_DONE);
     }
 }
@@ -365,7 +365,7 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
         self->EaseScale(2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->groundY);
         if (self->FadeStep(0.1f)) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->SetState(ITEM_STATE_DONE);
         }
         break;

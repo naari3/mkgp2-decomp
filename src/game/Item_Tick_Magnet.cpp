@@ -41,7 +41,7 @@ void Item_Tick_Magnet(ItemObject *self) {
         self->sprite.SetMatrix(m);
         self->HideInFirstPerson(work->driver);
         if (work->fx) {
-            if (self->sprite.animated) {
+            if (self->sprite.shown) {
                 work->fx->MagnetRing_FollowItem(self->sprite.matrix, self->sprite.alpha);
             } else {
                 work->fx->MagnetRing_FollowItem(self->sprite.matrix, 0.0f);

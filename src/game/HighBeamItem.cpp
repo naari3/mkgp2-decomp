@@ -56,7 +56,7 @@ static inline void TickHeld(ItemObject *self) {
     self->HoldOnHandJoint(self->common.driver, 2.0f, DEG_TO_RAD(135.0f), 1.2f);
     switch (self->common.launch) {
     case ITEM_LAUNCH_RELEASE:
-        self->sprite.animated = 1;
+        self->sprite.shown = 1;
         self->common.launch = 0;
         self->sprite.alpha = 1.0f;
         self->NextStep();

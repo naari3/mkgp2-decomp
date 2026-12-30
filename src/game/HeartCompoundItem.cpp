@@ -81,7 +81,7 @@ void Item_Tick_HeartCompound(ItemObject *self) {
     if (work->fx != 0) {
         Mtx joint;
         JointByName_GetMatrix(joint, &self->sprite, "heart_k_center_joint");
-        if (self->sprite.animated) {
+        if (self->sprite.shown) {
             work->fx->HeartCompound_PlaceChildren(joint, self->rotation.y, self->scale, self->sprite.alpha);
         } else {
             work->fx->HeartCompound_PlaceChildren(joint, self->rotation.y, self->scale, 0.0f);

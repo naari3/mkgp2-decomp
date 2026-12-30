@@ -87,7 +87,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
 static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.animated = 0;
+        self->sprite.shown = 0;
         self->subStep++;
     case ITEM_STEP_RUN:
         switch (work->launch) {
@@ -124,7 +124,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *work) 
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 1.0f;
             work->timers[0] = 0;
@@ -208,7 +208,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *work) {
     if (work->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
             self->state = ITEM_STATE_DONE;
             self->step = ITEM_STEP_SETUP;
             return;
@@ -221,9 +221,9 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *work) {
     } else {
         float m[4][4];
         if (work->target->IsFirstPersonViewer()) {
-            self->sprite.animated = 0;
+            self->sprite.shown = 0;
         } else {
-            self->sprite.animated = 1;
+            self->sprite.shown = 1;
         }
         work->target->GetRootMatrix44(m);
         Mtx44_TransformVec3(&self->position, m, work->anchor);

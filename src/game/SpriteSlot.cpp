@@ -35,7 +35,7 @@ inline float SpriteSlot::GetFrame() {
 inline void SpriteSlot::StartFirstAnim() {
     ClearAnimSpeed();
     speed = 1.0f;
-    animated = 1;
+    shown = 1;
     alpha = 1.0f;
     Vec3_Set(&color, 1.0f, 1.0f, 1.0f);
     SetAnim(0);
@@ -95,7 +95,7 @@ void SpriteSlot::AdvanceFrame() {
         SetAnim(anim);
         break;
     }
-    if (animated) {
+    if (shown) {
         object->StartAnim(e->start + frame, 0.0f, e->start + frame);
         object->Exec();
     }
@@ -106,7 +106,7 @@ void SpriteSlot::TickAnim() {
         return;
     }
     AdvanceFrame();
-    if (animated) {
+    if (shown) {
         object->DriveAnimMatrix();
     }
 }
@@ -120,7 +120,7 @@ void SpriteSlot_Render(void *object) {
 void SpriteSlot::RegisterDraw() {
     Vec pos;
 
-    if (this->object == 0 || !animated || (flags & SPRITE_HIDDEN)) {
+    if (this->object == 0 || !shown || (flags & SPRITE_HIDDEN)) {
         return;
     }
     if (alpha <= 0.0f) {
