@@ -83,6 +83,7 @@
 #include "game/InputMgr.h"
 #include "game/types/ISESlot.h"
 #include "game/ThinkBoxCreate.h"
+#include "game/CoinMilestone.h"
 #include "game/CoinSystem.h"
 #include "game/clDrawManager.h"
 #include "sysdolphin/baselib/state.h"
@@ -379,7 +380,7 @@ clGameSingle::~clGameSingle() {
  * the round recorded on the card and the finish camera; a second after the
  * goal the scene moves on. */
 inline void clGameSingle::StepLapOrGoal() {
-    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == RACERESULT_RUNNING) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) {
                 g_carObjects[0]->ToggleFirstPersonView();
@@ -523,7 +524,7 @@ int clGameSingle::Update() {
     g_carObjects[0]->ApplyInput(steer, accel, brake, started);
     g_carObjects[0]->FrameUpdate(held);
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, accel);
-    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= COINS_VIEW_UNLOCK) {
         g_carObjects[0]->ToggleFirstPersonView();
     }
     ai->Update();

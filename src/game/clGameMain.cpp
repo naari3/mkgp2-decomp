@@ -72,7 +72,7 @@ HSD_LightDesc g_courseLightDesc = {
     0,
     &g_courseLightShininess
 };
-int g_raceResultCode = -2;
+int g_raceResultCode = RACERESULT_RUNNING;
 int g_sceneTransitionTimer = -1;
 
 class clGameMain : public clJobRunner {

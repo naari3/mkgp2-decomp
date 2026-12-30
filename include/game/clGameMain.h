@@ -21,6 +21,12 @@ extern "C" {
 
 extern class clCarObject *g_carObjects[];
 extern ItemSelect *g_itemSelects[];
+/* g_raceResultCode: the player's place in the result table
+ * (RaceResult_InsertSortedRank, 0..4) once the goal is crossed, or: */
+enum {
+    RACERESULT_RUNNING = -2, /* not at the goal yet */
+    RACERESULT_UNRANKED = -1 /* at the goal, outside the table (and always in time attack) */
+};
 extern int g_raceResultCode;
 extern int g_sceneTransitionTimer;
 extern struct clObjCollChecker *g_objCollChecker;

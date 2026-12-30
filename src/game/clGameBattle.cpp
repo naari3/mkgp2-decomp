@@ -486,7 +486,7 @@ inline void clGameBattle::PublishRouletteSlots() {
  * the goal, the stored result and the finish camera; after the goal the frames
  * since it are counted. */
 inline void clGameBattle::StepLapOrGoal() {
-    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == -2) {
+    if (g_raceTimeRemaining != 0.0f && g_raceResultCode == RACERESULT_RUNNING) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_firstPersonView == 1) {
                 GetPlayerCarObject()->ToggleFirstPersonView();
