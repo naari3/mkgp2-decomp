@@ -5684,3 +5684,165 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `clRsContinueTask` and `clRsContinueTaskBT`: `Cancel` -> `ChooseYes`, `Confirm` -> `ChooseNo` (they move the choice to yes and to no, as in clMnCardRenew); members `detail` -> `choice`, `started` -> `readyShown`, `retries` -> `timerRestarts`.
 - File: `src/game/BananaTriple.cpp` -> `src/game/BananaItem.cpp` (it holds every banana item, not only the triple one).
 - 2026-12-30 lane 1: `RingBuffer_GetRankSlot` -> `RingBuffer_GetCpuSlot` (PCBCheck.cpp, 0x80085280): it returns the ring entry's computer-kart slot (`CommRingEntry::cpus[n]`), not a rank.
+
+## Catch-up since the mkgp2-pc sync of decomp 30fed90dd (lane 1, 12-30)
+
+Symbol renames between decomp 30fed90dd and main 44d87da21, found by comparing symbols.txt at the same addresses,
+whose full old and new names were not written out above (some were listed only in short or wildcard form).
+
+Functions:
+
+- `Effect_MutekiStarVfxA_Update` -> `Effect_MutekiStarTrail_Update` (0x800B5E68)
+- `Effect_MutekiStarVfxB_Update` -> `Effect_MutekiStarOrbit_Update` (0x800B61D4)
+- `Item_JigenBakudan_OnHitFlush` -> `Item_JigenBakudan_GoOff` (0x800E69E8)
+- `Item_JigenBakudan_OnImpact` -> `Item_JigenBakudan_FallAndFade` (0x800E6C48)
+- `Item_BananaTriple_StuckOnDriver` -> `Item_Banana_ReboundOffKart` (0x800E8818)
+- `Item_BananaTriple_OnImpact` -> `Item_Banana_FallAndFade` (0x800E8ACC)
+- `Item_Taru_OnGroundDrift` -> `Item_Taru_RollAndFade` (0x800E9E94)
+- `Item_Egg_OnGroundDrift` -> `Item_Egg_RollAndFade` (0x800EADB4)
+- `Item_GreenShell_Held` -> `Item_GreenShell_HeldThrown` (0x800EF2DC)
+- `Item_DokuKinoko_HitResolve` -> `Item_DokuKinoko_FallAndFade` (0x800F4E5C)
+- `Item_NebanebaOil_HitResolve` -> `Item_NebanebaOil_FallAndFade` (0x800F5B7C)
+- `Item_PakkunFlower_ReturnAndAcquireTarget` -> `Item_PakkunFlower_Hunt` (0x800FEE8C)
+- `Item_PakkunFlower_LaunchAndTickStateMachine` -> `Item_PakkunFlower_HeldThrownPlanted` (0x800FF18C)
+- `ItemDisplay::Stop` -> `TitleDisplay::Stop` (0x8020AA98)
+- `ItemDisplay::Hide` -> `TitleDisplay::Hide` (0x8020AAD4)
+- `ItemGridState::InitSprites` -> `LastItemsPrompt::InitSprites` (0x80239D6C)
+- `RefillChoice::MoveCursor` -> `ItemPicker::MoveCursor` (0x8023AA0C)
+
+Data:
+
+- `celebDelay` -> `kToonSmokeDelay` (0x80329604)
+- `celebAnim` -> `kToonSmokeModel` (0x80329648)
+- `celebDuration` -> `kToonSmokeDuration` (0x8032968C)
+- `celebX0` -> `kToonSmokeX0` (0x803296D0)
+- `celebX1` -> `kToonSmokeX1` (0x80329714)
+- `celebY0` -> `kToonSmokeY0` (0x80329758)
+- `celebY1` -> `kToonSmokeY1` (0x8032979C)
+- `sPumpTrioPos` -> `sBananaTrioPos` (0x80363C00)
+- `sPumpTrioRot` -> `sBananaTrioRot` (0x80363C24)
+- `sPumpTrioScale` -> `sBananaTrioScale` (0x80363C48)
+- `kYokomeDigitUnits` -> `kTimeDigitUnits` (0x803C2E04)
+- `kPerfectBonus` -> `kTaExtraBonus` (0x803C43F4)
+- `sPromptPos` -> `sWordPos` (0x803C4B90)
+- `kEmblemRes` -> `kSlotFrameRes` (0x803DB480)
+- `FaceEffect_rodata_803DB4B8` -> `kFaceEffectUnusedPoints` (0x803DB4B8)
+- `g_twinOverlayAnimA_track0` -> `g_inkDripAnimA_keys` (0x8041A09C)
+- `g_twinOverlayAnimA_track8` -> `g_inkDripAnimA_scaleX` (0x8041A0B0)
+- `g_twinOverlayAnimA_track9` -> `g_inkDripAnimA_scaleY` (0x8041A0C0)
+- `g_twinOverlayAnimA_track11` -> `g_inkDripAnimA_alpha` (0x8041A0D0)
+- `g_twinOverlayAnimB_track0` -> `g_inkDripAnimB_keys` (0x8041A108)
+- `g_twinOverlayAnimB_track8` -> `g_inkDripAnimB_scaleX` (0x8041A118)
+- `g_twinOverlayAnimB_track9` -> `g_inkDripAnimB_scaleY` (0x8041A124)
+- `g_twinOverlayAnimB_track0b` -> `g_inkDripAnimB_alphaKeys` (0x8041A130)
+- `g_twinOverlayAnimB_track11` -> `g_inkDripAnimB_alpha` (0x8041A140)
+- `g_twinOverlayAnimB` -> `g_inkDripAnimB` (0x8041A14C)
+- `g_kartTrailScale` -> `g_driftGlowScale` (0x8041A274)
+- `g_bananaTripleJointNames` -> `g_bananaJointNames` (0x804211B0)
+- `g_pumpAnimACh8Keys` -> `g_pumpBodyScaleXKeys` (0x80421DC8)
+- `g_pumpAnimACh8Values` -> `g_pumpBodyScaleXValues` (0x80421DD8)
+- `g_pumpAnimACh9Keys` -> `g_pumpBodyScaleYKeys` (0x80421DE4)
+- `g_pumpAnimACh9Values` -> `g_pumpBodyScaleYValues` (0x80421DF8)
+- `g_pumpAnimACh10Keys` -> `g_pumpBodyScaleZKeys` (0x80421E08)
+- `g_pumpAnimACh10Values` -> `g_pumpBodyScaleZValues` (0x80421E20)
+- `g_pumpAnimA` -> `g_pumpBodyScaleAnim` (0x80421E34)
+- `g_pumpAnimBCh8Keys` -> `g_pumpNozzleScaleXKeys` (0x80421E6C)
+- `g_pumpAnimBCh8Values` -> `g_pumpNozzleScaleXValues` (0x80421E80)
+- `g_pumpAnimBCh9Keys` -> `g_pumpNozzleScaleYKeys` (0x80421E90)
+- `g_pumpAnimBCh9Values` -> `g_pumpNozzleScaleYValues` (0x80421EA8)
+- `g_pumpAnimBCh10Keys` -> `g_pumpNozzleScaleZKeys` (0x80421EBC)
+- `g_pumpAnimBCh10Values` -> `g_pumpNozzleScaleZValues` (0x80421ED4)
+- `g_pumpAnimB` -> `g_pumpNozzleScaleAnim` (0x80421EE8)
+- `g_miniGameCoinStepsB0` -> `g_miniGameCoinStepsWC0` (0x8048DC88)
+- `g_miniGameCoinStepsB1` -> `g_miniGameCoinStepsWC1` (0x8048DCB0)
+- `g_miniGameCoinStepsB2` -> `g_miniGameCoinStepsWC2` (0x8048DCD8)
+- `g_miniGameCoinStepsB3` -> `g_miniGameCoinStepsWC3` (0x8048DD00)
+- `g_miniGameCoinStepsB4` -> `g_miniGameCoinStepsWC4` (0x8048DD28)
+- `g_miniGameCoinStepsB5` -> `g_miniGameCoinStepsWC5` (0x8048DD50)
+- `g_miniGameCoinStepsC0` -> `g_miniGameCoinStepsPC0` (0x8048DD78)
+- `g_miniGameCoinStepsC1` -> `g_miniGameCoinStepsPC1` (0x8048DDA0)
+- `g_miniGameCoinStepsC2` -> `g_miniGameCoinStepsPC2` (0x8048DDC8)
+- `g_miniGameCoinStepsC3` -> `g_miniGameCoinStepsPC3` (0x8048DDF0)
+- `g_miniGameCoinStepsC4` -> `g_miniGameCoinStepsPC4` (0x8048DE18)
+- `g_miniGameCoinStepsC5` -> `g_miniGameCoinStepsPC5` (0x8048DE40)
+- `g_miniGameCoinStepsD0` -> `g_miniGameCoinStepsDN0` (0x8048DE68)
+- `g_miniGameCoinStepsD1` -> `g_miniGameCoinStepsDN1` (0x8048DEA0)
+- `g_miniGameCoinStepsD2` -> `g_miniGameCoinStepsDN2` (0x8048DED8)
+- `g_miniGameCoinStepsD3` -> `g_miniGameCoinStepsDN3` (0x8048DF10)
+- `g_miniGameCoinStepsD4` -> `g_miniGameCoinStepsDN4` (0x8048DF48)
+- `g_miniGameCoinStepsD5` -> `g_miniGameCoinStepsDN5` (0x8048DF80)
+- `specialItems` -> `sSpecialItems` (0x804EC6EC)
+- `specialRows` -> `sSpecialItemCups` (0x804EC6FC)
+- `specialCols` -> `sSpecialItemRounds` (0x804EC70C)
+- `g_kartAnimDamageWeight` -> `g_kartAnimDamageFrameEnd` (0x806CF028)
+- `g_kartAnimHitLWeight` -> `g_kartAnimHitLFrameEnd` (0x806CF038)
+- `g_kartAnimHitRWeight` -> `g_kartAnimHitRFrameEnd` (0x806CF048)
+- `g_kartAnimJumpWeight` -> `g_kartAnimJumpFrameEnd` (0x806CF058)
+- `g_kartAnimSurpriseWeight` -> `g_kartAnimSurpriseFrameEnd` (0x806CF068)
+- `g_kartAnimJoyWeight` -> `g_kartAnimJoyFrameEnd` (0x806CF078)
+- `g_kartAnimHoldShellWeight` -> `g_kartAnimHoldShellFrameEnd` (0x806CF088)
+- `g_kartAnimUseItemWeight` -> `g_kartAnimUseItemFrameEnd` (0x806CF098)
+- `g_kartAnimTurboWeight` -> `g_kartAnimTurboFrameEnd` (0x806CF0A8)
+- `g_kartAnimHammerWeight` -> `g_kartAnimHammerFrameEnd` (0x806CF0B8)
+- `g_kartAnimBazookaWeight` -> `g_kartAnimBazookaFrameEnd` (0x806CF0C8)
+- `g_risingTextDuration` -> `g_bikuriPopupDuration` (0x806CF2F8)
+- `g_risingTextVelocityY` -> `g_bikuriPopupVelocityY` (0x806CF2FC)
+- `g_risingTextBoostAccel` -> `g_bikuriPopupBoostAccel` (0x806CF300)
+- `g_risingTextAccel` -> `g_bikuriPopupAccel` (0x806CF304)
+- `g_risingTextBoostGrowth` -> `g_bikuriPopupBoostGrowth` (0x806CF308)
+- `g_risingTextMaxScale` -> `g_bikuriPopupMaxScale` (0x806CF30C)
+- `g_bananaTripleModelIndex` -> `g_bananaModelIndex` (0x806CF3C0)
+- `sRefillChoiceGroup1Id` -> `sPickerIconId` (0x806D0728)
+- `sRefillChoiceGroup2Id` -> `sPickerCursorRId` (0x806D072C)
+- `sRefillChoiceGroup3Id` -> `sPickerCursorLId` (0x806D0730)
+- `sGridCursorFlipDeg` -> `sAskCursorFlipDeg` (0x806D0738)
+- `sItemGridGroup1Id` -> `sAskNewId` (0x806D0740)
+- `sItemGridGroup2Id` -> `sAskLastId` (0x806D0744)
+- `sItemGridGroup3Id` -> `sAskCard1Id` (0x806D0748)
+- `sItemGridGroup4Id` -> `sAskCard2Id` (0x806D074C)
+- `sItemGridGroup5Id` -> `sAskCard3Id` (0x806D0750)
+- `sItemGridGroup6Id` -> `sAskCursorId` (0x806D0754)
+- `sFlowItemSelGroup0Id` -> `sSelectOpeningId` (0x806D0758)
+- `sItemSelectGroup8Id` -> `sSelectArrowLId` (0x806D075C)
+- `sItemSelectGroup7Id` -> `sSelectArrowRId` (0x806D0760)
+- `sItemSelectGroup2Id` -> `sSelectFrameId` (0x806D0768)
+- `sItemSelectGroup6Id` -> `sSelectPackId` (0x806D076C)
+- `sItemSelectGroup3Id` -> `sSelectPick1Id` (0x806D0770)
+- `sItemSelectGroup4Id` -> `sSelectPick2Id` (0x806D0774)
+- `sItemSelectGroup5Id` -> `sSelectPick3Id` (0x806D0778)
+- `g_risingTextGrowth` -> `g_bikuriPopupGrowth` (0x806D14B0)
+- `clEnemyThink_bss_806D1910` -> `g_enemyThinkFarDistance` (0x806D1910)
+- `clEnemyThink_bss_806D1914` -> `g_enemyThinkTurnAngle` (0x806D1914)
+
+Members and types (by header; the kart-anim data above are listed there too):
+
+- `include/game/ItemEffectBusPrivate.h`: `heldItemType` -> `stuckItemKind`
+- `include/game/clCSSceneAccoladeTA_types.h`: `x18` -> `unused18`
+- `include/game/clCSSceneCreators.h`: `x18` -> `unused18`
+- `include/game/clEnemyRunInterface.h`: `vector12C` -> `unused12C`
+- `include/game/clItemBox.h`: `mRepeatA` -> `mBlueDebounce`
+- `include/game/clItemBox.h`: `mRepeatB` -> `mRedDebounce`
+- `include/game/clMnSetting.h`: `flag195` -> `unused195`
+- `include/game/clMnSetting.h`: `flag196` -> `unused196`
+- `include/game/types/DebrisBurst.h`: `h` -> `unused6`
+- `include/game/types/DrawEffect.h`: `DustCurve` -> `GrowFadeCurve`
+- `include/game/types/DrawEffect.h`: `boostRay` -> `driftBlur`
+- `include/game/types/DrawEffect.h`: `kartTint` -> `screenTint`
+- `include/game/types/ItemClassRow.h`: `throwType` -> `gripped`
+- `include/game/types/ItemUseStats.h`: `maxValue` -> `maxWaypoint`
+- `include/game/types/ItemUseStats.h`: `minValue` -> `minWaypoint`
+- `include/game/types/clCGameDN.h`: `sparkle` -> `sparkRnd`
+- `include/game/types/clCGameMR.h`: `SuikaSlot` -> `FigureSet`
+- `include/game/types/clCGameRB.h`: `x35` -> `unused35`
+- `include/game/types/clCGameWC.h`: `x48` -> `unused48`
+- `include/game/types/clEFacePoly.h`: `f1C` -> `unused1C`
+- `include/game/types/clFAllDisp.h`: `hitTimer` -> `holdTimer`
+- `include/game/types/clFlowClass.h`: `cursor` -> `shownChara`
+- `include/game/types/clMnYesNo.h`: `visible` -> `toRight`
+- `include/game/types/clPlayCamera.h`: `targetSaturation` -> `targetSpeedPull`
+- `include/game/types/clScreenEffect.h`: `closing` -> `opening`
+- `include/game/types/clStartNum.h`: `fade1` -> `unusedFade`
+
+Files:
+
+- `include/game/types/PaceKey.h` -> `include/game/types/ScaleCurve4.h` (type `PaceKey` -> `ScaleCurve4`)
