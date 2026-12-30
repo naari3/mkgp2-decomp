@@ -109,6 +109,14 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
     self->EaseScale(1.2f);
 }
 
+static inline void Spawn(ItemObject *self) {
+    if (self->kind == ITEM_FIRE_BALL_M) {
+        self->sprite.InitBillboard(ITEMMODEL_FIREBALL_MARIO);
+    } else {
+        self->sprite.InitBillboard(ITEMMODEL_FIREBALL_LUIGI);
+    }
+}
+
 /* A fire ball (billboard fireball_mario / fireball_luigi.dat): held and
  * thrown, bouncing along the ground; its reaction decides how it ends. It
  * pulses in size, and its glow trail follows it. */
@@ -119,11 +127,7 @@ void Item_Tick_FireBall(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        if (self->kind == ITEM_FIRE_BALL_M) {
-            self->sprite.InitBillboard(ITEMMODEL_FIREBALL_MARIO);
-        } else {
-            self->sprite.InitBillboard(ITEMMODEL_FIREBALL_LUIGI);
-        }
+        Spawn(self);
         w->applyTransform = 0;
         self->sprite.SetAnim(6);
         self->sprite.SetSpeed(0.5f);

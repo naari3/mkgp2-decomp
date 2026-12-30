@@ -75,6 +75,19 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* The picture in the frame moves and fades with it. */
+static inline void PlaceBoard(ItemObject *self, ItemWorkCommon *sub) {
+    if (sub->fx != 0) {
+        Vec3_Copy(&sub->fx->pos, &self->position);
+        Mtx_Copy(sub->fx->slot.mtx, self->sprite.matrix);
+        if (self->sprite.animated != 0) {
+            sub->fx->slot.alpha = self->sprite.alpha;
+        } else {
+            sub->fx->slot.alpha = 0.0f;
+        }
+    }
+}
+
 /* The frame's states: in the hand until thrown (speed 5) or dropped, then
  * homing; on a kart it circles it, else it spins down or sinks and fades. */
 void Item_Tick_OjamaFrame(ItemObject *self) {
@@ -135,15 +148,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     float pitch = Vec3_PitchTo(&self->position, cam);
     float yaw = Vec3_HorizontalYawTo(&self->position, cam);
     self->PlaceTurned(m, pitch, yaw);
-    if (sub->fx != 0) {
-        Vec3_Copy(&sub->fx->pos, &self->position);
-        Mtx_Copy(sub->fx->slot.mtx, self->sprite.matrix);
-        if (self->sprite.animated != 0) {
-            sub->fx->slot.alpha = self->sprite.alpha;
-        } else {
-            sub->fx->slot.alpha = 0.0f;
-        }
-    }
+    PlaceBoard(self, sub);
     Timers_Tick(sub->timers);
 }
 

@@ -262,6 +262,37 @@ static inline void Blink(ItemObject *item, ItemWorkCommon *context)
     else Vec3_Set(&item->sprite.color, 1.0f, 1.0f, 1.0f);
 }
 
+/* The speaker the race voice warns with. */
+static inline void SayWarning(ItemObject *item, ItemWorkCommon *context, KartDriver *effectTarget) {
+    if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) {
+        if (effectTarget->GetItemCollision() == ITEMCOLL_BLOCKED)
+            RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
+        else if (context->target->GetItemCollision() == ITEMCOLL_HELD)
+            RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
+        else if (context->target->GetItemCollision() == ITEMCOLL_DEFLECTED)
+            RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
+        else RaceVoice_SetSpeaker(context->target, context->timers[0], 0);
+    }
+}
+
+/* Turns to the way the hit kart faces, the medals to its back. */
+static inline void FaceWithKart(ItemObject *item, ItemWorkCommon *context, Vec &targetPosition) {
+    float progress;
+    float targetValue;
+    if (0.9f < (progress = context->t)) {
+        switch (item->kind) {
+        case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
+        case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
+        case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
+        case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
+        }
+        item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, DEG_TO_RAD(5.0f));
+    } else {
+        progress = (1.0f - progress) * item->rotation.y + progress * Vec3_HorizontalYawTo(&item->position, &targetPosition);
+        item->rotation.y = Angle_Wrap(progress);
+    }
+}
+
 /* Held at the hand until used; thrown, it homes in on karts for 300
  * frames. The kart it hits carries it on its head for 900 frames: the
  * viruses set ITEMFX_HANDLE_KIN or ITEMFX_MEMAI_KIN and ITEMFX_KIN_STUCK on
@@ -429,20 +460,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
             Vec scaledOffset;
             Vec3_Scale(1.0f - context->t, &scaledOffset, &context->anchor);
             Vec3_Add_DestFirst(&item->position, &targetPosition, &scaledOffset);
-            float targetValue;
-            float progress;
-            if (0.9f < (progress = context->t)) {
-                switch (item->kind) {
-                case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
-                case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx_GetYawOfPosZ(context->target->GetKartRootMtx()); break;
-                case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
-                case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(DEG_TO_RAD(180.0f) + Mtx_GetYawOfPosZ(context->target->GetKartRootMtx())); break;
-                }
-                item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, DEG_TO_RAD(5.0f));
-            } else {
-                progress = (1.0f - progress) * item->rotation.y + progress * Vec3_HorizontalYawTo(&item->position, &targetPosition);
-                item->rotation.y = Angle_Wrap(progress);
-            }
+            FaceWithKart(item, context, targetPosition);
             if (context->t == 1.0f) {
                 item->HideInFirstPerson(context->target);
             } else item->sprite.animated = 1;
@@ -464,15 +482,7 @@ void Item_JigenBakudan_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
                 bus->OrMask(ITEMFX_KIN_STUCK);
                 bus->heldItemType = item->kind;
                 KartDriver *effectTarget = context->target;
-                if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) {
-                    if (effectTarget->GetItemCollision() == ITEMCOLL_BLOCKED)
-                        RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
-                    else if (context->target->GetItemCollision() == ITEMCOLL_HELD)
-                        RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
-                    else if (context->target->GetItemCollision() == ITEMCOLL_DEFLECTED)
-                        RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
-                    else RaceVoice_SetSpeaker(context->target, context->timers[0], 0);
-                }
+                SayWarning(item, context, effectTarget);
                 if (context->timers[0] == 0) {
                     if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) {
                         int state = context->target->GetItemCollision();

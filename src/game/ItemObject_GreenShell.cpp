@@ -49,6 +49,26 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w);
 static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w);
 static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w);
 
+static inline void Spawn(ItemObject *self, GreenShellWork *w) {
+    switch (self->kind) {
+    case ITEM_MIDORI_KOURA:
+        self->sprite.Init(ITEMMODEL_IT_A_00_GREEN_SHELL);
+        break;
+    case ITEM_BLACK_KOURA:
+        self->sprite.Init(ITEMMODEL_IT_A_03_BLACK_SHELL);
+        break;
+    case ITEM_GOLD_KOURA:
+        self->sprite.Init(ITEMMODEL_IT_A_05_GOLD_SHELL);
+        break;
+    }
+    self->hitPriority = ITEMPRI_MEDIUM;
+    self->hitState = ITEMHIT_OFF;
+    if (self->kind == ITEM_GOLD_KOURA) {
+        w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
+    }
+    self->SetState(ITEM_STATE_ACTIVE);
+}
+
 /* Per-frame tick of the thrown shells (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA,
  * ITEM_GOLD_KOURA). While ITEM_STATE_ACTIVE it is held or flying;
  * ITEM_STATE_REACT goes by how the shell stopped flying: hit rebound,
@@ -60,23 +80,7 @@ void Item_Tick_Shell(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        switch (self->kind) {
-        case ITEM_MIDORI_KOURA:
-            self->sprite.Init(ITEMMODEL_IT_A_00_GREEN_SHELL);
-            break;
-        case ITEM_BLACK_KOURA:
-            self->sprite.Init(ITEMMODEL_IT_A_03_BLACK_SHELL);
-            break;
-        case ITEM_GOLD_KOURA:
-            self->sprite.Init(ITEMMODEL_IT_A_05_GOLD_SHELL);
-            break;
-        }
-        self->hitPriority = ITEMPRI_MEDIUM;
-        self->hitState = ITEMHIT_OFF;
-        if (self->kind == ITEM_GOLD_KOURA) {
-            w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
-        }
-        self->SetState(ITEM_STATE_ACTIVE);
+        Spawn(self, w);
     case ITEM_STATE_ACTIVE:
         Item_GreenShell_Held(self, w);
         break;

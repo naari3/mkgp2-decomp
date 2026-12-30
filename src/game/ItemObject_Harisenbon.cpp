@@ -98,6 +98,25 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     }
 }
 
+static inline void Spawn(ItemObject *self, int &i, HarisenbonWork *sub) {
+    self->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_A);
+    self->sprite.flags = SPRITE_OWN_ANIM;
+    for (i = 0; i < 2; i++) {
+        sub->children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
+        if (sub->children[i] != 0) {
+            if (i == 0) {
+                sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_B);
+            } else {
+                sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_C);
+            }
+            sub->children[i]->sprite.flags = SPRITE_OWN_ANIM;
+            sub->children[i]->sprite.SetMatrixSourceEnabled(1);
+            sub->children[i]->sprite.animated = 0;
+        }
+    }
+    self->StartActiveWithPriority(ITEMPRI_MEDIUM);
+}
+
 /* Harisenbon (it_c_04_harisenbon_A) with its two child parts (harisenbon_B
  * and _C). ITEM_STATE_ACTIVE runs ItemObject_Harisenbon_Tick_HeldAndHoming;
  * ITEM_STATE_REACT plays the ending picked by the ItemReaction in mode
@@ -112,22 +131,7 @@ void Item_Tick_Harisenbon(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_A);
-        self->sprite.flags = SPRITE_OWN_ANIM;
-        for (i = 0; i < 2; i++) {
-            sub->children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
-            if (sub->children[i] != 0) {
-                if (i == 0) {
-                    sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_B);
-                } else {
-                    sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_C);
-                }
-                sub->children[i]->sprite.flags = SPRITE_OWN_ANIM;
-                sub->children[i]->sprite.SetMatrixSourceEnabled(1);
-                sub->children[i]->sprite.animated = 0;
-            }
-        }
-        self->StartActiveWithPriority(ITEMPRI_MEDIUM);
+        Spawn(self, i, sub);
     case ITEM_STATE_ACTIVE:
         ItemObject_Harisenbon_Tick_HeldAndHoming(self, sub);
         break;
@@ -247,6 +251,52 @@ static inline void TickHeld(ItemObject *self, HarisenbonWork *sub) {
     }
 }
 
+/* Stuck in the ground for 900 frames under a ring of stars. */
+static inline void TickPlanted(ItemObject *self, HarisenbonWork *sub) {
+    switch (self->mode) {
+    case ITEM_STEP_SETUP:
+        sub->timers[0] = 900;
+        sub->phase = HARISENBON_PHASE_PLANTED;
+        self->AddHitEntry();
+        sub->smoke = DrawEffect_SpawnDirect(Effect_StarRing_Update);
+        if (sub->smoke != 0) {
+            Vec3_Copy(&sub->smoke->pos, &self->position);
+        }
+        self->mode++;
+    case ITEM_STEP_RUN:
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
+            self->StartSpriteAnim(HARISENANIM_PLANTED);
+        }
+        break;
+    }
+}
+
+/* Puffs up, then lunges at its target until its time is over. */
+static inline void Chase(ItemObject *self, HarisenbonWork *sub) {
+    switch (self->sprite.anim) {
+    case HARISENANIM_WIND_UP:
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
+            self->StartSpriteAnim(HARISENANIM_PUFF_UP);
+        }
+        break;
+    case HARISENANIM_PUFF_UP:
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
+            self->StartSpriteAnim(HARISENANIM_FLY);
+            sub->phase = HARISENBON_PHASE_LUNGING;
+        }
+        break;
+    }
+    self->HomingScanAndSteer(&self->rotation.y, 0);
+    if (sub->phase == HARISENBON_PHASE_LUNGING) {
+        self->AccelClampVelocity((g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
+                                (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
+        RaceVoice_OnItemMove(&self->position);
+    }
+    if (sub->timers[0] == 0) {
+        self->SetSubStep(HARISENBON_FALL);
+    }
+}
+
 /* Harisenbon held in the character's hand, then thrown. Thrown it homes in
  * and lunges; sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3
  * planted with a smoke ring). Hits steal or knock the target per the
@@ -274,28 +324,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             sub->phase = HARISENBON_PHASE_THROWN;
             self->NextSubStep();
         case HARISENBON_HOMING:
-            switch (self->sprite.anim) {
-            case HARISENANIM_WIND_UP:
-                if (self->sprite.state == SPRITE_ANIM_DONE) {
-                    self->StartSpriteAnim(HARISENANIM_PUFF_UP);
-                }
-                break;
-            case HARISENANIM_PUFF_UP:
-                if (self->sprite.state == SPRITE_ANIM_DONE) {
-                    self->StartSpriteAnim(HARISENANIM_FLY);
-                    sub->phase = HARISENBON_PHASE_LUNGING;
-                }
-                break;
-            }
-            self->HomingScanAndSteer(&self->rotation.y, 0);
-            if (sub->phase == HARISENBON_PHASE_LUNGING) {
-                self->AccelClampVelocity((g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
-                                        (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
-                RaceVoice_OnItemMove(&self->position);
-            }
-            if (sub->timers[0] == 0) {
-                self->SetSubStep(HARISENBON_FALL);
-            }
+            Chase(self, sub);
             break;
         case HARISENBON_FALL:
             switch (self->mode) {
@@ -310,22 +339,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             break;
         case HARISENBON_PLANTED:
-            switch (self->mode) {
-            case ITEM_STEP_SETUP:
-                sub->timers[0] = 900;
-                sub->phase = HARISENBON_PHASE_PLANTED;
-                self->AddHitEntry();
-                sub->smoke = DrawEffect_SpawnDirect(Effect_StarRing_Update);
-                if (sub->smoke != 0) {
-                    Vec3_Copy(&sub->smoke->pos, &self->position);
-                }
-                self->mode++;
-            case ITEM_STEP_RUN:
-                if (self->sprite.state == SPRITE_ANIM_DONE) {
-                    self->StartSpriteAnim(HARISENANIM_PLANTED);
-                }
-                break;
-            }
+            TickPlanted(self, sub);
             break;
         }
 

@@ -140,6 +140,21 @@ static inline void TickHeld(ItemObject *self, DossunWork *w) {
     }
 }
 
+/* Rises to 60 above the ground, then falls again. */
+static inline void LiftOff(ItemObject *self, DossunWork *w) {
+    switch (self->mode) {
+    case ITEM_STEP_SETUP:
+        self->sprite.SetAnim(DOSSUNANIM_LIFT);
+        self->mode = ITEM_STEP_RUN;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    self->velocity.y += 0.1f;
+    if (60.0f + w->groundY < self->position.y) {
+        self->SetSubStep(DOSSUN_STOMP_FALL);
+    }
+}
+
 /* The Dossun's active state (DossunStep). An item that hits it while it
  * rises sends it into the drop reaction, as does rising off the ground. */
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
@@ -271,17 +286,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             break;
         case DOSSUN_STOMP_LIFT:
-            switch (self->mode) {
-            case ITEM_STEP_SETUP:
-                self->sprite.SetAnim(DOSSUNANIM_LIFT);
-                self->mode = ITEM_STEP_RUN;
-            case ITEM_STEP_RUN:
-                break;
-            }
-            self->velocity.y += 0.1f;
-            if (60.0f + w->groundY < self->position.y) {
-                self->SetSubStep(DOSSUN_STOMP_FALL);
-            }
+            LiftOff(self, w);
             break;
         }
         self->EaseScale(5.0f);
@@ -349,6 +354,17 @@ enum DossunDropStep {
     DOSSUN_DROP_FADE = 2
 };
 
+static inline void StartFade(ItemObject *self, DossunWork *w) {
+    if (self->mode == ITEM_REACT_ITEM_HIT) {
+        if (DEG_TO_RAD(90.0f) < Math_FAbs(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
+                                                                   self->rotation.y))) {
+            w->spinDir = -1.0f;
+        } else {
+            w->spinDir = 1.0f;
+        }
+    }
+}
+
 /* The Dossun's reaction (the ItemReaction in mode): step 0 finds the ground
  * (60 below for ITEM_REACT_FELL), step 1 waits until the item has fallen to
  * it (or, after a kart hit or the time-out, risen 60 above it), step 2 fades
@@ -383,14 +399,7 @@ void Item_Dossun_Drop(ItemObject *self, DossunWork *w) {
     case DOSSUN_DROP_FADE:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            if (self->mode == ITEM_REACT_ITEM_HIT) {
-                if (DEG_TO_RAD(90.0f) < Math_FAbs(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
-                                                                           self->rotation.y))) {
-                    w->spinDir = -1.0f;
-                } else {
-                    w->spinDir = 1.0f;
-                }
-            }
+            StartFade(self, w);
             switch (self->mode) {
             case ITEM_REACT_ITEM_HIT:
                 w->timers[0] = 10;

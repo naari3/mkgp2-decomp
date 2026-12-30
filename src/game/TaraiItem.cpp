@@ -262,6 +262,21 @@ static inline void SpawnRing(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
+/* Held back by a barrier: pulled in, then gone. */
+static inline void TickTether(ItemObject *item, ItemWorkCommon *state) {
+    switch (item->subStep) {
+    case ITEM_STEP_SETUP:
+        item->StopNoShadow();
+        state->t = 0.0f;
+        state->lift = item->scale;
+        item->subStep++;
+    case ITEM_STEP_RUN:
+    default:
+        break;
+    }
+    item->PullBackThenFinish(&state->t, state->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+}
+
 /* On the kart it hit: wobbles over the driver's head for 20 frames and
  * drops on it; at the bottom the hit is applied (voice, SE_TARAI_HIT, the
  * ring effect on a hit). The tarai drops once, the gold tarai three times,
@@ -370,17 +385,7 @@ void Item_Tarai_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         item->EaseScale(3.0f * state->target->GetItemSizeFactor());
         break;
     case TARAI_TETHER:
-        switch (item->subStep) {
-        case ITEM_STEP_SETUP:
-            item->StopNoShadow();
-            state->t = 0.0f;
-            state->lift = item->scale;
-            item->subStep++;
-        case ITEM_STEP_RUN:
-        default:
-            break;
-        }
-        item->PullBackThenFinish(&state->t, state->lift, DEG_TO_RAD(5.0f), DEG_TO_RAD(5.0f));
+        TickTether(item, state);
         break;
     }
 }

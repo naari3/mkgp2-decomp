@@ -66,6 +66,49 @@ static inline void CloseMouth(PakkunFlowerWork *w) {
     w->pace = 1.0f;
 }
 
+/* Held back by a barrier: pulled in, then gone. */
+static inline void TickTether(ItemObject *self, PakkunFlowerWork *w) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        self->StopNoShadow();
+        w->tether = 0.0f;
+        w->tetherScale = self->scale;
+        CloseMouth(w);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    self->PullBackThenFinish(&w->tether, w->tetherScale, 0.0f, 0.0f);
+}
+
+static inline void Spawn(ItemObject *self, PakkunFlowerWork *w) {
+    w->spawned = 1;
+    self->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN);
+    self->sprite.ShowJoint("item_hati_joint");
+    self->sprite.HideJoint("item_flower_joint");
+    self->sprite.SetMatrixSourceEnabled(1);
+    w->thrown = 1;
+    self->sprite.flags = SPRITE_OWN_ANIM;
+    self->hitPriority = ITEMPRI_HEAVY;
+    self->hitState = ITEMHIT_OFF;
+    w->hand = ItemObject_AllocFromPool(Item_Tick_Null);
+    if (w->hand != 0) {
+        w->hand->pakkunFlower.aliased = w->aliased;
+        w->hand->common.active = 1;
+        w->hand->kind = ITEM_PAKKUN_FLOWER_HIT;
+        w->hand->parent = self;
+        w->hand->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN_56);
+        w->hand->sprite.HideJoint("item_hati_joint");
+        w->hand->sprite.ShowJoint("item_flower_joint");
+        w->hand->common.ownerSlot = w->ownerSlot;
+        w->hand->common.driver = w->driver;
+        w->hand->hitPriority = ITEMPRI_HEAVY;
+        w->hand->hitState = ITEMHIT_OFF;
+    }
+    w->pace = 1.0f;
+    self->SetState(ITEM_STATE_ACTIVE);
+}
+
 /* Per-frame tick of the pakkun flower item. On spawn it allocates its
  * partner object (ITEM_PAKKUN_FLOWER_HIT) and splits the two blade joints
  * between them. While ITEM_STATE_ACTIVE it is held or flying;
@@ -77,31 +120,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        w->spawned = 1;
-        self->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN);
-        self->sprite.ShowJoint("item_hati_joint");
-        self->sprite.HideJoint("item_flower_joint");
-        self->sprite.SetMatrixSourceEnabled(1);
-        w->thrown = 1;
-        self->sprite.flags = SPRITE_OWN_ANIM;
-        self->hitPriority = ITEMPRI_HEAVY;
-        self->hitState = ITEMHIT_OFF;
-        w->hand = ItemObject_AllocFromPool(Item_Tick_Null);
-        if (w->hand != 0) {
-            w->hand->pakkunFlower.aliased = w->aliased;
-            w->hand->common.active = 1;
-            w->hand->kind = ITEM_PAKKUN_FLOWER_HIT;
-            w->hand->parent = self;
-            w->hand->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN_56);
-            w->hand->sprite.HideJoint("item_hati_joint");
-            w->hand->sprite.ShowJoint("item_flower_joint");
-            w->hand->common.ownerSlot = w->ownerSlot;
-            w->hand->common.driver = w->driver;
-            w->hand->hitPriority = ITEMPRI_HEAVY;
-            w->hand->hitState = ITEMHIT_OFF;
-        }
-        w->pace = 1.0f;
-        self->SetState(ITEM_STATE_ACTIVE);
+        Spawn(self, w);
     case ITEM_STATE_ACTIVE:
         Item_PakkunFlower_LaunchAndTickStateMachine(self, w);
         break;
@@ -114,17 +133,7 @@ void Item_Tick_PakkunFlower(ItemObject *self) {
             PakkunFlower_FadeOut(self, w);
             break;
         case ITEM_REACT_TETHER:
-            switch (self->step) {
-            case ITEM_STEP_SETUP:
-                self->StopNoShadow();
-                w->tether = 0.0f;
-                w->tetherScale = self->scale;
-                CloseMouth(w);
-                self->step++;
-            case ITEM_STEP_RUN:
-                break;
-            }
-            self->PullBackThenFinish(&w->tether, w->tetherScale, 0.0f, 0.0f);
+            TickTether(self, w);
             break;
         case ITEM_REACT_TIMEOUT:
             PakkunFlower_FadeOut(self, w);
@@ -238,6 +247,20 @@ static inline void TickHeld(ItemObject *self, PakkunFlowerWork *w) {
     }
 }
 
+/* Stands on the ground for 120 frames while its child grows. */
+static inline void Plant(ItemObject *self, PakkunFlowerWork *w) {
+    self->BeginTracking();
+    if (w->hand != 0) {
+        ItemTracker_AcquireLock(w->hand);
+        ItemTracker_SetTrackPhase(w->hand, 0);
+    }
+    w->timers[0] = 120;
+    if (w->hand != 0) {
+        w->hand->sprite.SetAnim(PAKKUNANIM_GROW);
+    }
+    self->NextSubStep();
+}
+
 /* Held, flying and landed states of the pakkun flower item and its partner
  * object. Sub-state 1 holds it in the kart's hand until it is thrown,
  * sub-state 2 flies it until it lands, and sub-state 3 lets the partner spin
@@ -298,16 +321,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
     case PAKKUN_PLANTED:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->BeginTracking();
-            if (w->hand != 0) {
-                ItemTracker_AcquireLock(w->hand);
-                ItemTracker_SetTrackPhase(w->hand, 0);
-            }
-            w->timers[0] = 120;
-            if (w->hand != 0) {
-                w->hand->sprite.SetAnim(PAKKUNANIM_GROW);
-            }
-            self->NextSubStep();
+            Plant(self, w);
         case PAKKUN_GROW:
             if (w->hand != 0) {
                 float x = w->hand->sprite.frame;
@@ -436,6 +450,20 @@ enum PakkunFlowerState {
 enum PakkunPickStep { PAKKUN_PICK_START, PAKKUN_PICK_SEARCH };
 enum PakkunBiteStep { PAKKUN_BITE_START, PAKKUN_BITE_TURN, PAKKUN_BITE_SNAP };
 
+/* Turns to the kart; bites within 100, lets it go beyond 300. */
+static inline void TurnToBite(ItemObject *item, float yaw, float dist, ItemObject *hand) {
+    hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(5.0f));
+    if (dist < 100.0f) {
+        hand->sprite.SetAnim(PAKKUNANIM_BITE);
+        ItemTracker_SetTrackPhase(hand, 1);
+        SoundMgr_PlaySE_Positional(SE_PAKKUN_BITE, item->position);
+        hand->flowerReturn.step++;
+    } else if (300.0f < dist || hand->common.timers[0] == 0) {
+        hand->flowerReturn.state = PAKKUN_PICK;
+        hand->flowerReturn.step = 0;
+    }
+}
+
 /* Pakkun flower homing state machine. PICK takes the nearest racer within
  * 300 units, BITE turns toward it (5 deg/frame) until within 100 units or
  * 30 frames, then swings back (10 deg/frame) until the tracker reports the
@@ -496,16 +524,7 @@ void Item_PakkunFlower_ReturnAndAcquireTarget(ItemObject *item, PakkunFlowerWork
             hand->common.timers[0] = 30;
             hand->flowerReturn.step++;
         case PAKKUN_BITE_TURN:
-            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(5.0f));
-            if (dist < 100.0f) {
-                hand->sprite.SetAnim(PAKKUNANIM_BITE);
-                ItemTracker_SetTrackPhase(hand, 1);
-                SoundMgr_PlaySE_Positional(SE_PAKKUN_BITE, item->position);
-                hand->flowerReturn.step++;
-            } else if (300.0f < dist || hand->common.timers[0] == 0) {
-                hand->flowerReturn.state = PAKKUN_PICK;
-                hand->flowerReturn.step = 0;
-            }
+            TurnToBite(item, yaw, dist, hand);
             break;
         case PAKKUN_BITE_SNAP:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, DEG_TO_RAD(10.0f));

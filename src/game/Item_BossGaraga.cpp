@@ -271,11 +271,27 @@ enum GaragaCaptureSubStep {
     GARAGA_LET_GO = 3 /* winds the beam down and fades */
 };
 
+static inline void PlaceMouth(ItemObject *self, ItemWorkCommon *sub) {
+    Mtx44 m;
+    if (sub->fx) {
+        Matrix4_Identity(m);
+        Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
+        Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);
+        Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
+        Matrix4_RotateZXY(m, self->rotation);
+        Mtx44_Translate(m, m, self->position);
+        if (self->sprite.animated != 0) {
+            sub->fx->BossGaraga_FollowItem(m, sub->animSpeed);
+        } else {
+            sub->fx->BossGaraga_FollowItem(m, 0.0f);
+        }
+    }
+}
+
 /* On the kart it hit: rises above it, beams it up and holds it while it
  * spins under ITEMFX_BOSS_GARAGA; lets go and fades when that ends or an
  * item strikes the kart (ITEMFX_ITEM_STRUCK). */
 void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
-    Mtx44 m;
     Vec riseTarget;
     Vec hoverTarget;
     Vec kartPos;
@@ -356,19 +372,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         self->HideInFirstPerson(sub->target);
-        if (sub->fx) {
-            Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), m, m);
-            Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 1.0f, m, m);
-            Mtx44_Scale_Uniform(1.8f * self->scale, m, m);
-            Matrix4_RotateZXY(m, self->rotation);
-            Mtx44_Translate(m, m, self->position);
-            if (self->sprite.animated != 0) {
-                sub->fx->BossGaraga_FollowItem(m, sub->animSpeed);
-            } else {
-                sub->fx->BossGaraga_FollowItem(m, 0.0f);
-            }
-        }
+        PlaceMouth(self, sub);
         break;
     case ITEM_CLING_KNOCKED_OFF:
         self->sprite.animated = 1;

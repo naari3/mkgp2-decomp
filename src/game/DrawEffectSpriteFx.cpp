@@ -396,11 +396,47 @@ void Item_RisingTextSprite_Update(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
+static inline void TickParticles(DrawEffect *self, int &allDead, int &i) {
+    float edge;
+    edge = 50.0f;
+    for (i = 0; i < 36; i++) {
+        if (self->work.particles[i].dead == 0) {
+            if (self->work.particles[i].delay != 0) {
+                self->work.particles[i].delay--;
+            } else {
+                self->work.particles[i].vy += 0.1f;
+                self->work.particles[i].x += self->work.particles[i].vx;
+                self->work.particles[i].y += self->work.particles[i].vy;
+                self->work.particles[i].rot =
+                    Angle_Wrap(self->work.particles[i].rot + self->work.particles[i].vrot);
+                if (self->work.particles[i].x < -edge) {
+                    self->work.particles[i].dead = 1;
+                }
+                if (690.0f < self->work.particles[i].x) {
+                    self->work.particles[i].dead = 1;
+                }
+                if (self->work.particles[i].y < -edge) {
+                    self->work.particles[i].dead = 1;
+                }
+                if (530.0f < self->work.particles[i].y) {
+                    self->work.particles[i].dead = 1;
+                }
+            }
+        }
+        if (self->work.particles[i].dead == 0) {
+            allDead = 0;
+        }
+    }
+    if (allDead) {
+        delete[] self->work.particles;
+        self->Free();
+    }
+}
+
 /* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out
  * of the screen centre, half of them a little later and behind, falling until
  * they leave the screen. */
 void Effect_ParticleBurst_Update(DrawEffect *self) {
-    float edge;
     int i;
     float speed;
 
@@ -442,39 +478,7 @@ void Effect_ParticleBurst_Update(DrawEffect *self) {
         self->slot.drawArg = self;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
-        edge = 50.0f;
-        for (i = 0; i < 36; i++) {
-            if (self->work.particles[i].dead == 0) {
-                if (self->work.particles[i].delay != 0) {
-                    self->work.particles[i].delay--;
-                } else {
-                    self->work.particles[i].vy += 0.1f;
-                    self->work.particles[i].x += self->work.particles[i].vx;
-                    self->work.particles[i].y += self->work.particles[i].vy;
-                    self->work.particles[i].rot =
-                        Angle_Wrap(self->work.particles[i].rot + self->work.particles[i].vrot);
-                    if (self->work.particles[i].x < -edge) {
-                        self->work.particles[i].dead = 1;
-                    }
-                    if (690.0f < self->work.particles[i].x) {
-                        self->work.particles[i].dead = 1;
-                    }
-                    if (self->work.particles[i].y < -edge) {
-                        self->work.particles[i].dead = 1;
-                    }
-                    if (530.0f < self->work.particles[i].y) {
-                        self->work.particles[i].dead = 1;
-                    }
-                }
-            }
-            if (self->work.particles[i].dead == 0) {
-                allDead = 0;
-            }
-        }
-        if (allDead) {
-            delete[] self->work.particles;
-            self->Free();
-        }
+        TickParticles(self, allDead, i);
         break;
     }
 }

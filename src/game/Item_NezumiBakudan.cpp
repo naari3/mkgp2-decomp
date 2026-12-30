@@ -70,6 +70,26 @@ static inline void TickHeld(ItemObject *self, OrbitItemWork *sub) {
     }
 }
 
+static inline void TickReact(ItemObject *self, OrbitItemWork *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        SpawnSmallExplosion(self, sub);
+        self->Finish();
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        SpawnSmallExplosion(self, sub);
+        self->Finish();
+        break;
+    case ITEM_REACT_PUSHED:
+        Item_NezumiBakudan_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        SpawnSmallExplosion(self, sub);
+        self->Finish();
+        break;
+    }
+}
+
 /* The mouse bomb's tick: in the hand, then dropped and circling on the
  * ground; a kart that runs into it sets off a small explosion there. */
 void Item_Tick_NezumiBakudan(ItemObject *self) {
@@ -94,23 +114,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         }
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            SpawnSmallExplosion(self, sub);
-            self->Finish();
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            SpawnSmallExplosion(self, sub);
-            self->Finish();
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_NezumiBakudan_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            SpawnSmallExplosion(self, sub);
-            self->Finish();
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         DrawEffect_FinishAndClear(&sub->fx);

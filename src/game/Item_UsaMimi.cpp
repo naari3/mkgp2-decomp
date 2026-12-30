@@ -79,6 +79,29 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+static inline void TickReact(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->mode) {
+    case ITEM_REACT_HIT_KART:
+        Item_UsaMimi_HitRebound(self, sub);
+        break;
+    case ITEM_REACT_BLOCKED:
+        Item_UsaMimi_DropAndFade(self, sub);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        Item_UsaMimi_DropAndFade(self, sub);
+        break;
+    case ITEM_REACT_PUSHED:
+        Item_UsaMimi_OrbitBack(self, sub);
+        break;
+    case ITEM_REACT_WALL:
+        Item_UsaMimi_DropAndFade(self, sub);
+        break;
+    case ITEM_REACT_TIMEOUT:
+        Item_UsaMimi_DropAndFade(self, sub);
+        break;
+    }
+}
+
 /* The rabbit ears' states: held, then thrown (speed 10) and homing; by the
  * reaction its flight ends in. */
 void Item_Tick_UsaMimi(ItemObject *self) {
@@ -100,26 +123,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
         }
         break;
     case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_UsaMimi_HitRebound(self, sub);
-            break;
-        case ITEM_REACT_BLOCKED:
-            Item_UsaMimi_DropAndFade(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_UsaMimi_DropAndFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_UsaMimi_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_UsaMimi_DropAndFade(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_UsaMimi_DropAndFade(self, sub);
-            break;
-        }
+        TickReact(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();

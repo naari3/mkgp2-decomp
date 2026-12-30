@@ -66,6 +66,31 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w);
 static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w);
 static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w);
 
+static inline void Spawn(ItemObject *self, ThrownItemWork *w) {
+    switch (self->kind) {
+    case ITEM_ONBORO_HANDLE:
+        self->sprite.Init(ITEMMODEL_IT_C_03_OLD_HANDLE);
+        break;
+    case ITEM_DEKATIBI_TIYA:
+        self->sprite.Init(ITEMMODEL_IT_C_02_DEKACHIBI_TIRE);
+        break;
+    case ITEM_KAKUKAKU_TIYA:
+        self->sprite.Init(ITEMMODEL_IT_C_01_KAKU_TIRE);
+        break;
+    }
+    self->sprite.SetMatrixSourceEnabled(1);
+    w->applyTransform = 1;
+    self->sprite.flags = SPRITE_OWN_ANIM;
+    self->hitPriority = ITEMPRI_LIGHT;
+    self->hitState = ITEMHIT_OFF;
+    w->frame = 0.0f;
+    w->fx = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
+    if (w->fx != 0) {
+        w->fx->variant = self->kind;
+    }
+    self->SetState(ITEM_STATE_ACTIVE);
+}
+
 /* A thrown kart part: held and thrown at its target; it rebounds off the
  * kart it hits, breaks up on an item or a wall, circles a kart that pushes
  * it, or falls and fades. The kakukaku tyre carries its smoke and glow
@@ -78,28 +103,7 @@ void Item_Tick_KartPart(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        switch (self->kind) {
-        case ITEM_ONBORO_HANDLE:
-            self->sprite.Init(ITEMMODEL_IT_C_03_OLD_HANDLE);
-            break;
-        case ITEM_DEKATIBI_TIYA:
-            self->sprite.Init(ITEMMODEL_IT_C_02_DEKACHIBI_TIRE);
-            break;
-        case ITEM_KAKUKAKU_TIYA:
-            self->sprite.Init(ITEMMODEL_IT_C_01_KAKU_TIRE);
-            break;
-        }
-        self->sprite.SetMatrixSourceEnabled(1);
-        w->applyTransform = 1;
-        self->sprite.flags = SPRITE_OWN_ANIM;
-        self->hitPriority = ITEMPRI_LIGHT;
-        self->hitState = ITEMHIT_OFF;
-        w->frame = 0.0f;
-        w->fx = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
-        if (w->fx != 0) {
-            w->fx->variant = self->kind;
-        }
-        self->SetState(ITEM_STATE_ACTIVE);
+        Spawn(self, w);
     case ITEM_STATE_ACTIVE:
         Item_KartPart_HeldThrown(self, w);
         break;

@@ -366,6 +366,54 @@ void Effect_KartOrbitSpark_Update(DrawEffect *self) {
     self->PlaceSlotUnturned();
 }
 
+static inline void SmokePiece_Setup(DrawEffect *self) {
+    switch (self->work.smoke.kind) {
+    case SMOKE_WHITE:
+        self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
+        break;
+    case SMOKE_SIRATAMA:
+        self->slot.BindResourceEx(FXMODEL_SMOKE_SIRATAMA_W);
+        break;
+    case SMOKE_CURSE:
+        self->slot.BindResourceEx(FXMODEL_SMOKE_CURSE_PURPLE);
+        break;
+    }
+    Vec3_Copy(&self->slot.color, &self->work.offset);
+    if (self->work.smoke.grows == 0) {
+        self->work.piece.grow = 1.0f;
+    } else {
+        self->work.piece.grow = 0.0f;
+    }
+    switch (self->work.smoke.size) {
+    case SMOKE_SMALL:
+        self->work.piece.size = 0.5f * Rand_RangeFloat(0.8f, 1.2f);
+        break;
+    case SMOKE_NORMAL:
+        self->work.piece.size = Rand_RangeFloat(0.8f, 1.2f);
+        break;
+    case SMOKE_LARGE:
+        self->work.piece.size = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
+        break;
+    case SMOKE_HUGE:
+        self->work.piece.size = 2.5f * Rand_RangeFloat(0.8f, 1.2f);
+        break;
+    }
+    if (self->work.smoke.grows == 0) {
+        self->work.piece.alpha = 0.0f;
+    } else {
+        self->work.piece.alpha = 1.0f;
+    }
+    self->TiltAtRandom(180.0f);
+    self->work.piece.spin = Rand_Angle(-2.0f, 2.0f);
+    if (self->work.driver) {
+        self->work.driver->GetRootPosition(&self->work.offset);
+    }
+    Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
+    self->work.timers[0] = 15;
+    self->work.piece.pull = 1.0f;
+    ++self->state;
+}
+
 /* One smoke puff (work.smoke), tinted by work.offset, growing or fading in
  * and drifting with the kart it belongs to. */
 void Effect_SmokePiece_Update(DrawEffect *self) {
@@ -373,51 +421,7 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     Vec delta;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        switch (self->work.smoke.kind) {
-        case SMOKE_WHITE:
-            self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
-            break;
-        case SMOKE_SIRATAMA:
-            self->slot.BindResourceEx(FXMODEL_SMOKE_SIRATAMA_W);
-            break;
-        case SMOKE_CURSE:
-            self->slot.BindResourceEx(FXMODEL_SMOKE_CURSE_PURPLE);
-            break;
-        }
-        Vec3_Copy(&self->slot.color, &self->work.offset);
-        if (self->work.smoke.grows == 0) {
-            self->work.piece.grow = 1.0f;
-        } else {
-            self->work.piece.grow = 0.0f;
-        }
-        switch (self->work.smoke.size) {
-        case SMOKE_SMALL:
-            self->work.piece.size = 0.5f * Rand_RangeFloat(0.8f, 1.2f);
-            break;
-        case SMOKE_NORMAL:
-            self->work.piece.size = Rand_RangeFloat(0.8f, 1.2f);
-            break;
-        case SMOKE_LARGE:
-            self->work.piece.size = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
-            break;
-        case SMOKE_HUGE:
-            self->work.piece.size = 2.5f * Rand_RangeFloat(0.8f, 1.2f);
-            break;
-        }
-        if (self->work.smoke.grows == 0) {
-            self->work.piece.alpha = 0.0f;
-        } else {
-            self->work.piece.alpha = 1.0f;
-        }
-        self->TiltAtRandom(180.0f);
-        self->work.piece.spin = Rand_Angle(-2.0f, 2.0f);
-        if (self->work.driver) {
-            self->work.driver->GetRootPosition(&self->work.offset);
-        }
-        Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
-        self->work.timers[0] = 15;
-        self->work.piece.pull = 1.0f;
-        ++self->state;
+        SmokePiece_Setup(self);
         break;
     case DRAWEFFECT_STATE_RUN:
         Float_GrowTo(&self->work.piece.grow, 0.3f, 1.0f);
@@ -477,6 +481,61 @@ void Effect_SmokePiece_Update(DrawEffect *self) {
     self->HideInFirstPerson();
 }
 
+static inline void HitSplash_Setup(DrawEffect *self) {
+    switch (self->variant) {
+    case HITSPLASH_OIL:
+        self->slot.BindResourceEx(FXMODEL_OIL_HANE);
+        break;
+    case HITSPLASH_PIE:
+        self->slot.BindResourceEx(FXMODEL_TIP_PIE);
+        break;
+    case HITSPLASH_INK:
+        self->slot.BindResourceEx(FXMODEL_TIP_INK);
+        break;
+    case HITSPLASH_MARIO_SPARK:
+        self->slot.BindResourceEx(FXMODEL_SPARK_MARIO);
+        break;
+    case HITSPLASH_LUIGI_SPARK:
+        self->slot.BindResourceEx(FXMODEL_SPARK_LUIGI);
+        break;
+    }
+    self->work.hitBurst.size = Rand_RangeFloat(0.7f, 1.3f);
+    switch (self->variant) {
+    case HITSPLASH_OIL:
+        break;
+    case HITSPLASH_PIE:
+        self->work.hitBurst.size *= 3.0f;
+        break;
+    case HITSPLASH_INK:
+        break;
+    case HITSPLASH_MARIO_SPARK:
+        self->work.hitBurst.size *= 0.3f;
+        break;
+    case HITSPLASH_LUIGI_SPARK:
+        self->work.hitBurst.size *= 0.3f;
+        break;
+    }
+    if (self->work.hitSplash.big) {
+        self->work.hitBurst.size *= 3.0f;
+    }
+    self->work.hitBurst.life = 1.0f;
+    self->work.hitBurst.stretch = Rand_RangeFloat(-0.5f, 0.5f);
+    self->TiltAtRandom(180.0f);
+    self->work.hitBurst.spin = Rand_Angle(-10.0f, 10.0f);
+    self->work.timers[0] = 30;
+    if (self->work.driver) {
+        self->work.driver->GetRootPosition(&self->work.offset);
+    }
+    if (self->work.item) {
+        Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.item->position);
+        Rand_RangeFloat(-5.0f, 5.0f);
+        Rand_RangeFloat(-5.0f, 5.0f);
+        Rand_RangeFloat(-5.0f, 5.0f);
+        self->work.hitBurst.homing = Rand_RangeFloat(0.5f, 1.5f);
+    }
+    ++self->state;
+}
+
 /* One splash piece of a hit (HitSplashVariant; three times the size with
  * work.hitSplash.big), spinning, thrown out along vel and moving with the kart it belongs to. */
 void Effect_HitSplash_Update(DrawEffect *self) {
@@ -484,58 +543,7 @@ void Effect_HitSplash_Update(DrawEffect *self) {
     Vec delta;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        switch (self->variant) {
-        case HITSPLASH_OIL:
-            self->slot.BindResourceEx(FXMODEL_OIL_HANE);
-            break;
-        case HITSPLASH_PIE:
-            self->slot.BindResourceEx(FXMODEL_TIP_PIE);
-            break;
-        case HITSPLASH_INK:
-            self->slot.BindResourceEx(FXMODEL_TIP_INK);
-            break;
-        case HITSPLASH_MARIO_SPARK:
-            self->slot.BindResourceEx(FXMODEL_SPARK_MARIO);
-            break;
-        case HITSPLASH_LUIGI_SPARK:
-            self->slot.BindResourceEx(FXMODEL_SPARK_LUIGI);
-            break;
-        }
-        self->work.hitBurst.size = Rand_RangeFloat(0.7f, 1.3f);
-        switch (self->variant) {
-        case HITSPLASH_OIL:
-            break;
-        case HITSPLASH_PIE:
-            self->work.hitBurst.size *= 3.0f;
-            break;
-        case HITSPLASH_INK:
-            break;
-        case HITSPLASH_MARIO_SPARK:
-            self->work.hitBurst.size *= 0.3f;
-            break;
-        case HITSPLASH_LUIGI_SPARK:
-            self->work.hitBurst.size *= 0.3f;
-            break;
-        }
-        if (self->work.hitSplash.big) {
-            self->work.hitBurst.size *= 3.0f;
-        }
-        self->work.hitBurst.life = 1.0f;
-        self->work.hitBurst.stretch = Rand_RangeFloat(-0.5f, 0.5f);
-        self->TiltAtRandom(180.0f);
-        self->work.hitBurst.spin = Rand_Angle(-10.0f, 10.0f);
-        self->work.timers[0] = 30;
-        if (self->work.driver) {
-            self->work.driver->GetRootPosition(&self->work.offset);
-        }
-        if (self->work.item) {
-            Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.item->position);
-            Rand_RangeFloat(-5.0f, 5.0f);
-            Rand_RangeFloat(-5.0f, 5.0f);
-            Rand_RangeFloat(-5.0f, 5.0f);
-            self->work.hitBurst.homing = Rand_RangeFloat(0.5f, 1.5f);
-        }
-        ++self->state;
+        HitSplash_Setup(self);
         break;
     case DRAWEFFECT_STATE_RUN:
         break;

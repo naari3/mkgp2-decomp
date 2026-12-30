@@ -566,6 +566,70 @@ void Item_Tick_Food(ItemObject *self) {
     Timers_Tick(w->timers);
 }
 
+static inline void Mushroom_Spawn(ItemObject *self, HeldPropWork *w) {
+    switch (self->kind) {
+    case ITEM_MIRACLE_KINOKO:
+        self->sprite.Init(ITEMMODEL_IT_Q_00_MIRACLE_KINOKO);
+        break;
+    case ITEM_DASH_KINOKO:
+        self->sprite.Init(ITEMMODEL_IT_F_00_DASH_KINOKO);
+        break;
+    case ITEM_GENKI_KINOKO:
+        self->sprite.Init(ITEMMODEL_IT_Q_04_GENKI_KINOKO);
+        break;
+    case ITEM_KYODAIKA_KINOKO:
+        self->sprite.Init(ITEMMODEL_IT_F_04_BIG_KINOKO);
+        break;
+    case ITEM_KYUUSYUU_KINOKO:
+        self->sprite.Init(ITEMMODEL_IT_F_01_KYUSYU_KINOKO);
+        break;
+    case ITEM_NURUNURU_KINOKO:
+        self->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
+        break;
+    case ITEM_TOUMEI_KINOKO:
+        self->sprite.Init(ITEMMODEL_IT_F_02_TOUMEI_KINOKO);
+        break;
+    case ITEM_HEAVY_KINOKO:
+        self->sprite.Init(ITEMMODEL_IT_F_07_HEAVY_KINOKO);
+        break;
+    }
+    self->sprite.flags = SPRITE_OWN_ANIM;
+    self->ShowTransparent();
+    w->fade = 0.0f;
+    w->phase = 0.0f;
+    w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
+    switch (self->kind) {
+    case ITEM_MIRACLE_KINOKO:
+        w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
+        break;
+    case ITEM_DASH_KINOKO:
+        break;
+    case ITEM_GENKI_KINOKO:
+        self->sprite.SetAnim(3);
+        w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
+        break;
+    case ITEM_KYODAIKA_KINOKO:
+        break;
+    case ITEM_KYUUSYUU_KINOKO:
+        w->fx = DrawEffect_SpawnDirect(Effect_Kyuusyuu_Init);
+        break;
+    case ITEM_NURUNURU_KINOKO:
+        self->sprite.ShowJoint("item_a_nuru_k_joint");
+        self->sprite.HideJoint("item_b_nuru_effect_joint");
+        w->child = ItemObject_AllocFromPool(Item_Tick_Null);
+        if (w->child != 0) {
+            w->child->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
+            w->child->sprite.SetTranslateDxDy(0.0f, -(1.0f / 120.0f));
+            w->child->sprite.HideJoint("item_a_nuru_k_joint");
+            w->child->sprite.ShowJoint("item_b_nuru_effect_joint");
+            w->child->sprite.SetMatrixSourceEnabled(1);
+        }
+        break;
+    }
+    w->timers[0] = 0;
+    self->SetState(ITEM_STATE_ACTIVE);
+}
+
 /* The mushrooms (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the
  * character until the holder lets go of it. ITEM_KYODAIKA_KINOKO pulses its
  * scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a second
@@ -584,67 +648,7 @@ void Item_Tick_Mushroom(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        switch (self->kind) {
-        case ITEM_MIRACLE_KINOKO:
-            self->sprite.Init(ITEMMODEL_IT_Q_00_MIRACLE_KINOKO);
-            break;
-        case ITEM_DASH_KINOKO:
-            self->sprite.Init(ITEMMODEL_IT_F_00_DASH_KINOKO);
-            break;
-        case ITEM_GENKI_KINOKO:
-            self->sprite.Init(ITEMMODEL_IT_Q_04_GENKI_KINOKO);
-            break;
-        case ITEM_KYODAIKA_KINOKO:
-            self->sprite.Init(ITEMMODEL_IT_F_04_BIG_KINOKO);
-            break;
-        case ITEM_KYUUSYUU_KINOKO:
-            self->sprite.Init(ITEMMODEL_IT_F_01_KYUSYU_KINOKO);
-            break;
-        case ITEM_NURUNURU_KINOKO:
-            self->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
-            break;
-        case ITEM_TOUMEI_KINOKO:
-            self->sprite.Init(ITEMMODEL_IT_F_02_TOUMEI_KINOKO);
-            break;
-        case ITEM_HEAVY_KINOKO:
-            self->sprite.Init(ITEMMODEL_IT_F_07_HEAVY_KINOKO);
-            break;
-        }
-        self->sprite.flags = SPRITE_OWN_ANIM;
-        self->ShowTransparent();
-        w->fade = 0.0f;
-        w->phase = 0.0f;
-        w->driver->GetJointTranslation(KARTJOINT_HAND, &self->position);
-        switch (self->kind) {
-        case ITEM_MIRACLE_KINOKO:
-            w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
-            break;
-        case ITEM_DASH_KINOKO:
-            break;
-        case ITEM_GENKI_KINOKO:
-            self->sprite.SetAnim(3);
-            w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
-            break;
-        case ITEM_KYODAIKA_KINOKO:
-            break;
-        case ITEM_KYUUSYUU_KINOKO:
-            w->fx = DrawEffect_SpawnDirect(Effect_Kyuusyuu_Init);
-            break;
-        case ITEM_NURUNURU_KINOKO:
-            self->sprite.ShowJoint("item_a_nuru_k_joint");
-            self->sprite.HideJoint("item_b_nuru_effect_joint");
-            w->child = ItemObject_AllocFromPool(Item_Tick_Null);
-            if (w->child != 0) {
-                w->child->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
-                w->child->sprite.SetTranslateDxDy(0.0f, -(1.0f / 120.0f));
-                w->child->sprite.HideJoint("item_a_nuru_k_joint");
-                w->child->sprite.ShowJoint("item_b_nuru_effect_joint");
-                w->child->sprite.SetMatrixSourceEnabled(1);
-            }
-            break;
-        }
-        w->timers[0] = 0;
-        self->SetState(ITEM_STATE_ACTIVE);
+        Mushroom_Spawn(self, w);
     case ITEM_STATE_ACTIVE:
         break;
     }
@@ -888,6 +892,100 @@ void Item_Tick_KartGear(ItemObject *self) {
     }
 }
 
+static inline void Powerup_React(ItemObject *self, HandheldItemWork *sub) {
+    switch (self->kind) {
+    case ITEM_STAR:
+        ItemObject_Tick_Star(self, sub);
+        break;
+    case ITEM_SPECIAL_COIN_L:
+        SpinDrop_Tick(self, sub);
+        break;
+    case ITEM_SPECIAL_COIN_M:
+        SpinDrop_Tick(self, sub);
+        break;
+    case ITEM_FAIRY:
+        ItemObject_Tick_Fairy(self, sub);
+        break;
+    case ITEM_MONSTER_SHIELD:
+        ItemObject_Tick_MonsterShield(self, sub);
+        break;
+    case ITEM_USO_ALARM:
+        ItemObject_Tick_UsoAlarm(self, sub);
+        break;
+    }
+}
+
+static inline void Powerup_Spawn(ItemObject *self, HandheldItemWork *sub) {
+    switch (self->kind) {
+    case ITEM_STAR:
+        self->variant = POWERUPKIND_STAR;
+        break;
+    case ITEM_SPECIAL_COIN_L:
+        self->variant = POWERUPKIND_SPECIAL_COIN_L;
+        break;
+    case ITEM_SPECIAL_COIN_M:
+        self->variant = POWERUPKIND_SPECIAL_COIN_M;
+        break;
+    case ITEM_FAIRY:
+        self->variant = POWERUPKIND_FAIRY;
+        break;
+    case ITEM_MONSTER_SHIELD:
+        self->variant = POWERUPKIND_MONSTER_SHIELD;
+        break;
+    case ITEM_USO_ALARM:
+        self->variant = POWERUPKIND_USO_ALARM;
+        break;
+    }
+    switch (self->kind) {
+    case ITEM_STAR:
+        self->sprite.Init(ITEMMODEL_IT_L_00_STAR);
+        break;
+    case ITEM_SPECIAL_COIN_L:
+        self->sprite.Init(ITEMMODEL_IT_L_04_SPECIAL_COIN_L);
+        break;
+    case ITEM_SPECIAL_COIN_M:
+        self->sprite.Init(ITEMMODEL_IT_L_04_SPECIAL_COIN_M);
+        break;
+    case ITEM_FAIRY:
+        self->sprite.Init(ITEMMODEL_IT_S_04_FAIRY);
+        break;
+    case ITEM_MONSTER_SHIELD:
+        self->sprite.Init(ITEMMODEL_IT_T_00_MONSTER_SHIELD);
+        break;
+    case ITEM_USO_ALARM:
+        self->sprite.Init(ITEMMODEL_IT_E_04_USO_ALARM);
+        break;
+    }
+    self->sprite.flags = SPRITE_OWN_ANIM;
+    self->sprite.alpha = 0.0f;
+    sub->applyTransform = 1;
+    sub->angle = 0.0f;
+    switch (self->kind) {
+    case ITEM_STAR:
+        sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
+        break;
+    case ITEM_SPECIAL_COIN_L:
+    case ITEM_SPECIAL_COIN_M:
+        sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
+        break;
+    case ITEM_FAIRY:
+        self->sprite.SetAnim(FAIRYANIM_HELD);
+        sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
+        break;
+    case ITEM_MONSTER_SHIELD:
+        self->sprite.HideJoint("itrm_pink_joint");
+        self->sprite.ShowJoint("itrm_orange_joint");
+        self->sprite.HideJoint("itrm_mizuiro_joint");
+        sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
+        break;
+    case ITEM_USO_ALARM:
+        self->sprite.SetAnim(USOALARMANIM_HELD);
+        break;
+    }
+    self->sprite.SetMatrixSourceEnabled(1);
+    self->state = ITEM_STATE_ACTIVE;
+}
+
 /* ITEM_STAR..ITEM_USO_ALARM (star, the two special coins, fairy, monster
  * shield, fake alarm). Holds the item in the character's hand with a
  * per-kind offset and rotation, launches or drops it on the hold flag, then
@@ -903,74 +1001,7 @@ void Item_Tick_Powerup(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        switch (self->kind) {
-        case ITEM_STAR:
-            self->variant = POWERUPKIND_STAR;
-            break;
-        case ITEM_SPECIAL_COIN_L:
-            self->variant = POWERUPKIND_SPECIAL_COIN_L;
-            break;
-        case ITEM_SPECIAL_COIN_M:
-            self->variant = POWERUPKIND_SPECIAL_COIN_M;
-            break;
-        case ITEM_FAIRY:
-            self->variant = POWERUPKIND_FAIRY;
-            break;
-        case ITEM_MONSTER_SHIELD:
-            self->variant = POWERUPKIND_MONSTER_SHIELD;
-            break;
-        case ITEM_USO_ALARM:
-            self->variant = POWERUPKIND_USO_ALARM;
-            break;
-        }
-        switch (self->kind) {
-        case ITEM_STAR:
-            self->sprite.Init(ITEMMODEL_IT_L_00_STAR);
-            break;
-        case ITEM_SPECIAL_COIN_L:
-            self->sprite.Init(ITEMMODEL_IT_L_04_SPECIAL_COIN_L);
-            break;
-        case ITEM_SPECIAL_COIN_M:
-            self->sprite.Init(ITEMMODEL_IT_L_04_SPECIAL_COIN_M);
-            break;
-        case ITEM_FAIRY:
-            self->sprite.Init(ITEMMODEL_IT_S_04_FAIRY);
-            break;
-        case ITEM_MONSTER_SHIELD:
-            self->sprite.Init(ITEMMODEL_IT_T_00_MONSTER_SHIELD);
-            break;
-        case ITEM_USO_ALARM:
-            self->sprite.Init(ITEMMODEL_IT_E_04_USO_ALARM);
-            break;
-        }
-        self->sprite.flags = SPRITE_OWN_ANIM;
-        self->sprite.alpha = 0.0f;
-        sub->applyTransform = 1;
-        sub->angle = 0.0f;
-        switch (self->kind) {
-        case ITEM_STAR:
-            sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
-            break;
-        case ITEM_SPECIAL_COIN_L:
-        case ITEM_SPECIAL_COIN_M:
-            sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
-            break;
-        case ITEM_FAIRY:
-            self->sprite.SetAnim(FAIRYANIM_HELD);
-            sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
-            break;
-        case ITEM_MONSTER_SHIELD:
-            self->sprite.HideJoint("itrm_pink_joint");
-            self->sprite.ShowJoint("itrm_orange_joint");
-            self->sprite.HideJoint("itrm_mizuiro_joint");
-            sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
-            break;
-        case ITEM_USO_ALARM:
-            self->sprite.SetAnim(USOALARMANIM_HELD);
-            break;
-        }
-        self->sprite.SetMatrixSourceEnabled(1);
-        self->state = ITEM_STATE_ACTIVE;
+        Powerup_Spawn(self, sub);
     case ITEM_STATE_ACTIVE:
         self->FadeIn(0.1f);
         Vec3_Copy(&ofs, &g_powerupPoses[self->variant].ofs);
@@ -1005,26 +1036,7 @@ void Item_Tick_Powerup(ItemObject *self) {
         }
         break;
     case ITEM_STATE_REACT:
-        switch (self->kind) {
-        case ITEM_STAR:
-            ItemObject_Tick_Star(self, sub);
-            break;
-        case ITEM_SPECIAL_COIN_L:
-            SpinDrop_Tick(self, sub);
-            break;
-        case ITEM_SPECIAL_COIN_M:
-            SpinDrop_Tick(self, sub);
-            break;
-        case ITEM_FAIRY:
-            ItemObject_Tick_Fairy(self, sub);
-            break;
-        case ITEM_MONSTER_SHIELD:
-            ItemObject_Tick_MonsterShield(self, sub);
-            break;
-        case ITEM_USO_ALARM:
-            ItemObject_Tick_UsoAlarm(self, sub);
-            break;
-        }
+        Powerup_React(self, sub);
         break;
     case ITEM_STATE_DONE:
         self->Dispose();
@@ -1501,6 +1513,21 @@ enum CongaSubStep {
     CONGA_FADE_OUT = 1
 };
 
+/* Every 30 frames the drums reach the karts within 200. */
+static inline void Conga_HitAround(ItemObject *self, HornWork *w) {
+    ItemObject hit;
+    if (w->timers[0] == 0) {
+        memcpy(&hit, self, sizeof(ItemObject));
+        hit.kind = ITEM_CONGA;
+        hit.sprite.modelIndex = ITEMMODEL_NONE_9B;
+        ((HornWork *)hit.work)->aliased = w->aliased;
+        Vec3_Copy(&hit.position, &self->position);
+        hit.scale = 200.0f;
+        hit.PropagateHitToDriversInRadius(w->driver);
+        w->timers[0] = 30;
+    }
+}
+
 /* The conga (ITEM_CONGA, it_r_05_conga.dat), a drum whose beat hits karts
  * around the holder. CONGA_IN_HAND shows the conga in the character's hand and
  * fades it in, starting its SE once it is triggered. CONGA_BEAT grows the ring
@@ -1508,7 +1535,6 @@ enum CongaSubStep {
  * range every 30 frames, then fades out. */
 void Item_Tick_Conga(ItemObject *self) {
     HornWork *w = (HornWork *)self->work;
-    ItemObject hit;
     float root[4][4];
     float m[4][4];
 
@@ -1555,16 +1581,7 @@ void Item_Tick_Conga(ItemObject *self) {
             switch (self->subStep) {
             case CONGA_FADE_IN:
                 self->FadeIn(0.1f);
-                if (w->timers[0] == 0) {
-                    memcpy(&hit, self, sizeof(ItemObject));
-                    hit.kind = ITEM_CONGA;
-                    hit.sprite.modelIndex = ITEMMODEL_NONE_9B;
-                    ((HornWork *)hit.work)->aliased = w->aliased;
-                    Vec3_Copy(&hit.position, &self->position);
-                    hit.scale = 200.0f;
-                    hit.PropagateHitToDriversInRadius(w->driver);
-                    w->timers[0] = 30;
-                }
+                Conga_HitAround(self, w);
                 if (w->launch) {
                     self->subStep = CONGA_FADE_OUT;
                 }
