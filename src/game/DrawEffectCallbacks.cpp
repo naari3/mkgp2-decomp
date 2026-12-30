@@ -563,6 +563,21 @@ void Effect_KartSmokeRing_Update(DrawEffect *self) {
     self->TickTimers();
 }
 
+/* A drop of water or a lump of mud, each in two sizes. */
+static inline void BindSplashModel(DrawEffect *self) {
+    if ((int)(unsigned char)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
+        if (Rand_RangeIntMax(15) < 10) {
+            self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
+        } else {
+            self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
+        }
+    } else if (Rand_RangeIntMax(16) % 4) {
+        self->slot.BindResourceEx(FXMODEL_DORO_S);
+    } else {
+        self->slot.BindResourceEx(FXMODEL_DORO_L);
+    }
+}
+
 /* Mud (FXMODEL_DORO_L/_S) or water (FXMODEL_TIP_WATER1/2, on
  * TERRAIN_WATER_SPLASH ground, work.spray.ground) trailing a tracked item at a
  * random offset; it fades once the item stops homing or its 10..40-frame
@@ -574,17 +589,7 @@ void Effect_MudOrWater_Update(DrawEffect *self) {
             self->Free();
             return;
         }
-        if ((int)(unsigned char)self->work.spray.ground == TERRAIN_WATER_SPLASH) {
-            if (Rand_RangeIntMax(15) < 10) {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER1);
-            } else {
-                self->slot.BindResourceEx(FXMODEL_TIP_WATER2);
-            }
-        } else if (Rand_RangeIntMax(16) % 4) {
-            self->slot.BindResourceEx(FXMODEL_DORO_S);
-        } else {
-            self->slot.BindResourceEx(FXMODEL_DORO_L);
-        }
+        BindSplashModel(self);
         self->slot.visible = 1;
         if (self->work.spray.ground == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
