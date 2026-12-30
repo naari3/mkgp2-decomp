@@ -318,6 +318,11 @@ struct KartDriver {
     void ApplyPose();
     void BlendFromPart(const int &from, const float &blend);
     void StepLoop();
+    void SteerPose(float steering);
+    void ShowHand();
+    void AimAtRival(signed char itemType);
+    void FollowShadow();
+    void SwingPonytail();
     void StepTransition();
     int IsRacer();
     inline void StopItemSound(); /* KartItem.cpp */
