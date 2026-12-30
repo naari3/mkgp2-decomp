@@ -4,16 +4,18 @@
 #include "game/TCPConn.h"
 #include "game/types/BackupData.h"
 #include "game/types/MediaBuffer.h"
+#include "game/types/PcbConnState.h"
 #include "triforce/acsocket.h"
 #include "game/types/mem_fns.h"
 #include "game/types/operator_new.h"
 
-/* Connection state names, for the debug display. */
+/* Connection state names, for the debug display (PCBCONN_DISABLED has
+ * none). */
 const char *g_pcbConnStateNames[12] = {
     "CUTTING", "CLOSE  ", "OPEN   ", "BIND   ", "LISTEN ", "ACCEPT ",
     "ACTIVE ", "CONNECT", "C->WAIT", "WAIT   ", "OVER   ", 0
 };
-enum { MEDIA_BUFFERS = 6 };
+enum { MEDIA_BUFFERS = 6, MEDIA_BUFFER_SIZE = 0xA000 };
 /* .bss: the buffers, then the ranges. */
 MediaBuffer g_mediaBuffers[MEDIA_BUFFERS];
 int g_channelAddrRanges[4][2]; /* start, end */
@@ -24,7 +26,7 @@ int g_globalTimer;
 void TCPConn_InitBuffers() {
     for (int i = 0; i < MEDIA_BUFFERS; i++) {
         g_mediaBuffers[i].busy = 0;
-        g_mediaBuffers[i].data = new char[0xA000];
+        g_mediaBuffers[i].data = new char[MEDIA_BUFFER_SIZE];
     }
     int addr = 0xE000;
     int skip = g_backupData.options.cabinet - 1;
@@ -38,7 +40,7 @@ void TCPConn_InitBuffers() {
             addr += 0x1C000;
         }
     }
-    g_globalTimer = 1200;
+    g_globalTimer = 1200; /* 20 s */
 }
 
 void FreeMediaBuffers() {
@@ -69,9 +71,9 @@ void *TCPConn_AllocTxBuffer(int *out_size)
         if (g_mediaBuffers[i].busy == 0 && g_mediaBuffers[i].data != 0) {
             g_mediaBuffers[i].busy = 1;
             if (out_size) {
-                *out_size = 0xA000;
+                *out_size = MEDIA_BUFFER_SIZE;
             }
-            memset(g_mediaBuffers[i].data, 0, 0xA000);
+            memset(g_mediaBuffers[i].data, 0, MEDIA_BUFFER_SIZE);
             return g_mediaBuffers[i].data;
         }
     }
@@ -101,7 +103,7 @@ int TCPConn_GetChannelDest(int channel, int index)
 
 /* The leaves have no exception table entry in the binary. */
 const char *PcbConnStateIdToName(int state) {
-    if (state < 0 || state >= 11) {
+    if (state < 0 || state >= PCBCONN_DISABLED) {
         return "PROCESS_ERROR";
     }
     return g_pcbConnStateNames[state];
