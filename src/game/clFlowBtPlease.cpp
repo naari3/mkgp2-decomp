@@ -138,13 +138,8 @@ static const short rankingResources[15] = {
     RES_CP_FACE_ROBO_WHITE
 };
 
-/* By cup and round length: one entry per course (CourseIndex). fakematch (flat
- * index): natural: `rankingMirrorX[g_cupId - 1][g_longRoundFlag]` on a [8][2]
- * table, which changes the code (24 lines; 8 at best through an inline that
- * takes the row first; about 110 forms, 12-29; 10 and 26 with row and entry
- * getters, 12-30). The target adds the round to twice the cup before it scales
- * by the entry's size, as Course_GetRecordCursorX does with its flat table of
- * 17. */
+/* The mirror badge's x by course number (CourseIndex), like the 17 entries
+ * Course_GetRecordCursorX reads. */
 static const float rankingMirrorX[16] = {
     450.0f, 440.0f, /* cup 1 */
     445.0f, 440.0f, /* cup 2 */

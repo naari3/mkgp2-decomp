@@ -229,7 +229,7 @@ inline void clFlowRound::ResetState() {
 /* Puts the cursor on the round after the last one already won. */
 inline void clFlowRound::PickFirstRound(int base) {
     for (int i = 3; i >= 0; i--) {
-        if (g_playerData.RoundIsUnlocked(base + i) == 1) {
+        if (g_playerData.IsRoundCleared(base + i) == 1) {
             round = i == 3 ? 3 : i + 1;
             break;
         }
@@ -239,7 +239,7 @@ inline void clFlowRound::PickFirstRound(int base) {
 /* The cup's panel: closed, open for its last round, or completed. */
 inline void clFlowRound::ShowCupPanel() {
     int level = 0;
-    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
+    if (g_playerData.IsRoundCleared(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
         level = 1;
     }
     if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, mode == ROUNDS_URA ? 1 : 0)) {
@@ -290,7 +290,7 @@ clFlowRound::clFlowRound() {
         slots[i].step = 0;
         slots[i].frame = 0;
         slots[i].spr = 0;
-        if (g_playerData.RoundIsUnlocked(i + base)) {
+        if (g_playerData.IsRoundCleared(i + base)) {
             slots[i].variant = ROUNDLOOK_OPEN;
             unlocked++;
         } else if (first) {
@@ -306,7 +306,7 @@ clFlowRound::clFlowRound() {
     roundLine = new Sprite(SPR_TAB_ROUNDSEL_LINE, 1, 275.0f, 211.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     PickFirstRound(base);
     ShowCupPanel();
-    if (g_playerData.RoundIsUnlocked(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
+    if (g_playerData.IsRoundCleared(mode == ROUNDS_URA ? ROUND_INDEX_LAST : ROUND_INDEX_LAST_NORMAL) == 1) {
         challengeMsg = new Sprite(SPR_ANI_ROUNDSEL_MSG_CHOK, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     CreateGuide();

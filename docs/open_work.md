@@ -107,7 +107,7 @@ their own line or above their block); every mark is its own reason.
 | Accesses by byte offset (game) | 0 |
 | Source units named by address | 0 of 463 |
 | Data-only units | 0 (12-29: DrawEffectKartFx owns its pool) |
-| Marked fakematches | 24 comments in 21 files |
+| Marked fakematches | 23 comments in 20 files |
 | Units reordered after compiling / with a declared extab order | 0 / 0 |
 | Code-generation pragmas (restoration.py's count) | 1 |
 | Units still NonMatching | 0 |
@@ -215,8 +215,8 @@ Stay, with a reason:
   writes are a constructor's or reset's 0 / 1 / -1 / 0.0f, and
   RaceSlot_InitSlot's two arguments stored as they come (clGame.cpp);
   no use says what they hold, so none is renamed.
-- 24 fakematch marks: a mark goes only when a natural form matches (USER
-  12-29); all have their reason.
+- 23 fakematch marks: a mark goes only when a natural form matches (USER
+  12-29); all have their reason (docs/notes/fakematch_marks.md, 12-30).
 - byte-offset accesses (54), pragmas (16), types defined again in the SDK
   (28): all in sdk/library code, each with its comment.
 
@@ -285,6 +285,16 @@ Not taken, because main.dol changes:
   shorter.
 
 clGame.cpp stays one file (one original unit); headings now mark its parts.
+
+## Global names to change after the 12-30 mkgp2-pc sync (lane 1, 12-30)
+
+Globals that more than one file uses were read against every writer and
+reader. Names the port uses wait for the sync of 12-30 20:17Z, so that it
+has no extra changes to make:
+
+- `g_currentSceneState` -> `g_syncTarget`: `SetSyncTarget` writes it, and it
+  holds the SYNC_* / FLOW_* point the cabinet reports to the others
+  (PCB_HDR_SET_SCENE), not a scene's state. The port's netlink.c reads it.
 
 ## Kinds of odd code left (lane 1, 12-29)
 
@@ -623,8 +633,3 @@ because a helper changes the object:
 
 Comments: the 19 functions of 40 lines or more without one (all
 constructors) have one now.
-
-Names left for another lane: `PlayerData::RoundIsUnlocked` and
-`PlayerData::HasReachedRound` tell whether a round is cleared (card2.cpp
-says so); renaming them touches clFlowCup.cpp and clFlowRound.cpp, which
-are the fable thread's.

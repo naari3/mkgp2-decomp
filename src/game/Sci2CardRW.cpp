@@ -381,7 +381,7 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
         unsigned char m = alt->lastClearCupUra;
         *key = k;
         for (int r = CUP_MR; r <= CUP_DN; r++) {
-            if (alt->HasReachedRound(k, r, m == 0 ? 3 : 7) == 1) {
+            if (alt->HasClearedRound(k, r, m == 0 ? 3 : 7) == 1) {
                 ranks[r - 1] = 1;
             }
         }
@@ -391,7 +391,7 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
         unsigned char m = data->lastClearCupUra;
         *key = k;
         for (int r = CUP_MR; r <= CUP_DN; r++) {
-            if (data->HasReachedRound(k, r, m == 0 ? 3 : 7) == 1) {
+            if (data->HasClearedRound(k, r, m == 0 ? 3 : 7) == 1) {
                 ranks[r - 1] = 1;
             }
         }

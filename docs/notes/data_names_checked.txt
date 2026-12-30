@@ -1049,7 +1049,7 @@ g_playConfirmed
 g_playerRenderObj
 g_pcbSlotMode
 g_raceCounter
-g_isPcbHost
+g_pcbWaitingInEntry
 g_humanPlayerCount
 g_ccClass
 g_namCamFrameChoice

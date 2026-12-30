@@ -4371,7 +4371,7 @@ int g_itemRouletteCounter; /* 806D12B8 */
 int g_pcbSlotMode; /* 806D12BC */
 int g_raceCounter; /* 806D12C0 */
 unsigned char g_pcbSendStatusFlag2; /* 806D12C4: the same, nothing sets it */
-signed char g_isPcbHost; /* 806D12C5 */
+signed char g_pcbWaitingInEntry; /* 806D12C5 */
 int g_raceRewardItem; /* 806D12C8: the item of this race's card reward (ItemShowcase), -1 or 0 for none */
 enum CcClass g_ccClass; /* 806D12CC */
 int g_namCamFrameChoice; /* 806D12D0: the NamCam photo frame picked (0 the character's, 1-10 a wig) */
@@ -4465,7 +4465,7 @@ clGame::clGame() {
     g_gameMode = GAMEMODE_GP;
     g_isCommHost = 0;
     g_currentSceneState = FLOW_TITLE;
-    g_isPcbHost = 0;
+    g_pcbWaitingInEntry = 0;
     g_localPcbRole = PCBROLE_NONE;
     g_playConfirmed = 0;
     g_kartVariant = -1;
@@ -4555,7 +4555,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_raceCounter = 0;
     g_isCommHost = 0;
     g_currentSceneState = FLOW_TITLE;
-    g_isPcbHost = 0;
+    g_pcbWaitingInEntry = 0;
     g_localPcbRole = PCBROLE_NONE;
     g_namCamFrameChoice = 0;
     g_playConfirmed = 0;
@@ -6477,7 +6477,7 @@ void SetSyncTarget(int v)
 void SetLocalPcbRole(int role)
 {
     g_localPcbRole = role;
-    g_isPcbHost = role == 1;
+    g_pcbWaitingInEntry = role == 1;
 }
 
 /* sic: no return value after the store (the only caller ignores it). */
