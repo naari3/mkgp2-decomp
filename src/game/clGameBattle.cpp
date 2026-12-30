@@ -732,14 +732,14 @@ int clGameBattle::Update()
         int n = 0;
         for (int i = 0; i < 8; i++) {
             if (RaceSlot_GetDriverId(i) == RACESLOT_CPU_KART) {
-                CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
+                CommCpuSlot *cpu = RingBuffer_GetRankSlot(n++);
                 AIItemSlot *e = &g_aiItemSlots[i];
-                AIItemSlot_SetPosition(i, rank);
-                e->speed = rank->speed;
-                e->accel = rank->accel;
-                AIItemSlot_SetGrantedItem(i, rank->grantedItem);
-                AIItemSlot_SetItemTarget(i, rank->itemTarget);
-                AIItemSlot_SetItemUse(i, rank->itemUse);
+                AIItemSlot_SetPosition(i, cpu);
+                e->yaw = cpu->yaw;
+                e->matrixYaw = cpu->matrixYaw;
+                AIItemSlot_SetGrantedItem(i, cpu->grantedItem);
+                AIItemSlot_SetItemTarget(i, cpu->itemTarget);
+                AIItemSlot_SetItemUse(i, cpu->itemUse);
             }
         }
     }
@@ -751,17 +751,17 @@ int clGameBattle::Update()
         int n = 0;
         for (int i = 0; i < 8; i++) {
             if (RaceSlot_GetDriverId(i) == RACESLOT_CPU_KART) {
-                CommCpuSlot *rank = RingBuffer_GetRankSlot(n++);
+                CommCpuSlot *cpu = RingBuffer_GetRankSlot(n++);
                 AIItemSlot *e = &g_aiItemSlots[i];
                 float *pos = AIItemSlot_GetEntry(i)->pos;
                 for (int k = 0; k < 3; k++) {
-                    rank->pos[k] = pos[k];
+                    cpu->pos[k] = pos[k];
                 }
-                rank->speed = e->speed;
-                rank->accel = e->accel;
-                rank->grantedItem = AIItemSlot_GetGrantedItem(i);
-                rank->itemTarget = AIItemSlot_GetItemTarget(i);
-                rank->itemUse = AIItemSlot_GetItemUse(i);
+                cpu->yaw = e->yaw;
+                cpu->matrixYaw = e->matrixYaw;
+                cpu->grantedItem = AIItemSlot_GetGrantedItem(i);
+                cpu->itemTarget = AIItemSlot_GetItemTarget(i);
+                cpu->itemUse = AIItemSlot_GetItemUse(i);
             }
         }
     }

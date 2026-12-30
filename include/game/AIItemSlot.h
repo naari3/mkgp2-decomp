@@ -22,8 +22,8 @@ void AI_SetLapBonusSet(int variant);
 typedef struct AIItemSlot AIItemSlot;
 struct AIItemSlot {
     /* 0x000 */ float pos[3];
-    /* 0x00C */ float speed;
-    /* 0x010 */ float accel;
+    /* 0x00C */ float yaw;        /* clEnemyRunInterface's yaw and matrixYaw */
+    /* 0x010 */ float matrixYaw;
     /* 0x014 */ int grantedItem;
     /* 0x018 */ int itemTarget;
     /* 0x01C */ int itemUse;
