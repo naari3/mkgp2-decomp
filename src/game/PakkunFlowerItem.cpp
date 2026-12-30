@@ -302,8 +302,7 @@ void Item_PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerW
             if (w->hand != 0) {
                 w->hand->sprite.SetAnim(PAKKUNANIM_GROW);
             }
-            self->subStep++;
-            self->mode = 0;
+            self->NextSubStep();
         case PAKKUN_GROW:
             if (w->hand != 0) {
                 float x = w->hand->sprite.frame;

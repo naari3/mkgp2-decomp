@@ -82,6 +82,13 @@ enum HandOverStealSubStep {
     HANDOVER_FADE_OUT = 4
 };
 
+/* The item floats a little above a kart's hand. */
+static inline void GetPlaceAboveHand(KartDriver *&kart, Vec &at) {
+    kart->GetJointTranslation(KARTJOINT_HAND, &at);
+    at.y += kart->GetVfxBindHeightOffset();
+    at.y += 3.0f;
+}
+
 /* In the hand until used; then it floats by the kart (600 frames, 780 for
  * the long one; an older hand of the same kart gives up) looking for a kart
  * within 70 and 45 degrees ahead. Found, it reaches out, takes that kart's
@@ -174,19 +181,14 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
     }
     case HANDOVER_STEAL: {
         Vec pa;
-        sub->target->GetJointTranslation(KARTJOINT_HAND, &pa);
-        pa.y += sub->target->GetVfxBindHeightOffset();
-        pa.y += 3.0f;
+        GetPlaceAboveHand(sub->target, pa);
         Vec pb;
-        sub->driver->GetJointTranslation(KARTJOINT_HAND, &pb);
-        pb.y += sub->driver->GetVfxBindHeightOffset();
-        pb.y += 3.0f;
+        GetPlaceAboveHand(sub->driver, pb);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             sub->blend = 0.0f;
-            self->subStep++;
-            self->mode = ITEM_STEP_SETUP;
+            self->NextSubStep();
         case HANDOVER_REACH:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
@@ -201,8 +203,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
                     sub->takerState = sub->target->CancelItem();
                     self->DispatchHit(0, &self->position, sub->target);
                     SoundMgr_PlaySE_Positional(SE_HAND_OVER, self->position);
-                    self->subStep++;
-                    self->mode = ITEM_STEP_SETUP;
+                    self->NextSubStep();
                 }
                 break;
             }
@@ -215,8 +216,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
             case ITEM_STEP_RUN:
                 Vec3_Copy(&self->position, &pa);
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
-                    self->subStep++;
-                    self->mode = ITEM_STEP_SETUP;
+                    self->NextSubStep();
                 }
                 break;
             }
@@ -232,8 +232,7 @@ void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
                 if (1.0f < sub->angle) {
                     sub->driver->GrantItemIfBounded(sub->takerState, 0);
                     sub->angle = 1.0f;
-                    self->subStep++;
-                    self->mode = ITEM_STEP_SETUP;
+                    self->NextSubStep();
                 }
                 break;
             }

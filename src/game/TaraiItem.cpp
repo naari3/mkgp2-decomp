@@ -183,8 +183,7 @@ void Item_Tarai_Active(ItemObject *item, ItemWorkCommon *state)
             state->groundY = item->position.y - state->groundY;
             state->timers[0] = 300;
             state->lift = 0.0f;
-            item->subStep++;
-            item->mode = 0;
+            item->NextSubStep();
         case ITEM_STEP_RUN:
         default:
             break;

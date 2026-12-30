@@ -67,6 +67,19 @@ inline void ItemObject::NextStep()
     subStep = 0;
 }
 
+/* The same for sub-steps that have steps of their own, counted in mode. */
+inline void ItemObject::SetSubStep(int subStep)
+{
+    this->subStep = subStep;
+    mode = 0;
+}
+
+inline void ItemObject::NextSubStep()
+{
+    subStep++;
+    mode = 0;
+}
+
 /* Jump to a given step of the current state, at its first sub-step. */
 inline void ItemObject::SetStep(int step)
 {

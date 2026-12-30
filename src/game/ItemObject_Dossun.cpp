@@ -114,11 +114,6 @@ enum DossunStompSubStep {
     DOSSUN_STOMP_LIFT = 3  /* back up 60, then falls again */
 };
 
-static inline void SetStompStep(ItemObject *self, int step) {
-    self->subStep = step;
-    self->mode = ITEM_STEP_SETUP;
-}
-
 /* The Dossun's active state (DossunStep). An item that hits it while it
  * rises sends it into the drop reaction, as does rising off the ground. */
 void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
@@ -214,7 +209,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             w->yaw = Vec3_ToYaw(&w->dir);
             w->timers[0] = 900;
             self->AddHitEntry();
-            SetStompStep(self, DOSSUN_STOMP_FALL);
+            self->SetSubStep(DOSSUN_STOMP_FALL);
         case DOSSUN_STOMP_FALL:
             switch (self->mode) {
             case ITEM_STEP_SETUP:
@@ -244,7 +239,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
                 self->velocity.y = 0.0f;
                 w->landed = 1;
                 if (w->hitKart == 0) {
-                    SetStompStep(self, DOSSUN_STOMP_WAIT);
+                    self->SetSubStep(DOSSUN_STOMP_WAIT);
                 } else {
                     self->HitOffAndReact(ITEM_REACT_HIT_KART);
                     return;
@@ -262,7 +257,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             if (w->timers[1] == 0) {
                 if (!self->RemoveHitEntry(w->timers[0])) {
-                    SetStompStep(self, DOSSUN_STOMP_LIFT);
+                    self->SetSubStep(DOSSUN_STOMP_LIFT);
                 } else {
                     self->HitOff();
                     self->Dispose();
@@ -280,7 +275,7 @@ void Item_Dossun_HeldOrFly(ItemObject *self, DossunWork *w) {
             }
             self->velocity.y += 0.1f;
             if (60.0f + w->groundY < self->position.y) {
-                SetStompStep(self, DOSSUN_STOMP_FALL);
+                self->SetSubStep(DOSSUN_STOMP_FALL);
             }
             break;
         }
