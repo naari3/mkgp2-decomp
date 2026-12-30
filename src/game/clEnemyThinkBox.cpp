@@ -279,7 +279,7 @@ static clCarObject *FindFirst() {
 
 inline void clEnemyThink::Notify() {
     clObjCollChecker *coll = g_aiCollisionMgr;
-    if (coll) coll->Add(GetCollidedObject(), 0);
+    if (coll) coll->Add(GetBody(), 0);
 }
 
 /* One computer kart's frame, then its collision object is registered. */

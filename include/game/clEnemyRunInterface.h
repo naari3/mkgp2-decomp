@@ -45,9 +45,9 @@ public:
     int boostTimer; /* frames left; movement is scaled by 1 + 0.0125 * boostTimer */
     Vec3c push,collision;
     Matrix44 world;
-    CollisionObject *collidedObject; /* 0x124: the kart collision shape that hit this kart */
+    CollisionObject *body;       /* 0x124: this kart's own collision shape (clEnemyThink::body); its other is the kart that hit */
     KartDriver *collidedKart;    /* 0x128: driver of the kart hit this frame */
-    Vec3c vector12C;
+    Vec3c unused12C; /* cleared by the constructor, never read */
     unsigned char wallHit;       /* 0x138 */
     float scale,lateralPosition,lateralWander;
     int wanderTimer,avoidanceMode,avoidanceTimer;
@@ -74,14 +74,14 @@ public:
     void AddYaw(float v);
     void SetYaw(float v);
     void SetMatrixYaw(float v);
-    void SetCollidedObject(CollisionObject *obj);
+    void SetBody(CollisionObject *obj);
     void SetAvoidance(unsigned char v);
     void SetItemBoost(unsigned char flag);
     void SetScale(float v);
     void AddPush(const float *v);
     void SetWarped(unsigned char v);
     int IsColliding();
-    CollisionObject *GetCollidedObject();
+    CollisionObject *GetBody();
     KartDriver *GetCollidedKart();
     float GetHeading();
     float GetYaw();

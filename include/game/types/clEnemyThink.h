@@ -39,7 +39,7 @@ public:
     void PickStartDash();
     int GetPathId();
     KartDriver *GetDriver();
-    CollisionObject *GetCollidedObject();
+    CollisionObject *GetBody();
     unsigned char HasItemBoxHit();
     bool HasItem();
     void *GetPosition();

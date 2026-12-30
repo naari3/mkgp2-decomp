@@ -257,7 +257,7 @@ void clEnemyThink::Update() {
     rotation.y = heading;
     rotation.z = rotZ;
     body->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
-    run->SetCollidedObject(body.get());
+    run->SetBody(body.get());
     Mtx4x4_TransposeTo4x3(&mat, matrix);
     float speed = run->GetSpeed();
     float angular = run->GetAngularVelocity();
@@ -310,10 +310,10 @@ int clEnemyThink::GetPathId() { return pathId; }
 
 KartDriver *clEnemyThink::GetDriver() { return driver.get(); }
 
-CollisionObject *clEnemyThink::GetCollidedObject() {
+CollisionObject *clEnemyThink::GetBody() {
     clEnemyRunInterface *phys = run.get();
     if (phys != 0) {
-        return phys->GetCollidedObject();
+        return phys->GetBody();
     }
     return 0;
 }

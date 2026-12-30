@@ -77,7 +77,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     pathId = pathIndex;
     driving = 1;
     steering = 1;
-    collidedObject = 0;
+    body = 0;
     collidedKart = 0;
     maximumSpeed = 0.0f;
     minimumSpeed = 0.0f;
@@ -97,7 +97,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     spinAllowed = 1;
     collision.Set(0.0f,0.0f,0.0f);
     push.Set(0.0f,0.0f,0.0f);
-    vector12C.Set(0.0f,0.0f,0.0f);
+    unused12C.Set(0.0f,0.0f,0.0f);
     spinLift.Set(0.0f,0.0f,0.0f);
     spinFall.Set(0.0f,0.0f,0.0f);
     if (character < 0 || character >= 10)
@@ -1043,7 +1043,7 @@ struct ItemEffectFlags {
 bool clEnemyRunInterface::KartCollisionCheck() {
     collidedKart = 0;
     unsigned char hit = 0;
-    CollisionObject *collision = collidedObject;
+    CollisionObject *collision = body;
     Vec3c direction;
     float centerX, centerY, centerZ;
     float penetration = 0.0f;
@@ -1076,7 +1076,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
                 position.z = matrix[14];
                 CollisionObject shape(COLL_NONE, 0); /* SetBox makes it a box */
                 shape.SetBox(&position, &angles, 8.0f, 15.0f, 10.0f);
-                if (0.0f < g_objCollChecker->CalcPenetration(&shape, collidedObject)) {
+                if (0.0f < g_objCollChecker->CalcPenetration(&shape, body)) {
                     hit = 1;
                     Vec previous;
                     set_vector(previous, this->previous.x, this->previous.y, this->previous.z);
@@ -1244,7 +1244,7 @@ void clEnemyRunInterface::AddYaw(float v) {
 
 void clEnemyRunInterface::SetYaw(float v) { yaw = v; }
 void clEnemyRunInterface::SetMatrixYaw(float v) { matrixYaw = v; }
-void clEnemyRunInterface::SetCollidedObject(CollisionObject *obj) { collidedObject = obj; }
+void clEnemyRunInterface::SetBody(CollisionObject *obj) { body = obj; }
 void clEnemyRunInterface::SetAvoidance(unsigned char v) { avoidanceEnabled = v; }
 void clEnemyRunInterface::SetItemBoost(unsigned char flag) {
     if (flag) {
@@ -1270,7 +1270,7 @@ int clEnemyRunInterface::IsColliding() {
     return result;
 }
 
-CollisionObject *clEnemyRunInterface::GetCollidedObject() { return collidedObject; }
+CollisionObject *clEnemyRunInterface::GetBody() { return body; }
 KartDriver *clEnemyRunInterface::GetCollidedKart() { return collidedKart; }
 Vec3c *clEnemyRunInterface::GetPositionPtr() { return &position; }
 float clEnemyRunInterface::GetHeading() { return matrixYaw; }
