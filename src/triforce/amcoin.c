@@ -113,7 +113,7 @@ BOOL AmCoin_StartGame(u32 slot, u32 game) {
         if (cfg->freePlay != 1) {
             s->credit -= cfg->startCost[game];
             s->bonus = 0;
-            Coin.dirty[1] = 1;
+            Coin.dirty[AMCOIN_PART_SLOTS] = 1;
         }
         OSSignalSemaphore(sem);
         return TRUE;
@@ -182,7 +182,7 @@ static inline u32 AddService(CoinConfig* cfg, u32 slot, u32 n) {
 /* Adds n service credits to slot, up to serviceMax services and creditMax
  * credits. With separate slots and servicePerSlot 0, every slot gets them
  * and slot 0 keeps the one count. Returns the credits added and queues
- * status 2 if any. */
+ * AMCOIN_STATUS_CREDIT if any. */
 u32 AmCoin_AddService(u32 slot, u32 n) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem = &Coin.sem;
@@ -212,9 +212,9 @@ u32 AmCoin_AddService(u32 slot, u32 n) {
         } else {
             added = AddService(cfg, slot, n);
         }
-        Coin.dirty[1] = 1;
+        Coin.dirty[AMCOIN_PART_SLOTS] = 1;
         if (added != 0) {
-            status = 2;
+            status = AMCOIN_STATUS_CREDIT;
         }
     }
     OSSignalSemaphore(sem);
@@ -226,8 +226,8 @@ u32 AmCoin_AddService(u32 slot, u32 n) {
 
 /* Turns coins into credits: every bonusDiv coins add one bonus coin, every
  * coinsPerCredit coins one credit, capped at creditMax (the leftover coins
- * are dropped at the cap). Resets the service count. Queues status 2 for a
- * new credit or 1 for coins only, and returns the credits added. */
+ * are dropped at the cap). Resets the service count. Queues AMCOIN_STATUS_CREDIT
+ * for a new credit or AMCOIN_STATUS_COINS for coins only, and returns the credits added. */
 s32 AmCoin_InsertCoins(u32 slot, u32 coins) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem;
@@ -264,12 +264,12 @@ s32 AmCoin_InsertCoins(u32 slot, u32 coins) {
         } else {
             s->service = 0;
         }
-        Coin.dirty[1] = 1;
+        Coin.dirty[AMCOIN_PART_SLOTS] = 1;
         if (prev < cfg->creditMax) {
             if (credits != 0) {
-                status = 2;
+                status = AMCOIN_STATUS_CREDIT;
             } else if (coins != 0) {
-                status = 1;
+                status = AMCOIN_STATUS_COINS;
             }
         }
         added = s->credit - prev;
@@ -352,7 +352,7 @@ static inline void AddCoinStats(u32 buttons, u32 idx, s32 coins, s32 credits) {
         stats->totalCoins += coins;
         stats->paidCredits += credits;
         stats->allCredits += credits;
-        Coin.dirty[2] = 1;
+        Coin.dirty[AMCOIN_PART_STATS] = 1;
         OSSignalSemaphore(sem);
     }
 }
@@ -438,7 +438,7 @@ s32 AmCoin_UpdateChute(u32 chute, s32 n, u16* counters, u32 buttons) {
                         OSWaitSemaphore(&Coin.sem);
                         Coin.stats.serviceCredits += added;
                         Coin.stats.allCredits += added;
-                        Coin.dirty[2] = 1;
+                        Coin.dirty[AMCOIN_PART_STATS] = 1;
                         OSSignalSemaphore(&Coin.sem);
                     }
                 }
@@ -492,7 +492,7 @@ s32 AmCoin_GetConfig(CoinConfig* cfg) {
     return 0;
 }
 
-/* Whether part i (0 config, 1 slots, 2 stats) changed since the last call,
+/* Whether part i (AMCOIN_PART_*) changed since the last call,
  * and clears the flag; the caller saves the parts that did. */
 u32 AmCoin_TakeDirty(u32 i) {
     OSSemaphore* sem;
@@ -548,12 +548,12 @@ s32 AmCoin_SetCreditMax(u8 max) {
     sem = &Coin.sem;
     OSWaitSemaphore(sem);
     cfg->creditMax = max;
-    Coin.dirty[0] = 1;
+    Coin.dirty[AMCOIN_PART_CONFIG] = 1;
     for (i = 0; i < cfg->numPlayers; i++) {
         if (slots[i].credit > cfg->creditMax) {
             slots[i].credit = cfg->creditMax;
             slots[i].coin = 0;
-            Coin.dirty[1] = 1;
+            Coin.dirty[AMCOIN_PART_SLOTS] = 1;
         }
     }
     OSSignalSemaphore(sem);
@@ -709,7 +709,7 @@ s32 AmCoin_Init(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
         memcpy(&Coin.cfg, cfg, sizeof(CoinConfig));
     }
     if (cfg == NULL || !AmCoin_ValidateConfig(&Coin.cfg)) {
-        Coin.dirty[0] = 1;
+        Coin.dirty[AMCOIN_PART_CONFIG] = 1;
         ret = 2;
         memcpy(&Coin.cfg, &DefaultConfig, sizeof(CoinConfig));
     }
@@ -718,14 +718,14 @@ s32 AmCoin_Init(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
         memcpy(Coin.slot, slots, n * sizeof(CoinSlot));
     }
     if (ret == 2 || !AmCoin_ValidateSlots(Coin.slot, &Coin.cfg)) {
-        Coin.dirty[1] = 1;
+        Coin.dirty[AMCOIN_PART_SLOTS] = 1;
         memset(Coin.slot, 0, n * sizeof(CoinSlot));
         for (i = 0; i < n; i++) {
             Coin.slot[i].perCredit = Coin.cfg.coinsPerCredit;
         }
     }
     if (stats == NULL) {
-        Coin.dirty[2] = 1;
+        Coin.dirty[AMCOIN_PART_STATS] = 1;
     } else {
         memcpy(&Coin.stats, stats, sizeof(CoinStats));
     }
