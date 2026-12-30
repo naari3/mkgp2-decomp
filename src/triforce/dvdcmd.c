@@ -49,7 +49,7 @@ s32 DVDCmd65Sync(DVDCommandBlock* block) {
     while (TRUE) {
         state = ((volatile DVDCommandBlock*)block)->state;
 
-        if (state == 0 || state == -1 || state == 10) {
+        if (state == DVD_STATE_END || state == DVD_STATE_FATAL_ERROR || state == DVD_STATE_CANCELED) {
             retVal = (s32)block->transferredSize;
             break;
         }
@@ -98,7 +98,7 @@ s32 DVDCmd67Sync(DVDCommandBlock* block, u32 arg) {
     while (TRUE) {
         state = ((volatile DVDCommandBlock*)block)->state;
 
-        if (state == 0 || state == -1 || state == 10) {
+        if (state == DVD_STATE_END || state == DVD_STATE_FATAL_ERROR || state == DVD_STATE_CANCELED) {
             retVal = (s32)block->transferredSize;
             break;
         }

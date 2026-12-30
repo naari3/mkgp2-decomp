@@ -23,6 +23,10 @@ static void ReadDmaCallback(s32 chan, OSContext* context);
 #define AMEXI_CONTROL    0xFF000000
 #define AMEXI_BASEBOARD_ID 0x06041000 /* EXIGetID of the GC-AM base PCB */
 
+/* The status byte of an accepted command (see above). */
+#define AMEXI_ACK_REG 1 /* register commands, in bits 24-27 of the reply word */
+#define AMEXI_ACK_IRQ 4 /* interrupt and control commands */
+
 /* Puts the 8-bit check value of the command's top 24 bits in its low byte
  * (polynomial 0x11B, MSB first). */
 static u32 AddCheck(u32 cmd) {
@@ -85,7 +89,7 @@ BOOL AmExi_WriteReg(s32 chan, u32 dev, u16 addr, u8 data) {
         }
         EXIUnlock(chan);
     }
-    if (((status >> 24) & 0xF) != 1) {
+    if (((status >> 24) & 0xF) != AMEXI_ACK_REG) {
         err = TRUE;
     }
     if (!err && EXILock(chan, dev, NULL)) {
@@ -99,7 +103,7 @@ BOOL AmExi_WriteReg(s32 chan, u32 dev, u16 addr, u8 data) {
         }
         EXIUnlock(chan);
     }
-    if (((status >> 24) & 0xF) != 1) {
+    if (((status >> 24) & 0xF) != AMEXI_ACK_REG) {
         err = TRUE;
     }
     OSSignalSemaphore(&Sem);
@@ -125,7 +129,7 @@ BOOL AmExi_ReadReg(s32 chan, u32 dev, u16 addr, u8* data) {
         }
         EXIUnlock(chan);
     }
-    if (((status >> 24) & 0xF) != 1) {
+    if (((status >> 24) & 0xF) != AMEXI_ACK_REG) {
         err = TRUE;
     }
     if (!err && EXILock(chan, dev, NULL)) {
@@ -140,7 +144,7 @@ BOOL AmExi_ReadReg(s32 chan, u32 dev, u16 addr, u8* data) {
         EXIUnlock(chan);
     }
     *data = status >> 16;
-    if (((status >> 24) & 0xF) != 1) {
+    if (((status >> 24) & 0xF) != AMEXI_ACK_REG) {
         err = TRUE;
     }
     OSSignalSemaphore(&Sem);
@@ -167,7 +171,7 @@ BOOL AmExi_WriteBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync
         }
         EXIUnlock(chan);
     }
-    if (((status >> 24) & 0xF) != 1) {
+    if (((status >> 24) & 0xF) != AMEXI_ACK_REG) {
         err = TRUE;
     }
     if (!err && EXILock(chan, dev, NULL)) {
@@ -177,7 +181,7 @@ BOOL AmExi_WriteBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
             err |= !EXISync(chan);
-            if (((status >> 24) & 0xF) != 1) {
+            if (((status >> 24) & 0xF) != AMEXI_ACK_REG) {
                 err = TRUE;
             } else {
                 DCStoreRange(buf, len);
@@ -223,7 +227,7 @@ BOOL AmExi_ReadBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync)
         }
         EXIUnlock(chan);
     }
-    if (((status >> 24) & 0xF) != 1) {
+    if (((status >> 24) & 0xF) != AMEXI_ACK_REG) {
         err = TRUE;
     }
     if (!err && EXILock(chan, dev, NULL)) {
@@ -233,7 +237,7 @@ BOOL AmExi_ReadBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync)
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
             err |= !EXISync(chan);
-            if (((status >> 24) & 0xF) != 1) {
+            if (((status >> 24) & 0xF) != AMEXI_ACK_REG) {
                 err = TRUE;
             } else {
                 DCInvalidateRange(buf, len);
@@ -295,7 +299,7 @@ BOOL AmExi_ReadIrqStatus(s32 chan, u32 dev, u16* data) {
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
             err |= !EXISync(chan);
-            if (status != 4) {
+            if (status != AMEXI_ACK_IRQ) {
                 err = TRUE;
             } else {
                 err |= !EXIImmEx(chan, data, 2, EXI_READ);
@@ -326,7 +330,7 @@ BOOL AmExi_AckIrq(s32 chan, u32 dev, u16 data) {
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
             err |= !EXISync(chan);
-            if (status != 4) {
+            if (status != AMEXI_ACK_IRQ) {
                 err = TRUE;
             }
             err |= !EXIDeselect(chan);
@@ -354,7 +358,7 @@ BOOL AmExi_WriteIrqMask(s32 chan, u32 dev, u16 data) {
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
             err |= !EXISync(chan);
-            if (status != 4) {
+            if (status != AMEXI_ACK_IRQ) {
                 err = TRUE;
             }
             err |= !EXIDeselect(chan);
@@ -382,7 +386,7 @@ BOOL AmExi_ReadIrqMask(s32 chan, u32 dev, u16* data) {
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
             err |= !EXISync(chan);
-            if (status != 4) {
+            if (status != AMEXI_ACK_IRQ) {
                 err = TRUE;
             } else {
                 err |= !EXIImmEx(chan, data, 2, EXI_READ);
@@ -413,7 +417,7 @@ BOOL AmExi_WriteControl(s32 chan, u32 dev, u16 data) {
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
             err |= !EXISync(chan);
-            if (status != 4) {
+            if (status != AMEXI_ACK_IRQ) {
                 err = TRUE;
             }
             err |= !EXIDeselect(chan);
