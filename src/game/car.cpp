@@ -1333,10 +1333,10 @@ void clCarObject::ProcessWarp() {
     }
 }
 
-/* After the goal (OnGoal) ITEMFX_REIKONKA stays set. The coin bonus to the top speed grows
- * 0.4 / 15 a coin up to 0.4 at 15 coins (plus the boost blend in VS) and
- * eases 0.1 a frame towards that. Losing a place sets ITEMFX_RANK_LOST for
- * the frame; ITEMFX_JUMP_FUUIN keeps the hop input off; the boost's item
+/* After the goal (OnGoal) ITEMFX_REIKONKA stays set. The coin bonus to the top
+ * speed grows 0.4 / 15 a coin up to 0.4 at 15 coins (plus the boost blend in
+ * VS) and eases 0.1 a frame towards that. Losing a place sets ITEMFX_RANK_LOST
+ * for the frame; ITEMFX_JUMP_FUUIN keeps the hop input off; the boost's item
  * event 0x40 is cleared when the boost ends. */
 void clCarObject::UpdateCoinBonus() {
 

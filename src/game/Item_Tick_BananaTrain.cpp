@@ -180,8 +180,9 @@ static inline void EndTrain(ItemObject *self, GabyouTripleWork *work) {
 /* Released: the cars trail behind the kart on the ground, the first kept
  * within 25 of a point 3 behind it and each other within 25 of the car
  * ahead, for up to 600 frames or until the kart loses ITEMFX_BANANA_TRAIN;
- * then (or when a car hits) they scatter and the kart gets
- * ITEMFX_BANANA_TRAIN_DONE. */
+ * then they scatter. When a car hits or is hit they scatter too, and the kart
+ * gets ITEMFX_BANANA_TRAIN_DONE. The announcer is asked with the train's own
+ * target, which it has none of (docs/notes/original_bugs.md). */
 void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *work) {
     ItemObject *n;
 

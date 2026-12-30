@@ -1,10 +1,9 @@
-/*
- * 0x8014D4B8..0x80157F1C (from 0x80157940 the <list> code the compiler
- * generates for the scene cache): clCSSceneAttract, the attract (demo loop) scene,
- * and the pages it steps through: clCSPartsTitle, Ranking, Namco, Nintendo,
- * Sales, Explain (with clCSPartsKart), Namcam, and the keyed Namcam2, Rogo2,
- * Sales2. Real classes: the unit emits their base lists, vtables, RTTI and
- * names. -inline deferred -rostr, so the functions are in reverse address
+/* 0x8014D4B8..0x80157F1C (from 0x80157940 the <list> code the compiler
+ * generates for the scene cache): clCSSceneAttract, the attract (demo loop)
+ * scene, and the pages it steps through: clCSPartsTitle, Ranking, Namco,
+ * Nintendo, Sales, Explain (with clCSPartsKart), Namcam, and the keyed Namcam2,
+ * Rogo2, Sales2. Real classes: the unit emits their base lists, vtables, RTTI
+ * and names. -inline deferred -rostr, so the functions are in reverse address
  * order and the class actions run at the end of the file. clCSPartsExplain,
  * clCSPartsSales and their Create functions are inline: they are generated
  * behind clCSSceneAttract(int, void *), last statement first, and that puts
@@ -12,17 +11,15 @@
  *
  * The pages are keyless (their virtuals are defined `inline`, except
  * clCSPartsTitle::Update), so their members are generated in their class
- * actions, last referenced first, as in the target, and inside a class in
- * the order the class body declares them: Release, destructor, Update,
- * IsDone, Draw (the table keeps the base's slot order). -sym on gives every
- * header its own part of .text, which places clTaskInterface's members and
- * the list helpers behind the unit's own functions (docs/thread_tips.md,
- * "clCSSceneAttract: the text order comes out by itself").
- * The member bodies still read the object through their old view structs
- * where that is what matches (a view variable, not a macro); clCSPartsSales,
- * clCSPartsExplain and clCSPartsSales2 had to use their real members.
- * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
- */
+ * actions, last referenced first, as in the target, and inside a class in the
+ * order the class body declares them: Release, destructor, Update, IsDone, Draw
+ * (the table keeps the base's slot order). -sym on gives every header its own
+ * part of .text, which places clTaskInterface's members and the list helpers
+ * behind the unit's own functions (docs/thread_tips.md, "clCSSceneAttract: the
+ * text order comes out by itself"). The member bodies still read the object
+ * through their old view structs where that is what matches (a view variable,
+ * not a macro); clCSPartsSales, clCSPartsExplain and clCSPartsSales2 had to use
+ * their real members. Notes: docs/notes/rtti_classes.md, "clCSSceneAttract". */
 #include "game/KeepWithin.h"
 #include "game/SpriteAnimIds.h"
 #include "game/VoiceIds.h"
@@ -3596,7 +3593,8 @@ unsigned char clCSPartsSales2::IsDone() {
     return done;
 }
 
-/* Loads or frees what a script entry of type SCRIPT_FREE_KARTS or above names. */
+/* Loads or frees what a script entry of type SCRIPT_FREE_KARTS or above names.
+ * */
 void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
     switch (part) {
     case SCRIPT_FREE_KARTS:

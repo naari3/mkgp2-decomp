@@ -11,7 +11,7 @@ void Item_Tick_JigenBakudan(struct ItemObject *self);
 void Item_Tick_Pie(struct ItemObject *self);
 void Item_Tick_Block(struct ItemObject *self);
 
-void Item_Tick_BananaTriple(struct ItemObject *self);
+void Item_Tick_Banana(struct ItemObject *self);
 void Item_Tick_Onara(struct ItemObject *self);
 void Item_Tick_HighBeam(struct ItemObject *self);
 void Item_Tick_Bomb(struct ItemObject *self);

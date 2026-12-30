@@ -118,8 +118,8 @@ static inline void TickWheelFrame(ItemObject *self, ThrownItemWork *work) {
 
 /* A thrown kart part: held and thrown at its target; it rebounds off the
  * kart it hits, breaks up on an item or a wall, circles a kart that pushes
- * it, or falls and fades. The kakukaku tyre carries its smoke and glow
- * (Effect_Kakukaku_SpawnChildren), placed at the part's joint. */
+ * it, or falls and fades. Its effects (Effect_Kakukaku_SpawnChildren and,
+ * once thrown, a glow trail) are placed at the part's joint. */
 void Item_Tick_KartPart(ItemObject *self) {
     ThrownItemWork *work = (ThrownItemWork *)self->work;
 
@@ -345,11 +345,12 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work) {
     self->EaseScale(2.0f);
 }
 
-/* The part breaks into six pieces: which piece model each one uses, by part
- * kind, and the pieces' scales. */
+/* The part breaks into six puffs of smoke. pieceShapes says which row of
+ * shapeScales each puff takes, by the kind of the part (steering wheel,
+ * uneven tyres, angular tyre); row 0 is also the purple one. */
 static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *work) {
-    unsigned char idx[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
-    Vec pos[6] = { { 1.5f, 1.5f, 1.5f },
+    unsigned char pieceShapes[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
+    Vec shapeScales[6] = { { 1.5f, 1.5f, 1.5f },
                        { 0.3f, 0.2f, 0.3f },
                        { 0.5f, 0.0f, 1.0f },
                        { 1.0f, 1.0f, 1.0f },
@@ -359,28 +360,28 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
     for (int i = 0; i < 6; i++) {
         DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (smoke != 0) {
-            unsigned char part;
+            unsigned char shape;
             smoke->ThrowFrom(&self->position, 0.6f, -180.0f, 180.0f);
             smoke->work.smoke.grows = 1;
             smoke->work.smoke.size = SMOKE_NORMAL;
             smoke->work.driver = work->target;
             switch (self->kind) {
             case ITEM_ONBORO_HANDLE:
-                part = idx[0][i];
+                shape = pieceShapes[0][i];
                 break;
             case ITEM_DEKATIBI_TIYA:
-                part = idx[1][i];
+                shape = pieceShapes[1][i];
                 break;
             case ITEM_KAKUKAKU_TIYA:
-                part = idx[2][i];
+                shape = pieceShapes[2][i];
                 break;
             }
-            if (part == 0) {
+            if (shape == 0) {
                 smoke->work.smoke.kind = SMOKE_CURSE;
             } else {
                 smoke->work.smoke.kind = SMOKE_WHITE;
             }
-            Vec3_Copy(&smoke->work.offset, &pos[part]);
+            Vec3_Copy(&smoke->work.offset, &shapeScales[shape]);
             smoke->work.smoke.shade = SMOKE_FULL;
         }
     }

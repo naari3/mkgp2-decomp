@@ -14,14 +14,11 @@ enum BananaVariant {
 };
 
 /* Work area (ItemObject::work) of the banana kinds 0x32..0x36
- * (Item_Tick_BananaTriple and its state ticks). */
+ * (Item_Tick_Banana and its state ticks). */
 typedef struct BananaWork BananaWork;
 struct BananaWork {
     /* 0x000 */ unsigned char applyTransform;  /* push position/rotation to the sprite */
-    /* 0x001 */ union {
-        unsigned char landed;   /* lying on the ground */
-        unsigned char rebound;  /* stuck on a kart: bounce off it first */
-    };
+    /* 0x001 */ unsigned char rebound;  /* struck a kart as a cannon's shot: bounces off it first */
     /* 0x002 */ unsigned char directHit;
     /* 0x003 */ unsigned char variant;         /* enum BananaVariant */
     /* 0x004 */ unsigned int timers[4];        /* [0] life / hit registry id, [1] settle, [2] tracking */

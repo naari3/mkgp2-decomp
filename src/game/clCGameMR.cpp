@@ -424,10 +424,10 @@ inline void clCGameMR::ReactToMelon() {
     }
 }
 
-/* One frame: the course's sounds before the start, drives the kart and pushes the
- * ball with it (a bump slows the kart to 0.3, SE_MR_WATERMELON_HIT), pays 2
- * coins for each of the first three checkpoints and 4 for the fourth, 5 for
- * the goal, counts the time down and shows the result. */
+/* One frame: the course's sounds before the start, drives the kart and pushes
+ * the ball with it (a bump slows the kart to 0.3, SE_MR_WATERMELON_HIT), pays 2
+ * coins for each of the first three checkpoints and 4 for the fourth, 5 for the
+ * goal, counts the time down and shows the result. */
 int clCGameMR::Update() {
     float(*mtx)[4];
     Vec delta;

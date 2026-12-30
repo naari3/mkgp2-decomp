@@ -158,7 +158,8 @@ unsigned char KPPlayerKart::AnimThrowShell() {
     return 1;
 }
 
-/* Drops the held shell (Bowser's fire reached the kart): back to steering, empty hands. */
+/* Drops the held shell (Bowser's fire reached the kart): back to steering,
+ * empty hands. */
 int KPPlayerKart::AnimDropShell() {
     if (animBase == 0) {
         return 0;
@@ -400,7 +401,8 @@ inline void KPPlayerKart::PlayItemHandle(float leanFrame) {
     }
 }
 
-/* The win or lose pose of the results, looped up to the character's end frame. */
+/* The win or lose pose of the results, looped up to the character's end frame.
+ * */
 inline void KPPlayerKart::PlayResultPose() {
     float end;
     pose->DriveAnimAndSkin(frame, 0.0f, anims[animNext]);

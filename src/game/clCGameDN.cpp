@@ -639,7 +639,8 @@ inline void clCGameDN::ShowResult() {
 
 /* The mode's frame. The time limit runs only until the flight and runs slow
  * during a hop. After the end: the result and coins are shown and saved, and
- * the mode returns the next scene once the result overlay is done (-2 until then). */
+ * the mode returns the next scene once the result overlay is done (-2 until
+ * then). */
 int clCGameDN::Update() {
     Vec eye, interest;
 
@@ -1001,11 +1002,11 @@ static float DistXZ(const Vec *from, const Vec *to) {
     return sqrtf((from->x - to->x) * (from->x - to->x) + (from->z - to->z) * (from->z - to->z));
 }
 
-/* Expanded in both places of UpdateGameplay that call it; the
- * stand-alone copy is still emitted (it numbers the sqrt doubles, 3.6f and 100.0f
- * in the float pool before the caller's 6.0f) and dropped by the linker.
- * Adds this frame's ground distance (3.6 / 100 per unit) and pays the next
- * coin step of the table once it is reached; 1 when it did. */
+/* Expanded in both places of UpdateGameplay that call it; the stand-alone copy
+ * is still emitted (it numbers the sqrt doubles, 3.6f and 100.0f in the float
+ * pool before the caller's 6.0f) and dropped by the linker. Adds this frame's
+ * ground distance (3.6 / 100 per unit) and pays the next coin step of the table
+ * once it is reached; 1 when it did. */
 unsigned char clCGameDN::AddDistance() {
     float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos;

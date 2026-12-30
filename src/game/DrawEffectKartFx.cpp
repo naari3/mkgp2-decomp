@@ -453,10 +453,10 @@ static inline void SpawnTipFires(KartFxState *fx, int active) {
     }
 }
 
-/* While dashFx is on (KartVisual::SetDashFx: a speed boost, a warp run, a
- * short pulse after a coin): two flame tips at the mufflers; on the frame it turns
- * on also grains (ef_ch_a_02_tubu.dat) on both sides and the two bazooka
- * blasts, those two not for a remote kart in versus mode. */
+/* While dashFx is on (KartVisual::SetDashFx: a speed boost, a warp run, a short
+ * pulse after a coin): two flame tips at the mufflers; on the frame it turns on
+ * also grains (ef_ch_a_02_tubu.dat) on both sides and the two bazooka blasts,
+ * those two not for a remote kart in versus mode. */
 void DrawEffect::DispatchDashFx(KartFxState *fx, ItemEffectBus *bus, int active) {
     int edge = 0;
     if (fx->previousDashFx == 0 && fx->dashFx != 0) edge = 1;
@@ -1122,7 +1122,8 @@ const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
 const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
 const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
 
-/* Colours the puff by the ground and starts it near the kart, at a random size. */
+/* Colours the puff by the ground and starts it near the kart, at a random size.
+ * */
 static inline void Smoke_Setup(DrawEffect *self, Vec &kartPos) {
     self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W);
     switch (self->work.spray.ground) {
@@ -2277,8 +2278,8 @@ static inline void Shield_FadeWave(DrawEffect *self, KartFxState *owner, int act
 /* The shield around the kart while ITEMFX_SHIELD is set (variant 0:
  * FXMODEL_SIELD_ARROW.._SIELD_WAVE) or the reflect shield while
  * ITEMFX_HANSYA_SHIELD is set (variant 1: FXMODEL_IT_G_01_REFLECT_SHIELD and
- * _ARROW). It opens over 30 frames and pulses when it has blocked a hit; its size
- * comes from g_shieldCharacterScales. */
+ * _ARROW). It opens over 30 frames and pulses when it has blocked a hit; its
+ * size comes from g_shieldCharacterScales. */
 void KartFx_Shield_Update(DrawEffect *self) {
     float root[4][4], matrix[4][4];
     Vec rotated, offset, world;

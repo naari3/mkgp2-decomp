@@ -40,7 +40,7 @@
 #include "game/RandAngleInline.h"
 
 /* Defined below. */
-extern void Item_GreenShell_Held(ItemObject *self, GreenShellWork *work);
+extern void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work);
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *work);
 static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *work);
@@ -82,7 +82,7 @@ void Item_Tick_Shell(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         Spawn(self, work);
     case ITEM_STATE_ACTIVE:
-        Item_GreenShell_Held(self, work);
+        Item_GreenShell_HeldThrown(self, work);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
@@ -110,23 +110,23 @@ void Item_Tick_Shell(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (work->eff != 0) {
-            work->eff->finished = 1;
+        if (work->trail != 0) {
+            work->trail->finished = 1;
         }
         if (work->spark != 0) {
             work->spark->finished = 1;
         }
-        work->eff = 0;
+        work->trail = 0;
         work->spark = 0;
         self->Dispose();
         return;
     }
     self->Move();
-    if (work->eff != 0) {
-        Vec3_Copy(&work->eff->pos, &self->position);
-        work->eff->scale = 0.7f * self->scale;
-        work->eff->slot.alpha = self->sprite.alpha;
-        work->eff->slot.SetVisible(self->sprite.animated);
+    if (work->trail != 0) {
+        Vec3_Copy(&work->trail->pos, &self->position);
+        work->trail->scale = 0.7f * self->scale;
+        work->trail->slot.alpha = self->sprite.alpha;
+        work->trail->slot.SetVisible(self->sprite.animated);
     }
     if (work->spark != 0) {
         if (self->sprite.animated) {
@@ -152,27 +152,27 @@ static void GreenShell_Spin(ItemObject *self, GreenShellWork *work) {
 
 /* Each kind of shell has a trail of its own colour. */
 static inline void ColourTrail(ItemObject *self, GreenShellWork *work) {
-    if (work->eff != 0) {
+    if (work->trail != 0) {
         switch (self->kind) {
         case ITEM_MIDORI_KOURA:
-            work->eff->variant = GLOWTRAIL_BLUR;
+            work->trail->variant = GLOWTRAIL_BLUR;
             break;
         case ITEM_BLACK_KOURA:
-            work->eff->variant = GLOWTRAIL_AURA;
+            work->trail->variant = GLOWTRAIL_AURA;
             break;
         case ITEM_GOLD_KOURA:
-            work->eff->variant = GLOWTRAIL_BLUR;
+            work->trail->variant = GLOWTRAIL_BLUR;
             break;
         }
         switch (self->kind) {
         case ITEM_MIDORI_KOURA:
-            Vec3_Set(&work->eff->slot.color, 0.0f, 1.0f, 0.0f);
+            Vec3_Set(&work->trail->slot.color, 0.0f, 1.0f, 0.0f);
             break;
         case ITEM_BLACK_KOURA:
-            Vec3_Set(&work->eff->slot.color, 0.2f, 0.0f, 1.0f);
+            Vec3_Set(&work->trail->slot.color, 0.2f, 0.0f, 1.0f);
             break;
         case ITEM_GOLD_KOURA:
-            Vec3_Set(&work->eff->slot.color, 1.0f, 1.0f, 0.0f);
+            Vec3_Set(&work->trail->slot.color, 1.0f, 1.0f, 0.0f);
             break;
         }
     }
@@ -214,7 +214,7 @@ static inline void TickHeld(ItemObject *self, GreenShellWork *work) {
  * it is thrown; ITEM_STEP_THROWN rolls it along the ground with a spin,
  * bouncing off walls a few times, until a kart hit, a wall stop, a fall or
  * a timeout. */
-void Item_GreenShell_Held(ItemObject *self, GreenShellWork *work) {
+void Item_GreenShell_HeldThrown(ItemObject *self, GreenShellWork *work) {
     Vec normal;
 
     switch (self->step) {
@@ -247,7 +247,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *work) {
             work->spin = DEG_TO_RAD(5.0f);
             work->phase = 0.0f;
             Timers_Start(work->timers, 300);
-            work->eff = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
+            work->trail = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             ColourTrail(self, work);
             work->seCh = -1;
             self->subStep++;
@@ -346,9 +346,9 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *work) {
 }
 
 /* Ends the shell: the green and gold ones burst into 15 shards, the black
- * one sets off a bomb explosion (owned by its thrower; copyTimer passes its
+ * one sets off a bomb explosion (owned by its thrower; keepAliasKind passes its
  * alias kind on). */
-static void GreenShell_Shatter(ItemObject *self, GreenShellWork *work, int copyTimer) {
+static void GreenShell_Shatter(ItemObject *self, GreenShellWork *work, int keepAliasKind) {
     ItemObject *blast;
     Vec scatter;
     Vec carried;
@@ -375,7 +375,7 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *work, int copyT
         blast = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION);
         if (blast != 0) {
             blast->common.SetAliased(work->aliased);
-            if (copyTimer) {
+            if (keepAliasKind) {
                 blast->common.aliasKind = work->aliasKind;
             }
             Vec3_Copy(&blast->position, &self->position);
@@ -387,7 +387,8 @@ static void GreenShell_Shatter(ItemObject *self, GreenShellWork *work, int copyT
 }
 
 /* Bounces off the kart it struck; when the rebound ends the hit lands
- * (if the shell had bounced) and the shell shatters. */
+ * (`bounces` is 1 now when it struck the kart, 0 when the kart blocked it)
+ * and the shell shatters. */
 static void GreenShell_Rebound(ItemObject *self, GreenShellWork *work) {
     Vec root;
 

@@ -295,10 +295,10 @@ static inline void Chase(ItemObject *self, HarisenbonWork *work) {
     }
 }
 
-/* Harisenbon held in the character's hand, then thrown. Thrown it homes in
- * and lunges; work->phase is its HarisenbonPhase. Hits steal or knock the target per the
- * ItemCollision result, walls bounce it, and a planted one ends when its hit
- * entry expires. */
+/* Harisenbon held in the character's hand, then thrown. Thrown it homes in and
+ * lunges; work->phase is its HarisenbonPhase. Hits steal or knock the target
+ * per the ItemCollision result, walls bounce it, and a planted one ends when
+ * its hit entry expires. */
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *work) {
     Vec normal;
     int landed;

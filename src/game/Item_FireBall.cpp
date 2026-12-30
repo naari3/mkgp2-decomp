@@ -83,8 +83,8 @@ static void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *work) {
     self->Finish();
 }
 
-/* After a kart hit: bounces off that kart, hits it (when it had bounces
- * left) and bursts. */
+/* After a kart hit: bounces off that kart, then hits it (`bounces` is 1 now
+ * when it struck directly) and bursts. */
 static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *work) {
     Vec tip;
 

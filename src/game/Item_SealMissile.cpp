@@ -563,7 +563,8 @@ static inline void LimitRoll(ItemObject *self, SealMissileWork *work) {
 
 /* The cans on the kart they hit: drawn onto the clamp point, then held there,
  * sparking from the coloured joints and playing SE_SEAL_MISSILE_CLAMP, for 10
- * frames (CheckShakenOff), then dropped and faded out. Sized by the kart's item size. */
+ * frames (CheckShakenOff), then dropped and faded out. Sized by the kart's item
+ * size. */
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
     float m[4][4];
     Vec pts[3];

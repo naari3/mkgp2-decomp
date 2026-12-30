@@ -43,7 +43,7 @@
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *work);
 static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 void Item_DokuKinoko_ReboundOrCarry(ItemObject *self, ItemWorkCommon *work);
-void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *work);
+void Item_DokuKinoko_FallAndFade(ItemObject *self, ItemWorkCommon *work);
 void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work);
 
 /* What the end of the flight looks like, by its cause (self->mode). */
@@ -56,19 +56,19 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
         DokuKinokoItem_TetherToKart(self, work);
         break;
     case ITEM_REACT_ITEM_HIT:
-        Item_DokuKinoko_HitResolve(self, work);
+        Item_DokuKinoko_FallAndFade(self, work);
         break;
     case ITEM_REACT_PUSHED:
         DokuKinokoItem_OrbitBack(self, work);
         break;
     case ITEM_REACT_WALL:
-        Item_DokuKinoko_HitResolve(self, work);
+        Item_DokuKinoko_FallAndFade(self, work);
         break;
     case ITEM_REACT_FELL:
-        Item_DokuKinoko_HitResolve(self, work);
+        Item_DokuKinoko_FallAndFade(self, work);
         break;
     case ITEM_REACT_TIMEOUT:
-        Item_DokuKinoko_HitResolve(self, work);
+        Item_DokuKinoko_FallAndFade(self, work);
         break;
     }
 }
@@ -111,11 +111,12 @@ void Item_Tick_DokuKinoko(ItemObject *self) {
 }
 
 /* Held, then thrown (ITEM_LAUNCH_RELEASE) or taken away
- * (ITEM_LAUNCH_DISCARD); rolls at its target, bouncing off walls
- * (SE_ITEM_HIT), and turns into the reaction its collision gives. */
+ * (ITEM_LAUNCH_DISCARD); rolls for 300 frames, until a kart, an item,
+ * a wall (SE_ITEM_HIT) or a fall ends it. The cannon's shot runs at 30 (50cc)
+ * or 40, and no farther than its target in one frame. */
 void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
-    float speedCap;
-    float scaleF;
+    float inverseSpeed;
+    float speedRatio;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -180,8 +181,8 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
             break;
         case ITEM_KINOKO_HOU_2_HIT:
             self->HomingScanAndSteer(&self->rotation.y, 1);
-            speedCap = 1.0f / Vec3_HorizontalMagnitude(&self->velocity);
-            scaleF = speedCap * ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f);
+            inverseSpeed = 1.0f / Vec3_HorizontalMagnitude(&self->velocity);
+            speedRatio = inverseSpeed * ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f);
             if (work->homing != 0) {
                 Vec kartPos;
                 work->homing->GetRootPosition(&kartPos);
@@ -190,10 +191,10 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
                 relPos.z = kartPos.z - self->position.z;
                 float dist = Vec3_HorizontalMagnitude(&relPos);
                 if (dist < ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f)) {
-                    scaleF = speedCap * dist;
+                    speedRatio = inverseSpeed * dist;
                 }
             }
-            Vec3_ScaleXZ(&self->velocity, &self->velocity, scaleF);
+            Vec3_ScaleXZ(&self->velocity, &self->velocity, speedRatio);
             break;
         }
         self->EaseScale(2.0f);
@@ -260,7 +261,7 @@ static void DokuKinokoItem_Fall(float *v, float g) {
 
 /* Hit by an item, against a wall, off the course or out of time: falls
  * (not on a time-out), tumbling, and fades after 10 frames. */
-void Item_DokuKinoko_HitResolve(ItemObject *self, ItemWorkCommon *work) {
+void Item_DokuKinoko_FallAndFade(ItemObject *self, ItemWorkCommon *work) {
     float groundY;
 
     switch (self->step) {

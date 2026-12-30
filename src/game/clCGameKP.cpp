@@ -904,11 +904,12 @@ inline void KoopaFireball::MoveFlames() {
     }
 }
 
-/* The fire breath: while live, one of the 64 flames starts each frame at
- * the mouth joint, aimed by `angle`, at a random size, growth and alpha
- * (half alpha during the cooldown, which would start once the breath's
- * direction holds still, but g_koopaFireballCooldown is 0). Every flame drifts along its velocity, rising
- * a little more each frame, grows, and dies after 64 frames. */
+/* The fire breath: while live, one of the 64 flames starts each frame at the
+ * mouth joint, aimed by `angle`, at a random size, growth and alpha (half alpha
+ * during the cooldown, which would start once the breath's direction holds
+ * still, but g_koopaFireballCooldown is 0). Every flame drifts along its
+ * velocity, rising a little more each frame, grows, and dies after 64 frames.
+ * */
 inline void KoopaFireball::Update() {
     float(*mtx)[4];
 
@@ -1037,7 +1038,8 @@ inline void BossKoopa::ChangeState() {
     }
 }
 
-/* Once the wait is over, Bowser breathes fire, in one of three ways at random. */
+/* Once the wait is over, Bowser breathes fire, in one of three ways at random.
+ * */
 inline void BossKoopa::WaitToAttack() {
     float roll;
     if (IsRaceStarted()) {

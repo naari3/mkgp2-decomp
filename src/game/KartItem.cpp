@@ -673,8 +673,8 @@ inline void KartDriver::FindCannonJoints() {
     }
 }
 
-/* The driver's joints; a special driver (special: 0 or more) has only the head and
- * the hands. */
+/* The driver's joints; a special driver (special: 0 or more) has only the head
+ * and the hands. */
 inline void KartDriver::FindDriverJoints(int characterId, int special) {
     if (special >= 0) {
         info = driver->ResolveJointByName(g_jointNameInfo);

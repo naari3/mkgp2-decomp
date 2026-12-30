@@ -1,9 +1,10 @@
 /* The onara and the high beam: Item_Tick_Onara, then the HighBeamItem
  * functions.
  *
- * Item_Tick_Onara: the onara (ITEM_ONARA). Once used it lights the kart wave
- * glow and plays its sound at the kart; 10 frames later it spawns the cloud
- * (ITEM_ONARA_HIT, Item_Tick_SmokeCloud) by the kart and is gone. */
+ * Item_Tick_Onara: the onara (ITEM_ONARA). Once used it starts the gas effect
+ * (Effect_WarioGas_Update) and plays its sound at the kart; 10 frames later it
+ * spawns the cloud (ITEM_ONARA_HIT, Item_Tick_SmokeCloud) by the kart and is
+ * gone. */
 #include "game/DegToRad.h"
 #include "game/ItemPlaceInline.h"
 #include "game/SoundIds.h"
@@ -50,7 +51,7 @@ enum HighBeamSubStep {
     HIGHBEAM_FADE = 3
 };
 
-/* In the hand, until it is thrown or taken away. */
+/* In the hand, until it is used or taken away. */
 static inline void TickHeld(ItemObject *self) {
     self->HoldOnHandJoint(self->common.driver, 2.0f, DEG_TO_RAD(135.0f), 1.2f);
     switch (self->common.launch) {
@@ -129,13 +130,12 @@ static inline void TickThrown(ItemObject *self) {
     Item_HighBeam_UpdateBeam(self->common.child, self->sprite.matrix);
 }
 
-/* The high beam (ITEM_HIGH_BEAM, it_b_01_high_beam.dat). Held on the hand
- * joint until it is used (ITEM_LAUNCH_RELEASE) or taken away
- * (ITEM_LAUNCH_DISCARD). Once used it rides in front of the kart, lerped
- * from the hand matrix: it moves there (HIGHBEAM_MOUNT), starts its timer
- * and grows the beam (Item_HighBeam_InitOrDestroyBeam), shines until the
- * timer runs out or the kart loses the item flag (HIGHBEAM_SHINE) and fades
- * out (HIGHBEAM_FADE). */
+/* The high beam (ITEM_HIGH_BEAM, it_b_01_high_beam.dat). Held on the hand joint
+ * until it is used (ITEM_LAUNCH_RELEASE) or taken away (ITEM_LAUNCH_DISCARD).
+ * Once used it rides in front of the kart, lerped from the hand matrix: it
+ * moves there (HIGHBEAM_MOUNT; its timer runs already), gets its beam
+ * (Item_HighBeam_InitOrDestroyBeam), shines until the timer runs out or the
+ * kart loses the item flag (HIGHBEAM_SHINE) and fades out (HIGHBEAM_FADE). */
 void Item_Tick_HighBeam(ItemObject *self) {
 
     switch (self->state) {
@@ -220,10 +220,11 @@ static inline void SetGlow(DrawEffect *effect, ItemObject *self, float dist, flo
 }
 
 /* Places the high beam's light (ITEM_HIGH_BEAM_HIT). It hits drivers in two
- * growing radii around the beam matrix, then four effects are laid out along
- * the beam's reach: the flash at the centre, a wall splash where a wall cuts
- * the reach short, and two ground shockwave rings, each tilted to the ground
- * and faded with the distance. */
+ * circles ahead of the lamp, the farther one the larger, then places four
+ * effects: the beam itself, a spot of light on the wall that cuts its reach
+ * short, and two spots on the ground, one where the beam ends and one 5
+ * nearer, tilted to the ground. (With a wall nearer than 5 the last one stays
+ * where it was.) */
 void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     BombWork *work = (BombWork *)self->work;
     float m[4][4];
@@ -280,7 +281,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     beam = work->fx[1];
     if (beam != 0) {
         if (blocked) {
-            float splashMtx[4][4];
+            float wallMtx[4][4];
             Vec rel;
             Vec3_Copy(&beam->pos, &hit);
             beam->rot.y = Angle_Wrap(DEG_TO_RAD(180.0f) + Vec3_ToYaw(&normal));
@@ -292,12 +293,12 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             Vec3_Subtract_DestFirst(&rel, &center, &beam->pos);
             Vec2_RotateY(&rel, &rel, -beam->rot.y);
             beam->rot.z = atan2f(rel.y, rel.x);
-            Matrix4_Identity(splashMtx);
-            Mtx44_Scale_PerAxis(splashMtx, splashMtx, beam->scale * stretchX, beam->scale, beam->scale);
-            Matrix4_PreMultiplyRotZ(beam->rot.z, splashMtx, splashMtx);
-            Matrix4_PreMultiplyRotY(beam->rot.y, splashMtx, splashMtx);
-            Mtx44_Translate(splashMtx, splashMtx, beam->pos);
-            beam->slot.SetMatrix(splashMtx);
+            Matrix4_Identity(wallMtx);
+            Mtx44_Scale_PerAxis(wallMtx, wallMtx, beam->scale * stretchX, beam->scale, beam->scale);
+            Matrix4_PreMultiplyRotZ(beam->rot.z, wallMtx, wallMtx);
+            Matrix4_PreMultiplyRotY(beam->rot.y, wallMtx, wallMtx);
+            Mtx44_Translate(wallMtx, wallMtx, beam->pos);
+            beam->slot.SetMatrix(wallMtx);
             beam->slot.TickAnim(1);
             beam->slot.visible = 1;
         } else {
@@ -313,7 +314,7 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             heightLimit = 5.0f * reachRatio;
             height = hit.y - groundY;
             if (height < heightLimit) {
-                float ringMtx[4][4];
+                float groundMtx[4][4];
                 Vec3_Copy(&beam->pos, &hit);
                 beam->pos.y = groundY;
                 beam->rot.y = self->rotation.y;
@@ -327,12 +328,12 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                             DEG_TO_RAD(15.0f)) +
                      1.0;
                 KeepAtMost(stretchZ, 4.0f);
-                Matrix4_Identity(ringMtx);
-                Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), ringMtx, ringMtx);
-                Mtx44_Scale_PerAxis(ringMtx, ringMtx, beam->scale, beam->scale, beam->scale * stretchZ);
-                Matrix4_RotateZXY(ringMtx, beam->rot);
-                Mtx44_Translate(ringMtx, ringMtx, beam->pos);
-                beam->slot.SetMatrix(ringMtx);
+                Matrix4_Identity(groundMtx);
+                Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), groundMtx, groundMtx);
+                Mtx44_Scale_PerAxis(groundMtx, groundMtx, beam->scale, beam->scale, beam->scale * stretchZ);
+                Matrix4_RotateZXY(groundMtx, beam->rot);
+                Mtx44_Translate(groundMtx, groundMtx, beam->pos);
+                beam->slot.SetMatrix(groundMtx);
                 beam->slot.visible = 1;
             } else {
                 beam->slot.visible = 0;
@@ -344,24 +345,24 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
 
     beam = work->fx[3];
     if (beam != 0) {
-        float ring2Reach = reach - 5.0f;
-        if (0.0f < ring2Reach) {
+        float nearReach = reach - 5.0f;
+        if (0.0f < nearReach) {
             Vec place;
-            Vec ring2Offset;
-            float ring2GroundY;
-            Vec3_Subtract_DestFirst(&ring2Offset, &hit, &center);
-            Vec3_ScaleXZ(&ring2Offset, &ring2Offset, (1.0f / reach) * ring2Reach);
-            Vec3_Add_DestFirst(&place, &center, &ring2Offset);
-            if (ItemObject_GetGroundTypeAt(place, &ring2GroundY)) {
+            Vec nearOffset;
+            float nearGroundY;
+            Vec3_Subtract_DestFirst(&nearOffset, &hit, &center);
+            Vec3_ScaleXZ(&nearOffset, &nearOffset, (1.0f / reach) * nearReach);
+            Vec3_Add_DestFirst(&place, &center, &nearOffset);
+            if (ItemObject_GetGroundTypeAt(place, &nearGroundY)) {
                 float heightLimit;
                 float height;
-                float reachRatio = ring2Reach / dist;
+                float reachRatio = nearReach / dist;
                 heightLimit = 5.0f * reachRatio;
-                height = place.y - ring2GroundY;
+                height = place.y - nearGroundY;
                 if (height < heightLimit) {
-                    float ring2Mtx[4][4];
+                    float nearMtx[4][4];
                     Vec3_Copy(&beam->pos, &place);
-                    beam->pos.y = ring2GroundY;
+                    beam->pos.y = nearGroundY;
                     beam->rot.y = self->rotation.y;
                     beam->rot.x = Item_ProbeForwardGroundPitch(beam->pos, beam->rot.y, 5.0f, 0.0f);
                     beam->rot.z = Item_ProbeLateralGroundPitch(beam->pos, beam->rot.y, 5.0f, 0.0f);
@@ -376,12 +377,12 @@ void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                                       DEG_TO_RAD(15.0f)) +
                                1.0;
                     KeepAtMost(stretchZ, 4.0f);
-                    Matrix4_Identity(ring2Mtx);
-                    Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), ring2Mtx, ring2Mtx);
-                    Mtx44_Scale_PerAxis(ring2Mtx, ring2Mtx, beam->scale, beam->scale, beam->scale * stretchZ);
-                    Matrix4_RotateZXY(ring2Mtx, beam->rot);
-                    Mtx44_Translate(ring2Mtx, ring2Mtx, beam->pos);
-                    beam->slot.SetMatrix(ring2Mtx);
+                    Matrix4_Identity(nearMtx);
+                    Matrix4_PreMultiplyRotX(DEG_TO_RAD(-90.0f), nearMtx, nearMtx);
+                    Mtx44_Scale_PerAxis(nearMtx, nearMtx, beam->scale, beam->scale, beam->scale * stretchZ);
+                    Matrix4_RotateZXY(nearMtx, beam->rot);
+                    Mtx44_Translate(nearMtx, nearMtx, beam->pos);
+                    beam->slot.SetMatrix(nearMtx);
                     beam->slot.visible = 1;
                 } else {
                     beam->slot.visible = 0;

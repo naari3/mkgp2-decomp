@@ -566,9 +566,9 @@ inline void clPlayCamera::FadeAtCut(int shotFrame) {
 }
 
 /* The normal camera step: the spin and shake, the pull back at speed
- * (speedPull) eased towards its target, then the chase camera (the shots of the course
- * during the intro, the first-person view, ground bumps, the spin's tilt)
- * and the world camera. */
+ * (speedPull) eased towards its target, then the chase camera (the shots of the
+ * course during the intro, the first-person view, ground bumps, the spin's
+ * tilt) and the world camera. */
 void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
     StepSpin();
     if (shake.IsActive() != 0) {

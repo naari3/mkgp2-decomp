@@ -946,10 +946,10 @@ inline void RIRival::PickLane(int &lane, RRPathFollower *path, float beside, flo
     }
 }
 
-/* The rival's plan for this frame: scales its accelerator by how far the
- * player is ahead or behind (info->accelBehind / Level / Ahead), changes lane to
- * get in front of or round the player, and picks, aims and fires an item
- * (a banana when the player is behind, else a shell or the banana cannon by
+/* The rival's plan for this frame: scales its accelerator by how far the player
+ * is ahead or behind (info->accelBehind / Level / Ahead), changes lane to get
+ * in front of or round the player, and picks, aims and fires an item (a banana
+ * when the player is behind, else a shell or the banana cannon by
  * info->nearWeight / farWeight). */
 void RIRival::Tactics() {
     Vec other;
@@ -1027,7 +1027,8 @@ void RIRival::Tactics() {
 }
 
 /* Moves the target on to the next point once pos is within 150 of it; within
- * endDist (the speed) of the route's end the target runs on 150 ahead of pos. */
+ * endDist (the speed) of the route's end the target runs on 150 ahead of pos.
+ * */
 inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec *relp) {
     /* The position and the two constants are read inside the loop: the
      * compiler moves all four in front of it, in the target's order (x,

@@ -5605,3 +5605,9 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `g_pumpBody/NozzleScale...` (Ch8/9/10 are X/Y/Z). Members: `PakkunFlowerWork::hand` -> `head` (the plant's head),
   `pace` -> `headScale`; `ItemObject::flowerReturn` -> `flowerHunt`; `HarisenbonWork::smoke` -> `starRing`;
   `KPPlayerKart` `hand` -> `pose`, `effect` -> `blendPose`, `parts` -> `anims`. Type `PaceKey` -> `ScaleCurve4`.
+- 2026-12-30 (fable thread), more item files: `Item_Tick_BananaTriple` -> `Item_Tick_Banana` (the single bananas; the
+  triple one is the banana train), `Item_BananaTriple_HeldAndHoming/StuckOnDriver/OnImpact` ->
+  `Item_Banana_HeldThrown/ReboundOffKart/FallAndFade`, `g_bananaTripleModelIndex/JointNames` -> `g_banana...`,
+  `Item_GreenShell_Held` -> `_HeldThrown`, `Item_NebanebaOil_HitResolve` and `Item_DokuKinoko_HitResolve` ->
+  `_FallAndFade`, `Item_Taru_OnGroundDrift` and `Item_Egg_OnGroundDrift` -> `_RollAndFade`. Members:
+  `GreenShellWork::eff` -> `trail`, `BananaWork::landed` is the same byte as `rebound` and is gone.

@@ -112,8 +112,8 @@ void Item_Tick_BossGaraga(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* In the hand until thrown or dropped, then flies at its target, bouncing
- * off walls (SE_ITEM_HIT), and turns into the reaction its collision gives. */
+/* In the hand until thrown or dropped, then flies straight on for 300 frames,
+ * until a kart, an item, a wall (SE_ITEM_HIT) or a fall ends the flight. */
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
     Vec wallNormal;
 
@@ -273,7 +273,7 @@ enum GaragaCaptureSubStep {
     GARAGA_LET_GO = 3 /* winds the beam down and fades */
 };
 
-/* Keeps the effect in front of the body; it only runs while the model does. */
+/* Keeps the beam at the boss's mouth, and still while the boss is hidden. */
 static inline void PlaceMouth(ItemObject *self, ItemWorkCommon *work) {
     if (work->fx) {
         Mtx44 m;

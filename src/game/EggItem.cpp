@@ -42,7 +42,7 @@
 /* Defined below. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *work);
 static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *work);
-void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *work);
+void Item_Egg_RollAndFade(ItemObject *self, ItemWorkCommon *work);
 void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *work);
 
 /* What the end of the flight looks like, by its cause (self->mode). */
@@ -63,10 +63,10 @@ static inline void TickReact(ItemObject *self, ItemWorkCommon *work) {
         self->Finish();
         break;
     case ITEM_REACT_FELL:
-        Item_Egg_OnGroundDrift(self, work);
+        Item_Egg_RollAndFade(self, work);
         break;
     case ITEM_REACT_TIMEOUT:
-        Item_Egg_OnGroundDrift(self, work);
+        Item_Egg_RollAndFade(self, work);
         break;
     }
 }
@@ -228,7 +228,7 @@ void Item_Egg_HeldAndHoming(ItemObject *self, ItemWorkCommon *work) {
 
 /* Off the course or out of time: rolls on, tumbling and turning down
  * slopes, and fades after 10 frames (at once on a time-out). */
-void Item_Egg_OnGroundDrift(ItemObject *self, ItemWorkCommon *work) {
+void Item_Egg_RollAndFade(ItemObject *self, ItemWorkCommon *work) {
     Vec wallResult;
     int landed;
     float groundY;

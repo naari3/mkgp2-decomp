@@ -399,8 +399,8 @@ static inline void Grow(ItemObject *self, CloudItemWork *work) {
 
 /* Over the kart it hit for up to 1800 frames: the thunder cloud shocks it
  * (ITEMFX_THUNDER_SHOCK, SE_THUNDER_SHOCK), the snow and rain clouds start
- * their weather effect (thunder and rain with a looping sound); it leaves when the kart's
- * item effect bit ends or the kart is struck. */
+ * their weather effect (thunder and rain with a looping sound); it leaves when
+ * the kart's item effect bit ends or the kart is struck. */
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *work) {
     float chn6Scale;
     ItemEffectBus *bus;
