@@ -1232,7 +1232,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
     anim = 0;
     unused = 0;
     fire = 0;
-    f1C = 0.0f;
+    unused1C = 0.0f;
     rnd = 0;
     fireOn = 0;
     cooldown = 0;
@@ -1348,7 +1348,7 @@ void clDNStartDino::Update() {
             SpawnFire();
         }
         if (++timer > 180) {
-            f1C = 0.0f;
+            unused1C = 0.0f;
             timer = -125;
         }
         Animate();
