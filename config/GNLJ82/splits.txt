@@ -400,7 +400,7 @@ game/ItemSelect.cpp:
 	extab       start:0x80007DC0 end:0x80007E10
 	extabindex  start:0x80020D5C end:0x80020DBC
 	.text       start:0x8006012C end:0x80061054
-	.data       start:0x803F9D10 end:0x803F9E14
+	.data       start:0x803F9D10 end:0x803F9E18
 
 game/clMiyoshiCardCreate.cpp:
 	extab       start:0x80007E10 end:0x80007E74
@@ -1804,7 +1804,7 @@ game/CoinSystem.cpp:
 	extabindex  start:0x80024C68 end:0x80024CB0
 	.text       start:0x80138CE4 end:0x8013AB74
 	.rodata     start:0x8035C240 end:0x8035C678
-	.data       start:0x8048E4B8 end:0x8048E4E4
+	.data       start:0x8048E4B8 end:0x8048E4E8
 	.bss        start:0x80677CC8 end:0x80677CD8
 	.sbss       start:0x806D1528 end:0x806D1550
 	.sdata2     start:0x806D73E8 end:0x806D7480
@@ -2229,7 +2229,7 @@ game/clKPThunder.cpp:
 	extab       start:0x800106EC end:0x8001075C
 	extabindex  start:0x800263C0 end:0x800263F0
 	.text       start:0x8016FE44 end:0x801706C8
-	.rodata     start:0x8036E118 end:0x8036E21C
+	.rodata     start:0x8036E118 end:0x8036E220
 	.data       start:0x80491258 end:0x80491280
 	.sdata      start:0x806CFA88 end:0x806CFA98
 	.sdata2     start:0x806D8C98 end:0x806D8CD8
@@ -2479,7 +2479,7 @@ game/objview/clRipple.cpp:
 	extab       start:0x80012054 end:0x800120D4
 	extabindex  start:0x80026FFC end:0x80027044
 	.text       start:0x8018F1B0 end:0x8018FBF4
-	.rodata     start:0x80378210 end:0x80378524
+	.rodata     start:0x80378210 end:0x80378528
 	.data       start:0x80495ED0 end:0x80495EF8
 	.sdata      start:0x806CFC58 end:0x806CFC78
 	.sdata2     start:0x806D9488 end:0x806D94C0
@@ -3153,7 +3153,7 @@ game/clMnLabel.cpp:
 	extab       start:0x800187E4 end:0x80018994
 	extabindex  start:0x800296D8 end:0x8002975C
 	.text       start:0x80202180 end:0x80202CC0
-	.rodata     start:0x803C0300 end:0x803C038C
+	.rodata     start:0x803C0300 end:0x803C0390
 	.data       start:0x804EC338 end:0x804EC370
 	.sdata      start:0x806D0238 end:0x806D0250
 	.sbss       start:0x806D19E0 end:0x806D19E8
