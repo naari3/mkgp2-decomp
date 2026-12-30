@@ -128,7 +128,7 @@ u16 JvsRing_Count(u8 ch) {
         R[ch].rd = 0;
         R[ch].state = JVSRING_OK;
     }
-    return 0xFFFF;
+    return JVSRING_COUNT_OVERRUN;
 }
 
 /* Gives channel ch its receive ring. */

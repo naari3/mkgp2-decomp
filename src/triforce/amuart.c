@@ -12,6 +12,7 @@
 /* jvsio.c's ring functions as this unit sees them: jvsio_access.h returns the rings as JvsRing *, this unit walks them as its JvsPort (checked 12-25). */
 extern u8 JvsRing_GetByte(u8 ch);
 extern u16 JvsRing_Count(u8 ch);
+#define JVSRING_COUNT_OVERRUN 0xFFFF /* as jvsio.h has it */
 extern void JvsRing_Init(u8 ch, u8* buf, u16 size);
 extern BOOL BaseReq_UartWrite(u8 ch, u8* data, u8 len);
 extern BOOL BaseReq_UartStatus(u8 ch, u8 v);
@@ -102,7 +103,7 @@ s32 AmUart_GetRxCount(s32 ch, s32* out) {
         ret = 1;
     } else {
         n = JvsRing_Count(ch);
-        if (n == 0xFFFF) {
+        if (n == JVSRING_COUNT_OVERRUN) {
             ret = 1;
             *out = 0;
         } else {
@@ -163,7 +164,7 @@ s32 AmUart_WriteBlock(s32 ch, u8* data, u32 len) {
             OSWaitSemaphore(sem);
             c->tail = c->head;
             n = JvsRing_Count(ch);
-            if (n != 0xFFFF) {
+            if (n != JVSRING_COUNT_OVERRUN) {
                 while (n-- > 0) {
                     JvsRing_GetByte(ch);
                 }
