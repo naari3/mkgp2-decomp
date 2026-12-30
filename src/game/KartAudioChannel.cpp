@@ -35,10 +35,10 @@ static inline void StepTowards(float &value, const float &target, float step) {
 }
 
 /* Surface sound of a ground type; the list ends with ground 0. */
-typedef struct SurfaceSE {
+struct SurfaceSE {
     unsigned int ground;  /* TerrainFlag */
     int se;
-} SurfaceSE;
+};
 
 /* This unit's .rodata. */
 /* The first voice of each character. */

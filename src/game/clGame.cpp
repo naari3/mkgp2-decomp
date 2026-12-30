@@ -4315,14 +4315,14 @@ struct TaBookend g_taDemoCameraBookends[17][2] = {  /* [cup][round] */
  * RaceContext class. */
 
 /* The result RaceResult_StoreLatest keeps, next to the best-five tables. */
-typedef struct LatestResult {
+struct LatestResult {
     RankEntry entry;
     int pad10;
-} LatestResult;
+};
 
 /* .bss pool, in address order. Defined in C++ mode: C orders pooled .bss by
  * first use, C++ by definition. */
-typedef struct RaceKartSlot {
+struct RaceKartSlot {
     int driverId;               /* 0x00 */
     int charId;                 /* 0x04 */
     int unused08;                 /* 0x08 */
@@ -4330,7 +4330,7 @@ typedef struct RaceKartSlot {
     KartDriver *driver;  /* 0x10: RaceSlot_SetDriverPtr */
     unsigned char items[3];     /* 0x14 */
     unsigned char pad17;
-} RaceKartSlot;
+};
 
 /* The karts of a race. */
 enum { RACE_KART_SLOTS = 8 };
@@ -4649,12 +4649,12 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 
 typedef unsigned short NameCode;
 typedef unsigned char NameBool;
-typedef struct NameCharacterSets {
+struct NameCharacterSets {
     const NameCode *first;
     int first_count;
     const NameCode *second;
     int second_count;
-} NameCharacterSets;
+};
 
 /* The file names of the course tables above, as literals there. */
 /* --- The card-name check's .rodata --- */
@@ -6414,9 +6414,9 @@ int RaceSlot_FillRandomCpus(int slot, int exclude, int count)
     return slot;
 }
 
-typedef struct RankSlotName {
+struct RankSlotName {
     unsigned short v[5];
-} RankSlotName;
+};
 
 /* Fills a rank slot: the next free one, or slot `index` when that is 0 or
  * more, and counts the slots up to it. The name is up to 5 characters.

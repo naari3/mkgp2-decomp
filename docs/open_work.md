@@ -91,9 +91,9 @@ an item to someone else.
 
 | Kind | All | No reason | game_lo | game_mid | game_hi | game_shared | libs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| hand-written function prototypes in a source file | 268 | 2 (car.cpp) | 37 | 17 | 9 | 0 | 205 |
+| hand-written function prototypes in a source file | 268 | 0 | 37 | 17 | 9 | 0 | 205 |
 | hand-written extern data declarations | 30 | 0 | 8 | 3 | 1 | 0 | 18 |
-| type defined again in another file | 33 | 1 (ClSound.cpp) | 2 | 3 | 0 | 0 | 28 |
+| type defined again in another file | 33 | 0 | 2 | 3 | 0 | 0 | 28 |
 | unk / field_ members | 14 | 0 | 1 | 0 | 0 | 10 | 3 |
 | reads and writes by byte offset | 51 | 0 | 0 | 0 | 0 | 0 | 51 |
 | code-generation pragmas | 15 | 0 | 0 | 0 | 0 | 0 | 15 |
@@ -112,8 +112,7 @@ named in the row, 12-30.
 
 | # | What | Where (count) | Owner |
 | --- | --- | --- | --- |
-| W1 | **Lines without a reason.** Two hand prototypes in car.cpp (`left --area game_lo`; one is the forward declaration of `KartMovement_UpdateCatchUp`, defined in car_CatchUp.inc further down) and one type ClSound.cpp defines again. Give each its reason, or its owner header. | car.cpp 2, ClSound.cpp 1 | lane 1 (car.cpp), lane 2 (ClSound.cpp) |
-| W2 | **`typedef struct X { } X;` in C++ files** (`oddity_census.py --list typedef_struct`): plain `struct X { };` where no C file includes the type. Lane 3's range has none left. | game_lo 14 (clGame.cpp 4, DVDLoad.cpp 2, PcbConn.cpp 2, AnimState, KartAudioChannel, RankLog, Sci2CardRW, clTestMode); game_mid 13 (RaceVoice.cpp 6, ClSound.cpp 5, clCSPartsMsgWindow, clDKBirdB) | lane 1, lane 2 (Sci2CardRW too) |
+| W2 | **`typedef struct X { } X;` in C++ files** (`oddity_census.py --list typedef_struct`): plain `struct X { };` where no C file includes the type. Lane 1's range and lane 3's have none left (lane 1, 12-30 14:40Z); ClSound.cpp's three `SND_*` and extlib.cpp's `HSD_VtxDescList` stay: they are the C SDK's own types inside `extern "C"`. | game_mid 9 (RaceVoice.cpp 6, Sci2CardRW, clCSPartsMsgWindow, clDKBirdB) | lane 2 |
 | W3 | **An enum name plus a number** (`--list enum_plus`) not yet read in these ranges (lane 3's range is settled, see Blocked). Give a value its own enum member where it is a value of its own (clTestMode's `pageCursor = 7` beside `TOPLINE_*`); keep the arithmetic where it is an index. | game_lo 71 (clTestMode.cpp 37, PCBCheck.cpp 16, HitMessageOverlay.cpp 11, ...); game_mid 30 (clCSPartsTARanking 7, clFlowClass 5, CSPartsResultRank 4, clFlowChara 4, ...); fable 44 (clCGame.cpp 26, clFlowItem.cpp 13, Item.cpp 4) | lane 1, lane 2, fable thread |
 | W4 | **A free function called with `this`** (`--list free_this`) not yet read. The rest are settled: other modules' functions taking the object, clMiyoshiCardCreate's DisplayContext text API, Bitpack's C `bitpack_init`. | game_lo: CoinSystem, ItemObjectManager, clGameBattle (1 each); card: CardSaveData_Parser 2; game_mid: Sprite.cpp 2, resultscene.cpp 1; the item inlines ItemHitInline.h 5, ItemHitVoice.h 5, ItemMotionInline.h 4 | lane 1, lane 2, fable thread (item inlines) |
 | W5 | **Module state as prefixed globals** (5 or more `g_<module>_` globals in one file): a struct or class of the module's state, where the data layout allows it (the globals keep their order and sections). | Tachometer.cpp, CourseEnvironment.cpp 2 (game_lo); ClStream.cpp (game_mid); clCGame.cpp 7, DrawEffectSpriteFx.cpp, ItemModelTables.cpp (fable) | lane 1, lane 2, fable thread |

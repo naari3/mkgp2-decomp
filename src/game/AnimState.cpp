@@ -11,9 +11,9 @@
 #include "game/types/Vec3c.h"
 
 /* Per-axis counters used while initializing parameter tracks. */
-typedef struct AnimCounter {
+struct AnimCounter {
     signed char v[3];
-} AnimCounter;
+};
 
 extern "C" {
 enum { ANIM_STATE_SLOTS = 32 };

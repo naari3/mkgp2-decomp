@@ -859,10 +859,10 @@ struct TestMenuLine g_backupInitItems[4] = {
 
 /* One state of a card reader test or flow: the function to run and whether
  * a reader error ends the flow. Every step table below has this shape. */
-typedef struct CardFlowStep {
+struct CardFlowStep {
     CardRWStepFn tick;
     unsigned char checkError;
-} CardFlowStep;
+};
 CardFlowStep g_cardRwTopSteps[8] = {
     { 0, 0 },
     { card_rw_rewrite_from_backup, 0 },

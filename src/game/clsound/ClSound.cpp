@@ -34,7 +34,7 @@ typedef struct SND_AUX_REVERBHI {
     unsigned char tempDisableFX, pad[3];
     float coloration, mix, time, damping, preDelay, crosstalk;
 } SND_AUX_REVERBHI;
-typedef struct SND_AUX_CHORUS {
+typedef struct SND_AUX_CHORUS { /* as above, that version's layout */
     unsigned char work[0x90];
     unsigned int baseDelay, variation, period;
 } SND_AUX_CHORUS;
@@ -86,7 +86,7 @@ enum {
 };
 /* An empty g_soundQueue entry, voice or stream handle. */
 #define CLSOUND_NONE 0xFFFFFFFF
-typedef struct ClSoundVoice {
+struct ClSoundVoice {
     unsigned int flags, id;
     unsigned char group, reserved9[3];
     unsigned int handle;
@@ -96,7 +96,7 @@ typedef struct ClSoundVoice {
     unsigned char replayDelay; /* frames left in which SoundMgr_Play of the same id does nothing */
     unsigned char reserved1a[2];
     void ResetVoice();
-} ClSoundVoice;
+};
 extern unsigned char ClSound_Initialized;
 extern const ClSoundDef g_soundDefs[];
 extern ClSoundVoice g_soundVoices[CLSOUND_VOICES];
@@ -649,7 +649,7 @@ unsigned char g_soundAttractVolume = 0x80;
 /* the listener: camera right and forward axes, and the eye pushed 50 units forward */
 static Vec s_listenerRight = {0.0f, 0.0f, 0.0f};
 static Vec s_listenerForward = {0.0f, 0.0f, 0.0f};
-typedef struct ListenerPos { Vec pos; float w; } ListenerPos;
+struct ListenerPos { Vec pos; float w; };
 static ListenerPos s_listenerPos = {{0.0f, 0.0f, 0.0f}, 0.0f};
 
 extern unsigned char g_soundAttractVolume;

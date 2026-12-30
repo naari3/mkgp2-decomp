@@ -9,13 +9,13 @@
 #include "game/types/PcbListener.h"
 #include "game/types/mem_fns.h"
 
-typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
+struct RecvTimeout { unsigned int seconds, micros; };
 
 /* The header in front of each queued message; size counts the header. */
-typedef struct TCPMessageHeader {
+struct TCPMessageHeader {
     unsigned short type;
     unsigned short size;
-} TCPMessageHeader;
+};
 
 TCPConn::TCPConn() {
     active = 0;

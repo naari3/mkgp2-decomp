@@ -67,16 +67,16 @@ int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
  * a copy of the path and applies the relocations. The idle callback is told
  * the current stage. */
 
-typedef struct ArchiveHeader {
+struct ArchiveHeader {
     u32 file_size;  /* 0x00 */
     u32 data_size;  /* 0x04 */
     u32 nb_reloc;   /* 0x08 */
     u32 nb_public;  /* 0x0C */
     u32 nb_extern;  /* 0x10 */
     u32 pad[3];     /* 0x14 */
-} ArchiveHeader;
+};
 
-typedef struct Archive {
+struct Archive {
     ArchiveHeader header; /* 0x00 */
     unsigned char *data;  /* 0x20 */
     u32 *reloc_info;      /* 0x24 */
@@ -88,7 +88,7 @@ typedef struct Archive {
     u32 pad3C;            /* 0x3C */
     u32 flags;            /* 0x40 */
     void Relocate();
-} Archive;
+};
 
 extern void (*g_dvdLoadCallback)(int stage); /* idle callback while reading */
 

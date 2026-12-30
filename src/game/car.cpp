@@ -311,14 +311,15 @@ struct ProjFxEntry {
 struct KartDriver;
 
 struct clCarObject;
-/* defined further down in this unit */
+/* The three apply functions of sItemEffectDescs below, defined in
+ * car_ItemEffectTable.inc, which is included further down. */
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner,
                                       void *steering, void *speedEffect, ItemObject *itemObj,
                                       unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering,
+int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, /* as above */
                                   void *speedEffect, ItemObject *itemObj, unsigned char kind,
                                   unsigned char isPrimary);
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner,
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, /* as above */
                                          void *steering, void *speedEffect, ItemObject *itemObj,
                                          unsigned char kind, unsigned char isPrimary);
 

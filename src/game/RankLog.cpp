@@ -114,11 +114,11 @@ void DetermineTitle(unsigned char mode); /* defined below */
 extern const char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
 
-typedef struct TitleEntry {
+struct TitleEntry {
     int type;
     const char *jp;
     const char *en;
-} TitleEntry;
+};
 
 extern TitleName g_titleNames[38];
 
