@@ -41,9 +41,9 @@ void DeadCounters_PostBootReset(void) {
     g_profilerBuf[0] = 0;
 }
 
-void DeadCounter_SetIfPositive(int v) {
-    if (v <= 0) return;
-    sDeadCounterB[0] = v;
+void DeadCounter_SetIfPositive(int count) {
+    if (count <= 0) return;
+    sDeadCounterB[0] = count;
 }
 
 void Profiler_ResetWriteIndex(void) {

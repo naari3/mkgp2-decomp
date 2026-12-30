@@ -413,7 +413,7 @@ unsigned char Cull_SphereVisibleEx(Vec *center, Vec *out, float radius)
     return 1;
 }
 
-unsigned char Cull_SphereInFrustum(Vec *p, float r)
+unsigned char Cull_SphereInFrustum(Vec *center, float radius)
 {
-    return SphereInViewFrustumGlobal(p, r);
+    return SphereInViewFrustumGlobal(center, radius);
 }

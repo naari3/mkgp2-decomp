@@ -33,15 +33,15 @@ void JvsInput_ClearBuffers() {
     memset(&g_jvsOperatorInput, 0, sizeof(g_jvsOperatorInput));
 }
 
-static int PressedButtons(volatile JvsButtons *p) {
-    unsigned short current = p->current;
-    unsigned short previous = p->previous;
+static int PressedButtons(volatile JvsButtons *buttons) {
+    unsigned short current = buttons->current;
+    unsigned short previous = buttons->previous;
     return current & ~previous;
 }
 
-static int ReleasedButtons(volatile JvsButtons *p) {
-    int previous = p->previous;
-    int current = p->current;
+static int ReleasedButtons(volatile JvsButtons *buttons) {
+    int previous = buttons->previous;
+    int current = buttons->current;
     return previous & ~current;
 }
 

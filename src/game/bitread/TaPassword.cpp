@@ -40,9 +40,9 @@ unsigned char g_taPasswordText[28];
 unsigned char g_taPasswordSavedText[28];
 } /* extern "C" */
 
-static void FillBytes(unsigned char *p, unsigned char v, int n) {
+static void FillBytes(unsigned char *dst, unsigned char value, int n) {
     for (int i = 0; i < n; i++) {
-        p[i] = v;
+        dst[i] = value;
     }
 }
 

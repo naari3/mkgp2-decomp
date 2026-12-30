@@ -2633,8 +2633,8 @@ inline unsigned char clCSPartsSales::IsDone() {
 
 /* push_back, written out: list<SprInst>::push_back is only instantiated
  * after Draw is compiled, too late to be expanded in it. */
-static void SprList_PushBack(std::list<SprInst> *l, SprInst *h) {
-    l->insert(l->end(), *h);
+static void SprList_PushBack(std::list<SprInst> *l, SprInst *inst) {
+    l->insert(l->end(), *inst);
 }
 
 /* Queues attract sprite id on layer 0 or 1 at x, y with scale, rotation

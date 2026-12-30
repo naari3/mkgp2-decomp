@@ -4,7 +4,7 @@
 void OverlayText_SetColor(unsigned int color);
 void OverlayText(int, int, int, const char *, ...);
 
-void DeadCounter_SetIfPositive(int v);
+void DeadCounter_SetIfPositive(int count);
 void DeadCounters_PostBootReset(void);
 void DebugTextOutput(int channel, const char *fmt, ...);
 

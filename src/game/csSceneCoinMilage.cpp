@@ -129,7 +129,7 @@ struct clGetCoinLine : FadeObj {
     void Update();
     clGetCoinLine(const char *label, int n, float y, clCSModel *m);
     void Layout(float y);
-    void Flash(int &a);
+    void Flash(int &alpha);
     void SetGlow(int a) {
         for (int i = 0; i < 3; i++) {
             glow[i] = digits[i];
@@ -1518,24 +1518,24 @@ void clCSSceneCoinMilage::StateCoins() {
 }
 
 /* The flash after Bump: the digits grow and shrink, the count takes
- * the added coins at the peak; a becomes the alpha of the glow. */
-inline void clGetCoinLine::Flash(int &a) {
+ * the added coins at the peak; alpha becomes the alpha of the glow. */
+inline void clGetCoinLine::Flash(int &alpha) {
     if (flashTimer < 12) {
-        a = 0;
+        alpha = 0;
     } else if (flashTimer <= 19) {
         float f = (flashTimer - 12) / 7.0f;
         int v = (int)(300.0f * f);
         KeepAtMost(v, 0xFF);
-        a = v & 255;
+        alpha = v & 255;
         SetDigitScale(0.4f * f + 0.8f);
     } else if (flashTimer <= 23) {
-        a = 0xFF;
+        alpha = 0xFF;
         SetDigitScale(1.2f);
     } else if (flashTimer <= 30) {
         float f = (flashTimer - 23) / 7.0f;
         int v = (int)(300.0f * (1.0f - f));
         KeepAtMost(v, 0xFF);
-        a = v & 255;
+        alpha = v & 255;
         SetDigitScale(0.2f * (1.0f - f) + 0.8f);
     }
     if (flashTimer == 19) {

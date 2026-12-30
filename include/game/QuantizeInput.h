@@ -5,9 +5,9 @@
  * use it or send it to the other boards (every board then computes from
  * the same value). In its own header so that only its users carry the
  * inline. */
-static inline float QuantizeInput(float v)
+static inline float QuantizeInput(float input)
 {
-    return (float)(int)(10000.0f * v) / 10000.0f;
+    return (float)(int)(10000.0f * input) / 10000.0f;
 }
 
 #endif /* GAME_QUANTIZEINPUT_H */

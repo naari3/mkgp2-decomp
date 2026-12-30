@@ -8,7 +8,7 @@ struct Vec;
 struct CameraFrustum;
 
 void Cull_BeginFrame(float (*viewMtx)[4], CameraFrustum *frustum);
-unsigned char Cull_SphereInFrustum(Vec *p, float r);
+unsigned char Cull_SphereInFrustum(Vec *center, float radius);
 unsigned char Cull_SphereVisible(Vec *center, float radius);
 unsigned char Cull_SphereVisibleEx(Vec *center, Vec *out, float radius);
 void Occluder_CollectFromJObj(HSD_JObj *root);

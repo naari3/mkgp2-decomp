@@ -14,7 +14,7 @@ void JObj_TranslateTObjs(struct HSD_JObj *jobj, float x, float y);
 void JObjTree_TranslateTObjs(struct HSD_JObj *jobj, float x, float y);
 void TObjTranslate(struct HSD_TObj *tobj, float x, float y);
 void JObjTree_SetPEPreset(struct HSD_JObj *jobj, int preset); /* a PEPreset */
-void JObjTree_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char v);
+void JObjTree_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char alpha);
 void MObj_SetRenderModeFlags(struct HSD_MObj *mobj, unsigned int flags);
 void MObj_SetAdjustColorAlpha(struct HSD_MObj *mobj, unsigned char alpha);
 void JObj_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char alpha);
@@ -35,8 +35,8 @@ struct SpecialFaceSource;
 /* Table trigonometry: LUT_ takes degrees, Lookup radians. */
 float LUT_SinDeg(float angle);
 float LUT_CosDeg(float x);
-float LookupSin(float a);
-float LookupCos(float a);
+float LookupSin(float angle);
+float LookupCos(float angle);
 
 /* Curves. */
 void Curve_SinArcPoint(const struct Vec *start, const struct Vec *peak, const struct Vec *end, struct Vec *out,

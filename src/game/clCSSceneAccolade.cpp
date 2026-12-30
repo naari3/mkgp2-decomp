@@ -221,13 +221,13 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 
 /* 0x230-byte text drawer. */
 
-inline void GtSetPos(clCSModel *o, const Vec &p, float k) {
-    o->SetPos(p.x * k, p.y * k, p.z * k);
+inline void GtSetPos(clCSModel *model, const Vec &pos, float factor) {
+    model->SetPos(pos.x * factor, pos.y * factor, pos.z * factor);
 }
 
-inline void GtSetScale(clCSModel *o, float s, float k) {
-    float v = s * k;
-    o->SetScale(v, v, v);
+inline void GtSetScale(clCSModel *model, float scale, float factor) {
+    float v = scale * factor;
+    model->SetScale(v, v, v);
 }
 
 /* The three bananas of ITEM_BANANA_TRAIN for the item panel, placed by the

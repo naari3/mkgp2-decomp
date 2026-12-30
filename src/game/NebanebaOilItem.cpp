@@ -100,9 +100,9 @@ void Item_Tick_NebanebaOil(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* One frame of falling: `g` is added to the vertical speed. */
-static void NebanebaOilItem_Fall(float *v, float g) {
-    *v += g;
+/* One frame of falling: gravity is added to the vertical speed. */
+static void NebanebaOilItem_Fall(float *speed, float gravity) {
+    *speed += gravity;
 }
 
 inline void ItemWorkCommon::DropChildren() {

@@ -178,8 +178,8 @@ void Item_Tick_Banana(ItemObject *item) {
     Timers_Tick(state->timers);
 }
 
-static void Banana_Fall(ItemObject *self, float g) {
-    self->velocity.y += g;
+static void Banana_Fall(ItemObject *self, float gravity) {
+    self->velocity.y += gravity;
 }
 
 static void Banana_SetIdleAnim(ItemObject *self) {

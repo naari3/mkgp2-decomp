@@ -150,10 +150,10 @@ void clTimDisp::SetTimeLeft(float v) {
 
 /* From 6 seconds down the large digit takes over (lastSeconds); above
  * that, three digits from 100 up (showDigits), two below. */
-inline void clTimDisp::PickDigitMode(float v) {
-    if (v > 6.0f) {
+inline void clTimDisp::PickDigitMode(float seconds) {
+    if (seconds > 6.0f) {
         lastSeconds = 0;
-        if (v >= 100.0f) {
+        if (seconds >= 100.0f) {
             showDigits = 1;
         } else {
             showDigits = 0;

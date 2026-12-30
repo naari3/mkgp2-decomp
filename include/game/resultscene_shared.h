@@ -479,8 +479,8 @@ static inline void Fade_Next(ResultFade *f) {
     }
 }
 
-static inline void Col_SetAlpha(unsigned int *col, int a) {
-    unsigned int c = (0xFFFFFF00 | (unsigned char)(a));
+static inline void Col_SetAlpha(unsigned int *col, int alpha) {
+    unsigned int c = (0xFFFFFF00 | (unsigned char)(alpha));
     col[0] = c;
     col[1] = c;
     col[2] = c;

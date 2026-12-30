@@ -202,8 +202,8 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *work) {
     self->React(ITEM_REACT_TIMEOUT);
 }
 
-static void SetForward(Vec *p, float z) {
-    Vec3_Set(p, 0.0f, 0.0f, z);
+static void SetForward(Vec *out, float z) {
+    Vec3_Set(out, 0.0f, 0.0f, z);
 }
 
 /* After a kart hit: rides along with that kart for the rebound, then hits

@@ -551,16 +551,16 @@ static int Particle_Spawn(AnimEntry *anim) {
     return 0;
 }
 
-static void Particle_SetPos(int h, float x, float y) {
-    if (h != 0) {
-        g_dbgParticles[h - 1].x = x;
-        g_dbgParticles[h - 1].y = y;
+static void Particle_SetPos(int handle, float x, float y) {
+    if (handle != 0) {
+        g_dbgParticles[handle - 1].x = x;
+        g_dbgParticles[handle - 1].y = y;
     }
 }
 
-static void Particle_SetState(int h, char state) {
-    if (h != 0) {
-        g_dbgParticleUsed[h - 1] = state;
+static void Particle_SetState(int handle, char state) {
+    if (handle != 0) {
+        g_dbgParticleUsed[handle - 1] = state;
     }
 }
 
@@ -606,8 +606,8 @@ static void Vtx(float *p, float *t) {
     GXTexCoord1f32(t[1]);
 }
 
-static void OrbitOffset(Vec *v, clHidaka_test02 *self, float d) {
-    Vec3_Set(v, 0.0f, 0.0f, d);
+static void OrbitOffset(Vec *v, clHidaka_test02 *self, float distance) {
+    Vec3_Set(v, 0.0f, 0.0f, distance);
     Vec2_RotateX(v, v, self->pitch);
     Vec2_RotateY(v, v, self->yaw);
 }

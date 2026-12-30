@@ -71,7 +71,7 @@ public:
     virtual void run();
     virtual void Draw();
     void UpdatePicture();
-    void LayoutTexts(float s, int &line);
+    void LayoutTexts(float scale, int &line);
 };
 
 /* Popup used for POPUP_INSERT_N_COINS (the coin message). */
@@ -104,15 +104,15 @@ struct PopupTextCursor {
 /* `line` is a local of Update passed by reference: a named local of the
  * compiled function keeps its own `li 0`, an inline local would be CSEd into
  * `mr` (regalloc_patterns 67). */
-inline void clMnPopup::LayoutTexts(float s, int &line) {
-    float ts = s;
+inline void clMnPopup::LayoutTexts(float scale, int &line) {
+    float ts = scale;
     if (msgId == POPUP_BOUGHT_BASIC) {
         ts *= 1.2f;
     }
     PopupTextCursor cursor;
-    float ox = -200.0f * s;
+    float ox = -200.0f * scale;
     for (line = 0; line < 4; cursor.Next(), ++line) {
-        float yy = s * (-40.0f + (float)cursor.dy);
+        float yy = scale * (-40.0f + (float)cursor.dy);
         cursor.Get(texts)->SetPos(x + ox, y + yy);
         cursor.Get(texts)->SetScale(ts, ts);
     }

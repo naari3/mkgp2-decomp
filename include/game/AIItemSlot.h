@@ -7,9 +7,9 @@ void AIItemSlot_SetPosition(int idx, const void *src);
 int AIItemSlot_GetGrantedItem(int idx);
 int AIItemSlot_GetItemTarget(int idx);
 int AIItemSlot_GetItemUse(int idx);
-void AIItemSlot_SetGrantedItem(int idx, int v);
-void AIItemSlot_SetItemTarget(int idx, int v);
-void AIItemSlot_SetItemUse(int idx, int v);
+void AIItemSlot_SetGrantedItem(int idx, int item);
+void AIItemSlot_SetItemTarget(int idx, int target);
+void AIItemSlot_SetItemUse(int idx, int use);
 void AIItemSlot_ResetAll(void);
 void AIItemSlot_UpdateAll(void);
 

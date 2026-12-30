@@ -38,14 +38,14 @@ void AIItemSlot_SetPosition(int idx, const void *src) { memcpy(&g_aiItemSlots[id
 
 AIItemSlot *AIItemSlot_GetEntry(int idx) { return &g_aiItemSlots[idx]; }
 
-void AIItemSlot_SetGrantedItem(int idx, int v) { g_aiItemSlots[idx].grantedItem = v; }
+void AIItemSlot_SetGrantedItem(int idx, int item) { g_aiItemSlots[idx].grantedItem = item; }
 
 int AIItemSlot_GetGrantedItem(int idx) { return g_aiItemSlots[idx].grantedItem; }
 
-void AIItemSlot_SetItemTarget(int idx, int v) { g_aiItemSlots[idx].itemTarget = v; }
+void AIItemSlot_SetItemTarget(int idx, int target) { g_aiItemSlots[idx].itemTarget = target; }
 
 int AIItemSlot_GetItemTarget(int idx) { return g_aiItemSlots[idx].itemTarget; }
 
-void AIItemSlot_SetItemUse(int idx, int v) { g_aiItemSlots[idx].itemUse = v; }
+void AIItemSlot_SetItemUse(int idx, int use) { g_aiItemSlots[idx].itemUse = use; }
 
 int AIItemSlot_GetItemUse(int idx) { return g_aiItemSlots[idx].itemUse; }

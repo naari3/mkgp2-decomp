@@ -136,11 +136,11 @@ inline void SpriteAnimHandle::SetSpecialCharaCards(int res) {
     SetAnimParamCached(RES_ITEM_TILE_DOKU_BANANA_HOU, RES_BLANK);
 }
 
-/* The icon of character id's item j + 1, or the unknown tile while the card
+/* The icon of character id's item slot + 1, or the unknown tile while the card
  * has not unlocked it. */
-static void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
+static void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int slot) {
     res = RES_ITEM_TILE_UNKNOWN;
-    int unlocked = ItemUnlock_Get(id, j + 1);
+    int unlocked = ItemUnlock_Get(id, slot + 1);
     if (pd->unlockFlags[unlocked] == 1) {
         res = (short)Item_GetIconSprite(pd->ResolveUnlockedIdByIndex(unlocked));
     }

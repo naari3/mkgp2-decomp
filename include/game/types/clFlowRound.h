@@ -80,8 +80,8 @@ private:
     void PlaceArrows();
     void CreateTitle();
     int CheckDecide();
-    void UpdateTile(int j);
-    void CreateTile(int j, int base, float dy, float scale);
+    void UpdateTile(int index);
+    void CreateTile(int index, int base, float dy, float scale);
 };
 
 #endif

@@ -27,9 +27,9 @@ CollisionGlobals g_collisionData = { 0, 0 };
 
 TerrainStepper::~TerrainStepper() {}
 
-inline int TerrainTri::EdgeSide(int e, float x, float z) {
-    float a = -edgeNormal[e][2] * (x - verts[e].x);
-    float b = edgeNormal[e][0] * (z - verts[e].z);
+inline int TerrainTri::EdgeSide(int edge, float x, float z) {
+    float a = -edgeNormal[edge][2] * (x - verts[edge].x);
+    float b = edgeNormal[edge][0] * (z - verts[edge].z);
 
     return a + b > 0.0f;
 }

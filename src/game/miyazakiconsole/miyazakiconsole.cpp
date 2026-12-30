@@ -57,10 +57,10 @@ void DbgConsole_Flush(void) {
     }
 }
 
-/* Writes the first n characters of s at column x of row, clipped to the grid. */
-static void Console_PutRow(char *row, int x, const char *s, int n) {
+/* Writes the first n characters of text at column x of row, clipped to the grid. */
+static void Console_PutRow(char *row, int x, const char *text, int n) {
     int i;
-    const char *p = s;
+    const char *p = text;
     for (i = 0; i < n; i++) {
         int c = i + x;
         if (c >= 0 && c < g_dbgConsoleCols) {

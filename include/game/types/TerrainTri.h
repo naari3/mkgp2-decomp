@@ -15,7 +15,7 @@ struct TerrainTri {
     unsigned int wallEdges;
     unsigned int attr;  /* surface attribute; bit 31 = special face */
     float plane[4];
-    int EdgeSide(int e, float x, float z);
+    int EdgeSide(int edge, float x, float z);
     int OutsideEdges(float x, float z);
     float PlaneSide(float x, float y, float z);
 };

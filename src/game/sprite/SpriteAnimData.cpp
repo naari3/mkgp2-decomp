@@ -33,7 +33,7 @@ int g_sprSlotHandles[200];
 short g_spritePreloadIds[50];
 
 void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);
-int SprFile_Relocate(SpriteAnimData *f, short *params);
+int SprFile_Relocate(SpriteAnimData *file, short *params);
 
 /* Starts a preload list (g_spriteSystemInited counts its entries, -1 for
  * none), so that the sprites a screen loads keep their resources until
@@ -242,17 +242,17 @@ void SprSlot_Commit(void) {
 
 /* Turns the file's offsets into pointers; params, when given, replaces the
  * file's own parameter table. 0 without a file, else 1. */
-int SprFile_Relocate(SpriteAnimData *f, short *params) {
-    if (f == 0) {
+int SprFile_Relocate(SpriteAnimData *file, short *params) {
+    if (file == 0) {
         return 0;
     }
-    f->frames = (SpriteAnimFrame *)((unsigned int)f->frames + (unsigned int)f);
+    file->frames = (SpriteAnimFrame *)((unsigned int)file->frames + (unsigned int)file);
     if (params != 0) {
-        f->params = params;
+        file->params = params;
     } else {
-        f->params = (short *)((unsigned int)f->params + (unsigned int)f);
+        file->params = (short *)((unsigned int)file->params + (unsigned int)file);
     }
-    SprFile_RelocateNodes(f, f->frames);
+    SprFile_RelocateNodes(file, file->frames);
     return 1;
 }
 

@@ -97,12 +97,12 @@ static const short sRecordDigitTex[10] = {
  * members) get .text sections of their own behind the main file's, in the
  * order their bodies are first read. */
 
-static unsigned int HudColor_SetAlpha(unsigned int c, unsigned char a) {
-    return (c & ~0xFF) | a;
+static unsigned int HudColor_SetAlpha(unsigned int color, unsigned char alpha) {
+    return (color & ~0xFF) | alpha;
 }
 
-static int HudColor_SetAlpha(int c, unsigned char a) {
-    return (c & ~0xFF) | a;
+static int HudColor_SetAlpha(int color, unsigned char alpha) {
+    return (color & ~0xFF) | alpha;
 }
 
 inline void HudResSet::SetTailScale(float sx, float sy) {
@@ -130,10 +130,10 @@ inline void HudResSet::Draw() {
     }
 }
 
-static inline void ShowDigit(ResCtrl &digit, ResCtrl &flash, short v, float x) {
-    digit.resId = v;
+static inline void ShowDigit(ResCtrl &digit, ResCtrl &flash, short res, float x) {
+    digit.resId = res;
     digit.Show(x, 375.0f);
-    flash.resId = v;
+    flash.resId = res;
     flash.Show(x, 375.0f);
     flash.mode = RESCTRL_TEV_TINT;
 }

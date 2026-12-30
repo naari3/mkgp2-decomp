@@ -27,7 +27,7 @@ struct SpeedCurve {
 
     float LookupFromSpeed(float t);
 
-    void UpdateSpeedCap(float v);
+    void UpdateSpeedCap(float speed);
 
     /* The speed (m/s) at the table's maximum progress. */
     float TopSpeed() const
@@ -68,15 +68,15 @@ struct SpeedCurve {
 };
 
 extern "C" {
-inline void SpeedCurve::UpdateSpeedCap(float v) {
+inline void SpeedCurve::UpdateSpeedCap(float speed) {
     float throttle = this->throttle;
     if (throttle <= speedTable[speedClass].coastLimit && this->brake <= 0.0f) {
         capped = 0;
-        if (v <= 0.0) {
+        if (speed <= 0.0) {
             driveSpeed = 0.0f;
             progress = 0.0f;
         } else {
-            driveSpeed = v / 3.6f - speedTable[speedClass].coastOffset;
+            driveSpeed = speed / 3.6f - speedTable[speedClass].coastOffset;
             if (driveSpeed < 0.0f) driveSpeed = 0.0f;
             progress = LookupFromSpeed(driveSpeed);
         }

@@ -58,17 +58,17 @@ template <class T> T Max(const T &a, const T &b) { return a > b ? a : b; }
 
 /* The cell of a 3x3 grid that p is in (column by x, row by z), -1 outside
  * the grid. */
-static inline int AreaIndexV(const Vec &p) {
+static inline int AreaIndexV(const Vec &pos) {
     int ix = -1;
     int iz = ix;
     for (int i = 0; i < 3; i++) {
-        if (p.x < g_dnFlashAreaX[i]) {
+        if (pos.x < g_dnFlashAreaX[i]) {
             ix = i;
             break;
         }
     }
     for (int i = 0; i < 3; i++) {
-        if (p.z > g_dnFlashAreaZ[i]) {
+        if (pos.z > g_dnFlashAreaZ[i]) {
             iz = i;
             break;
         }

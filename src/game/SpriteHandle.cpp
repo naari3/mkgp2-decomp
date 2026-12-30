@@ -157,10 +157,10 @@ void SpriteLists_Clear(void) {
     }
 }
 
-void SpriteListHolder_Remove(int k, void *p) {
-    std::list<void *> &l = g_spriteListHolder.lists[k];
+void SpriteListHolder_Remove(int which, void *item) {
+    std::list<void *> &l = g_spriteListHolder.lists[which];
     for (std::list<void *>::iterator it = l.begin(); it != l.end(); ++it) {
-        if (*it == p) {
+        if (*it == item) {
             l.erase(it);
             break;
         }

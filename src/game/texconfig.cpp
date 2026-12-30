@@ -22,8 +22,8 @@
  * call makes the compiler emit the weak destructor right after it, as in the
  * target.
  */
-void SceneInterfaceUser(clSceneInterface *p) {
-    p->~clSceneInterface();
+void SceneInterfaceUser(clSceneInterface *scene) {
+    scene->~clSceneInterface();
 }
 
 extern "C" {

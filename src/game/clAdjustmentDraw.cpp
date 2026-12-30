@@ -7,7 +7,7 @@
 
 /* The selected pattern (g_monitorTestItems' order: gradation, crosshatch,
  * view angle, full white): Update shows its resource. */
-void clAdjustment::Select(int p) { pattern = p; }
+void clAdjustment::Select(int index) { pattern = index; }
 
 void clAdjustment::Update() {
     ResCtrl rc;

@@ -10,8 +10,8 @@
 /* The popups by language (resultscene/resultscene_nm1.cpp). */
 extern "C" PopupInfo *g_popupInfoByLang[2];
 
-static inline PopupInfo *PopupInfo_Get(int k) {
-    return &g_popupInfoByLang[isEnglishVersion()][k];
+static inline PopupInfo *PopupInfo_Get(int id) {
+    return &g_popupInfoByLang[isEnglishVersion()][id];
 }
 
 #endif /* GAME_POPUPINLINE_H */

@@ -538,9 +538,9 @@ void clMrrDisp2::SetPath(PathManager *path) {
     }
 }
 
-static void SetPosition(clMrrFace *p, float x, float y) {
-    p->x = x;
-    p->y = y;
+static void SetPosition(clMrrFace *face, float x, float y) {
+    face->x = x;
+    face->y = y;
 }
 
 static float Complement(float value) {

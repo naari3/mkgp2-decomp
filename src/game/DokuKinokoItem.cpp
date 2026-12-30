@@ -254,8 +254,8 @@ void Item_DokuKinoko_Active(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-static void DokuKinokoItem_Fall(float *v, float g) {
-    *v += g;
+static void DokuKinokoItem_Fall(float *speed, float gravity) {
+    *speed += gravity;
 }
 
 /* Hit by an item, against a wall, off the course or out of time: falls

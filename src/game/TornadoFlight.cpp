@@ -462,10 +462,10 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
     }
 }
 
-static void Tornado_SetBusPosition(float *v, float x, float y, float z) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
+static void Tornado_SetBusPosition(float *pos, float x, float y, float z) {
+    pos[0] = x;
+    pos[1] = y;
+    pos[2] = z;
 }
 
 /* Carries the caught kart with the tornado (through the kart's item bus
