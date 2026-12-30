@@ -1,6 +1,6 @@
 # sdata-loaded deleting-destructor: local-inside-outer-if idiom (2026-05-18)
 
-Observed while matching `ItemDisplay_Destroy` @ 0x8020AE50 (commit 31033de in batch_text_8020ae50_itemdisp_bundle).
+Observed while matching `TitleDisplay_Destroy` @ 0x8020AE50 (commit 31033de in batch_text_8020ae50_itemdisp_bundle).
 
 The C++ deleting-destructor offset-0 duplicate `beq` idiom (per_fn_matching_strategy.md §14.3, originally documented for `dtor_800A9D2C`) needs a variant when the singleton being torn down is **loaded from sdata** instead of being received as a `this` parameter.
 
@@ -24,10 +24,10 @@ CW emits `mr. r31, r3; beq; beq` — the combined move-and-compare exists becaus
 
 ## Variant: sdata-resident singleton
 
-For `ItemDisplay_Destroy`, the singleton sits in `.sbss` (`g_pItemDisplay`). There is no r3 parameter; CW must `lwz` from sda21 first. The target asm is:
+For `TitleDisplay_Destroy`, the singleton sits in `.sbss` (`g_pTitleDisplay`). There is no r3 parameter; CW must `lwz` from sda21 first. The target asm is:
 
 ```
-lwz r31, g_pItemDisplay@sda21(r0)   ; load directly into r31 (callee-saved)
+lwz r31, g_pTitleDisplay@sda21(r0)   ; load directly into r31 (callee-saved)
 cmplwi r31, 0x0
 beq .L_outer                         ; if (self) -- skip everything
 beq .L_inner_skip                    ; inner if (self) -- skip body, keep trailing NULL-store
@@ -39,30 +39,30 @@ The load goes **directly** to r31, not r3. There is no `mr r31, r3`.
 ## Source-form that reproduces it
 
 ```c
-void ItemDisplay_Destroy(void) {
-    if (g_pItemDisplay) {
-        ItemDisplay *self = g_pItemDisplay;   /* local declared INSIDE outer if */
+void TitleDisplay_Destroy(void) {
+    if (g_pTitleDisplay) {
+        TitleDisplay *self = g_pTitleDisplay;   /* local declared INSIDE outer if */
         if (self) {
             if (self->sprite) Sprite_Destroy(self->sprite, 1);
             dtor_8003AFB8(self);
         }
-        g_pItemDisplay = 0;
+        g_pTitleDisplay = 0;
     }
 }
 ```
 
-Key detail: `ItemDisplay *self = g_pItemDisplay;` is declared **inside** the outer `if (g_pItemDisplay) { ... }` block, after the guard has already been evaluated against the global.
+Key detail: `TitleDisplay *self = g_pTitleDisplay;` is declared **inside** the outer `if (g_pTitleDisplay) { ... }` block, after the guard has already been evaluated against the global.
 
 ## Anti-pattern (what the Ghidra decompile naturally produces)
 
 ```c
-void ItemDisplay_Destroy(void) {
-    ItemDisplay *self = g_pItemDisplay;   /* declared BEFORE outer if */
+void TitleDisplay_Destroy(void) {
+    TitleDisplay *self = g_pTitleDisplay;   /* declared BEFORE outer if */
     if (self) {
         if (self) {
             ...
         }
-        g_pItemDisplay = 0;
+        g_pTitleDisplay = 0;
     }
 }
 ```
@@ -70,7 +70,7 @@ void ItemDisplay_Destroy(void) {
 This form generates:
 
 ```
-lwz r3, g_pItemDisplay@sda21(r0)
+lwz r3, g_pTitleDisplay@sda21(r0)
 cmplwi r3, 0x0
 mr r31, r3                            ; <-- 4 extra bytes
 beq ...

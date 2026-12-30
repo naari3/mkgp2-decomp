@@ -1,6 +1,6 @@
 /* clDKFallSound (0x8016A2C0..0x8016A654): the waterfall sound on the DK
  * course. The constructor takes the world position of every child joint of
- * the given joint; Update keeps sound 0x2A playing and places it at the
+ * the given joint; Update keeps SE_DK_FALL playing and places it at the
  * position nearest the listener (SoundMgr_SetPosNearest). */
 #include "game/SoundIds.h"
 #include "game/RaceSound.h"

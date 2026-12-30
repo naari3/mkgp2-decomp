@@ -740,7 +740,7 @@ inline clMapEffectDK::~clMapEffectDK() {
     SoundMgr_StopIfPlaying(SE_AMBIENCE_DK);
 }
 
-/* A random jungle call (sound 0x27) at a random volume and pan once delay
+/* A random jungle call (SE_DK_RANDOM_AMBIENCE) at a random volume and pan once delay
  * has run out and the last one has ended. pan is declared first: the other
  * order swaps the two registers. */
 static inline void DK_TickRandomCall(int &delay, int &volIdx, int &panIdx) {
@@ -763,10 +763,11 @@ static inline void DK_TickRandomCall(int &delay, int &volIdx, int &panIdx) {
     }
 }
 
-/* DK jungle: DK_TickRandomCall plays sound 0x27 at a random volume (64-127) and
- * pan after a random 60-1059 frame pause; the pause and the volume read the
- * same random entry, so a long pause always comes with a loud call. Sound 0x2C
- * plays before the race starts and fades out after. */
+/* DK jungle: DK_TickRandomCall plays SE_DK_RANDOM_AMBIENCE at a random
+ * volume (64-127) and pan after a random 60-1059 frame pause; the pause and
+ * the volume read the same random entry, so a long pause always comes with a
+ * loud call. SE_AMBIENCE_DK plays before the race starts and fades out
+ * after. */
 inline void clMapEffectDK::Update() {
     if (parts) {
         parts->Update();
@@ -1206,8 +1207,8 @@ inline clMapEffectDKC::~clMapEffectDKC() {
 }
 
 /* The DK challenge: before the start, the same random jungle calls as
- * clMapEffectDK::Update (sound 0x27) and sound 0x2C; 0x2C fades out once
- * the race starts. */
+ * clMapEffectDK::Update (SE_DK_RANDOM_AMBIENCE) and SE_AMBIENCE_DK, which
+ * fades out once the race starts. */
 inline void clMapEffectDKC::Update() {
     if (!IsRaceStarted()) {
         DK_TickRandomCall(wait, volIdx, panIdx);

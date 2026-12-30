@@ -1101,7 +1101,7 @@ trees take about 10 GB with `--keep`.
 - (Superseded 12-29: one `return` per null check gives the same, see "five places that carried invented compiled-out assertions".) `((void)0);` is what a compiled-out `assert()` leaves, so the three functions carry one `MOBJBUF_ASSERT(...)` each, marked ASSUMED in the source (which conditions were asserted cannot be recovered). General rule: when a function expands one level less than a sister of the same shape, try compiled-out assertions before `inline_depth`, wrappers or `auto_inline` pragmas. The same fixed SpriteHandle.cpp's ResourceSlot_Load / PreloadResource. It also replaced `#pragma inline_depth(7)` in nokonoko/BBox_HideAll (now `BBox::Hide`).c (one assertion each in BBox_HideEntries (now `BBox::HideList`) and BBox_HideAll; the default depth under -inline deferred is deeper than 7, so a function that expands LESS than the default is a candidate).
 - KartItem.c (12-04): its unit flag `-inline noauto` is gone; the only function the default inliner pulled in was ItemHandler_Star (into RenderObj_ItemStateMachine). Four compiled-out assertions in ItemHandler_Star keep it out of line; three are not enough.
 - `-inline noauto` survey (12-04): EffectSteering.c and clMnTaskInterface.cpp build identically without it (flag dropped). Still needed: BBox.c (BBox_Insert (now `BBox::Insert`) inlines BBox_EnsureChild (now `BBox::EnsureChild`) and the BBox ctor; BBox_Clear (now `BBox::Clear`) inlines DeleteOuter twice but no longer ~BBox / BBox_FreeEntries (now `BBox::FreeEntries`), so the expansion depth changes too), clFlowEntryBT.cpp (clFlowEntryBT_Update (now `clFlowEntryBT::Update`) inlines Step; Step needs ten compiled-out assertions to stay out of line, nine are not enough, so the flag stays), clCSScenePlayDemo.cpp (DemoRace_Tick (now `DemoRace::Tick`): same calls, one load offset differs; not found yet).
-- `#pragma auto_inline off` sweep (12-04): Item_OjamaFrame.c (one assertion in OrbitKart), StarItem.c (one in Item_SpawnHitBurstParticles), ItemEffectBus.c (four in Commit, three are not enough) and StrPcbDevice.c (one in StrPcb_InputTick) lost the pragma. StrPcbDevice.o now also emits a weak `~Stopwatch` copy that the linker drops (main.dol unchanged). clGame.c builds identically with plain `-inline deferred` (was `deferred,noauto`). Kept, with what was measured: AnimState.c (without the pragma the in-class PoolAnimState constructor is no longer inlined into AnimStatePool_Alloc; assertions in AnimState_Init and an explicit `inline` do not change that), ShadowCaster.cpp (needs 32 assertions in each of four functions), clFlowItem.cpp RefillChoice_MoveCursor (now `RefillChoice::MoveCursor`) (8 assertions), clInputJAMMA.cpp / clPCGrass.cpp / clFlowCourseBanner.h `dont_inline` (no assertion count up to 8 restores the caller; clPCGrass needs 32).
+- `#pragma auto_inline off` sweep (12-04): Item_OjamaFrame.c (one assertion in OrbitKart), StarItem.c (one in Item_RakugakiPen_SplashInk), ItemEffectBus.c (four in Commit, three are not enough) and StrPcbDevice.c (one in StrPcb_InputTick) lost the pragma. StrPcbDevice.o now also emits a weak `~Stopwatch` copy that the linker drops (main.dol unchanged). clGame.c builds identically with plain `-inline deferred` (was `deferred,noauto`). Kept, with what was measured: AnimState.c (without the pragma the in-class PoolAnimState constructor is no longer inlined into AnimStatePool_Alloc; assertions in AnimState_Init and an explicit `inline` do not change that), ShadowCaster.cpp (needs 32 assertions in each of four functions), clFlowItem.cpp RefillChoice_MoveCursor (now `ItemPicker::MoveCursor`) (8 assertions), clInputJAMMA.cpp / clPCGrass.cpp / clFlowCourseBanner.h `dont_inline` (no assertion count up to 8 restores the caller; clPCGrass needs 32).
 - `noauto` sweep (12-04, every game unit with `-inline noauto` or `-inline deferred,noauto`, one at a time, main.dol checked): 33 units build identically without `noauto` and lost it (`deferred,noauto` became `deferred`, a plain `-inline noauto` was dropped). Still needed, each changes main.dol: SceneRoleRender.cpp, clMrrDisp2.cpp, ISESlot.c, clFlowRoulette.cpp, RankLog.cpp, clFlowNamcam.cpp, ReverseChallenge.cpp, clMnCardT01.cpp, clMnPopup.cpp, clMnSystem01Battle.cpp, clMnSystem01.cpp, clMnSystem.cpp, clFlowEntryBT.cpp, clTimeupDisp.cpp, clCTaskManager.cpp, csSceneCoinMilage.cpp, RacePopups.cpp, clCSSceneCardBrowse.cpp, clFlowEntry.cpp, clFlowCard.cpp, clCSSceneCourceAdj.cpp, clCSScenePlayDemo.cpp, resultscene/resultscene_nm1.cpp, kartmove/KartMovement.cpp, bbox/BBox.c. Skipped: clFlow.cpp, clCSSceneAccoladeTA.cpp (claimed).
 - DObjGetNext and DObjGetMObj were units of their own right after the group, with `inline` copies and renames in three units. They are ordinary functions defined first in this file (source order DObjGetMObj, DObjGetNext): deferred inlining still inlines them into the walkers and emits them last, in reverse order.
 
@@ -5272,7 +5272,7 @@ and `python3 -I tools/inltrace.py UNIT AUTOINL`:
   finding that 28 empty statements in Create stop the inlining is the same
   rule seen from the other side.)
 - Numbers for the other marks of this kind (pragma lifted for the measure):
-  RefillChoice_MoveCursor (now `RefillChoice::MoveCursor`) (clFlowItem) 23 statements, estimate 399;
+  RefillChoice_MoveCursor (now `ItemPicker::MoveCursor`) (clFlowItem) 23 statements, estimate 399;
   NamCam_DrawPrompt (NamCamFlow) 25 statements, estimate 236;
   clCSResultChallenge_TickHud (now `clCSResultChallenge::TickHud`) 5 statements; clCSPartsSales_Create
   (clCSSceneAttract) 5 statements, estimate 21, its constructor 97
@@ -5282,7 +5282,7 @@ and `python3 -I tools/inltrace.py UNIT AUTOINL`:
   count is taken before expansion, so a helper of ours that stands for
   several statements of the original hides them. NamCam_DrawPrompt with the
   two sprite requests written out member by member (`rc.flag = 1; rc.x = ..`
-  for our `rc.Show(x, y, z)`) has 31; RefillChoice_MoveCursor (now `RefillChoice::MoveCursor`) with the
+  for our `rc.Show(x, y, z)`) has 31; RefillChoice_MoveCursor (now `ItemPicker::MoveCursor`) with the
   occupied test written out in the loop (for our ChoiceOccupied helper) has
   31. When a small function must stay a call, count it with
   `tools/inltrace.py UNIT AUTOINL` and look for a helper call that the
@@ -7174,7 +7174,7 @@ before), then tools/fix_at_keys.py (removed 12-27: the build names these objects
   with different types (int or void returns, unsigned char or int
   flags), so these headers declare nothing and are included after the
   unit's declarations, just before the function that uses them. Passing
-  the camera to fold `SetActiveCamera(0, shadow); g_raceCamera = shadow;`
+  the camera to fold `SetActiveCamera(0, shadow); g_raceShadow = shadow;`
   as well changes every unit (the member is read again after the call).
 - 05:25Z, item tick idioms: `Item_ReportHitKeepTarget(item, &w->driver,
   &w->target)` (game/ItemHitInline.h, 24; the driver goes by address,
@@ -7254,7 +7254,7 @@ before), then tools/fix_at_keys.py (removed 12-27: the build names these objects
   clCSSceneAccoladeTA the .text bytes stay but 34 words of the link
   differ). Compare the linked main.dol, not only the object's .text,
   before keeping a change.
-- Not foldable: `SpriteHandle_SetActiveFlag(h, on); SpriteHandle_RecomputeCull(h);`
+- Not foldable: `SpriteHandle_SetVisible(h, on); SpriteHandle_RecomputeCull(h);`
   (53 places in 16 HUD units). As an inline taking the handle, every
   place changes: the handle (`sprites[i]`) is read once instead of twice.
 - A new inline header should declare the few functions it calls rather
@@ -8076,9 +8076,9 @@ the object's own array last" is the one PairHolder already had: name the
 entries at the top of the loop body,
 
     for (i = 0; i < 3; i++) {
-        const float &scale = sPumpTrioScale[i];
-        const GtVec &pos = sPumpTrioPos[i];
-        const GtVec &rot = sPumpTrioRot[i];
+        const float &scale = sBananaTrioScale[i];
+        const GtVec &pos = sBananaTrioPos[i];
+        const GtVec &rot = sBananaTrioRot[i];
         parts[i] = new clCSModel(...);
         ...
     }
@@ -9158,7 +9158,7 @@ table and g_namCamTexCoords (0x804E5290..0x804E52C0) are three things:
   file. The second unit was RefillChoice's constructor alone, with no
   data, right behind clFlowItem's text; clFlowItem.cpp is `-inline
   deferred`, so the constructor is the file's FIRST definition, in front
-  of RefillChoice::Update. The join failed the first build by 0x60 bytes:
+  of ItemPicker::Update. The join failed the first build by 0x60 bytes:
   the small unit's json block renamed its weak `__dt__11TextManagerFv` to
   TextManager_Dtor, and without that line in the joined unit's block the
   linker kept a second copy of the destructor. Carry the function renames
@@ -10359,8 +10359,8 @@ or a macro); nothing in the three units shows which.
   file-scope objects land in .rodata in source order (functions too, under
   -inline deferred), so the objects after the templates move down to just
   before their functions. Landed in 0004ab0b4 (RingBurst, Slot5C, Slot60).
-  BurstSpawner_30Frame still reads g_driftSparkColors[7..9] through the
-  base: with `&g_driftSparkColors[7]` the compiler hoists the addresses
+  BurstSpawner_30Frame still reads g_dashLineColors[7..9] through the
+  base: with `&g_dashLineColors[7]` the compiler hoists the addresses
   instead of keeping the section anchor in r31.
 
 Lane 1 pools (12-22): SpriteSlot, KartPreview and DbgMenu own their .sdata2.
@@ -10976,7 +10976,7 @@ copies with guessed names. Method that kept every step byte-identical:
   The header's inline Insert holds a string literal, so units that include it
   renumber their `@N`: run `tools/at_label_remap.py snapshot` before and
   `apply --write` after (clCGameDK, clCGameKP).
-- g_raceCamera holds the clShadow every game mode creates and passes to
+- g_raceShadow holds the clShadow every game mode creates and passes to
   SetActiveCamera, but declaring it `struct clShadow *` in clGame.h changes
   the register choice in clCGameMR (r23 -> r26 around AddBallToCamera): it
   stays `void *` there, with the clShadow views in TaModeInitPrivate.h,
@@ -11375,7 +11375,7 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 ### Second pass: structure first (lane 1, 12-23)
 
 - FKTextPosition (FlowPanel_SetPos (now `FlowPanel::SetPos`)): the stack frame is 224 bytes against 160 for plain FKPosition: texts 0 and 1 each keep two 8-byte temporaries (the return value at 88/92 and the by-value argument at 176/180), copied as words, Y first. A plain copy constructor (y then x) lets CW elide both copies. So the original text-position type had a copy that CW could not elide; not found which.
-- TireSprite DrawTireVertices: the single base register comes from a real 2-D layout, float vertex[3][4] (axis, corner) in place of vx/vy/vz, with kEnemyFaceUVs[4][2] indexed by the loop counter. With tv computed before tu (both locals), only one FPR pair is swapped (24 words, from 60). TireTexCoords(u,v) four-store helper, TireVertex helper, operand orders: worse.
+- TireSprite DrawTireVertices: the single base register comes from a real 2-D layout, float vertex[3][4] (axis, corner) in place of vx/vy/vz, with kTireSpriteUVs[4][2] indexed by the loop counter. With tv computed before tu (both locals), only one FPR pair is swapped (24 words, from 60). TireTexCoords(u,v) four-store helper, TireVertex helper, operand orders: worse.
 - clCSSceneAccolade ItemTrio_Init: it has no callers in the source and returns h, so it is most likely the TripleHolder(int arg, float x, float y, float s) constructor (no this-null check, same length). As a constructor with h->parts[i] and the three table cursors the code is the same apart from register numbers: the parts cursor gets r31 where the target has r28 (the target allocates scale, pos, rot, then parts). A user cursor clCSModel **part = parts gets r28 but loses the +4 displacement (20 words). Renaming it needs a symbols.txt change, so it stays.
 - csSceneCoinMilage clGetCoinLine::Layout 23-30 branch: REMOVED. f = (flashTimer - 23) / 7.0f, then 300 * (1 - f) and 0.2f * (1 - f) + 0.8f matches (the fade-out written from its progress, like the 12-19 fade-in).
 - PodiumPose PoseChar ctor: natural form found (lane 3 asked before landing). The prop refcount pair is static inline PodiumProps_Acquire/Release (the destructor releases after the model, so the pair is a helper of its own); fields assigned plainly; rot is const Vec3 * (loads of rot are scheduled before the pos stores). 20 @N keys renumber.
@@ -12202,7 +12202,7 @@ functions they call, with the header's types taken from the definition.
 The units below keep a hand-written declaration on purpose; switching them
 changes main.dol or does not compile:
 
-- `g_raceCamera`: clGame.h says `void *`; clCGameMR's constructor allocates
+- `g_raceShadow`: clGame.h says `void *`; clCGameMR's constructor allocates
   different registers when it is `clShadow *` (car.cpp, RaceScene_RenderPass (now `clGameSingle::Draw`)
   and TaModeInitPrivate.h keep `clShadow *`).
 - `SpriteHandle_SetCornerAlpha` / `SetActiveFlag`: the definition takes
@@ -14386,7 +14386,7 @@ tools/helpers/proto_check.py` lists what is left. What settled about 350 of 477:
 - A byte variable passed to a byte parameter is a plain `mr`; an `int`
   variable adds `clrlwi`. No `clrlwi` means the variable is that small type
   itself, and so is the parameter it came from: follow it up through the
-  callers (SpriteHandle_SetActiveFlag -> ApplyLayout -> Update ->
+  callers (SpriteHandle_SetVisible -> ApplyLayout -> Update ->
   ItemSelect::ProcessPickup are all `unsigned char active`).
 - A value converted into `unsigned char v` and then stored in a register as
   is, with no `clrlwi` before the first use, went through a small inline
@@ -14493,7 +14493,7 @@ the plain form, but which plain form matters:
 | --- | --- |
 | `neg`, `or`, `srwi 31` (`x != 0`), then tested | `x ? true : false`, or an inline `if (x) return true; return false;`. `x != 0`, `(bool)x` and `!x` are folded into the test (clCSPartsChallenge::HasPedal). |
 | the same, stored | `x ? 1 : 0` (GameTestTopMenu_Page's `vsBonus`) |
-| `neg`, `andc`, `srwi 31` (`x > 0`) | `x > 0` returned (GlobalTimer_IsRunning); `x > 0 ? 1 : 0` when it goes into an int variable that is masked later (clCGame::SaveResult; plain `x > 0` leaves one more instruction) |
+| `neg`, `andc`, `srwi 31` (`x > 0`) | `x > 0` returned (GlobalTimer_IsRunning); `x > 0 ? 1 : 0` when it goes into an int variable that is masked later (clCGame::PlayResultSounds; plain `x > 0` leaves one more instruction) |
 | `srwi 31`, `addi -1`, `and` (negative to 0) | `x = x >= 0 ? x : 0;`. `if (x < 0) x = 0;` and `x < 0 ? 0 : x` branch (clCSSceneCardBrowse::DrawBasicData) |
 
 A square root spelled out over a variable (`len = x*x + y*y; if (len > 0.0f)
@@ -14928,7 +14928,7 @@ with one of these; try them in this order:
    longer: a clamp or swap as a macro with if / else if / else (model.cpp's
    `CLAMP_U8`, four of them), `a[i++] = b[j++] = c;` as two statements
    (StrPcb::InputTick), a `default: break;` in a switch (OjamaFrame's
-   OrbitKart, RakugakiPen's Item_SpawnHitBurstParticles).
+   OrbitKart, RakugakiPen's Item_RakugakiPen_SplashInk).
 3. **Its estimate is over 512.** The estimate includes every inline function
    it calls, so `it++` on an std::list iterator weighs far more than `++it`
    and gives the same code (clMnTaskManager::Sort).
@@ -15852,7 +15852,7 @@ at a time and then all together. What is left as a private helper:
   its own copy of clGame.h.
 - **`p = new T; if (p) { p->a = ..; }` is a constructor,** and
   `T *self = g; if (self) { if (self->sprite) delete self->sprite; delete
-  self; }` a destructor (ItemDisplay, RumbleState, CardCreateState). In the
+  self; }` a destructor (TitleDisplay, RumbleState, CardCreateState). In the
   shadow boxes (BBox::Insert) a constructor changes what is inlined.
 - Finding such casts: take each cast out and compile. "Does not compile" is a
   real conversion, "same object" is one too many, "compiles but differs" is a
@@ -16151,7 +16151,7 @@ runs written out more than once. What decided whether a helper fits:
 - `(unsigned char)f()` or `(signed char)f()` at a call usually means that `f`
   has the wrong return type: seven of thirteen matched at once as `bool` or
   the cast's type (`python3 -I tools/helpers/return_type.py <f> bool`). The
-  same goes for `won & 0xff` on a parameter: `clCGame::SaveResult` takes a
+  same goes for `won & 0xff` on a parameter: `clCGame::PlayResultSounds` takes a
   `bool`, once the members passed to it are `bool` too.
 - The same for parameters: `(unsigned char)x` at every caller, or `x & 0xff`
   in the body, means the parameter is narrow. `python3 -I

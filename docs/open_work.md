@@ -155,15 +155,13 @@ their own line or above their block); every mark is its own reason.
    unnamed symbols that sources reach by name (171 until DrawEffectKartFx's
    pool came home, 12-29). Recount 12-29 11:10Z
    (lane 1): src/game and include/game spell 9 objects with an address
-   name, each with its reason beside it: no reader
-   (clEnemyThink_bss_806D1910/1914, FaceEffect_rodata_803DB4B8,
-   ItemViewer_rodata_803F1208, clMapAnimManager_LoadGroup_rodata_803E5D38,
-   Sci2Card_bss_805AC5F0, SetCourseParams_data_806CF10C, written only),
-   the zero Vec and two strings ClSound_SetPosXYZ reads as one object
-   (ClSound_SetPosXYZ_rodata_8037CEC4), and a name in a comment
+   name. By 12-30 all of them have names (clEnemyThink's two floats
+   `g_enemyThinkFarDistance`/`g_enemyThinkTurnAngle`, FaceEffect's
+   `kFaceEffectUnusedPoints`, Sci2CardRW's `g_cardRwUnused`, clGame's
+   `g_courseParamsState`, and the rest); only a name in a comment is left
    (clCSSceneGetRace_data_804EDF08). No `fn_` is left outside comments that
-   name a former file. `docs/notes/data_to_name.tsv` lists the six that
-   are not compiler-made data (regenerated 12-29). No name is guessed: an object gets one only when its
+   name a former file. `docs/notes/data_to_name.tsv` (regenerated 12-29) has
+   no rows left. No name is guessed: an object gets one only when its
    readers show what it is.
 6. **unk members, 14**: KartTuningEntry.h unk08/unk0C/unk34/unk54,
    KartDriver.h unk230, KPPlayerKart.h unkD8, clCarObject.h unkEC/unk100,
@@ -195,8 +193,8 @@ and nsEffectSteering::clAction as one type defined twice. A prototype run
 after an `extern "C" {` line now finds the comment above the run (acLib.cpp).
 
 Can still go down:
-- data names, 2 a source uses (lane 2 named Sci2CardRW.cpp's unused 16
-  bytes `g_cardRwUnused` on 12-30): clGame.cpp `SetCourseParams_data_806CF10C` (lane 1),
+- data names, 1 a source uses (lane 2 named Sci2CardRW.cpp's unused 16
+  bytes `g_cardRwUnused` on 12-30, clGame.cpp's is `g_courseParamsState`):
   triforce/amnet_priv.h `lbl_806DC934` (lane 1, outside src/game). Lane 3
   named its three on 12-30 (`kFaceEffectUnusedPoints`, `g_enemyThinkFarDistance`,
   `g_enemyThinkTurnAngle`).
@@ -232,7 +230,7 @@ a switch that only shorten the function (clCSSceneNextRaceBT, clEzTop,
 csSceneCoinMilage), blocks that need a counter or scratch variable by
 reference (clDNStartDino's puff loop). No block of GroundedMovement,
 clEnemyThink::Update/UpdateItemEffects, DrawPoly, clMapAnim::Update,
-clCSSceneAccoladeTA::Update, AlignToGround, TestPair or clRsCard::Result keeps
+clCSSceneAccoladeTA::Update, AlignToGround, TestPair or clRsCard::Renew keeps
 the object. Constructors (12-30, extract_blocks.py since adf36005f): no block of the
 clFlowBtPlease, clFlowCCCharaItem, clFlowCCItem constructors keeps the
 object; clCSOrgKartModel's driver loading and csSceneCoinMilage's bonus
@@ -585,7 +583,7 @@ tried and does not keep the object, so try it again only in a new form:
   rows appear, TickIntro.
 - clCSScenePlayDemo.cpp LoadInputs, PlaceKart, CreateCamera; the demo scenes'
   steering angle and effect tick.
-- clCGameMR.cpp loading, copying and drawing the joints of a SuikaSlot;
+- clCGameMR.cpp loading, copying and drawing the joints of a FigureSet;
   clCGameDK.cpp through clCGame::DriveKart (it has its own NkShouldHoldBrake
   in the target).
 - KartItem.cpp the three held turns of ItemStateMachine; the item bus's

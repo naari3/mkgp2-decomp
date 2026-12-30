@@ -10,7 +10,7 @@
  *
  * Names from the callers: StartRace when Lakitu's countdown releases the
  * karts, OnLap / OnFinalLap at a lap change, OnFinish(first place) at the
- * goal, SetReverseWarning from Lakitu's reverse-driving flag (SE 0x47).
+ * goal, SetReverseWarning from Lakitu's reverse-driving flag (SE_REVERSE_WARNING).
  * Commands 6 to 8 start and stop the looping SEs SE_SPEAKER_LOOP (the
  * speaker item), SE_POWERUP_LOOP (the power-up items) and SE_CONGA_LOOP,
  * which SoundMgr_PlaySE_Positional and SoundMgr_StopSE_OrSpecial route here
@@ -63,10 +63,10 @@ enum RaceSoundBgmRequest {
     RSBGM_NONE = 0,
     RSBGM_STOP = 1,        /* stop both streams */
     RSBGM_START = 2,       /* start the course stream */
-    RSBGM_LAP = 3,         /* lap jingle (SE 0x49) */
+    RSBGM_LAP = 3,         /* lap jingle (SE_LAP) */
     RSBGM_FINAL_LAP = 4,   /* start the final-lap stream, fade the course one */
-    RSBGM_FINISH = 5,      /* SE 0x1E, fade everything */
-    RSBGM_FINISH_ON = 6    /* the same with SE 0x1C (RaceSound_OnFinish(1)) */
+    RSBGM_FINISH = 5,      /* SE_GOAL_LOSE, fade everything */
+    RSBGM_FINISH_ON = 6    /* the same with SE_GOAL_WIN (RaceSound_OnFinish(1)) */
 };
 
 /* The race music of kind: the BGM list of the cup and the card's volume. */

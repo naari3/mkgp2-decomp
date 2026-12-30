@@ -127,7 +127,7 @@ CLASSES = {
         "`x += y` gives result-in-place plus `fmr`: `t = y; t = x + t;` (82)",
         "an inline parameter copied: pass by reference / const reference, or write the body in place (5, 38)",
         "a call result that takes the wrong dying register: name it inside the inline (16)",
-        "`fmr` of a constant argument: literal `0.0f` instead of the extern constant (Item_SpawnHitBurstParticles); read the member directly in the compare instead of through a local (setupTopHalfCamera)",
+        "`fmr` of a constant argument: literal `0.0f` instead of the extern constant (Item_RakugakiPen_SplashInk); read the member directly in the compare instead of through a local (setupTopHalfCamera)",
         "keep the computation local to its inline helper instead of a caller local (GameTestTopMenu_Page, card_unpack_legacy_dispatch)",
     ]),
     "operand-order": ("a commutative instruction has its operands swapped", [

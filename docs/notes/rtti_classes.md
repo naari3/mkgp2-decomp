@@ -2118,7 +2118,7 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   game/types/clEnemyItemInterface.h and the std::auto_ptr destructors that of
   <memory>, so both land after the constructor. __sinit_clEnemyThink_cpp is the real
   `__sinit_clEnemyThink_cpp` of two globals initialized from the float
-  constants (`float clEnemyThink_bss_806D1910 = lbl_806DA3C0;`, .sbss 806D1910..1918 now
+  constants (`float g_enemyThinkFarDistance = lbl_806DA3C0;`, .sbss 806D1910..1918 now
   in this unit's split); being compiler-generated it and the `this -= 12`
   thunks go to the section of the last generated function (<memory>'s), after
   the std::auto_ptr destructors, as in the target.

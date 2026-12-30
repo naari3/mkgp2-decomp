@@ -211,7 +211,7 @@ below say the same thing.
   Checked 12-28 (lane 2): superseded by the 12-28 02:50Z line above; the five
   accessors and their headers are gone, call `teSingleton<T>::GetInstance()`.
 - 2026-12-24 14:30Z: `game/ItemSelectChoiceInit.cpp` is gone, joined into
-  `game/clFlowItem.cpp` as its first definition (RefillChoice's
+  `game/clFlowItem.cpp` as its first definition (ItemPicker's, then called RefillChoice's
   constructor). A `[unit-claim]` on clFlowItem.cpp covers it.
 - 2026-12-24 13:40Z: `game/AI_GetHitCooldown.c` and `game/PathRule.c` are
   gone, joined into `game/clEnemyParam.cpp` as its first functions. A

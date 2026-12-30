@@ -61,18 +61,19 @@ void UiSE_TimeVoice(int time) {
 
 void UiSE_NamCamDone(void) { SoundMgr_Play(SE_NAMCAM_CONFIRM); }
 
+/* A message panel (FlowPanel) opens or closes: no sound. */
 void UiSE_PanelOpen(void) {}
 
-/* Hooks with no sound left in them. */
 void UiSE_PanelClose(void) {}
 
+/* The item roulette (clFlowRoulette): the reels' spin loop, started while
+ * the reels drop in and stopped with the first reel. */
 void UI_PlayRouletteSpinSE(void) { SoundMgr_Play(SE_ROULETTE_SPIN); }
 
 void UI_StopRouletteSpinSE(void) { clSound::stop(SE_ROULETTE_SPIN); }
 
-/* The item roulette (clFlowRoulette): the reels' spin loop, started while
- * the reels drop in and stopped with the first reel, and the click of a reel
- * stopping (clFlowRoulette passes 0; 1 plays the other click). */
+/* The click of a reel stopping (clFlowRoulette passes 0; 1 plays the other
+ * click). */
 void UI_PlayRouletteStopSE(int other) {
     if (other == 0) {
         SoundMgr_Play(SE_ROULETTE_STOP);

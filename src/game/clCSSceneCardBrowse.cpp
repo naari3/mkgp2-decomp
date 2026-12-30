@@ -175,7 +175,9 @@ static int Item_IsSpecial(int id) {
     return id >= ITEM_NO_EQUIP;
 }
 
-static unsigned int Item_NameSprite(int n) {
+/* The card screen's picture for overlay n (Item_GetOverlayIcon), -1 for
+ * none. */
+static unsigned int Item_CardOverlaySprite(int n) {
     int r;
     if (n < 0) {
         r = -1;
@@ -571,9 +573,9 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         special = Item_IsSpecial(id);
         selX = 46.0f * (selItem % 12) + 65.0f;
         selY = 34.0f * (selItem / 12) + 155.0f;
-        int nameId = Item_GetOverlayIcon(id);
+        int overlay = Item_GetOverlayIcon(id);
         int kind = Item_GetTier(id);
-        int spr = Item_NameSprite(nameId);
+        int overlaySprite = Item_CardOverlaySprite(overlay);
         ItemClassColor *col = ItemClass_GetColor(kind);
         extraItem->SetLayer(layer);
         extraItem->SetPos(599.0f + x, 356.0f + y);
@@ -618,7 +620,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
             if (lastItem == id) {
                 Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, RES_CARD_NEW_RED);
             }
-            Draw2D_SpriteAlpha(layer, px - 104.0f, 1.0f + py, alpha, spr);
+            Draw2D_SpriteAlpha(layer, px - 104.0f, 1.0f + py, alpha, overlaySprite);
             Draw2D_SpriteAlpha(layer, px - 40.0f, 8.0f + py, alpha, Item_GetIconSprite(id));
             if (special) {
                 Draw2D_SpriteAlpha(layer, px - 20.0f, py - 6.0f, alpha, RES_CARD_PLUS);
