@@ -2,7 +2,8 @@
  * MnPromptPair (0x80167310..0x80167744, types/MnPromptPair.h): the pedal and
  * steering-wheel prompts of the result screens' yes/no and message windows
  * (clCSPartsYNWindow, clCSPartsMsgWindow). Opening and closing the prompts
- * come first, then Draw, Update, the destructor and the constructor.
+ * come first, then Draw, Update, the destructor and the constructor. A
+ * prompt that has finished is deleted (Finish) and dropped.
  */
 #include "game/types/clMnPedalTasks.h"
 #include "game/types/MnPromptPair.h"
@@ -13,12 +14,6 @@ extern "C" {
  * shared .sdata2 block at 0x806DA848 holds them. */
 extern const float g_handlePromptX, g_handlePromptY;
 }
-
-/*
- * 0x801674AC..0x80167744: MnPromptPair (types/MnPromptPair.h), the pedal and
- * handle prompts of a menu screen. A prompt that has finished is deleted
- * (Finish) and dropped.
- */
 
 MnPromptPair::MnPromptPair(int layer) {
     this->layer = layer;

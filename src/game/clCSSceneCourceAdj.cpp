@@ -2,9 +2,9 @@
  * scene that shows each course model (g_adjCourseModels) from above with its
  * course map sprite laid over it at 40 % alpha, for lining the two up: the
  * model's X and Z and the camera height (X, Y, H on screen) move with the
- * wheel, the cancel button picks which one, and the item button held makes steps ten
- * times larger. Deferred generation emits
- * the definitions below in reverse source order. */
+ * wheel, the cancel button picks which one, and the item button held
+ * makes steps ten times larger. Deferred generation emits the definitions
+ * below in reverse source order. */
 
 #include "game/DegToRad.h"
 #include "game/InputButtons.h"
