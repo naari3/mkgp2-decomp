@@ -505,7 +505,7 @@ int clCGameMR::Update() {
     scene->GetEyePosition(&g_suikaCamEye);
     scene->GetInterest(&g_suikaCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_suikaCamEye, g_suikaCamInterest);
+    DrawEffectPool_Update(g_suikaCamEye, g_suikaCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
         Challenge_CountDown(finished, car);
     }
@@ -557,7 +557,7 @@ void clCGameMR::Draw() {
             }
         }
         hud->DrawMasked(g_hudPartMask6);
-        DrawEffect_TickAndCull();
+        DrawEffectPool_Draw();
         if (IsCardPlayAvailable()) {
             DrawCheckpointBands();
         }

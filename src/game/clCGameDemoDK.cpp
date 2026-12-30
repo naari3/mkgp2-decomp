@@ -112,7 +112,7 @@ int clCGameDemoDK::Update() {
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(eye, target);
+    DrawEffectPool_Update(eye, target);
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
         return SCENE_CHALLENGE;
     }
@@ -129,7 +129,7 @@ void clCGameDemoDK::Draw() {
         if (time >= 100.0f) {
             driver->RenderTimed(KART_RENDER_ALL, 1);
             ItemObjectManager_Render();
-            DrawEffect_TickAndCull();
+            DrawEffectPool_Draw();
         }
         DrawManager_FlushFrame();
         DemoScene_EndDraw(scene, time, 260.0f);

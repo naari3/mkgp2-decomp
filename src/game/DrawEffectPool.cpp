@@ -42,7 +42,7 @@ clNormal3DNodeManager *g_normal3DWrapMgr;
 DrawEffect g_drawEffectSlots[DRAWEFFECT_SLOTS];
 
 /* Pool start-up: every slot free, a new model manager. */
-void VfxSlotMgr_Init() {
+void DrawEffectPool_Init() {
     for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         g_drawEffectSlots[i].active = 0;
     }
@@ -81,7 +81,7 @@ static void UpdateSlots(DrawEffect *slot) {
 }
 
 /* The effect camera and the per-frame slot update. */
-void VfxSlotMgr_Update(Vec position, Vec target) {
+void DrawEffectPool_Update(Vec position, Vec target) {
     ScopedTimer timer(METRIC_EFFECT_EXEC);
     Vec eye = position;
     Vec lookAt = target;
@@ -90,7 +90,7 @@ void VfxSlotMgr_Update(Vec position, Vec target) {
 }
 
 /* Pool shutdown: release every slot, then the model manager. */
-void VfxSlotMgr_Shutdown() {
+void DrawEffectPool_Shutdown() {
     for (int i = 0; i < DRAWEFFECT_SLOTS; ++i) {
         DrawEffect *slot = &g_drawEffectSlots[i];
         slot->slot.Release();
@@ -103,7 +103,7 @@ void VfxSlotMgr_Shutdown() {
 
 /* Frustum-cull each live entry, advance its VfxSlot animation and run its
  * draw hook. */
-static void TickDrawEffectPool() {
+static void DrawSlots() {
     for (int i = 0; i < DRAWEFFECT_SLOTS; i++) {
         if (g_drawEffectSlots[i].active) {
             if (g_drawEffectSlots[i].slot.flags & SPRITE_ALWAYS_VISIBLE) {
@@ -129,9 +129,9 @@ static void TickDrawEffectPool() {
 }
 
 /* Timed as METRIC_EFFECT_DRAW. */
-void DrawEffect_TickAndCull() {
+void DrawEffectPool_Draw() {
     ScopedTimer timer(METRIC_EFFECT_DRAW);
-    TickDrawEffectPool();
+    DrawSlots();
 }
 
 /* Takes a free entry of the pool and clears it: its index, or -1. */

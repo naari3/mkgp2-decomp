@@ -2071,7 +2071,7 @@ inline void clCSPartsExplain::Update() {
     cam->GetEyePosition(&eye);
     cam->GetInterest(&target);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(eye, target);
+    DrawEffectPool_Update(eye, target);
     GXDrawDone();
     cache->ReleaseUnused();
     Attract_FadeInOut(alpha, this->t, 900.0f);
@@ -2090,7 +2090,7 @@ inline clCSPartsExplain::~clCSPartsExplain() {
         delete objs[i];
     }
     ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
+    DrawEffectPool_Shutdown();
     ClRomTable_PurgeAll();
     if (stage != 0) {
         delete stage;
@@ -2858,7 +2858,7 @@ inline void clCSPartsSales::Update() {
     cam->GetEyePosition(&eye);
     cam->GetInterest(&target);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(eye, target);
+    DrawEffectPool_Update(eye, target);
     GXDrawDone();
     list->ReleaseUnused();
     t += 1.0f;
@@ -2912,7 +2912,7 @@ inline clCSPartsSales::~clCSPartsSales() {
         delete drivers[i];
     }
     ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
+    DrawEffectPool_Shutdown();
     ClRomTable_PurgeAll();
     if (stage != 0) {
         delete stage;
@@ -3053,7 +3053,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     SceneLights_Init();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    VfxSlotMgr_Init();
+    DrawEffectPool_Init();
     switch (Backup_GetRegion()) {
     case REGION_ENG_A:
         if (IsCardPlayAvailable() == 1) {
@@ -3388,7 +3388,7 @@ void clCSPartsSales2::Update() {
         objs[mode]->GetInterest(&target);
     }
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(eye, target);
+    DrawEffectPool_Update(eye, target);
     SprSlot_ClearAll();
     for (i = 0; i < 48; i++) {
         if (sprites[i] != 0 && spriteOn[i] == 2 && !sprites[i]->AdvanceAnim(0.0165f) && mode != SALES_CUT20) {
@@ -3580,7 +3580,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     }
     SetCourseScene3D(0);
     ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
+    DrawEffectPool_Shutdown();
     ClRomTable_PurgeAll();
     SceneLights_Reset();
     teSingleton<clDrawManager>::DeleteInstance();
@@ -4292,7 +4292,7 @@ inline clCSPartsSales::clCSPartsSales(int playBgm)
     }
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    VfxSlotMgr_Init();
+    DrawEffectPool_Init();
     g_kartStartSlot = -1;
     for (int i = 0; i < 6; i++) {
         PSMTXIdentity(mtx[i]);
@@ -4438,7 +4438,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     CoinSystem_Init(kDemoCoinTable, COIN_KIND_MARIO);
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    VfxSlotMgr_Init();
+    DrawEffectPool_Init();
     g_kartStartSlot = -1;
     for (i = 0; i < 2; i++) {
         objs[i] = new clCSPartsKart(kDemoKartCharas[i], i);

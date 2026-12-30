@@ -239,7 +239,7 @@ int clCGameWC::Update() {
     scene->GetEyePosition(&g_reverseChallengeCamEye);
     scene->GetInterest(&g_reverseChallengeCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
+    DrawEffectPool_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
     if (IsRaceStarted() && finished == 0 && 0.0f <= g_raceTimeRemaining) {
         Challenge_CountDown(finished, car);
     }
@@ -280,7 +280,7 @@ void clCGameWC::Draw() {
             ItemObjectManager_Render();
             banana->Render();
             hud->DrawMasked(g_hudPartMask6);
-            DrawEffect_TickAndCull();
+            DrawEffectPool_Draw();
             DrawManager_FlushFrame();
             Challenge_DrawOverCourse(environment);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);

@@ -403,7 +403,7 @@ int clCGameDK::Update() {
     scene->GetEyePosition(&g_nokoNokoCamEye);
     scene->GetInterest(&g_nokoNokoCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_nokoNokoCamEye, g_nokoNokoCamInterest);
+    DrawEffectPool_Update(g_nokoNokoCamEye, g_nokoNokoCamInterest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
         CountTimeDown();
     }
@@ -441,7 +441,7 @@ void clCGameDK::Draw() {
         environment->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
         water->Draw();
-        DrawEffect_TickAndCull();
+        DrawEffectPool_Draw();
         DrawManager_FlushFrame();
         Challenge_DrawOverCourse(environment);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);

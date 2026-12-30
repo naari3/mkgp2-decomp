@@ -23,7 +23,7 @@ static inline void RaceGame_InitManagers(void)
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    VfxSlotMgr_Init();
+    DrawEffectPool_Init();
 }
 
 /* After the race camera is set: run one system tick, then reset the

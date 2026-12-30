@@ -37,14 +37,14 @@ enum DrawEffectType {
  * draw with. */
 extern "C" CameraView g_drawEffectCamera;
 
-void VfxSlotMgr_Init();
-void VfxSlotMgr_Shutdown();
+void DrawEffectPool_Init();
+void DrawEffectPool_Shutdown();
 struct DrawEffect;
 void Effect_Noop_Update(DrawEffect *self);
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
 DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos);
 DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback);
-void DrawEffect_TickAndCull();
+void DrawEffectPool_Draw();
 
 #endif

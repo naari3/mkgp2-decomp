@@ -171,7 +171,7 @@ clGameSingle::clGameSingle() {
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     ItemObjectManager_Init();
     heap = HeapStats_DumpForTag("ObjectWorkInit()", heap);
-    VfxSlotMgr_Init();
+    DrawEffectPool_Init();
     heap = HeapStats_DumpForTag("EffectWorkInit()", heap);
     environment = new clMap;
     heap = HeapStats_DumpForTag("map", heap);
@@ -569,7 +569,7 @@ int clGameSingle::Update() {
     scene->GetEyePosition(&g_raceCamEye);
     scene->GetInterest(&g_raceCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_raceCamEye, g_raceCamInterest);
+    DrawEffectPool_Update(g_raceCamEye, g_raceCamInterest);
 
     if (g_currentSceneState != SYNC_RACE_EXIT && g_raceTimerOn == 1 && IsRaceStarted() == 1 &&
         g_raceTimeRemaining > 0.0f) {
@@ -616,7 +616,7 @@ void clGameSingle::Draw() {
         coll->Render();
         AutoDrive_DebugDraw();
         ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
+        DrawEffectPool_Draw();
         Race_DrawHomingMarkers();
         g_carObjects[0]->Render(0);
         Race_DrawCoinsAndTransparent(environment);

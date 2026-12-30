@@ -270,7 +270,7 @@ public:
         SceneLights_Init();
         ClRomTable_ClearPaths();
         ItemObjectManager_Init();
-        VfxSlotMgr_Init();
+        DrawEffectPool_Init();
         state = 0;
         inited = 0;
         sel = 0;
@@ -1217,7 +1217,7 @@ clHidaka_test02::~clHidaka_test02() {
     }
     teSingleton<clItemBoxManager>::DeleteInstance();
     ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
+    DrawEffectPool_Shutdown();
     ClRomTable_PurgeAll();
     SceneLights_Reset();
     teSingleton<clDrawManager>::DeleteInstance();

@@ -661,7 +661,7 @@ int clCGameDN::Update() {
     scene->GetEyePosition(&eye);
     scene->GetInterest(&interest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(eye, interest);
+    DrawEffectPool_Update(eye, interest);
     CountTimeDown();
     grid->Update();
     Challenge_UpdateHud(hud, car);

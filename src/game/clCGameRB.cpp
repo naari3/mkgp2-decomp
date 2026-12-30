@@ -1224,7 +1224,7 @@ int clCGameRB::Update() {
     scene->GetEyePosition(&g_rivalRunCamEye);
     scene->GetInterest(&g_rivalRunCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_rivalRunCamEye, g_rivalRunCamInterest);
+    DrawEffectPool_Update(g_rivalRunCamEye, g_rivalRunCamInterest);
     CheckGoal();
     SprSlot_ClearAll();
     hud->SetTimeLeft(g_raceTimeRemaining);
@@ -1256,7 +1256,7 @@ void clCGameRB::Draw() {
             ItemObjectManager_Render();
             teSingleton<clItemBoxManager>::GetInstance()->Draw();
             hud->DrawMasked(g_hudPartMask6);
-            DrawEffect_TickAndCull();
+            DrawEffectPool_Draw();
             DrawManager_FlushFrame();
             Challenge_DrawOverCourse(environment);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);

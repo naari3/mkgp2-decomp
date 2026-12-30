@@ -103,7 +103,7 @@ int clCGameDemoPC::Update() {
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(eye, target);
+    DrawEffectPool_Update(eye, target);
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
         return SCENE_CHALLENGE;
     }

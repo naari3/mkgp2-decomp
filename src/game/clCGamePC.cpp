@@ -338,7 +338,7 @@ int clCGamePC::Update() {
     scene->GetEyePosition(&g_biribiriCamEye);
     scene->GetInterest(&g_biribiriCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_biribiriCamEye, g_biribiriCamInterest);
+    DrawEffectPool_Update(g_biribiriCamEye, g_biribiriCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
         g_raceTimeRemaining -= 1.0f / 60.0f;
         if (g_raceTimeRemaining < 0.0f) {

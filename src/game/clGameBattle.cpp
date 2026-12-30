@@ -171,7 +171,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK shadow!");
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    VfxSlotMgr_Init();
+    DrawEffectPool_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     GetRaceContextPtr()->ClearSlots();
     clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
@@ -961,7 +961,7 @@ int clGameBattle::Update()
     scene->GetEyePosition(&s_vsCamEye);
     scene->GetInterest(&s_vsCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(s_vsCamEye, s_vsCamInterest);
+    DrawEffectPool_Update(s_vsCamEye, s_vsCamInterest);
 
     StepTimeLimit();
     if (g_isCommHost == 1) {
@@ -994,7 +994,7 @@ int clGameBattle::Update()
     return FLOWJUMP_STAY;
 }
 #undef self
-#undef VfxSlotMgr_Update
+#undef DrawEffectPool_Update
 
 /* The unit's small zero data, in address order. */
 unsigned char g_vsFirstFrameDone;
@@ -1032,7 +1032,7 @@ void clGameBattle::Draw()
             ai->RenderAll(1);
             collision->Render();
             AutoDrive_DebugDraw();
-            DrawEffect_TickAndCull();
+            DrawEffectPool_Draw();
             for (int i = 0; i < CAR_SLOTS; i++) {
                 if (i != g_vsMyPcb && g_carObjects[i] != 0) {
                     g_carObjects[i]->Render(0);

@@ -220,7 +220,7 @@ int clCGameDemoKP::Update() {
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(eye, target);
+    DrawEffectPool_Update(eye, target);
     vfx->Update();
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
         return SCENE_CHALLENGE;
@@ -237,7 +237,7 @@ void clCGameDemoKP::Draw() {
         boss->RenderJObjTree(7);
         driver->RenderTimed(KART_RENDER_ALL, 1);
         ItemObjectManager_Render();
-        DrawEffect_TickAndCull();
+        DrawEffectPool_Draw();
         effect->RenderJObjTree(7);
         vfx->Draw();
         DrawManager_FlushFrame();

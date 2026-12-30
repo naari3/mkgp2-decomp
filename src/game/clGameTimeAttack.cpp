@@ -299,7 +299,7 @@ clGameTimeAttack::clGameTimeAttack() {
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    VfxSlotMgr_Init();
+    DrawEffectPool_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     environment = new clMap;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
@@ -677,7 +677,7 @@ int clGameTimeAttack::Update()
     scene->GetEyePosition(&g_taCamEye);
     scene->GetInterest(&g_taCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_taCamEye, g_taCamInterest);
+    DrawEffectPool_Update(g_taCamEye, g_taCamInterest);
     StepTimeLimit();
     Tachometer_RenderDigits();
     Race_ShowStatus(hud, g_carObjects[0]);
@@ -754,7 +754,7 @@ void clGameTimeAttack::Draw()
             Race_DrawCourse(jyugemuFlag, jyugemuReverse, lapBanner, environment);
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();
-            DrawEffect_TickAndCull();
+            DrawEffectPool_Draw();
             Race_DrawCoinsAndTransparent(environment);
             hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taItemIcon != 0) {

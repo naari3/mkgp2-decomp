@@ -23,7 +23,7 @@ static inline void DrawManager_FlushFrame(void)
 static inline void Scene_DrawItemsAndFlush(void)
 {
     ItemObjectManager_Render();
-    DrawEffect_TickAndCull();
+    DrawEffectPool_Draw();
     DrawManager_FlushFrame();
 }
 

@@ -117,7 +117,7 @@ int clCGameDemoDN::Update() {
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(eye, target);
+    DrawEffectPool_Update(eye, target);
     for (clNormal3D **m = models.begin(); m != models.end(); m++) {
         (*m)->Exec();
         (*m)->DriveAnimMatrix();

@@ -235,7 +235,7 @@ DemoRace::DemoRace(int demo, int record) {
     ProcessSystemTick(0);
     ItemObjectManager_Init();
     ProcessSystemTick(0);
-    VfxSlotMgr_Init();
+    DrawEffectPool_Init();
     ProcessSystemTick(0);
     environment = new clMap;
     ProcessSystemTick(0);
@@ -403,7 +403,7 @@ unsigned char DemoRace::Tick() {
     scene->GetEyePosition(&g_playDemoEye);
     scene->GetInterest(&g_playDemoInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
+    DrawEffectPool_Update(g_playDemoEye, g_playDemoInterest);
     CountTimeDown();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) g_finalLapBannerShown = 1;
@@ -436,7 +436,7 @@ void DemoRace::Draw() {
             collision->Render();
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();
-            DrawEffect_TickAndCull();
+            DrawEffectPool_Draw();
             for (int i = 0; i < 8; i++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(i);
                 if (kart) {

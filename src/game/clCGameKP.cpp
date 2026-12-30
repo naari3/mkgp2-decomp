@@ -1551,7 +1551,7 @@ int clCGameKP::Update() {
         scene->GetEyePosition(&eye);
         scene->GetInterest(&at);
         ItemObjectManager_Update();
-        VfxSlotMgr_Update(eye, at);
+        DrawEffectPool_Update(eye, at);
     }
     RaceSound_UpdateFrame();
     RumbleUpdate();
@@ -1619,7 +1619,7 @@ void clCGameKP::DrawRace() {
         blackShell->Draw();
         ItemObjectManager_Render();
         koopa->Draw();
-        DrawEffect_TickAndCull();
+        DrawEffectPool_Draw();
         demoVfx->Draw();
         DrawManager_FlushFrame();
         Challenge_DrawOverCourse(env);

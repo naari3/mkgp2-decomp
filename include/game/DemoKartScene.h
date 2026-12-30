@@ -65,7 +65,7 @@ static inline void DemoScene_InitManagers(void)
     SceneLights_Init();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    VfxSlotMgr_Init();
+    DrawEffectPool_Init();
 }
 
 /* What a demo scene's destructor gives back at the end: the item
@@ -74,7 +74,7 @@ static inline void DemoScene_InitManagers(void)
 static inline void DemoScene_ReleaseManagers(void)
 {
     ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
+    DrawEffectPool_Shutdown();
     ClRomTable_PurgeAll();
     SceneLights_Reset();
     teSingleton<clDrawManager>::DeleteInstance();

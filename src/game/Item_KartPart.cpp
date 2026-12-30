@@ -346,12 +346,12 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *work) {
     self->EaseScale(2.0f);
 }
 
-/* The part breaks into six puffs of smoke. pieceShapes says which row of
- * shapeScales each puff takes, by the kind of the part (steering wheel,
- * uneven tyres, angular tyre); row 0 is also the purple one. */
+/* The part breaks into six puffs of smoke. pieceColors says which row of
+ * smokeColors each puff takes, by the kind of the part (steering wheel,
+ * uneven tyres, angular tyre); row 0 goes with the purple smoke model. */
 static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *work) {
-    unsigned char pieceShapes[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
-    Vec shapeScales[6] = { { 1.5f, 1.5f, 1.5f },
+    unsigned char pieceColors[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
+    Vec smokeColors[6] = { { 1.5f, 1.5f, 1.5f },
                        { 0.3f, 0.2f, 0.3f },
                        { 0.5f, 0.0f, 1.0f },
                        { 1.0f, 1.0f, 1.0f },
@@ -361,28 +361,28 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
     for (int i = 0; i < 6; i++) {
         DrawEffect *smoke = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (smoke != 0) {
-            unsigned char shape;
+            unsigned char color;
             smoke->ThrowFrom(&self->position, 0.6f, -180.0f, 180.0f);
             smoke->work.smoke.grows = 1;
             smoke->work.smoke.size = SMOKE_NORMAL;
             smoke->work.driver = work->target;
             switch (self->kind) {
             case ITEM_ONBORO_HANDLE:
-                shape = pieceShapes[0][i];
+                color = pieceColors[0][i];
                 break;
             case ITEM_DEKATIBI_TIYA:
-                shape = pieceShapes[1][i];
+                color = pieceColors[1][i];
                 break;
             case ITEM_KAKUKAKU_TIYA:
-                shape = pieceShapes[2][i];
+                color = pieceColors[2][i];
                 break;
             }
-            if (shape == 0) {
+            if (color == 0) {
                 smoke->work.smoke.kind = SMOKE_CURSE;
             } else {
                 smoke->work.smoke.kind = SMOKE_WHITE;
             }
-            Vec3_Copy(&smoke->work.offset, &shapeScales[shape]);
+            Vec3_Copy(&smoke->work.offset, &smokeColors[color]);
             smoke->work.smoke.shade = SMOKE_FULL;
         }
     }

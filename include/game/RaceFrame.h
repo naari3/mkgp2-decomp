@@ -78,7 +78,7 @@ static inline void Race_FinishScene(clCamera *&scene)
 static inline void Race_FreeObjects()
 {
     ItemObjectManager_Reset();
-    VfxSlotMgr_Shutdown();
+    DrawEffectPool_Shutdown();
     GetRaceContextPtr()->ClearSlots();
     ClRomTable_PurgeAll();
 }

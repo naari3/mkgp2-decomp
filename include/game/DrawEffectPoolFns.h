@@ -8,7 +8,7 @@
 #include "game/types/Vec.h"
 #include "game/DrawEffectPool.h"
 
-void VfxSlotMgr_Update(Vec position, Vec target);
+void DrawEffectPool_Update(Vec position, Vec target);
 extern "C" {
 
 
