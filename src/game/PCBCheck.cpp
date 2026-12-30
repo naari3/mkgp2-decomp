@@ -453,10 +453,10 @@ int PcbSync_CountJoinedPcbsAdvancedKarts(void)
     return n;
 }
 
-unsigned char PcbSync_AnyJoinedIsHost(void)
+unsigned char PcbSync_AnyJoinedInEntry(void)
 {
     for (int i = 0; i < LINK_PCBS; i++) {
-        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) && g_pcbLinkSlots[i].hdr.bytes.status.pcbHost == 1) {
+        if (PCB_IS_JOINED(&g_pcbLinkSlots[i], i, g_myPcbId - 1) && g_pcbLinkSlots[i].hdr.bytes.status.inEntry == 1) {
             return 1;
         }
     }
@@ -1422,7 +1422,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.status.confirmed = confirmed;
     slot->hdr.bytes.status.cardRw = g_backupData.options.cardRwAvailable;
     slot->hdr.bytes.status.flag2 = g_pcbSendStatusFlag2;
-    slot->hdr.bytes.status.pcbHost = g_isPcbHost;
+    slot->hdr.bytes.status.inEntry = g_pcbWaitingInEntry;
     slot->hdr.bytes.status.vsBonus = g_backupData.options.vsBonus;
     slot->info.display.screen = GetDisplayBufferIndex();
     slot->info.display.character = (unsigned char)g_characterId;

@@ -286,6 +286,16 @@ Not taken, because main.dol changes:
 
 clGame.cpp stays one file (one original unit); headings now mark its parts.
 
+## Global names to change after the 12-30 mkgp2-pc sync (lane 1, 12-30)
+
+Globals that more than one file uses were read against every writer and
+reader. Names the port uses wait for the sync of 12-30 20:17Z, so that it
+has no extra changes to make:
+
+- `g_currentSceneState` -> `g_syncTarget`: `SetSyncTarget` writes it, and it
+  holds the SYNC_* / FLOW_* point the cabinet reports to the others
+  (PCB_HDR_SET_SCENE), not a scene's state. The port's netlink.c reads it.
+
 ## Kinds of odd code left (lane 1, 12-29)
 
 From reading 60 functions picked at random across src/game (spread over

@@ -65,14 +65,14 @@ void clFlowTitle::Draw() {
     }
 }
 
-/* The entry check: a start press with the coins in, or a linked host that
- * has started. */
+/* The entry check: a start press with the coins in, or a linked cabinet that
+ * waits in the entry of a race. */
 int clFlowTitle::PollEntry() {
     if (next != -1) {
         return next;
     }
     unsigned char ready = 0;
-    if (PcbSync_AnyJoinedIsHost() && PcbSyncTable_GetMyValue() > 1.5f) {
+    if (PcbSync_AnyJoinedInEntry() && PcbSyncTable_GetMyValue() > 1.5f) {
         ready = 1;
     }
     clInputInterface *player = GetInputManager()->GetPlayer(0);

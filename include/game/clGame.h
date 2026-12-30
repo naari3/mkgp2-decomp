@@ -111,7 +111,10 @@ extern unsigned char g_namCamPhotoTaken; /* set when the name camera has taken t
  * race take their second set of course values then (clEnemyParam4Player). */
 extern unsigned char g_nonFirstFinishFlag;
 extern int g_pcbSlotMode;
-extern signed char g_isPcbHost; /* 1 on the cabinet that hosts the PCB link */
+/* 1 while this cabinet's role is PCBROLE_ENTRY (SetLocalPcbRole): it waits in
+ * the entry of a linked race. Sent as the slot's status bit; the title screen
+ * of another cabinet joins in when one it sees has it set. */
+extern signed char g_pcbWaitingInEntry;
 extern unsigned char g_playConfirmed;
 extern struct KartDriver *g_playerRenderObj;
 extern struct clShadow *g_raceShadow;

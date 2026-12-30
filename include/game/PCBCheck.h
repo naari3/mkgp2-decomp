@@ -62,6 +62,6 @@ void CommBroadcast_SetKartLap(int kart, signed char lap);
 signed char CommBroadcast_GetKartLap(int kart);
 
 unsigned char PcbSync_AllKartsInValidSelectState(void);
-unsigned char PcbSync_AnyJoinedIsHost(void);
+unsigned char PcbSync_AnyJoinedInEntry(void);
 
 #endif /* GAME_PCBCHECK_H */
