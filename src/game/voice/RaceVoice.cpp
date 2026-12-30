@@ -1137,9 +1137,6 @@ typedef struct Seg {
     float x2;
     float z2;
 } Seg;
-#ifdef __MWERKS__
-#else
-#endif
 
 /* RaceEntry::state: what the kart's item last did (Item.cpp's wall test, and
  * the RaceVoice_OnItem* calls the items make for each ITEMCOLL result). */
