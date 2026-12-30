@@ -298,6 +298,10 @@ has no extra changes to make:
 - `PcbSyncTable_GetMyValue` -> `PcbSyncTable_GetMyTimeLeft`: it returns this
   cabinet's entry of the sync table's timers, the seconds left that
   clFlowEntry and clFlowFigureBT count down. clFlowEntry's port patch calls it.
+- `GetDisplayBufferIndex` -> `GetMyCabinetIndex`: it returns the operator
+  setting's cabinet number minus 1 (0..3), this cabinet's place in the link,
+  and has nothing to do with display buffers. FlowDispatcher's port patch
+  calls it.
 
 ## Kinds of odd code left (lane 1, 12-29)
 

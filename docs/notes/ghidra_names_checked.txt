@@ -83,7 +83,7 @@ HeartCompoundItem_TickReleasePhase
 HeartCompoundItem_Update
 InitBGM
 InitRumbleController
-IsUraCourseFromSubMode
+IsUraRound
 IsValidResourceId
 ItemAliasTable_LookupSlotIndex
 ItemAlias_DestToSource

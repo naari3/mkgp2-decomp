@@ -489,7 +489,7 @@ int clCGame::Update() {}
  * table when playing with a card. 0 when any of them is unknown. */
 int MiniGame_GetTimerValue() {
     int cup = CupIndex();
-    int ura = IsUraCourseFromSubMode();
+    int ura = IsUraRound();
     int cc = g_ccClass;
     if (cup < 0 || ura < 0 || cc < 0) {
         return 0;
@@ -503,13 +503,13 @@ int MiniGame_GetTimerValue() {
 /* The distance the jump-distance game (clCGameDN) must reach; the table
  * lookup is gone in this build, so it is always 0. */
 int MiniGame_GetTargetDistance() {
-    if (CupIndex() < 0 || IsUraCourseFromSubMode() < 0) {
+    if (CupIndex() < 0 || IsUraRound() < 0) {
         return 0;
     }
     return 0;
 }
 
-int IsUraCourseFromSubMode() {
+int IsUraRound() {
     return g_roundIndex > ROUND_INDEX_LAST_NORMAL ? 1 : 0;
 }
 
@@ -550,7 +550,7 @@ clCGame::~clCGame() {
  * play table when cards are in use. */
 const void *MiniGame_GetCourseData() {
     int course = course_index();
-    int ura = IsUraCourseFromSubMode();
+    int ura = IsUraRound();
     int cc = g_ccClass;
 
     if (course < 0 || ura < 0 || cc < 0) {
@@ -564,7 +564,7 @@ const void *MiniGame_GetCourseData() {
 
 union CoinTable *MiniGame_GetCoinTable() {
     int course = course_index();
-    int ura = IsUraCourseFromSubMode();
+    int ura = IsUraRound();
     int cc = g_ccClass;
 
     if (course < 0 || ura < 0 || cc < 0) {
@@ -622,7 +622,7 @@ static void CheckCard(int round, int cc, int cup) {
 int clCGame::RecordResult(unsigned char goal, int text) {
     clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
-    int afterFinal = IsUraCourseFromSubMode();
+    int afterFinal = IsUraRound();
     if (goal) {
         if (CupIndexAt(&g_cupId) >= 0) {
             if (g_playerData.RoundCupIsCompleted(g_ccClass, g_cupId, afterFinal) == 1) {
@@ -631,7 +631,7 @@ int clCGame::RecordResult(unsigned char goal, int text) {
             PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 1);
         }
         PlayStats_OnMissionResult_Stub();
-        CheckCard(IsUraCourseFromSubMode(), g_ccClass, CupIndexOf(g_cupId));
+        CheckCard(IsUraRound(), g_ccClass, CupIndexOf(g_cupId));
         if (hook != 0) {
             hook->NokoNokoHook(0, text);
         }

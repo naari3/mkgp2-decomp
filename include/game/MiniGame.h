@@ -43,7 +43,7 @@ struct RIRivalInfo {
     int farWeight[3];   /* 0x28: the same, player far ahead */
 };
 
-int IsUraCourseFromSubMode(void);
+int IsUraRound(void);
 int MiniGame_GetTargetDistance(void);
 int MiniGame_GetTimerValue(void);
 
