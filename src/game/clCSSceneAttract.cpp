@@ -23,6 +23,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/KeepWithin.h"
 #include "game/SpriteAnimIds.h"
 #include "game/VoiceIds.h"
 #include "game/Clamp.h"
@@ -3078,12 +3079,8 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         scriptCount = sizeof(g_attractScriptJp) / sizeof(g_attractScriptJp[0]);
         break;
     }
-    if (mode < -1) {
-        mode = -1;
-    }
-    if (mode > SALES_CUT20) {
-        mode = SALES_CUT20;
-    }
+    KeepAtLeast(mode, -1);
+    KeepAtMost(mode, SALES_CUT20);
     timer = -1;
     done = 0;
     if (mode < 0) {

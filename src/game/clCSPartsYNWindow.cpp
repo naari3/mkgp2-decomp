@@ -14,6 +14,7 @@
 #include "game/types/clCSPartsWindowArrow.h"
 #include "game/types/clCSPartsYNWindow.h"
 #include "game/FloatStep.h"
+#include "game/KeepWithin.h"
 #include <stdarg.h>
 #include <stdio.h>
 
@@ -105,9 +106,7 @@ void clCSPartsYNWindow::StartSlotAnim(int idx) {
     if (idx < 0 || idx >= 2) {
         return;
     }
-    if (slots[idx].t < 0.0f) {
-        slots[idx].t = 0.0f;
-    }
+    KeepAtLeast(slots[idx].t, 0.0f);
 }
 
 /* Moves the choice to idx (0 or 1) while choosing: the old button's
@@ -265,9 +264,7 @@ void clCSPartsYNWindow::Update() {
         if (slots[cur].sel == 15.0f) {
             if (cur == 0) {
                 mode = YNWIN_YES_SETTLE;
-                if (slots[0].t < 0.0f) {
-                    slots[0].t = 0.0f;
-                }
+                KeepAtLeast(slots[0].t, 0.0f);
             } else {
                 mode = YNWIN_CLOSING;
             }

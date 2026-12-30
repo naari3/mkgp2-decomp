@@ -10,6 +10,7 @@
 #include "game/SpriteHandle.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/SprMgr.h"
+#include "game/KeepWithin.h"
 
 /* The resources that SprSlot_Create draws additively. */
 int g_sprSlotSpecialIds[24] = {
@@ -208,7 +209,7 @@ void SprSlot_SetColor(float r, float g, float b, float a) {
 static void OffsetChannel(short &value, float base, short offset) {
     value = (int)(255.0f * base) + offset;
     if (value > 255) value -= 255;
-    if (value < 0) value = 0;
+    KeepAtLeast(value, 0);
 }
 
 /* The colour last set by SprSlot_SetColor plus an offset a channel (0-255;

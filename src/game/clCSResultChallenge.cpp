@@ -37,6 +37,7 @@
 #include "game/types/ResCtrl.h"
 #include "game/types/ResTrio.h"
 #include "game/unused_zero.h"
+#include "game/KeepWithin.h"
 
 struct HudResSet;
 
@@ -425,9 +426,7 @@ inline void HudResSet::AnimExtra() {
     if (timer < 20) {
         float t = timer / 20.0f;
         int a = (int)(3.0f * (255.0f * t));
-        if (a > 255) {
-            a = 255;
-        }
+        KeepAtMost(a, 255);
         float s = 0.2f * t + 1.0f;
         SetScale(5, 9, s);
         unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
@@ -456,9 +455,7 @@ inline void HudResSet::AnimResult() {
     if (timer < 20) {
         float t = timer / 20.0f;
         int a = (int)(3.0f * (255.0f * t));
-        if (a > 255) {
-            a = 255;
-        }
+        KeepAtMost(a, 255);
         SetScale(1, 5, 0.2f * t + 1.1f);
         unsigned int color = HudColor_SetAlpha(0xFFFFFF00, a);
         SetColor(1, 5, color);

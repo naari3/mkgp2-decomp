@@ -22,6 +22,7 @@
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 #include "game/FlowScene.h"
+#include "game/KeepWithin.h"
 
 static float interpolate(float start, float end, int frame, float duration) {
     float step = (end - start) / duration;
@@ -211,19 +212,11 @@ int clFlowClass::Update() {
             clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
             selection += in->dir;
             if (mode) {
-                if (selection > CCCLASS_150) {
-                    selection = CCCLASS_150;
-                }
-                if (selection < CCCLASS_100) {
-                    selection = CCCLASS_100;
-                }
+                KeepAtMost(selection, CCCLASS_150);
+                KeepAtLeast(selection, CCCLASS_100);
             } else {
-                if (selection > CCCLASS_150) {
-                    selection = CCCLASS_150;
-                }
-                if (selection < CCCLASS_50) {
-                    selection = CCCLASS_50;
-                }
+                KeepAtMost(selection, CCCLASS_150);
+                KeepAtLeast(selection, CCCLASS_50);
             }
             if (selection == CCCLASS_150) {
                 selectedSpecial = 1;

@@ -26,6 +26,7 @@
 #include "game/clGame.h"
 #include "game/QuadFrame.h"
 #include "game/types/Mtx34Orthonormalize.h"
+#include "game/KeepWithin.h"
 /* A file setting: loops are unrolled up to this many instructions. Without
  * it KartMovement's constructor's inlined matrix product is unrolled two columns at a
  * time instead of four; the other functions come out the same. Any value
@@ -305,14 +306,14 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         }
         if (this->response > targetResponse) {
             this->response -= config->responseFall;
-            if (this->response < targetResponse) this->response = targetResponse;
+            KeepAtLeast(this->response, targetResponse);
         } else {
             this->response += config->responseRise;
             if (this->response > targetResponse) this->response = targetResponse;
         }
         if (damping > targetDamping) {
             damping -= config->dampingStep;
-            if (damping < targetDamping) damping = targetDamping;
+            KeepAtLeast(damping, targetDamping);
         } else {
             damping += config->dampingStep;
             if (damping > targetDamping) damping = targetDamping;
@@ -365,7 +366,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     }
     if (liftVelocity.y > 0.0f) {
         liftVelocity.y += -1.15f;
-        if (liftVelocity.y < 0.0f) liftVelocity.y = 0.0f;
+        KeepAtLeast(liftVelocity.y, 0.0f);
         fallVelocity.y = 0.0f;
     } else {
         if (wheelsOff != 4) jumping = 0;
@@ -609,7 +610,7 @@ void KartMovement::UpdateGroundContact() {
                 float d = corner->y - h;
                 if (d < clearance) {
                     float delta = clearance - d;
-                    if (lift < delta) lift = delta;
+                    KeepAtLeast(lift, delta);
                     h = corner->y;
                     wheelGrounded[i] = 1;
                 } else { wheelGrounded[i] = 0; h = corner->y; }

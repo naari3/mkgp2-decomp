@@ -19,6 +19,7 @@
 #include "game/DrawEffectPool.h"
 #include "game/ServiceButton.h"
 #include "game/types/operator_new.h"
+#include "game/KeepWithin.h"
 extern "C" {
 /* NokoNoko's .rodata: the path the walkers follow, the three behaviour
  * tables (one row per step, state -1 ends a table) and the model files. */
@@ -494,9 +495,7 @@ void NokoNoko::Update() {
         }
         if (timer == 0 && kindTable >= 0) {
             kindIndex++;
-            if (kindIndex < 0) {
-                kindIndex = 0;
-            }
+            KeepAtLeast(kindIndex, 0);
             if (g_nokoNokoKindTables[kindTable][kindIndex].state == NOKO_STATE_END) {
                 kindIndex = 0;
             }
