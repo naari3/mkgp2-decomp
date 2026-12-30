@@ -80,6 +80,12 @@ enum ClSoundVoiceFlags {
     CLVOICE_RESTARTED = 0x400,
     CLVOICE_FADE_STEP_SHIFT = 11
 };
+enum {
+    CLSOUND_VOICES = 32, /* g_soundVoices */
+    CLSOUND_DEFS = 490   /* g_soundDefs: the SE ids, channel bits aside */
+};
+/* An empty g_soundQueue entry, voice or stream handle. */
+#define CLSOUND_NONE 0xFFFFFFFF
 typedef struct ClSoundVoice {
     unsigned int flags, id;
     unsigned char group, reserved9[3];
@@ -93,7 +99,7 @@ typedef struct ClSoundVoice {
 } ClSoundVoice;
 extern unsigned char ClSound_Initialized;
 extern const ClSoundDef g_soundDefs[];
-extern ClSoundVoice g_soundVoices[32];
+extern ClSoundVoice g_soundVoices[CLSOUND_VOICES];
 
 extern "C" int OSRestoreInterrupts(int);
 
@@ -101,7 +107,7 @@ extern "C" int OSRestoreInterrupts(int);
  * the BGM file pairs and the stream/sound debug messages. */
 /* Sound groups pushed at start-up, in load order (-1 = none). */
 static const int sSoundGroups[22] = { 19, 0, 1, 14, 13, 10, 9, 11, 18, 7, 12, 6, 8, 3, 2, 4, 5, 15, 16, 17, 20, 21 };
-const ClSoundDef g_soundDefs[490] = {
+const ClSoundDef g_soundDefs[CLSOUND_DEFS] = {
     { 0x1C9, 0, 0, 200.0f, 1200.0f, 0xFF, 0, 0x2000, 0, 1, 2 },
     { 0, 1, 0, 200.0f, 1200.0f, 0xFF, 0, 0x2000, 0, 1, 2 },
     { 1, 1, 0, 200.0f, 1200.0f, 0xFF, 0, 0x2000, 0, 1, 2 },
@@ -652,7 +658,7 @@ extern unsigned char g_soundSystemVolume;
 unsigned long g_aramBlockLengths[2];
 static SND_AUX_REVERBHI ClSound_ReverbHI;
 static SND_AUX_CHORUS ClSound_Chorus;
-ClSoundVoice g_soundVoices[32];
+ClSoundVoice g_soundVoices[CLSOUND_VOICES];
 ClStreamSlot ClSound_ActiveStreams[4];
 
 static unsigned char VolumeFromScale(float f);
@@ -771,7 +777,7 @@ void clSound::initSoundSystem(void) {
                                                      255, 0, sndAuxCallbackChorus,
                                                      &ClSound_Chorus, 255, 0);
                         sndVolume(127, 0, 255);
-                        for (int i = 0; i < 32; i++) {
+                        for (int i = 0; i < CLSOUND_VOICES; i++) {
                             g_soundVoices[i].ResetVoice();
                         }
                         ResetStreams(ClSound_ActiveStreams);
@@ -810,7 +816,7 @@ void clSound::shutdown(void) {
         g_sndPoolData = 0;
         g_sndProjectData = 0;
         g_sndSampleDir = 0;
-        for (int i = 0; i < 32; i++) {
+        for (int i = 0; i < CLSOUND_VOICES; i++) {
             g_soundVoices[i].ResetVoice();
         }
         ClSound_Initialized = 0;
@@ -826,7 +832,7 @@ static void UpdateSoundEvents(void) {
 
     int i = 0;
     while (i < SOUND_QUEUE_LEN) {
-        if (g_soundQueue[i].id == 0xffffffff) {
+        if (g_soundQueue[i].id == CLSOUND_NONE) {
             break;
         }
         if (g_soundQueue[i].state == SOUNDEVENT_PENDING) {
@@ -855,9 +861,9 @@ static void UpdateSoundEvents(void) {
 
 static void UpdateActiveStreams(void) {
     for (int k = 0; k < 4; k++) {
-        if (ClSound_ActiveStreams[k].handle != 0xffffffff &&
+        if (ClSound_ActiveStreams[k].handle != CLSOUND_NONE &&
             !clStream::isActive(ClSound_ActiveStreams[k].handle)) {
-            ClSound_ActiveStreams[k].handle = 0xffffffff;
+            ClSound_ActiveStreams[k].handle = CLSOUND_NONE;
         }
     }
 }
@@ -881,7 +887,7 @@ static void DrawSoundEvents(void) {
     event = g_soundQueue;
     for (int i = row; i < SOUND_QUEUE_LEN; i++, event++) {
         char text[64];
-        if (event->id == 0xffffffff) {
+        if (event->id == CLSOUND_NONE) {
             break;
         }
         /* id with the bank field (bits 27..30) masked out, and the bank */
@@ -1016,10 +1022,10 @@ void clSound::setReverb(unsigned char on) {
         return;
     }
     g_soundReverbOn = on;
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < CLSOUND_VOICES; i++) {
         if (g_soundVoices[i].id != -1) {
             g_soundVoices[i].flags |=
-                (g_soundDefs[g_soundVoices[i].id & ~SE_CHANNEL_MASK].attributes & 2) ? 0 : 0x200;
+                (g_soundDefs[g_soundVoices[i].id & ~SE_CHANNEL_MASK].attributes & 2) ? 0 : CLVOICE_DIRTY_REVERB;
         }
     }
 }
@@ -1041,7 +1047,7 @@ unsigned char clSound::calc3DParams(unsigned int id, const Vec *position, unsign
         return 0;
     }
     id &= ~SE_CHANNEL_MASK;
-    if (id >= 490) {
+    if (id >= CLSOUND_DEFS) {
         return 0;
     }
     near_distance = g_soundDefs[id].near_distance;
@@ -1095,7 +1101,7 @@ unsigned char clSound::calc3DParams(unsigned int id, const Vec *position, unsign
  * before it. */
 static void SoundQueue_Stop(unsigned int id) {
     for (int i = 0; i < SOUND_QUEUE_LEN; i++) {
-        if (g_soundQueue[i].id == 0xFFFFFFFF) {
+        if (g_soundQueue[i].id == CLSOUND_NONE) {
             break;
         }
         if (id == g_soundQueue[i].id) {
@@ -1116,7 +1122,7 @@ static void SoundQueue_Stop(unsigned int id) {
 
 /* The slot of a playing sound id, or -1 (stopped or stopping slots skipped). */
 static int FindSlot(unsigned int id) {
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < CLSOUND_VOICES; i++) {
         if (id == g_soundVoices[i].id && !(g_soundVoices[i].flags & CLVOICE_STATE)) {
             return i;
         }
@@ -1128,7 +1134,7 @@ static int FindSlot(unsigned int id) {
  * empty entry). */
 static int SoundQueue_Find(unsigned int id) {
     for (int i = 0; i < SOUND_QUEUE_LEN; i++) {
-        if (g_soundQueue[i].id == 0xFFFFFFFF) {
+        if (g_soundQueue[i].id == CLSOUND_NONE) {
             return -1;
         }
         if (id == g_soundQueue[i].id) {
@@ -1142,7 +1148,7 @@ static void SoundQueue_RemoveAt(int found) {
     for (int i = found; i < SOUND_QUEUE_LEN - 1; i++) {
         g_soundQueue[i] = g_soundQueue[i + 1];
     }
-    g_soundQueue[SOUND_QUEUE_LEN - 1].id = 0xFFFFFFFF;
+    g_soundQueue[SOUND_QUEUE_LEN - 1].id = CLSOUND_NONE;
 }
 
 /* Moves id to the end of the event queue as pending, 10 frames to go. */
@@ -1152,7 +1158,7 @@ static void SoundQueue_Push(unsigned int id) {
         SoundQueue_RemoveAt(i);
     }
     for (i = 0; i < SOUND_QUEUE_LEN; i++) {
-        if (g_soundQueue[i].id == 0xFFFFFFFF) {
+        if (g_soundQueue[i].id == CLSOUND_NONE) {
             g_soundQueue[i].id = id;
             g_soundQueue[i].state = SOUNDEVENT_PENDING;
             g_soundQueue[i].countdown = 10;
@@ -1162,7 +1168,7 @@ static void SoundQueue_Push(unsigned int id) {
 }
 
 /* Starts sound id (bits 27-30 are a category; the rest index g_soundDefs,
- * below 0x1EA). Within its replay delay a playing id is left alone and 1 is
+ * below CLSOUND_DEFS). Within its replay delay a playing id is left alone and 1 is
  * returned; else the playing copy is stopped. A def of mode 2 also stops
  * the other sounds of its group and category. The sound takes a free voice
  * slot (clSound::updateVoices starts it) and its id goes on the sound
@@ -1176,7 +1182,7 @@ unsigned char SoundMgr_Play(unsigned int id) {
     }
     unsigned int index = id & 0x87FFFFFF;
     unsigned int category = id & SE_CHANNEL_MASK;
-    if (index >= 0x1EA) {
+    if (index >= CLSOUND_DEFS) {
         return 0;
     }
     int slot = FindSlot(id);
@@ -1188,21 +1194,21 @@ unsigned char SoundMgr_Play(unsigned int id) {
         g_soundVoices[slot].flags = (g_soundVoices[slot].flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
     }
     if (g_soundDefs[index].mode == 2) {
-        for (i = 0; i < 32; i++) {
+        for (i = 0; i < CLSOUND_VOICES; i++) {
             ClSoundVoice *voice = &g_soundVoices[i];
-            if (voice->id != 0xFFFFFFFF && voice->group == g_soundDefs[index].group &&
+            if (voice->id != CLSOUND_NONE && voice->group == g_soundDefs[index].group &&
                 category == (voice->id & SE_CHANNEL_MASK) && (voice->flags & CLVOICE_STATE) == 0) {
                 SoundQueue_Stop(voice->id);
                 voice->flags = (voice->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
             }
         }
     }
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < CLSOUND_VOICES; i++) {
         if (g_soundVoices[i].flags == 0) {
             break;
         }
     }
-    if (i >= 32) {
+    if (i >= CLSOUND_VOICES) {
         return 0;
     }
     g_soundVoices[i].flags =
@@ -1248,9 +1254,9 @@ unsigned char clSound::fadeOutGroup(unsigned int group, unsigned char speed) {
         return 1;
     }
     unsigned int v = Clamp<unsigned char>(speed, 1, 7) << CLVOICE_FADE_STEP_SHIFT;
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < CLSOUND_VOICES; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
-        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & CLVOICE_STATE)) {
+        if (s->id != CLSOUND_NONE && group == s->group && !(s->flags & CLVOICE_STATE)) {
             SoundQueue_Stop(s->id);
             s->flags = v | ((s->flags & ~CLVOICE_STATE) | CLVOICE_FADING);
         }
@@ -1278,9 +1284,9 @@ unsigned char clSound::stopGroup(unsigned int group) {
     if (!ClSound_Initialized) {
         return 1;
     }
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < CLSOUND_VOICES; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
-        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & CLVOICE_STATE)) {
+        if (s->id != CLSOUND_NONE && group == s->group && !(s->flags & CLVOICE_STATE)) {
             SoundQueue_Stop(s->id);
             s->flags = (s->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
         }
@@ -1292,9 +1298,9 @@ unsigned char clSound::stopAll(void) {
     if (!ClSound_Initialized) {
         return 1;
     }
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < CLSOUND_VOICES; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
-        if (s->id != 0xFFFFFFFF && !(s->flags & CLVOICE_STATE)) {
+        if (s->id != CLSOUND_NONE && !(s->flags & CLVOICE_STATE)) {
             SoundQueue_Stop(s->id);
             s->flags = (s->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
         }
@@ -1551,7 +1557,7 @@ inline void ClSoundVoice::ResetVoice() {
  * settings. */
 void clSound::updateVoices(void) {
     int interrupts = OSDisableInterrupts();
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < CLSOUND_VOICES; i++) {
         ClSoundVoice *voice = &g_soundVoices[i];
         if (voice->id == -1) {
             continue;
