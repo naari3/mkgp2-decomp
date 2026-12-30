@@ -132,7 +132,7 @@ clFlowKart::clFlowKart() {
     SetupDrivers(character);
     MenuInput_Enable();
     FlowTimer_Set(-1.0f);
-    FlowGuide_Open(0x1ae2);
+    FlowGuide_Open(RES_TITLE_KART_SELECT);
     classText = new TextManager;
     classText->SetTexture(GetLangText(sCharacterWeightClass[g_characterId] + LANG_KART_CLASS));
     classText->SetPos(80.0f, 347.0f);

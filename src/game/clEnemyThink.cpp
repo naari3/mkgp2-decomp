@@ -289,10 +289,10 @@ extern "C" {
 void clEnemyThink::Render(int arg) {
     if (path != 0) {
         visual->DispatchEffectRenderByState();
-        driver->RenderTimed(1, arg);
+        driver->RenderTimed(KART_RENDER_KART_AND_DRIVER, arg);
         visual->EndRenderOverride();
         visual->FlushRenderIfReady();
-        driver->RenderTimed(2, arg);
+        driver->RenderTimed(KART_RENDER_TIRES, arg);
         visual->FlushPendingRender();
         visual->SubmitRender();
     }
