@@ -271,7 +271,8 @@ struct KartDriver {
     ItemEffectBus *GetItemBus() const { return itemBus; }
     void GetJointMatrixTransposed(int idx, float out[4][4]);
     float (*GetJointByIdx(int idx))[4]; /* a KARTJOINT_* joint's matrix, 0 when the kart has none */
-    void SetAnimState(int state, struct ItemClassRow *item, unsigned char loop, float speed, float inStep, float outStep, float frameEnd);
+    void SetAnimState(int state, struct ItemClassRow *item, unsigned char loop, float speed,
+                      float inStep, float outStep, float frameEnd);
     void PlayJumpAnim(int anim);
     void PlaySurpriseAnim(int anim, float frameEnd);
     void PlayItemAnim(int anim, struct ItemClassRow *item, float frameEnd);
