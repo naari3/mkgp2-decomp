@@ -14,14 +14,14 @@ include/game/types/KartAudioChannel.h), placed in 3D:
 | `HOP` | the hop button, before the hop (`clCarObject::MainUpdate`) |
 | `DRIFT_SHIELD` | a drift starts holding the shield (`PerFrameStep`) |
 | `ROCKET_START` | a rocket start (`ApplyInput`) |
-| `BOOST` | a boost item or pad (`clCarObject::ApplyBoost`; not during body damage) |
+| `BOOST` | a boost (`clCarObject::ApplyBoost`: the dash mushrooms; not during body damage) |
 | `BUMP` | a wall bump or a kart bump, at most once in 30 / 60 frames, not under the heavy mushroom or invincibility |
 | `WARP` | entering a dash zone, the player only (`ProcessWarp`) |
 | `ITEM` | an item comes from a box or is granted (`GrantItem`, `PlayItemDecidedVoice`; the computer karts too) |
 | `HIT_RIVAL` | its item hit another kart (`clCarObject::PlayHitSE`) |
 | `TROUBLE`, `SLIP`, `SHELL_HIT`, `BLOWN_UP`, `CRUSHED`, `ITEM_HIT` | hit by an item, by kind (`KartAudioChannel::PlayItemHitVoice`): traps and odd items, bananas, green and gold shells, black shell / tornado / bomb blast, the tub and the thwomp, anything else; the high beam has none |
 | `WIN` | first at the goal, or a new best lap (`PlayGoalVoice`, `PlayBestLapVoice`, PathManager.cpp) |
-| `BLOWN_UP` / `GOAL_MAMETCH` | at the goal when not first (Mametchi has her own line) |
+| `BLOWN_UP` / `GOAL_MAMETCH` | at the goal when not first (Mametchi has a line of its own) |
 | `OVERTAKE_1/2` | meant for a gained place, but never plays (docs/notes/original_bugs.md, `PathManager::UpdateAll`) |
 
 The challenge games play a win or lose voice per character at the end
