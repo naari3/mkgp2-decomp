@@ -163,8 +163,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             self->sprite.SetSpeed(1.5f);
             ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
             sub->groundY = self->position.y - sub->groundY;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 300);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             self->StartAnimAfter(TERESAANIM_FLY);

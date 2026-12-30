@@ -121,8 +121,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            sub->timers[0] = 60;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 60);
             self->subStep++;
         case ITEM_STEP_RUN:
             break;

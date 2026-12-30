@@ -162,8 +162,7 @@ void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             item->StartSpriteAnim(ONCHIANIM_THROWN);
             ItemObject_GetGroundTypeAt(item->position, &state->groundY);
             state->groundY = item->position.y - state->groundY;
-            state->timers[0] = 300;
-            state->timers[1] = 0;
+            Timers_Start(state->timers, 300);
             item->subStep++;
             break;
         case ITEM_STEP_RUN:

@@ -144,8 +144,7 @@ void Item_Block_Active(ItemObject *item, ItemWorkCommon *context) {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->HitOnWithShadow();
-            context->timers[0] = 900;
-            context->timers[1] = 0;
+            Timers_Start(context->timers, 900);
             ++item->subStep;
             item->AddHitEntry();
         case ITEM_TOSS_FLY:

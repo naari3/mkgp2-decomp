@@ -210,8 +210,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             self->StartSpriteAnim(KUMOANIM_WIND_UP);
             ItemObject_GetGroundTypeAt(self->position, &sub->grow);
             sub->grow = self->position.y - sub->grow;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 300);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             self->StartAnimAfter(KUMOANIM_FLY);
@@ -341,8 +340,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         self->StartSpriteAnim(KUMOANIM_OVER_KART);
         self->StopNoShadow();
         sub->grow = 0.0f;
-        sub->timers[0] = 1800;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 1800);
         sub->timers[2] = 10;
         sub->seLoop = 0;
         sub->seCh = -1;

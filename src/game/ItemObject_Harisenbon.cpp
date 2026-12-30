@@ -267,8 +267,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->height);
             sub->height = self->position.y - sub->height;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 300);
             sub->phase = HARISENBON_PHASE_THROWN;
             self->subStep++;
             self->mode = ITEM_STEP_SETUP;

@@ -209,8 +209,7 @@ void Item_GreenShell_Held(ItemObject *self, GreenShellWork *w) {
             }
             w->spin = DEG_TO_RAD(5.0f);
             w->phase = 0.0f;
-            w->timers[0] = 300;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 300);
             w->eff = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             if (w->eff != 0) {
                 switch (self->kind) {

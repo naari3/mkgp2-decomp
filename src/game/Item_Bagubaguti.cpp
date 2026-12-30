@@ -111,8 +111,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         self->BeginTracking();
         self->sprite.castShadow = 1;
         self->sprite.SetAnim(10);
-        sub->timers[0] = 900;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 900);
         sub->timers[2] = 10;
         sub->seCh = -1;
         self->subStep++;

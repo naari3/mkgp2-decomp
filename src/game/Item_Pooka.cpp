@@ -211,8 +211,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             ItemObject_GetGroundTypeAt(self->position, &sub->floorY);
             sub->floorY = self->position.y - sub->floorY;
             sub->scaleRatio = self->scale / sub->size;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 300);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             self->StartAnimAfter(POOKAANIM_ROLL);

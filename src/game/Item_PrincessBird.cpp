@@ -146,8 +146,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->StartSpriteAnim(BIRDANIM_TAKE_OFF);
             ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
             sub->groundY = self->position.y - sub->groundY;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
+            Timers_Start(sub->timers, 300);
             SoundMgr_PlaySE_Positional(SE_PRINCESS_BIRD, self->position);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:

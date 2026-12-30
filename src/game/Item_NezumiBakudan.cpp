@@ -146,8 +146,7 @@ void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
         self->HitOnWithShadow();
         self->sprite.SetAnim(3);
         w->fx = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
-        w->timers[0] = 900;
-        w->timers[1] = 0;
+        Timers_Start(w->timers, 900);
         w->timers[2] = 10;
         self->subStep++;
         self->AddHitEntry();

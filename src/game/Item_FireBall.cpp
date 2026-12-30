@@ -250,8 +250,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->HitOnWithShadow();
             ItemObject_GetGroundTypeAt(self->position, &w->groundY);
             w->bounces = 8;
-            w->timers[0] = 300;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 300);
             w->timers[2] = 30;
             w->timers[3] = 0;
             Vec3_Copy(&w->anchor, &self->velocity);

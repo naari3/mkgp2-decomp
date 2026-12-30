@@ -171,8 +171,7 @@ void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
             work->groundY = item->position.y - work->groundY;
             item->sprite.SetAnim(PENANIM_WIND_UP);
             item->sprite.SetSpeed(2.0f);
-            work->timers[0] = 300;
-            work->timers[1] = 0;
+            Timers_Start(work->timers, 300);
             item->subStep++;
         }
         case ITEM_CHASE_WIND_UP:

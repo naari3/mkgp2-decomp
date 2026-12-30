@@ -159,8 +159,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
-        sub->timers[0] = 300;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 300);
         sub->phase = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:

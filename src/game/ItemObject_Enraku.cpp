@@ -154,8 +154,7 @@ void Item_Enraku_Held(ItemObject *self, EnrakuWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
-            w->timers[0] = 10;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 10);
             self->subStep++;
         case ITEM_STEP_RUN:
             break;

@@ -240,8 +240,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             ItemObject_GetGroundTypeAt(self->position, &w->height);
             w->height = self->position.y - w->height;
             self->StartSpriteAnim(SEALANIM_WIND_UP);
-            w->timers[0] = 300;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 300);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
             self->StartAnimAfter(SEALANIM_FLY);
@@ -425,8 +424,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
         case ITEM_STEP_SETUP:
             self->sprite.HideJoint("item_kase_joint");
             self->StartSpriteAnim(SEALANIM_CLAMPED);
-            w->timers[0] = 1200;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 1200);
             w->timers[2] = 10;
             w->pitchVel = 0.0f;
             Vec3_Copy(&w->anchor, &self->position);
@@ -565,8 +563,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             self->Stop();
             w->sparkPoint = 0;
             w->shaken = 0;
-            w->timers[0] = 1200;
-            w->timers[1] = 0;
+            Timers_Start(w->timers, 1200);
             w->timers[2] = 10;
             w->pitchVel = 0.0f;
             w->rollVel = 0.0f;

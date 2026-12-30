@@ -203,8 +203,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->HitOnWithShadow();
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY);
         sub->groundY = self->position.y - sub->groundY;
-        sub->timers[0] = 300;
-        sub->timers[1] = 0;
+        Timers_Start(sub->timers, 300);
         sub->fx = DrawEffect_SpawnDirect(Effect_KillerFire_Init);
         self->subStep++;
     case ITEM_STEP_RUN:
