@@ -52,6 +52,8 @@ struct CommKartSlot *RingBuffer_GetKartSlot(int kartIdx);
 struct CommCpuSlot *RingBuffer_GetRankSlot(int kartIdx);
 
 extern unsigned char g_pcbSyncReady;
+/* the title step of the flow is running (clFlowTitle); PCBCheck.cpp defines it */
+extern unsigned char g_flowTitleActive;
 
 int BootPCBCheck_Exit(void);
 void DebugOverlay_DumpPcbState(void);

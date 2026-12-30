@@ -199,8 +199,8 @@ and nsEffectSteering::clAction as one type defined twice. A prototype run
 after an `extern "C" {` line now finds the comment above the run (acLib.cpp).
 
 Can still go down:
-- data names, 3 a source uses: Sci2CardRW.cpp `Sci2Card_bss_805AC5F0`
-  (card, lane 2), clGame.cpp `SetCourseParams_data_806CF10C` (lane 1),
+- data names, 2 a source uses (lane 2 named Sci2CardRW.cpp's unused 16
+  bytes `g_cardRwUnused` on 12-30): clGame.cpp `SetCourseParams_data_806CF10C` (lane 1),
   triforce/amnet_priv.h `lbl_806DC934` (lane 1, outside src/game). Lane 3
   named its three on 12-30 (`kFaceEffectUnusedPoints`, `g_enemyThinkFarDistance`,
   `g_enemyThinkTurnAngle`).
@@ -210,6 +210,8 @@ Can still go down:
 - prototypes / extern data without a reason comment, none in lane 3's range:
   ClSound.cpp 13 + 2 types (lane 1), clCSResultGP.cpp 2, clFlowTitle.cpp 1
   (lane 2), clNormal3D.cpp 1, sysdolphin cobj.c 3, tobj.c 1, lobj.c 1 (lane 1).
+  ClSound.cpp 13 + 2 types (lane 1), clNormal3D.cpp 1, clCGameDK/KP/MR/WC.cpp one extern each (asm
+  thread), sysdolphin cobj.c 3, tobj.c 1, lobj.c 1 (lane 1).
 
 Stay, with a reason:
 - the one vtable whose class has no original name: clCounterInterface's

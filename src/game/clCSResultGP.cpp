@@ -17,8 +17,6 @@
 #include "game/types/clCSPartsGoal.h"
 #include "game/types/clCSPartsResultRank.h"
 #include "game/clCSResultGP.h"
-void clCSPartsGoal_Load(void);
-void clCSPartsResultRank_Preload(void);
 extern "C" {
 extern const float g_resultGPSlotX[6];
 }

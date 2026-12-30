@@ -17,14 +17,8 @@
 #include "game/clFlow.h"
 #include "game/types/clFlowTitle.h"
 #include "game/SpriteHandle.h"
+#include "game/clAttract.h"
 
-clJobRunner *clAttract_Create(void);
-extern "C" {
-extern unsigned char g_flowTitleActive;
-
-/* Returns the attract-mode clAttract (clAttract.cpp), a clJobRunner. */
-struct clJobRunner;
-}
 
 clFlowTitle::clFlowTitle() {
     g_flowTitleActive = 1;
