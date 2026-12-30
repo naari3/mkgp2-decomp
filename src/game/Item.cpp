@@ -233,6 +233,13 @@ int KartDriver::IsRacer()
     return 0;
 }
 
+/* The sound of a shield that stops an item. */
+static inline void PlayShieldSE(ItemEffectBus *bus, Vec &position) {
+    if (bus->HasFlag(ITEMFX_SHIELD)) {
+        SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position);
+    }
+}
+
 /* Takes the kart the item's race slot caught and classifies
  * the contact from the kart's status flags. Returns an ItemCollisionResult
  * (never ITEMCOLL_HELD). */
@@ -254,9 +261,7 @@ int ItemObject::CheckCollision()
     if (this != 0 && kart != 0) {
         switch (result) {
         case ITEMCOLL_BLOCKED:
-            if (items->HasFlag(ITEMFX_SHIELD)) {
-                SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position);
-            }
+            PlayShieldSE(items, position);
         case ITEMCOLL_DEFLECTED:
             if (items != 0) {
                 items->OrMask(ITEMFX_HIT_BLOCKED);
@@ -292,9 +297,7 @@ void ItemObject::ApplyEffectToTarget(KartDriver *target, int collision)
     ItemEffectBus *bus = target->itemBus;
     switch (collision) {
     case ITEMCOLL_BLOCKED:
-        if (bus->HasFlag(ITEMFX_SHIELD)) {
-            SoundMgr_PlaySE_Positional(SE_SHIELD_BLOCK, position);
-        }
+        PlayShieldSE(bus, position);
     case ITEMCOLL_DEFLECTED:
         if (bus != 0) {
             bus->OrMask(ITEMFX_HIT_BLOCKED);
@@ -1412,6 +1415,13 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     }
 }
 
+/* Turns velocity toward direction and keeps its speed. */
+static inline void TurnAlong(Vec &velocity, Vec &direction) {
+    float speed = Vec3_Magnitude(&velocity);
+    float inverseLength = 1.0f / Vec3_Magnitude(&direction);
+    Vec3_Scale(inverseLength * speed, &velocity, &direction);
+}
+
 /* Bends the item's velocity to follow the ground: aims it, at the same
  * speed, at the point *height above the ground under its next position,
  * with *height easing towards targetHeight by heightStep a frame. 0 (the
@@ -1437,9 +1447,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
         Float_StepTo(height, targetHeight, heightStep);
         nextPosition.y = groundY + *height;
         Vec3_Subtract_DestFirst(&nextPosition, &nextPosition, &self->position);
-        float speed = Vec3_Magnitude(&self->velocity);
-        float inverseLength = 1.0f / Vec3_Magnitude(&nextPosition);
-        Vec3_Scale(inverseLength * speed, &self->velocity, &nextPosition);
+        TurnAlong(self->velocity, nextPosition);
         return 1;
     }
     return 0;
@@ -1511,9 +1519,7 @@ int ItemObject::AdvanceProjectileGravity(float *height, float targetHeight, floa
                     velocity.y *= 0.8f;
                 }
             } else {
-                float speed = Vec3_Magnitude(&velocity);
-                float inverseLength = 1.0f / Vec3_Magnitude(&nextPosition);
-                Vec3_Scale(inverseLength * speed, &velocity, &nextPosition);
+                TurnAlong(velocity, nextPosition);
             }
             return 1;
         }

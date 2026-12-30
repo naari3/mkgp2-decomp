@@ -4161,6 +4161,19 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
     self->TickTimers();
 }
 
+/* Puts a star of the invincible kart somewhere around it, tilted at random. */
+static inline void PlaceStar(DrawEffect *self) {
+    Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
+    Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
+    self->TiltAtRandom(180.0f);
+}
+
+/* One of the three star models. */
+static inline void PickStar(DrawEffect *self) {
+    self->slot.BindResourceEx(FXMODEL_MUTEKI);
+    self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(15) % 3]);
+}
+
 /* Companion sparkle that orbits the kart in a random direction while rising,
  * breathing in and out. */
 void Effect_MutekiStarVfxB_Update(DrawEffect *self)
@@ -4171,12 +4184,9 @@ void Effect_MutekiStarVfxB_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_MUTEKI);
-        self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(15) % 3]);
+        PickStar(self);
         self->work.flash.t = 0.0f;
-        Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
-        Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->TiltAtRandom(180.0f);
+        PlaceStar(self);
         self->work.flash.size = Rand_RangeFloat(0.5f, 1.2f);
         self->work.orbitStar.reverse = Rand_RangeIntMax(15) % 2;
         self->state++;
@@ -4227,12 +4237,9 @@ void Effect_MutekiStarVfxA_Update(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(FXMODEL_MUTEKI);
-        self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(15) % 3]);
+        PickStar(self);
         self->work.starTrail.t = 0.0f;
-        Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
-        Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
-        self->TiltAtRandom(180.0f);
+        PlaceStar(self);
         self->work.starTrail.size = Rand_RangeFloat(0.5f, 1.2f);
         Vec3_Set(&self->work.origin, 0.0f, 0.0f, 0.0f);
         self->work.starTrail.reach = 0.0f;

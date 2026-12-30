@@ -589,18 +589,22 @@ void DrawEffect::MagnetRing_FollowItem(float itemMtx[3][4], float alpha) {
     }
 }
 
+/* Queues the drawing one unit in front of the effect, as the camera sees it. */
+static inline void AddInFront(void (*draw)(void *), DrawEffect *&self) {
+    Vec dir;
+    Vec at;
+
+    Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
+    Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
+    Vec3_Add_DestFirst(&at, &self->pos, &dir);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(draw, self, at.x, at.y, at.z, 0.0f);
+}
+
 /* Queues Effect_MagnetRing_Draw with the draw manager, sorted at the ring's
  * position one unit toward the camera. */
 void Effect_MagnetRing_DrawCb(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
-    Vec pos;
-    Vec toCamera;
-
-    Vec3_Subtract_DestFirst(&toCamera, &g_drawEffectCamera.eye, &self->pos);
-    Vec3_Scale(1.0f / Vec3_Magnitude(&toCamera), &toCamera, &toCamera);
-    Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_MagnetRing_Draw, self,
-        pos.x, pos.y, pos.z, 0.0f);
+    AddInFront(Effect_MagnetRing_Draw, self);
 }
 
 /* Draws the model with the matrix `m`, which goes to `rowMajor` for it. */
@@ -702,14 +706,7 @@ void Effect_OjamaFrameBoard_Update(DrawEffect *self) {
 
 void Effect_OjamaFrameBoard_DrawCb(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
-    Vec at;
-    Vec dir;
-
-    Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
-    Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
-    Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(Effect_OjamaFrameBoard_Draw,
-                                                                    self, at.x, at.y, at.z, 0.0f);
+    AddInFront(Effect_OjamaFrameBoard_Draw, self);
 }
 
 /* Draws the ojama frame's board. It sets up a one-texture, vertex-colour GX

@@ -52,6 +52,16 @@ void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
     }
 }
 
+/* A ring on the water at place. */
+static inline void SpawnWaterRing(const Vec &place, signed char strength) {
+    DrawEffect *ring = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
+    if (ring != 0) {
+        Vec3_Copy(&ring->pos, &place);
+        ring->pos.y += 1.0f;
+        ring->work.impact.strength = strength;
+    }
+}
+
 /* Debris burst when an item hits the ground near the camera. Ground types
  * 1..3 throw explosion pieces tinted per ground type; types 4..5 throw spark
  * tiers, and type 4 also leaves a timed smoke ring. `strength` (HitFxStrength) sets
@@ -189,12 +199,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
         }
         if (ground == TERRAIN_WATER_SPLASH) {
-            self = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
-            if (self != 0) {
-                Vec3_Copy(&self->pos, &place);
-                self->pos.y += 1.0f;
-                self->work.impact.strength = strength;
-            }
+            SpawnWaterRing(place, strength);
         }
         break;
     }
@@ -262,12 +267,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
         }
         break;
     case TERRAIN_WATER_SPLASH:
-        effect = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
-        if (effect != 0) {
-            Vec3_Copy(&effect->pos, &place);
-            effect->pos.y += 1.0f;
-            effect->work.impact.strength = kind;
-        }
+        SpawnWaterRing(place, kind);
         break;
     case TERRAIN_MUD_SPLASH:
         effect = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
