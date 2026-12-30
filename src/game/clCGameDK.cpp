@@ -328,7 +328,7 @@ int clCGameDK::Update() {
     if (g_raceEnded != 1) {
         float accel = Challenge_Accelerator(input);
         float brake = input->GetBrake();
-        if (HandleBrakeInput(NkShouldHoldBrake(accel, brake)) == 1) {
+        if (IsBrakeHeldLong(NkShouldHoldBrake(accel, brake)) == 1) {
             accel = 1.0f;
         }
         car->ApplyInput(input->GetSteering(), accel, brake, IsRaceStarted());

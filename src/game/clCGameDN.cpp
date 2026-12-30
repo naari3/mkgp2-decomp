@@ -821,7 +821,7 @@ void clCGameDN::HandlePhysics() {
         steer = pad->GetSteering();
         brake = pad->GetBrake();
         float accel = Challenge_Accelerator(pad);
-        if (HandleBrakeInput(Challenge_HoldsBrake(accel, brake)) == 1) {
+        if (IsBrakeHeldLong(Challenge_HoldsBrake(accel, brake)) == 1) {
             accel = 1.0f;
         }
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
