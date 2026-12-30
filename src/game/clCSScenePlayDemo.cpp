@@ -317,10 +317,10 @@ inline void DemoRace::CheckLap() {
             scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {
                 flag->SetKartDriver(g_carObjects[0]->GetDriver());
-                g_carObjects[0]->GetDriver()->ResetOnGoal();
+                g_carObjects[0]->GetDriver()->ShowWinPose();
                 RaceSound_OnFinish(1);
             } else {
-                g_carObjects[0]->GetDriver()->ResetOnTimeout();
+                g_carObjects[0]->GetDriver()->ShowLosePose();
                 RaceSound_OnFinish(0);
             }
             g_raceEnded = 1;

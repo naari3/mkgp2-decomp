@@ -333,7 +333,7 @@ int clCGamePC::Update() {
             success = true;
             finished = 1;
             car->CancelEffects();
-            car->GetDriver()->ResetOnGoal();
+            car->GetDriver()->ShowWinPose();
         }
     }
     scene->GetEyePosition(&g_biribiriCamEye);
@@ -346,7 +346,7 @@ int clCGamePC::Update() {
             g_raceTimeRemaining = 0.0f;
             finished = 1;
             car->CancelEffects();
-            car->GetDriver()->ResetOnTimeout();
+            car->GetDriver()->ShowLosePose();
         }
     }
     Challenge_UpdateHud(hud, car);

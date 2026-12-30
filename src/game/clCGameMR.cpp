@@ -400,7 +400,7 @@ inline void clCGameMR::PlayAmbience() {
 /* Cleared or out of time; the camera circles the kart. */
 inline void clCGameMR::ShowResult() {
     if (goalReached) {
-        car->GetDriver()->ResetOnGoal();
+        car->GetDriver()->ShowWinPose();
         hud->ShowChallengeResult(1, RecordResult(1, 0), 0);
         scene->SetMode(CAMERA_ORBIT);
         SoundMgr_Play(SE_MR_CHALLENGE_CLEAR);

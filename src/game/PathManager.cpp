@@ -163,8 +163,8 @@ inline void PathEntry::SetSegmentNode(int segment, int first, int second, int re
  * or time-out ending, and a CPU kart's goal voice. */
 inline void PathManager::FinishKart(PathEntry *e) {
     if (!g_playDemoActive) e->rank = e->kart->RecordFinishRank(1);
-    if (e->kart->rank == 0) e->kart->ResetOnGoal();
-    else e->kart->ResetOnTimeout();
+    if (e->kart->rank == 0) e->kart->ShowWinPose();
+    else e->kart->ShowLosePose();
     if (e->item && !e->kart->localPlayer) {
         e->item->OnGoal();
         e->item->SetIsPlayer(0);

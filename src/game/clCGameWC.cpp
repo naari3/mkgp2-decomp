@@ -233,7 +233,7 @@ int clCGameWC::Update() {
         if (dirLine->IsPassed(&p)) {
             cleared = true;
             finished = 1;
-            car->GetDriver()->ResetOnGoal();
+            car->GetDriver()->ShowWinPose();
         }
     }
     scene->GetEyePosition(&g_reverseChallengeCamEye);

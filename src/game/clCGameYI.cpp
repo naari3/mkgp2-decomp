@@ -472,10 +472,10 @@ inline void clCGameYI::ShowResult() {
     SetChallengeCoins(awards);
     if (won) {
         hud->ShowChallengeResult(1, RecordResult(1, 0), car->GetDriver()->coins);
-        car->GetDriver()->ResetOnGoal();
+        car->GetDriver()->ShowWinPose();
     } else {
         hud->ShowChallengeResult(0, RecordResult(0, 0), car->GetDriver()->coins);
-        car->GetDriver()->ResetOnTimeout();
+        car->GetDriver()->ShowLosePose();
     }
     PlayResultSounds(awards, won);
     icons->exiting = 1;

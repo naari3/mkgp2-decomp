@@ -626,10 +626,10 @@ inline void clCGameDN::ShowResult() {
     ok = distance >= (float)ok;
     if (reached) {
         hud->ShowChallengeResult(1, RecordResult(1, ok), (int)distance);
-        car->GetDriver()->ResetOnGoal();
+        car->GetDriver()->ShowWinPose();
     } else {
         hud->ShowChallengeResult(0, RecordResult(0, ok), (int)distance);
-        car->GetDriver()->ResetOnTimeout();
+        car->GetDriver()->ShowLosePose();
     }
     PlayResultSounds(coinCount, reached);
     timer->Exit();

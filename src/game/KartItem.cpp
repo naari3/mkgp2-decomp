@@ -1772,9 +1772,10 @@ void KartDriver::ClearCurrentItem()
     homingMarker->Stop();
 }
 
-/* Drop the held item and end the race pose: WIN with the happy head at the
- * goal, LOSES with the sad head when time runs out. */
-void KartDriver::ResetOnGoal() {
+/* Drops the held item and shows the WIN pose with the happy head: at the
+ * goal, for the winner, and for the character picked on the select
+ * screen. */
+void KartDriver::ShowWinPose() {
     ClearCurrentItem();
     currentState = KARTANIM_WIN;
     animLoop = 0;
@@ -1787,9 +1788,9 @@ void KartDriver::ResetOnGoal() {
     HideHead(headSadJoint);
 }
 
-/* Time ran out: drops the held item and shows the LOSES pose with the sad
- * head. */
-void KartDriver::ResetOnTimeout() {
+/* Drops the held item and shows the LOSES pose with the sad head: when
+ * time runs out, or for a kart that did not win. */
+void KartDriver::ShowLosePose() {
     ClearCurrentItem();
     currentState = KARTANIM_LOSES;
     animFrame = 0.0f;

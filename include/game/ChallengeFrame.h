@@ -89,7 +89,7 @@ static inline void Challenge_CountDown(unsigned char &finished, clCarObject *&ca
     if (g_raceTimeRemaining < 0.0f) {
         g_raceTimeRemaining = 0.0f;
         finished = 1;
-        car->GetDriver()->ResetOnTimeout();
+        car->GetDriver()->ShowLosePose();
     }
 }
 

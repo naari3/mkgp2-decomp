@@ -275,7 +275,7 @@ struct ResultKartSlot {
         driver = new KartDriver(6, n, out, 0, 0, 0);
         id = n;
         x = -1000.0f;
-        driver->ResetOnGoal();
+        driver->ShowWinPose();
         PSMTXScale(s, 1.0f, 1.0f, 1.0f);
         PSMTXIdentity(m);
         PSMTXConcat(s, m, m);

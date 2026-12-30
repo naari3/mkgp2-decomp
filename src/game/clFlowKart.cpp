@@ -211,7 +211,7 @@ int clFlowKart::Update() {
         if (HandleConfirm() != -1) {
             frame = 0;
             pending = 1;
-            drivers[selection]->ResetOnGoal();
+            drivers[selection]->ShowWinPose();
             FlowGuide_Close();
             g_flowHintFade = -1;
             delete leftArrow;

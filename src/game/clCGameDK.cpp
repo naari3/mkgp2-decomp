@@ -283,12 +283,12 @@ inline void clCGameDK::ShowResult() {
         hud->ShowChallengeResult(1, RecordResult(1, 0),
                                  Clamp<int>(NokoNoko_CountDefeated(), 0, targetCount));
         icons->exiting = 1;
-        car->GetDriver()->ResetOnGoal();
+        car->GetDriver()->ShowWinPose();
     } else {
         hud->ShowChallengeResult(0, RecordResult(0, 0),
                                  Clamp<int>(NokoNoko_CountDefeated(), 0, targetCount));
         icons->exiting = 1;
-        car->GetDriver()->ResetOnTimeout();
+        car->GetDriver()->ShowLosePose();
     }
 }
 
