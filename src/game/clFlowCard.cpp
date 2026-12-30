@@ -1,16 +1,17 @@
-/* clFlowCard (0x801BA9A0..0x801C1F88): the card step of the game flow and the
- * flow pieces it runs in turn: the card read (CardRead), then by the result the
- * rewrite of a GP 1 card (OldCardRewrite), the renewal of a used-up card
- * (CardRenew), the purchase of a new card (NewCardBuy) and the name entry
- * (NameEntry) for a new card, and the pages of what the card holds
- * (clFlowCardCheck) before the flow goes on. */
+/* clFlowCard (0x801BA9A0..0x801C1F88): the card step of the game flow,
+ * after the credits go in, and the flow pieces it runs in turn: the card
+ * read (CardRead, with the "insert card / play without card" choice), then
+ * by the result the rewrite of a GP 1 card (OldCardRewrite), the renewal of
+ * a used-up card (CardRenew), the purchase of a new card (NewCardBuy) and
+ * the name entry (NameEntry) for a new card, and the pages of what the card
+ * holds (clFlowCardCheck) before the flow goes on; card reader errors on
+ * their own screen. Each piece is a small scene object the flow owns; they
+ * share the nsMenuUtil fade nodes for the captions. */
 #include "game/SpriteAnimIds.h"
 #include "game/TitleDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
-/* The yes/no panel as the class it is, with its inline functions
- * (game/ChoicePanelInline.h). */
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/PlayerData.h"
@@ -18,15 +19,6 @@
 #include <new>
 #include <vector>
 #include <memory>
-/*
- * 0x801BA9A0..0x801C1F88: clFlowCard, the card flow that runs after
- * credits go in: it takes in and reads the player's magnetic card, offers
- * the "insert card / play without card" choice, prints a new card and
- * shows card reader errors.  Each step is its own small scene object
- * owned by the flow; they share the nsMenuUtil fade nodes for the
- * captions.
- */
-
 #include "game/types/operator_new.h"
 
 #include "game/types/ResCtrl.h"
