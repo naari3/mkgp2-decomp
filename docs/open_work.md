@@ -349,6 +349,25 @@ The 243 left, none reached by any code (as of main 12-29 20:30):
   FlowEntry::flags).
 
 
+### extern "C" in lane 1's range (functions defined below 0x80140000), 12-30
+
+408 functions of 75 headers and units have C++ linkage
+(`/mnt/project-files/tools-draft/unwrap_c_linkage.py`, soon
+tools/helpers/unwrap_c_linkage.py; the C name -> mangled list is in
+/mnt/project-files/pcsync/lane1-cxx-linkage-2026-12-29.txt). Kept extern "C":
+- the 24 that mkgp2-pc's own port code calls by their C names (OSPanic,
+  OverlayText, IsRaceStarted, GameBoot_Init, RingBuffer_GetKartSlot,
+  DebugTextOutput, CameraAvailable_Set, AutoDrivePath_Load, TEXLoadPalette,
+  SetPlayerCarObject, Rand_RangeInt/RangeFloat, Rand15, ProcessSystemTick,
+  PCBComm_Process, DebugPrintf, DVDLoad_OpenAllocReadRelocSync,
+  BootPCBCheck_Init and the OS heap functions);
+- the SDK's and those C units call (the tool keeps them);
+- RankLog.h and RankLog.cpp: their conversion changes main.dol, not yet
+  looked into;
+- MIXED headers (clCSScenePlayDemoPrivate.h, nsWakeup.h, BootDispatcher.cpp's
+  and clNormal3D.cpp's blocks hold functions of other ranges too): left for
+  a word with lanes 2 and 3.
+
 ### Repeats, member copies, casts and int flags in lane 1's files (12-29)
 
 - `repeated_shapes.py 5` (within a file): 213 runs in 94 files tried as
