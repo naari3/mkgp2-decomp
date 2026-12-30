@@ -29,7 +29,7 @@ struct clStartGo : clCTaskInterface {
     std::auto_ptr<clIntCounter> fade2;
     clStartGo(int layer_, int id_);
     ~clStartGo();
-    void SetVisible(int i, int on) { SpriteHandle_SetActiveFlag(sprites[i], on); }
+    void SetVisible(int i, int on) { SpriteHandle_SetVisible(sprites[i], on); }
     void Finish() { delete this; }
     void run();
     void Draw();
@@ -64,7 +64,7 @@ struct clStartNum : clCTaskInterface {
         sprites[1] = rc.CreateHandle(layer);
         rc.mode = RESCTRL_TEV_TINT;
         sprites[2] = rc.CreateHandle(layer);
-        SpriteHandle_SetActiveFlag(sprites[2], 0);
+        SpriteHandle_SetVisible(sprites[2], 0);
     }
     ~clStartNum();
     void Finish() { delete this; }

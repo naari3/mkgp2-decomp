@@ -58,8 +58,8 @@ enum WaraiAnim {
  * blocking kart, an item, a wall, a fall or the end of its time make it
  * settle on the ground and fade; caught by a tornado, it whirls round it. */
 
-/* Scale keyframes of the two laugh-bag animations (.data, ahead of the
- * jump tables of the functions below). */
+/* Scale keys, for x and for y, of the bag's joint while WARAIANIM_THROWN
+ * plays. */
 struct WaraiBukuroScaleKeys {
     float t[9];
     float v[9];
@@ -108,7 +108,7 @@ static inline void TickReact(ItemObject *self, StickyItemWork *work) {
 
 /* The laughing bag's tick: held and thrown, then its reaction (clings to a
  * kart it hits, whirls round a tornado, else settles on the ground);
- * moves it, scales its chain joint from the key table while animation 1
+ * moves it, scales its chain joint from the key table while WARAIANIM_THROWN
  * plays, and keeps its laughing effect at the effect joint. */
 void Item_Tick_WaraiBukuro(ItemObject *self) {
     StickyItemWork *work = (StickyItemWork *)self->work;
@@ -403,11 +403,11 @@ static inline void SlideHome(ItemObject *self, StickyItemWork *work, Vec &home) 
     }
 }
 
-/* On the kart it hit: slides round to (0, 12, 15) in kart space, then sways
- * there laughing (SE_WARAI_BUKURO_LAUGH or _2, faster swings while the kart
- * loses a place or bonks) for 480 frames (660 for the long one), and fades
- * out. An item that strikes the kart knocks it off; it then falls away and
- * fades after 10 frames. */
+/* On the kart it hit: slides round to (0, 12, 15) in kart space, then hangs
+ * there; when the kart loses a place it laughs and swings
+ * (SE_WARAI_BUKURO_LAUGH), when it bonks louder and faster (_2), for 480 frames
+ * (660 for the long one), and fades out. An item that strikes the kart knocks
+ * it off; it then falls away and fades after 10 frames. */
 void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *work) {
     Vec home = { 0.0f, 12.0f, 15.0f };
     float m[4][4];

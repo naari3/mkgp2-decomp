@@ -104,7 +104,8 @@ static inline void GetWheelScale(float *out, KartPartScaleKeys *key, ThrownItemW
     }
 }
 
-/* The wheel grows and shrinks over 140 frames once it is off the hand. */
+/* The tyre swells and shrinks in a cycle of 70 frames (140 steps, two a frame),
+ * but keeps its size while it winds up to fly. */
 static inline void TickWheelFrame(ItemObject *self, ThrownItemWork *work) {
     if (self->sprite.anim != PARTANIM_WIND_UP) {
         work->frame += 2.0f;
@@ -285,7 +286,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *work) {
             self->SayHit(work->driver);
         case ITEMCOLL_BLOCKED:
             self->SayIfBlocked(work, hit);
-            self->EndHit(&work->target, &work->bounces, hit);
+            self->EndHit(&work->target, &work->directHit, hit);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -394,7 +395,8 @@ static void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *work) {
     Item_KartPart_SpawnPieces(self, work);
 }
 
-/* After a kart hit: bounces off that kart, hits it and fades. */
+/* After a kart hit: bounces off that kart; if it struck it, hits it and fades,
+ * else breaks up. */
 static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work) {
     Vec kartPos;
 
@@ -405,10 +407,10 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *work) {
     case ITEM_REBOUND_SLIDE:
         Vec3_AddNormalizedXZ(self, &work->offset, work->anchor);
         if (work->timers[0] == 0) {
-            if (work->bounces) {
+            if (work->directHit) {
                 self->DispatchHit(0, &self->position, work->target);
             }
-            if (work->bounces) {
+            if (work->directHit) {
                 self->step++;
             } else {
                 Item_KartPart_Burst(self, work);

@@ -216,8 +216,8 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *work) {
         case ITEM_STEP_SETUP:
             self->HitOnWithShadow();
             self->StartSpriteAnim(KUMOANIM_WIND_UP);
-            ItemObject_GetGroundTypeAt(self->position, &work->grow);
-            work->grow = self->position.y - work->grow;
+            ItemObject_GetGroundTypeAt(self->position, &work->groundY);
+            work->groundY = self->position.y - work->groundY;
             Timers_Start(work->timers, 300);
             self->subStep++;
         case ITEM_CHASE_WIND_UP:
@@ -269,7 +269,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *work) {
             self->StopAndReact(ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->grow) && self->subStep == ITEM_CHASE_RUN) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &work->groundY) && self->subStep == ITEM_CHASE_RUN) {
             self->HitOffAndReact(ITEM_REACT_FELL);
             return;
         }
@@ -284,7 +284,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &work->grow);
+        ItemObject_GetGroundTypeAt(self->position, &work->groundY);
         self->BeginFallFade(&work->timers[0]);
         self->step++;
     case ITEM_STEP_RUN:
@@ -296,7 +296,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *work) {
     }
     self->FallUnlessTimeout(-0.1f);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY)) {
-        self->RideGround(groundY, work->grow);
+        self->RideGround(groundY, work->groundY);
     }
     self->EaseScale(3.0f);
 }
@@ -339,7 +339,8 @@ inline void VecCurve5::GetKey(int i, Vec *out) {
     out->z = z[i];
 }
 
-/* The weather's looping sound: its last pass, and a cut at once. */
+/* Two ways to end the weather's looping sound: on its channel, and by its
+ * id. */
 static inline void EndLoop(CloudItemWork *work, int id) {
     SoundMgr_EndSE(id, work->seCh);
     work->seLoop = 0;

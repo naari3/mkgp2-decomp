@@ -133,9 +133,9 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* In the hand (wings folded) until thrown; then it flies out with sound
- * 0xAE, wings open, at speed 17 (50cc) or 22 for up to 300 frames, at
- * twice its size, and reacts like the other thrown items. */
+/* In the hand (wings folded) until thrown; then it flies out with
+ * SE_PRINCESS_BIRD, wings open, at speed 17 (50cc) or 22 for up to 300 frames,
+ * at twice its size, and reacts like the other thrown items. */
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
     Vec normal;
     int hit;

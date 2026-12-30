@@ -234,8 +234,10 @@ static void SortPair(float &a, float &b) {
     }
 }
 
-/* Whether the sprite's rotated box (in resource 0x1B8C's size for a mode-2
- * rectangle) touches the 640x480 screen. */
+/* Roughly whether the sprite's rotated box touches the 640x480 screen. A plain
+ * rectangle is tested in the table's size of RES_PLAIN_QUAD (32 x 32), not its
+ * own, and the turned box's half size subtracts where it should add
+ * (docs/notes/original_bugs.md). */
 unsigned char ResCtrl::IsOnScreen() {
     float halfH;
 
@@ -370,7 +372,7 @@ void SpriteHandlePool_GC(void) {
     SpriteNode *node = g_spriteList->live.head;
     while (node != 0) {
         SpriteNode *next = node->next;
-        g_SpriteHandlePool[node->index].released = 0;
+        g_SpriteHandlePool[node->index].drawn = 0;
         SpriteHandle *sprite = &g_SpriteHandlePool[node->index];
         if (!sprite->keep) {
             sprite->active = 0;
@@ -555,7 +557,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     sprite->resId = resId;
     int slot = ResourceTable_GetSlotIndex(baseId);
     GetTexture(res, TEXGetPaletteEntry(res->palette, slot), slot, sprite->texObj, sprite->tlut);
-    sprite->texFmt = res->tlutNames[slot];
+    sprite->tlutName = res->tlutNames[slot];
     sprite->tevMode = mode;
     sprite->depthTest = depthTest != 0;
     sprite->centered = centered;
@@ -653,9 +655,9 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
             }
         }
     }
-    sprite->hasCallback = 1;
+    sprite->visible = 1;
     if (!keep) {
-        sprite->callbackOn = 1;
+        sprite->onScreen = 1;
     } else {
         sprite->UpdateCull();
     }
@@ -810,7 +812,7 @@ void SpriteLayer_SetResource(int handle, int id) {
             unsigned int slot = ResourceTable_GetSlotIndex(id);
             TEXDescriptor *desc = TEXGetPaletteEntry(res->palette, slot);
             GetTexture(res, desc, slot, sprite->texObj, sprite->tlut);
-            sprite->texFmt = res->tlutNames[slot];
+            sprite->tlutName = res->tlutNames[slot];
             ResourceTable_GetSizeXY(id, &sprite->texW, &sprite->texH);
             unsigned int texSlot = ResourceTable_GetSlotIndex(id);
             desc = TEXGetPaletteEntry(res->palette, texSlot);
@@ -860,9 +862,9 @@ void SpriteLayer_SetResource(int handle, int id) {
     }
 }
 
-void SpriteHandle_SetActiveFlag(int handle, unsigned char on) {
+void SpriteHandle_SetVisible(int handle, unsigned char on) {
     if (handle != 0) {
-        GetHandle(handle)->hasCallback = on;
+        GetHandle(handle)->visible = on;
     }
 }
 
@@ -884,8 +886,8 @@ static inline void Extend(float &min, float &max, float v) {
     KeepAtLeast(max, v);
 }
 
-/* Draws nothing (callbackOn 0) when all four corners lie off one side of the
- * 640 x 480 screen. */
+/* Clears onScreen, so that it is not drawn, when all four corners lie off one
+ * side of the 640 x 480 screen. */
 void SpriteHandle::UpdateCull() {
     float minX = corner[0][0];
     float maxX = corner[0][0];
@@ -897,18 +899,18 @@ void SpriteHandle::UpdateCull() {
         float y = corner[i][1];
         Extend(minY, maxY, y);
     }
-    callbackOn = 1;
+    onScreen = 1;
     if (640.0f < minX) {
-        callbackOn = 0;
+        onScreen = 0;
     }
     if (maxX < 0.0f) {
-        callbackOn = 0;
+        onScreen = 0;
     }
     if (480.0f < minY) {
-        callbackOn = 0;
+        onScreen = 0;
     }
     if (maxY < 0.0f) {
-        callbackOn = 0;
+        onScreen = 0;
     }
 }
 
@@ -916,7 +918,7 @@ void SpriteHandle_Destroy(int handle) {
     if (handle != 0) {
         SpriteHandle *sprite = GetHandle(handle);
         sprite->keep = 0;
-        sprite->hasCallback = 0;
+        sprite->visible = 0;
     }
 }
 
@@ -1065,8 +1067,8 @@ inline void SpriteHandle::SetupTexGens(int tevChanged, int useTex2, int useTex) 
     }
 }
 
-/* Draws the sprite as a textured (or plain colour, RESCTRL_TEV_COLOR) quad with its
- * corner colours, flip and blend mode, setting only the GX state that
+/* Draws the sprite as a textured (or plain colour, RESCTRL_TEV_COLOR) quad with
+ * its corner colours, flip and blend mode, setting only the GX state that
  * changed since the last one. */
 void SpriteHandle::DrawDefault() {
     int is3D = 0;
@@ -1196,15 +1198,15 @@ void SpriteHandle::DrawDefault() {
 /* Draws the handle once per frame (its callback or SpriteHandle::DrawDefault)
  * while it is on screen, then the handles chained after it. */
 void SpriteHandle::Draw() {
-    if (this && active && !released) {
-        if (hasCallback == 1 && callbackOn == 1) {
+    if (this && active && !drawn) {
+        if (visible == 1 && onScreen == 1) {
             if (callback) {
                 callback(callbackArg);
             } else {
                 DrawDefault();
             }
         }
-        released = 1;
+        drawn = 1;
         if (!keep) {
             active = 0;
             g_spriteHandleTypeCounts[type]--;
@@ -1227,9 +1229,9 @@ ResourceSlot::ResourceSlot() {
     tlutNames = 0;
 }
 
-/* Loads resource id's texture palette (ids from RES_NAMCAM_PHOTO_0 up are display
- * buffers) and makes a GXTexObj, and a TLUT for colour-indexed ones, for
- * each texture in it. The two locals (buffer, entry) count in the inliner's
+/* Loads resource id's texture palette (ids from RES_NAMCAM_PHOTO_0 up are
+ * display buffers) and makes a GXTexObj, and a TLUT for colour-indexed ones,
+ * for each texture in it. The two locals (buffer, entry) count in the inliner's
  * estimate: without one of them PreloadResource inlines this function, which
  * the target calls (docs/thread_tips.md, "Sprite handle TU"). */
 unsigned char ResourceSlot::Load(int id) {

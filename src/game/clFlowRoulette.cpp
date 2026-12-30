@@ -363,7 +363,7 @@ int clFlowRoulette::Update() {
     ++ticks;
     if (intro <= 15) {
         if (++intro >= 9) {
-            SpriteHandle_SetActiveFlag(sprite[0], 1);
+            SpriteHandle_SetVisible(sprite[0], 1);
             SpriteHandle_SetCornerAlpha(sprite[0], 255.0f * (((float)intro - 9.0f) / 6.0f));
         } else {
             UI_PlayRouletteSpinSE();

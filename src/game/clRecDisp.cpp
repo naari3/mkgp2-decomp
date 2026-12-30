@@ -124,7 +124,7 @@ DigitPanel::DigitPanel(int layer_)
         sprites[i] = ctrl.CreateHandle(layer);
         SpriteHandle_Hide(sprites[i]);
     }
-    SpriteHandle_SetActiveFlag(sprites[0], 0);
+    SpriteHandle_SetVisible(sprites[0], 0);
 }
 
 /* A time readout (m'ss"mmm): the digits slide in one after another during the
@@ -342,7 +342,7 @@ inline void clRecDisp::ShowHudSprites(int variant) {
         float y = g_raceDigitPositions[variant][renderIndex].y;
         x = g_raceDigitPositions[variant][renderIndex].x - offset;
         SpriteHandle_SetScale(sprites[renderIndex], scale, scale);
-        SpriteHandle_SetActiveFlag(sprites[renderIndex], 1);
+        SpriteHandle_SetVisible(sprites[renderIndex], 1);
         SpriteHandle_SetPos(sprites[renderIndex], x, y);
     }
 }

@@ -1,8 +1,6 @@
-/*
- * clGameOver, the GAME OVER scene. The constructor ends the play session and clears
- * the display contexts; the destructor resets the game for the next player.
- * fade is a full-screen black sprite that fades in over 30 frames.
- */
+/* clGameOver, the GAME OVER scene. The constructor ends the play session and
+ * clears the display contexts; the destructor resets the game for the next
+ * player. fade is a full-screen black sprite that fades in over 30 frames. */
 #include "game/SpriteAnimIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/InputButtons.h"
@@ -91,14 +89,14 @@ void clGameOver::Update() {
         if (pressed) {
             state = STATE_FADE;
             timer = 0;
-            SpriteHandle_SetActiveFlag(fade, 1);
+            SpriteHandle_SetVisible(fade, 1);
         }
         break;
     case STATE_WAIT:
         if (timer >= 40 || pressed) {
             timer = 0;
             state = STATE_FADE;
-            SpriteHandle_SetActiveFlag(fade, 1);
+            SpriteHandle_SetVisible(fade, 1);
             clButtonLamp::GetInstance()->SetLamp0(0);
         }
         break;

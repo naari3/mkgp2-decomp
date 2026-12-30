@@ -1628,12 +1628,12 @@ void Effect_FireMovie_Update(DrawEffect *self)
             movie.blendSrc = GX_BL_SRCALPHA;
             movie.blendDst = GX_BL_ONE;
             self->work.handle[0] = movie.CreateHandle(6);
-            SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
+            SpriteHandle_SetVisible(self->work.handle[0], 0);
         }
         ResCtrl overlay;
         FillScreenBlack(overlay);
         self->work.handle[1] = overlay.CreateHandle(0);
-        SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
+        SpriteHandle_SetVisible(self->work.handle[1], 0);
 
         self->work.fade.level = 0.0f;
         self->work.timers[0] = 0;
@@ -1648,7 +1648,7 @@ void Effect_FireMovie_Update(DrawEffect *self)
             SpriteLayer_SetResource(self->work.handle[0], g_fireMovieFrames[frame]);
             SpriteHandle_Show(self->work.handle[0]);
         } else {
-            SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
+            SpriteHandle_SetVisible(self->work.handle[0], 0);
         }
         if (ahead >= 0 && ahead < FIRE_MOVIE_FRAMES) {
             PreloadResource(g_fireMovieFrames[ahead]);

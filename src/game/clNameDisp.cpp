@@ -98,7 +98,7 @@ void clNoDisp::Update() {
     case STATE_WAIT:
         if (g_countdownPhase <= 3) {
             state = STATE_SLIDE_IN;
-            SpriteHandle_SetActiveFlag(sprite, 1);
+            SpriteHandle_SetVisible(sprite, 1);
         }
         return;
     case STATE_SLIDE_IN:

@@ -406,7 +406,9 @@ static inline void CheckJumpSeal(SealMissileWork *work) {
     }
 }
 
-/* Item_SealMissile_ClampOn for ITEM_JUMP_FUUIN_MISILE (0x59). */
+/* The jump seal missile on the kart it hit (the cans: Item_SealMissile_ClampOn
+ * below): drawn onto the clamp point, then dragged along behind the kart,
+ * scraping the ground, until ITEMFX_JUMP_FUUIN ends or the kart is struck. */
 void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
     float m[4][4];
     Vec rootPos;
@@ -429,15 +431,15 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *work) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->StartSpriteAnim(SEALANIM_FLY);
-            work->pitchVel = 0.0f;
+            work->blend = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
             break;
         }
-        Vec3_Lerp(&self->position, target, self->position, work->pitchVel);
+        Vec3_Lerp(&self->position, target, self->position, work->blend);
         SealMissile_TurnToward(self, target);
-        work->pitchVel += 0.3f;
-        if (1.0f <= work->pitchVel) {
+        work->blend += 0.3f;
+        if (1.0f <= work->blend) {
             self->NextStep();
         }
         break;
@@ -590,15 +592,15 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *work) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->StartSpriteAnim(SEALANIM_FLY);
-            work->pitchVel = 0.0f;
+            work->blend = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
             break;
         }
-        Vec3_Lerp(&self->position, target, self->position, work->pitchVel);
+        Vec3_Lerp(&self->position, target, self->position, work->blend);
         SealMissile_TurnToward(self, target);
-        work->pitchVel += 0.3f;
-        if (1.0f <= work->pitchVel) {
+        work->blend += 0.3f;
+        if (1.0f <= work->blend) {
             self->NextStep();
         }
         break;

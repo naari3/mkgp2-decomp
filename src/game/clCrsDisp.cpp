@@ -211,7 +211,7 @@ static void SetMarkerVisible(int sprite, int showAll, bool sameSegment) {
     if (showAll || sameSegment) {
         visible = 1;
     }
-    SpriteHandle_SetActiveFlag(sprite, visible);
+    SpriteHandle_SetVisible(sprite, visible);
 }
 
 /* Places a marker per kart: this screen's own (with the blinking halo in
@@ -254,7 +254,7 @@ void clCrsDisp::UpdateMarkers() {
                 smallMarker[i] = 1;
             }
         } else if (marker.playerId == 4 && e->kart->goalReached == 1) {
-            SpriteHandle_SetActiveFlag(sprites[slot], 0);
+            SpriteHandle_SetVisible(sprites[slot], 0);
             continue;
         } else {
             SpriteLayer_SetResource(sprites[slot], RES_MARKER_OTHER);
@@ -270,7 +270,7 @@ void clCrsDisp::UpdateMarkers() {
         if (marker.playerId == me) {
             SpriteHandle_SetCornerAlpha(sprites[1], blink->Value());
             SpriteHandle_SetPos(sprites[1], px, pz);
-            SpriteHandle_SetActiveFlag(sprites[1], 1);
+            SpriteHandle_SetVisible(sprites[1], 1);
         }
     }
 }
@@ -371,7 +371,7 @@ void clCrsDisp::Update() {
         SpriteHandle_SetPos(sprites[0], x - slideX, y);
         SpriteHandle_SetRot(sprites[0], rotation);
         SpriteLayer_SetResource(sprites[0], res);
-        SpriteHandle_SetActiveFlag(sprites[0], 1);
+        SpriteHandle_SetVisible(sprites[0], 1);
         UpdateMarkers();
     }
     blink->Step();

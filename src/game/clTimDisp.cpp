@@ -1,13 +1,11 @@
-/*
- * clTimDisp, the race HUD's time-left display (vtable __vt__9clTimDisp;
+/* clTimDisp, the race HUD's time-left display (vtable __vt__9clTimDisp;
  * HudManager feeds it the seconds left through SetValue).
  *
- * clCDispInterface (vtable __vt__16clCDispInterface, dtor __dt__16clCDispInterfaceFv) is the base. The
- * display slides in once the countdown reaches phase 2 and shows the seconds
- * with two or three digits (RES_TIME_DIGIT_0 + digit); in the last six
- * seconds a large LastSecondsDigit (RES_LAST_DIGIT_0 + digit) pops each time
- * the second changes.
- */
+ * clCDispInterface (vtable __vt__16clCDispInterface, dtor
+ * __dt__16clCDispInterfaceFv) is the base. The display slides in once the
+ * countdown reaches phase 2 and shows the seconds with two or three digits
+ * (RES_TIME_DIGIT_0 + digit); in the last six seconds a large LastSecondsDigit
+ * (RES_LAST_DIGIT_0 + digit) pops each time the second changes. */
 
 #include "game/FlowScene.h"
 #include "game/GameIds.h"
@@ -246,8 +244,8 @@ void clTimDisp::Update() {
     SpriteLayer_SetResource(sprites[0], res);
     SpriteHandle_SetPos(sprites[0], x, sTimerOrigin[side].y);
     SpriteHandle_SetScale(sprites[0], is, is);
-    SpriteHandle_SetActiveFlag(sprites[0], 1);
-    SpriteHandle_SetActiveFlag(sprites[3], 1);
+    SpriteHandle_SetVisible(sprites[0], 1);
+    SpriteHandle_SetVisible(sprites[3], 1);
     if (showDigits) {
         for (int i = 0; i < 3; i++) {
             int d = Fraction_GetDigit((int)v, i);
@@ -256,8 +254,8 @@ void clTimDisp::Update() {
             SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i].y);
             SpriteHandle_SetScale(sprites[3 - i], ds, ds);
         }
-        SpriteHandle_SetActiveFlag(sprites[1], 1);
-        SpriteHandle_SetActiveFlag(sprites[2], 1);
+        SpriteHandle_SetVisible(sprites[1], 1);
+        SpriteHandle_SetVisible(sprites[2], 1);
     } else if (lastSeconds) {
         int d = Fraction_GetDigit((int)v, 0);
         if (d != lastDigit) {
@@ -265,9 +263,9 @@ void clTimDisp::Update() {
         }
         lastDigit = d;
         mark->x = -off;
-        SpriteHandle_SetActiveFlag(sprites[3], 0);
-        SpriteHandle_SetActiveFlag(sprites[1], 0);
-        SpriteHandle_SetActiveFlag(sprites[2], 0);
+        SpriteHandle_SetVisible(sprites[3], 0);
+        SpriteHandle_SetVisible(sprites[1], 0);
+        SpriteHandle_SetVisible(sprites[2], 0);
     } else {
         for (i = 0; i < 2; i++) {
             int d = Fraction_GetDigit((int)v, i);
@@ -276,8 +274,8 @@ void clTimDisp::Update() {
             SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i + 3].y);
             SpriteHandle_SetScale(sprites[3 - i], ds, ds);
         }
-        SpriteHandle_SetActiveFlag(sprites[1], 0);
-        SpriteHandle_SetActiveFlag(sprites[2], 1);
+        SpriteHandle_SetVisible(sprites[1], 0);
+        SpriteHandle_SetVisible(sprites[2], 1);
     }
     if (!lastSeconds) {
         mark->Hide();

@@ -209,7 +209,7 @@ void clCSPartsChallenge::Update() {
             NextState();
             SpriteHandle_SetScale(sprite, 1.1f, 1.1f);
             SpriteHandle_SetCornerAlpha(sprite, 0);
-            SpriteHandle_SetActiveFlag(sprite, 1);
+            SpriteHandle_SetVisible(sprite, 1);
         }
         break;
     case CHALLENGE_CARD_IN:

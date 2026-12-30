@@ -98,7 +98,7 @@ void clFaceRank::Draw() {
         SpriteHandle_SetCornerAlpha(sprites[0], 255);
         active = 1;
     }
-    SpriteHandle_SetActiveFlag(sprites[0], active);
+    SpriteHandle_SetVisible(sprites[0], active);
     SpriteHandle_RecomputeCull(sprites[0]);
     float width = 310.0f / (450.0f / 1.4f) * scale;
     float scale = this->scale;
@@ -121,7 +121,7 @@ void clFaceRank::Draw() {
         SpriteHandle_SetScale(sprites[3], this->scale, this->scale);
         active = 1;
     }
-    SpriteHandle_SetActiveFlag(sprites[3], active);
+    SpriteHandle_SetVisible(sprites[3], active);
     SpriteHandle_RecomputeCull(sprites[3]);
 }
 

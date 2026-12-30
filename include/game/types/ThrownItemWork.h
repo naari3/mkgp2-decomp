@@ -4,14 +4,15 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the hand-thrown item kinds 0x5A/0x5B
- * (Item_Tick_KartPart, held/thrown by Item_KartPart_HeldThrown) and 0x5E/0x5F (Item_Tick_FireBall,
- * held/thrown by Item_FireBall_HeldThrown): held in the hand, thrown along the ground
- * with a few bounces, then stuck to, bounced off or lost behind a kart. */
+/* Work area (ItemObject::work) of the thrown kart parts
+ * (Item_Tick_KartPart) and the fire balls (Item_Tick_FireBall). */
 typedef struct ThrownItemWork ThrownItemWork;
 struct ThrownItemWork {
     /* 0x000 */ unsigned char applyTransform;  /* push position/rotation to the sprite */
-    /* 0x001 */ unsigned char bounces;         /* bounces left; nonzero = hits on rebound */
+    /* 0x001 */ union {
+        unsigned char bounces;    /* fire ball in flight: bounces left off walls */
+        unsigned char directHit;  /* after a kart hit: it struck, and was not blocked */
+    };
     /* 0x004 */ unsigned int timers[4];
     /* 0x014 */ float frame;  /* animation / pulse frame */
     /* 0x018 */ union {

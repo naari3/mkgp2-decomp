@@ -219,8 +219,8 @@ inline void ItemSelectState::ApplyFade(float fade) {
     unsigned char alpha = 255.0f * fade;
     SetSpriteAlpha(sprites[SPRITE_HEAD], alpha);
     SetSpriteAlpha(sprites[SPRITE_OWN_ITEMS], alpha);
-    SpriteHandle_SetActiveFlag(sprites[SPRITE_HEAD], 1);
-    SpriteHandle_SetActiveFlag(sprites[SPRITE_OWN_ITEMS], 1);
+    SpriteHandle_SetVisible(sprites[SPRITE_HEAD], 1);
+    SpriteHandle_SetVisible(sprites[SPRITE_OWN_ITEMS], 1);
     prompt->color = 0xffffff00 | alpha;
 }
 
@@ -308,8 +308,8 @@ inline unsigned char RefillChoice::ChoiceOccupied() {
     return occupied;
 }
 
-/* Taken through this inline, not &g_playerData in place: in RefillChoice::Update
- * the plain address changes the code. */
+/* Taken through this inline, not &g_playerData in place: in
+ * RefillChoice::Update the plain address changes the code. */
 static PlayerData *ChoicePlayerData() {
     PlayerData *player = &g_playerData;
     return player;
@@ -392,7 +392,7 @@ void ItemSelectState::Begin() {
 }
 
 inline void ItemSelectState::Ready() {
-    SpriteHandle_SetActiveFlag(sprites[SPRITE_DIM], 1);
+    SpriteHandle_SetVisible(sprites[SPRITE_DIM], 1);
     phaseFrames = 0;
     phase = ItemSelectState::PHASE_DIM_IN;
 }
@@ -410,7 +410,8 @@ static int ChoiceCharacter() {
     return character;
 }
 
-/* Starts with nothing chosen and loads the descriptions of the unlocked items. */
+/* Starts with nothing chosen and loads the descriptions of the unlocked
+ * items. */
 RefillChoice::RefillChoice() {
     phase = 0;
     timer = 0;
@@ -578,7 +579,8 @@ void RefillChoice::MoveCursor(int step) {
     }
 }
 
-/* Makes the plate and the card texts, both hidden, and looks up the last items. */
+/* Makes the plate and the card texts, both hidden, and looks up the last
+ * items. */
 ItemGridState::ItemGridState() {
     selected = 0;
     phase = PHASE_IDLE;
@@ -600,7 +602,7 @@ ItemGridState::ItemGridState() {
     resource.y = 150.0f;
     resource.z = 1.0f;
     handle = resource.CreateHandle(6);
-    SpriteHandle_SetActiveFlag(handle, 0);
+    SpriteHandle_SetVisible(handle, 0);
     SpriteHandle_RecomputeCull(handle);
 
     for (int row = 0; row < 3; ++row) {
@@ -626,7 +628,7 @@ ItemGridState::ItemGridState() {
 inline void ItemGridState::TickOpen() {
     if (timer == 6) {
         groups[GRID_PLATE]->Flush();
-        SpriteHandle_SetActiveFlag(handle, 1);
+        SpriteHandle_SetVisible(handle, 1);
     }
     if (timer < 6) {
         float alpha = (float)((timer - 2) / 3);
@@ -709,11 +711,11 @@ void ItemGridState::Update() {
         if (timer == 15) {
             groups[GRID_PLATE]->Reload(SPR_ANI_GREEN_PLATE02_END);
             PresentationParams();
-            SpriteHandle_SetActiveFlag(handle, 0);
+            SpriteHandle_SetVisible(handle, 0);
         }
         if (timer == 22) {
             for (int k = 0; k < GRID_GROUPS; k++) groups[k]->sprite->alpha = 0.0f;
-            SpriteHandle_SetActiveFlag(handle, 0);
+            SpriteHandle_SetVisible(handle, 0);
             done = 1;
             phase = ItemGridState::PHASE_DONE;
         }
@@ -850,7 +852,7 @@ ItemSelectState::ItemSelectState() {
     ResCtrl plate;
     CreatePanel(plate);
     for (int i = 0; i < SPRITE_COUNT; i++) {
-        SpriteHandle_SetActiveFlag(sprites[i], 0);
+        SpriteHandle_SetVisible(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
     CreatePrompt();
@@ -879,7 +881,7 @@ ItemSelectState::ItemSelectState() {
         last.colors[2] = 0;
         last.colors[3] = 0;
         sprites[SPRITE_DIM] = last.CreateHandle(6);
-        SpriteHandle_SetActiveFlag(sprites[SPRITE_DIM], 0);
+        SpriteHandle_SetVisible(sprites[SPRITE_DIM], 0);
         SpriteHandle_RecomputeCull(sprites[SPRITE_DIM]);
         refill = new RefillChoice;
     }
@@ -969,7 +971,7 @@ void ItemSelectState::Update() {
         }
         if (phaseFrames >= 15) {
             SAFE_DELETE(groups[SELECT_OPENING]);
-            SpriteHandle_SetActiveFlag(sprites[SPRITE_PANEL], 1);
+            SpriteHandle_SetVisible(sprites[SPRITE_PANEL], 1);
         }
         if (phaseFrames >= 25) {
             shownFlag = 1;
@@ -986,7 +988,7 @@ void ItemSelectState::Update() {
         if (phaseFrames >= 5) {
             fadeAlpha = 0;
             phase = ItemSelectState::PHASE_PICK;
-            SpriteHandle_SetActiveFlag(sprites[SPRITE_DIM], 0);
+            SpriteHandle_SetVisible(sprites[SPRITE_DIM], 0);
         }
         SetSpriteAlpha(sprites[SPRITE_DIM], fadeAlpha);
         break;
@@ -1002,7 +1004,7 @@ void ItemSelectState::Update() {
             groups[SELECT_PICK + slotIndex]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
             Sprite *sprite = groups[SELECT_PICK + slotIndex]->sprite;
             sprite->SetPos(choiceX[i], choiceY[row]);
-            SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
+            SpriteHandle_SetVisible(itemSprites[row * 11 + i], 0);
             groups[SELECT_PACK]->SetAnimParamCached(NewTile(slotIndex), item);
             ++slotIndex;
             if (slotIndex > 2) UiSE_Decide();
@@ -1070,7 +1072,7 @@ void ItemSelectState::InitSprites() {
     groups[SELECT_ARROW_L]->sprite->layer = 6;
     groups[SELECT_ARROW_R]->sprite->layer = 6;
     SetSpriteAlpha(sprites[SPRITE_BAR], 255);
-    SpriteHandle_SetActiveFlag(sprites[SPRITE_BAR], 1);
+    SpriteHandle_SetVisible(sprites[SPRITE_BAR], 1);
     refill->Init();
     phaseFrames = 0;
     phase = ItemSelectState::PHASE_DIM_OUT;
@@ -1101,7 +1103,7 @@ void ItemSelectState::FillRemainingSlots() {
         int column = RecordRefill(playerData, refill, row, item);
         groups[SELECT_PICK + slotIndex]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
         groups[SELECT_PICK + slotIndex]->sprite->SetPos(choiceX[column], choiceY[row]);
-        SpriteHandle_SetActiveFlag(itemSprites[row * 11 + column], 0);
+        SpriteHandle_SetVisible(itemSprites[row * 11 + column], 0);
         groups[SELECT_PACK]->SetAnimParamCached(NewTile(slotIndex), item);
         ++slotIndex;
     }
@@ -1145,12 +1147,12 @@ clFlowItem::clFlowItem() {
     desc.Clear();
     FillScreenBlack(desc);
     hudSpr[2] = desc.CreateHandle(5);
-    SpriteHandle_SetActiveFlag(hudSpr[2], 0);
+    SpriteHandle_SetVisible(hudSpr[2], 0);
     SpriteHandle_RecomputeCull(hudSpr[2]);
     desc.Clear();
     FillScreenBlack(desc);
     hudSpr[3] = desc.CreateHandle(7);
-    SpriteHandle_SetActiveFlag(hudSpr[3], 0);
+    SpriteHandle_SetVisible(hudSpr[3], 0);
     SpriteHandle_RecomputeCull(hudSpr[3]);
     TimerDisp_GetOrCreate();
     TimerDisp_GetOrCreate()->prio = 6;
@@ -1209,8 +1211,8 @@ inline void clFlowItem::TickDone() {
         } else {
             nextSceneId = FLOW_GP_PLEASE;
         }
-        SpriteHandle_SetActiveFlag(hudSpr[1], 0);
-        SpriteHandle_SetActiveFlag(hudSpr[0], 0);
+        SpriteHandle_SetVisible(hudSpr[1], 0);
+        SpriteHandle_SetVisible(hudSpr[0], 0);
     }
 }
 
@@ -1239,8 +1241,8 @@ int clFlowItem::Update() {
         break;
     case ITEMFLOW_INTRO:
         if (frameCounter <= 10) {
-            SpriteHandle_SetActiveFlag(hudSpr[1], 1);
-            SpriteHandle_SetActiveFlag(hudSpr[0], 1);
+            SpriteHandle_SetVisible(hudSpr[1], 1);
+            SpriteHandle_SetVisible(hudSpr[0], 1);
             unsigned char alpha = 255.0f * ((float)frameCounter / 10.0f);
             SetSpriteAlpha(hudSpr[1], alpha);
             SetSpriteAlpha(hudSpr[0], alpha);
@@ -1278,7 +1280,7 @@ int clFlowItem::Update() {
             } else {
                 subState = ITEMFLOW_DONE;
                 frameCounter = 0;
-                SpriteHandle_SetActiveFlag(hudSpr[3], 1);
+                SpriteHandle_SetVisible(hudSpr[3], 1);
                 for (int j = 0; j < 3; j++) {
                     itemSelection->slots[j].item = itemGrid->itemIndices[j];
                 }
@@ -1293,7 +1295,7 @@ int clFlowItem::Update() {
         if (itemSelection->doneFlag == 1) {
             subState = ITEMFLOW_DONE;
             frameCounter = 0;
-            SpriteHandle_SetActiveFlag(hudSpr[3], 1);
+            SpriteHandle_SetVisible(hudSpr[3], 1);
         }
         break;
     case ITEMFLOW_DONE:

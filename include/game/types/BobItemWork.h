@@ -4,10 +4,9 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the bobbing items: model 0x82
- * (Item_Tick_NiseMarioCoin; held by Item_NiseMarioCoin_Held, floating on a sine wave in
- * Item_NiseMarioCoin_FloatSine) and model 0x90 (Item_Tick_BikuriHako, flying by Item_BikuriHako_Fly).
- * On a hit they orbit the kart they hit. */
+/* Work area (ItemObject::work) of the dropped items that bob in place: the
+ * fake coin (Item_Tick_NiseMarioCoin) and the surprise box
+ * (Item_Tick_BikuriHako). */
 typedef struct BobItemWork BobItemWork;
 struct BobItemWork {
     /* 0x000 */ unsigned char pad_000[0x4];

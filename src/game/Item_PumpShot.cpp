@@ -45,15 +45,15 @@
 /* The animations of the pump's model. */
 enum PumpAnim {
     PUMPANIM_READY = 0,
-    PUMPANIM_SWING = 1,
+    PUMPANIM_STROKE = 1,
     PUMPANIM_HELD = 2
 };
 
 /* The pump (ITEM_PUMP, it_w_09_pump.dat on its stand it_w_09_pump_dodai.dat).
  * Held in the hand (Item_Pump_Held), then mounted on the kart for 600
  * frames while the kart carries ITEMFX_PUMP (Item_Pump_MountedAimFire): it
- * swings from side to side and fires a ball 10 frames after each pump
- * stroke, aimed at the nearest kart within 100 units and 15 degrees of its
+ * swings from side to side for 10 frames, then fires a ball with a stroke of
+ * the pump, aimed at the nearest kart within 100 units and 15 degrees of its
  * aim if there is one (ITEM_PUMP_HIT, Item_Tick_PumpShot;
  * it_w_09_pump_ball.dat), then fades. A ball flies
  * homing for 300 frames; it splats ink on a kart or an item it hits
@@ -171,9 +171,8 @@ void Item_Tick_Pump(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* The pump in the driver's hand: shows it when the driver uses it
- * (ITEM_LAUNCH_RELEASE) and goes on to mounting, or drops it when it is taken
- * away (ITEM_LAUNCH_DISCARD). */
+/* The pump in the driver's hand: used (ITEM_LAUNCH_RELEASE) it goes on to
+ * the kart, taken away (ITEM_LAUNCH_DISCARD) it is gone. */
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *work) {
     float rotMtx[4][4];
     float spriteMtx[4][4];
@@ -270,9 +269,9 @@ static inline void SplashAtNozzle(ItemObject *self, LauncherItemWork *work) {
 /* The sub steps of the mounted pump (0 is ITEM_STEP_SETUP). */
 enum PumpMountSubStep {
     PUMP_MOUNT = 1,     /* moves from where it was onto the kart */
-    PUMP_RELOAD = 2,    /* restarts the swing animation */
+    PUMP_RELOAD = 2,    /* ready for the next shot */
     PUMP_SWING = 3,     /* swings and aims; fires after 10 frames */
-    PUMP_FIRE_ANIM = 4, /* until the firing animation ends */
+    PUMP_FIRE_ANIM = 4, /* until the stroke's animation ends */
     PUMP_FADE_OUT = 5
 };
 
@@ -337,7 +336,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work) {
                 work->target = 0;
             }
             work->fire = 1;
-            self->sprite.SetAnim(PUMPANIM_SWING);
+            self->sprite.SetAnim(PUMPANIM_STROKE);
             self->subStep++;
         } else if (work->timers[0] == 0) {
             self->subStep = PUMP_FADE_OUT;
@@ -396,7 +395,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *work) {
     Mtx44_Translate(r, r, self->position);
     self->sprite.SetMatrix(r);
 
-    if (self->sprite.anim == PUMPANIM_SWING && work->animA && work->animB) {
+    if (self->sprite.anim == PUMPANIM_STROKE && work->animA && work->animB) {
         AnimState *const a = work->animA;
         AnimState *const b = work->animB;
         ScaleJointsByAnim(self, a, b);

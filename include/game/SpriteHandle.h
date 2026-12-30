@@ -25,7 +25,7 @@ void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_DrawSingleLayer(int);
 void SpriteHandle_RecomputeCull(int handle);
 void SpriteHandle_ResetAll(void);
-void SpriteHandle_SetActiveFlag(int handle, unsigned char on);
+void SpriteHandle_SetVisible(int handle, unsigned char on);
 void SpriteHandle_SetCornerAlpha(int handle, unsigned char a);
 void SpriteHandle_SetPos(int handle, float x, float y);
 
@@ -47,11 +47,11 @@ struct SpriteHandle {
     /* 0x004 */ int type;  /* its layer, 0..SPRITE_LAYERS - 1 */
     /* 0x008 */ int next;
     /* 0x00C */ unsigned char keep;
-    /* 0x00D */ unsigned char released;
+    /* 0x00D */ unsigned char drawn;  /* already drawn this frame */
     /* 0x010 */ int resId;
     /* 0x014 */ struct _GXTexObj *texObj;
     /* 0x018 */ struct _GXTlutObj *tlut;  /* 0: not a CI texture */
-    /* 0x01C */ unsigned char texFmt;
+    /* 0x01C */ unsigned char tlutName;  /* set from the slot, never read */
     /* 0x020 */ int baseResId;
     /* 0x024 */ signed char tevMode;
     /* 0x025 */ unsigned char depthTest; /* ResCtrl::depthTest */
@@ -80,8 +80,8 @@ struct SpriteHandle {
     /* 0x0C0 */ struct _GXTexObj *texObj2;
     /* 0x0C4 */ struct _GXTlutObj *tlut2;
     /* 0x0C8 */ float uv2[2][2];
-    /* 0x0D8 */ unsigned char hasCallback;
-    /* 0x0D9 */ unsigned char callbackOn;
+    /* 0x0D8 */ unsigned char visible;  /* SpriteHandle_SetVisible */
+    /* 0x0D9 */ unsigned char onScreen;  /* UpdateCull: some of it is on the screen */
     /* 0x0DA */ signed char dirty;
     /* 0x0DB */ unsigned char pad_0DB[0x1];
     /* 0x0DC */ void (*callback)(void *arg);

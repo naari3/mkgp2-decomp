@@ -26,7 +26,7 @@ float g_superStarHandScale = 1.5f;
 float g_superStarSparkScale = 1.5f;
 float g_superStarRiseAccel = 0.02f;
 float g_superStarFadeHeight = 10.0f;
-float g_superStarOrbitScale = 1.8000001f;
+float g_superStarUsedScale = 1.8000001f;
 
 struct SparkOffsets {
     Vec hand;
@@ -39,9 +39,9 @@ SparkOffsets g_superStarHandOffsets = {
 };
 
 /* Defined below. */
-void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *work);
+void Item_SuperStar_SpinAndRise(ItemObject *self, ItemWorkCommon *work);
 
-/* In the hand until used (then it circles the kart, kept at its offset) or
+/* In the hand until used (then it keeps its place beside the kart) or
  * discarded. */
 static void HeldTick(ItemObject *self, ItemWorkCommon *work, SparkOffsets *offsets) {
     self->HoldInHand(offsets->hand, offsets->handRot, ITEMHOLD_FADE_IN, g_superStarHandScale);
@@ -64,8 +64,8 @@ static void HeldTick(ItemObject *self, ItemWorkCommon *work, SparkOffsets *offse
     }
 }
 
-/* The star's tick: in the hand, then circling the kart; keeps its spark
- * spray on it. */
+/* The star's tick: in the hand, then spinning beside the kart; keeps
+ * its spark spray on it. */
 void Item_Tick_SuperStar(ItemObject *self) {
     SparkOffsets *offsets = &g_superStarHandOffsets;
     ItemWorkCommon *work = &self->common;
@@ -81,7 +81,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
         HeldTick(self, work, offsets);
         break;
     case ITEM_STATE_REACT:
-        Item_SuperStar_OrbitKart(self, work);
+        Item_SuperStar_SpinAndRise(self, work);
         break;
     case ITEM_STATE_DONE:
         DrawEffect_FinishAndClear(&work->fx);
@@ -109,14 +109,14 @@ enum SuperStarStep {
     SUPERSTAR_RISE = 2
 };
 
-/* The super star (ITEM_SUPER_STAR): a microphone held in the hand with a
- * spark spray around it (Item_Tick_SuperStar). Used (ITEM_LAUNCH_RELEASE), it
- * stays at the spot by the kart where it was let go, spins two turns, then
- * rises, dropping a spark (Effect_KartSparkle_Update) every 5 frames and
- * easing to g_superStarOrbitScale. The fade test of the rise compares
+/* The super star (ITEM_SUPER_STAR): a microphone held in the hand with a spark
+ * spray around it (Item_Tick_SuperStar). Used (ITEM_LAUNCH_RELEASE), it keeps
+ * the place beside the kart where it was let go, spins two turns, then rises,
+ * dropping a spark (Effect_KartSparkle_Update) every 5 frames and easing to
+ * g_superStarUsedScale. The fade test of the rise compares
  * g_superStarFadeHeight with phase, which the spin left at 0.
  * ITEM_LAUNCH_DISCARD removes it at once. */
-void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
+void Item_SuperStar_SpinAndRise(ItemObject *self, ItemWorkCommon *work) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -149,7 +149,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
         }
         work->timers[0] = 5;
     }
-    self->EaseScale(g_superStarOrbitScale);
+    self->EaseScale(g_superStarUsedScale);
     if (work->driver) {
         float m[4][4];
         Vec place;

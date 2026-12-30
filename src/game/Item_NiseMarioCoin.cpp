@@ -88,7 +88,8 @@ inline void BobItemWork::StepPhase() {
     }
 }
 
-/* Sways the coin side to side at `phase` of the cycle. */
+/* Turns the coin at `phase` of the cycle: about two and a half turns one way in
+ * its first half, and back in the second. */
 static inline void Sway(ItemObject *self, float phase) {
     self->rotation.y += 0.2f * sinf(DEG_TO_RAD(360.0f * phase));
     if (self->rotation.y < DEG_TO_RAD(360.0f)) {
@@ -99,7 +100,7 @@ static inline void Sway(ItemObject *self, float phase) {
     }
 }
 
-/* In the hand, swaying, until dropped behind the kart or discarded. */
+/* In the hand, turning to and fro, until thrown or discarded. */
 void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *work) {
     float spriteMtx[4][4];
     float rotMtx[4][4];
@@ -149,11 +150,11 @@ inline float BobItemWork::Bob() {
     return 5.0f + 5.0f * sinf(DEG_TO_RAD(720.0f * phase));
 }
 
-/* The fake coin let go: slides on for 10 frames and stops, then hovers 8
- * over the ground, bobbing up to 10 higher every 120 frames and swaying
- * side to side every 240, until the item-hit registry drops it. A kart that
- * touches it is hit (or blocked). The hit call's last parameter is a bool,
- * so the int ternary argument is normalised (neg/or/srwi) at the call. */
+/* The fake coin let go: slides on for 10 frames and stops, then hovers 8 over
+ * the ground, bobbing up to 10 higher every 120 frames and turning to and fro
+ * every 240, until the item-hit registry drops it. A kart that touches it is
+ * hit (or blocked). The hit call's last parameter is a bool, so the int ternary
+ * argument is normalised (neg/or/srwi) at the call. */
 void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *work)
 {
     float groundY;
@@ -222,7 +223,7 @@ static void Item_NiseMarioCoin_Whirl(ItemObject *self, BobItemWork *work) {
     self->WhirlReaction(&work->anchor, &work->timers[0], 0.8f, DEG_TO_RAD(15.0f), DEG_TO_RAD(15.0f));
 }
 
-/* Keeps bobbing and swaying at 0.8 of its size while it fades out. */
+/* Keeps bobbing and turning at 0.8 of its size while it fades out. */
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *work) {
     self->EaseScale(0.8f);
     self->position.y -= work->Bob();

@@ -129,8 +129,8 @@ void clStartNum::run() {
         SpriteHandle_SetCornerAlpha(sprites[1], 127);
         SpriteHandle_SetPos(sprites[0], cx - d, cy);
         SpriteHandle_SetPos(sprites[1], cx + d, cy);
-        SpriteHandle_SetActiveFlag(sprites[0], 1);
-        SpriteHandle_SetActiveFlag(sprites[1], 1);
+        SpriteHandle_SetVisible(sprites[0], 1);
+        SpriteHandle_SetVisible(sprites[1], 1);
         fade->Step();
         if (fade->Done()) {
             fade->Set(127, 0, 5);
@@ -142,9 +142,9 @@ void clStartNum::run() {
         SpriteHandle_SetPos(sprites[0], cx, cy);
         SpriteHandle_SetPos(sprites[2], cx, cy);
         SpriteHandle_SetCornerAlpha(sprites[0], 255);
-        SpriteHandle_SetActiveFlag(sprites[0], 1);
-        SpriteHandle_SetActiveFlag(sprites[1], 0);
-        SpriteHandle_SetActiveFlag(sprites[2], 1);
+        SpriteHandle_SetVisible(sprites[0], 1);
+        SpriteHandle_SetVisible(sprites[1], 0);
+        SpriteHandle_SetVisible(sprites[2], 1);
         state = STATE_FLASH;
     case STATE_FLASH:
         SpriteHandle_SetCornerAlpha(sprites[2], fade->Value());
@@ -160,13 +160,13 @@ void clStartNum::run() {
         s *= 1.0f / NUM_SCALE_ONE;
         SpriteHandle_SetCornerAlpha(sprites[0], fade->Value());
         SpriteHandle_SetScale(sprites[0], s, s);
-        SpriteHandle_SetActiveFlag(sprites[2], 0);
+        SpriteHandle_SetVisible(sprites[2], 0);
         fade->Step();
         scale->Step();
         if (fade->Done()) {
             state = STATE_DONE;
             for (int i = 0; i < 3; i++) {
-                SpriteHandle_SetActiveFlag(sprites[i], 0);
+                SpriteHandle_SetVisible(sprites[i], 0);
             }
         }
         break;

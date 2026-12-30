@@ -31,13 +31,13 @@ inline void clTitleDisp2::UpdateSprites() {
         float s = scale->Value();
         SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetPos(sprites[0], x, y);
-        SpriteHandle_SetActiveFlag(sprites[0], 1);
+        SpriteHandle_SetVisible(sprites[0], 1);
         s *= sCharScale[isEnglishVersion()];
         for (int i = 1; i < count; i++) {
             x = xs[i - 1] - off;
             SpriteHandle_SetScale(sprites[i], s, s);
             SpriteHandle_SetPos(sprites[i], x, sTitlePos.y);
-            SpriteHandle_SetActiveFlag(sprites[i], 1);
+            SpriteHandle_SetVisible(sprites[i], 1);
         }
     }
 }

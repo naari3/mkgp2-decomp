@@ -127,8 +127,9 @@ void Item_Tick_UsaMimi(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* Hops at its target, bouncing off walls (SE_ITEM_HIT), and turns into the
- * reaction its collision gives. */
+/* Hops at its target until a kart, an item, a wall (it bounces off once,
+ * SE_ITEM_HIT) or its time ends the flight; with no ground below it, it is just
+ * gone. */
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *work) {
     Vec wallResult;
 

@@ -1,12 +1,11 @@
-/*
- * In-race item banner, for the local player's kart only: KartVisual::Tick
+/* In-race item banner, for the local player's kart only: KartVisual::Tick
  * passes itemBus->stuckItemKind through KartDriver::BroadcastParamToCarAndISE
  * to Show, and the banner appears for a time bomb (ITEM_JIGEN_BAKUDAN_SMALL /
  * _BIG), ITEM_HANDLE_KIN or ITEM_MEMAI_KIN. Not a result screen banner.
  *
- * clRubDisp (vtable __vt__9clRubDisp) owns a clRubMark (vtable __vt__9clRubMark,
- * four sprites) and a clRubBack (vtable __vt__9clRubBack, one sprite).
- */
+ * clRubDisp (vtable __vt__9clRubDisp) owns a clRubMark (vtable
+ * __vt__9clRubMark, four sprites) and a clRubBack (vtable __vt__9clRubBack, one
+ * sprite). */
 
 #include "game/types/Vec2.h"
 #include "game/FlowCountdown.h"
@@ -161,8 +160,8 @@ void clRubMark::Show(int id) {
             SpriteLayer_SetResource(sprites[2], kItemBannerResIds[kind][english]);
             SpriteLayer_SetResource(sprites[3], kItemBannerResIds[kind][english]);
         }
-        SpriteHandle_SetActiveFlag(sprites[2], vis);
-        SpriteHandle_SetActiveFlag(sprites[3], vis);
+        SpriteHandle_SetVisible(sprites[2], vis);
+        SpriteHandle_SetVisible(sprites[3], vis);
     }
 }
 
@@ -195,7 +194,7 @@ void clRubMark::Update() {
         SpriteHandle_SetPos(sprites[i], px, py);
         SpriteHandle_SetScale(sprites[i], t, t);
         SpriteHandle_SetCornerAlpha(sprites[i], alpha[i]);
-        SpriteHandle_SetActiveFlag(sprites[i], 1);
+        SpriteHandle_SetVisible(sprites[i], 1);
     }
     if (kind >= 0) {
         float qy;
@@ -315,7 +314,7 @@ void clRubDisp::Show(int id) {
             f->scale->Set(0.0f, 1.4f, 13);
             f->fade->Set(0, 255, 13);
         }
-        SpriteHandle_SetActiveFlag(f->sprite, f->active);
+        SpriteHandle_SetVisible(f->sprite, f->active);
     }
     icon->Show(id);
 }

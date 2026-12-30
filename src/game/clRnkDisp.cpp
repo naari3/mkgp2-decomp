@@ -147,7 +147,7 @@ void clRnkDisp::Update() {
         }
     }
     for (int i = 0; i < 2; i++) {
-        SpriteHandle_SetActiveFlag(sprites[i], active);
+        SpriteHandle_SetVisible(sprites[i], active);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
     scale->Step();

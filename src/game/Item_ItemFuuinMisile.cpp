@@ -137,8 +137,9 @@ static inline void TickHeld(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-/* In the hand until thrown or dropped, then flies at its target, bouncing
- * off walls (SE_ITEM_HIT), and turns into the reaction its collision gives. */
+/* In the hand until thrown or dropped, then flies at its target until a kart,
+ * an item, a wall (it bounces off once, SE_ITEM_HIT), a fall or its time ends
+ * the flight. */
 void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *work) {
     Vec normal;
     int hit;

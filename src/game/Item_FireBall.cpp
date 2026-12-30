@@ -43,7 +43,7 @@
  * thrown with a glow trail; for 300 frames the ball hops along the ground and
  * bounces off walls, eight times at most, with a splash at each bounce
  * (Item_FireBall_HeldThrown). On a kart it rides along it and delivers the hit
- * at the end of the rebound (`bounces` is 1 there when it struck); a blocking
+ * at the end of the rebound; a blocking
  * kart, an item or the last wall put it out with a splash; caught by a tornado,
  * it whirls round it; a fall or its time running out make it fade on the
  * ground. */
@@ -83,8 +83,7 @@ static void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *work) {
     self->Finish();
 }
 
-/* After a kart hit: bounces off that kart, then hits it (`bounces` is 1 now
- * when it struck directly) and bursts. */
+/* After a kart hit: bounces off that kart, then hits it and bursts. */
 static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *work) {
     Vec tip;
 
@@ -96,7 +95,7 @@ static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *work) {
         break;
     }
     if (work->timers[0] == 0) {
-        if (work->bounces) {
+        if (work->directHit) {
             self->DispatchHit(0, 0, work->target);
         }
         Item_FireBall_SpawnHitSplash(self, work, SPLASH_BLOCKED, 0.0f);
@@ -297,7 +296,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *work) {
         switch (hit) {
         case ITEMCOLL_HIT:
             self->SayHit(work->driver);
-            self->EndHit(&work->target, &work->bounces, hit);
+            self->EndHit(&work->target, &work->directHit, hit);
             self->React(ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_BLOCKED:

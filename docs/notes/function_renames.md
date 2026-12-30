@@ -5644,3 +5644,11 @@ is `kart->GetJointTranslation(joint, out)` (KartJointPosition.h is gone); `kart-
   `ItemWorkCommon::gain` (and `ItemObject::kartCollision.radiusScale`, gone) -> `tornadoWidth`,
   `DrawEffectParams::hitBurst.homing` -> `whirlRate`. `ItemSelect::active` -> `stopSoundDue`, `cooldown` ->
   `blinkFrames`. `ItemHitEntry::flag` -> `marked`.
+
+2026-12-30 (fakematch thread): `SpriteHandle_SetActiveFlag` -> `SpriteHandle_SetVisible`; `SpriteHandle` members
+  `hasCallback` -> `visible`, `callbackOn` -> `onScreen`, `released` -> `drawn`, `texFmt` -> `tlutName`.
+  `Item_SuperStar_OrbitKart` -> `Item_SuperStar_SpinAndRise`, `g_superStarOrbitScale` -> `g_superStarUsedScale`,
+  `SpinDrop_Tick` -> `SpinUp_Tick`. `DemoRace::seed` -> `savedSeedPtr`, `random` -> `savedRandDebug`;
+  `ShellHoldWork::grow` -> `swing`.
+  `CloudItemWork::grow` in flight -> union member `groundY`; `ThrownItemWork::bounces` after a kart hit -> union
+  member `directHit`; Item_PumpShot.cpp's `PUMPANIM_SWING` -> `PUMPANIM_STROKE`.

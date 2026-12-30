@@ -1,7 +1,8 @@
 /* The nuisance frame (ITEM_OJAMA_FRAME, it_w_01_ojama.dat): held in the hand,
- * thrown, then homes on a kart and circles it. It carries a board
- * (Effect_OjamaFrameBoard_Update) that shows the thrower's pictures; the
- * item always faces the camera and copies its matrix and alpha to the board. */
+ * thrown, then homes on a kart; it covers the driver's screen with its pictures
+ * or circles the kart. It carries a board (Effect_OjamaFrameBoard_Update) that
+ * shows the thrower's pictures; the item always faces the camera and copies its
+ * matrix and alpha to the board. */
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemPlaceInline.h"
@@ -89,7 +90,7 @@ static inline void PlaceBoard(ItemObject *self, ItemWorkCommon *work) {
 }
 
 /* The frame's states: in the hand until thrown (speed 5) or dropped, then
- * homing; on a kart it circles it, else it spins down or sinks and fades. */
+ * homing; on a kart it circles it, else it falls tilted or sinks and fades. */
 void Item_Tick_OjamaFrame(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
     Mtx44 m;
@@ -152,8 +153,10 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     Timers_Tick(work->timers);
 }
 
-/* Flies at its target, bouncing off walls, and turns into the reaction its
- * collision gives (SE_ITEM_HIT on a hit). */
+/* Flies at its target. A hit kart that draws effects gets the thrower's
+ * pictures over its screen (Item_OjamaScreen_Update) and the frame is gone; any
+ * other is circled by the frame (Item_OjamaFrame_OrbitKart). A block, an item,
+ * a wall (it bounces off once, SE_ITEM_HIT) or its time end the flight too. */
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *work) {
     Vec wallResult;
 
@@ -279,8 +282,8 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *work) {
     self->EaseScale(2.0f);
 }
 
-/* Blocked, hit by an item or caught by a tornado: spins and fades after 10
- * frames. */
+/* Blocked, hit by an item or against a wall: falls, tilted 45 degrees, and
+ * fades after 10 frames. */
 static void Item_OjamaFrame_SpinDown(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

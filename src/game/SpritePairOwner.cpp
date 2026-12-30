@@ -122,12 +122,12 @@ void SpritePairOwner::SetBackHandlePos(float x, float y) {
 
 void SpritePairOwner::SetFrontHandleActive(unsigned char on) {
     if (handles[1] >= 0) {
-        SpriteHandle_SetActiveFlag(handles[1], on);
+        SpriteHandle_SetVisible(handles[1], on);
     }
 }
 
 void SpritePairOwner::SetBackHandleActive(unsigned char on) {
     if (handles[0] >= 0) {
-        SpriteHandle_SetActiveFlag(handles[0], on);
+        SpriteHandle_SetVisible(handles[0], on);
     }
 }

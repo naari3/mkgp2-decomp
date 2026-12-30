@@ -48,14 +48,14 @@ enum GummiAnim {
     GUMMIANIM_BOUNCE = 1
 };
 
-/* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly jelly.
- * Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and homing for
- * 300 frames (Item_GunyaGummi_Thrown); off a wall it bounces on the spot
- * (Item_GunyaGummi_BounceInPlace) until it lands or falls. A kart it hits or
- * that blocks it gets the hit as it bounces off
- * (Item_GunyaGummi_ReboundOffKart); an item, landing, a fall or the end of its
- * time squash it (Item_GunyaGummi_SquashOnLanding); caught by a tornado, it
- * whirls round it. */
+/* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
+ * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown
+ * and homing for 300 frames (Item_GunyaGummi_Thrown); off a wall it
+ * bounces on the spot (Item_GunyaGummi_BounceInPlace) until it lands or
+ * falls. It bounces off a kart (Item_GunyaGummi_ReboundOffKart), which
+ * gets the hit unless it blocked it; an item, landing, a fall or the end
+ * of its time squash it (Item_GunyaGummi_SquashOnLanding); caught by a
+ * tornado, it whirls round it. */
 
 int g_gunyaGummiHeldScaleXKeys[6] = { 0, 1, 12, 42, 60, -2 };
 float g_gunyaGummiHeldScaleXValues[5] = { 0.6f, 0.55f, 0.33f, 1.15f, 0.6f };

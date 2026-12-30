@@ -234,7 +234,7 @@ void SprSlot_SetColorOffset(short r, short g, short b, short a) {
 /* Shows the slot's sprite and moves on to the next slot. */
 void SprSlot_Commit(void) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
-        SpriteHandle_SetActiveFlag(g_sprSlotHandles[g_sprSlotCount], 1);
+        SpriteHandle_SetVisible(g_sprSlotHandles[g_sprSlotCount], 1);
         SpriteHandle_RecomputeCull(g_sprSlotHandles[g_sprSlotCount]);
         g_sprSlotCount++;
     }

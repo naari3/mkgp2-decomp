@@ -42,12 +42,13 @@ enum {
 };
 
 /* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
- * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
- * steering by ItemObject::HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On
- * a kart or an item it opens (Item_ResolveHit): a kart it struck directly takes
- * the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or an
- * explosion (ITEM_BOMB_EXPLOSION). Caught by a tornado, it whirls round it; a
- * fall or the hit registry dropping it make it fall and fade. */
+ * mystery egg. Held until used, then thrown; it rolls and bounces off
+ * walls, steering by ItemObject::HomingScanAndSteer
+ * (Item_NazoNoTamago_HeldThrown). On a kart or an item it opens
+ * (Item_ResolveHit): a kart it struck directly takes the hit and, by what
+ * the egg holds, also a teresa (ITEM_TERESA) or an explosion
+ * (ITEM_BOMB_EXPLOSION). Caught by a tornado, it whirls round it; a fall
+ * makes it fall and fade; when the hit registry drops it, it is just gone. */
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *work);
 
 static void Item_NazoNoTamago_Whirl(ItemObject *self, ItemWorkCommon *work);
@@ -86,8 +87,8 @@ static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *work) {
     self->Finish();
 }
 
-/* The egg's states: held, thrown and homing; a kart hit, an item hit or a
- * push open it, a fall or a time-out make it fall and fade. */
+/* The egg's states: held, thrown and homing; a kart hit or an item hit open
+ * it, a tornado whirls it round, a fall makes it fall and fade. */
 void Item_Tick_NazoNoTamago(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 

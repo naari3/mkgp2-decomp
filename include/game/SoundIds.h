@@ -131,7 +131,7 @@ enum SoundId {
     SE_SPEAKER_LOOP = 0xA8,       /* RaceSound_SetSpeakerLoop */
     SE_FIREBALL_THROW = 0xA9,
     SE_ITEM_LAND = 0xAA,          /* a block or Pakkun Flower landing */
-    SE_COIN = 0xAB,               /* a coin taken or thrown, a golden item rolled, SpinDrop_Tick */
+    SE_COIN = 0xAB,               /* a coin taken or thrown, a golden item rolled, SpinUp_Tick */
     SE_WANWAN_BARK = 0xAC,        /* every 30 frames */
     SE_WANWAN_LAND = 0xAD,
     SE_PRINCESS_BIRD = 0xAE,
