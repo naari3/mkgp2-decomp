@@ -26,6 +26,7 @@ public:
     int inTimer;
     int outTimer;
     unsigned char active;
+    unsigned char pad19[3]; /* (named: a host compiler would put clFlowCCDate::camera here) */
 
     void Open(int t) {
         inTimer = t;

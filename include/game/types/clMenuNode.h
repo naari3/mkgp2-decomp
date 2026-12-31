@@ -49,6 +49,10 @@ struct clMenuNode {
     FadeTrack tracks[5];    /* alpha, scale x, scale y, x, y */
     unsigned char active;   /* the row has appeared */
     unsigned char flush;    /* flush the sprite layers after Draw */
+    /* The end of the 0x88 bytes. Named so that a host compiler does not put
+     * a derived class's first member (clSpriteNode::resId, clFilterNode::r)
+     * into it, as the Itanium C++ ABI does with a base's tail padding. */
+    unsigned char pad86[2];
     /* The per-frame step and draw. */
     void Tick() {
         if (delay > 0) {

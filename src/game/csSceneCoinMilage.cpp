@@ -126,6 +126,7 @@ struct clGetCoinLine : FadeObj {
     int timer;
     int flashTimer;
     unsigned char flash;
+    unsigned char pad4E5[3]; /* (named: a host compiler would put clGetSumLine::perfect here) */
     void Update();
     clGetCoinLine(const char *label, int n, float y, clCSModel *m);
     void Layout(float y);
