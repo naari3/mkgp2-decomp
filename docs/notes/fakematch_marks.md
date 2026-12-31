@@ -120,7 +120,7 @@ order).
 ## Looked at again, fable thread, 2026-12-31
 
 All marks but the six "unrolled" places (a decision for naari3). No mark went.
-About 4,600 more forms; the forms are described at the marks.
+About 7,500 more forms; the forms are described at the marks.
 
 - `DrawEffectKartFx.cpp`, shield parts: the byte cursor with its casts is
   gone. `work->children[i]` matches when a loop of one turn stands around it
@@ -146,5 +146,11 @@ About 4,600 more forms; the forms are described at the marks.
   is kept in a register and tested again.
 - `clEzNamCam2.cpp`: a one-turn loop's counter gives the added zero too, no
   more natural. `clDNStartDino.cpp`: one-turn loops make it worse (27, 43).
-- Not searched again: `THPDec.c` (12,000 forms), `acsocket_staging.h`
-  (10,000), and the stand-ins for dropped functions.
+- `acsocket_staging.h`: the data member pointer is gone. The added 0 also
+  survives when a sum comes out of an unrolled loop and the last step is taken
+  off again (`end += 4; *off = base + (end - 4);`), and the same helper gives
+  acAccept its second word, once that function reads `k->bufAddr` and `*len`
+  where it uses them. With it `opt_lifetimes off` and four C++ regions of
+  acsocket.c went. Marked still: `base + n * 4` is what one would write.
+- Not searched again: `THPDec.c` (12,000 forms) and the stand-ins for dropped
+  functions.

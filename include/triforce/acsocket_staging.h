@@ -2,49 +2,31 @@
 #define TRIFORCE_ACSOCKET_STAGING_H
 
 #include "triforce/acsocket_private.h"
-#include <stddef.h>
 
-struct AcIPRequest {
-    u8 address[0x40];
-};
-
+/* Where word n of a request goes in the board's buffer (off, from the socket's
+ * bufAddr); returns its place in the staging buffer Buf. */
 static inline u8* AcSocket_GetStagingBuffer(s32 n, u32* off) {
-#ifdef __MWERKS__
-    /* fakematch (permuter): CW encodes a data member pointer as its byte
-     * offset plus one. A local member pointer retains the zero-displacement add.
-     * natural: calculate the board address of the IP field by its byte offset.
-     * Tried 12-24, all lose the `addi rN, rM, 0` (one instruction short in
-     * all five users): `State.bufOff + n` with n = 0 from the caller or a
-     * local, `&req->address[n]`, `req->address + n`, `&req->address`,
-     * `&p[n]` through a u8 pointer, `&req[n]`, offsetof and the
-     * `&((T *)0)->address` forms.
-     * 12-25: 5200 helper forms (index by value, pointer, reference or local,
-     * five integer types) and 80 zero-valued index expressions: none keeps
-     * the add of 0, the closest is acInetAddr 5 lines off,
-     * with and without the file's `opt_lifetimes off`.
-     * 12-25 (fable thread): 4900 forms with the offset, the index or a base
-     * pointer as a local assigned twice, the helper taking the AcSock and
-     * doing the whole sum, and the callers' `off` in one or two steps:
-     * acInetAddr 3 lines off, always without the add of 0.
-     * 12-28 (fable thread): the add of 0 also comes from a loop of one turn
-     * whose index is folded after unrolling: `for (i = 1; i < 2; i++) *off =
-     * base + (i - 1);` is exact in four users without the member pointer (and
-     * without `opt_lifetimes off`). acAccept stays 16 lines off, and a loop of
-     * one turn is no more natural than this, so it was not adopted. Counting
-     * from 0, `while`/`do` loops, and rounding up to a local alignment of 1
-     * (gives `rotlwi rN,rM,0`) do not give it. acAccept wants `+ 0` and `+ 4`
-     * from one construct: look for something that walks the request's fields.
-     * 12-28: not a file setting either (24 pragmas, 20 options and 13
-     * compiler versions with `bufOff + n`), nor any of 41 C++ spellings
-     * (member functions, references, base classes, array references,
-     * wrapper structs) or 23 constants the compiler might fold late. */
-    typedef u8 (AcIPRequest::*AddressField)[0x40];
-    AddressField address = &AcIPRequest::address;
-    *off = (u32)&(((AcIPRequest*)State.bufOff)->*address)[n];
-#else
-    *off = State.bufOff + (u32)offsetof(struct AcIPRequest, address) + n;
-#endif
-    return Buf + n;
+    /* fakematch (add of zero): the loop. natural: State.bufOff + n * 4. The
+     * target adds the 0 of word 0 in all five users (`addi rN,rM,0`), and the
+     * compiler folds it away unless it comes out of an unrolled loop behind
+     * a subtraction. Until 12-31 a data member pointer gave the add (MWCC
+     * stores it as the offset plus one); this form is plain C and also gives
+     * acAccept its second word.
+     * Tried 12-24 to 12-28, about 10,000 forms without a loop: the offset by
+     * value, pointer, reference and local, member and array accesses, offsetof,
+     * 24 pragmas, 20 options, 13 compiler versions: none keeps the add.
+     * 12-31: about 120 helpers, 2,700 combinations with acAccept's statements. As
+     * good as this one: counting i from 1 to 2 or down to 0 and adding
+     * i - 1. One instruction short: the words before n summed up, a running
+     * position moved by the field's size, the distance of two pointers. */
+    s32 i;
+    u32 end = 0;
+
+    for (i = 0; i <= n; i++) {
+        end += sizeof(u32);
+        *off = State.bufOff + (end - sizeof(u32));
+    }
+    return Buf + n * sizeof(u32);
 }
 
 #endif

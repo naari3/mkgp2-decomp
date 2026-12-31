@@ -1,13 +1,10 @@
 /* Triforce media board socket API (ac* calls and their buffer helpers).
  * One unit again since 2026-12-03; it used to be 16 pieces. */
 #include "triforce/acsocket_private.h"
+#include "triforce/acsocket_staging.h"
 #include "triforce/net_packet.h"
-/* File settings: an unroll budget of 16 instructions and no live range
- * splitting. Five functions depend on the second one (the four that stage a
- * request in AcSocket_GetStagingBuffer and AcSock_WriteTxChunk's natural
- * form), none of the others changes with it. */
+/* A file setting: an unroll budget of 16 instructions. */
 #pragma opt_unroll_instr_count 16
-#pragma opt_lifetimes off
 
 /* socket() on the network board; the board's result (a socket number or a
  * negative error), -2 while socket 0's slot is busy. The blocking ac* calls
@@ -220,18 +217,6 @@ s32 acRecv(s32 s, u32 off, s32 len, s32 flags) {
     return 0;
 }
 
-/* needed: the functions that stage a request read the board address through
- * a C++ data member pointer (acsocket_staging.h), so they are compiled as C++
- * (with extern "C" names); merging these regions or one for the whole file
- * changes the names or the code of the others. */
-#ifdef __MWERKS__
-#pragma cplusplus on
-#endif
-#include "triforce/acsocket_staging.h"
-
-#ifdef __cplusplus
-extern "C"
-#endif
 /* Sets the board's own IP address from the text ip. */
 s32 acModifyMyIPaddr(const char* ip, s32 mask) {
     OSSemaphore* sem;
@@ -264,9 +249,6 @@ s32 acModifyMyIPaddr(const char* ip, s32 mask) {
     OSSignalSemaphore(sem);
     return k->result;
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* listen(). */
 s32 acListen(s32 s, s32 backlog) {
@@ -291,13 +273,6 @@ s32 acListen(s32 s, s32 backlog) {
     return k->result;
 }
 
-#ifdef __MWERKS__
-#pragma cplusplus on
-#endif
-
-#ifdef __cplusplus
-extern "C"
-#endif
 /* inet_addr() of str, done by the board. */
 s32 acInetAddr(const char* str) {
     OSSemaphore* sem;
@@ -327,9 +302,6 @@ s32 acInetAddr(const char* str) {
     OSSignalSemaphore(sem);
     return k->result;
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* Socket s's last error. */
 s32 acGetLastError(s32 s) {
@@ -354,13 +326,6 @@ s32 acGetLastError(s32 s) {
     return k->result;
 }
 
-#ifdef __MWERKS__
-#pragma cplusplus on
-#endif
-
-#ifdef __cplusplus
-extern "C"
-#endif
 /* Starts connect() to the address addr (len bytes). */
 s32 acConnect(s32 s, const void* addr, s32 len) {
     OSSemaphore* sem;
@@ -397,9 +362,6 @@ s32 acConnect(s32 s, const void* addr, s32 len) {
     }
     return 0;
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* closesocket(). */
 s32 acClosesocket(s32 s) {
@@ -424,13 +386,6 @@ s32 acClosesocket(s32 s) {
     return k->result;
 }
 
-#ifdef __MWERKS__
-#pragma cplusplus on
-#endif
-
-#ifdef __cplusplus
-extern "C"
-#endif
 /* bind() to the address addr. */
 s32 acBind(s32 s, const void* addr, s32 len) {
     OSSemaphore* sem;
@@ -464,29 +419,11 @@ s32 acBind(s32 s, const void* addr, s32 len) {
     return k->result;
 }
 
-/* The staged accept request: the 32-bit length word, then the address. */
-struct AcAcceptRequest {
-    u32 length;
-    u8 address[0x40];
-};
-
-/* Board address of the request's address field. The board uses 32-bit
- * offsets, including when a host pointer is wider. */
-static inline u32 AcceptAddressOffset(u32 base, u32 off) {
-#ifdef __MWERKS__
-    return (u32)((struct AcAcceptRequest*)(base + off))->address;
-#else
-    return base + (u32)sizeof(u32) + off;
-#endif
-}
-
 /* Starts accept(). With addr, the peer's address and its length come back
  * with acReadResponse. -4 if only one of addr and len is given. */
 static inline s32 Accept(s32 s, void* addr, u32* len, u32* lenOut, u32* addrOut) {
     AcSock* k = SOCK(s);
     OSSemaphore* sem;
-    u32 v;
-    u32 base;
 
     if ((addr == NULL || len == NULL) && (addr != NULL || len != NULL)) {
         return -4;
@@ -505,12 +442,12 @@ static inline s32 Accept(s32 s, void* addr, u32* len, u32* lenOut, u32* addrOut)
         *addrOut = 0;
         *lenOut = 0;
     } else {
-        v = *len;
-        base = k->bufAddr;
+        /* the 32-bit length, then the address */
         AcSocket_GetStagingBuffer(0, lenOut);
-        *lenOut = base + *lenOut;
-        *(u32*)Buf = BSWAP32(v);
-        *addrOut = AcceptAddressOffset(base, State.bufOff);
+        *lenOut = k->bufAddr + *lenOut;
+        AcSocket_GetStagingBuffer(1, addrOut);
+        *addrOut = k->bufAddr + *addrOut;
+        *(u32*)Buf = BSWAP32(*len);
         memset(Buf + 4, 0, 0x40);
         Net_DevWrite(Buf, k->bufAddr + State.bufOff, 0x60);
     }
@@ -530,17 +467,11 @@ static inline s32 Accept(s32 s, void* addr, u32* len, u32* lenOut, u32* addrOut)
     return 0;
 }
 
-#ifdef __cplusplus
-extern "C"
-#endif
 s32 acAccept(s32 s, void* addr, u32* len) {
     u32 addrOff;
     u32 lenOff;
     return Accept(s, addr, len, &lenOff, &addrOff);
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* Closes sockets 0-63; how many closes succeeded. */
 s32 AcSock_CloseAll(void) {
@@ -694,6 +625,7 @@ u8 g_acSockBuf[0x200] ATTRIBUTE_ALIGN(32);
 AcState g_acSockState;
 #ifdef __MWERKS__
 }
+#pragma cplusplus reset
 #endif
 
 static inline u8* ReceiveBuffer(u8* dst, u32 off, s32 mis, u32* al) {
@@ -736,9 +668,6 @@ s32 AcSock_ReadRxChunk(u32 off, u8* dst, s32 len, s32 tx, s32 rx) {
     }
     return len;
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* Whether socket s's request has finished (its result is then kept for
  * acReadResponse). Command 5, which this game never sends, keeps the
