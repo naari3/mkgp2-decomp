@@ -1312,6 +1312,13 @@ clHidaka_test04::clHidaka_test04() {
     DbgScene_PreloadResourceTree(g_dbgParticleResTree);
 }
 
+/* Puts particle h anywhere on the 640x480 screen. MWCC works out call
+ * arguments from the last to the first: y is drawn before x. */
+static inline void PlaceAtRandom(int h) {
+    float y = Rand_RangeFloat(0.0f, 480.0f);
+    Particle_SetPos(h, Rand_RangeFloat(0.0f, 640.0f), y);
+}
+
 /* "04:Anm Test": starts a particle at a random place each frame. The
  * description g_dbgParticleResTree has no resource ids, so none of them gets a
  * sprite and the screen stays empty. */
@@ -1320,7 +1327,7 @@ unsigned char clHidaka_test04::Update() {
         return 1;
     }
     int h = Particle_Spawn(g_dbgParticleResTree);
-    Particle_SetPos(h, Rand_RangeFloat(0.0f, 640.0f), Rand_RangeFloat(0.0f, 480.0f));
+    PlaceAtRandom(h);
     Particle_SetState(h, 2);
     Particle_UpdatePool();
     return 0;

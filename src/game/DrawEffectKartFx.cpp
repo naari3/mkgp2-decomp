@@ -2857,14 +2857,19 @@ void KartFx_ElecAura_Update(DrawEffect *self) {
 
 /* One spark (electric.dat) at a random spot around the kart; it grows,
  * shrinks and frees itself. */
+/* Puts a spark somewhere above and around the kart. MWCC works out call
+ * arguments from the last to the first: z is drawn before y. */
+static inline void PlaceSpark(DrawEffect *self) {
+    float z = Rand_RangeFloat(10.0f, 15.0f);
+    Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(5.0f, 15.0f), z);
+}
+
 void KartFx_ElecSpark_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         self->slot.BindResourceEx(FXMODEL_ELECTRIC);
         self->slot.alpha = 1.0f;
-        Vec3_Set(&self->work.offset, 0.0f,
-            Rand_RangeFloat(5.0f, 15.0f),
-            Rand_RangeFloat(10.0f, 15.0f));
+        PlaceSpark(self);
         Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
         self->TiltAtRandom(180.0f);
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.0f);
@@ -4179,7 +4184,9 @@ void Effect_ChangeSmoke_Update(DrawEffect *self)
 
 /* Puts a star of the invincible kart somewhere around it, tilted at random. */
 static inline void PlaceStar(DrawEffect *self) {
-    Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
+    /* the arguments are worked out last first: z is drawn before y */
+    float z = Rand_RangeFloat(8.0f, 10.0f);
+    Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), z);
     Vec2_RotateY(&self->work.offset, &self->work.offset, DEG_TO_RAD(Rand_RangeFloat(-180.0f, 180.0f)));
     self->TiltAtRandom(180.0f);
 }

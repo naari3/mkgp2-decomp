@@ -237,8 +237,11 @@ void DrawEffect::SparkSpray_PlaceChildren(Vec position, float scale, float alpha
 
 /* A random direction and distance, 0.8 to 1.2 on each axis, for work.offset. */
 static inline void RandomizeOffset(DrawEffect *self) {
-    Vec3_Set(&self->work.offset, Rand_RangeFloat(0.8f, 1.2f), Rand_RangeFloat(0.8f, 1.2f),
-             Rand_RangeFloat(0.8f, 1.2f));
+    /* MWCC works out call arguments from the last to the first, so the
+     * random numbers are drawn for z, then y, then x. */
+    float z = Rand_RangeFloat(0.8f, 1.2f);
+    float y = Rand_RangeFloat(0.8f, 1.2f);
+    Vec3_Set(&self->work.offset, Rand_RangeFloat(0.8f, 1.2f), y, z);
     if (Rand_RangeIntMax(15) % 2) {
         self->work.offset.x *= -1.0f;
     }

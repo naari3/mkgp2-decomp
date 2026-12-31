@@ -75,6 +75,14 @@ static void UpdateCurveChild(GrowFadeCurve *curve, DrawEffectWork *group, DrawEf
     }
 }
 
+/* A random point in the cube from -1 to 1 for work.origin. MWCC works out
+ * call arguments from the last to the first: z, then y, then x is drawn. */
+static inline void RandomizeOrigin(DrawEffect *self) {
+    float z = Rand_RangeFloat(-1.0f, 1.0f);
+    float y = Rand_RangeFloat(-1.0f, 1.0f);
+    Vec3_Set(&self->work.origin, Rand_RangeFloat(-1.0f, 1.0f), y, z);
+}
+
 /* Defined below. */
 void Effect_RallyXSmoke_Update(DrawEffect *self);
 void Effect_ItemSmoke4Phase_Update(DrawEffect *self);
@@ -493,8 +501,7 @@ void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
-            Vec3_Set(&self->work.origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
-                     Rand_RangeFloat(-1.0f, 1.0f));
+            RandomizeOrigin(self);
             Vec3_Scale(16.0f, &self->work.origin, &self->work.origin);
             self->work.orb.alpha = 0.0f;
             self->work.orb.size = 8.0f * Rand_RangeFloat(0.7f, 1.3f);

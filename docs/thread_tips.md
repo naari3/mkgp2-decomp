@@ -16275,3 +16275,18 @@ the sections. What the pass over all tables found:
   and the effect tables of car.cpp use 278 to 289 for effects of their own.
   Look at who reads the table before putting `ITEM_` names in.
 - **Voice numbers** are `SE_VOICE_<character> + line`.
+
+## Call arguments with side effects (12-31)
+
+MWCC works out the arguments of a call from the last to the first; clang (the
+PC port) goes from the first to the last. `Vec3_Set(&v, Rand_RangeFloat(a, b),
+Rand_RangeFloat(c, d), Rand_RangeFloat(e, f))` draws z first on the console and
+x first on the PC, so the port's sparks and stars sat elsewhere (mkgp2-pc's
+lockstep check found it). Write such calls with the later arguments in locals
+first (`float z = ...; float y = ...; Vec3_Set(&v, Rand_RangeFloat(..), y, z)`);
+inside a small static inline helper this is byte-identical where the plain form
+in a long function moves a register. MWCC places the float constants in the
+order the code first uses them, so a reordered call can move `.sdata2`
+(DrawEffectBurstFx's smoke: kept as it was, the port patches it). Only calls
+whose arguments change state matter; a census of all of src/ found six, all of
+them random numbers.
