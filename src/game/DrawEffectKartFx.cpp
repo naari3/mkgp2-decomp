@@ -236,11 +236,6 @@ static inline int Decay(float *value, float step) {
     return 0;
 }
 
-struct ShieldChildCursor {
-    unsigned char preceding[0x10];
-    DrawEffect *child;
-};
-
 /* The driver's character for the per-character sizes and colours of the muffler
  * flames, drift effects and shield, or -1: only for slots 0-3 driving an
  * original kart (g_kartVariant, or in versus the PCB slot's kart class, >=
@@ -2287,7 +2282,6 @@ void KartFx_Shield_Update(DrawEffect *self) {
     KartFxState *owner = &self->work.children[SHIELD_CONTROLLER]->kartFx;
     int active = 0;
     Vec *camera;
-    ShieldChildCursor *cursor;
     ItemEffectBus *motion = self->work.driver->itemBus;
     if (self->variant == SHIELDFX_PLAIN && motion->HasFlag(ITEMFX_SHIELD)) active = 1;
     if (self->variant == SHIELDFX_PLAIN && motion->HasFlag(ITEMFX_HANSYA_SHIELD)) active = 0;
@@ -2413,53 +2407,42 @@ void KartFx_Shield_Update(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->UpdateSlotRotScale();
     Shield_HideInFirstPerson(self, self->work.driver);
-    /* fakematch (cast): a byte cursor walks the effect's children[1..4].
-     * natural: `work->children[i]` with `work = &self->work`, which only puts
-     * the `i = 1` one instruction too early (12-27; the same with do / while
-     * loops, an inline accessor or `work` used in the whole function).
-     * Lane 1, 12-27: self->work.children[i] at every use, no `work`, is 30
-     * lines off (the walker is based at self, not at self->work); `work` in a block
-     * of its own, with or without `i` declared there, gives the early `i = 1`
-     * again; i from 0 with children[i + 1] is 40 lines off.
-     * 12-28: a pointer to children (at [0] or [1], indexed or stepped) is 13
-     * to 18 off; a reference to the slot, `work` set in the loop header after
-     * `i = 1`, `i` counted from a variable: the early `i = 1` every time.
-     * Later 12-28: 370 generated forms (while and do loops, a second index,
-     * every integer type for i, a local for the child): 2 at best.
-     * 12-29: the whole loop or its body as an inline (56 forms): 48 at best.
-     * Lane 1, later 12-29: with `work`, `work` set in the loop header before
-     * `i = 1` or just above the loop, `i = 1` as a statement of its own, i++:
-     * 2 off (the early `i = 1`); `i != 5` 3, `i <= 4` 4.
-     * Fakematch thread, 12-29: `work` as a reference, a reference local for
-     * the child, 24 forms on top of Shield_HideInFirstPerson: 4 at best.
-     * 12-30: an inline that takes `&self->work` and i and returns the child
-     * by reference, alone or mixed with other accesses (200), and 100 loop
-     * forms: again only the early `i = 1`. A loop whose counter starts at 0
-     * (`for (int i = 0; ++i < 5;)`) puts the two in the target's order, but
-     * keeps the jump to the condition. */
-    cursor = (ShieldChildCursor *)((unsigned char *)self + 0xD0);
-    for (int i = 1; i < 5; ++i, cursor = (ShieldChildCursor *)((unsigned char *)cursor + 4)) {
-        if (cursor->child) {
-            Shield_HideInFirstPerson(cursor->child, self->work.driver);
-            Vec3_Copy(&cursor->child->pos, &self->pos);
-            cursor->child->scale = self->scale;
-            if (i == SHIELD_WAVE) cursor->child->scale *= 0.9f;
-            if (i != SHIELD_WAVE) {
-                cursor->child->slot.SetPositionFromVec(cursor->child->pos);
-                cursor->child->slot.SetRotationZ(cursor->child->rot.z);
-                cursor->child->slot.SetScaleUniform(cursor->child->scale);
-            } else {
-                float pitch = Mtx_GetPitchOfPosZ(self->work.driver->GetKartRootMtx());
-                float yaw = Vec3_HorizontalYawTo(camera, &cursor->child->pos);
-                float roll = Mtx_GetPitchOfNegX(self->work.driver->GetKartRootMtx());
-                Matrix4_Identity(matrix);
-                Mtx44_Scale_Uniform(self->work.children[SHIELD_WAVE]->scale, matrix, matrix);
-                Matrix4_PreMultiplyRotY(cursor->child->rot.y, matrix, matrix);
-                Matrix4_PreMultiplyRotX(pitch, matrix, matrix);
-                Matrix4_PreMultiplyRotZ(roll, matrix, matrix);
-                Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
-                Mtx44_Translate(matrix, matrix, self->work.children[SHIELD_WAVE]->pos);
-                self->work.children[SHIELD_WAVE]->slot.SetMatrix(matrix);
+    /* fakematch (one-turn loop): the outer loop. natural: the inner loop
+     * alone, which only puts its `i = 1` one instruction too early. With a
+     * loop around it the compiler sets up the walking pointer in front of
+     * the outer loop, as in the target (StrengthReduction.c,
+     * initializeinductionvariable). Loops of one turn stand elsewhere in the
+     * game (RainScreen::Draw, ~clCSSceneGetRace, PCBCheck.cpp), but there they
+     * run over an array of one; here nothing is counted. do / while (0) and
+     * while (true) with a break are removed too early and do not help.
+     * Until 12-31 a byte cursor with casts stood here. Without the outer loop
+     * about 800 forms were tried from 12-27 to 12-30 (docs/notes/
+     * fakematch_marks.md): 2 lines off at best. */
+    DrawEffectWork *work = &self->work;
+    for (int k = 0; k < 1; k++) {
+        for (int i = 1; i < 5; ++i) {
+            if (work->children[i]) {
+                Shield_HideInFirstPerson(work->children[i], self->work.driver);
+                Vec3_Copy(&work->children[i]->pos, &self->pos);
+                work->children[i]->scale = self->scale;
+                if (i == SHIELD_WAVE) work->children[i]->scale *= 0.9f;
+                if (i != SHIELD_WAVE) {
+                    work->children[i]->slot.SetPositionFromVec(work->children[i]->pos);
+                    work->children[i]->slot.SetRotationZ(work->children[i]->rot.z);
+                    work->children[i]->slot.SetScaleUniform(work->children[i]->scale);
+                } else {
+                    float pitch = Mtx_GetPitchOfPosZ(self->work.driver->GetKartRootMtx());
+                    float yaw = Vec3_HorizontalYawTo(camera, &work->children[i]->pos);
+                    float roll = Mtx_GetPitchOfNegX(self->work.driver->GetKartRootMtx());
+                    Matrix4_Identity(matrix);
+                    Mtx44_Scale_Uniform(self->work.children[SHIELD_WAVE]->scale, matrix, matrix);
+                    Matrix4_PreMultiplyRotY(work->children[i]->rot.y, matrix, matrix);
+                    Matrix4_PreMultiplyRotX(pitch, matrix, matrix);
+                    Matrix4_PreMultiplyRotZ(roll, matrix, matrix);
+                    Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
+                    Mtx44_Translate(matrix, matrix, self->work.children[SHIELD_WAVE]->pos);
+                    self->work.children[SHIELD_WAVE]->slot.SetMatrix(matrix);
+                }
             }
         }
     }

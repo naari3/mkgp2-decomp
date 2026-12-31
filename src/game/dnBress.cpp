@@ -95,7 +95,12 @@ extern "C" {
  * through a cast 348. 12-27: with the sizes visible every way to write
  * the read gives the same 252 (2D arrays, structs, casts, constant pointers and
  * references, helpers, class statics), Vec constructors and operators 312,
- * the spread array before the other tables 256. */
+ * the spread array before the other tables 256.
+ * 12-31: a read further than the object's size gets no alias entry unless the
+ * object is an array of unknown size (Alias.c, make_alias), so no wording
+ * helps while the sizes are known. 140 forms agree (a class with a
+ * constructor that loops over the boxes or their components, one constructor
+ * per box, pointers, references and copies): 125 lines at best. */
 inline const Vec *SmokeStart() {
     extern const Vec g_dnBressSmokeOrigin[];
     return g_dnBressSmokeOrigin;

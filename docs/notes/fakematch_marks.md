@@ -116,3 +116,35 @@ The difference between marked and unmarked: in the marked places all the
 lines are the same except for the index, so a loop could have been written;
 in the unmarked ones something else differs (a constant, a file name, the
 order).
+
+## Looked at again, fable thread, 2026-12-31
+
+All marks but the six "unrolled" places (a decision for naari3). No mark went.
+About 4,600 more forms; the forms are described at the marks.
+
+- `DrawEffectKartFx.cpp`, shield parts: the byte cursor with its casts is
+  gone. `work->children[i]` matches when a loop of one turn stands around it
+  (`for (k = 0; k < 1; k++)`, counted up or down, around this loop or the
+  whole rest of the function). Reason, `StrengthReduction.c`,
+  `initializeinductionvariable`: the start of a walking pointer goes behind the
+  `li` of its counter, or in front of the outer loop when there is one. Marked
+  still: other one-turn loops of the game (`RainScreen::Draw`,
+  `~clCSSceneGetRace`, `PCBCheck.cpp`, `ambackup.c`) run over an array of
+  one, and here there is none.
+- `KartMovement.cpp`, `slope`: the rows are a call of `TransformCorner`, the
+  file's own helper, and the unused quotient stands inside it; both functions
+  that use it match. Which value was computed can't be told, several match.
+- `TextRenderer_Draw.cpp`: only the text pointer needs the struct, not the
+  layer. What is missing is a text variable numbered behind the compiler's
+  glyph cursor.
+- `dnBress.cpp`: the tables' sizes were unknown to the compiler when it wrote
+  the initializer (`Alias.c`, `make_alias`), so only a declaration without a
+  size can match, and the tables are defined in this very file.
+- The four gotos: the target leaves nested tests for a block behind the
+  function's return. In C++ only goto, or break out of a `do` / `for (;;)`
+  around the whole rest, makes that jump; an inline function's return value
+  is kept in a register and tested again.
+- `clEzNamCam2.cpp`: a one-turn loop's counter gives the added zero too, no
+  more natural. `clDNStartDino.cpp`: one-turn loops make it worse (27, 43).
+- Not searched again: `THPDec.c` (12,000 forms), `acsocket_staging.h`
+  (10,000), and the stand-ins for dropped functions.

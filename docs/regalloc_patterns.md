@@ -3629,6 +3629,10 @@ before the first multiply, and at most five instructions can be issued behind
 an unfinished one (six completion buffers), so its operands must become
 available late in the block.
 
+Since 12-31 the three rows are a call of `TransformCorner` and the unused
+quotient stands in it (`x / z`); the same registers come out, and the other
+function that calls it still matches.
+
 The statement is marked as a fakematch: what the original computed and threw
 away is unknown, only that it kept the FPU busy at that point.
 

@@ -530,9 +530,23 @@ void KartMovement::ApplyYaw() {
 
 /* ---- KartMovement::UpdateGroundContact ---- */
 
+/* Transforms v by m into dst (which may be v). */
 static void TransformCorner(Vec *dst, const Matrix44 *m, const Vec *v) {
     float z, y, x;
     x = v->x; y = v->y; z = v->z;
+    /* fakematch: an unused intrinsic result is kept by the frontend and
+     * deleted at register allocation. Until then its fdivs occupies the FPU,
+     * so CollisionUpdate loads every matrix coefficient before the first
+     * multiply (docs/regalloc_patterns.md section 112). UpdateGroundContact
+     * is the same with and without it.
+     * natural: unknown; without it CollisionUpdate is 58 lines off. What was
+     * computed can't be told: x / z, z / x, or any two of x, y, z divided by
+     * m[3][3] all match, one of them alone does not. Tried 12-31, about 1,700
+     * forms (docs/notes/fakematch_marks.md): 1,000 other quotients in
+     * CollisionUpdate, before, between or after the rows, 12 lines at best; the
+     * same as a returned value nobody reads matches again; a length, a
+     * reciprocal or a full w row does not. */
+    float slope = fabsf(x / z);
     dst->x = z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]) + m->m[3][0];
     dst->y = z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]) + m->m[3][1];
     dst->z = z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]) + m->m[3][2];
@@ -747,25 +761,7 @@ void KartMovement::CollisionUpdate() {
                 identity.RotateY(angle);
                 orientation *= identity;
                 orientation.v[12] = posXYZ.x; orientation.v[13] = posXYZ.y; orientation.v[14] = posXYZ.z;
-                float vx = velocity.x, vy = velocity.y, vz = velocity.z;
-                /* fakematch: an unused intrinsic result is kept by the frontend and
-                 * deleted at register allocation. Until then its fdivs occupies the
-                 * FPU, so every matrix coefficient and the 1.0f argument below are
-                 * loaded before the first multiply, and the block is scheduled again
-                 * afterwards (docs/regalloc_patterns.md section 112).
-                 * natural: unknown; some unused value computed from the old velocity.
-                 * 12-25: reading the coefficients through a pointer advanced by hand
-                 * does not load them early (58 lines).
-                 * 12-28: a quotient stored in one of the function's own variables
-                 * that is written again later (dot, height, speed, yawChange, len,
-                 * angle, c) or tested by an empty `if` is removed by the frontend
-                 * like an unused one (29 lines). With the velocity turned by
-                 * TransformCorner, any quotient kept by fabsf (240 pairs tried)
-                 * gives 8 lines, all register numbers. */
-                float slope = fabsf(vx / vz);
-                velocity.x = vz*identity.v[8] + (identity.v[0]*vx + vy*identity.v[4]) + identity.v[12];
-                velocity.y = vz*identity.v[9] + (identity.v[1]*vx + vy*identity.v[5]) + identity.v[13];
-                velocity.z = vz*identity.v[10] + (vx*identity.v[2] + vy*identity.v[6]) + identity.v[14];
+                TransformCorner(&velocity, &identity, &velocity);
                 float groundHeight;
                 if (Terrain_GetGroundHeightWithPenetration(&contact, &groundHeight, 0, 0, 1.0f) == 1) {
                     float height = groundHeight - cp->y;

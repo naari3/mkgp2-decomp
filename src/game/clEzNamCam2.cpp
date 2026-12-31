@@ -832,7 +832,9 @@ void clEzNamCam2::TickCountdown() {
      * (placing a digit, the decrement, the call, the end test): 45. The digit
      * loop as a function of its own is called, not expanded.
      * 12-29: 90 forms with helpers taking members, locals and the scene by
-     * reference (digit placement, countdown, end test): 45 at best. */
+     * reference (digit placement, countdown, end test): 45 at best.
+     * 12-31: `timer + k` in a loop of one turn matches as well, but nothing is
+     * counted there; the loop around the other parts changes nothing. */
     int voiceTime = 0;
     voiceTime += timer;
     UiSE_TimeVoice(voiceTime);

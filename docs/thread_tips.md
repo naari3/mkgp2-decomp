@@ -16290,3 +16290,12 @@ order the code first uses them, so a reordered call can move `.sdata2`
 (DrawEffectBurstFx's smoke: kept as it was, the port patches it). Only calls
 whose arguments change state matter; a census of all of src/ found six, all of
 them random numbers.
+
+## A walking pointer set up before its counter (12-31)
+
+`for (int i = 1; ...) work->children[i]` gives `li i,1` and then `addi p,...`.
+The target with the two the other way round means that the compiler moved the
+pointer's start out of an enclosing loop, also one of a single turn that is
+gone afterwards (`initializeinductionvariable` in StrengthReduction.c puts it
+in front of the outer loop). Look for an outer loop over an array of one
+before writing the pointer by hand.

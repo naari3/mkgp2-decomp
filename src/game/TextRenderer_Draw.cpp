@@ -1199,23 +1199,24 @@ unsigned short CardChar_ToSjis(unsigned short c) {
  * space, 0xC000 a new line; full glyphs advance a full cell, narrow ones a
  * narrow cell (a full one in the large font). */
 void TextRenderer::Draw(TextManager *manager, int layer) {
-    /* fakematch (register allocation): text and layer kept together in one
-     * local struct. natural: the parameters themselves, or two locals (12-29:
-     * plain and const, in either order), which use other registers.
-     * Later 12-29 (fable): `const TextManager *text = manager;`, layer as it is
-     * and text->glyphs[i] at every use is 29 lines off, only three registers
-     * swapped (target: text r31, glyph cursor r30, i r29, layer r28); layer
-     * copied to an unsigned int local and text declared after cursorX and px
-     * is 25. Lane 1: the 24 orders of the four declarations, with glyph by
-     * reference or by value, are 54 at best. */
+    /* fakematch (register allocation): the text kept in a struct of its own.
+     * natural: the parameter itself (70 lines off), or a local (60, 29 with
+     * text->glyphs[i] at every use). Only register numbers: the target colours
+     * the text before the compiler's own glyph cursor, so the text is numbered
+     * behind it, as a struct member is and a named local is not
+     * (tools/regfix.py diag). Any struct or array of one does it; the layer
+     * need not be in it (until 12-31 it was).
+     * Tried 12-29: declaration orders, const, copies of the layer. 12-31, about
+     * 2,700 forms: the advances, the glyph and the loop in helpers, by value
+     * and by reference, whole-body helpers (over the inline limit), an iterator
+     * holding text and i (18), a holder with operator-> (12), loops of one turn.
+     * One read less per glyph gives 21, but is one instruction short. */
     struct {
         const TextManager *text;
-        int layer;
     } draw;
     float specialAdvance, normalAdvance, lineAdvance;
 
     draw.text = manager;
-    draw.layer = layer;
     if (!isEnglishVersion()) {
         specialAdvance = sCellNarrowJp[0];
         normalAdvance = sCellFullJp[0];
@@ -1277,7 +1278,7 @@ void TextRenderer::Draw(TextManager *manager, int layer) {
             } else {
                 ctrl.Show(px, py);
             }
-            ctrl.DrawOnce(draw.layer);
+            ctrl.DrawOnce(layer);
             if (glyph < GLYPH_WIDE_COUNT) {
                 cursorX += normalAdvance;
             } else if (draw.text->font == 1) {
