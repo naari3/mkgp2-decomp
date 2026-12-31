@@ -49,7 +49,7 @@ each (`OptionLine`, `OptionLineEngA`, `OptionLineEng`).
 Applied at boot (`BootDispatcher`):
 
 - GAME volume (`sound.volume`, 0–15, default 12): the system and game volume,
-  volume × 128 / 15.
+  volume × 128 / 15 *(measured: testmode: 12 gave 102, ATTRACT 8 gave 68)*.
 - ATTRACT volume (`sound.attractVolume`, 0–15, default 8): the attract loop.
 - `sound.soundMode` and `sound.soundOption`: the two stream buses'
   volumes. The announcer's level is `soundOption` × 2

@@ -23,3 +23,14 @@ the entry is in docs/notes/original_bugs.md.
 | [test_mode_settings.md](test_mode_settings.md) | what the operator's settings change |
 
 Not covered yet: the time-attack ghost.
+
+## Measured in the running game
+
+An entry marked *(measured: NAME)* was also checked in the running game on
+2026-12-31: the PC port built from this source (naari3/mkgp2-pc), run
+without graphics under gdb, with breakpoints that log the game's own
+variables. NAME is the check in mkgp2-pc's `port/tools/behavior_check.py`
+(`python3 -I port/tools/behavior_check.py --iso ISO NAME` runs it again;
+docs/port/behavior_check.md there says how). The port runs this source's
+code, so a check confirms what the code does, not the cabinet's hardware.
+Entries without the mark were only read from the code.

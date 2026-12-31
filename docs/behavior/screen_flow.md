@@ -51,6 +51,10 @@ lights the button lamp. `FLOW_FINISHED` ends the menus and starts the race.
 | item | `clFlowItem` | VS or GP "please wait" |
 | please wait | `clFlowGpPlease`, `clFlowTaPlease`, `clFlowBtPlease` | finished |
 
+*Measured: flow*: without a card, GP went title > card > class > chara >
+camera > cup > round > GP please > finished, and time attack title > card >
+class > chara > camera > course > TA please > finished.
+
 Without a card, and on a round that is not an item-select round, the
 round's three items come from `g_roundItemTable` (`IsItemSelectAllowed`,
 src/game/ItemSelectAllowed.cpp); see

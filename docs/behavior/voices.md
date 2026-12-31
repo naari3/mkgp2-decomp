@@ -11,7 +11,7 @@ include/game/types/KartAudioChannel.h), placed in 3D:
 
 | Line | When (code) |
 | --- | --- |
-| `HOP` | the hop button, before the hop (`clCarObject::MainUpdate`) |
+| `HOP` | the hop input (brake added while the accelerator is held; kart_driving.md), before the hop (`clCarObject::MainUpdate`) |
 | `DRIFT_SHIELD` | a drift starts holding the shield (`PerFrameStep`) |
 | `ROCKET_START` | a rocket start (`ApplyInput`) |
 | `BOOST` | a boost (`clCarObject::ApplyBoost`: the dash mushrooms; not during body damage) |
@@ -23,6 +23,13 @@ include/game/types/KartAudioChannel.h), placed in 3D:
 | `WIN` | first at the goal, or a new best lap (`clCarObject::PlayGoalVoice`, `PlayBestLapVoice` in car.cpp, called from PathManager.cpp) |
 | `BLOWN_UP` / `GOAL_MAMETCH` | at the goal when not first (Mametchi has a line of its own) |
 | `OVERTAKE_1/2` | meant for a gained place, but never plays (docs/notes/original_bugs.md, `PathManager::UpdateAll`) |
+
+*Measured: voices*: items sent at the player's kart in a GP race played
+`SLIP` (banana), `SHELL_HIT` (green shell), `BLOWN_UP` (bomb blast, tornado),
+`CRUSHED` (washtub), `ITEM_HIT` (hammer), `TROUBLE` (thumbtack), `BOOST`
+(dash mushroom) and nothing for the high beam; a wall bump played `BUMP`
+and a hop `HOP`, from the functions named above; no kart played
+`OVERTAKE_1/2` in a whole race.
 
 The challenge games play a win or lose voice per character at the end
 (`g_miniGameResultSounds`, clCGame.cpp; challenges.md).

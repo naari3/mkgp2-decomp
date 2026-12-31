@@ -10,7 +10,7 @@ include/game/KartMovement.h); the computer karts drive differently
 ## A frame
 
 `clCarObject::MainUpdate` (car.cpp; `FrameUpdate` times it): warps and auto runs, steering, the
-item lanes, `UpdateCoinBonus`, the hop button, then `PerFrameStep`, which
+item lanes, `UpdateCoinBonus`, the hop input, then `PerFrameStep`, which
 runs `KartMovement::PhysicsStep` and what follows from it (landing, drift,
 wall bump), and finally the kart-kart collision sweep
 (`clCollPlayer::RunCollisionSweep`).
@@ -37,20 +37,31 @@ kart, then runs `CollisionUpdate` (walls), `UpdateGroundContact`,
   kart's speed curve rises (the accelerator is pressed more) in frames 241 to
   329. If the mark is set when the race starts, the kart gets
   `SPEEDCLASS_ROCKET_START` for 1 second, with its voice and sound.
+  The race starts 302 frames after the drop, and the speed curve keeps
+  rising for about 80 frames after the accelerator goes down, so pressing
+  it from about 1.4 s before the start (84 frames: yes; 95 frames: no)
+  until the start gives a rocket start *(measured: start)*.
 - The movement each frame is scaled by `10 + coinBonus`
   (`ApplyDisplacement` in `PhysicsStep`), see Coins.
 
 ## Hops and drifts
 
-- The hop button (car.cpp, in `MainUpdate`; `TryHop` is the same as a
+- The hop input (car.cpp, in `MainUpdate`; `TryHop` is the same as a
   function) calls `KartMovement::TryJump(1.0)`: refused with fewer than two
   wheels on the ground or while still rising; otherwise an upward speed of
-  12.5 (more when tilted). Not under `ITEMFX_JUMP_FUUIN`.
+  12.5 (more when tilted). Not under `ITEMFX_JUMP_FUUIN`. The input is not a
+  button: it is the brake pressed while the accelerator is held
+  (`InputCmd`, src/game/cmd.cpp, `JUMP_INPUT_ACCEL_ADD_BRAKE`, the default);
+  the item button never hops *(measured: hop: the lift after the first
+  frame is 12.5 × (2 − up) − 1.15 of gravity; a second input while rising
+  is refused)*.
 - A hop that lands starts a drift (`clCarObject::StartDrift`): `jumpBoost`
   set, so `PhysicsStep` adds the kart's `boostExtraSpeed`; the tyres squeal and
-  the kart leans. While it drifts the kart holds `ITEMFX_SHIELD`.
+  the kart leans. While it drifts the kart holds `ITEMFX_SHIELD`
+  *(measured: hop)*.
 - The drift ends (`EndDrift`) once the kart points along its travel again
-  (within 10 degrees), or on a wall bump. Drifts of 5 s or more are counted in
+  (within 10 degrees), or on a wall bump *(measured: hop: drifts ended at
+  0 to 3.8 degrees or on a bump)*. Drifts of 5 s or more are counted in
   the title statistics (`clRankLog::OnDriftEnd`).
 - In the air: `StepAirTime` counts the time; past `airTimeLimit` the fall
   speed limit rises from 35 to 80 (`KartMovement::maxFallSpeed`).
@@ -66,7 +77,9 @@ In `PerFrameStep` a wall bump costs a coin and ends the drift, with a voice
 and `SE_WALL_HIT`, unless `ITEMFX_HEAVY_KINOKO` or `ITEMFX_INVINCIBLE`.
 `wallHitCooldown` goes back to 30 on every frame the kart touches a wall,
 so a kart scraping along a wall pays once, and the next bump counts only
-30 frames after it left the wall (60 at the start of the race).
+30 frames after it left the wall (60 at the start of the race)
+*(measured: walls: 23 coins lost on a race of steering into the walls,
+each where this rule says; front bumps left 0.64 to 0.71 of the speed)*.
 
 ## Other karts
 
@@ -76,7 +89,7 @@ every kart past the goal) before this kart's goal voice. On the first
 contact of a frame (`ItemEffectBus::nextTarget`, cleared each frame) the
 bump sound and voice play and `kartHitCooldown` goes back to 60; a coin is
 lost, and the bump counted for the titles, only when that cooldown had run
-out, so staying in contact costs one coin. No sound, voice or coin loss
+out, so staying in contact costs one coin *(measured: karts)*. No sound, voice or coin loss
 under the heavy mushroom or invincibility.
 An invincible or heavy kart hits a plain one as an item (a hammer hit on a
 kart, a green shell on anything else).
@@ -86,11 +99,14 @@ kart, a green shell on anything else).
 - `coinCount` is the kart's coins. `UpdateCoinBonus` turns them into a
   bonus of 0.4 / 15 per coin, at most 0.4 at 15 coins, eased 0.1 a frame
   (`coinBonusSmoothed` → `KartMovement::coinBonus`). The movement scale is
-  `10 + coinBonus`, so 15 coins move the kart 4 % further each frame.
+  `10 + coinBonus`, so 15 coins move the kart 4 % further each frame
+  *(measured: coins: distance / speed 10.0 at 0 coins and 10.4 at 15; time
+  attack laps 47.90 s with 0 coins, 46.17 s with 15)*.
 - In versus the catch-up is added to the same bonus
   (`KartMovement_UpdateCatchUp`, car_CatchUp.inc): +0.625 for a kart one
-  path node behind the leading human, up to +1.25 at three, held 120 frames
-  after it catches up, and -0.05 for the leader and once the hold is over. `clCarObject::GetCurrentSpeed`
+  path node behind the leading human, up to +1.25 at three (0.9375 at two),
+  held 120 frames after it catches up, and -0.05 for the leader and once
+  the hold is over *(measured: versus, two linked copies)*. `clCarObject::GetCurrentSpeed`
   (`KartMovement::CalcSpeedWithCoinBonus`) includes it.
 - The chase camera pulls back further with more coins (coins / 15), but
   never further than the kart's speed ratio allows; the banana train adds

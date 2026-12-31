@@ -32,16 +32,19 @@ HUD, the sounds) only reads these bits.
 
 1. Nothing happens during an auto run (`autoRun->HasZone()`), while body
    damage plays, while the effect table's hit guard runs, or within 45 frames
-   of the last item hit (`itemHitCooldown`).
+   of the last item hit (`itemHitCooldown`) *(measured: hits: a banana 15
+   frames into the cooldown was refused, one after it was taken)*.
 2. `ItemEffectBus::MarkItemStruck(id)` sets `ITEMFX_ITEM_STRUCK` for the frame
    and refuses the hit under `ITEMFX_SHIELD`, `ITEMFX_HANSYA_SHIELD`,
    `ITEMFX_REIKONKA` or `ITEMFX_ITEM_HIT`. A drifting kart holds the shield
    (kart_driving.md), so a drift blocks hits; the title statistics count
-   that (`clRankLog::OnShieldBlock`).
+   that (`clRankLog::OnShieldBlock`) *(measured: hits: a banana on a drifting
+   kart was refused and took no coin)*.
 3. The body-damage items go to `ItemStateBlock::TryStart` first. When one
    starts, the kart stops (`Car_ScaleSpeed(0)`), loses a coin
    (`LoseHitCoin`), its hop and its own running item are cancelled, and 45
-   frames of item cooldown start.
+   frames of item cooldown start *(measured: hits, for every body-damage
+   item below)*.
 4. Every other item goes to `ItemEffectTable::Apply`, which starts a timed
    effect from the table and also costs a coin.
 
@@ -64,7 +67,12 @@ The actions are in src/game/CarBodyDamage.cpp (`CarDamageActions`):
 | `sTrapItems` (11) | bananas, the electric stick, Rally X … | `TryArmSlip`: a spin-out of 30–60 frames, turning away from the side the item is on |
 | `sExplosionItems` (9) | Bob-omb, bomb blast, black shell, Chain Chomp, the dimension bombs … | `TryArmFly`: thrown up and tumbling; the camera rises |
 | `sTornadoItems` (1) | the tornado | `TornadoLift`: circles and rises, then falls |
-| `sBossGrabItems` (1) | Boss Galaga | `BossGrab` for 60 frames; the camera holds still |
+| `sBossGrabItems` (1) | Boss Galaga | `BossGrab` holds the kart 60 frames, then the damage lasts until it lands (75 frames in all, measured); the camera holds still |
+
+Measured body damage, from the hit to the end of the action, on a kart
+driving at speed in a GP race *(measured: hits)*: green shell 26 frames,
+hammer M 78, banana 30, jumbo banana 60, electric stick 60, bomb blast 61,
+tornado 96, Boss Galaga 75.
 
 Mario and Luigi are not hit by the M and L blocks (TryStartByCategory).
 While an action plays the kart takes no input (`clCarObject::HoldForDamage`)
@@ -81,7 +89,8 @@ when it ends (`TickLanes`, `ItemEffectLane::Resume`).
   a hit or a dash) and the mushroom hammer, the monster hammer and the mushroom powder (at
 random).
   A black shell coming out of the remap is sent back as a body-damage hit.
-- The dash mushroom just boosts (`ApplyBoost(SPEEDCLASS_DASH, 3 s)`).
+- The dash mushroom just boosts (`ApplyBoost(SPEEDCLASS_DASH, 3 s)`), with
+  no coin lost *(measured: hits)*.
 - Any other item with a row in `sItemEffectDescs` (58 rows) starts it in the
   row's lane (`OnHit`, `ItemEffectLane::Start`). A row gives: frames the kart
   is guarded against further hits (`hitGuardFrames`: 30 in 53 rows, 10 for the washtubs and the bean
@@ -94,7 +103,11 @@ random).
   steering effect (`steerKind`: locked, shaking, sticky, split, delayed …),
   a speed or grip scale, a screen effect (fade, flash, spin), whether the
   kart stops dead (`impactKind`), and an extra function (the mushroom boost,
-  the thwomp, the klaxon's jump).
+  the thwomp, the klaxon's jump). A lane lasts its row's length, and each
+  such hit costs a coin *(measured: hits: the lane's timer ran 479 frames
+  for Teresa, 179 for the thumbtack, 11 for the washtub, 299 for the
+  genkaku mushroom, 119 for the high beam, 1799 for the graffiti pen: the
+  length less the frame it starts on)*.
 - `TickStatus` runs the effects that need a frame each: the thunder cloud
   strikes, big tyres grow and shrink at random every 21 frames, the gummy
   squashes the kart over 120 frames, the bunny ears hop every half second,

@@ -87,6 +87,14 @@ The host runs the race and sends a `CommRingEntry` per frame
 `clGameBattle::Update`: the host waits (up to 4 frames) while a cabinet is
 2 or more inputs behind (the largest `lag`); a client with no host frame
 queued waits until two have arrived (`CommBroadcast_PendingCount`), which
-keeps it a frame behind the host. A link error during either wait leaves
+keeps it a frame behind the host. That wait can only happen before the
+first frame comes: `PCBComm_Process` moves the client's read index on only
+while it stays short of the write index, so once a frame has come one entry
+always counts as queued, and a client that runs out of new frames runs the
+newest one again instead of waiting *(measured: link, two linked copies of
+the port with the arcade program's waiting rule, `MKGP2PC_LINK_PACE=0`:
+with the client at 30 frames a second the host waited one frame on 498 of
+2003 steps, at lags of 2 to 4; with the host at 30 the client never waited
+and ran the same entry again on 2263 of 4409 frames)*. A link error during either wait leaves
 the race (`g_pcbLinkError`). Every cabinet then steps all karts from the
 same inputs.

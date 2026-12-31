@@ -14,7 +14,12 @@ For the local player the constructor looks for a course camera in
 5; an entry may match any of them). With one, the race opens with three
 shots of the course of 120 frames each (`clPlayCamera::Tick`: the eye moves
 from one point to another while looking at a third), each fading in and out
-over 20 frames (`FadeAtCut`). Without one there is no intro.
+over 20 frames (`FadeAtCut`). Without one there is no intro. The fade out
+starts after frame 100 of a shot at 0.05 a frame, so it reaches 0.9, not
+full black, by the cut. Time attack has no intro: clGameTimeAttack makes the
+player's kart with the camera argument 0, which the camera takes as
+`isPlayer` *(measured: camera: GP 361 frames, shots of 120, 120 and 121;
+black 0 on frame 20 of a shot; time attack none)*.
 
 ## Following the kart
 

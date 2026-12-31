@@ -35,6 +35,9 @@ those in the source on 2026-12-30.
   3 frames (`(timer / 3) % ItemSelect_SlotCount()`).
 - `StopSpin`: the item button stops it on the slot shown at that moment.
   Without a press, the rolled slot is taken.
+- *Measured: roulette*: without a press the item came 120 frames after the
+  box; 16 of 16 presses stopped on the slot shown; in 18 spins a rolled slot
+  never equalled the last one.
 - At 0 (`ItemSelect::Update`): the kart equips the slot's item
   (`KartDriver::EquipItem`), the uses are set by `UsesOf` (3 for the
   ITEM_TRIPLE_* items, else 1), the stop sound and the item voice play.

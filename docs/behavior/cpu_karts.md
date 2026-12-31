@@ -53,7 +53,11 @@ phase, `g_aiStartPhaseFrames`):
   the course's path points) and catches up when further. Catching up gives
   +4.2 per waypoint past `followDistance` (written 2.4 × 1.75) for 240
   frames, holding back -2.4 per waypoint for 120 frames; the bonus is added
-  only on the frame the pace state starts;
+  only on the frame the pace state starts. The pace timer counts only while
+  the kart is not first (rank 0 keeps it where it is), so a kart that leads
+  stays in its state: catch-ups of 252 to 320 frames were seen, and a kart
+  leading from the start stayed in its state 2586 frames, its timer at 1
+  *(measured: cpu)*;
 - lap bonus (`AI_CalcLapSpeedBonus`, clEnemyParam.cpp): by laps done,
   waypoint range and rank, from the course's table or the fallbacks;
 - player-state bonus (`CalcItemSpeedBonus`): + boost bonus while the last
@@ -77,13 +81,16 @@ nodes behind the leading human) it raises boostSpeed/Accel/Grip, turns off the w
 0.625 to the kart's speed bonus at a gap of 1, growing to 1.25 at a gap of 3
 (`sCatchUpSteps`, car.cpp); the first step holds 120 frames after the kart
 has caught up (`clCarObject::catchUpFrames`); after that the kart gets
--0.05 (kart_driving.md).
+-0.05 (kart_driving.md; *measured: versus*).
 
 ## Items
 
 - Getting one: an item box hit (`HasItemBoxHit`) draws from the kart's list
   (`clEnemyParam::GetItemList`, `ReplayRandCursor_Advance`). The linked host
-  draws every kart from kart 0's list.
+  draws every kart from kart 0's list. The draw does not depend on the
+  kart's rank: one cursor shared by all the computer karts moves one step a
+  draw, and the kart gets `list[cursor % 3]` *(measured: cpuitems: 74 draws
+  in a GP race, all five karts on list 1 = items 93, 57, 148)*.
 - Using it (`clEnemyThinkBoxInterface::UpdateItemUseLogic`, GP;
   `DecideAndUseItem`, linked host):
   - nothing while `AI_IsItemUseAllowed` says no (a rule by lap and waypoint
@@ -107,7 +114,11 @@ has caught up (`clCarObject::catchUpFrames`); after that the kart gets
   speed range: `clEnemyThink::Update` multiplies min/max by the drive's
   `GetSpeedFactor` (the table's driveParam) and the posture's scale; below 1
   the speed is set at once (`SetSpeedImmediate`), else eased
-  (`AccelInterpolate`, the tuning's accelRate).
+  (`AccelInterpolate`, the tuning's accelRate). `AccelInterpolate` moves the
+  range's min and max by 10 × 1000 × accelRate a frame, and
+  `clEnemyRunInterface::UpdateMovement` moves them by the same step again in
+  the same frame, so a range far from its target moves twice that step a
+  frame *(measured: cpu)*.
 - Drive types (`EnemyDriveType`, include/game/EnemyItemTable.h): weaves and
   veers bias the yaw; `DRIVE_ITEM_LOCK` locks the item; `DRIVE_SHRINK` /
   `DRIVE_SQUASH` scale the model; `DRIVE_JUMP` (ITEM_USA_MIMI) makes the kart
