@@ -39,8 +39,15 @@ Not run, by reason:
 - Debug menus and test screens only (clMiyazaki, clItemViewer, clEzTop,
   the test menu, the attract debug overlay, `dn_stadium__long.bin`): not
   reached in play; the code path is plain.
-- Need linked cabinets, a card or the card dispenser (the versus think box,
-  the course pick of a linked game, card parsing and ejects, JVS replies).
+- Linked cabinets and cards: the versus think box, the versus course pick
+  and the last-items question were measured with two linked copies and a
+  card bought in the game. Not run: a card of the first game whose data
+  overflows (`LegacyCardData::Unpack`; no such card is at hand); the empty
+  dispenser at the eject of a first-game card (`OldCardRewrite::EjectFailed`:
+  under the debugger the game waits in its network code at that offer, and
+  the error number is a heap leftover the PC cannot match anyway); the null
+  panel of `clMnCardRenew::Eject` and the name copy of `clEName3D`, both
+  patched in the PC port; JVS replies (the port has no JVS board).
 - Depend on what a register holds (`clCSSceneAccoladeTA::DrawResult`,
   `Kakukaku_FollowItem`, `clCarObject::Respond`): the PC port does not keep
   the console's registers, so it cannot show the console's result.
@@ -54,8 +61,8 @@ Not run, by reason:
 
 | Function | File | What happens | Sure |
 |---|---|---|---|
-| `clEnemyThinkBoxVSsvr::CalcTargetSpeed` | clEnemyThinkBox.cpp | The rank check compares the kart's rank with itself, so it is never true. | asm |
-| `clEnemyThinkBoxVSsvr::UpdateKart` | clEnemyThinkBox.cpp | Every kart picks from kart 0's item list. | asm |
+| `clEnemyThinkBoxVSsvr::CalcTargetSpeed` | clEnemyThinkBox.cpp | The rank check compares the kart's rank with itself, so it is never true. (measured: bug_check vs-cpu) | asm |
+| `clEnemyThinkBoxVSsvr::UpdateKart` | clEnemyThinkBox.cpp | Every kart picks from kart 0's item list. It changes nothing in play: FillItemListIds picks each kart's list with PseudoRandom_NextIndex, which in versus returns the frame's shared seed, so every computer kart is given the same list. (measured: bug_check vs-cpu) | asm |
 | `clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus` | clEnemyThinkBox.cpp | `boostTimer` and `hitTimer` belong to the think box, not the kart, so with several computer karts they count down once per kart each frame (the timers are at this+0x1C/0x24 in the target, and every kart's CalcTargetSpeed calls it). (measured: bug_check cpu-timers) | asm |
 | `clEnemyHitPress::Update` | clEnemyHitPosture.cpp | The timer starts at 30 and the third test repeats `e < 30` (probably 70 was meant), so only the first stage of the press reaction ever runs. | asm |
 | `clEnemyRunInterface::CalcRivalAvoidance` | clEnemyRunInterface.cpp | Both wall probes write the same result, so only the second counts; a squared distance is compared with 1000. | asm |
@@ -86,7 +93,7 @@ Not run, by reason:
 | smoke box table | dnBress.cpp | The box sizes are read two points past each list (probably `end[t] - start[t]` was meant), so the second row runs into the next table. | asm |
 | `clCGameDemoYI::Draw` | clCGameDemoYI.cpp | Adds 20 to the top plane's x, y, z and d, where widening the frustum would add to the d of each plane. | asm |
 | `clFaceEffect::~clFaceEffect` | FaceEffect.cpp | Releases RES_NAMCAM_ICON (0x540), which the class never loads: the release is the only use of 0x540 in FaceEffect's code. | asm |
-| `clFlowCourse::Update` | flow_course.cpp | STATE_VS_SHOW_PICK tests the local `selection > 8` to decide whether the agreed row starts from the second page. Course 8 is on the second page, so a cabinet whose own choice was course 8 (page already scrolled) starts the chosen row 640 pixels to the right of where it was drawn (the target compares this+0x8, selection, with 8 and branches on ble; UpdateRemoteIcons tests `selection >= 8` for the same page). | asm |
+| `clFlowCourse::Update` | flow_course.cpp | STATE_VS_SHOW_PICK tests the local `selection > 8` to decide whether the agreed row starts from the second page. Course 8 is on the second page, so a cabinet whose own choice was course 8 (page already scrolled) starts the chosen row 640 pixels to the right of where it was drawn (the target compares this+0x8, selection, with 8 and branches on ble; UpdateRemoteIcons tests `selection >= 8` for the same page). (measured: bug_check vs-course) | asm |
 | `clFlowRound::CreateTile` | clFlowRound.cpp | Flips the selected tile's 10-pixel (chosen: 15) offset for `j == 2 \|\| j == 4`, but the tiles are 0-3, so only tile 2 is flipped: tiles 0 and 2, both in the upper row (y 200), move in opposite directions (the target compares j with 2 and then with 4). | asm |
 | `clFlowClass::TickConfirm` | clFlowClass.cpp | Passes the flags selectedSpecial (cursor on 150 cc) and indicatorStarted (set from frame 10 of a solo game) to SpriteHandle_Destroy as if they were handles, so with either set it clears keep and hasCallback of sprite handle 1, which belongs to whatever sprite took the first pool entry. | asm |
 | `OldCardRewrite::EjectFailed` | flowcard/old_card_rewrite.hpp | An empty dispenser during the eject sets the error text but not errCode, and the constructor never sets errCode (it stores +0x21 and +0x2C, not +0x24), so the error screen's "E" line shows whatever the allocation held, if not 0. CardRenew and NewCardBuy start errCode at 0. | asm |
@@ -128,8 +135,8 @@ Not run, by reason:
 | `Item_WaraiBukuro_ClingToKart` (`Swing`) | Item_WaraiBukuro.cpp | The laughing bag on a kart advances its swing for the animations 0 (idle), 2 and 3 (the laughs); while it only hangs there it plays animation 4, so it stays still and swings just while it laughs. 0 was probably meant to be 4: the switch above it on the same animation has 4 there. (measured: bug_check bag) | asm |
 | `Item_SealMissile_ClampOn`, `Item_SealMissile_ClampOnJump` | Item_SealMissile.cpp | The sparks where the cans scrape the ground are to fly the way the cans were dragged, but the old position has already been overwritten with the new one, so the direction is always zero; the jump seal passes its velocity, which was set to zero when it clamped on. | asm |
 | `Item_GunyaGummi_BounceInPlace` | Item_GunyaGummi.cpp | The wobble of its size is taken off with an amplitude of 0.2 and put on again with 0.1, so the size drifts and only the easing to 2.0 pulls it back. | asm |
-| `clFlowItem::Update` (ITEMFLOW_INTRO) | clFlowItem.cpp | Before it asks "use the last items again?" it checks three times whether the player owns the last items, but every time looks at the first one (`selected[0]`, the loop index is unused). The second and third are never checked here; `LastItemsPrompt` replaces a locked item only for the unlockable column. | asm |
-| `LastItemsPrompt::TickOpen` | clFlowItem.cpp | The fade-in of the two answers is `(timer - 2) / 3` in integers, so they do not fade: they appear at once on frame 5. | asm |
+| `clFlowItem::Update` (ITEMFLOW_INTRO) | clFlowItem.cpp | Before it asks "use the last items again?" it checks three times whether the player owns the last items, but every time looks at the first one (`selected[0]`, the loop index is unused). The second and third are never checked here; `LastItemsPrompt` replaces a locked item only for the unlockable column. (measured: bug_check last-items) | asm |
+| `LastItemsPrompt::TickOpen` | clFlowItem.cpp | The fade-in of the two answers is `(timer - 2) / 3` in integers, so they do not fade: they appear at once on frame 5. (measured: bug_check last-items) | asm |
 | `ItemEffectBus::Commit` | ItemEffectBus.cpp | The tyre effects are one else-if chain (oil, puncture, odd tyres, snow) that only acts when a flag starts. When oil ends on a kart that is punctured or snowed on, the next flag in the chain was already set, so nothing is done and the tyres keep the oil stage until that effect ends too. | asm |
 | `Item_KuppaShell_Held` | ItemObject_KuppaShell.cpp | Rolling, the shell works out the sideways slope of the ground (Item_ProbeLateralGroundPitch) and drops the result, so it leans only forwards; the same shell fading out (KuppaShell_RollFade) puts it into `rotation.z`. | asm |
 | `TextManager::ApplyAlign` | TextRenderer_Draw.cpp | Measures every glyph a full cell wide (`fadds f31, f31, f1` for each, no test), but TextRenderer::Draw advances the normal font's one-byte glyphs by the narrow cell (12 of 16 pixels in Japanese, 10 of 12 in English). Centred or right-aligned text with one-byte characters (numbers, Latin letters) therefore sits too far left: by 2 pixels (Japanese) or 1 pixel (English) per such character before the last, when centred. Only the last glyph is measured by its own width. | asm |
