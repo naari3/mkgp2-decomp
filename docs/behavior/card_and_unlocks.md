@@ -34,9 +34,20 @@ What it holds:
 - the coin mileage (`coinMilage`, up to 99999, `AddCoinMilage`);
 - the title (`title`, `titleParam`, `titleName`), the play count, the streak
   (`IncStreak`, up to 31);
-- `playsLeft` (REMAIN): 50 on a new card, one less each game
-  (`PlayerData_UsePlay`, src/game/clGameMain.cpp). A card at 0 is not played
-  and the result asks for a renewal (`clRsCard`, src/game/clRsCard.cpp).
+- `playsLeft` (REMAIN): 50 on a new card, one less each race
+  (`PlayerData_UsePlay`, src/game/clGameMain.cpp). A card at 0 is not played:
+  the card screen offers a renewal for the price of a new card
+  (`clMnCardRenew`, src/game/MnCardRenew.cpp; from `clRsCard`,
+  src/game/clRsCard.cpp). Renewed, the old card is written once more with
+  `update` set and given back, and a new card from the dispenser gets
+  everything with 50 plays; not renewed, the card is given back unchanged
+  and the game goes on without it.
+
+Seen playing the PC port (mkgp2-pc docs/port/census.md section 97, `port/tools/card_life.py`):
+every GP race takes a play, a continued one too; the cup's challenge game
+and the time attack's second pass after the goal do not. The play count
+stops at 50. A game ended in the middle of a race leaves the card as it was
+before that game (it is written at the end).
 
 A new card (`PlayerData::Reset`) has the first 14 items, volume 2, the
 photo and live voice on and nothing else.
@@ -96,7 +107,10 @@ After each race the coins earned (`CalcEarnedCoins`, src/game/CoinMilage.cpp:
 coins picked up, 5 for reaching the coin goal, a place bonus of 10/8/6/5 in
 GP or 20/15/12/10 in versus, and in time attack a bonus against par time:
 20–10 at 100cc, 25–10 at 150cc, plus 10 for 1st at 150cc on a course already
-cleared) are added to the card's mileage (`csSceneCoinMilage`).
+cleared) are added to the card's mileage (`csSceneCoinMilage`). A GP win that
+opens the cup's challenge game shows no coins after the race: the challenge's
+result adds the race's coins and the challenge's together
+(`AddChallengeCoins` adds to `g_earnedCoins`, which still holds the race's).
 `CheckCoinMilestones` walks the 93 milestones of `g_coinMilestones`, one every
 40 coins from 30 to 3670, then 4000:
 
@@ -115,6 +129,10 @@ The kart select reads the karts from the mileage itself
 offers every original kart.
 
 ### Time attack
+
+The record on the card (`raceTime` and the rest) is the run just finished,
+faster or slower than the one before (`StoreTaRun`, clCSSceneAccoladeTA.cpp):
+it is what the time attack password shows, not a best time.
 
 At 150cc a course is marked completed for a time under the course's record
 with the ghost off (`clGameTimeAttack::RecordCourseResult`), or visited for
