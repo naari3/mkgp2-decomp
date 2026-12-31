@@ -8,14 +8,19 @@ other contributors' agents. This file is everything an agent needs to start;
 the linked pages hold the detail. The PC port is a separate repository,
 naari3/mkgp2-pc, with its own `AGENTS.md`.
 
-**Where the work is (2026-12-23).** Matching is finished: 7612 of 7612
-functions, no NonMatching unit, no game inline asm. What is left is **source
-restoration**: bringing matched code back to the form of the original source
-(natural forms for marked fakematches, names, typed data tables, one
-definition per type, data owned by the unit that uses it). Start new work
-there: `docs/open_work.md` section C, the numbers of
-`python3 -I tools/restoration.py`, and
-<https://naari3.github.io/mkgp2-decomp/restoration.html>.
+**Where the work is (2026-12-31).** Matching is finished: 7612 of 7612
+functions, no NonMatching unit, no game inline asm. Source restoration
+(bringing matched code back to the form of the original source: names,
+typed data, one definition per type, data owned by the unit that uses it)
+is at its goal on every measure of
+<https://naari3.github.io/mkgp2-decomp/restoration.html>, or what is left
+has a written reason (23 marked fakematches stay until a natural form
+matches). What is left is in `docs/open_work.md`: its "Still workable" list
+is empty, and "Blocked" says why each remaining item stays. Work that still goes on:
+reading the source for odd code and better names, `docs/behavior/` (how the
+game behaves, measured in the PC port's running game) and
+`docs/notes/original_bugs.md`. Refresh the numbers with
+`python3 -I tools/restoration.py` before relying on them.
 
 ## 1. Set up a fresh clone
 
@@ -66,10 +71,11 @@ not the way to set up anyone else's machine.
 1. `docs/matching_rules.md`: section 0 lists what changed recently, then
    claims, what counts as done, accepted source, compiler versions, data and
    pools, C++ conventions, what to try before giving up.
-2. `docs/open_work.md`: what is left, cut into pieces that can run in
-   parallel, and which pieces share a TU. Section C (source restoration) is
-   where new work goes; "Who is on what" says which pieces already have an
-   agent, and "Do not touch without asking" lists the parked units.
+2. `docs/open_work.md`: what is left and why. "Still workable" holds a
+   piece only when there is a next step to try (empty on 2026-12-31),
+   "Blocked" gives the reason for each remaining item, "Who is on what"
+   says which range each of naari3's threads reads, and "Do not touch
+   without asking" lists the files to leave alone.
 3. `docs/gave_up.md` and `docs/wip/`: every function somebody already tried,
    its best percentage, the remaining diff and the draft. Start from there,
    not from zero.

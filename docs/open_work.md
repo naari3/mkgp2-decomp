@@ -1,10 +1,12 @@
 # Open work, cut for parallel agents
 
-State of 2026-12-30 14:30Z (n3 lane 3), checked against main. Matching is
+State of 2026-12-30 14:30Z (n3 lane 3), checked against main; the numbers
+checked again on 2026-12-31 23:30Z (n3 lane 2, main b22113903). Matching is
 done: 7612 of 7612 functions match, no unit is `NonMatching`, and no game
-function is inline asm. What is left is **source restoration**: the bytes
-are right, but the source is not yet the form the game was written in.
-Every change must leave `main.dol` byte-identical.
+function is inline asm. The work since then is **source restoration**
+(bringing the source back to the form the game was written in): every
+measure below is at its goal, or what is left of it is under "Blocked" with
+the reason. Every change must leave `main.dol` byte-identical.
 
 This file lists only what is open, in two parts: **still workable** (there
 is a next step to try) and **blocked** (with the reason nothing more can be
@@ -69,7 +71,7 @@ an item to someone else.
 - **Marks we recommend keeping; naari3 has not decided**: LavaSplash's
   stand-in classes. If a natural form matches, the mark may go.
 
-## Where the numbers stand (12-30 14:00Z)
+## Where the numbers stand (12-31 23:30Z, main b22113903)
 
 `python3 -I tools/restoration.py`:
 
@@ -83,7 +85,7 @@ an item to someone else.
 | Accesses by byte offset (game) / units named by address / data-only units | 0 / 0 / 0 |
 | Inline-asm functions to become C | 0 (92 functions and 65 blocks are asm in the original SDK too) |
 | Units reordered after compiling / with a declared extab order / NonMatching | 0 / 0 / 0 |
-| Code-generation pragmas in game code | 0 (15 in libraries, each needed) |
+| Code-generation pragmas in game code | 0 (14 in libraries, each needed) |
 | Members still called `unk_` / `field_` | 11 by this count, 14 by `left` |
 | Marked fakematches | 23 comments in 20 files |
 
@@ -96,8 +98,19 @@ an item to someone else.
 | type defined again in another file | 33 | 0 | 2 | 3 | 0 | 0 | 28 |
 | unk / field_ members | 14 | 0 | 1 | 0 | 0 | 10 | 3 |
 | reads and writes by byte offset | 51 | 0 | 0 | 0 | 0 | 0 | 51 |
-| code-generation pragmas | 15 | 0 | 0 | 0 | 0 | 0 | 15 |
+| code-generation pragmas | 14 | 0 | 0 | 0 | 0 | 0 | 14 |
 | fakematch marks | 23 | 0 | 4 | 5 | 12 | 0 | 2 |
+
+The Pages restoration table also shows "Placeholder argument names: 112 to
+check" (`tools/name_census.py`, kinds `param_def` / `param_decl`, reason
+`check`). Those are the names W7 below read and kept (points, pairs, texture
+coordinates, one-line helpers, by area 45 / 13 / 31 / 23); the census
+keeps them under `check` because none of its rules covers them. The
+dashboard's "713 / 720 files complete": the 7 are the `auto_*` data ranges
+of "Zero data no source defines" below, not source files.
+
+Since 12-30 14:00Z only one library pragma went (acsocket.c's
+`opt_lifetimes`, bc88cab7a); every other number is the same.
 
 Gone since the 12-30 01:20Z list: every data name a source uses (lanes 1,
 2 and 3), the 20 bytes of initialised data with no C definition (lane 1),
@@ -163,9 +176,9 @@ again only if the reason stops holding.
 | Shared steps of the item, effect, menu and challenge files | the history copy, "Shared steps ..." | Each tried and changes the object (stack slots, an extra flag). |
 | Weak names from `tools/extab_user_renames.json` | car.cpp 4, KartMovement.cpp 1, MnCardSys.cpp 1 | car.cpp: two copies of MSL's list helpers the linker keeps only with two names; KartMovement.cpp: a Vec3c local grows the frame; MnCardSys.cpp: an RTTI name nothing reads, which our link drops and the original kept. |
 | Post-compile object rewrites (sdata2 export names, target names) | 2 steps | They do not change main.dol; they only line up objdiff's symbol names. |
-| Zero data no source defines | 6 ranges | `tools/zero_data_survey.py`: g_dvdLoadCallback sits between sysdolphin's wobj.c and class.c; the rest is library data (Debug_BBA, the global destructor chain, errno) and two unread .bss ranges. |
+| Zero data no source defines | 6 ranges, and 176 bytes of strings | `tools/zero_data_survey.py`: g_dvdLoadCallback sits between sysdolphin's wobj.c and class.c; the rest is library data (Debug_BBA, the global destructor chain, errno) and two unread .bss ranges. The strings at .rodata 0x802E9E08 are MemoryManager_Alloc's error messages, whose function the linker dropped. These are the 7 units the dashboard counts as not complete. |
 | Hand prototypes and type copies with a reason | 266 prototypes, 30 data externs, 32 types | A caller view whose code depends on the declared type (AmSys_IsReady tested signed in acLib.cpp, AmJvs_GetNodeCount / GetBaseStatus), SDK and libc functions in game units built without MSL's headers, MusyX of another version (ClSound.cpp), and the SDK's own copies. |
-| Byte-offset accesses and pragmas in libraries | 51, 15 | SDK and library code as its own sources have it (alloc.c, GXFifo.c, THPDec.c's `__THPGetBit`, ...). |
+| Byte-offset accesses and pragmas in libraries | 51, 14 | SDK and library code as its own sources have it (alloc.c, GXFifo.c, THPDec.c's `__THPGetBit`, ...). |
 | RankLog.cpp would be ranklog.cpp | 1 | The name in its strings; a case-only rename breaks Windows checkouts. |
 | Middleware placeholder names | 375 | No public decompilation of the same functions to compare with (triforce, TRK, THP, MusyX, ...). |
 

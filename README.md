@@ -27,7 +27,19 @@ decomp.dev への登録はまだ行っていない。登録手順は `docs/githu
 
 ## Status
 
-Every function (7612 of 7612) is matched and `main.dol` links byte-identical from C/C++ source. The work now is readability: names, types and the original unit layout. See the dashboard above for live numbers.
+Every function (7612 of 7612) is matched and `main.dol` links byte-identical
+from C/C++ source. The source has also been brought back to the original's
+form (classes, names, one definition per type, data in the unit that uses
+it): on the
+[source restoration page](https://naari3.github.io/mkgp2-decomp/restoration.html)
+every measure is at its goal or what is left has a written reason, the
+largest being 23 marked fakematches that stay until a natural form matches
+(2026-12-31). What is left and why: [`docs/open_work.md`](docs/open_work.md).
+The dashboard says 713 of 720 files are complete: the 7 others are not
+source files but 248 bytes of data that no source defines, which the build
+takes from the original (six small zero ranges of library and unread data,
+and the error strings of a function the linker dropped). See the dashboard
+above for live numbers.
 
 | | Value |
 | --- | --- |
@@ -86,6 +98,11 @@ docs/                 # source_map.md (where the game's code is), matching_rules
 ```
 
 ## Related projects
+
+- [`mkgp2-pc`](https://github.com/naari3/mkgp2-pc) — the PC port: these
+  sources compiled with clang as a 32-bit Windows and Linux program, with
+  the PC-only changes kept as patches there. Start with its
+  `docs/port/README.md`.
 
 - [`mkgp2-patch`](https://github.com/naari3/mkgp2-patch) — Kamek patch and
   Ghidra-driven analysis (`mkgp2docs/`). Symbol names and struct layouts are
