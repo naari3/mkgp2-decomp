@@ -19,7 +19,6 @@
 #include "game/TestMenuPage.h"
 #include <dolphin/os/OSTime.h>
 #include "game/types/VoiceClip.h"
-#include "game/FloatStep.h"
 
 struct clLiveTest : clJobRunner {
     clLiveTest() {
@@ -72,7 +71,8 @@ int clLiveTest::Update() {
     }
     value = input->GetBrake();
     if (value > 0.1f) {
-        Float_StepDown(&clip->length, 0.08f * (value - 0.1f), 0.0f);
+        clip->length -= 0.08f * (value - 0.1f);
+        if (clip->length < 0.0f) clip->length = 0.0f;
     }
     if (input->IsPressed(INPUT_SERVICE)) {
         selection++;

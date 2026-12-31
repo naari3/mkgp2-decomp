@@ -280,7 +280,7 @@ void clEnemyThink::Update() {
         float speed = run->GetSpeed() / 1000.0f / 10.0f;
         int path = run->GetPath();
         int waypoint = run->GetWaypointIndex();
-        OverlayText(1, 1, row, "GRID %d: speed %6.2f(km/h) line %d-%d", kartId, path, waypoint, speed);
+        OverlayText(1, 1, row, "GRID %d: speed %6.2f(km/h) line %d-%d", kartId, speed, path, waypoint);
     }
 }
 
@@ -438,16 +438,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     Vec3c velocity;
     velocity.Set(itemObj->velocity.x, itemObj->velocity.y, itemObj->velocity.z);
     Vec3c direction(velocity.x, velocity.y, velocity.z);
-    float length = sqrtf((float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
-                   (float)direction.z * (float)direction.z);
-    if (length <= 0.0f) {
-        direction.z = 0.0f;
-        direction.y = 0.0f;
-        direction.x = 0.0f;
-    } else {
-        float scale = 1.0f / length;
-        direction.Scale(scale);
-    }
+    direction.Normalize();
     if (item == ITEM_NAZO_NO_TAMAGO) {
         int variants[3] = { ITEM_KINOKO_HOU_2_HIT, ITEM_TERESA, ITEM_BLACK_KOURA }; /* what the egg hatched into */
         item = variants[ItemObject_GetWorkByte(itemObj, 0)];
