@@ -323,8 +323,8 @@ void KartAudioChannel::PlayItemHitVoice(int itemId) {
     case ITEM_BANANA:
     case ITEM_GOLD_BANANA:
     case ITEM_JUMBO_BANANA:
-    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), not ITEM_*_X2 here;
-     * car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
+    /* 0x121: past the end of g_itemClassTable (278 rows), not ITEM_ENRAKU_X3 here;
+     * no code found passes it. */
     case 0x121:
         PlayVoice(CHARAVOICE_SLIP);
         break;

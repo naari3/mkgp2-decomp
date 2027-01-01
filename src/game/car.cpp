@@ -90,7 +90,7 @@ struct ItemSecondaryLane {
     clCarObject *owner;          /* 0x0 */
     unsigned char active;        /* 0x4 */
     int itemId;                  /* 0x8: the item effect running on this lane, -1 for none */
-    float blend;                 /* 0xc */
+    float secondsLeft;           /* 0xc: how long the item lasts (Handle), counted down by TickTimeout */
     int Handle(int itemId);
     void Confirm();
     inline void Clear();
@@ -169,8 +169,10 @@ struct ItemEffectLane {
     int timer;                         /* +0x04: frames left */
     const struct ItemEffectDesc *desc; /* +0x08 */
     ItemObject *itemObj;                     /* +0x0c: the item object that caused it, or 0 */
-    int mode;                          /* +0x10 */
-    float blend;                       /* +0x14 */
+    int mode;                          /* +0x10: 0 for an effect that ignores the side, else 1 (hitSide > 0) or 2 */
+    float hitSide;                     /* +0x14: for a row with bySide, +1 when the item is on the side of the
+                                        * kart's x axis, -1 on the other, or the caller's intensity when
+                                        * there is no item object; 1 otherwise. Steering amounts are scaled by it */
     unsigned char HasItem() const { return itemId >= 0; }
     inline void Reset();
     inline void Clear(clCarObject *owner, clEffectSteering *steering, clEffectSpeed *speed);
@@ -274,7 +276,7 @@ struct ItemEffectDesc {
     char pad_0x15[0x3];
     int steerKind;                     /* 0x18: ItemSteerKind, the wheel effect */
     float steerDuration;               /* 0x1c: seconds */
-    float steerScale;                  /* 0x20: the effect's value, times the lane's blend
+    float steerScale;                  /* 0x20: the effect's value, times the lane's hitSide
                                         * (SCALE takes it as is, SPLIT and DELAY as their count) */
     float steerArg1;                   /* 0x24: the Init function's further arguments, in order */
     float steerArg2;                   /* 0x28 */
@@ -472,8 +474,8 @@ static const BossGrabItem sBossGrabItems[1] = {
     {ITEM_BOSS_GARAGA, 60, -1, -1},
 };
 
-/* The items ItemSecondaryLane::Handle (car_ItemEffectTable.inc) takes on (321
- * and 322 have no names yet). */
+/* The items ItemSecondaryLane::Handle (car_ItemEffectTable.inc) takes on. 321
+ * and 322 (0x141, 0x142) are past ITEM_ID_END: no item has them. */
 static const int sHandledEffectItems[38] = {
     ITEM_DASH_KINOKO, ITEM_STAR, ITEM_PRINCESS_DRINK, ITEM_SHELL_BODY, ITEM_WARIO_CAR, ITEM_TAMAGO_BODY, ITEM_MIRACLE_KINOKO, ITEM_STAR_BANANA,
     ITEM_POWER_ESA, ITEM_MONSTER_SHIELD, ITEM_SPECIAL_COIN_M, ITEM_SPECIAL_COIN_L, ITEM_CAKE, ITEM_NIKU, ITEM_NINNIKU, ITEM_MELON,
@@ -505,7 +507,7 @@ inline ItemStateBlock::ItemStateBlock(clCarObject *o) :
 }
 
 inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
-    owner(o), active(act), itemId(-1), blend(0.0f) {}
+    owner(o), active(act), itemId(-1), secondsLeft(0.0f) {}
 /* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in
  * clEnemyThink.cpp). */
 /* The karts of a race, for the kart-kart collision sweep. */
@@ -531,7 +533,7 @@ inline void ItemEffectLane::Reset() {
     desc = 0;
     itemObj = 0;
     mode = 0;
-    blend = 1.0f;
+    hitSide = 1.0f;
 }
 
 /* The three values are read into locals first. The registers follow the order
@@ -593,7 +595,7 @@ inline void ItemSecondaryLane::Clear() {
         owner->audio->StopSEByItemId(itemId);
         owner->driver->itemBus->ApplyItemEventClear(itemId);
         itemId = -1;
-        blend = 0.0f;
+        secondsLeft = 0.0f;
     }
 }
 
@@ -691,12 +693,12 @@ inline void KartMovement::SetWarpVelocity(const Vec3c &v) {
  * destructor, which is why its four zero stores and its stack slot
  * survive. What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
-/* Counts the lane's item down (blend, 1/60 a frame) and clears it
+/* Counts the lane's item down (secondsLeft, 1/60 a frame) and clears it
  * when the time is up or the banana train has ended. */
 inline void ItemSecondaryLane::TickTimeout() {
     if (itemId >= 0) {
         unsigned char expired = 0;
-        blend -= 1.0f / 60.0f;
+        secondsLeft -= 1.0f / 60.0f;
         switch (itemId) {
         case ITEM_BANANA_TRAIN: {
             if (owner->driver->itemBus->HasFlag(ITEMFX_BANANA_TRAIN_DONE) == 1) {
@@ -705,7 +707,7 @@ inline void ItemSecondaryLane::TickTimeout() {
             break;
         }
         }
-        if (blend < 0.0f || expired == 1) {
+        if (secondsLeft < 0.0f || expired == 1) {
             Clear();
         }
     }
@@ -1411,14 +1413,19 @@ inline void clCarObject::PlaceDriver() {
 }
 
 /* The physics step and what follows from it: the steering board shakes
- * while the kart turns hard or drives on terrain 4; the landing sound, and a
- * landed hop starts a drift; a wall bump costs a coin and ends the drift,
- * with the voice and SE_WALL_HIT, unless ITEMFX_HEAVY_KINOKO or
- * ITEMFX_INVINCIBLE is set (30 frames before the next one counts). A drift
- * ends once the kart points along its travel again (within 10 degrees, or
- * a quick response), with a shake after a long one; until then it holds
- * ITEMFX_SHIELD. Then the position, render matrix and wheels go to the
- * driver model and its item state machine runs. */
+ * while the kart rocks (its up axis turns more than about 2.6 degrees in a
+ * frame) or drives on terrain 4; the landing sound, and a landed hop starts
+ * a drift; a wall bump costs a coin and ends the drift, with the voice and
+ * SE_WALL_HIT, unless ITEMFX_HEAVY_KINOKO or ITEMFX_INVINCIBLE is set (30
+ * frames before the next one counts). A drift ends once the kart points
+ * along its travel again (the sine of the angle under 10 degrees in radians,
+ * about 10.05 degrees) or the tyres grip again (KartMovement::response 0.2
+ * or more); until then it holds ITEMFX_SHIELD. The test runs in the frame
+ * the hop lands, so a hop on a straight ends its drift at once, before the
+ * shield is set. The wheel would shake after the drift if
+ * KartBoost::CheckDriftShake said so, but it always answers 0. Then the
+ * position, render matrix and wheels go to the driver model and its item
+ * state machine runs. */
 void clCarObject::PerFrameStep(unsigned int buttons) {
     Matrix44 previous;
     Vec v_scaled = { 0.0f, 0.0f, 0.0f };
@@ -1434,7 +1441,9 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
     } else {
         movement->SyncPrevMatrices();
     }
-    float fwdSpeed = previous.m[1][0] * movement->orientation.m[1][0] +
+    /* The cosine between last frame's up axis and this one's; then the
+     * wheel's shake level. */
+    float upTilt = previous.m[1][0] * movement->orientation.m[1][0] +
                      previous.m[1][1] * movement->orientation.m[1][1] +
                      previous.m[1][2] * movement->orientation.m[1][2];
     if (rumbleCooldown > 0) {
@@ -1443,11 +1452,11 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
     const unsigned int &terrainL = movement->GetTerrainL();
     const unsigned int &terrainR = movement->GetTerrainR();
     if (GetCurrentSpeed() > 0.0f) {
-        if ((fwdSpeed < 0.999f || terrainL == 4 || terrainR == 4) && rumbleCooldown <= 0) {
+        if ((upTilt < 0.999f || terrainL == 4 || terrainR == 4) && rumbleCooldown <= 0) {
             rumbleSign *= -1.0f;
-            fwdSpeed = 0.7f * rumbleSign;
+            upTilt = 0.7f * rumbleSign;
             if (isPlayer != 0) {
-                StrPcb_GetInstance()->StartShake(3, 3, fwdSpeed);
+                StrPcb_GetInstance()->StartShake(3, 3, upTilt);
             }
             rumbleCooldown = 3;
         }
@@ -1679,8 +1688,10 @@ inline void ItemSecondaryLane::Confirm() {
     owner->driver->itemBus->ApplyItemConfirm(itemId);
 }
 
-/* A drift ends: the title statistics count it, then the tires, the engine sound
- * and the second lane's item go back to normal. */
+/* A drift ends: the title statistics count a drift of 5 s or more, then the
+ * tires and the engine sound go back to normal and ITEMFX_SHIELD is cleared.
+ * That also takes the shield of a held ITEM_SHIELD or food item in the
+ * second lane, so its confirm (visual, sound, flags) runs again. */
 void clCarObject::EndDrift() {
 
     if (drifting != 0 && driftTime >= 5.0f) {
@@ -1692,7 +1703,7 @@ void clCarObject::EndDrift() {
     drifting = 0;
     driftTime = 0.0f;
     movement->unused2D0 = 0;
-    movement->jumpBoost = 0;
+    movement->drifting = 0;
     visual->SetFullTireStrength(0);
     visual->SetTargetLean(0.0f);
     driver->itemBus->ClearMask(ITEMFX_SHIELD);
@@ -1744,7 +1755,7 @@ void clCarObject::EndDrift() {
 void clCarObject::StartDrift() {
     drifting = 1;
     driftTime = 0.0f;
-    movement->jumpBoost = 1;
+    movement->drifting = 1;
     audio->SetMode(KARTAUDIO_DRIFT);
     visual->SetFullTireStrength(1);
     visual->SetTargetLean((steerInput < 0.0f) ? 7.0f : -7.0f);
@@ -1882,8 +1893,8 @@ void clCarObject::PlayItemDecidedVoice() {
 }
 
 /* A course object reaching the kart: only a banana or the electric stick
- * (passed on as id 0x11C) counts, and not during an auto run, body damage
- * or a guarded hit. When it lands it starts the body-damage effect: the
+ * (passed on as ITEM_EVENT_DENGEKI_STICK_TOUCH) counts, and not during an
+ * auto run, body damage or a guarded hit. When it lands it starts the body-damage effect: the
  * hop and item lanes cleared, the hit's item event, visual and sound, and a
  * coin lost. Returns 0 when the hit is not taken. */
 int clCarObject::HandleObstacleHit(
@@ -1904,7 +1915,7 @@ int clCarObject::HandleObstacleHit(
     if (evt->kind == ITEM_BANANA) {
         id = ITEM_BANANA;
     } else if (evt->kind == ITEM_DENGEKI_STICK) {
-        id = 0x11c;
+        id = ITEM_EVENT_DENGEKI_STICK_TOUCH;
     } else {
         return 0;
     }
@@ -2023,9 +2034,10 @@ void clCarObject::PlayHitSE(KartDriver *victim, int channel) {
  * away from the other kart, the bump sound and voice and a lost coin come
  * at most once in 60 frames (none under ITEMFX_HEAVY_KINOKO or
  * ITEMFX_INVINCIBLE), and the karts push apart. Before the goal an
- * invincible or heavy kart hits a plain one as an item: a hammer hit (ids
- * 0x122 and 0x123) on a kart, a green shell on anything else. Returns
- * whether the race has started. */
+ * invincible or heavy kart hits a plain one as an item: a hammer hit
+ * (ITEM_EVENT_STAR_BUMP, ITEM_EVENT_HEAVY_BUMP) on a kart, a green shell on
+ * anything else; a computer kart goes by the hammer alone (clEnemyThink
+ * ignores the id). Returns whether the race has started. */
 unsigned char clCarObject::Collide(KartDriver *victim) {
 
     ItemEffectBus *bus = driver->itemBus;
@@ -2097,7 +2109,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) {
         if (invincible == 1 && victimInvincible == 0) {
             if (victim->slot >= RACESLOT_KART_FIRST && victim->slot <= RACESLOT_KART_LAST) {
                 ev.kind = ITEM_HAMMER_M;
-                victim->hitReaction->ApplyIncomingItem(&ev, 0x122);
+                victim->hitReaction->ApplyIncomingItem(&ev, ITEM_EVENT_STAR_BUMP);
             } else {
                 ev.kind = ITEM_MIDORI_KOURA;
                 victim->hitReaction->ApplyIncomingItem(&ev, -1);
@@ -2108,14 +2120,14 @@ unsigned char clCarObject::Collide(KartDriver *victim) {
         } else if (heavy == 1 && victimHeavy == 0) {
             if (victim->slot >= RACESLOT_KART_FIRST && victim->slot <= RACESLOT_KART_LAST) {
                 ev.kind = ITEM_HAMMER_M;
-                victim->hitReaction->ApplyIncomingItem(&ev, 0x123);
+                victim->hitReaction->ApplyIncomingItem(&ev, ITEM_EVENT_HEAVY_BUMP);
             } else {
                 ev.kind = ITEM_MIDORI_KOURA;
                 victim->hitReaction->ApplyIncomingItem(&ev, -1);
             }
         } else if (heavy == 0 && victimHeavy == 1) {
             ev.kind = ITEM_HAMMER_M;
-            ApplyIncomingItem(&ev, 0x123);
+            ApplyIncomingItem(&ev, ITEM_EVENT_HEAVY_BUMP);
         }
         return 1;
     }

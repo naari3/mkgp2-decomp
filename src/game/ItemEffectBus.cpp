@@ -281,9 +281,8 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
         add = ITEMFX_GUNYA_GUMMI;
         break;
     case ITEM_DENGEKI_STICK:
-    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), not ITEM_*_X2 here;
-     * car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
-    case 0x11C:
+    /* Ids past the end of g_itemClassTable (278 rows), not ITEM_*_X2 here. */
+    case ITEM_EVENT_DENGEKI_STICK_TOUCH:
         add = ITEMFX_DENGEKI_STICK | ITEMFX_ITEM_HIT;
         break;
     case ITEM_HAMMER_L:
@@ -441,7 +440,7 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     case ITEM_SPANNER:
     case ITEM_NISE_MARIO_COIN:
     case ITEM_NEZUMI_BAKUDAN:
-    case 0x11C:
+    case ITEM_EVENT_DENGEKI_STICK_TOUCH:
     case 0x121:
         slipYawRate = 0.0f;
         AddFlags(bits, kGroupBomb);

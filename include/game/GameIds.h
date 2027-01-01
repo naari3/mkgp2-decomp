@@ -1692,7 +1692,14 @@ enum ItemId {
     ITEM_TATUMAKI_HIT_X3 = 0x12D,
     ITEM_BLACK_KOURA_X2 = 0x12E,
     ITEM_BLACK_KOURA_X3 = 0x12F,
-    ITEM_ID_END = 0x130
+    ITEM_ID_END = 0x130,
+    /* Ids the kart's hit code passes on in place of an item, with numbers of
+     * the multiples above (ItemEffectBus, KartVisual, KartAudioChannel and
+     * the effect table take them). */
+    ITEM_EVENT_THUNDER_SHOCK = 0x118,   /* the thunder cloud strikes (ItemEffectTable::TickStatus) */
+    ITEM_EVENT_DENGEKI_STICK_TOUCH = 0x11C, /* a course's electric stick (clCarObject::HandleObstacleHit) */
+    ITEM_EVENT_STAR_BUMP = 0x122,       /* touched by an invincible kart (clCarObject::Collide) */
+    ITEM_EVENT_HEAVY_BUMP = 0x123       /* touched by a heavy kart, or touching one (clCarObject::Collide) */
 };
 
 /* BGM stream ids (clSound::playStream, clSound::*Stream), named after the

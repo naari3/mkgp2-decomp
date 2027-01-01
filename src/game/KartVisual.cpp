@@ -216,8 +216,8 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     int r = 0;
     switch (item) {
     case ITEM_DOKU_BANANA_HOU_2_HIT:
-    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
-     * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
+    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows); the
+     * ones the hit code passes are ITEM_EVENT_* (GameIds.h). */
     case 0x11E:
     case 0x11F:
     case 0x121:
@@ -263,8 +263,8 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
             break;
         case ITEM_DENGEKI_STICK:
         case 0x116:
-        case 0x118:
-        case 0x11C:
+        case ITEM_EVENT_THUNDER_SHOCK:
+        case ITEM_EVENT_DENGEKI_STICK_TOUCH:
             r = KARTVIS_SHOCK_BLINK;
             break;
         case ITEM_TIBIKKO_GUSURI:
@@ -375,8 +375,8 @@ void KartVisual::ClearItemVisual(int item) {
             break;
         case ITEM_DENGEKI_STICK:
         case 0x116:
-        case 0x118:
-        case 0x11C:
+        case ITEM_EVENT_THUNDER_SHOCK:
+        case ITEM_EVENT_DENGEKI_STICK_TOUCH:
             r = KARTVIS_SHOCK_BLINK;
             break;
         case ITEM_HEAVY_KINOKO:
