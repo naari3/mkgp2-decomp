@@ -319,13 +319,13 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float desiredSpeed = desiredVelocity.Length();
         atTargetSpeed = 1;
         if (current < desiredSpeed) atTargetSpeed = 0;
-        if (drifting == 1 && current < boostSpeed + (desiredSpeed+config->boostExtraSpeed)) {
+        if (drifting == 1 && current < boostSpeed + (desiredSpeed+config->driftExtraSpeed)) {
             Vec3c velocity(this->velocity.x, this->velocity.y, this->velocity.z);
             Vec3c desired(desiredVelocity.x, desiredVelocity.y, desiredVelocity.z);
             {
                 Vec3c extra(desired.x, desired.y, desired.z);
                 extra.Normalize();
-                extra.Scale(config->boostExtraSpeed + boostSpeed);
+                extra.Scale(config->driftExtraSpeed + boostSpeed);
                 desired.Add(extra);
                 desired.Scale(0.5f+boostAccel);
                 velocity.Add(desired);
@@ -400,9 +400,9 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             yawThresholdExceeded = 1;
             if (drifting == 1 || spareBoost == 1) {
                 float basis = angle;
-                basis *= config->yawBoostBasis;
+                basis *= config->yawDriftBasis;
                 yawCorrection -= 0.5f * angle;
-                yawCorrection *= yawTurn * config->yawBoostGain;
+                yawCorrection *= yawTurn * config->yawDriftGain;
                 yaw -= basis + yawCorrection;
             } else {
                 float offset = config->yawOffset;

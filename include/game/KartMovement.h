@@ -86,8 +86,8 @@ struct KartMovement {
     /* +0x2BD */ unsigned char airborne;
     /* +0x2BE */ unsigned char landed;
     /* +0x2C0 */ int unused2C0;    /* set to 1 in Init, never read */
-    /* +0x2C4 */ unsigned int terrainL;     /* terrain kind under the kart (KartMovement::UpdateGroundContact) */
-    /* +0x2C8 */ unsigned int terrainR;
+    /* +0x2C4 */ unsigned int terrainL;     /* TerrainFlag word under the kart's centre (UpdateGroundContact) */
+    /* +0x2C8 */ unsigned int terrainR;     /* the same probe: always equal to terrainL */
     /* +0x2CC */ float unused2CC;  /* never used */
     /* +0x2D0 */ unsigned char unused2D0; /* Init leaves it; clCarObject::EndDrift clears it; nothing reads it */
     /* +0x2D4 */ float maxFallSpeed; /* caps fallVelocity; 35 at rest, 80 for a jump (clCGameDN, car.cpp) */
@@ -97,12 +97,12 @@ struct KartMovement {
     /* +0x2E4 */ float boostSpeed;   /* added to the target speed (PhysicsStep) */
     /* +0x2E8 */ float boostAccel;   /* added to the acceleration factor */
     /* +0x2EC */ float boostGrip;    /* added to the grip limit */
-    /* +0x2F0 */ float mueScale;     /* mean terrain slip factor */
-    /* +0x2F4 */ float spdScale;     /* mean terrain traction factor */
+    /* +0x2F0 */ float mueScale;     /* terrain slip factor: scales the lowest response (Terrain_GetSlipFactor) */
+    /* +0x2F4 */ float spdScale;     /* terrain slowdown factor: scales the velocity change (Terrain_GetTractionFactor) */
     /* +0x2F8 */ float gripScale;
     /* +0x2FC */ unsigned char drifting; /* set for a drift (clCarObject::StartDrift to EndDrift): PhysicsStep adds
-                                           config->boostExtraSpeed to the target speed, scales the brake by 0.9 x drag
-                                           and, past yawThreshold, turns by yawBoostBasis and yawBoostGain */
+                                           config->driftExtraSpeed to the target speed, scales the brake by 0.9 x drag
+                                           and, past yawThreshold, turns by yawDriftBasis and yawDriftGain */
     /* +0x2FD */ unsigned char spareBoost; /* never set: PhysicsStep tests it beside drifting */
     /* +0x2FE */ unsigned char atTargetSpeed;  /* nothing reads it */
     /* +0x300 */ float scale;  /* scales the collision box; 1.5 under ITEM_KYODAIKA_KINOKO (car_ItemEffectTable.inc), never reset */
