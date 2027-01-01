@@ -7,17 +7,18 @@ were. These stay, with the reason.
 
 ## Tried, no form matches
 
-- **Terrain.cpp, `Terrain_Unused`** (pool 2.0, 0.0, 1.0, then the timer's 1e6).
-  `TerrainStepper::Push(dx, dz)`, the two lines of Step that use 2.0, as the
-  last function gives the 2.0 and leaves the code alone. Nothing found gives the
-  0.0 and 1.0: the plane height as `TerrainTri::HeightAbove` (4 forms) gives the
-  pool but changes GetGroundHeight (12 words) and GetGroundHeightWithPenetration
-  (31), and RaycastWall stops expanding the stepper; `SafeInverse(b)` gives 1.0
-  before 0.0 and changes 6 and 19 words; the wall loop of RaycastWall as its
-  own function gives 1.0 before 0.0 and 5 more instructions.
-- **clCSPartsTARanking.cpp, `AdjustColumns`** (9, 16). 17 forms; whenever the
-  title loop is expanded from a function, r3 and r4 swap in the unrolled loop
-  (6 of 165 words).
+- **Terrain.cpp, `Terrain_Unused`**: reduced to a bare ScopedTimer. The pool is
+  2.0, 0.0, 1.0, 1e6, 2^52. The first three come from `TerrainStepper::Push` and
+  `TerrainTri::PlaneHeight`, steps of StepAndResolve and GetGroundHeight. The
+  timer's two constants need one more timed function in front of
+  GetGroundHeightWithPenetration. The body of GetGroundHeight as a function of
+  its own gives the pool, but it is too large to be expanded into the wrapper.
+- **clCSPartsTARanking.cpp, `AdjustColumns`** (9, 16 in front of the reverse
+  mark's 394). Called by the constructors, in about 30 forms (the column step,
+  the loop alone, with the sprite, with the start as an argument, every order of
+  the locals), the loop counter and the offset swap r3 and r4 (6 of 165 words).
+  Without it, 394 as an int, a double or a local of ReverseMark's constructor
+  still stands first.
 - **Draw2D.cpp, `Draw2D_SetScreenSize`** (640, 480 before the clock digits). An
   overload `DrawScreenFill(layer, colour)` keeps the code, but its other
   constants then stand in front of the digits too.

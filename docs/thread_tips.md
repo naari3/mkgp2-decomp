@@ -16340,6 +16340,12 @@ same and the stand-in goes away. 14 stand-ins went this way:
 | CreditMgr.cpp | `CreditMgr_DroppedSprite` | `DrawSprite`, called by DrawBannerSprite |
 | clCGameKP.cpp | `DrawDefeat` as a copy | the same member, called by Draw |
 | shadow.cpp | `SetLight` | `Enable()`, the last step of the constructor |
+| Terrain.cpp | the 2, 0, 1 of `Terrain_Unused` | `Push(dx, dz)` and `PlaneHeight(p)`; a bare timer is left |
+
+When the step matches except for two swapped registers, try the order of its
+local declarations: the locals of an expanded function take their registers in
+that order. `PlaneHeight` matches only with `y` declared behind `inv` and the
+result in a local of its own.
 
 The match shows that the boundary can stand there, not that the original had
 it: the names are ours. What did not work, with the forms tried, is in
