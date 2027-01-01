@@ -18,8 +18,8 @@
  * to (" broken before memory", " broken tail memory", "broken memory",
  * "multi free", "arry block free to delete. or one block free to
  * delete[]", "can't memory allocate\nmessage:%s"): a checking heap whose
- * functions the linker dropped. They would stand at the top of this file.
- * They are not reconstructed; their bytes stay in the auto-generated data.
+ * functions the linker dropped. They stand at the top of this file, in
+ * MemoryManager_CheckBlock below.
  */
 #include "libc/stddef.h"
 #include "game/types/ScopedTimer.h"
@@ -29,6 +29,38 @@
 #include "libc/stdio.h"
 #include "game/BootDispatcher.h"
 #include "game/OSAlloc_Game.h"
+
+/* ASSUMED: the checking heap's messages. The linker dropped every function
+ * that used them, but not their strings (.rodata 0x802E9E08..0x802E9EB8,
+ * behind the live functions' messages, so generated last: written first
+ * here). The strings and their order are the original's; which functions
+ * held them, their names and their bodies are not known. This stand-in
+ * has no caller and is dropped the same way. */
+void MemoryManager_CheckBlock(int state, char *tag) {
+    char buf[0x200];
+
+    switch (state) {
+    case 0:
+        DebugPrintf(" broken before memory\n");
+        break;
+    case 1:
+        DebugPrintf(" broken tail memory\n");
+        break;
+    case 2:
+        DebugPrintf("broken memory\n");
+        break;
+    case 3:
+        DebugPrintf("multi free\n");
+        break;
+    case 4:
+        DebugPrintf("arry block free to delete. or one block free to delete[]\n");
+        break;
+    default:
+        snprintf(buf, 0x200, "can't memory allocate\nmessage:%s\n", tag);
+        DebugPrintf(buf);
+        break;
+    }
+}
 static void MemoryManager_CheckReady(void) {
     if (g_memoryManagerReady == 0) {
         char buf[0x200];

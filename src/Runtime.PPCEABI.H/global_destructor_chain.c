@@ -1,6 +1,6 @@
 #include "PowerPC_EABI_Support/Runtime/NMWException.h"
 
-extern DestructorChain *__global_destructor_chain;
+DestructorChain *__global_destructor_chain;
 
 void __destroy_global_chain(void) {
     DestructorChain *iter;

@@ -15,7 +15,7 @@ extern void __flush_cache(void *addr, unsigned long size);
 
 /* as above */
 extern void OSResetSystem(int reset, unsigned long reset_code, int force_menu);
-extern unsigned char Debug_BBA;
+unsigned char Debug_BBA;
 
 __declspec(section ".init") void __check_pad3(void) {
     if ((*(volatile unsigned short *)0x800030E4 & 0xEEF) == 0xEEF) {

@@ -222,7 +222,7 @@ game/MemoryManager_Alloc.cpp:
 	extab       start:0x80005F74 end:0x8000605C
 	extabindex  start:0x8001FC1C end:0x8001FC58
 	.text       start:0x8003ADFC end:0x8003B2D8
-	.rodata     start:0x802E9D90 end:0x802E9E08
+	.rodata     start:0x802E9D90 end:0x802E9EB8
 	.sdata2     start:0x806D24D8 end:0x806D24E8
 
 game/SceneFlow.cpp:
@@ -4011,6 +4011,7 @@ dolphin/os/OSTime.c:
 
 init/__start.c:
 	.init       start:0x80003100 end:0x80003400
+	.sbss       start:0x806D1B98 end:0x806D1BA0
 
 init/__ppc_eabi_init.c:
 	.init       start:0x80003400 end:0x80003458
@@ -4265,6 +4266,7 @@ Runtime.PPCEABI.H/__va_arg.c:
 Runtime.PPCEABI.H/global_destructor_chain.c:
 	.text       start:0x80270BE8 end:0x80270C48
 	.dtors      start:0x802E8988 end:0x802E898C
+	.sbss       start:0x806D1D30 end:0x806D1D38
 
 Runtime.PPCEABI.H/CPlusLibPPC.cp:
 	.text       start:0x80270C48 end:0x80270C78
@@ -4320,6 +4322,9 @@ MSL_C/alloc.c:
 	.rodata     start:0x803F1DF0 end:0x803F1E08
 	.bss        start:0x8067DF78 end:0x8067DFB0
 	.sbss       start:0x806D1D48 end:0x806D1D50
+
+MSL_C/errno.c:
+	.sbss       start:0x806D1D50 end:0x806D1D58
 
 MSL_C/ansi_fp.c:
 	.text       start:0x802743FC end:0x80276350
