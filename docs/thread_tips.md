@@ -957,7 +957,7 @@ trees take about 10 GB with `--keep`.
   configure.py updated). Check afterwards: small data that a part owns out
   of line (.sdata2 local initialisers) gets the whole span and must be
   set by hand; a part made from two files can have clashing prototypes.
-- `tools/reverse_fns.py FILE` rewrites a unit last function first with
+- `tools/reverse_fns.py FILE` (since 2027-01-01: `tools/helpers/reverse_source.py`) rewrites a unit last function first with
   prototypes in front; add "-inline deferred" to its Object line.
 - Some local initialisers (the one in KartTwoPlaneRing_Tick at 0x806D5640,
   `joints` at 0x806D51B4) land in .sdata2 in front of the TU's
@@ -5950,7 +5950,7 @@ the C++ conversion first.
   `Mtx44_Mul`, `Mtx44IdentityLocal`, `Matrix4_CopyInline` ...).
 - Test, three steps, each compared: (1) add `-inline deferred` in
   configure.py: all 55 bodies still match, only the order is reversed;
-  (2) `tools/reverse_unit.py` puts the emitted functions in reverse order:
+  (2) `tools/reverse_unit.py` (since 2027-01-01: `tools/helpers/reverse_source.py`) puts the emitted functions in reverse order:
   main.dol identical; (3) replace a copy by a call to the real function.
   The four PreMultiply functions became `Matrix4 m; Matrix4_Identity(m);
   set four cells; Matrix4_Multiply(destination, source, m);` and match: the
@@ -11535,7 +11535,7 @@ and destructor shapes). Done in this round:
   of its unit), and EName3D.cpp already held `FaceRing::Reset`, written as
   `clENo3D::Reset` plus a rename. Defined last under `-inline deferred` it
   lands first, at 0x802300C8.
-- Mechanical `.cpp` with tools/c_to_cpp.py: CObjLineBuffer, InputMgr, Metrics,
+- Mechanical `.cpp` with tools/c_to_cpp.py (removed 2027-01-01, src/game has no .c left): CObjLineBuffer, InputMgr, Metrics,
   clMiyoshiCardCreate, TransparentDraw, PcbListener, CardPrinterChecker_Draw,
   CardSave_Tick_CaptureAndStart, card_save_trigger, RaceContext, WarpDashMgr,
   ChallengeGoalCamera, csAnim, csAnim_Reset, ResultFx, FlowPanel, LampTester,
@@ -11702,7 +11702,7 @@ What the first pass did:
   symbols.txt for a real member function comes from a `"mangled": "Alias"`
   line in tools/extab_user_renames.json in the defining unit. To give the
   symbol its mangled name, rename it in symbols.txt and the name tables (the
-  identity line then goes), and check with `python3 -I tools/symcheck.py NAME`
+  identity line then goes), and check with `python3 -I tools/symbols_from_elf.py`
   that main.elf has it at that address.
 - Skip an alias that a source file still defines as a free function (a
   stand-in class's constructor mapped onto it, as in clCSSceneAttract's
@@ -14471,7 +14471,7 @@ whose symbol carries a C name through the json (`"__ct__9NameEntryFi":
 "NameEntry_ctor"` in every unit that uses it): rename the symbol to the
 mangled name and delete the keys that then map a name to itself. Leave the
 C name when a C unit calls the function by it (see also "Member functions
-with free-function symbol names" above, and `tools/symcheck.py`).
+with free-function symbol names" above, and `tools/symbols_from_elf.py`).
 
 A file's `static inline` helpers that take `clFlowCup *self` can become
 inline members the same way (12-27: DrawSide, UpdateSides, ShowTile and
