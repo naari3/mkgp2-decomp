@@ -125,6 +125,13 @@ result adds the race's coins and the challenge's together
 | `MILESTONE_ITEM` | the others up to 3670 (56) | an item for the character played (`CardReward_PickForCharacter`: the star while missing, else one of the character's five items, else any character's item not owned) |
 | `MILESTONE_VIEW_UNLOCK` | 4000 | the first-person view (Cancel during a race; clGameSingle, clGameTimeAttack, clGameBattle) |
 
+*Measured* (mkgp2-pc `port/tools/veteran_play.py milestones`, 2027-01-01):
+one race across each of the 93 milestones. Each opened the window of its row,
+with the kart of that row's character, the wig, the item or the view, and the
+card kept the item and the new mileage. A race across three milestones shows
+the three windows in order. A card that owns every item skips an item
+milestone's window.
+
 The kart select reads the karts from the mileage itself
 (`sKartFirstLevelMileage`, `sKartSecondLevelMileage`, kart_class_tables.h;
 `clFlowChara`, `clFlowKart`); a cabinet that does not play with cards
@@ -140,3 +147,30 @@ it is what the time attack password shows, not a best time.
 At 150cc a course is marked completed for a time under the course's record
 with the ghost off (`clGameTimeAttack::RecordCourseResult`), or visited for
 a 1st place with the ghost on; at 100cc a top-three time extends the streak.
+
+## Titles
+
+After each race `DetermineTitle` (RankLog.cpp) picks a title from what the
+race and the card hold, and keeps the first one that differs from the card's.
+It first runs the mode's extra check (GP: `TitleCheck_NewClearedRecord_Race`,
+every front or URA round 3, every 150cc cup, or one cup's round 3 or 7 cleared
+for the first time, with a second set for cards with `missGp`). Then it runs
+the mode's list (`RankLog_GpTitleChecks`, `RankLog_TaTitleChecks`,
+`RankLog_BtTitleChecks`). A title from the list is stored as its
+`SetTitle` id + 0x2D. `clCSSceneGetTitle` shows a new title, and
+`calc_title_params` packs it into TITLE (high four bits of the id and the name
+id) and TITLE-PARAM (low four bits).
+
+Card-driven ones: the coin mileage in 1470-1570, 4000-4100 or 10000-10100
+(checked at the goal, before the coin screen adds the race's coins, so the
+title comes the race after the mileage enters the range), versus wins at 1, 3,
+5 ... 100 (`g_winCountMilestones`), wins + losses a multiple of 100, 30, 10 or 5,
+three wins and no loss, and the time attack streak (100cc; 150cc counts the
+courses completed).
+
+*Measured* (veteran_play.py titles and versus): the three mileage titles, every
+front cup at 100cc (title 2, or 8 with `missGp`), a cup's first clear, the
+streak going from 1 to 2, the 100th versus win, the 100th versus race, and
+three wins with no loss. Each one was given, shown and written to the card.
+Versus at 998 went to 999, and at 999 it stayed at 999.
+
