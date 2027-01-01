@@ -131,11 +131,7 @@ unsigned char TerrainStepper::StepAndResolve()
     float inv = 1.0f / sqrtf(lenSq);
     dx *= inv;
     dz *= inv;
-    pos.x += 2.0f * dx;
-    pos.z += 2.0f * dz;
-    delta[0] = pos.x - samples[index].x;
-    delta[1] = 0.0f;
-    delta[2] = pos.z - samples[index].z;
+    Push(dx, dz);
     samples[index].x = pos.x;
     samples[index].z = pos.z;
     unsigned char hit = FindTriangleAtPosition(samples[index].x,
@@ -341,16 +337,7 @@ unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeight, Vec *out
         TerrainTri *tri = &triangles[i];
         if (tri->minX <= pos->x && tri->maxX >= pos->x && tri->minZ <= pos->z && tri->maxZ >= pos->z) {
             if (tri->OutsideEdges(pos->x, pos->z) == 0) {
-                float y;
-                float b = tri->plane[1];
-                float inv = b;
-
-                if (b != 0.0f) {
-                    inv = 1.0f / b;
-                }
-                y = pos->y;
-                float h = inv * (tri->plane[2] * pos->z + (tri->plane[0] * pos->x + b * y) + tri->plane[3]);
-                *outHeight = y - h;
+                *outHeight = tri->PlaneHeight(pos);
                 if (outNormal != 0) {
                     outNormal->x = tri->plane[0];
                     outNormal->y = tri->plane[1];
@@ -453,14 +440,35 @@ unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, float *outH
     return found;
 }
 
-/* ASSUMED: a function the linker dropped. The file's pool starts with 2.0f,
- * 0.0f, 1.0f and a ScopedTimer's constants (1e6f and 2^52), which no function
- * that survives uses in that order; the function in front of them did. Its
- * name and the rest of its body are not known. */
-void Terrain_Unused(TerrainStepper *stepper)
-{
+/* ASSUMED: a timed function the linker dropped. A ScopedTimer's constants (1e6f
+ * and 2^52) stand in front of Terrain_GetGroundHeightWithPenetration's, so one
+ * was generated before it. Its name and the rest of its body are not known
+ * (docs/notes/assumed_functions.md). */
+void Terrain_Unused() {
     ScopedTimer timer(METRIC_GRCHK);
-    stepper->pos.x = 2.0f;
-    stepper->pos.y = 0.0f;
-    stepper->pos.z = 1.0f;
+}
+
+/* The two steps below are ordinary functions, expanded where they are called;
+ * the linker drops these copies. They are generated first (the unit defers code
+ * generation), so their 2.0f, 0.0f and 1.0f open the file's constants. */
+
+/* The height of the triangle's plane at p's x and z. */
+float TerrainTri::PlaneHeight(const Vec *p) {
+    float b = plane[1];
+    float inv = b;
+    if (b != 0.0f) {
+        inv = 1.0f / b;
+    }
+    float y = p->y;
+    float h = inv * (plane[2] * p->z + (plane[0] * p->x + b * y) + plane[3]);
+    return y - h;
+}
+
+/* Moves the point two units along (dx, dz) and notes the step. */
+void TerrainStepper::Push(float dx, float dz) {
+    pos.x += 2.0f * dx;
+    pos.z += 2.0f * dz;
+    delta[0] = pos.x - samples[index].x;
+    delta[1] = 0.0f;
+    delta[2] = pos.z - samples[index].z;
 }

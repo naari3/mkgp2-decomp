@@ -45,6 +45,7 @@ struct TerrainStepper {
                                         float dz, float *out);
     unsigned char WallSegmentTest(struct TerrainCell *list, struct TerrainSegment *seg);
     unsigned char StepAndResolve();
+    void Push(float dx, float dz);
     unsigned char TriangleEdgeTest(TerrainTri *tri, const TerrainSegment &seg);
     unsigned char WallEdgeTest();
 };

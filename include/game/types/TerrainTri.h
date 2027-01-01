@@ -2,6 +2,7 @@
 #define GAME_TYPES_TERRAINTRI_H
 
 #include "game/types/TerrainVertex.h"
+#include "game/types/Vec.h"
 
 /* One course collision triangle (0x70 bytes): its XZ bounds, corners, edge
  * normals, which edges are walls and its plane. */
@@ -18,6 +19,7 @@ struct TerrainTri {
     int EdgeSide(int edge, float x, float z);
     int OutsideEdges(float x, float z);
     float PlaneSide(float x, float y, float z);
+    float PlaneHeight(const Vec *p);
 };
 
 #endif /* GAME_TYPES_TERRAINTRI_H */
