@@ -11,6 +11,6 @@ unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec *outPos, V
 
 extern CollisionGlobals g_collisionData;
 
-void Collision_SetGlobalData(void *grid, int arg);
+void Collision_SetGlobalData(void *grid, int unused);
 
 #endif /* GAME_TERRAIN_H */

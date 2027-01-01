@@ -8,8 +8,8 @@
 
 extern "C" {
 
-int sprintf(char *s, const char *format, ...);
-size_t strlen(const char *s);
+int sprintf(char *buffer, const char *format, ...);
+size_t strlen(const char *str);
 
 }
 

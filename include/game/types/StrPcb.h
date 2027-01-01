@@ -32,7 +32,7 @@ extern "C++" {
 struct StrPcbBuffer {
     int *p;
 
-    StrPcbBuffer(int *q) : p(q) {}
+    StrPcbBuffer(int *buffer) : p(buffer) {}
     /* Inline: StrPcb_Shutdown expands it, and the copy the constructor's
      * exception table needs (__dt__12StrPcbBufferFv) comes out after the TU's own text. */
     ~StrPcbBuffer()

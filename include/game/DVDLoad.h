@@ -16,7 +16,7 @@ int DVDLoad_WaitIfSamePage(unsigned int offset);
 /* Called for every TEV stage of a material (stage) and after the last one
  * (done), with the arg given to TevStageHook_Begin. */
 typedef void (*TevStageHookFunc)(int result, int arg);
-int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg);
+int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int callbackArg);
 void TevStageHook_End(void);
 float DVDLoad_GetLastReadSec(void);
 float DVDLoad_GetMaxReadSec(void);

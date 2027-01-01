@@ -972,16 +972,16 @@ inline void clEFacePoly::BuildFaceQuads(FaceDrawVec *vertexBase, const FaceDrawV
 /* Transforms the two quads of the face by their two matrices: the plain
  * quads without a photo, the paletted photo's or the standard photo's. */
 /* Transforms the two quads by their two matrices. */
-static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &i, int &j) {
+static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &quadIndex, int &cornerIndex) {
     FaceMtx *matrix;
     const FaceDrawVec *src = quads;
     matrix = world;
     FaceDrawVec *out = vertices;
-    for (i = 0; i < 2; ++i) {
+    for (quadIndex = 0; quadIndex < 2; ++quadIndex) {
         const FaceDrawVec *p;
         FaceDrawVec *quad = out;
         p = src;
-        for (j = 0; j < 4; ++j) {
+        for (cornerIndex = 0; cornerIndex < 4; ++cornerIndex) {
             PSMTXMultVec(*matrix, p, quad);
             ++quad;
             ++p;

@@ -26,7 +26,7 @@ struct ShadowAreaEntry {
     ShadowAreaFaces faces;
     ShadowAreaEdge edges[6];
     ShadowAreaEntry();
-    unsigned char Contains(const Vec3c &p) const;
+    unsigned char Contains(const Vec3c &pos) const;
     int ComputeEdgeNormals(ShadowAreaFaces *src);
 };
 

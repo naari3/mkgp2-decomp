@@ -153,8 +153,8 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *work) {
     }
 }
 
-static void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float len) {
-    Vec3_Scale((1.0f / d) * len, out, v);
+static void BananaTrain_SetLength(Vec *out, const Vec *dir, float dirLength, float len) {
+    Vec3_Scale((1.0f / dirLength) * len, out, dir);
 }
 
 /* Puts item where the banana of the train is. */

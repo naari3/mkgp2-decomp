@@ -25,8 +25,8 @@ Each hit gets a reason when it is not a name still to give:
              lib       outside src/game and include/game, no such decompilation
                        to compare with (the Triforce libraries, most of THP,
                        MusyX, parts of TRK)
-             colour    r, g, b, a together; w, h; u, v (size and texture
-                       coordinates, counted with the colours)
+             colour    r, g, b, a together; w, h; u, v or s, t (size and
+                       texture coordinates, counted with the colours)
              matrix    m for a matrix
              callback  the void * argument of a callback
              setter    the one argument of Set* / Get* / Is* ... (the
@@ -97,7 +97,8 @@ def _param_reason(area, fn, plist, names, name):
     base = fn.split('::')[-1]
     if {'r', 'g', 'b'} <= set(names) and name in ('r', 'g', 'b', 'a'):
         return 'colour'
-    if (name == 'h' and 'w' in names) or (name in ('u', 'v') and {'u', 'v'} <= set(names)):
+    if (name == 'h' and 'w' in names) or (name in ('u', 'v') and {'u', 'v'} <= set(names)) \
+            or (name in ('s', 't') and {'s', 't'} <= set(names)):
         return 'colour'
     if name == 'c' and re.search(r'(?:unsigned\s+(?:short|char)|\bchar|wchar_t|u16)\s*\*?\s*c\b', plist):
         return 'type'

@@ -53,16 +53,16 @@ struct Matrix44 {
         }
     }
     /* Turned by the matrix, without its translation. */
-    void Rotate(Vec *out, const Vec &p) const
+    void Rotate(Vec *out, const Vec &dir) const
     {
-        float z = p.z, y = p.y, x = p.x;
+        float z = dir.z, y = dir.y, x = dir.x;
         out->x = m[0][0] * x + y * m[1][0] + z * m[2][0];
         out->y = m[0][1] * x + y * m[1][1] + z * m[2][1];
         out->z = x * m[0][2] + y * m[1][2] + z * m[2][2];
     }
-    void TransformPoint(Vec *out, const Vec &p) const
+    void TransformPoint(Vec *out, const Vec &point) const
     {
-        float x = p.x, y = p.y, z = p.z;
+        float x = point.x, y = point.y, z = point.z;
         out->x = m[0][0] * x + y * m[1][0] + z * m[2][0] + m[3][0];
         out->y = m[0][1] * x + y * m[1][1] + z * m[2][1] + m[3][1];
         out->z = x * m[0][2] + y * m[1][2] + z * m[2][2] + m[3][2];

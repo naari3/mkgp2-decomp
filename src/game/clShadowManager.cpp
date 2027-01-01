@@ -58,16 +58,16 @@ int ShadowAreaMgr_Destroy()
     return 1;
 }
 
-/* Whether p is on the inner side of all six faces. */
-inline unsigned char ShadowAreaEntry::Contains(const Vec3c &p) const {
+/* Whether pos is on the inner side of all six faces. */
+inline unsigned char ShadowAreaEntry::Contains(const Vec3c &pos) const {
     if (!valid) {
         return 0;
     }
     for (int i = 0; i < 6; i++) {
         Vec3c d;
-        d.x = p.x - edges[i].point.x;
-        d.y = p.y - edges[i].point.y;
-        d.z = p.z - edges[i].point.z;
+        d.x = pos.x - edges[i].point.x;
+        d.y = pos.y - edges[i].point.y;
+        d.z = pos.z - edges[i].point.z;
         if (d.Dot(edges[i].normal) < 0.0f) {
             return 0;
         }

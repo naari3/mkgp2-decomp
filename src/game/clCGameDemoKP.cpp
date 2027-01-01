@@ -126,11 +126,11 @@ static inline void SpreadRing(HSD_JObj *&ring, float open) {
 }
 
 /* The two effect parts fade out from frame 120 to 125. */
-static inline void FadeParts(HSD_JObj *&a, HSD_JObj *&b, float &time) {
-    if (a && b && (time >= 90.0f || time <= 125.0f)) {
+static inline void FadeParts(HSD_JObj *&part0, HSD_JObj *&part1, float &time) {
+    if (part0 && part1 && (time >= 90.0f || time <= 125.0f)) {
         unsigned char level = 255.0f * Saturate<float>((time - 120.0f) / 5.0f, 0.0f, 1.0f);
-        JObjTree_SetAdjustColorAlpha(a, 255 - level);
-        JObjTree_SetAdjustColorAlpha(b, 255 - level);
+        JObjTree_SetAdjustColorAlpha(part0, 255 - level);
+        JObjTree_SetAdjustColorAlpha(part1, 255 - level);
     }
 }
 

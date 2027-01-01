@@ -22,7 +22,7 @@ struct clEnemyThinkManager {
     std::auto_ptr<clEnemyThinkBoxInterface> box;
     clEnemyThinkManager(PathManager *path, clObjCollChecker *coll, int flag);
     ~clEnemyThinkManager();
-    void RenderAll(int arg);
+    void RenderAll(int context);
     void Update();
     void UpdateAll();
     void UpdateKart(int i);

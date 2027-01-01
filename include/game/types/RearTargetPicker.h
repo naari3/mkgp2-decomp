@@ -19,12 +19,12 @@ struct RearTargetPicker {
     RearTarget cur;      /* 0x18 */
 
     RearTargetPicker(KartDriver *kart);
-    void ResetEntry(RearTarget *e)
+    void ResetEntry(RearTarget *entry)
     {
-        if (e == 0) {
-            e = &cur;
+        if (entry == 0) {
+            entry = &cur;
         }
-        e->Reset();
+        entry->Reset();
     }
     int FindRangedTarget(KartDriver *target, RearTarget *result);
     int FindTongueTarget(KartDriver *target, RearTarget *result);

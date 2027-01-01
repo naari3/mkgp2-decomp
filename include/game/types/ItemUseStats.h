@@ -21,7 +21,7 @@ struct ItemUseStats {
     unsigned char pad_16[2];
     int itemId;
     /* hammer is left as allocated */
-    ItemUseStats(KartDriver *p) { owner=p; selfUse=0; thrown=0; dropped=0; used=0; equipped=0; itemId=-1; }
+    ItemUseStats(KartDriver *kart) { owner=kart; selfUse=0; thrown=0; dropped=0; used=0; equipped=0; itemId=-1; }
     void Decrement(int category);
     void Increment(int category);
     int GetEquippedItemId();

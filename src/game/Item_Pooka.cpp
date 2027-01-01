@@ -124,10 +124,10 @@ static void Item_Pooka_HitByItem(ItemObject *self, ItemWorkCommon *work) {
     Item_Pooka_Burst(self, work);
 }
 
-static void Item_GrowScale(ItemObject *self, ItemWorkCommon *work, float *k) {
+static void Item_GrowScale(ItemObject *self, ItemWorkCommon *work, float *ease) {
     Float_StepUp(&work->size, 0.3f, 5.0f);
-    *k = 0.9f * *k + 0.1f;
-    self->scale = *k * work->size;
+    *ease = 0.9f * *ease + 0.1f;
+    self->scale = *ease * work->size;
 }
 
 static void Item_CheckOpenAnim(ItemObject *self) {

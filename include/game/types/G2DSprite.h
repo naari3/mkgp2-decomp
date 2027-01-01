@@ -52,7 +52,7 @@ struct G2DSprite : G2DDrawDesc {
 
     G2DSprite();
     ~G2DSprite() {}
-    G2DSprite(const G2DSprite &o) { *this = o; }
+    G2DSprite(const G2DSprite &other) { *this = other; }
     G2DSprite &operator=(const G2DSprite &o);
 
     /* Position, wrapped into the screen extent. Taking the positions by

@@ -233,17 +233,17 @@ inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
 
 /* Steps the two joint-scale animations and applies them to the item's
  * joints. */
-static void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
-    a->SetSpeed(0.0f);
-    b->SetSpeed(0.0f);
-    a->SetEnabledTimers(self->sprite.frame);
-    b->SetEnabledTimers(self->sprite.frame);
-    a->Step();
-    b->Step();
-    self->sprite.SetJointScaleByName(sBodyJoint, a->GetTotalScaleX(), a->GetTotalScaleY(),
-                                     a->GetTotalScaleZ());
-    self->sprite.SetJointScaleByName(sNozzleJoint, b->GetTotalScaleX(), b->GetTotalScaleY(),
-                                     b->GetTotalScaleZ());
+static void ScaleJointsByAnim(ItemObject *self, AnimState *body, AnimState *nozzle) {
+    body->SetSpeed(0.0f);
+    nozzle->SetSpeed(0.0f);
+    body->SetEnabledTimers(self->sprite.frame);
+    nozzle->SetEnabledTimers(self->sprite.frame);
+    body->Step();
+    nozzle->Step();
+    self->sprite.SetJointScaleByName(sBodyJoint, body->GetTotalScaleX(), body->GetTotalScaleY(),
+                                     body->GetTotalScaleZ());
+    self->sprite.SetJointScaleByName(sNozzleJoint, nozzle->GetTotalScaleX(), nozzle->GetTotalScaleY(),
+                                     nozzle->GetTotalScaleZ());
 }
 
 /* Fires a shot at the target from the pump's nozzle. */

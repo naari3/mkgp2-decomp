@@ -27,25 +27,25 @@ struct ItemEffectBus {
      * (*kart->itemBus). The copy the compiler would make has the same
      * assignments, but counts less towards the inlining limit: then
      * clEFacePolyEffect::Update takes in Start (tried 12-28). */
-    ItemEffectBus(const ItemEffectBus &o) {
-        driver = o.driver;
-        bonkPending = o.bonkPending;
-        nextTarget = o.nextTarget;
-        mask = o.mask;
-        snapshot = o.snapshot;
-        positionPending = o.positionPending;
-        unusedTimer = o.unusedTimer;
-        slipYawRate = o.slipYawRate;
-        actionMode = o.actionMode;
-        position[0] = o.position[0];
-        position[1] = o.position[1];
-        position[2] = o.position[2];
-        bonkPosition[0] = o.bonkPosition[0];
-        bonkPosition[1] = o.bonkPosition[1];
-        bonkPosition[2] = o.bonkPosition[2];
-        lean = o.lean;
-        stuckItemKind = o.stuckItemKind;
-        struckFrames = o.struckFrames;
+    ItemEffectBus(const ItemEffectBus &other) {
+        driver = other.driver;
+        bonkPending = other.bonkPending;
+        nextTarget = other.nextTarget;
+        mask = other.mask;
+        snapshot = other.snapshot;
+        positionPending = other.positionPending;
+        unusedTimer = other.unusedTimer;
+        slipYawRate = other.slipYawRate;
+        actionMode = other.actionMode;
+        position[0] = other.position[0];
+        position[1] = other.position[1];
+        position[2] = other.position[2];
+        bonkPosition[0] = other.bonkPosition[0];
+        bonkPosition[1] = other.bonkPosition[1];
+        bonkPosition[2] = other.bonkPosition[2];
+        lean = other.lean;
+        stuckItemKind = other.stuckItemKind;
+        struckFrames = other.struckFrames;
     }
     ~ItemEffectBus();
 

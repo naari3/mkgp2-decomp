@@ -128,15 +128,15 @@ static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out)
     return -1;
 }
 
-static inline void DrawKeyGroup(KeyBoard &board, int g) {
+static inline void DrawKeyGroup(KeyBoard &board, int group) {
     int res;
-    if (g < 3) {
-        res = g_keyboardPageKeySprites[g_keyboardPageTargets[board.page][g]];
+    if (group < 3) {
+        res = g_keyboardPageKeySprites[g_keyboardPageTargets[board.page][group]];
     } else {
-        res = g + 0x190D;
+        res = group + 0x190D;
     }
-    int sel = g == board.group ? 1 : 0;
-    KeyGroup &kg = board.groups.at(g);
+    int sel = group == board.group ? 1 : 0;
+    KeyGroup &kg = board.groups.at(group);
     int n = (bool)sel == true ? 1 : 0;
     {
         ResCtrl rc;

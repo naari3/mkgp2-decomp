@@ -63,7 +63,7 @@ inline void clEnemyThink::ResetEffects(int effectItem) {
  * TU back to its start. */
 
 /* __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
-static float Tuned(float v) { return v; }
+static float Tuned(float value) { return value; }
 extern "C" {
 float g_enemyThinkFarDistance = Tuned(1000000.0f);
 float g_enemyThinkTurnAngle = DegToRad(6.5f);
@@ -287,13 +287,13 @@ void clEnemyThink::Update() {
 /* Render, PickStartDash and the accessors */
 extern "C" {
 /* Draws the kart and its effects (the driver in two passes). */
-void clEnemyThink::Render(int arg) {
+void clEnemyThink::Render(int context) {
     if (path != 0) {
         visual->DispatchEffectRenderByState();
-        driver->RenderTimed(KART_RENDER_KART_AND_DRIVER, arg);
+        driver->RenderTimed(KART_RENDER_KART_AND_DRIVER, context);
         visual->EndRenderOverride();
         visual->FlushRenderIfReady();
-        driver->RenderTimed(KART_RENDER_TIRES, arg);
+        driver->RenderTimed(KART_RENDER_TIRES, context);
         visual->FlushPendingRender();
         visual->SubmitRender();
     }

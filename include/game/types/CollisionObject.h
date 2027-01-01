@@ -32,7 +32,7 @@ struct CollisionObject {
     void BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row);
     void Support(Vec *dir, Vec *out, float margin = 0.0f);
     void GetSupport(Vec *dir, Vec *out);
-    float SphereSphere(CollisionObject *b);
+    float SphereSphere(CollisionObject *other);
     void ClearHit();
 };
 

@@ -136,9 +136,9 @@ static float Mul2(float a, float b) { return a * b; }
  * copy of the argument: the copy coalesces during register allocation, so
  * the block is scheduled again afterwards (regalloc_patterns, rule
  * coalesced-copy-reschedules-block). */
-static float Scaled(float v, float k) {
-    v *= k;
-    return v;
+static float Scaled(float value, float factor) {
+    value *= factor;
+    return value;
 }
 
 static float Lerp(float a, float b, float t) {

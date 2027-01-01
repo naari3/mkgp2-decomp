@@ -316,11 +316,11 @@ void clEnemyThinkManager::Update() {
 }
 
 /* Debug drawing of every computer kart and the path, outside time attack. */
-void clEnemyThinkManager::RenderAll(int arg) {
+void clEnemyThinkManager::RenderAll(int context) {
     if (g_gameMode != GAMEMODE_TA) {
         for (int i = 0; i < 8; i++) {
             if (g_enemyThinks[i] != 0) {
-                g_enemyThinks[i]->Render(arg);
+                g_enemyThinks[i]->Render(context);
             }
         }
         PathData::Get()->Render(0);

@@ -26,7 +26,7 @@ public:
     void SetCourseCoinCount(int coins);
     void StartLap(int slot, int lapsDone);
     void SetRaceResult(int slot, int result, int score);
-    bool GetTitleResult(int *title, int *param, int *name);
+    bool GetTitleResult(int *title, int *titleParam, int *name);
     const char *GetTitleNameGlobal();
     const char *GetTitleName(int title, unsigned char count, int unused, int name);
     void PreFinalizeHook(int kartSlot); /* empty; car calls it each frame */

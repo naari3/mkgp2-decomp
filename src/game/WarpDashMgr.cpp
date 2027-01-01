@@ -338,19 +338,19 @@ void WarpDashMgr_Cleanup() {
     }
 }
 
-/* Whether p is inside the zone's quad seen from above (inside all four
+/* Whether pos is inside the zone's quad seen from above (inside all four
  * edges). */
-inline bool WarpZone::Contains(const Vec3c &p) const {
-    float dx = p.x - node->corner[1].x;
-    float dz = p.z - node->corner[1].z;
+inline bool WarpZone::Contains(const Vec3c &pos) const {
+    float dx = pos.x - node->corner[1].x;
+    float dz = pos.z - node->corner[1].z;
     if (-dz * edge[0].x + dx * edge[0].z > 0.0f) {
         return false;
     }
     if (-dz * edge[1].x + dx * edge[1].z > 0.0f) {
         return false;
     }
-    dx = p.x - node->corner[3].x;
-    dz = p.z - node->corner[3].z;
+    dx = pos.x - node->corner[3].x;
+    dz = pos.z - node->corner[3].z;
     if (-dz * edge[2].x + dx * edge[2].z > 0.0f) {
         return false;
     }

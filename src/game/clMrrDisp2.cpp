@@ -31,7 +31,7 @@
 extern "C" {
 extern const Vec2 g_itemPanelFacePartOffsets[6];
 }
-inline void SetMarkPos(clFaceEffect *m,float px,float py) { m->x=px; m->y=py; }
+inline void SetMarkPos(clFaceEffect *effect,float px,float py) { effect->x=px; effect->y=py; }
 inline void clMrrFace::DrawPanelMark(unsigned char enabled,float x,float y,float scale) {
     SetMarkPos(mark,x,y);
     mark->scale=scale;

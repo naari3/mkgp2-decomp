@@ -53,13 +53,13 @@ struct MorphNode {
         }
         count = 0;
     }
-    MorphNode(HSD_JObj *a, HSD_JObj *b) {
+    MorphNode(HSD_JObj *first, HSD_JObj *second) {
         next = 0;
         Clear();
         int sizes[2] = { -1, -1 };
         HSD_PObj *handles[2] = { 0, 0 };
-        obj[0] = HSD_JObjGetDObj(a);
-        obj[1] = HSD_JObjGetDObj(b);
+        obj[0] = HSD_JObjGetDObj(first);
+        obj[1] = HSD_JObjGetDObj(second);
         handles[0] = obj[0] ? obj[0]->pobj : 0;
         handles[1] = obj[1] ? obj[1]->pobj : 0;
         if (!handles[0] || !handles[1]) goto fail;

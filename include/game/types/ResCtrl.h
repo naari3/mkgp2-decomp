@@ -81,7 +81,7 @@ struct ResCtrl {
     unsigned char DrawOnce(int layer);
     int CreateHandleEx(int type, unsigned char keep);
     void Clear();
-    void FillColors(unsigned int c);
+    void FillColors(unsigned int color);
     SpriteBox *MakeTitle();
     SpriteBox *MakeDim();
 };

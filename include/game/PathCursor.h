@@ -7,7 +7,7 @@
 struct Waypoint {
     int flag;
     float x, y, z;
-    float SegmentYaw(const Waypoint *b) const;
+    float SegmentYaw(const Waypoint *next) const;
     float WaypointDistance(float x, float y, float z) const;
 };
 

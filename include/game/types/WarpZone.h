@@ -16,7 +16,7 @@ struct WarpZone {
     WarpZone(const WarpNode *n);
     WarpZone &operator=(const WarpZone &rhs);
     ~WarpZone();
-    bool Contains(const Vec3c &p) const;
+    bool Contains(const Vec3c &pos) const;
     float PlaneDistance(float x, float y, float z) const;
 };
 

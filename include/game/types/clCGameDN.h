@@ -42,7 +42,7 @@ struct JDCamera {
     Vec pos;
     Vec vel;
     float t;
-    JDCamera(clCamera *s);
+    JDCamera(clCamera *camera);
     float Wave() const;
     void Place(const Vec &at, float vx, float vy, float vz);
     void UpdateJumpCamera();

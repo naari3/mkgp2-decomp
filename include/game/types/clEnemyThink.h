@@ -35,7 +35,7 @@ public:
     virtual unsigned char GrantItem(int item, unsigned char force);
     void TimedUpdate();
     void Update();
-    void Render(int arg);
+    void Render(int context);
     void PickStartDash();
     int GetPathId();
     KartDriver *GetDriver();

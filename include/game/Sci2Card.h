@@ -180,11 +180,11 @@ struct Sci2Card {
         return 1;
     }
 
-    inline void SetStatus(unsigned char a, unsigned char b, unsigned char c)
+    inline void SetStatus(unsigned char status0, unsigned char status1, unsigned char status2)
     {
-        m_status[0] = a;
-        m_status[1] = b;
-        m_status[2] = c;
+        m_status[0] = status0;
+        m_status[1] = status1;
+        m_status[2] = status2;
     }
 
     /* A reply frame is [?, len, len - 1 bytes, xor sum of len and those

@@ -51,7 +51,7 @@ extern "C" {
 
 /* A call keeps these seven initialised at startup (__sinit) instead of
  * constant data, and their values in the unit's float pool. */
-static float Tuned(float v) { return v; }
+static float Tuned(float value) { return value; }
 static void set_vector(Vec &dest, float x, float y, float z) {
     dest.x = x;
     dest.y = y;
@@ -586,8 +586,8 @@ struct RivalAvoidanceCandidate {
     ~RivalAvoidanceCandidate() {}
 };
 
-inline float Waypoint::SegmentYaw(const Waypoint *b) const {
-    float angle = atan2f(b->x - x, b->z - z);
+inline float Waypoint::SegmentYaw(const Waypoint *next) const {
+    float angle = atan2f(next->x - x, next->z - z);
     return angle;
 }
 

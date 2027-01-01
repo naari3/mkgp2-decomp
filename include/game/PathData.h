@@ -8,7 +8,7 @@ struct Waypoint;
 class PathData {
 public:
     ~PathData() {}
-    void Render(int arg);  /* empty in this build (a path debug draw) */
+    void Render(int context);  /* empty in this build (a path debug draw) */
     Waypoint *GetByContext(int variant);
     static void Release(void);
     static PathData *Get(void);

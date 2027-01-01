@@ -422,19 +422,19 @@ static float Clamp(float v) {
     return ClampRange<float>(v, 0.0f, 1.0f);
 }
 
-static inline void FoldPulse(float &v) {
-    if (v >= 5.0f) {
-        v = 1.0f - (v - 5.0f) / 5.0f;
+static inline void FoldPulse(float &phase) {
+    if (phase >= 5.0f) {
+        phase = 1.0f - (phase - 5.0f) / 5.0f;
     } else {
-        v /= 5.0f;
+        phase /= 5.0f;
     }
 }
 
 /* A triangle wave of period 10: 0 up to 1 at 5 and back down. */
-static float Pulse(float v) {
-    v = WrapRange<float>(v, 0.0f, 10.0f);
-    FoldPulse(v);
-    return v;
+static float Pulse(float time) {
+    time = WrapRange<float>(time, 0.0f, 10.0f);
+    FoldPulse(time);
+    return time;
 }
 
 /* One frame of the reticle (phases in HomingReticle::Phase): sets each

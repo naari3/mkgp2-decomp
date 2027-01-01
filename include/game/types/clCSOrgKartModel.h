@@ -46,7 +46,7 @@ struct clCSOrgKartModel : clCSModelInterface {
     void SetPos(float x, float y, float z);
     void SetScale(float x, float y, float z);
     void SetRotation(float x, float y, float z);
-    void SetColor(float r, float gr, float b, float a);
+    void SetColor(float r, float g, float b, float a);
     void SetAlpha(float a);
 };
 

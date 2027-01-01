@@ -880,10 +880,10 @@ void SpriteHandle_RecomputeCull(int handle) {
     }
 }
 
-/* Widens the range min to max so that it holds v. */
-static inline void Extend(float &min, float &max, float v) {
-    KeepAtMost(min, v);
-    KeepAtLeast(max, v);
+/* Widens the range min to max so that it holds value. */
+static inline void Extend(float &min, float &max, float value) {
+    KeepAtMost(min, value);
+    KeepAtLeast(max, value);
 }
 
 /* Clears onScreen, so that it is not drawn, when all four corners lie off one

@@ -1273,6 +1273,6 @@ void clCGameRB::Draw() {
  * uncalled type check puts the RTTI names "clCGameRB", "clCGame" (.sdata2)
  * and "clJobRunner" here in the pool, ahead of the Lakitu file name; mwld
  * strips the function. */
-clCGameRB *clCGameRB::CheckType(clJobRunner *p) {
-    return dynamic_cast<clCGameRB *>(p);
+clCGameRB *clCGameRB::CheckType(clJobRunner *job) {
+    return dynamic_cast<clCGameRB *>(job);
 }

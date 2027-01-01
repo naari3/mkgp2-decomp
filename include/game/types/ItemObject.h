@@ -84,7 +84,7 @@ struct ItemObject {
         struct PakkunFlowerHunt flowerHunt;  /* head of the pakkun flower, ITEM_PAKKUN_FLOWER_HIT */
     };
     void CheckTornadoCollision(ItemObject *item);
-    void CheckPairCollision(ItemObject *b);
+    void CheckPairCollision(ItemObject *other);
     float HomingSteerAngle(const Vec *origin, float currentYaw, int scanEnabled);
     void LogHit(int ownerSlot);
     float GetTornadoWidth();

@@ -677,14 +677,14 @@ clRankLog *TitleTracker_GetOrCreateSingleton(void) {
 }
 
 /* The title this play earned (decided on the first call): false when none. */
-bool clRankLog::GetTitleResult(int *title, int *param, int *name) {
+bool clRankLog::GetTitleResult(int *title, int *titleParam, int *name) {
     if (g_titleResultDetermined == 0) {
         DetermineTitle(TITLEPASS_NAME_ONLY);
         g_titleResultDetermined = 1;
     }
     if (g_stagingTitleId > 0) {
         *title = g_stagingTitleId;
-        *param = g_titleParam;
+        *titleParam = g_titleParam;
         if (name != 0) {
             *name = g_nameId;
         }

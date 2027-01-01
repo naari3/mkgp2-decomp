@@ -63,20 +63,20 @@ static inline void ExtendBounds(Vec *lo, Vec *hi, Vec *v) {
     }
 }
 
-/* The size of the display list command at p, 0 for a primitive (whose
+/* The size of the display list command at cmd, 0 for a primitive (whose
  * vertices follow its 3-byte header). An unknown command stops the game. */
-static inline unsigned int DListCmdSize(unsigned char *p) {
-    switch (*p) {
+static inline unsigned int DListCmdSize(unsigned char *cmd) {
+    switch (*cmd) {
     case 0: return 1;
     case 0x61: return 5;
     case 8: return 6;
-    case 0x10: return ((unsigned int)(GXDATA_U16(p + 1) + 1) * 32 + 40) / 8;
+    case 0x10: return ((unsigned int)(GXDATA_U16(cmd + 1) + 1) * 32 + 40) / 8;
     case 0x20: return 5;
     case 0x28: return 5;
     case 0x30: return 5;
     case 0x38: return 5;
     }
-    switch (*p & 0xf8) {
+    switch (*cmd & 0xf8) {
     case GX_QUADS: case GX_TRIANGLES: case GX_TRIANGLESTRIP: case GX_TRIANGLEFAN:
     case GX_LINES: case GX_LINESTRIP: case GX_POINTS: return 0;
     }
@@ -84,9 +84,9 @@ static inline unsigned int DListCmdSize(unsigned char *p) {
     return 0;
 }
 
-/* The position (GX_VA_POS) of the vertex at p, from its index into the
+/* The position (GX_VA_POS) of the vertex at cmd, from its index into the
  * position array. 0 when the layout has none. */
-static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
+static inline unsigned char DListGetPosition(unsigned char *cmd, Vec *out) {
     for (int i = 0; i < 22; ++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == GX_VA_NULL) {
             break;
@@ -94,9 +94,9 @@ static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
         if (g_dlistVtxAttrs[i].desc->attr == GX_VA_POS) {
             unsigned int index;
             if (g_dlistVtxAttrs[i].desc->type == GX_INDEX16) {
-                index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
+                index = GXDATA_U16(cmd + g_dlistVtxAttrs[i].offset);
             } else {
-                index = p[g_dlistVtxAttrs[i].offset];
+                index = cmd[g_dlistVtxAttrs[i].offset];
             }
             DListVtxDesc *desc = g_dlistVtxAttrs[i].desc;
             float *src = desc->array;
@@ -1817,9 +1817,9 @@ static inline void DebugDraw_LoadView(HSD_CObj *cobj) {
 /* Draws a world point in colour (r, g, b, a) through the current camera;
  * with zalways it shows through everything. Line and Quad below do the
  * same for two and four points. */
-void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
+void DebugDraw_Point(Vec *pos, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                      unsigned char zalways) {
-    if (p0 == 0) {
+    if (pos == 0) {
         return;
     }
     GXColor color = { r, g, b, a };
@@ -1830,7 +1830,7 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
     }
     DebugDraw_LoadView(cobj);
     GXBegin(GX_POINTS, GX_VTXFMT0, 1);
-    GXPosition3f32(p0->x, p0->y, p0->z);
+    GXPosition3f32(pos->x, pos->y, pos->z);
     HSD_StateInvalidate(HSD_STATE_EVERY_GROUP & ~HSD_STATE_PRIMITIVE);
 }
 

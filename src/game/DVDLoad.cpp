@@ -48,8 +48,8 @@ void TevStageHook_End(void)
 
 /* Installs a TEV stage hook for the next materials drawn (one at a time; 0
  * when one is already set): `stage` runs from each material's TEV setup with
- * `arg`, `done` at TevStageHook_End. */
-int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
+ * `callbackArg`, `done` at TevStageHook_End. */
+int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int callbackArg)
 {
     if (stage == 0 || g_tevStageHook != 0) {
         return 0;
@@ -57,7 +57,7 @@ int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
     HSD_MObjSetTevStageCallback((void *)TevStageHook_Dispatch);
     g_tevStageHook = stage;
     g_tevStageHookDone = done;
-    g_tevStageHookArg = arg;
+    g_tevStageHookArg = callbackArg;
     return 1;
 }
 

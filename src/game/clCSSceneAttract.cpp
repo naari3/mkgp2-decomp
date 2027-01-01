@@ -183,7 +183,7 @@ struct AttractStep {
 /* Iterator passed and returned by value (copy ctor: hidden pointer ABI). */
 struct ListPos {
     ListNode *n;
-    ListPos(ListNode *p) : n(p) {}
+    ListPos(ListNode *node) : n(node) {}
     ListPos(const ListPos &p) : n(p.n) {}
 };
 
@@ -1144,8 +1144,8 @@ struct SprCacheVal {
 struct SprInst {
     TPLHolder *res;
     G2DSprite d;
-    SprInst(TPLHolder *r) {
-        res = r;
+    SprInst(TPLHolder *holder) {
+        res = holder;
     }
     ~SprInst();
 };
@@ -1653,7 +1653,7 @@ public:
     AttractScriptEntry *script;
     int scriptCount;
 
-    void ApplyScriptPart(int part, int arg);
+    void ApplyScriptPart(int part, int id);
 
     void LoadModeModel(int mode);
     void CreateKart(int i, int kartType);
@@ -3595,7 +3595,7 @@ unsigned char clCSPartsSales2::IsDone() {
 
 /* Loads or frees what a script entry of type SCRIPT_FREE_KARTS or above
  * names. */
-void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
+void clCSPartsSales2::ApplyScriptPart(int part, int id) {
     switch (part) {
     case SCRIPT_FREE_KARTS:
         for (int i = 0; i < 11; i++) {
@@ -3609,7 +3609,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         break;
     case SCRIPT_KART: {
         for (int i = 0; i < 11; i++) {
-            if (arg == (int)g_salesKarts[i].character) {
+            if (id == (int)g_salesKarts[i].character) {
                 CreateKart(i, 2);
             }
         }
@@ -3637,7 +3637,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         coin->SetAlpha(0.0f);
         break;
     case SCRIPT_LOAD_SPRITE:
-        LoadSprite(sprites, spriteOn, arg);
+        LoadSprite(sprites, spriteOn, id);
         break;
     }
 }

@@ -17,8 +17,8 @@ struct clObjCollChecker {
     ~clObjCollChecker();
     void Update();
     void Add(CollisionObject *obj, int list);
-    float CalcPenetration(CollisionObject *a, CollisionObject *b);
-    float SphereBox(CollisionObject *a, CollisionObject *b);
+    float CalcPenetration(CollisionObject *self, CollisionObject *other);
+    float SphereBox(CollisionObject *sphere, CollisionObject *box);
     void TestPair(CollisionObject *a, CollisionObject *b);
     void Render();  /* empty (a debug draw) */
 };

@@ -7,7 +7,7 @@ struct Rect {
     float minZ;
     float maxX;
     float maxZ;
-    unsigned char InRect(const XZ &p) const;
+    unsigned char InRect(const XZ &point) const;
 };
 
 #endif /* GAME_TYPES_RECT_H */

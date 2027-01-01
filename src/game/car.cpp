@@ -494,8 +494,8 @@ class clHitReaction;
 /* The camera argument of the boost ctor is read through a local, which
  * loads it before the plain get() arguments, as in the target
  * (regalloc_patterns 91). */
-inline clPlayCamera *CameraArg(const std::auto_ptr<clPlayCamera> &h) {
-    clPlayCamera *r = h.get();
+inline clPlayCamera *CameraArg(const std::auto_ptr<clPlayCamera> &camera) {
+    clPlayCamera *r = camera.get();
     return r;
 }
 

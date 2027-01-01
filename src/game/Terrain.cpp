@@ -155,9 +155,9 @@ unsigned char TerrainStepper::StepAndResolve()
     return hit;
 }
 
-void Collision_SetGlobalData(void *grid, int arg) { /* arg: every caller passes 0, nothing reads it */
+void Collision_SetGlobalData(void *grid, int unused) { /* every caller passes 0; nothing reads it */
     g_collisionData.grid = (TerrainGrid *)grid;
-    g_collisionData.arg = arg;
+    g_collisionData.arg = unused;
 }
 
 /* Wall list vs. XZ segment test. */

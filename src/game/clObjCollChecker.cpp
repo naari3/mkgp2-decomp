@@ -96,9 +96,9 @@ inline void CollisionObject::GetSupport(Vec *dir, Vec *out) {
 }
 
 /* How deep two spheres overlap, -1 if they do not. */
-inline float CollisionObject::SphereSphere(CollisionObject *b) {
-    float dsq = PSVECSquareDistance(&pos, &b->pos);
-    float rs = radius + b->radius;
+inline float CollisionObject::SphereSphere(CollisionObject *other) {
+    float dsq = PSVECSquareDistance(&pos, &other->pos);
+    float rs = radius + other->radius;
     float d = Sqrt(rs * rs) - Sqrt(dsq);
     if (d < 0.0f) {
         return -1.0f;
@@ -251,15 +251,15 @@ void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
     }
 }
 
-/* The overlap of sphere a and box b along the line between their centres (the
+/* The overlap of sphere and box along the line between their centres (the
  * box's extent that way plus the radius, minus the distance); -1 if apart. */
-float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
-    float dist = Sqrt(PSVECSquareDistance(&a->pos, &b->pos));
+float clObjCollChecker::SphereBox(CollisionObject *sphere, CollisionObject *box) {
+    float dist = Sqrt(PSVECSquareDistance(&sphere->pos, &box->pos));
     Vec dir;
     Vec sup;
-    PSVECSubtract(&a->pos, &b->pos, &dir);
+    PSVECSubtract(&sphere->pos, &box->pos, &dir);
     Col_Normalize(&dir);
-    b->Support(&dir, &sup, a->radius);
+    box->Support(&dir, &sup, sphere->radius);
     float d = PSVECMag(&sup) - dist;
     if (d < 0.0f) {
         d = -1.0f;
@@ -268,17 +268,17 @@ float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
 }
 
 /* The same for two boxes, from both extents along the centre line. */
-float clObjCollChecker::CalcPenetration(CollisionObject *a, CollisionObject *b) {
-    float dist = Sqrt(PSVECSquareDistance(&a->pos, &b->pos));
+float clObjCollChecker::CalcPenetration(CollisionObject *self, CollisionObject *other) {
+    float dist = Sqrt(PSVECSquareDistance(&self->pos, &other->pos));
     Vec dir;
     Vec sup;
-    PSVECSubtract(&b->pos, &a->pos, &dir);
+    PSVECSubtract(&other->pos, &self->pos, &dir);
     Col_Normalize(&dir);
-    a->Support(&dir, &sup);
+    self->Support(&dir, &sup);
     float ra = PSVECMag(&sup);
-    PSVECSubtract(&a->pos, &b->pos, &dir);
+    PSVECSubtract(&self->pos, &other->pos, &dir);
     Col_Normalize(&dir);
-    b->Support(&dir, &sup);
+    other->Support(&dir, &sup);
     float sum = ra + PSVECMag(&sup);
     sum *= sum;
     float d = Sqrt(sum) - dist;

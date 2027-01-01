@@ -206,7 +206,7 @@ static inline void DrawCheckpointBands() {
  * and its normal in the ground plane. */
 struct GoalSegment {
     Vec p0, p1, dir, normal;
-    GoalSegment(Vec a, Vec b) { Set(a, b); }
+    GoalSegment(Vec from, Vec to) { Set(from, to); }
     /* From the six coordinates: the two points are locals, filled in order
      * (a's constants are pooled ahead of b's), and go to Set() by value. */
     GoalSegment(float ax, float ay, float az, float bx, float by, float bz) {
@@ -220,9 +220,9 @@ struct GoalSegment {
         to.z = bz;
         Set(from, to);
     }
-    void Set(Vec a, Vec b) {
-        p0 = a;
-        p1 = b;
+    void Set(Vec from, Vec to) {
+        p0 = from;
+        p1 = to;
         GoalLine_FindNormal(&p0, &p1, dir, normal);
     }
     float Side(Vec *pos);

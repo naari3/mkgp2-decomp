@@ -596,14 +596,14 @@ static void ResetParticlePool() {
     }
 }
 
-static void Vtx(float *p, float *t) {
-    GXParam1f32(p[0]);
-    GXParam1f32(p[1]);
+static void Vtx(float *pos, float *uv) {
+    GXParam1f32(pos[0]);
+    GXParam1f32(pos[1]);
     GXColor4u8(0xFF, 0xFF, 0xFF, 0xFF);
-    GXTexCoord1f32(t[0]);
-    GXTexCoord1f32(t[1]);
-    GXTexCoord1f32(t[0]);
-    GXTexCoord1f32(t[1]);
+    GXTexCoord1f32(uv[0]);
+    GXTexCoord1f32(uv[1]);
+    GXTexCoord1f32(uv[0]);
+    GXTexCoord1f32(uv[1]);
 }
 
 static void OrbitOffset(Vec *v, clHidaka_test02 *self, float distance) {
@@ -1312,11 +1312,11 @@ clHidaka_test04::clHidaka_test04() {
     DbgScene_PreloadResourceTree(g_dbgParticleResTree);
 }
 
-/* Puts particle h anywhere on the 640x480 screen. MWCC works out call
+/* Puts particle anywhere on the 640x480 screen. MWCC works out call
  * arguments from the last to the first: y is drawn before x. */
-static inline void PlaceAtRandom(int h) {
+static inline void PlaceAtRandom(int particle) {
     float y = Rand_RangeFloat(0.0f, 480.0f);
-    Particle_SetPos(h, Rand_RangeFloat(0.0f, 640.0f), y);
+    Particle_SetPos(particle, Rand_RangeFloat(0.0f, 640.0f), y);
 }
 
 /* "04:Anm Test": starts a particle at a random place each frame. The

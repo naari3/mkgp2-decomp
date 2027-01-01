@@ -36,8 +36,8 @@ struct QuadVector {
     QuadVector &Normalize();
 };
 
-void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
-                                         QuadVector *d, float *out, float *height);
+void QuadFrame_FromCornerPtrs(QuadVector *frontLeft, QuadVector *frontRight, QuadVector *backLeft,
+                                         QuadVector *backRight, float *out, float *height);
 
 /* ASSUMED: a function the linker dropped, behind the ones that survive.
  * Nothing left in the file asks for the out-of-line ~Vec3c it holds, and the
@@ -80,26 +80,25 @@ inline QuadVector &QuadVector::Normalize() {
     return *this;
 }
 
-/* A frame from four corners: a and b are the front pair, c and d the back
- * pair, with a and c on one side and b and d on the other. Writes the side
- * axis (from the a-c edge towards the b-d edge) to out[0..2], the forward
+/* A frame from four corners, the front pair and the back pair. Writes the
+ * side axis (from the left edge towards the right one) to out[0..2], the forward
  * axis (back towards front) to out[6..8], and the corners' mean height. */
-void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
-                                         QuadVector *d, float *out, float *height) {
-    const QuadVector &ab = midpoint(a, b, 0.5f);
-    const QuadVector &cd = midpoint(c, d, 0.5f);
-    const QuadVector &ac = midpoint(a, c, 0.5f);
-    const QuadVector &bd = midpoint(b, d, 0.5f);
+void QuadFrame_FromCornerPtrs(QuadVector *frontLeft, QuadVector *frontRight, QuadVector *backLeft,
+                                         QuadVector *backRight, float *out, float *height) {
+    const QuadVector &frontMid = midpoint(frontLeft, frontRight, 0.5f);
+    const QuadVector &backMid = midpoint(backLeft, backRight, 0.5f);
+    const QuadVector &leftMid = midpoint(frontLeft, backLeft, 0.5f);
+    const QuadVector &rightMid = midpoint(frontRight, backRight, 0.5f);
 
     /* The temporaries are bound to references so that their storage lives
      * on through Normalize. */
-    const QuadVector &forwardDelta = ab - cd;
+    const QuadVector &forwardDelta = frontMid - backMid;
     QuadVector &forward = (const_cast<QuadVector &>(forwardDelta)).Normalize();
     out[6] = forward.x;
     out[7] = forward.y;
     out[8] = forward.z;
 
-    const QuadVector &right = bd - ac;
+    const QuadVector &right = rightMid - leftMid;
     QuadVector &side = (const_cast<QuadVector &>(right)).Normalize();
     out[0] = side.x;
     out[1] = side.y;
@@ -108,7 +107,7 @@ void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
      * out[3..5] is left as it was. */
     forward = QuadVector(side, forward, QuadVector::Cross);
     forward.Normalize();
-    *height = (b->y + a->y + d->y + c->y) / 4.0f;
+    *height = (frontRight->y + frontLeft->y + backRight->y + backLeft->y) / 4.0f;
 }
 
 /* The four corners packed as one array of 12 floats. */

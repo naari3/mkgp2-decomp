@@ -46,9 +46,9 @@ struct HudResSet;
  * their destructors (game/types/HudResSet.h). */
 
 /* The same as ResCtrl::SetColor, written as a loop (it compiles differently). */
-inline void ResCtrl::FillColors(unsigned int c) {
+inline void ResCtrl::FillColors(unsigned int color) {
     for (int i = 0; i < 4; i++) {
-        colors[i] = c;
+        colors[i] = color;
     }
 }
 

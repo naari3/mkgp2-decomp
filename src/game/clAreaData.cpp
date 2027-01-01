@@ -65,7 +65,7 @@ struct clAreaDataSimple : clAreaData {
         return 1;
     }
     clAreaDataSimple(const ZoneSrc *src);
-    void Extend(const Vec *p);
+    void Extend(const Vec *point);
 };
 
 struct clAreaDataExact : clAreaData {
@@ -154,15 +154,15 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
     }
 }
 
-/* Grows the x/z bounds to take in p. */
-inline void clAreaDataSimple::Extend(const Vec *p) {
-    KeepAtMost(minX, p->x);
-    if (p->x > maxX) {
-        maxX = p->x;
+/* Grows the x/z bounds to take in point. */
+inline void clAreaDataSimple::Extend(const Vec *point) {
+    KeepAtMost(minX, point->x);
+    if (point->x > maxX) {
+        maxX = point->x;
     }
-    KeepAtMost(minZ, p->z);
-    if (p->z > maxZ) {
-        maxZ = p->z;
+    KeepAtMost(minZ, point->z);
+    if (point->z > maxZ) {
+        maxZ = point->z;
     }
 }
 

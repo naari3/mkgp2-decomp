@@ -49,17 +49,17 @@
 #include "game/SafeDelete.h"
 
 /* Whether (x, z) is inside the rectangle { minX, minZ, maxX, maxZ }. */
-static bool InRect(float x, float z, const float *r) {
-    if (x < r[0]) {
+static bool InRect(float x, float z, const float *rect) {
+    if (x < rect[0]) {
         return 0;
     }
-    if (x > r[2]) {
+    if (x > rect[2]) {
         return 0;
     }
-    if (z < r[1]) {
+    if (z < rect[1]) {
         return 0;
     }
-    if (z > r[3]) {
+    if (z > rect[3]) {
         return 0;
     }
     return 1;

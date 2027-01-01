@@ -6598,23 +6598,23 @@ static const NameCode sNameMarks[4] = {
     0x8196, 0x8197, 0x817E, 0,  /* ＊＠× */
 };
 
-static NameBool contains(unsigned int c, const NameCode *set, int count)
+static NameBool contains(unsigned int code, const NameCode *set, int count)
 {
     for (int i = 0; i < count; i++) {
-        if (c == *set) return 1;
+        if (code == *set) return 1;
         set++;
     }
     return 0;
 }
 
-static NameCode *find_code(NameCode *s, const void *t) { return (NameCode *)NAMECODE_STRSTR(s, t); }
-static NameBool contains_at(const NameCode *p, const NameCode *set, int count)
+static NameCode *find_code(NameCode *str, const void *pattern) { return (NameCode *)NAMECODE_STRSTR(str, pattern); }
+static NameBool contains_at(const NameCode *code, const NameCode *set, int count)
 {
     NameBool found;
     const NameCode *q = set;
     found = 0;
     for (int i = 0; i < count; i++) {
-        if (*p == *q) { found = 1; break; }
+        if (*code == *q) { found = 1; break; }
         q++;
     }
     return found;
@@ -6633,13 +6633,13 @@ static int extract_one(const NameCode *buf, NameCode *out, int position,
 }
 
 static int extract_two(const NameCode *buf, NameCode *out, int position,
-                             const NameCode *a, int na, const NameCode *b, int nb)
+                             const NameCode *setA, int na, const NameCode *setB, int nb)
 {
     int cursor;
     int length = 0;
     for (cursor = position; cursor < NAME_CHARS; cursor++) {
-        if (contains(buf[cursor], a, na) == 1) out[length++] = buf[cursor];
-        else if (contains(buf[cursor], b, nb) == 1) out[length++] = buf[cursor];
+        if (contains(buf[cursor], setA, na) == 1) out[length++] = buf[cursor];
+        else if (contains(buf[cursor], setB, nb) == 1) out[length++] = buf[cursor];
         else if (length > 0) break;
     }
     return cursor;

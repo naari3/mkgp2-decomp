@@ -56,4 +56,4 @@ Waypoint *PathData::GetByContext(int variant) {
 
 /* clEnemyThinkManager::RenderAll calls this after clEnemyThink::Render for each kart, with
  * 0. Empty in this build (a path debug draw). */
-void PathData::Render(int arg) {}
+void PathData::Render(int context) {}

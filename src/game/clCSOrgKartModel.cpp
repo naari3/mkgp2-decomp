@@ -303,14 +303,14 @@ void clCSOrgKartModel::SetRotation(float x, float y, float z) {
 }
 
 /* Tints the kart, tires, driver and pony (not the driver's animation). */
-void clCSOrgKartModel::SetColor(float r, float gr, float b, float a) {
+void clCSOrgKartModel::SetColor(float r, float g, float b, float a) {
     if (kart != 0) {
-        kart->SetColorRGBA(0, r, gr, b, a);
-        tires->SetColorRGBA(0, r, gr, b, a);
+        kart->SetColorRGBA(0, r, g, b, a);
+        tires->SetColorRGBA(0, r, g, b, a);
         if (driver != 0) {
-            driver->SetColorRGBA(0, r, gr, b, a);
+            driver->SetColorRGBA(0, r, g, b, a);
             if (pony != 0) {
-                pony->SetColorRGBA(0, r, gr, b, a);
+                pony->SetColorRGBA(0, r, g, b, a);
             }
         }
     }

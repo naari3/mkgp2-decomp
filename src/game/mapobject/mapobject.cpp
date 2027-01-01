@@ -172,11 +172,11 @@ public:
     }
 };
 
-static inline void PlaceJoint(HSD_JObj *&jobj, const ModelParam *&param) {
-    HSD_JObjSetTranslate(jobj, &param->pos);
-    HSD_JObjSetRotationX(jobj, param->rotX);
-    HSD_JObjSetRotationY(jobj, param->rotY);
-    HSD_JObjSetRotationZ(jobj, param->rotZ);
+static inline void PlaceJoint(HSD_JObj *&jobj, const ModelParam *&model) {
+    HSD_JObjSetTranslate(jobj, &model->pos);
+    HSD_JObjSetRotationX(jobj, model->rotX);
+    HSD_JObjSetRotationY(jobj, model->rotY);
+    HSD_JObjSetRotationZ(jobj, model->rotZ);
 }
 
 class clModelPR : public clModel {

@@ -3,9 +3,9 @@
 
 #include "dolphin/mtx.h"
 
-/* The direction from a to b, and its normal in the ground plane. */
-static inline void GoalLine_FindNormal(const Vec *a, const Vec *b, Vec &dir, Vec &normal) {
-    PSVECSubtract(b, a, &dir);
+/* The direction from `from` to `to`, and its normal in the ground plane. */
+static inline void GoalLine_FindNormal(const Vec *from, const Vec *to, Vec &dir, Vec &normal) {
+    PSVECSubtract(to, from, &dir);
     PSVECNormalize(&dir, &dir);
     normal.x = -dir.z;
     normal.y = dir.y;
