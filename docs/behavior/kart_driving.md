@@ -55,14 +55,31 @@ kart, then runs `CollisionUpdate` (walls), `UpdateGroundContact`,
   the item button never hops *(measured: hop: the lift after the first
   frame is 12.5 × (2 − up) − 1.15 of gravity; a second input while rising
   is refused)*.
-- A hop that lands starts a drift (`clCarObject::StartDrift`): `jumpBoost`
-  set, so `PhysicsStep` adds the kart's `boostExtraSpeed`; the tyres squeal and
-  the kart leans. While it drifts the kart holds `ITEMFX_SHIELD`
-  *(measured: hop)*.
+- A hop that lands starts a drift (`clCarObject::StartDrift`):
+  `KartMovement::drifting` set, so `PhysicsStep` adds the kart's
+  `boostExtraSpeed` to the target speed, scales the brake by 0.9 × drag
+  and, past `yawThreshold`, turns by `yawBoostBasis` and `yawBoostGain`; the
+  tyres squeal and the kart leans. While it drifts the kart holds
+  `ITEMFX_SHIELD` *(measured: hop)*.
 - The drift ends (`EndDrift`) once the kart points along its travel again
-  (within 10 degrees), or on a wall bump *(measured: hop: drifts ended at
-  0 to 3.8 degrees or on a bump)*. Drifts of 5 s or more are counted in
-  the title statistics (`clRankLog::OnDriftEnd`).
+  (within 10 degrees: the sine of the angle is compared with 10 degrees in
+  radians, so up to 10.05), once the tyres grip again
+  (`KartMovement::response`, the grip, 0.2 or more), or on a wall bump
+  *(measured: hop: drifts ended at 0 to 3.8 degrees or on a bump; drift,
+  races of the automatic driver's hops in curves: 12 to 19 drifts a race,
+  0.02 to 1.07 s long, all ended by the angle at 3.1 to 10.0 degrees; the
+  grip was 0.02 or 0.03 when a drift started and 0.08 at most during it,
+  and `KartMovement::drifting` was set in every drifting frame)*. The
+  test runs in the frame the hop lands, so a hop on a straight ends its
+  drift at once, before the shield is set: only a hop taken once the kart
+  slides into the curve drifts and gets the shield.
+- `EndDrift` clears `ITEMFX_SHIELD` whoever set it; a shield or food item
+  held in the second lane (`ItemSecondaryLane`) is confirmed again at once,
+  with its picture and sound.
+- Drifts of 5 s or more are counted in the title statistics
+  (`clRankLog::OnDriftEnd`). `KartBoost::CheckDriftShake` would shake the
+  wheel after a drift but always answers 0 *(measured: drift: called at the
+  end of every drift; no shake followed)*.
 - In the air: `StepAirTime` counts the time; past `airTimeLimit` the fall
   speed limit rises from 35 to 80 (`KartMovement::maxFallSpeed`).
 
@@ -92,7 +109,12 @@ lost, and the bump counted for the titles, only when that cooldown had run
 out, so staying in contact costs one coin *(measured: karts)*. No sound, voice or coin loss
 under the heavy mushroom or invincibility.
 An invincible or heavy kart hits a plain one as an item (a hammer hit on a
-kart, a green shell on anything else).
+kart, a green shell on anything else). A human kart takes the hammer with
+the id `ITEM_EVENT_STAR_BUMP` or `ITEM_EVENT_HEAVY_BUMP`, and a plain kart
+that touches a heavy one is hit the same way; a computer kart goes by the
+hammer alone *(measured: heavybump: the player touching computer karts
+made heavy took the hammer as `ITEM_EVENT_HEAVY_BUMP` (0x123) each time;
+the same hit in the following frames was refused)*.
 
 ## Coins
 

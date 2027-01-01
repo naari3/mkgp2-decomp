@@ -138,7 +138,7 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     unused2C0 = 1; terrainL = 1; terrainR = 1;
     maxFallSpeed = 35.0f; speedScale = 1.0f; yawThresholdExceeded = 0;
     coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
-    jumpBoost = 0; spareBoost = 0; atTargetSpeed = 0;
+    drifting = 0; spareBoost = 0; atTargetSpeed = 0;
     boostSpeed = 0.0f; boostAccel = 0.0f; boostGrip = 0.0f;
     gripScale = 1.0f; scale = 1.0f;
     positionOffset.Set(0.0f, 0.0f, 0.0f);
@@ -319,7 +319,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float desiredSpeed = desiredVelocity.Length();
         atTargetSpeed = 1;
         if (current < desiredSpeed) atTargetSpeed = 0;
-        if (jumpBoost == 1 && current < boostSpeed + (desiredSpeed+config->boostExtraSpeed)) {
+        if (drifting == 1 && current < boostSpeed + (desiredSpeed+config->boostExtraSpeed)) {
             Vec3c velocity(this->velocity.x, this->velocity.y, this->velocity.z);
             Vec3c desired(desiredVelocity.x, desiredVelocity.y, desiredVelocity.z);
             {
@@ -336,7 +336,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         }
     }
     brake = Saturate<float>(spdScale * LUTTrig_SinRad(MTXDegToRad(90.0f)*(currentSpeed/160.0f)+MTXDegToRad(270.0f))+1.0f, 0.3f, 1.0f);
-    if (jumpBoost == 1 || spareBoost == 1) brake *= 0.9f*config->drag;
+    if (drifting == 1 || spareBoost == 1) brake *= 0.9f*config->drag;
     else {
         Saturate<float>(0.3f+this->response, 0.0f, 1.0f);  /* result unused */
         float response = this->response;
@@ -398,7 +398,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float yawCorrection = angle;
         if (fabsf(angle) > config->yawThreshold) {
             yawThresholdExceeded = 1;
-            if (jumpBoost == 1 || spareBoost == 1) {
+            if (drifting == 1 || spareBoost == 1) {
                 float basis = angle;
                 basis *= config->yawBoostBasis;
                 yawCorrection -= 0.5f * angle;

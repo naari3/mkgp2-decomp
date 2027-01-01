@@ -48,21 +48,21 @@ inline int ItemSecondaryLane::Handle(int itemId) {
     if (this->itemId >= 0) {
         Clear();
     }
-    blend = 0.0f;
+    secondsLeft = 0.0f;
     switch (itemId) {
     case ITEM_DASH_KINOKO:
         ok = owner->ApplyBoost(SPEEDCLASS_DASH, 3.0f);
         break;
     case ITEM_STAR: case ITEM_PRINCESS_DRINK: case ITEM_SHELL_BODY: case ITEM_WARIO_CAR: case ITEM_TAMAGO_BODY: case ITEM_MIRACLE_KINOKO: case ITEM_STAR_BANANA: case ITEM_POWER_ESA: case ITEM_MONSTER_SHIELD:
-        blend = 6.0f;
+        secondsLeft = 6.0f;
         ok = owner->CancelEffects();
         break;
     case ITEM_SPECIAL_COIN_M: case ITEM_SPECIAL_COIN_L: case ITEM_CAKE: case ITEM_NIKU: case ITEM_NINNIKU: case ITEM_MELON: case ITEM_GENKI_KINOKO: case ITEM_OISII_BANANA: case ITEM_FAIRY: case ITEM_MONSTER_ESA: case ITEM_EIYO_DRINK: case ITEM_MAME_DRINK:
-        blend = 0.5f;
+        secondsLeft = 0.5f;
         ok = owner->CancelEffects();
         break;
     case ITEM_KYODAIKA_KINOKO:
-        blend = 8.0f;
+        secondsLeft = 8.0f;
         owner->movement->scale = 1.5f;
         break;
     case 0x141:
@@ -70,46 +70,46 @@ inline int ItemSecondaryLane::Handle(int itemId) {
         ok = owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
         break;
     case ITEM_NURUNURU_KINOKO:
-        blend = 8.0f;
+        secondsLeft = 8.0f;
         break;
     case ITEM_KYUUSYUU_KINOKO:
-        blend = 8.0f;
+        secondsLeft = 8.0f;
         break;
     case 0x142:
         ok = owner->ApplyBoost(SPEEDCLASS_BIG_DASH, 3.0f);
         break;
     case ITEM_REIKONKA:
-        blend = 5.0f;
+        secondsLeft = 5.0f;
         break;
     case ITEM_TOUMEI_KINOKO:
-        blend = 8.0f;
+        secondsLeft = 8.0f;
         break;
     case ITEM_HEAVY_KINOKO:
-        blend = 5.0f;
+        secondsLeft = 5.0f;
         break;
     case ITEM_HANSYA_SHIELD:
-        blend = 5.0f;
+        secondsLeft = 5.0f;
         break;
     case ITEM_SHIELD:
-        blend = 7.0f;
+        secondsLeft = 7.0f;
         break;
     case ITEM_HIGH_BEAM:
-        blend = 10.0f;
+        secondsLeft = 10.0f;
         break;
     case ITEM_SUPER_STAR:
-        blend = 10.0f;
+        secondsLeft = 10.0f;
         break;
     case ITEM_MAGNET:
-        blend = 10.0f;
+        secondsLeft = 10.0f;
         break;
     case ITEM_UNIBO:
-        blend = 5.0f;
+        secondsLeft = 5.0f;
         break;
     case ITEM_PUMP:
-        blend = 10.0f;
+        secondsLeft = 10.0f;
         break;
     case ITEM_BANANA_TRAIN:
-        blend = 10.0f;
+        secondsLeft = 10.0f;
         break;
     default:
         return 0;
@@ -262,7 +262,7 @@ inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectStee
         int steer;
         float scale;
         const ItemEffectDesc *effect = desc;
-        float side = blend;
+        float side = hitSide;
         steer = effect->steerKind;
         if (steer != 0 && kind != 0) {
             scale = effect->steerScale;
@@ -358,21 +358,21 @@ inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct
             Vec3c d(o->position.x - mtx.m[3][0], o->position.y - mtx.m[3][1], o->position.z - mtx.m[3][2]);
             Vec3c dir(mtx.m[0][0], mtx.m[0][1], mtx.m[0][2]);
             if (d.Dot(dir) < 0.0f) {
-                blend = -1.0f;
+                hitSide = -1.0f;
             } else {
-                blend = 1.0f;
+                hitSide = 1.0f;
             }
         } else {
-            blend = intensity;
+            hitSide = intensity;
         }
-        if (blend > 0.0f) {
+        if (hitSide > 0.0f) {
             mode = 1;
         } else {
             mode = 2;
         }
     } else {
         mode = 0;
-        blend = 1.0f;
+        hitSide = 1.0f;
     }
 
     if (this->desc->slowsKart == 1) {
@@ -454,8 +454,8 @@ inline void ItemEffectTable::TickStatus() {
     bus = owner->driver->GetItemBus();
     fx = owner->visual.get();
     if (bus->HasFlag(ITEMFX_RAI_UN) == 1 && bus->HasFlag(ITEMFX_THUNDER_SHOCK) == 1) {
-        if (Apply(0x118, 0, -1) == 0) {
-            fx->SetSecondaryItemVisual(0x118, 1);
+        if (Apply(ITEM_EVENT_THUNDER_SHOCK, 0, -1) == 0) {
+            fx->SetSecondaryItemVisual(ITEM_EVENT_THUNDER_SHOCK, 1);
         }
     }
     if (bus->HasFlag(ITEMFX_DEKATIBI_TIYA) == 1) {

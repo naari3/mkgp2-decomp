@@ -60,7 +60,9 @@ struct KartMovement {
     /* +0x1CC */ float yawDelta;
     /* +0x1D0 */ float prevYaw;
     /* +0x1D4 */ float unused1D4;  /* never used */
-    /* +0x1D8 */ float response;
+    /* +0x1D8 */ float response;  /* grip: the share of the steering's velocity change taken each frame;
+                                    1 while the tyres hold, down to MinimumResponse() in a slide
+                                    (a drift runs at 0.02 to 0.08; car.cpp ends it at 0.2) */
     /* +0x1DC */ float damping;
     /* +0x1E0 */ float currentSpeed;
     /* +0x1E4 */ float wheelSpin;      /* speed / config->wheelRadius (PhysicsStep) */
@@ -87,7 +89,7 @@ struct KartMovement {
     /* +0x2C4 */ unsigned int terrainL;     /* terrain kind under the kart (KartMovement::UpdateGroundContact) */
     /* +0x2C8 */ unsigned int terrainR;
     /* +0x2CC */ float unused2CC;  /* never used */
-    /* +0x2D0 */ unsigned char unused2D0; /* cleared by clCarObject; nothing reads it */
+    /* +0x2D0 */ unsigned char unused2D0; /* Init leaves it; clCarObject::EndDrift clears it; nothing reads it */
     /* +0x2D4 */ float maxFallSpeed; /* caps fallVelocity; 35 at rest, 80 for a jump (clCGameDN, car.cpp) */
     /* +0x2D8 */ float speedScale;   /* SetSpeedScale__11clCarObjectFf */
     /* +0x2DC */ unsigned char yawThresholdExceeded;
@@ -98,8 +100,10 @@ struct KartMovement {
     /* +0x2F0 */ float mueScale;     /* mean terrain slip factor */
     /* +0x2F4 */ float spdScale;     /* mean terrain traction factor */
     /* +0x2F8 */ float gripScale;
-    /* +0x2FC */ unsigned char jumpBoost; /* car.cpp sets it when landed goes to 1 with the boost armed and clears it on a hit; PhysicsStep then adds config->boostExtraSpeed */
-    /* +0x2FD */ unsigned char spareBoost; /* never set: PhysicsStep tests it beside jumpBoost */
+    /* +0x2FC */ unsigned char drifting; /* set for a drift (clCarObject::StartDrift to EndDrift): PhysicsStep adds
+                                           config->boostExtraSpeed to the target speed, scales the brake by 0.9 x drag
+                                           and, past yawThreshold, turns by yawBoostBasis and yawBoostGain */
+    /* +0x2FD */ unsigned char spareBoost; /* never set: PhysicsStep tests it beside drifting */
     /* +0x2FE */ unsigned char atTargetSpeed;  /* nothing reads it */
     /* +0x300 */ float scale;  /* scales the collision box; 1.5 under ITEM_KYODAIKA_KINOKO (car_ItemEffectTable.inc), never reset */
     /* +0x304 */ Vec3c wallPoint;  /* where Terrain_RaycastWall hit (CollisionUpdate); car.cpp reads it for the hit sound */

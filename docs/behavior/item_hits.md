@@ -50,8 +50,8 @@ HUD, the sounds) only reads these bits.
 
 `clCarObject::HandleObstacleHit` (car.cpp) is the version for course
 objects, and it differs: only the banana and the electric stick count (the
-stick as item 0x11C, a 60-frame spin in `sTrapItems`), only the body-damage
-path is tried (never the effect table), the 45-frame `itemHitCooldown` is
+stick as `ITEM_EVENT_DENGEKI_STICK_TOUCH` (0x11C), a 60-frame spin in
+`sTrapItems`), only the body-damage path is tried (never the effect table), the 45-frame `itemHitCooldown` is
 neither checked nor started, and the kart is not stopped; it still loses a
 coin.
 
@@ -123,6 +123,24 @@ bigger, and the shields, invisibility, heavy mushroom, high beam, magnet,
 pump, banana train and so on start their own state. Under the shrinking
 potion or the gummy only 13 items can be used
 (`g_itemsUsableUnderTibikkoGunya`), and none while body damage plays.
+
+The lane holds one item at a time, for the seconds `Handle` gives it
+(`secondsLeft`, counted down by `TickTimeout`; the banana train also ends
+when the train has run out): the dash mushroom none (the lane empties the
+next frame), the food items 0.5, the heavy mushroom, the reflecting shield,
+reikonka and the sea urchin 5, the star items 6, the shield 7, the
+giant, slippery, magnet-coin and invisibility mushrooms 8, the high beam,
+super star, magnet, pump and banana train 10 *(measured: lane, frames in the lane: the
+shield 420, with `ITEMFX_SHIELD` in all of them, the reflecting shield 300,
+the heavy mushroom 300, the giant mushroom 480, the invisibility mushroom
+480, the star 360, the cake 30 and the magnet 600; the star and the cake held `ITEMFX_SHIELD`
+too)*. An item that hits the kart clears the lane early *(measured: a giant
+mushroom ended after 194 frames, from `clCarObject::ApplyIncomingItem`)*. The shield, the food items and the star hold `ITEMFX_SHIELD`
+so items do not hit the kart while they last. The end of a drift clears
+`ITEMFX_SHIELD` and then confirms a held shield or food item again, picture
+and sound included, so the shield stays *(measured: lane: drifts that
+ended during a shield confirmed `ITEM_SHIELD` again from
+`clCarObject::EndDrift`, and the flag held all 420 frames)*.
 
 ## Hitting others by touching them
 
