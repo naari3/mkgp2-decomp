@@ -795,7 +795,8 @@ static inline void SteerStraight(float heading, float &steer) {
 /* The kart's input: the player drives until the hop; in the air nothing; after
  * landing it is steered straight on (toward 180 degrees, or 0 on the reverse
  * course) speeding up; past the last line it rolls to a stop. An item press
- * gives a boost. Note: every goalSteer branch gives 0. */
+ * gives a boost. Note: every goalSteer branch gives 0, so the rolling kart is
+ * not steered (original_bugs.md). */
 void clCGameDN::HandlePhysics() {
     float steer;
     float brake;

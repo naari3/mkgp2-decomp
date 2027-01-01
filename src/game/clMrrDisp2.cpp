@@ -72,7 +72,8 @@ clMrrItemEffect::~clMrrItemEffect() {}
 
 /* The explosion burst behind a used item: grows and turns in over 10
  * frames, then shrinks and fades over 10. It always returns 1, so the
- * caller never frees it (original_bugs.md). */
+ * caller would never free it; in play the icon goes first, 8 frames in
+ * (original_bugs.md). */
 bool clMrrItemEffect::Draw(unsigned char draw) {
     bool result = 1;
     ResCtrl c;

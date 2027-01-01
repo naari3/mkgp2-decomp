@@ -79,7 +79,8 @@ void clResultType00::Enter(unsigned int state) {
 /* Picks the step after the one that ended and destroys its scene: after
  * the coin mileage, the new race when the rank improved before the last
  * round, the ending when there is one, else the continue. The new-race
- * branch fades the backdrop out but the Hide after it clears it at once
+ * branch asks for the backdrop's fade-out, but the coin mileage scene hid it
+ * a frame before, and the Hide after it would clear it too
  * (original_bugs.md). */
 void clResultType00::Leave(unsigned int state) {
     if (child) {

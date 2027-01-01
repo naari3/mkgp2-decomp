@@ -159,8 +159,8 @@ inline void clFaceRank::HideFaceRank() {
 }
 
 /* The player's face in the HUD: slides in at 3 of the start countdown, pops
- * at 2. A slide-out just hides it at once (the slide set for it is
- * never shown). */
+ * at 2. A slide-out just hides it at once (the slide meant for it is set
+ * behind hideTimer, which nothing starts: original_bugs.md). */
 void clFRnkDisp::Update() {
     switch (phase) {
     case PHASE_WAIT:
