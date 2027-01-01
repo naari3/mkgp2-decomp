@@ -161,8 +161,7 @@ enum RaceSyncStep {
  * play is over (game over, continue declined, a challenge minigame
  * finished). The continue screens of a linked game set FLOW_ENTRY_BT.
  * clCSPartsContPlayerBT also reads 0x2E, which no unit of the game sets.
- * Our names; COIN_MILAGE and PLAY_END seen set at these points in the
- * running game, NEXT_RACE and TO_CARD read from the code only
+ * Our names; seen set at these points in the running game
  * (docs/notes/guessed_names.md). */
 enum ResultSyncTarget {
     SYNC_COIN_MILAGE = 0x2F,

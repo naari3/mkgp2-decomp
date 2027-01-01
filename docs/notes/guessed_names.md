@@ -24,6 +24,8 @@ game over, and a race of two linked copies:
 | 0x2D | `SYNC_RACE_EXIT` | with `g_raceEnded` 1 |
 | 0x2F | `SYNC_COIN_MILAGE` | in the coin mileage scene, linked |
 | 0x31 | `FLOW_ENTRY_BT` | on the continue screen of a linked game |
+| 0x32 | `SYNC_NEXT_RACE` | when a coin is put in on that screen (clRsContinueTaskBT::Select) |
+| 0x33 | `SYNC_TO_CARD` | with the card reader on, after declining there (clRsContinueBT::Start) |
 | 0x34 | `SYNC_PLAY_END` | at the game over (solo), and when a continue is declined (linked) |
 
 Item categories (`ItemCategory`): every item handed out was followed for its
@@ -93,6 +95,3 @@ agree with that list, except `targetDist`.
 - **The author's intent.** "Probably meant" in clEnemyHitPosture.cpp,
   clFlowRoulette.cpp and dnBress.cpp: what the code does is certain, what it
   was meant to do is not.
-- **Not reached here.** `SYNC_NEXT_RACE` (a coin on the continue screen of a
-  linked game) and `SYNC_TO_CARD` (a card in the reader there) come from the
-  code alone. It could be tried; it was not.
