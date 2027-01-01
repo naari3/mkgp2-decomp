@@ -81,6 +81,12 @@ class (cup rank 4 or more each).
 or 150cc, one more after round 7, for round 3 or 7 of any cup in region 2 (or
 region 1 without the card reader) and otherwise only for Rainbow Road. The
 result shows it (`RESULT_ENDING`, screen_flow.md).
+*Measured: mkgp2-pc reach_check (2027-01-01)*: a first win of the Rainbow
+cup's round 4 or 8 gave the staff roll with JPN and ENG(A) settings (with
+card play framed by "100cc CLEAR" and the ura cup message) and with ENG
+(neither of the two). Without a card one win gives it, since the record
+starts empty each game. The roll and its message end early on the pedal or
+the item button.
 
 ### Items
 
