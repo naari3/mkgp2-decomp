@@ -56,11 +56,9 @@ Not run, by reason:
   would only repeat the reading. They stay "asm" or "reading" as marked.
 - Reads and writes outside an array: already seen in the running game by
   the sanitizer build, as that section says.
-- Only with a card that has got far (2027-01-01, units 0x80140000 to
-  0x801D0000): `clFlowRound::CreateTile` flips tile 2 only while tile 2 is
-  the one picked, and a first play without a card can only pick round 1;
-  `clCSSceneCardBrowse::Update` needs the card browser's item page with
-  items unlocked. Not run.
+- The card browser (`clCSSceneCardBrowse::Update`, `DrawBasicData`) is
+  made only by `clMnSystem`, which only the debug screens clEzTop and
+  clYokome open: not reached in play (2027-01-01).
 - Nothing to watch: `courseArrows` is a number in a table; the
   `clKPBubble` child limit and `SprScene::Draw`'s culling change nothing
   while no joint has a fourth child and no attract sprite leaves the
@@ -104,7 +102,7 @@ Not run, by reason:
 | `clCGameDemoYI::Draw` | clCGameDemoYI.cpp | Adds 20 to the top plane's x, y, z and d, where widening the frustum would add to the d of each plane. | asm |
 | `clFaceEffect::~clFaceEffect` | FaceEffect.cpp | Releases RES_NAMCAM_ICON (0x540), which the class never loads: the release is the only use of 0x540 in FaceEffect's code. | asm |
 | `clFlowCourse::Update` | flow_course.cpp | STATE_VS_SHOW_PICK tests the local `selection > 8` to decide whether the agreed row starts from the second page. Course 8 is on the second page, so a cabinet whose own choice was course 8 (page already scrolled) starts the chosen row 640 pixels to the right of where it was drawn (the target compares this+0x8, selection, with 8 and branches on ble; UpdateRemoteIcons tests `selection >= 8` for the same page). (measured: bug_check vs-course) | asm |
-| `clFlowRound::CreateTile` | clFlowRound.cpp | Flips the selected tile's 10-pixel (chosen: 15) offset for `j == 2 \|\| j == 4`, but the tiles are 0-3, so only tile 2 is flipped: tiles 0 and 2, both in the upper row (y 200), move in opposite directions (the target compares j with 2 and then with 4). | asm |
+| `clFlowRound::CreateTile` | clFlowRound.cpp | Flips the selected tile's 10-pixel (chosen: 15) offset for `j == 2 \|\| j == 4`, but the tiles are 0-3, so only tile 2 is flipped: tiles 0 and 2, both in the upper row (y 200), move in opposite directions (the target compares j with 2 and then with 4). (measured: bug_check round-tile, with a card whose rounds 0 and 1 are cleared) | asm |
 | `clFlowClass::TickConfirm` | clFlowClass.cpp | Passes the flags selectedSpecial (cursor on 150 cc) and indicatorStarted (set from frame 10 of a solo game) to SpriteHandle_Destroy as if they were handles, so with either set it clears keep and hasCallback of sprite handle 1, which belongs to whatever sprite took the first pool entry. (measured: bug_check class-confirm; sprite handle 1 was already hidden there, so nothing seen changed) | asm |
 | `OldCardRewrite::EjectFailed` | flowcard/old_card_rewrite.hpp | An empty dispenser during the eject sets the error text but not errCode, and the constructor never sets errCode (it stores +0x21 and +0x2C, not +0x24), so the error screen's "E" line shows whatever the allocation held, if not 0. CardRenew and NewCardBuy start errCode at 0. | asm |
 | `FlowTimer_UpdateDigits` | clFlow.cpp | Picks ring sprite 0 when the previous second is `< -1`, but it is -1 before the first second shown and never lower, so ring 0 (anim 0xA6) is never used (`cmpwi -1`, `bge` in the target). (measured: bug_check flow-ring) | asm |
@@ -162,6 +160,8 @@ Not run, by reason:
 | `g_courseParamTable` (DN long, `collision[3]`) | clGame.cpp | Names `dn_stadium__long.bin` (two underscores), which is not on the disc. Only the debug race setup (clEzTop, DN round 8 from `CupRoundParamTable`) and the debug menu's variant choice reach DN long with variant 3; GP, URA, versus and time attack use variant 0. There `CollisionFile` gets no file and `Collision_RegisterSpecialFaces` reads the grid without a null check (asm 0x80035158), so the console would fault on that debug path. The PC port refuses to start a race whose course file is missing (FlowDispatcher.cpp.patch, `MissingCourseFile`), so nothing happens there (lane 2, sanitizer build, 12-30). | disc + asm |
 | `clTestMode::Bookkeeping_VersusPage` | clTestMode.cpp | On the English test menu the number of versus games is a float handed to `%08d`: the float travels in a floating-point register, so the page prints whatever a general register holds. The Japanese pages convert it to int first. | asm |
 | `clCarObject::Respond` | car.cpp | After the kart's goal it returns 0 without writing the direction, and `clItemBoxManager` uses the three variables all the same: the debris of a box flies along whatever stood on the stack. | asm |
+| `card_unpack` (`COIN_MILAGE_TAG`) | card2.cpp | The card keeps the coin mileage in 17 bits and `AddCoinMilage` lets it grow to 99999, but reading the card keeps only its low 16 bits (`(unsigned short)`, `clrlwi r0, r0, 16` at 0x801D458C). Past 65535 coins the next play starts from the mileage minus 65536: the karts and the first-person view, which go by the mileage, lock again, and the milestones are walked a second time. (measured: card_life with veteran_card.py's mileage-65535 and mileage-high cards; 65540 read back as 4, 99990 as 34454) | asm |
+| `card_pack`, `card_unpack` (`RANKIN-TAG`) | card2.cpp | The streak (time attack top three at 100cc, `IncStreak`, up to 31) goes to slot 0 of RANKIN-TAG, whose slots are 1 bit each (five of them), so the card keeps only its lowest bit. The streak titles (`TitleCheck_NewClearedCountStep`, cur + 0x1B up to 16) can then only ever see 1 or 2. (measured: card_life with veteran_card.py's maxed card; streak 1, raised to 2 in the play, saved as 0) | asm |
 
 ## Reads and writes outside an array
 

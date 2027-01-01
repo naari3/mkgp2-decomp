@@ -31,9 +31,12 @@ What it holds:
   `visited` flags;
 - versus: `wins` and `losses` (each up to 999, `clRankLog::HandleRaceResult`
   in RankLog.cpp);
-- the coin mileage (`coinMilage`, up to 99999, `AddCoinMilage`);
+- the coin mileage (`coinMilage`, up to 99999, `AddCoinMilage`); the card
+  field has 17 bits, but reading the card keeps only the low 16, so past
+  65535 the next play starts from the mileage minus 65536 (original_bugs.md);
 - the title (`title`, `titleParam`, `titleName`), the play count, the streak
-  (`IncStreak`, up to 31);
+  (`IncStreak`, up to 31 in a play; the card keeps only its lowest bit,
+  original_bugs.md);
 - `playsLeft` (REMAIN): 50 on a new card, one less each race
   (`PlayerData_UsePlay`, src/game/clGameMain.cpp). A card at 0 is not played:
   the card screen offers a renewal for the price of a new card
