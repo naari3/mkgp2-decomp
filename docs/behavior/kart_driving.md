@@ -114,6 +114,14 @@ so a kart scraping along a wall pays once, and the next bump counts only
 30 frames after it left the wall (60 at the start of the race)
 *(measured: walls: 23 coins lost on a race of steering into the walls,
 each where this rule says; front bumps left 0.64 to 0.71 of the speed)*.
+A front corner in a wall also turns the kart by 1.5 × its steering in
+degrees, the way it steers, in every frame of contact, and takes 1 % of the
+speed progress above 2000 (of 5000). If the ground behind a front wall
+stands 5 to 15 above the corner at a speed over 100, the speed progress
+drops to 0.7 and, with two wheels down, the kart is lifted over it
+*(measured: wallfront: 590 front-corner hits in a time attack race steered
+into the walls, each turned by 1.5 × the steering (steering from -1 to 1);
+all 590 came above progress 2000; no raised ledge was met on that course)*.
 
 ## Other karts
 
