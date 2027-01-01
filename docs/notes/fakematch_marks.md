@@ -154,3 +154,37 @@ About 7,500 more forms; the forms are described at the marks.
   acsocket.c went. Marked still: `base + n * 4` is what one would write.
 - Not searched again: `THPDec.c` (12,000 forms) and the stand-ins for dropped
   functions.
+
+## Looked at again, fable thread, 2027-01-01
+
+Question: 14 assumed functions turned out to be steps of surviving code,
+written as ordinary functions (docs/thread_tips.md, "A dropped function is
+often a part of the surviving code"). Does the same view help a mark? The six
+"unrolled" places are left out (naari3 decides). No mark went.
+
+Tried, about 50 forms, words that differ in the function:
+
+- `TextRenderer_Draw.cpp` `draw`: the cell sizes, the glyph and both as steps,
+  in front of or behind Draw: 32 each, or 7 instructions short with the glyph
+  by value. The glyph loop, or the whole body, as a step stays a call, also
+  when its own parts are steps.
+- `DrawEffectKartFx.cpp`, shield parts: the loop as a step, without the
+  one-turn loop, with the work, the children, the first index or the matrix as
+  parameters: 48 to 62. The expanded function has no loop around it, and the
+  outer loop is what places the pointer.
+
+No hypothesis from this view:
+
+- `clRsCard.cpp` `clDroppedScene`: the unit is built with `-inline noauto`, so
+  an ordinary function is not expanded into its caller and a step would show as
+  a call.
+- `EnmyFaceEffect.cpp` `ReportLoadErrors`: no surviving function prints, so the
+  text belongs to none of them. `LavaSplash.cpp`: two whole classes with files
+  of their own.
+- The four gotos: a step that returns whether the block runs keeps the answer
+  in a register and tests it again; the target jumps.
+- `clEzNamCam2.cpp`, `clDNStartDino.cpp`, `KartMovement.cpp`: no constant or
+  string order is open there, only registers; steps are among the forms at the
+  marks.
+- `dnBress.cpp`, `acsocket_staging.h`, `THPDec.c`: data declarations, a macro
+  like helper and a library function; there is no step to cut out.
