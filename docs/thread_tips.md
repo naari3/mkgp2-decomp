@@ -61,17 +61,15 @@ matches over 51 fns, the wins came from diagnosis + a hand rewrite):
    leversweep levers whose triggers fire (rule ids, with the `leversweep.py fn` command).
    `regfix diag UNIT FN --tracesweep [--run]` writes a tracesweep template whose axes are the
    diagnosed lines (hoist into a named local, call with named locals, walking -> indexed)
-   and whose `// want:` predicate is the diag conclusion. Batch over gave_up rows:
-   `tools/regfix_diagsweep.py` (11-09: 163 fns, 0 new matches, 3 improved; results in
-   docs/sweeps/regfix/diagsweep_shard*.jsonl). So: use it for one function, not as a sweep.
+   and whose `// want:` predicate is the diag conclusion. A batch over the gave_up rows
+   (11-09, removed 2027-01-01 with the rows) gave 163 fns, 0 new matches, 3 improved.
+   So: use it for one function, not as a sweep.
    diag also prints target `addi rX,anchor,N` whose address lands inside a symbol (rule
    anchor-addi-object-boundary, regalloc_patterns 40): split the symbol there.
    (since 11-09 22:00Z the address is resolved from symbols.txt; before that the hint could name
    the wrong base symbol), and function-level counters that drive >= 2 `for` loops when a saved
    GPR is off (rule later-loops-block-local-counter, regalloc_patterns 46).
-   Not register-only? `python3 tools/nonreg_classify.py LIST` says what the other diff is
-   (length:copy/address/extend/load/branch/mixed, order, opcode, stack, symbol);
-   counts for the 11-09 gave_up rows are in docs/nonreg_census.md.
+   Not register-only? `python3 tools/shapediag.py fn UNIT FN` classifies the other diff.
 3. `python3 tools/regfix.py fix UNIT FN` still runs the catalog moves (inline[ / boolnorm /
    expand-void / unname / pragma-*) with the solver; worth one run, not a sweep.
 
@@ -361,7 +359,7 @@ Source: their commits + docs/notes/*-20261026.md. They took UNSPLIT auto_* range
 - An extra var copy like `float d = y - k; alpha -= d * c;` can flip FPR order of a sub/mul pair.
 - 8-byte `subi r3,r3,N; b target` functions are CW multiple-inheritance thunks. Write `struct B0 { pad; virtual void key(); }; struct B1 { virtual ~B1(); virtual ... }; struct C : B0, B1 { virtual void key(); overrides... }; void C::key() { delete this; }` so the vtable and its `@N@method__1CF...` thunks are emitted in the TU, then map the thunk and its callee names in tools/extab_user_renames.json. The TU needs `.cpp`, `extab_padding=b""` and `-Cpp_exceptions on` (the key function must generate an extab, otherwise `dtk extab clean` fails). Function-level 100%; TU stays NonMatching (commit 1ed4905).
 
-## autosweep.py: unattended sweep of mechanical fixes (2026-11-07)
+## autosweep.py: unattended sweep of mechanical fixes (2026-11-07; removed 2027-01-01, nothing is NonMatching)
 - `tools/helpers/autosweep.py` (needs cperm.py beside it). Run from the repo root after a full build:
   - `autosweep.py list` lists NonMatching fns per NonMatching TU, skipping TUs named in any open `unit-claim` issue (title or body; `--all` keeps them).
   - `autosweep.py cc --flags --jobs 4 --out /tmp/as` rebuilds each TU with GC/1.2.5n,1.3,1.3.2,1.3.2r,2.0,2.5,2.6,2.7 x {none, -use_lmw_stmw on, -inline deferred, -fp_contract off} and reports HIT (a fn reaches 0 and no fn gets worse) or `impr` (total diff drops). ~5 min for 148 TUs on 4 cores. `autosweep.py apply game/Foo 2.6 ["-use_lmw_stmw on"]` edits the Object line.

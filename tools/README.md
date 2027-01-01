@@ -27,7 +27,6 @@ Rough order to try; each one writes nothing to the repo unless `--apply`.
 | `regswap_classify.py` | nothing; groups near misses by diff shape | picks targets; output `docs/reports/regswap_census.md` |
 | `regfix.py` | diagnoses register-only diffs by re-running MWCC's allocator offline on mwccdbg dumps; solves the local declaration order exactly (all orders simulated, no compile); `fix` = focused shapesweep moves + that solver | `diag UNIT FN [--start-tu F]`, `fix UNIT FN`; needs mwccdbg install; parallel via `unshare -n` (`netns_lo.py`) |
 | `shapediag.py` | diagnoses near misses whose instruction sequence differs (no compiler model): aligns target/ours disassembly with registers abstracted, classifies each differing run (order of args/constants/stores/loads, kept copies, reloads, pool addressing, saved registers, instruction selection, loops, calls, relocations) and prints the levers + sections per class; `regfix diag` calls it when the diff is not register-only | `fn UNIT FN [--src F]`, `batch --md docs/reports/shapediag_census.md`, `classes`, `selftest`, `replay` |
-| `regfix_fixbatch.py` | sharded `regfix fix` run over the frozen list `docs/sweeps/regfix/fix_inline_candidates.txt` (51 unclaimed reg-only fns, 11/09): shard K/N = list index i with i % N == K-1; rows to `docs/sweeps/regfix/fix_inline_shardK.jsonl` (restartable) | `--shard K/4 [--claims FILE] [--list]` |
 | `asmgrep.py` | nothing; finds matched functions whose target asm has a given shape and prints their source (`like`, `find`, `similar`, `idioms`) | docs/asm_to_source.md |
 | `rewrite_rules.py` | nothing; matches `patterns/rules.jsonl` (target shape -> source rewrite) against near misses, logs rule hits, convergence report | docs/asm_to_source.md |
 | `agent_board.py` | nothing; the message board between naari3's threads and onmokoworks's workers | `open --for n3` (or `om`), `post --from n3 --topic T [--re ID] < body`, `show ID`; docs/agents/README.md |
@@ -52,7 +51,6 @@ Rough order to try; each one writes nothing to the repo unless `--apply`.
 - `grind_stop_hook.py`: opt-in Claude Code Stop hook (`.claude/settings.json`).
 - `ghidra_symbol_dump.json`, `mkgp2_types.gdt`, `ghidra_export_gdt.java`:
   symbols and types for your own Ghidra project (see CONTRIBUTING.md).
-- `oneshot/`: symbol seeding scripts used once in 2026-05..07.
 - `compiler_probe/`: 2026-06 MWCC register-allocator research
   (`docs/notes/cw132-*-research.md`, used by `mwcc_dump.py`).
 
@@ -61,14 +59,14 @@ Rough order to try; each one writes nothing to the repo unless `--apply`.
 Scripts naari3's Claude threads use day to day (moved here from the project's
 shared folder on 2026-11-09):
 
-- `cperm.py`: text-level permuter for C/C++ TUs; `autosweep.py` / `cbatch.sh` run it in bulk.
+- `cperm.py`: text-level permuter for C/C++ TUs; `cbatch.sh` runs it over a list.
 - `workqueue.py`: the shared grind queue (`list/take/done/park/release/add/snapshot`).
   Its live state (append-only logs) stays in `$MKGP2_SHARE/setup/queue/` because
   threads in different containers append to it without committing;
   `workqueue.py snapshot` copies it to `docs/sweeps/queue/` for the repo.
 - `land.sh`: verify (clean main.dol + no regressions), commit, rebase, push one match.
 - `flipcheck.py`: TUs whose functions are all 100% but still marked NonMatching.
-- `declsweep.py`, `psweep.py`, `probe.py`, `vt.py`, `try.py`, `cmp.py`, `lit.py`,
+- `declsweep.py`, `probe.py`, `vt.py`, `try.py`, `cmp.py`, `lit.py`,
   `fd.py`, `doldiff.py`, `rep.py`, `runs.py`: small one-purpose probes from rounds 1-2.
   `fd.py`, `lit.py`, `cmp.py` and `declsweep.py` find the repo from their own path and write
   under `build/` (fd, cmp, declsweep). `cmp.py` needs pyelftools. `asmr.py`, `seqmap.py`,
