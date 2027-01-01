@@ -150,9 +150,9 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     RefreshLayout();
 }
 
-inline int ChoicePanel::Choose(int v, bool unused) {
+inline int ChoicePanel::Choose(int newMode, bool unused) {
     if (state == STATE_OPENING) return 0;
-    mode = v;
+    mode = newMode;
     shownMode = -1;
     Update(0, unused);
     return 1;
