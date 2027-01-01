@@ -20,9 +20,11 @@ the top menu, ENG(A) shows GAME MODE)*.
 
 - Card play (`IsCardPlayAvailable`, src/game/SpriteAnimHandle.cpp): never in
   ENG; in ENG(A) only with GAME MODE (`cardRwAvailable`) and CARD R/W both
-  on, and, linked, when cabinet 1's CARD R/W is on too (cabinets 2–4 copy
-  cabinet 1's setting into `cardRwAvailable` in the test mode); always in
-  JPN. It does not ask whether a reader answered at boot: that is
+  on, and, linked, when cabinet 1's GAME MODE is on too (its broadcast
+  `status.cardRw` bit is `cardRwAvailable`, PCBComm_BuildBroadcastSlot;
+  cabinets 2–4 also copy it into their own `cardRwAvailable` in the test
+  mode); always in JPN. Cabinet 1's CARD R/W does not count *(measured:
+  link_settings_check regions)*. It does not ask whether a reader answered at boot: that is
   `CardRwAvailable_Get` / `CardRwOff_Get` (BootDispatcher.cpp), which the
   attract loop, the menus and the HUD check.
 - Titles (`DetermineTitle`, RankLog.cpp) and the ending rule
@@ -78,6 +80,31 @@ Applied at boot (`BootDispatcher`):
   then OFF, the minutes by 15 *(measured: settings_check close: in_window
   as described for 3,696 times of the week, midnight included; the reader
   goes off in the attract loop inside the window and on again after)*.
+
+## Linked cabinets with different settings
+
+Which cabinet's setting a linked versus game uses *(measured: mkgp2-pc
+`port/tools/link_settings_check.py`, two linked copies, 2027-01-01)*:
+
+- Cabinet 1's: VS BONUS (`VsBonus_IsEnabled` reads slot 0's broadcast) and,
+  for ENG(A) cabinets, GAME MODE (above).
+- Each cabinet's own: the price in coins or yen, the free card, the coin
+  setting and free play (the system's, AmCoin), CAMERA, ITEM BUTTON,
+  STEERING POWER, the volumes, the speedometer, CARD R/W and the closing
+  times. A cabinet whose reader is off (CARD R/W OFF or inside its closing
+  window) plays that versus game without its card while the others use
+  theirs.
+- The continue after a versus race is each cabinet's: those that pay (or
+  get the VS BONUS) go on, in versus again while two are left; the others go
+  back to the attract loop, and all link again for the next game.
+- A cabinet with card play and one without do not agree on the coin
+  mileage screen: the one without skips it (`clCSSceneCoinMilage` is done at
+  once), the one with it waits for SYNC_COIN_MILAGE. Cabinet 1 got through
+  in the run, but a cabinet 2–4 waits for cabinet 1's snapshot, which never
+  comes: it stays on that screen until switched off (original_bugs.md).
+  With all cabinets JPN this cannot happen (card play is always on); in
+  ENG(A) it does when cabinet 1's CARD R/W is off and a cabinet 2's is on.
+- There is no difficulty setting in the test menu.
 
 ## Not settings
 
