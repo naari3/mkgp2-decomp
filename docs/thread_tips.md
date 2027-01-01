@@ -1939,7 +1939,9 @@ What was learned:
   function with the first three messages and a ScopedTimer was generated
   in front of it and dropped by the linker (its destructor copy brings
   operator delete's message). It is in the file as
-  MemoryManager_AllocMessage, marked ASSUMED.
+  MemoryManager_AllocMessage, marked ASSUMED. (2027-01-01: gone, the checks
+  are three helpers behind the operators; see
+  "A dropped function is often a part of the surviving code".)
 - .rodata 0x802E9E08..0x802E9EB8 holds six messages of a checking heap that
   no code refers to (dropped functions of this file; with -inline deferred
   they stand at its top). Not reconstructed: a stand-in that only prints
@@ -2128,9 +2130,13 @@ SetActiveCamera and BackupBuffer_InitAsTexture that nothing calls. mwld drops
 its code and its exception table; its literals stay in the pool. It is in the
 source as `BackupBuffer_Unused`, marked ASSUMED. Check this first whenever a
 pool has constants ahead of the first function that could use them.
+(2027-01-01: the function is `CopyBackupBuffer`, the copy step of
+Frame_PostDraw_BackupBuffer, at the end of the file.)
 
 ### QuadFrame.cpp, CourseEnvironment.cpp (2026-12-18)
 
+- (2027-01-01: both ASSUMED functions are gone, see
+  "A dropped function is often a part of the surviving code".)
 - Both own their pool now, each with an ASSUMED dropped function in front
   (QuadFrame: 0.0f, 1.0f ahead of the midpoints' 0.5f; CourseEnvironment: 0.0f
   ahead of the "jobj.h" strings its first function reaches first).
@@ -2308,6 +2314,8 @@ tool.
   owns 0x806D2C40..0x806D2C50. Its pool starts with Start()'s 60.0f although
   the two Reset() functions are generated before the surviving starters: an
   ASSUMED dropped third starter at the END of the file (first generated).
+  (2027-01-01: it is `Start(int newMode, float sec)`, which the two surviving
+  starters call; nothing is ASSUMED there now.)
 - PcbListener.c, not solved: with `-rostr` and literals the five error names
   come out in use order (close, open, bind, listen, accept); the target has
   accept, listen, bind, close, open. The order of the helper definitions
@@ -3325,6 +3333,9 @@ linker removes it from .text and only the constants remain.
 
 ## ISESlot.c owns its constants (2026-12-18), with an ASSUMED dropped function
 
+(Solved 2027-01-01: FrameUpdate calls `ISESlot::AimItem()` and
+`ISESlot::Release()`, both at the end of the file; no copy is left.)
+
 - .sdata2 0x806D26C8..0x806D26DC (0.0, 8.0, -1.0, 1.0, 10.0; the 4 bytes
   behind it are the next unit's alignment). This replaces the two "not
   solved" notes above.
@@ -3377,6 +3388,7 @@ linker removes it from .text and only the constants remain.
   longer puts 1e6 first.
 - "shadow" sits between Render's floats and 1e6: an ASSUMED member
   `SetLight` using a shadow.h accessor is defined between Exec and Render.
+  (2027-01-01: it is `Enable()`, the last step of the constructor.)
 - Rule of thumb for deferred units: a dropped function has to be generated
   BEFORE the function whose constants it precedes, i.e. defined BEHIND it.
 
@@ -3907,6 +3919,8 @@ the HEAD compile), not only the function you are looking at.
   inline's literals are pooled where it is expanded, not where it is
   defined. So some function compiled before Frame_PostDrawOverlay expands
   the backup copy in code that leaves no instructions; not found.
+  (Solved 2027-01-01: the copy is an ordinary function, `CopyBackupBuffer`, at
+  the end of the file. The two messages are literals in it.)
 
 
 ## Terrain.c pool, 12-22 recheck
@@ -4611,8 +4625,8 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
     the header is generated first. So a function of this file was generated
     before the coins' Draw, named it, and is not in the image: one more
     function read after DrawRace that the linker dropped. With such a
-    function at the end of the file (clCGameKP_DrawDefeat (now `clCGameKP::DrawDefeat`), marked ASSUMED
-    under the 12-02 dead-stripped rule; its body is not known) the order is
+    function at the end of the file (clCGameKP_DrawDefeat (now `clCGameKP::DrawDefeat`); since
+    2027-01-01 not a stand-in: Draw calls it and expands it) the order is
     the target's. The check for other units: a header function that leads
     the tables while its section does not lead the text.
 
@@ -16300,3 +16314,33 @@ pointer's start out of an enclosing loop, also one of a single turn that is
 gone afterwards (`initializeinductionvariable` in StrengthReduction.c puts it
 in front of the outer loop). Look for an outer loop over an array of one
 before writing the pointer by hand.
+
+## A dropped function is often a part of the surviving code (2027-01-01)
+
+A pool, string or exception table order that needs "a function the linker
+dropped" does not need an unknown function. Without `-inline noauto` MWCC
+expands ordinary functions into their callers and still generates them, and
+the linker drops the copies. So look for a step of a surviving function that
+uses exactly those constants first, make it an ordinary function or member (not
+`inline`), call it, and write it where the order asks for it: under `-inline
+deferred` behind the functions whose constants come later. The code stays the
+same and the stand-in goes away. 14 stand-ins went this way:
+
+| file | the invented function | what it is |
+|---|---|---|
+| KartBoost.cpp | `Reset` | `End()`, called by Tick |
+| ef_speed.cpp | a third starter | `Start(int newMode, float sec)`, called by both starters |
+| NokoNoko.cpp | `SpawnHitEffect` | `TryHit` itself, an ordinary member behind the constructor |
+| CourseEnvironment.cpp | `ObjectChain_Unused` | `CourseZone::InsideEdge`, `InsideLastEdge` |
+| BootDispatcher.cpp | `BackupBuffer_Unused` | `CopyBackupBuffer()` (also gives the string order) |
+| MemoryManager_Alloc.cpp | `MemoryManager_AllocMessage` | the three checks of the operators |
+| ISESlot.cpp | `Launch` | `AimItem()` and `Release()` |
+| playcamera.cpp | `PlayCam_Zoom`, `PlayCam_YawFlipped` | `InitView(float yaw)`, `PullDistance()` |
+| QuadFrame.cpp | two, and a vector class | `Midpoint`, `DivideOrClear` on plain `Vec3c` |
+| CreditMgr.cpp | `CreditMgr_DroppedSprite` | `DrawSprite`, called by DrawBannerSprite |
+| clCGameKP.cpp | `DrawDefeat` as a copy | the same member, called by Draw |
+| shadow.cpp | `SetLight` | `Enable()`, the last step of the constructor |
+
+The match shows that the boundary can stand there, not that the original had
+it: the names are ours. What did not work, with the forms tried, is in
+docs/notes/assumed_functions.md.

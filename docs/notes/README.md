@@ -20,6 +20,7 @@ other pages, comments and rules cite them. Add a line here when you add a note.
 | `effect_member_renames.tsv` | free function to member list (tools/helpers/to_member.py) |
 | `extern_c_functions.md` | which functions defined in C++ files keep C linkage, and why |
 | `fakematch_marks.md` | the marked fakematches, looked at again on 2026-12-30 |
+| `assumed_functions.md` | dropped functions we had to assume: what was tried, why each stays |
 | `function_renames.md` | every function rename since 2026-12-23; mkgp2-pc reads it when it merges |
 | `ghidra_names_checked.txt` | Ghidra-given function names read and kept (tools/ghidra_names.py) |
 | `hsd-sdata2-shared-pool.md` | the HSD library puts .sdata2 in one shared pool |

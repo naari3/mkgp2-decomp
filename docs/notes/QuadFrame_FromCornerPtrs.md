@@ -8,3 +8,6 @@ c21_u152: current 93.967155% baseline source is 1084 B versus target 1096 B, sam
 Source: Codex worker c22_u162_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
 c22: lifetime issue fixed without codegen changes: bind const Vec &forwardDelta=ab-cd; then Vec &fwd=norm(forwardDelta). The direct binding extends the temporary through the whole function; baseline norm(ab-cd) leaves fwd dangling. Baseline-vs-final text/EH/index100%; target93.967155%. Named mutable fwd/right increases text score94.48175 but saves f23 too (frame0xF0/extab87.5), so archived only. Empty dtor57.653286 with out-of-line helpers; value-return norm70.868614/extab75. Literal constants88.43066; half alone88.357666; midpoint two-point constructor92.48175. All regressed EH and were reverted. Further progress needs an original vector/API model explaining stack temporary ownership and the cross-output reloads; blind midpoint order/FP permutations are exhausted.
+
+## Solved 2027-01-01
+No vector class of its own: plain `Vec3c` locals, a static `Midpoint` and a static `DivideOrClear(Vec3c *, float len)`, both ordinary functions at the end of QuadFrame.cpp. They also place the 0.0f and 1.0f in front of the midpoints' 0.5f.

@@ -71,7 +71,7 @@ board code, 95 remain, among them:
   further effect callbacks (Dossun press, Koopa fire, water ring and tip,
   toon smoke), the ItemUseStats counters, the green shell render hooks,
   `CreateFaceNamida`, `SpriteListHolder_*`, `SB_Zoom`, `SB_YawFlipped`,
-  `ISESlot::Launch`, `KartAudioChannel_DebugPrint`, `BackupBuffer_Unused`,
+  `KartAudioChannel_DebugPrint`,
   `ClStream_FillCallback`, PrintState's card waits, test-mode pages 24 and
   25 (`CardRW_Renew_Page`, `CardCreate_Page`, not in the menu).
 
