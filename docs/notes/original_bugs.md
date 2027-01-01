@@ -37,7 +37,8 @@ the race measured.
 Not run, by reason:
 
 - Debug menus and test screens only (clMiyazaki, clItemViewer, clEzTop,
-  the test menu, the attract debug overlay, `dn_stadium__long.bin`): not
+  the test menu, the attract debug overlay, `dn_stadium__long.bin`, the
+  OSFont text of the boot board check and test pages, `DisplayContext`): not
   reached in play; the code path is plain.
 - Linked cabinets and cards: the versus think box, the versus course pick
   and the last-items question were measured with two linked copies and a
@@ -52,8 +53,13 @@ Not run, by reason:
   `Kakukaku_FollowItem`, `clCarObject::Respond`): the PC port does not keep
   the console's registers, so it cannot show the console's result.
 - Small or short screen effects (HUD slides, fades, the tilt of the pen,
-  sparks, glows, text alignment): the code decides them alone and a probe
+  sparks, glows, text alignment, the wheel prompt's second half): the code decides them alone and a probe
   would only repeat the reading. They stay "asm" or "reading" as marked.
+- Nothing changes on the screen or in play (`KartCollisionCheck`'s move
+  by scale 1, `ApplyDriveType`'s yaw bias set again, `DrawEntry`'s
+  full-width space drawn as an empty glyph, `clEnemyThink::Update`'s debug
+  line that is never printed, `EnemyItemList_Pick`'s empty list that no
+  shipped table has): a probe would only repeat the reading.
 - Reads and writes outside an array: already seen in the running game by
   the sanitizer build, as that section says.
 - The card browser (`clCSSceneCardBrowse::Update`, `DrawBasicData`) is
@@ -79,7 +85,7 @@ Not run, by reason:
 | `clEFacePoly::~clEFacePoly` | EnmyFaceEffect.cpp | Releases `sFaceSprites[12]` (an empty entry) 12 times instead of entry i, so the face sprites stay loaded. (measured: bug_check vs-faces) | asm |
 | `clEFacePolyEffect::UpdDrawing` | EnmyFaceEffect.cpp | The pen's tilt, 210 or 150 (degrees), is passed to PSMTXRotRad, which takes radians: the target loads the floats 210 and 150 straight into f1. The pen ends up turned by about 152 or 314 degrees. | asm |
 | `clCGameDN::HandlePhysics` | clCGameDN.cpp | Every branch that sets goalSteer gives 0, so the kart is not steered after landing. | asm |
-| `FlowPanel::Open` | FlowPanel.cpp | A busy panel copies the entry to pending but leaves queued at 0, and nothing sets it, so the queued message is never shown. | asm |
+| `FlowPanel::Open` | FlowPanel.cpp | A busy panel copies the entry to pending but leaves queued at 0, and nothing sets it, so the queued message is never shown. (not seen: bug_check flow-panel; in a card game of two plays the panel was asked for one message, while closed. By the reading its callers wait for the panel to close or ask again every frame, so a lost message would only show later.) | asm |
 | `clCSSceneAccoladeTA::DrawResult` | clCSSceneAccoladeTA.cpp | The local k is never set, so whether the time digits restart depends on what the register (f29) holds. Nothing from `main` down to here sets f29 and `__OSFPRInit` clears it, so on the console it is 0: the digits restart every frame and their pulse stands still. The red of a new record is `1 - sin(3 * x14)`, but nothing ever writes x14, so it does not pulse either; its shade comes from the heap block's former contents. | asm |
 | `clCrsDisp::UpdateMarkers` | clCrsDisp.cpp | SetPath packs kart indices into `order[]`, but this tests `order[i]` and then reads entry i itself. (measured: bug_check crs-map; in a GP race SetPath packs the karts in order, `order[n] == n`, so the wrong index changes nothing there) | asm |
 | `clCrsDisp::Update` | clCrsDisp.cpp | Once hidden, it releases the map picture again on every later frame. (measured: bug_check crs-map) | asm |
