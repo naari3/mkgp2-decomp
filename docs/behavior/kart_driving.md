@@ -154,3 +154,14 @@ the same hit in the following frames was refused)*.
   (`clCarObject::LoseHitCoin`, `CoinSystem_RemoveCoins`, while `losesCoins`
   is set: from the start until the goal voice). The coin challenge mini game
   (clCGameYI.cpp) turns off both the coin loss and the coin bonus.
+- The coins on the course are rows (CoinSystem.cpp). A kart with fewer than
+  99 coins takes an idle coin within 24 units (240 with the magnet, which
+  pulls it in); the coin then stays with the kart (`COIN_HELD`) and does
+  not come back to its row until the kart loses it. A lost coin waits its
+  turn (the kart's coins go 5 frames apart), flies out for 20 frames, waits
+  300 frames and rises out of the ground for 30 before it can be taken
+  again; rows refill one coin every 5 frames *(measured: coinrows: 154
+  coins taken, the farthest at 23.9; each of 37 lost coins reached the
+  respawn wait 20 frames after it was released and was idle again 331
+  frames later; 101 of the 154 taken coins were never lost and never came
+  back in that race)*.
