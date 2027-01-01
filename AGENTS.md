@@ -76,17 +76,18 @@ not the way to set up anyone else's machine.
    "Blocked" gives the reason for each remaining item, "Who is on what"
    says which range each of naari3's threads reads, and "Do not touch
    without asking" lists the files to leave alone.
-3. `docs/gave_up.md` and `docs/wip/`: every function somebody already tried,
-   its best percentage, the remaining diff and the draft. Start from there,
-   not from zero.
+3. `docs/gave_up.md`: every function that was hard to match, what was
+   tried and which rule finally worked (all of them match now; the drafts
+   it names were removed on 2027-01-01 and are in git at `b221139036`).
+   Read it before trying a new form of a fakematch.
 4. `docs/regalloc_patterns.md` (numbered fixes for register and schedule near
    misses), `docs/mwcc_internals.md` (the compiler's rules),
    `docs/nonmatching_c.md` (equivalent C under `NON_MATCHING`),
    `docs/notes/rtti_classes.md` (hand-written vtables to real classes),
    `docs/notes/port_abi.md` (host-neutral source conventions).
 5. `.claude/skills/mkgp2-match/SKILL.md`: the matching workflow step by step
-   (readable by any agent or person), `tools/README.md` for the sweep tools,
-   `docs/thread_tips.md` for the long log of techniques.
+   (readable by any agent or person), `docs/README.md` for one line on every
+   page and tool, `docs/thread_tips.md` for the long log of techniques.
 6. The agent board: `python3 tools/agent_board.py open --for om` (or
    `--for n3`, `--for sh`; section 4); `show <id>` prints one message. Format and rules:
    `docs/agents/README.md`.
@@ -108,11 +109,12 @@ not the way to set up anyone else's machine.
   `rm -f build/GNLJ82/main.dol && ninja` must exit 0 with `main.dol: OK`.
   Trust the SHA-1 over the report percentage. After a header change also run
   `rm -rf build/GNLJ82/src` first: a stale object can hide a break.
-- **asm to C lands only at 100 %.** A partial draft goes to `docs/wip/` with
-  a row in `docs/gave_up.md` (current %, the remaining diff in one line, the
-  compiler rule that decides it, where the draft is). The one exception is
-  equivalent C beside the asm under `NON_MATCHING` (`docs/nonmatching_c.md`,
-  check with `python3 tools/nonmatching_check.py`).
+- **Only matching code lands.** A draft that does not match yet (a natural
+  form of a fakematch, a restoration attempt) goes to `docs/wip/<topic>/`
+  (`docs/wip/README.md`), with what is still different and the compiler rule
+  that decides it. The one exception is equivalent C beside the original
+  asm under `NON_MATCHING` (`docs/nonmatching_c.md`, check with
+  `python3 tools/nonmatching_check.py`).
 - **Natural code first; mark fakematches** with the comment form of
   `docs/matching_rules.md` section 3. No new hand-written vtable arrays, no
   manual exception tables, no per-unit copies of a struct a shared header
@@ -185,8 +187,9 @@ compiler rule depends on:
   where the scheduler, colouring, coalescing and alias rules live.
 - A relocation or anchor difference is TU or pool ownership, not registers
   (`docs/matching_rules.md` section 5, `tools/pool_audit.py`).
-- A row you add to `docs/gave_up.md` must cite the rule. "Tried N variants"
-  alone is not a reason to park.
+- A reason you write for keeping something as it is (a fakematch mark's
+  comment, a row of `docs/open_work.md` "Blocked") must cite the rule.
+  "Tried N variants" alone is not a reason to park.
 
 ## 6. Pitfalls that cost time
 

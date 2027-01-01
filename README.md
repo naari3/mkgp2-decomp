@@ -88,12 +88,14 @@ config/GNLJ82/        # config.yml, symbols.txt, splits.txt (committed)
 orig/GNLJ82/sys/      # main.dol lives here locally (gitignored)
 build/                # all build output (gitignored)
 src/  include/        # C/C++ source as it is decompiled
-tools/                # build helpers + matching/sweep tools (tools/README.md)
-docs/                 # source_map.md (where the game's code is), matching_rules.md,
+tools/                # build helpers, matching and restoration tools
+docs/                 # README.md: one line for every page and tool,
+                      # source_map.md (where the game's code is), matching_rules.md,
                       # behavior/ (how the game behaves, README.md lists them),
                       # formats/ (the data files the game reads, README.md lists them),
                       # unused_content.md (files, data and screens the game does not use),
-                      # gave_up.md, regalloc_patterns.md, notes/,
+                      # gave_up.md (what was tried before each function matched),
+                      # regalloc_patterns.md, notes/ (notes/README.md lists them),
                       # reports/ (generated audits), archive/ (old strategies)
 ```
 
