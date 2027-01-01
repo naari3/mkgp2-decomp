@@ -52,3 +52,46 @@ clFlowBtPlease, clFlowTaPlease, clDNStartDino, PathManager (`Point_Distance`),
 SpriteSlot and NokoNoko are already parts of surviving code: the order fixes
 where they stand, only the names are ours. Files without text (BootText.cpp,
 AccumTimer.cpp, CoinInputConst.cpp) have no evidence for a name.
+
+## Checked again against the running game and main.dol (2027-01-01, night)
+
+Every `ASSUMED` left (91 comments in 76 files) was read once more with a second
+question: can the PC port, run under gdb, or the bytes of main.dol settle it?
+None could, so no comment changed. An `ASSUMED` here is always about the form
+of the source, never about what the game does: what the game does beside it is
+read from the code, and where it was measured the comment says so (for example
+`g_vsPeerLap` in LakituStart.cpp, 0 on two linked copies). Running the game
+shows what surviving code does; it cannot show a function the linker dropped,
+the name of an inline function, which file owned a piece of data, or which of
+two forms that compile to the same bytes was written. The bytes of main.dol
+are what these comments already rest on. The files the sections above do not
+name, by the kind of thing assumed:
+
+- **A dropped function or setter** (not in the image, so nothing runs):
+  card2.cpp `PlayerData_DebugPrint`, CardSaveData_Parser.cpp
+  `LegacyCardData::Pack`, ClStream.cpp / ClStream.h and ClSound.cpp /
+  ClSound.h (`setPan`, `setSpeed`), cobj.c (`HSD_CObjSetRefSize`,
+  `HSD_CObjEraseScreen`), MWRTTI.cpp `__exception_type`.
+- **The name or the boundary of a function the compiler expanded** (only the
+  order of the literals or of the class names is seen): HudManager.cpp
+  `SetMirrorPath`, clFlowChara.cpp `SetupModelMatrix`, clMiyazaki.cpp
+  `OpenFxPlayer`, LensFlare.cpp `SetScreenSize`, ItemEffectBus.cpp
+  `AddFlags`, Item_MameBlock.cpp (`Drop`, `Whirl`, `Fade`), clDrawManager.cpp
+  `SetDefaultRange`, flow_course.cpp (`TickDecision`, `UpdateRemoteIcons`),
+  extlib.cpp (the two pobj.c loops), clMnYesNo.h `InitButtons`,
+  initialize.c `HSD_EndRender`, CObjInline.h, clMenuInput.h `Decided`,
+  CreditReady.h `CreditMgr_IsReady`, ChallengeGoalLine.h, RaceSelection.h.
+  What these do is plain from the code and runs in the port's plays (menus,
+  coins, challenges); their names are still ours.
+- **Which file or header held it** (only the link order is seen):
+  clMnSetting.cpp, resultscene_nm1.cpp, LakituStart.cpp, callback.cpp,
+  clFloatCntScheduler.cpp, CalcSoundDirection.cpp (the empty render hook
+  first in the file), clCntScheduleInterface.h, string_node.hpp,
+  unused_zero.h, CGameCoin.hpp, clDNBress_anim.inc (table names).
+- **One of several forms that give the same bytes**: Sci2Card.cpp (the
+  mutable pointer struct), clFloatCntSchedule.cpp (`ScheduleOwner`),
+  clCGameKP.cpp (inline helper members), FadeTrack.h (a member with a written
+  constructor), clCounters.h (`clCounterRange`), RaceVoice.cpp (the
+  "behind you" list as a file-scope constant), Profiler.cpp (two words),
+  BootDispatcher.cpp (the static's initial value, which nothing reads),
+  DbgMenu.cpp (four palettes, from the size).
