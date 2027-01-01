@@ -12,10 +12,10 @@ What is left is what other pages still point at:
 | --- | --- |
 | `notes/card/` (`mkgp2card.py`, `cardrw_host.py`, `card_feasibility.md`) | magnetic card format and the card tool; mkgp2-pc uses `mkgp2card.py` |
 | `linker/` | a link test of how mwld keeps copies (docs/notes/rtti_classes.md) |
-| `flip_hints/` | docs/reports/flip_hints.md |
 | `classes/std_exception_STLContainer.cpp`, `real_classes/clTPLLoad.md` | docs/notes/rtti_classes.md |
 | `clEnemyHitPosture/genmap.py` | docs/notes/msl_cpp.md |
-| `asm-a/`, `shadowbillboard_tick/`, `notes/r1/`, `RankLog_DetermineTitle_99.71.patch`, `soundmgr_play_280lines.c` | evidence in docs/notes and docs/regalloc_patterns.md |
+| `shadowbillboard_tick/`, `notes/r1/` | docs/notes/shadowbillboard-tick-native.md, docs/regalloc_patterns.md |
+| `RankLog_DetermineTitle_99.71.patch` | docs/archive/onmoko_patches/README.md |
 
 New drafts (a natural form of a fakematch that does not match yet, a
 restoration attempt) can go here in a topic subdirectory.
