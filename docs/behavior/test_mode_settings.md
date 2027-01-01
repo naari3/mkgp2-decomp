@@ -10,7 +10,13 @@ in the source on 2026-12-30. The settings live in `g_backupData`
 
 `options.region` (`Region`): 0 JPN, 1 ENG(A) (English with the card reader),
 2 ENG (English without it). The GAME OPTIONS page has its own line list for
-each (`OptionLine`, `OptionLineEngA`, `OptionLineEng`).
+each (`OptionLine`, `OptionLineEngA`, `OptionLineEng`). No test menu line
+sets the region, and `Backup_LoadFromMemoryOrInit` sets `REGION_JPN` before
+it asks which region's defaults to use, so a new or cleared record is always
+JPN and the ENG(A) and ENG defaults there (no card, coins, mph) never apply.
+A record that says otherwise is kept and used *(measured: settings_check
+region, with the record written by hand: ENG skips the three card lines of
+the top menu, ENG(A) shows GAME MODE)*.
 
 - Card play (`IsCardPlayAvailable`, src/game/SpriteAnimHandle.cpp): never in
   ENG; in ENG(A) only with GAME MODE (`cardRwAvailable`) and CARD R/W both
@@ -33,16 +39,16 @@ each (`OptionLine`, `OptionLineEngA`, `OptionLineEng`).
 
 | Line | Field | Effect |
 | --- | --- | --- |
-| PCB ID | `options.cabinet` (1–4) | the cabinet's number in a link (`GetMyCabinetIndex` is cabinet − 1); cabinet 1 decides VS BONUS and card play for the link (link_versus.md) |
+| PCB ID | `options.cabinet` (1–4) | the cabinet's number in a link (`GetMyCabinetIndex` is cabinet − 1); cabinet 1 decides VS BONUS and card play for the link (link_versus.md); with a number other than 1 the cursor skips the VS BONUS line *(measured: settings_check options, vsbonus)* |
 | GAME MODE (ENG(A), cabinet 1 only) | `options.cardRwAvailable` | whether the CARD R/W line can be set |
 | CARD R/W | `options.cardRw` | card play (above); off also skips the reader at boot (`CardRwOff_Set`) |
-| STEERING POWER | `options.steeringPower` (0–2) | the wheel's force-feedback strength (`StrPcb::SetIntensityMode`); 0 also skips the wheel check at boot |
-| CAMERA | `options.camera` | off: no NamCam photo (`g_cameraOff`; clFlowNamcam, clEzNamCam2, the attract loop) |
-| COIN (JPN) | `options.coin` | prices shown in yen (100 a coin) instead of coins (clCSSceneNextRace, RsContinue00, clMnPopup, CreditMgr) |
+| STEERING POWER | `options.steeringPower` (0–2) | the wheel's force-feedback strength (`StrPcb::SetIntensityMode`); 0 also skips the wheel check at boot *(measured: settings_check options)* |
+| CAMERA | `options.camera` | off: no NamCam photo (`g_cameraOff`; clFlowNamcam, clEzNamCam2, the attract loop) *(measured: settings_check camera: in versus the photo screen is skipped only on the cabinet with it off)* |
+| COIN (JPN) | `options.coin` | prices shown in yen (100 a coin) instead of coins (clCSSceneNextRace, RsContinue00, clMnPopup, CreditMgr); on by default ("100 YEN") *(measured: settings_check prices: the card purchase question says 100円 or コインを1枚)* |
 | SPEEDOMETER (English) | `options.speedKmh` | km/h or mph on the speedometer (Tachometer.cpp) |
-| VS BONUS (cabinet 1) | `options.vsBonus` | the winner of a versus race plays the next race without paying (`VsBonus_IsEnabled`; `clCSSceneAccolade` sets the continue) |
-| ITEM BUTTON | `panel.itemButtonBlue`, `itemButtonRed` | which item buttons are read and lit (clInputJAMMA, ItemSelect: blue, red or both) |
-| *DEBUG DISPLAY | `options.debugDisplay` | the debug overlay; also skips the boot notice |
+| VS BONUS (cabinet 1) | `options.vsBonus` | the winner of a versus race plays the next race without paying (`VsBonus_IsEnabled`; `clCSSceneAccolade` sets the continue) *(measured: settings_check vsbonus: only cabinet 1's setting counts)* |
+| ITEM BUTTON | `panel.itemButtonBlue`, `itemButtonRed` | which item buttons are read and lit (clInputJAMMA, ItemSelect: blue, red or both; TEST steps BLUE, RED, BLUE&RED). Red is the CANCEL button's input (JVS 0x200, `kRawGameMap_Raw0`), blue the item button's (0x2000, also DECIDE) *(measured: settings_check items: items used only with the buttons set)* |
+| (*DEBUG DISPLAY) | `options.debugDisplay` | the debug overlay; would also skip the boot notice. Not a line of the page: it stands only in the second list of each GAME OPTIONS table, which `DrawLines` never reaches (it stops at the first empty entry), no TEST press sets it, and `GameBoot_Init` clears it at every start, so in this build the notice is always shown |
 
 ## Sound
 
@@ -51,6 +57,8 @@ Applied at boot (`BootDispatcher`):
 - GAME volume (`sound.volume`, 0–15, default 12): the system and game volume,
   volume × 128 / 15 *(measured: testmode: 12 gave 102, ATTRACT 8 gave 68)*.
 - ATTRACT volume (`sound.attractVolume`, 0–15, default 8): the attract loop.
+  TEST steps both by one, 15 wraps to 0 *(measured: settings_check sound:
+  GAME 0 and ATTRACT 15 gave 0 and 128 at the next start)*.
 - `sound.soundMode` and `sound.soundOption`: the two stream buses'
   volumes. The announcer's level is `soundOption` × 2
   (`VoiceSystem_Init`, RaceVoice.cpp; voices.md).
@@ -60,15 +68,26 @@ Applied at boot (`BootDispatcher`):
 ## Card costs and opening hours
 
 - `freeCard.buy`, `renew` (and `rewrite`, which no line sets): buying,
-  renewing or rewriting a card costs no credit (CreditMgr.cpp).
+  renewing or rewriting a card costs no credit (CreditMgr.cpp); the purchase
+  question then shows no price *(measured: settings_check cost, prices)*.
 - `schedule.day[7]` (hour, minute; hour 0 for none): with the reader present
   and not switched off, it is switched off from 10 minutes before to 10
   minutes after the day's time, also just after midnight for the previous
   day's (`ServiceMode_UpdateScheduleGate`, `in_window`, Backup.cpp). The
-  attract loop and the menu system check it.
+  attract loop and the menu system check it. The page steps the hour 1–24
+  then OFF, the minutes by 15 *(measured: settings_check close: in_window
+  as described for 3,696 times of the week, midnight included; the reader
+  goes off in the attract loop inside the window and on again after)*.
 
 ## Not settings
 
 The play stats, high scores and best times (`stats`, `names`, `times`) and
 the card backup are kept in the same record but are not set from GAME
-OPTIONS.
+OPTIONS. DATA CLEAR (`BackupMemoryInitialize_Page`) asks NO / YES:
+HI-SCORE INITIALIZE puts back the best times and names only, BOOKKEEPING
+INITIALIZE the play stats only, BACKUP MEMORY INITIALIZE all settings and
+records *(measured: settings_check clear)*. The play stats the pages show
+are `g_playStats` (PlayStats.cpp) as last copied into the record; each race
+adds to them *(measured: settings_check book)*. Coins put in but not played
+do not outlive a restart: the boot asks `AmSys_Init` to clear the credits
+(`clearCoin`, BootDispatcher.cpp) *(measured: settings_check credits)*.
