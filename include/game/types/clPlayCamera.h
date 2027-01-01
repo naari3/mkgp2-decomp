@@ -103,6 +103,8 @@ struct clPlayCamera {
     void BeginReturn();
     void BeginPullBack();
     void RotateByYaw(float yaw);
+    void InitView(float yaw);
+    float PullDistance();
     float FadedDistance(float lo, float hi);
     void LerpRow(const float *target, float t, float scale, int row);
 };

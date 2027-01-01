@@ -102,12 +102,6 @@ BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
 #include "game/DebugCardNames.h"
 /* Nothing in the game reads this. */
 static const unsigned char sUnreadBootBytes[0x10] = {1,42,0,10,1,1,1,1,2,1,1,1,1,1,1,1};
-/* The two messages of Frame_PostDraw_BackupBuffer keep their names: as
- * literals they come out behind the "BD ID" strings of the overlay, whose
- * function is compiled first; the target has them ahead
- * (docs/thread_tips.md). */
-static const char sBackupBufferAlignError[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
-static const char sBackupBufferSizeError[0x30] = "clLibrary::backupBuffer error buffer size over\n";
 
 #include "game/types/ScopedTimer.h"
 #include "game/BootDispatcher_classes.h"
@@ -407,6 +401,8 @@ void Frame_Begin(void)
     HSD_StartRender(0);
 }
 
+static void CopyBackupBuffer();
+
 /* Ends the frame's 3D drawing, runs the end-of-frame hook and, when
  * enabled, copies the 640 x 480 frame into g_backupBufferTexture (RGB565). */
 void Frame_PostDraw_BackupBuffer(void)
@@ -415,18 +411,7 @@ void Frame_PostDraw_BackupBuffer(void)
     SpriteHandlePool_GC();
     if (g_frameHooks[FRAME_HOOK_END]) g_frameHooks[FRAME_HOOK_END]->Exec();
     if (g_backupBufferCopyEnabled == 1) {
-        ScopedTimer timer(METRIC_BACKUPBUFFER);
-        if ((unsigned int)g_backupBufferTexture & 31) {
-            DebugPrintf(sBackupBufferAlignError);
-            return;
-        }
-        if (GXGetTexBufferSize(640, 480, GX_TF_RGB565, GX_FALSE, 0)>0x96000) {
-            DebugPrintf(sBackupBufferSizeError);
-            return;
-        }
-        GXSetTexCopySrc(0,0,640,480);
-        GXSetTexCopyDst(640,480,GX_TF_RGB565,0);
-        GXCopyTex(g_backupBufferTexture,0);
+        CopyBackupBuffer();
     }
 }
 
@@ -479,16 +464,6 @@ GXTexObj *BackupBuffer_InitAsTexture(void) {
                  GX_CLAMP, GX_FALSE);
     GXInitTexObjLOD(&g_backupBufferTexObj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
     return &g_backupBufferTexObj;
-}
-
-/* ASSUMED: a function the linker dropped. The file's pool has the profile
- * timer's constants (1000000.0f and the tick conversion double) in front of
- * the 0.0f of BackupBuffer_InitAsTexture, and the first surviving function
- * with a ScopedTimer (Frame_PostDraw_BackupBuffer) comes after it. A timed
- * function generated here explains that order; a dropped function leaves no
- * code and no exception table. Its name and body are not known. */
-void BackupBuffer_Unused(void) {
-    ScopedTimer timer(METRIC_BACKUPBUFFER);
 }
 
 /* Sets frame hook `idx` (FRAME_HOOK_*) and returns the old one. */
@@ -611,4 +586,20 @@ void Frame_SetClearColor(int r, int g, int b, int a) {
     g_frameClearColor.g = g;
     g_frameClearColor.b = b;
     g_frameClearColor.a = a;
+}
+
+/* Copies the 640 x 480 frame into g_backupBufferTexture (RGB565). */
+static void CopyBackupBuffer() {
+    ScopedTimer timer(METRIC_BACKUPBUFFER);
+    if ((unsigned int)g_backupBufferTexture & 31) {
+        DebugPrintf("clLibrary::backupBuffer error align no 32b\n");
+        return;
+    }
+    if (GXGetTexBufferSize(640, 480, GX_TF_RGB565, GX_FALSE, 0)>0x96000) {
+        DebugPrintf("clLibrary::backupBuffer error buffer size over\n");
+        return;
+    }
+    GXSetTexCopySrc(0,0,640,480);
+    GXSetTexCopyDst(640,480,GX_TF_RGB565,0);
+    GXCopyTex(g_backupBufferTexture,0);
 }

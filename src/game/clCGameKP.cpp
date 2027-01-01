@@ -624,8 +624,7 @@ inline BlackShell::~BlackShell() {
  * headers and get .text sections of their own behind this file's.
  *
  * The coins' Draw comes in front of clCGameKP::DrawRace in the tables: see
- * clCGameKP::DrawDefeat at the end of the file (ASSUMED, dropped by the
- * linker). No order file is needed. */
+ * clCGameKP::DrawDefeat at the end of the file. No order file is needed. */
 void clCGameKP::InitFields() {
     cmd = 0;
     driver = 0;
@@ -1579,17 +1578,7 @@ void clCGameKP::Draw() {
     if (demoMode == 0) {
         DrawRace();
     } else if (defeated) {
-        if (defeatDemo->scene->Ready() == 1) {
-            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            SceneLights_SelectNearest();
-            defeatDemo->scene->DebugFlush();
-            SceneFog_Apply();
-            defeatDemo->DrawModels();
-            demoVfx->Draw();
-            particles->Draw();
-            FlushWithEffects();
-            defeatDemo->scene->Render();
-        }
+        DrawDefeat();
     } else if (scene->Ready() == 1) {
         Scene_BeginDraw(scene);
         playerKart->Draw();
@@ -1627,22 +1616,19 @@ void clCGameKP::DrawRace() {
     }
 }
 
-/* ASSUMED: not in the target. A function read after clCGameKP::DrawRace and
- * dropped by the linker. The target generates the coins' Draw before
- * DrawRace although DrawRace is the first function of this file's text, and
- * this file's text section is opened before the coin header's: so a function
- * of this file was generated first and named the coins' Draw, and it is not
- * in the image. Only that much is known; the body is the defeat scene's draw
- * as Draw() has it. */
+/* The defeat scene's draw. An ordinary member written last: it is generated
+ * first and names the coins' Draw there, which puts that function in front of
+ * DrawRace as in the target; Draw expands it and the linker drops this copy. */
 void clCGameKP::DrawDefeat() {
     if (defeatDemo->scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         SceneLights_SelectNearest();
         defeatDemo->scene->DebugFlush();
         SceneFog_Apply();
+        defeatDemo->DrawModels();
         demoVfx->Draw();
         particles->Draw();
-        DrawManager_FlushFrame();
+        FlushWithEffects();
         defeatDemo->scene->Render();
     }
 }

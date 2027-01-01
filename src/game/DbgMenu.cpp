@@ -167,24 +167,7 @@ extern void GXLoadTexObj(void *obj, int id);
 extern void GXLoadTlut(void *obj, int id);
 }
 
-/* Joints of the test course. The ten names open the unit's .rodata and no
- * code reads them, so whatever held them was written when the file was
- * parsed and dropped afterwards. CourseEnvironment.cpp's zone object lists
- * name the same ten joints in the same order and also open that unit's
- * .rodata with them, so both files got them from one header.
- * ASSUMED: a static list nothing uses here, until that header exists. */
-static const char *s_testCourseJointNames[10] = {
-    "test_course_ph_pos_a_joint",
-    "test_course_ph_pos_b_joint",
-    "test_course_ph_pos_c_joint",
-    "test_course_p_flower_joint",
-    "test_course_kinopio_byebye_joint",
-    "test_course_kinopio_jump_joint",
-    "test_course_kinopio_sit_joint",
-    "test_course_f_ship_joint",
-    "test_course_start_gate_joint",
-    "test_course_coconut_joint",
-};
+#include "game/TestCourseObjects.h"
 
 class clHidaka_test00 : public clHidaka_base {
 public:

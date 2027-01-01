@@ -85,31 +85,6 @@ int ISESlot::SetItemLaunch(char val) {
     return 1;
 }
 
-/* ASSUMED: the file's constants are 0.0,
- * 8.0, -1.0, 1.0, 10.0. The first three are the ones of the launch step of
- * ISESlot::FrameUpdate, in its order, and they come in front of the two of
- * ISESlot::TimedRemapAndSpawn, the first function of the text and of the
- * exception table. So a function with the launch step was generated here
- * and left no code: nobody calls it and the linker drops it. In the original
- * this was probably the same function FrameUpdate expands; under
- * -inline noauto no single definition is both expanded and generated here
- * (tried: inline, extern inline, __inline, a prototype in front, always_inline;
- * with auto-inlining on, FrameUpdate swallows TimedRemapAndSpawn too).
- * Both use AimItem, which FrameUpdate's stack layout needs: the item gets
- * its direction by value (a word copy of vec below vec's own slot). */
-/* The launch step: aim the item along the kart's heading (reversed for
- * a backward throw, releaseMode 6). */
-inline void ISESlot::AimItem() {
-    Vec vec;
-    GetRaceContextPtr()->GetIfAlive(kartIdx)->GetScaledForward(target, &vec, 8.0f);
-    if (releaseMode == 6) {
-        vec.x *= -1.0f;
-        vec.y *= -1.0f;
-        vec.z *= -1.0f;
-    }
-    ItemObject_SetDirection(item, vec);
-}
-
 /* An armed slot's frame: first the item is spawned (TimedRemapAndSpawn),
  * then on a release request it is aimed and released, and the slot
  * disarms. The fire breath is the exception: its release swaps the held
@@ -124,20 +99,7 @@ int ISESlot::FrameUpdate() {
         break;
     case ISESLOT_HELD:
         if (releaseRequested != 0) {
-            timer = 0.0f;
-            if (typeId == ITEM_HONOO_NO_MOTO) {
-                if (item != 0) {
-                    ItemObject_SetLaunch(item, ITEM_LAUNCH_DISCARD);
-                }
-                item = ItemObject_SpawnWithAlias(ITEM_HONOO_NO_MOTO_HIT);
-                ItemObject_SetOwner(item, kartIdx, owner);
-            } else {
-                AimItem();
-                ItemObject_SetLaunch(item, ITEM_LAUNCH_RELEASE);
-                item = 0;
-                active = 0;
-                subState++;
-            }
+            Release();
         }
         break;
     }
@@ -226,9 +188,35 @@ void ISESlot::TimedRemapAndSpawn() {
     subState++;
 }
 
-void ISESlot::Launch() {
+/* The launch step: aim the item along the kart's heading (reversed for
+ * a backward throw, releaseMode 6). */
+void ISESlot::AimItem() {
+    Vec vec;
+    GetRaceContextPtr()->GetIfAlive(kartIdx)->GetScaledForward(target, &vec, 8.0f);
+    if (releaseMode == 6) {
+        vec.x *= -1.0f;
+        vec.y *= -1.0f;
+        vec.z *= -1.0f;
+    }
+    ItemObject_SetDirection(item, vec);
+}
+
+/* Lets the item go: the fire breath swaps the held item for the flame and the
+ * slot stays armed; any other item is aimed and released, and the slot
+ * disarms. */
+void ISESlot::Release() {
     timer = 0.0f;
-    if (typeId != ITEM_HONOO_NO_MOTO) {
+    if (typeId == ITEM_HONOO_NO_MOTO) {
+        if (item != 0) {
+            ItemObject_SetLaunch(item, ITEM_LAUNCH_DISCARD);
+        }
+        item = ItemObject_SpawnWithAlias(ITEM_HONOO_NO_MOTO_HIT);
+        ItemObject_SetOwner(item, kartIdx, owner);
+    } else {
         AimItem();
+        ItemObject_SetLaunch(item, ITEM_LAUNCH_RELEASE);
+        item = 0;
+        active = 0;
+        subState++;
     }
 }

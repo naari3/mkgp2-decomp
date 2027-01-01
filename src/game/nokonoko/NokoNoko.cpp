@@ -264,43 +264,6 @@ int NokoNoko_CountDefeated(void) {
     return count;
 }
 
-/* Knocks this NokoNoko out if it is within radius of pos: pushes it to the edge,
- * spawns the hit effect 10 above it and copies that point to out. */
-inline unsigned char NokoNoko::TryHit(Vec *pos, float radius, Vec *out) {
-    Vec d;
-
-    if (state >= NOKO_KNOCKED) {
-        return 0;
-    }
-    d.x = pos->x - this->pos.x;
-    d.y = pos->y - (8.5f + this->pos.y);
-    d.z = pos->z - this->pos.z;
-    if (PSVECMag(&d) < radius) {
-        PSVECNormalize(&d, &d);
-        this->pos.x = pos->x - d.x * radius;
-        this->pos.y = pos->y - d.y * radius;
-        this->pos.z = pos->z - d.z * radius;
-        yaw = atan2f(d.x, d.z);
-        SoundMgr_PlaySE(SE_ITEM_HIT);
-        d = this->pos;
-        d.y += 10.0f;
-        DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
-        state = NOKO_KNOCKED;
-        model = NOKO_MODEL_KNOCKED;
-        frame = 0.0f;
-        speed = 0.0f;
-        turnRate = 0.0f;
-        model2 = model;
-        blend = 0.0f;
-        frame2 = frame;
-        if (out != 0) {
-            *out = d;
-        }
-        return 1;
-    }
-    return 0;
-}
-
 /* Knocks out every NokoNoko inside the sphere; returns 1 if any was hit, and
  * out (if given) gets the last hit point. With NokoNoko disabled or no sphere
  * the return value is undefined. */
@@ -421,16 +384,41 @@ NokoNoko::NokoNoko(Vec *pos) {
     }
 }
 
-/* ASSUMED: a function the linker dropped. The constructor's 3 follows
- * the 10 that NokoNoko::TryHit lifts the hit effect by, so code with that 10
- * was generated in front of the constructor. Its name and body are not known;
- * this one spawns the same effect. */
-void NokoNoko::SpawnHitEffect() {
+/* Knocks this NokoNoko out if it is within radius of pos: pushes it to the edge,
+ * spawns the hit effect 10 above it and copies that point to out. */
+unsigned char NokoNoko::TryHit(Vec *pos, float radius, Vec *out) {
     Vec d;
 
-    d = pos;
-    d.y += 10.0f;
-    DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
+    if (state >= NOKO_KNOCKED) {
+        return 0;
+    }
+    d.x = pos->x - this->pos.x;
+    d.y = pos->y - (8.5f + this->pos.y);
+    d.z = pos->z - this->pos.z;
+    if (PSVECMag(&d) < radius) {
+        PSVECNormalize(&d, &d);
+        this->pos.x = pos->x - d.x * radius;
+        this->pos.y = pos->y - d.y * radius;
+        this->pos.z = pos->z - d.z * radius;
+        yaw = atan2f(d.x, d.z);
+        SoundMgr_PlaySE(SE_ITEM_HIT);
+        d = this->pos;
+        d.y += 10.0f;
+        DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
+        state = NOKO_KNOCKED;
+        model = NOKO_MODEL_KNOCKED;
+        frame = 0.0f;
+        speed = 0.0f;
+        turnRate = 0.0f;
+        model2 = model;
+        blend = 0.0f;
+        frame2 = frame;
+        if (out != 0) {
+            *out = d;
+        }
+        return 1;
+    }
+    return 0;
 }
 
 inline void NokoNoko::SetModel(int model) {

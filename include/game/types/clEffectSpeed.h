@@ -37,18 +37,7 @@ struct clEffectSpeed {
     bool ApplyGripScale(float sec, float value);
     bool TickTimer();
     void Stop();
-    bool StartUnused(float sec);
-    template <class T>
-    bool Start(int newMode, const std::auto_ptr<T> &action, float sec) {
-        if (mode != SPEEDFX_NONE) {
-            return false;
-        }
-        mode = newMode;
-        counter.Restart((int)(60.0f * (60.0f * sec)));
-        active = 0;
-        active = action.get();
-        return true;
-    }
+    bool Start(int newMode, float sec);
 };
 } /* extern "C++" */
 #endif /* GAME_TYPES_CLEFFECTSPEED_H */

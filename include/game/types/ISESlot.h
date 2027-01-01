@@ -32,7 +32,7 @@ struct ISESlot {
     int SetItemLaunch(char val);  /* enum ItemLaunch */
     int Deactivate();
     int Init(struct KartDriver *owner, int kartSlot, int ownerSlot, int type);  /* kartSlot: the owner's RaceSlotType; a CPU kart aims at its race slot's target */
-    void Launch();
+    void Release();
     void AimItem();
 
     void TimedRemapAndSpawn();

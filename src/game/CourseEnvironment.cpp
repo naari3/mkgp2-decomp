@@ -70,46 +70,12 @@ struct CourseZone {
     int kind; /* enum CourseZoneKind */
     float x0, z0, x1, z1, x2, z2, x3, z3;
     ZoneObject *objects;
+
+    static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x, float z);
+    static bool InsideLastEdge(float ax, float az, float bx, float bz, float x, float z);
 };
 
-/* Map objects of a test course. Nothing reads the table (it is in the image
- * because a static table of a used .data pool is kept), so the member names
- * are guesses. */
-struct MapObjectRow {
-    signed char kind, variant, pad[2];
-    const char *jointName;
-    signed char flag, pad9[3];
-    int unused[6];
-};
-static MapObjectRow g_testCourseObjects[27] = {
-    { 1, 0, { 0, 0 }, 0, 0 },
-    { 1, 1, { 0, 0 }, 0, 0 },
-    { 1, 0, { 0, 0 }, 0, 0 },
-    { 1, 1, { 0, 0 }, 0, 0 },
-    { 1, 0, { 0, 0 }, 0, 0 },
-    { 1, 1, { 0, 0 }, 0, 0 },
-    { 1, 0, { 0, 0 }, 0, 0 },
-    { 1, 1, { 0, 0 }, 0, 0 },
-    { 1, 0, { 0, 0 }, "test_course_ph_pos_a_joint", 0 },
-    { 1, 0, { 0, 0 }, "test_course_ph_pos_a_joint", 0 },
-    { 1, 1, { 0, 0 }, "test_course_ph_pos_a_joint", 0 },
-    { 1, 1, { 0, 0 }, "test_course_ph_pos_a_joint", 0 },
-    { 1, 0, { 0, 0 }, "test_course_ph_pos_b_joint", 0 },
-    { 1, 0, { 0, 0 }, "test_course_ph_pos_b_joint", 0 },
-    { 1, 1, { 0, 0 }, "test_course_ph_pos_b_joint", 0 },
-    { 1, 1, { 0, 0 }, "test_course_ph_pos_b_joint", 0 },
-    { 1, 0, { 0, 0 }, "test_course_ph_pos_c_joint", 0 },
-    { 1, 0, { 0, 0 }, "test_course_ph_pos_c_joint", 0 },
-    { 1, 1, { 0, 0 }, "test_course_ph_pos_c_joint", 0 },
-    { 1, 1, { 0, 0 }, "test_course_ph_pos_c_joint", 0 },
-    { 2, 0, { 0, 0 }, "test_course_p_flower_joint", 0 },
-    { 0, 1, { 0, 0 }, "test_course_kinopio_byebye_joint", 0 },
-    { 0, 0, { 0, 0 }, "test_course_kinopio_jump_joint", 0 },
-    { 0, 2, { 0, 0 }, "test_course_kinopio_sit_joint", 0 },
-    { 4, 0, { 0, 0 }, "test_course_f_ship_joint", 0 },
-    { 3, 0, { 0, 0 }, "test_course_start_gate_joint", 0 },
-    { 5, 0, { 0, 0 }, "test_course_coconut_joint", 1 },
-};
+#include "game/TestCourseObjects.h"
 static ZoneObject g_zoneObjects_YIA_doorway_s[] = {
     { ZONEOBJ_MODEL, -1, -1, "YIA_doorway_s.dat", "YI_land_YIA_anime_joint" },
     { ZONEOBJ_END, -1, -1, 0, 0 }
@@ -908,21 +874,6 @@ void clMap::UpdateAndCullZones_Timed() {
     UpdateAndCullZones();
 }
 
-/* 1 when (x, z) is on the inner side of the edge a..b of a zone quad. The
- * byte result keeps the same conditional islands as the inline geometry
- * test. */
-static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x, float z) {
-    if ((bx - ax) * (z - az) - (bz - az) * (x - ax) > 0.0f) {
-        return 0;
-    }
-    return 1;
-}
-
-/* The same test for the quad's closing edge. */
-static bool InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
-    return (bx - ax) * (z - az) - (bz - az) * (x - ax) <= 0.0f;
-}
-
 /* One frame: takes the camera, animates the models and course objects,
  * updates visibility, effects and the subsystem, and counts for each zone
  * slot the zones the camera is in that use it (for this lap); slots in use
@@ -964,16 +915,16 @@ void clMap::UpdateAndCullZones() {
             int kind = z->kind;
             ZoneObject *objects = z->objects;
             if (kind != ZONE_ALWAYS) {
-                if (!InsideEdge(z->x0, z->z0, z->x1, z->z1, camera.x, camera.z)) {
+                if (!z->InsideEdge(z->x0, z->z0, z->x1, z->z1, camera.x, camera.z)) {
                     continue;
                 }
-                if (!InsideEdge(z->x1, z->z1, z->x2, z->z2, camera.x, camera.z)) {
+                if (!z->InsideEdge(z->x1, z->z1, z->x2, z->z2, camera.x, camera.z)) {
                     continue;
                 }
-                if (!InsideEdge(z->x2, z->z2, z->x3, z->z3, camera.x, camera.z)) {
+                if (!z->InsideEdge(z->x2, z->z2, z->x3, z->z3, camera.x, camera.z)) {
                     continue;
                 }
-                if (!(InsideLastEdge(z->x3, z->z3, z->x0, z->z0, camera.x, camera.z) > 0)) {
+                if (!(z->InsideLastEdge(z->x3, z->z3, z->x0, z->z0, camera.x, camera.z) > 0)) {
                     continue;
                 }
                 if (kind == ZONE_AREA_STOP) {
@@ -1118,10 +1069,17 @@ void clMap::RenderChainInZRange(void *mode, HSD_JObj *node, clNormal3D *obj, flo
     }
 }
 
-/* ASSUMED: a function the linker dropped. The file's pool starts with 0.0f
- * in front of the "jobj.h" strings, but RenderChainInZRange reaches
- * the strings first. Something generated in front of it used 0.0f; its name
- * and body are not known. */
-void ObjectChain_Unused(float *out) {
-    *out = 0.0f;
+/* 1 when (x, z) is on the inner side of the edge a..b of a zone quad. The
+ * byte result keeps the same conditional islands as the inline geometry
+ * test. */
+unsigned char CourseZone::InsideEdge(float ax, float az, float bx, float bz, float x, float z) {
+    if ((bx - ax) * (z - az) - (bz - az) * (x - ax) > 0.0f) {
+        return 0;
+    }
+    return 1;
+}
+
+/* The same test for the quad's closing edge. */
+bool CourseZone::InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
+    return (bx - ax) * (z - az) - (bz - az) * (x - ax) <= 0.0f;
 }

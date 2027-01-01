@@ -44,8 +44,7 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
     HSD_ShadowSetSize(m_shadow, m_width, m_height);
     HSD_CObjSetNear(m_shadow->camera, near);
     HSD_CObjSetFar(m_shadow->camera, far);
-    HSD_ShadowSetActive(m_shadow, 1);
-    HSD_ShadowSetIntensity(m_shadow, 0x80);
+    Enable();
     interest.x = interest.y = interest.z = 0.0f;
 }
 
@@ -78,14 +77,11 @@ void clShadow::Exec() {
     }
 }
 
-/* ASSUMED: "shadow" (the condition text of shadow.h's assertions) is numbered
- * between the constants of Render and the timer's 1e6 of Exec, so a function
- * that uses one of the shadow.h accessors was generated between the two and
- * left no code. Which accessor and what else the function did is not
- * visible. */
-void clShadow::SetLight(HSD_LObj *lobj) {
-    m_lobj = lobj;
-    HSD_ShadowSetLObj(m_shadow, lobj);
+/* The last step of the constructor. It stands between Exec and Render, where the
+ * target numbers "shadow", the condition text of shadow.h's assertions. */
+void clShadow::Enable() {
+    HSD_ShadowSetActive(m_shadow, 1);
+    HSD_ShadowSetIntensity(m_shadow, 0x80);
 }
 
 /* The body of Exec. An ordinary member defined behind it: with deferred

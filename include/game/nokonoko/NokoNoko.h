@@ -50,7 +50,6 @@ struct NokoNoko {
     void TurnBack();
     void TurnBackFrom(Vec &dir, Vec &fwd);
     void Draw();
-    void SpawnHitEffect();
     unsigned char TryHit(Vec *pos, float radius, Vec *out);
 };
 

@@ -10,7 +10,7 @@ struct clPlayCamera;
 struct KartBoost {
     KartBoost(struct KartMovement *kart, struct KartVisual *body, struct clPlayCamera *camera, unsigned char isPlayer);
     ~KartBoost();
-    void Reset();
+    void End();
     void Tick();
     void Apply(int level, float duration);
     unsigned int GetLevel();

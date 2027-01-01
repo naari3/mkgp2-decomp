@@ -71,24 +71,22 @@ void KartBoost::Tick() {
             camera->SetHeightOffset(-3.0f * ((limit - elapsed) / limit));
         }
         if (elapsed >= duration) {
-            camera->SetHeightOffset(0.0f);
-            Clear();
-
-            KartMovement *owner = kart;
-            if (owner->speedCurve.numSpeedCurves > 0) {
-                KeepAtLeast(owner->speedCurve.progress, 0.0f);
-                owner->speedCurve.speedClass = SPEEDCLASS_NORMAL;
-            }
-            body->SetDashFx(0);
-            camera->BeginReturn();
+            End();
         }
     }
 }
 
-/* ASSUMED: a function the linker dropped. The unit's literal pool starts
- * with 0.0f although Tick, the first function in the text, meets 1/60,
- * 8/60 and -3 before it; so something that uses 0.0f was generated in
- * front of Tick. Its name and exact body are not known. */
-void KartBoost::Reset() {
+/* Ends the boost: the camera at its usual height, speed class 0 (the speed
+ * curve kept from going below 0), the dash effect off, the zoom faded out. */
+void KartBoost::End() {
+    camera->SetHeightOffset(0.0f);
     Clear();
+
+    KartMovement *owner = kart;
+    if (owner->speedCurve.numSpeedCurves > 0) {
+        KeepAtLeast(owner->speedCurve.progress, 0.0f);
+        owner->speedCurve.speedClass = SPEEDCLASS_NORMAL;
+    }
+    body->SetDashFx(0);
+    camera->BeginReturn();
 }

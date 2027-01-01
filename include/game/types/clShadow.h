@@ -18,7 +18,7 @@ public:
     virtual void Exec();
     void SetViewport(float, float, float, float, float, float);
     void Render();
-    void SetLight(HSD_LObj *lobj);
+    void Enable();
     void DeleteObject(HSD_JObj *);
     void AddObject(HSD_JObj *);
 

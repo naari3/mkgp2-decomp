@@ -24,6 +24,7 @@ extern int g_creditQueriedSlot;
 
 /* Sprite draw request (ResCtrl). */
 static void DrawBannerSprite(int id, float x, float y, unsigned int color);
+static void DrawSprite(int layer, int id, float x, float y, unsigned int color);
 
 int CreditMgr_ResetState(int initialized) {
     g_creditReadyAtTitle = 0;
@@ -433,23 +434,16 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
 }
 
 static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
+    DrawSprite(6, id, x, y, color);
+}
+
+static void DrawSprite(int layer, int id, float x, float y, unsigned int color) {
     ResCtrl ctrl;
     ctrl.Clear();
     ctrl.resId = id;
     ctrl.Show(x, y);
     ctrl.SetColor(color);
-    ctrl.DrawOnce(6);
-}
-
-/* ASSUMED: a function nothing calls, written last and dropped by the linker.
- * The target's exception table has ~ResCtrl ahead of DrawBannerSprite, and the
- * compiler makes ~ResCtrl right behind its first user, so another user was
- * generated before DrawBannerSprite. Its name and body are not known. */
-void CreditMgr_DroppedSprite(int id) {
-    ResCtrl ctrl;
-    ctrl.Clear();
-    ctrl.resId = id;
-    ctrl.DrawOnce(6);
+    ctrl.DrawOnce(layer);
 }
 
 bool g_creditReadyAtTitle;

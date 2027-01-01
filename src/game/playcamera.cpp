@@ -343,9 +343,7 @@ clPlayCamera::clPlayCamera(int character_, int kartType_, int startSlot_, KartMo
     if (isPlayer == 1) {
         introLeft = 1.0f;
     }
-    view.m->Identity();
-    RotateByYaw(180.0f + yaw);
-    mtx.Identity();
+    InitView(yaw);
     blackAlpha = 0.0f;
     courseCam = -1;
     if (isPlayer == 1) {
@@ -602,8 +600,8 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             }
             float lookHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             float eyeHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-            float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] +
-                (5.0f / 6.0f) * (15.0f * speedPull);
+            float closeDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
+            float nearDist = closeDist + (5.0f / 6.0f) * PullDistance();
             float dist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + nearDist;
             dist = FadedDistance(nearDist, dist);
             Matrix44 m;
@@ -657,8 +655,8 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             out[2][0] += shaken.z;
             float lookHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][0];
             float eyeHeight = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][1] - heightOffset;
-            float nearDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2] +
-                (5.0f / 6.0f) * (15.0f * speedPull);
+            float closeDist = (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][2];
+            float nearDist = closeDist + (5.0f / 6.0f) * PullDistance();
             float dist = FadedDistance(nearDist, (5.0f / 6.0f) * g_playCamCharaTable[character][typeRow][3] + nearDist);
             lineCam->LinePath_Step(out[0], lookHeight, eyeHeight, dist);
             PSMTXInverse(out, out);
@@ -697,27 +695,24 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
     return hi;
 }
 
-/* Four small functions whose constants stand between those of SetHoldMode and
- * of Tick (.sdata2: 180.0f, pi, 15.0f, 90.0f). Mtx44S_RotY180 and
- * PlayCam_FadeAngle are used above. ASSUMED: PlayCam_YawFlipped and
- * PlayCam_Zoom. The constants 180.0f and 15.0f are generated at these two
- * places, but the functions that did it are gone from the binary; using these
- * two in the constructor and in Tick changes the code there, so the originals
- * looked different. */
 float PlayCam_FadeAngle(float t) {
     return 90.0f * t;
 }
 
-float PlayCam_Zoom(float sat) {
-    return 15.0f * sat;
+/* How much further back the camera stands at speed. */
+float clPlayCamera::PullDistance() {
+    return 15.0f * speedPull;
 }
 
 void Mtx44S_RotY180(Matrix44 *m) {
     m->RotateY(DEG_TO_RAD_D(180.0f));
 }
 
-float PlayCam_YawFlipped(float yaw) {
-    return 180.0f + yaw;
+/* Puts the view behind a kart that faces `yaw` degrees. */
+void clPlayCamera::InitView(float yaw) {
+    view.m->Identity();
+    RotateByYaw(180.0f + yaw);
+    mtx.Identity();
 }
 
 /* Remembers where the camera is and the level part of its viewing axis. */

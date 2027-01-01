@@ -53,7 +53,7 @@ public:
 }
 
 bool clEffectSpeed::ApplySpeedScale(float sec, float value) {
-    if (!Start(SPEEDFX_SPEED_SCALE, scale, sec)) {
+    if (!Start(SPEEDFX_SPEED_SCALE, sec)) {
         return false;
     }
     nsEffectSpeed::clActionSpeedScale *a = scale.get();
@@ -63,7 +63,7 @@ bool clEffectSpeed::ApplySpeedScale(float sec, float value) {
 }
 
 bool clEffectSpeed::ApplyGripScale(float sec, float value) {
-    if (!Start(SPEEDFX_GRIP_SCALE, mue, sec)) {
+    if (!Start(SPEEDFX_GRIP_SCALE, sec)) {
         return false;
     }
     nsEffectSpeed::clActionMueScale *a = mue.get();
@@ -101,11 +101,21 @@ clEffectSpeed::clEffectSpeed(clCarObject *p) :
 /* The first function of the file in the binary. */
 clEffectSpeed::~clEffectSpeed() {}
 
-/* ASSUMED: a function the linker dropped. The file is generated last
- * function first, and its pool starts with the 60.0f of Start() although the
- * two Reset() functions (1.0f, 0.0f) are generated before the two starters
- * that survive. A third starter at the end of the file explains that; its
- * name, mode and action are not known. */
-bool clEffectSpeed::StartUnused(float sec) {
-    return Start(0, scale, sec);
+/* Takes the effect for `sec` seconds; false while another one runs. */
+bool clEffectSpeed::Start(int newMode, float sec) {
+    if (mode != SPEEDFX_NONE) {
+        return false;
+    }
+    mode = newMode;
+    counter.Restart((int)(60.0f * (60.0f * sec)));
+    active = 0;
+    switch (newMode) {
+    case SPEEDFX_SPEED_SCALE:
+        active = scale.get();
+        break;
+    case SPEEDFX_GRIP_SCALE:
+        active = mue.get();
+        break;
+    }
+    return true;
 }
