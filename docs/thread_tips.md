@@ -1942,9 +1942,10 @@ What was learned:
   MemoryManager_AllocMessage, marked ASSUMED.
 - .rodata 0x802E9E08..0x802E9EB8 holds six messages of a checking heap that
   no code refers to (dropped functions of this file; with -inline deferred
-  they stand at its top). Since 2027-01-01 the file holds them in an
-  ASSUMED MemoryManager_CheckBlock at its top, which the linker drops;
-  symbols.txt cuts the range into the six strings so objdiff pairs them.
+  they stand at its top). Not reconstructed: a stand-in that only prints
+  them is an invented function that only places strings, a fakematch by
+  docs/matching_rules.md (tried 2027-01-01: it matches, and was taken out
+  again). symbols.txt names the six strings.
 - The messages of the plain operators are swapped in the original: the
   function all `new` expressions call says "operator new[]".
 - The rename entry of a unit is only applied when its Object has an

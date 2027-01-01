@@ -60,7 +60,7 @@ extern "C" unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsig
 extern "C" void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 
 unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h form) the caller changes */
-extern void (*g_dvdLoadCallback)(); /* .sbss, a stretch no unit owns yet: no owner header */
+extern void (*g_dvdLoadCallback)(); /* sysdolphin/baselib/perf.c's .sbss; no header declares it */
 
 static const char *g_bootNoticeLines[10] = {
     "             NOTICE", "", " THIS GAME IS FOR USE EXCLUSIVELY", "IN JAPAN.",

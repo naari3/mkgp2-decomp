@@ -7,6 +7,12 @@
 
 s64 start_time;
 
+/* mkgp2: the game's DVD load callback (set by BootDispatcher, called by
+ * DVDLoad.cpp while it reads) is the one object of this unit's .sbss the
+ * link keeps: it stands where melee's perf.c has its 8-byte .sbss, between
+ * wobj.c's and class.c's. start_time's readers were dropped, and it with them. */
+void (*g_dvdLoadCallback)(int stage);
+
 HSD_PerfStat HSD_PerfLastStat = { 0 };
 HSD_PerfStat HSD_PerfCurrentStat = { 0 };
 

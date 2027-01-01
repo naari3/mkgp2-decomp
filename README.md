@@ -36,11 +36,11 @@ every measure is at its goal or what is left has a written reason, the
 largest being 23 marked fakematches that stay until a natural form matches
 (2026-12-31). What is left and why: [`docs/open_work.md`](docs/open_work.md).
 The dashboard says 714 of 717 files are complete: the 3 others are not
-source files but 48 bytes of zero data that no source defines, which the
-build takes from the original (g_dvdLoadCallback, which lies in
-sysdolphin's data where no unit reads it, and two .bss ranges nothing
-reads; reasons in [`docs/open_work.md`](docs/open_work.md)). See the
-dashboard above for live numbers.
+source files but 216 bytes of data that no source defines, which the
+build takes from the original (two .bss ranges nothing reads, and the
+messages of functions the linker dropped; reasons in
+[`docs/open_work.md`](docs/open_work.md)). See the dashboard above for
+live numbers.
 
 | | Value |
 | --- | --- |
