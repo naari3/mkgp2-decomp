@@ -9,19 +9,10 @@
 #include "game/SpriteHandle.h"
 #include "game/CreditMgr.h"
 
-/* The images of the counter's slots: the separator, the digits (n is
- * RES_CREDIT_DIGIT_0 + n), and the mark shown instead of the separator
- * while the coin acceptor does not answer. The constructor finds each slot
- * by the image it starts with. */
-enum CreditHudImage {
-    RES_CREDIT_SLASH = 0x1D62,
-    RES_CREDIT_DIGIT_0 = 0x1D63,
-    RES_CREDIT_UNAVAILABLE = 0x1D6D,
-    /* "CREDIT(S)" of credit.tpl, loaded and released with the counter (the
-     * slots above are of another atlas; not checked whether animation
-     * 0x17E draws this one). */
-    RES_CREDIT_LABEL = 0x46
-};
+/* "CREDIT(S)" of credit.tpl, loaded and released with the counter. The
+ * counter's own sprite (tab_credit.bin) has only RES_CREDITS and the digits
+ * (tpl2_sp_credit.tpl), so it never draws this one. */
+enum { RES_CREDIT_LABEL = 0x46 };
 
 extern "C" {
 int g_creditHudMode;
@@ -33,11 +24,11 @@ void CreditHud_Load(void) { PreloadResource(RES_CREDIT_LABEL); }
 CreditHud::CreditHud(int mode) : sprite(new Sprite(SPR_TAB_CREDIT)) {
     sprite->layer = 7;
     sprite->SetPos(560.0f, 453.0f);
-    coin10 = sprite->FindParam(RES_CREDIT_DIGIT_0);
-    coin1 = sprite->FindParam(RES_CREDIT_DIGIT_0 + 1);
-    per10 = sprite->FindParam(RES_CREDIT_DIGIT_0 + 2);
-    per1 = sprite->FindParam(RES_CREDIT_DIGIT_0 + 3);
-    slash = sprite->FindParam(RES_CREDIT_SLASH);
+    coin10 = sprite->FindParam(RES_CREDITS_DIGIT_0);
+    coin1 = sprite->FindParam(RES_CREDITS_DIGIT_1);
+    per10 = sprite->FindParam(RES_CREDITS_DIGIT_2);
+    per1 = sprite->FindParam(RES_CREDITS_DIGIT_3);
+    label = sprite->FindParam(RES_CREDITS);
     int m = mode;
     if (m <= -1 || m >= 4) {
         m = 0;
@@ -53,12 +44,12 @@ void CreditHud_SetActiveSlot(int slot) { g_creditHudSlot = slot; }
 /* The "coins / coins per credit" readout. The price shows 0 when the card
  * action of the active slot (buy, renew, rewrite) is set free in the
  * operator settings; leading zeros are blanked (a one-digit price moves
- * left). Without a coin acceptor it shows the "unavailable" picture. */
+ * left). In free play it shows "FREE PLAY". */
 void CreditHud::Update() {
-    unsigned int ok = CreditMgr_PollAcceptor();
+    unsigned int paid = CreditMgr_IsPaidPlay();
     unsigned char free = 0;
-    if (ok == 0) {
-        *slash = RES_CREDIT_UNAVAILABLE;
+    if (paid == 0) {
+        *label = RES_CREDITS_FREE_PLAY;
         *coin10 = RES_BLANK;
         *coin1 = RES_BLANK;
         *per10 = RES_BLANK;
@@ -78,15 +69,15 @@ void CreditHud::Update() {
         if (free == 1) {
             per = 0;
         }
-        *slash = RES_CREDIT_SLASH;
-        *coin10 = (coins / 10) % 10 + RES_CREDIT_DIGIT_0;
-        *coin1 = coins % 10 + RES_CREDIT_DIGIT_0;
-        *per10 = (per / 10) % 10 + RES_CREDIT_DIGIT_0;
-        *per1 = per % 10 + RES_CREDIT_DIGIT_0;
-        if (*coin10 == RES_CREDIT_DIGIT_0) {
+        *label = RES_CREDITS;
+        *coin10 = (coins / 10) % 10 + RES_CREDITS_DIGIT_0;
+        *coin1 = coins % 10 + RES_CREDITS_DIGIT_0;
+        *per10 = (per / 10) % 10 + RES_CREDITS_DIGIT_0;
+        *per1 = per % 10 + RES_CREDITS_DIGIT_0;
+        if (*coin10 == RES_CREDITS_DIGIT_0) {
             *coin10 = RES_BLANK;
         }
-        if (*per10 == RES_CREDIT_DIGIT_0) {
+        if (*per10 == RES_CREDITS_DIGIT_0) {
             *per10 = *per1;
             *per1 = RES_BLANK;
         }

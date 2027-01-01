@@ -157,7 +157,7 @@ int clFlowFigureBT::Step() {
         SetLocalPcbRole(PCBROLE_NONE);
     } else if (go) {
         unsigned char ok = 0;
-        if (CreditMgr_AcceptorIsAbsent()) {
+        if (CreditMgr_IsFreePlay()) {
             ok = 1;
             PlayStats_IncPlayCount();
             PlayStats_BeginPlaySession();

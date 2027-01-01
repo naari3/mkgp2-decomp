@@ -143,9 +143,11 @@ enum FlowStep {
 /* The sync targets of a race scene (SetSyncTarget / g_syncTarget),
  * after the flow's own steps: the race scene was entered (VS: the peers
  * then apply the course choice), the course is loaded and the peers wait
- * for each other ("RACE WAIT"), the race runs (VS: seeded and counted in
- * the play stats), and the race is over and the scene is being left.
- * Our names, from that use; only "RACE WAIT" is the game's word. */
+ * for each other ("RACE WAIT", VS only), the race runs (from before the
+ * countdown; VS: seeded and counted in the play stats), and the race is
+ * over and the scene is being left.
+ * Our names but for "RACE WAIT"; seen set at these points in the running
+ * game (docs/notes/guessed_names.md). */
 enum RaceSyncStep {
     SYNC_RACE_ENTER = 0x2A,
     SYNC_RACE_WAIT = 0x2B,
@@ -159,7 +161,9 @@ enum RaceSyncStep {
  * play is over (game over, continue declined, a challenge minigame
  * finished). The continue screens of a linked game set FLOW_ENTRY_BT.
  * clCSPartsContPlayerBT also reads 0x2E, which no unit of the game sets.
- * Our names (the game has none for these values). */
+ * Our names; COIN_MILAGE and PLAY_END seen set at these points in the
+ * running game, NEXT_RACE and TO_CARD read from the code only
+ * (docs/notes/guessed_names.md). */
 enum ResultSyncTarget {
     SYNC_COIN_MILAGE = 0x2F,
     SYNC_NEXT_RACE = 0x32,
@@ -196,7 +200,7 @@ enum SceneSprite {
     RES_CARD_ITEM_USAGE_0 = 0x4F3,     /* item_setsu_1.tpl: how the item works (thrown ahead, homing,
                                           * dropped, a shield, ...); picture n (Item_GetOverlayIcon) is + n */
     RES_CARD_ITEM_CLASS_0 = 0x503,       /* item_setsu_1.tpl, class n is + n: meant for the item class
-                                          * plate, but these rectangles are empty in the file (not checked by picture) */
+                                          * plate, but the file has nothing there (one grey, alpha 0) */
     RES_CARD_PAGE = 0x63F,               /* the folder page */
     RES_CARD_PAGE_TABS = 0x640,
     RES_CARD_STAR_BLUE_0 = 0x644,
@@ -464,8 +468,9 @@ enum YesNoSprite {
 };
 
 /* The kinds of yes / no window (YesNo_Open, clMnYesNoWindow_Create), the rows of
- * the button picture and text tables in clMnPopupText.cpp. The kinds not named
- * here have no caller we know of. */
+ * the button picture and text tables in clMnPopupText.cpp. The
+ * game opens HAVE_CARD and the RENEW and REWRITE ones; the other names follow
+ * the window's code and texts, and the kinds without a name have neither. */
 enum YesNoKind {
     YESNO_HAVE_CARD = 0,       /* "持っている" / "持っていない" */
     YESNO_MAKE_CARD = 1,       /* "作る" / "作らない" (CREDIT_SLOT_CARD_BUY) */
@@ -1321,7 +1326,8 @@ enum ItemTileSprite {
 
 /* The sync targets of the attract scene: the movie waits for the peers at its
  * second cut, a page runs, and a NamCam page waits for them at its end.
- * Our names (the game has none for these values). */
+ * Our names; seen set at these points in the running game
+ * (docs/notes/guessed_names.md). */
 enum AttractSyncTarget {
     SYNC_MOVIE_START = 3,
     SYNC_ATTRACT = 4,
@@ -1331,7 +1337,8 @@ enum AttractSyncTarget {
 /* Sync targets outside the flow and the race: the service (test) menu is
  * open (ServiceButton_Handler does nothing then), the boot PCB check is
  * shown, and the boot notice after it (skipped with *DEBUG DISPLAY).
- * Our names (the game has none for these values). */
+ * Our names; seen set at these points in the running game
+ * (docs/notes/guessed_names.md). */
 enum SystemSyncTarget {
     SYNC_SERVICE_MENU = 0x35,
     SYNC_BOOT_PCB_CHECK = 0x36,
@@ -1344,8 +1351,11 @@ enum SystemSyncTarget {
  * things thrown ahead (shells, bombs, barrels); pies and the hallucination
  * mushroom; things dropped behind (bananas, blocks, oil); the cannons
  * (`hou 2`); conga and fart; the dash mushroom. No row has
- * ITEMCAT_UNUSED; -1 marks "no equip". The game has no names for the
- * categories: these are ours, from the rows' debug names. */
+ * ITEMCAT_UNUSED; -1 marks "no equip". Our names, from the
+ * rows' debug names. They agree with the counters ItemUseStats keeps
+ * (hammer, selfUse, thrown, dropped) and with where the items go in the
+ * running game: food, gear, power-ups and hammers stay at the kart, thrown
+ * ones go ahead, dropped ones stay behind (docs/notes/guessed_names.md). */
 enum ItemCategory {
     ITEMCAT_NONE = 0,
     ITEMCAT_HAMMER = 1,
@@ -1366,7 +1376,10 @@ enum ItemCategory {
  * has a constant only when the code uses it; those names (the *_HIT forms,
  * ITEM_BOMB_EXPLOSION, ITEM_SMALL_EXPLOSION, ITEM_BANANA_TRAIN_CAR) are
  * ours, from that use, and so are the *_ALIAS and *_X2 / *_X3 ids past the
- * table, which follow the item they stand for. */
+ * table, which follow the item they stand for.
+ * A *_HIT form is the object that does the hitting, not what is left after
+ * a hit: a cannon's or the pump's shot, the tornado or flame let loose, the
+ * cloud of a burst swarm (docs/notes/guessed_names.md). */
 enum ItemId {
     ITEM_TEST = 0x00,
     ITEM_HAMMER_L = 0x01,
@@ -1467,7 +1480,7 @@ enum ItemId {
     ITEM_FIRE_BALL_L = 0x60,
     ITEM_RARRY_X = 0x61,
     ITEM_RARRY_X_HIT = 0x62, /* ITEM_RARRY_X's hit form (g_itemAliasTable) */
-    ITEM_BOMB_EXPLOSION = 0x63, /* the bomb's explosion: BombItem_Active spawns it, Item_Tick_Explosion runs it; g_itemAliasTable lists it as ITEM_TEST's hit form */
+    ITEM_BOMB_EXPLOSION = 0x63, /* an explosion that hits: the bomb, the black shell, the big time bomb, the egg and the false coin leave it, Item_Tick_Explosion runs it; g_itemAliasTable lists it as ITEM_TEST's hit form */
     ITEM_SMALL_EXPLOSION = 0x64, /* Item_Tick_Explosion at a third of the size, hits nothing: the mouse bomb, Jigen bomb and Killer shot spawn it */
     ITEM_ENRAKU_HIT = 0x65, /* ITEM_ENRAKU's hit form (g_itemAliasTable), a swarm cloud */
     ITEM_KINOKO_NO_KONA_HIT = 0x66, /* ITEM_KINOKO_NO_KONA's hit form (g_itemAliasTable), a swarm cloud */

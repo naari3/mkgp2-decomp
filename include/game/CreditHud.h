@@ -21,7 +21,7 @@ struct CreditHud {
     short *coin1;
     short *per10;
     short *per1;
-    short *slash;
+    short *label;  /* "CREDIT(S)  /" or "FREE PLAY" */
     CreditHud(int mode);
     ~CreditHud();
     void Draw();

@@ -17,15 +17,15 @@ enum LinkPhase {
 /* The four bytes every cabinet sends first (PCBComm_BuildBroadcastSlot
  * fills them). */
 struct PcbHeadByte {
-    BITFIELDS5(unsigned char active:1, unsigned char role:3, unsigned char commHost:1 /* g_isCommHost */, unsigned char flag2:1, unsigned char low:2)
+    BITFIELDS5(unsigned char active:1, unsigned char role:3, unsigned char commHost:1 /* g_isCommHost */, unsigned char flag2:1 /* g_pcbSendHeadFlag2: always 0, never read */, unsigned char low:2)
 };
 struct PcbStateByte {
-    BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, unsigned char flag5:1, unsigned char unused4:1,
-               unsigned char active:1, unsigned char entryPressed:1 /* g_pcbEntryPressed */, unsigned char creditChanged:1 /* g_pcbCreditChanged */, unsigned char flag0:1)
+    BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, unsigned char loadDone:1 /* g_battleLoadDone; nothing reads it */, unsigned char unused4:1,
+               unsigned char active:1, unsigned char entryPressed:1 /* g_pcbEntryPressed */, unsigned char creditChanged:1 /* g_pcbCreditChanged */, unsigned char flag0:1 /* g_pcbSendStateFlag0: always 0, never read */)
 };
 struct PcbStatusByte {
     BITFIELDS8(unsigned char cardUse:1, unsigned char camera:1 /* g_playerData.camera != 0 */, unsigned char confirmed:1 /* g_confirmFlag and the camera available and on */, unsigned char cardRw:1,
-               unsigned char unused3:1, unsigned char flag2:1, unsigned char inEntry:1 /* g_pcbWaitingInEntry */, unsigned char vsBonus:1)
+               unsigned char unused3:1, unsigned char flag2:1 /* g_pcbSendStatusFlag2: always 0, never read */, unsigned char inEntry:1 /* g_pcbWaitingInEntry */, unsigned char vsBonus:1)
 };
 /* word: the scene sits in bits 22..15 (PCB_HDR_SCENE in pcb_link.h). */
 typedef union PcbLinkHeader {
@@ -48,7 +48,7 @@ struct PcbLinkInfo {
         struct { BITFIELDS3(unsigned short upper:7, unsigned short frame:4 /* g_namCamFrameChoice */, unsigned short low:5) } half;
     } classes;
     /* 0x08 */ unsigned char pad_08[4];
-    /* 0x0C */ float value;
+    /* 0x0C */ float value;  /* g_pcbSendInfoValue: always 0, never read */
     /* 0x10 */ unsigned short items[3]; /* g_roundItemChoices */
     /* 0x16 */ unsigned short name[6];
     /* 0x22 */ unsigned short wins;
@@ -87,7 +87,7 @@ struct PcbSyncSnapshot {
     /* 0x08 */ unsigned char scene;
     /* 0x09 */ signed char position[4];
     /* 0x0D */ unsigned char pad_0D[4];
-    /* 0x11 */ signed char unwritten[4]; /* one per cabinet: read (clGameBattle as the peer's lap, clEzNamCam2 as the icon row) but no code writes it, so always 0 */
+    /* 0x11 */ signed char unwritten[4]; /* one per cabinet: no code writes it, so always 0 (seen 0 in a linked race of the running game). clGameBattle copies it to g_vsPeerLap, which nothing reads; clEzNamCam2 reads it as the icon row */
     /* 0x15 */ signed char randomCharacter[2];
     /* 0x17 */ unsigned char pad_17;
     /* 0x18 */ short voiceId; /* the host's time-attack voice, -1: none (RaceVoice) */

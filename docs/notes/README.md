@@ -46,6 +46,7 @@ other pages, comments and rules cite them. Add a line here when you add a note.
 | `sdk_names_outside_game.md` | names given outside src/game (sysdolphin, TRK, THP, util) |
 | `shared_data.md` | data one unit owns and other units use by name |
 | `shared_types_checked.md` | shared types checked member by member |
+| `guessed_names.md` | names that are ours: what the running game confirmed, what cannot be confirmed and why |
 | `singleton-getter.md` | the defensive singleton getter (SINGLETON_INSTANCE) |
 | `struct_dedup.md` | one definition per type: how tools/struct_dedup.py decides |
 | `unit_moves.md` | every unit rename or move since 2026-12-23; mkgp2-pc reads it when it merges |

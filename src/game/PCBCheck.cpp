@@ -1413,7 +1413,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.head.commHost = g_isCommHost;
     slot->hdr.bytes.head.flag2 = g_pcbSendHeadFlag2;
     slot->hdr.bytes.state.active = 1;
-    slot->hdr.bytes.state.flag5 = g_battleLoadDone;
+    slot->hdr.bytes.state.loadDone = g_battleLoadDone;
     PCB_HDR_SET_SCENE(slot->hdr, g_syncTarget);
     slot->hdr.bytes.state.raceEnded = g_raceEnded;
     slot->hdr.bytes.state.entryPressed = g_pcbEntryPressed;

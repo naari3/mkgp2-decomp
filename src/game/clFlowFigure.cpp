@@ -145,7 +145,7 @@ int clFlowFigure::PollJoin() {
         next = FLOW_TITLE;
     } else if (pressed) {
         unsigned char confirmed = 0;
-        if (CreditMgr_AcceptorIsAbsent()) {
+        if (CreditMgr_IsFreePlay()) {
             confirmed = 1;
             PlayStats_IncPlayCount();
             PlayStats_BeginPlaySession();

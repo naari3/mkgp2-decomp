@@ -54,7 +54,7 @@ struct RaceContextSlot {
     /* 0x094 */ int lockedBy;  /* index of the slot locked onto this one (-1: none) */
     /* 0x098 */ int lockCount;
     /* 0x09C */ RaceContextSlot *targetSlot;
-    /* 0x0A0 */ float targetDist;  /* clEnemyItemDegu writes it; nothing reads it */
+    /* 0x0A0 */ float targetDist;  /* of the nearest target found this frame: 10000 at its start, 0 when the target locks this kart too (TryAcquireTarget) */
     /* 0x0A4 */ float scale;
     /* 0x0A8 */ struct ItemObject *item;
     /* 0x0AC */ int ownerIndex;

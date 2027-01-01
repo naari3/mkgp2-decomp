@@ -5889,3 +5889,4 @@ Files:
 - 2026-12-30 lane 1: clCSSceneAccolade.cpp `sRankPos990` -> `sRankUnusedPos` (no code reads it; symbols.txt too).
 - 2026-12-30 lane 1: `VSMode_Init(void *)` takes `clGameBattle *` (`VSMode_Init__FPv` -> `VSMode_Init__FP12clGameBattle`); CoinSystem.cpp static `ReturnToRow(Coin *)` -> inline `Coin::ReturnToRow()` (no symbol).
 - 2026-12-30 fable thread, inline members only (no symbols): `clCGameMR::ReactToMelon` -> `ReactToBump`, `clCGameDK::GetRender` -> `Driver`.
+- 2027-01-01 fable thread (docs/notes/guessed_names.md): `CreditMgr_AcceptorIsAbsent` -> `CreditMgr_IsFreePlay` (`CreditMgr_IsFreePlay__Fv` 0x80082614), `CreditMgr_PollAcceptor` -> `CreditMgr_IsPaidPlay` (`CreditMgr_IsPaidPlay__Fv` 0x800825F0). Members and constants only: `CreditHud::slash` -> `label`, `PcbStateByte::flag5` -> `loadDone`; CreditHud.cpp's `RES_CREDIT_SLASH/DIGIT_0/UNAVAILABLE` are GameIds.h's `RES_CREDITS`, `RES_CREDITS_DIGIT_0`, `RES_CREDITS_FREE_PLAY`.

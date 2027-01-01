@@ -25,8 +25,9 @@ DriveBehavior, clEnemyRunInterface (jump members).
   Coin: names and comments agree with their users; no change.
 - clCarObject: `boostBlend` -> `catchUpFrames` (the VS catch-up's counter,
   KartMovement_UpdateCatchUp, which is a catch-up, not a visual).
-- RaceContextSlot: `modeTimer` -> `phaseTimer`; driverIndex and targetDist
-  are never read.
+- RaceContextSlot: `modeTimer` -> `phaseTimer`; driverIndex is
+  never read. targetDist is (TryAcquireTarget picks the nearest target by it;
+  this page said otherwise until 2027-01-01).
 - KartVisual: `renderFrames` -> `tornadoFadeFrames`; matrixRow, localMatrix
   never read.
 - TextManager: mode 1 draws at z, depth-tested (EName3D).
