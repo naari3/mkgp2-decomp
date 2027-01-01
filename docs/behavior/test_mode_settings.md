@@ -35,7 +35,15 @@ the top menu, ENG(A) shows GAME MODE)*.
   play.
 - Texts: the challenge rules come from a table per region and card play
   (`Course_GetChallengeText`, CourseTables.cpp); English sprites are looked up
-  when the region is not 0, but the table is empty (Sprite.cpp).
+  when the region is not 0, but the table is empty (Sprite.cpp), so the
+  insert-coin line (`CreditMgr_DrawCoinCreditBanner` has no region branch),
+  the menus, the GP screens and the result texts stay Japanese; only the
+  attract loop's logos and name-camera message are separate English sprites
+  (clCSSceneAttract). ENG shows speed in mph *(measured: region_check, pictures
+  of ENG(A) and ENG beside JPN)*.
+- Kart select (`clFlowChara`): without card play (ENG) every character has
+  its first kart variant, so the kart select comes after the character;
+  with card play the card's coin mileage decides *(measured: region_check)*.
 
 ## GAME OPTIONS
 
