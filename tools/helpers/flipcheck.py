@@ -9,7 +9,7 @@ Run from the repo root after a build (needs build/GNLJ82/report.json).
    With --try, each one is flipped to Matching in configure.py, built, checked
    for main.dol OK, and reverted (the working tree is left as it was). Ones
    that pass can be landed as-is (claim first!). Ones that fail usually need
-   a missing part of the file or a weak-copy rename (see TIPS.md / docs/flip_hints.md).
+   a missing part of the file or a weak-copy rename (see docs/thread_tips.md).
 2. DONE: open queue items whose every named function is already 100%
    (threads closed 28 of these by hand on 11/08). Prints the queue.py done
    commands; it does not run them.
