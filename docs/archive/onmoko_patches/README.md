@@ -1,5 +1,9 @@
 # Pragma fixes for onmokoworks-claimed TUs (verified, not applied)
 
+The reports this page cites (docs/reports/pragmasweep_results.md,
+flip_hints.md, merge_plans.md) listed functions that have all matched since;
+they were removed on 2027-01-01 (`git show b221139036:docs/reports/<name>`).
+
 ## Landed on main (2026-11-08)
 
 onmokoworks released most claims, so these patches were applied on main and
