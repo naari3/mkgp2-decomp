@@ -86,7 +86,8 @@ int PlayStats_BeginPlaySession() {
     return 1;
 }
 
-/* Adds the seconds since the session started to the play time counters. */
+/* Adds the seconds since the session started to the play time counters. A
+ * play past midnight takes a day off them (docs/notes/original_bugs.md). */
 static void AddSessionSeconds() {
     int delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     g_playStats.playSeconds += delta;

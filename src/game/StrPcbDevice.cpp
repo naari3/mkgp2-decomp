@@ -517,7 +517,9 @@ static u8 StrPcb_ResponseTimedOut() {
 }
 
 /* Reads the serial bytes and parses each 3-byte answer, sliding one byte on
- * an unknown one; 60 s without an answer is a communication error. */
+ * an unknown one; 60 s without an answer was meant to be a communication
+ * error, but the 32-bit tick arithmetic starts again every 13.3 s
+ * (docs/notes/original_bugs.md). */
 void StrPcb::InputTick() {
     long count;
 
