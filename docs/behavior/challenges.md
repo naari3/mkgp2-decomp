@@ -16,6 +16,10 @@ the invitation and the rules (`clCSPartsChallenge`,
 scene goes to the race scene again with `g_cupId` moved to the challenge
 (cups 9 to 16; screen_flow.md). `ChallengeDemo_Create` plays the demo, then
 `MiniGame_CreateByCupId` makes the game on the cup's short course.
+*Measured: mkgp2-pc reach_check (2027-01-01)*: a first win of the
+Rainbow cup's round 4 and of its round 8 gave the invitation, the rules and
+the challenge, with JPN, ENG(A) (English rules, card text) and ENG (English
+rules, the text without card play).
 
 ## Shared rules
 
