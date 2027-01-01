@@ -36,9 +36,14 @@ const char *g_lakituCountdownJointNames[6] = {
     "jugem_start_blue_1_joint", "jugem_start_blue_2_joint", "jugem_start_blue_3_joint"
 };
 
-/* The lap the other player is on. ASSUMED to be this unit's: its .sbss slot
- * lies between PathManager's and PathCursor's, where the only units are this
- * one and KartItem.cpp, and only this one handles the linked cabinet. */
+/* Set once per linked race, before the start, from byte 0x11 of each
+ * cabinet's setup packet (clGameBattle), and read by nothing. The byte is
+ * always 0: no code writes it, and two linked copies of the PC port logged 0
+ * for both cabinets (2027-01-01). So "lap" is only the name of the local it
+ * comes through; no use says what the original meant to keep here.
+ * ASSUMED to be this unit's: its .sbss slot lies between PathManager's and
+ * PathCursor's, where the only units are this one and KartItem.cpp, and only
+ * this one handles the linked cabinet. */
 int g_vsPeerLap;
 }
 
