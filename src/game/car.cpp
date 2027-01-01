@@ -15,6 +15,7 @@
 #include <vector>
 #include "game/WarpDashMgr.h"
 #include "game/GameIds.h"
+#include "game/TerrainFlags.h"
 #include "game/types/Vec.h"
 
 #include "game/KartMovement.h"
@@ -1414,7 +1415,7 @@ inline void clCarObject::PlaceDriver() {
 
 /* The physics step and what follows from it: the steering board shakes
  * while the kart rocks (its up axis turns more than about 2.6 degrees in a
- * frame) or drives on terrain 4; the landing sound, and a landed hop starts
+ * frame) or drives on a wood road; the landing sound, and a landed hop starts
  * a drift; a wall bump costs a coin and ends the drift, with the voice and
  * SE_WALL_HIT, unless ITEMFX_HEAVY_KINOKO or ITEMFX_INVINCIBLE is set (30
  * frames before the next one counts). A drift ends once the kart points
@@ -1452,7 +1453,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) {
     const unsigned int &terrainL = movement->GetTerrainL();
     const unsigned int &terrainR = movement->GetTerrainR();
     if (GetCurrentSpeed() > 0.0f) {
-        if ((upTilt < 0.999f || terrainL == 4 || terrainR == 4) && rumbleCooldown <= 0) {
+        if ((upTilt < 0.999f || terrainL == TERRAINF_WOODROAD || terrainR == TERRAINF_WOODROAD) && rumbleCooldown <= 0) {
             rumbleSign *= -1.0f;
             upTilt = 0.7f * rumbleSign;
             if (isPlayer != 0) {

@@ -339,6 +339,9 @@ int PathManager::UpdateAll()
             }
             e->crossedEnd = 0;
         }
+        /* This also runs in the frame a lap ended, whose part 1 - t the new lap
+         * already holds: every lap after the first is a frame too long
+         * (docs/notes/original_bugs.md). */
         if (IsRaceStarted() == 1) {
             if (e->lap < 0) e->lapTimes[0] += FRAME_TIME;
             else e->lapTimes[e->lap] += FRAME_TIME;

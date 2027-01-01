@@ -31,12 +31,12 @@ struct KartParamSet {
     float yawThreshold;                 /* 0x64: drift angle from which the yaw is corrected */
     float yawStraightGain;              /* 0x68: correction while steering straight */
     float yawLimit;                     /* 0x6C: the drift angle is clamped to +-this */
-    float yawBoostBasis;                /* 0x70: correction while boosting */
-    float yawBoostGain;                 /* 0x74 */
+    float yawDriftBasis;                /* 0x70: correction while drifting (KartMovement::drifting) */
+    float yawDriftGain;                 /* 0x74 */
     float yawOffset;                    /* 0x78: correction while steering, offset ... */
     float yawGain;                      /* 0x7C: ... and gain on the turn amount */
     float alignResponse;                /* 0x80: response added while moving where the kart points */
-    float boostExtraSpeed;              /* 0x84: speed added on top of a boost */
+    float driftExtraSpeed;              /* 0x84: speed added to the target speed while drifting */
     float wheelRadius;                  /* 0x88: wheel spin from the speed */
     float driveWheelRadius;             /* 0x8C: drive wheel spin from the drive speed */
     Vec box[8];                       /* 0x90: (+-6, 0, +-8) twice */

@@ -33,6 +33,7 @@ public:
     Vec corners[4];             /* 0x1C: ground probe points (clEnemyRunInterface::AlignToGround) */
     Vec3c position,previous;
     unsigned char driving;  /* 0 while a hit posture holds the kart: no movement or pushes */
+    /* speed and its range are in units an hour: TravelForward moves speed / 60^3 a frame */
     float speed,minimumSpeed,targetMinimumSpeed,maximumSpeed,targetMaximumSpeed,yaw,roll,matrixYaw;
     unsigned char steering; /* 0 while slipping: the turn is not applied to the yaw */
     float angularVelocity,yawBias,turnStep,slipStrength;
@@ -43,7 +44,7 @@ public:
     Vec3c jumpLift,jumpFall; /* StartJump hop: upward speed, and the fall that gravity adds each frame */
     int collisionTimer;
     int itemBoost;  /* 2: SetItemBoost(1) asked for a boost: boostTimer starts at 120 */
-    int boostTimer; /* frames left; movement is scaled by 1 + 0.0125 * boostTimer */
+    int boostTimer; /* frames left; each frame's movement is scaled by 1 + 0.0125 * boostTimer (2.5 at first) */
     Vec3c push,collision;
     Matrix44 world;
     CollisionObject *body;       /* 0x124: this kart's own collision shape (clEnemyThink::body); its other is the kart that hit */

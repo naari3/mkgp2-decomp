@@ -30,8 +30,25 @@ kart, then runs `CollisionUpdate` (walls), `UpdateGroundContact`,
   class (`KartSpeedClass`: normal, rocket start, dash mushroom, big dash).
   `KartBoost::Apply(level, duration)` switches the class for a time and
   `Tick` puts it back.
-- Terrain scales traction and slip (`UpdateGroundContact`: `mueScale`,
-  `spdScale`).
+- Terrain scales traction and slip (`UpdateGroundContact`): one probe
+  under the kart's centre gives the surface's `TerrainFlag` word, stored in
+  both `terrainL` and `terrainR` (they are always equal). `spdScale`, which
+  scales the velocity change each frame, is 0.56 with `TERRAINF_SLOWDOWN`,
+  0.42 with `TERRAINF_SLOWDOWN2`, else 1; `mueScale`, which scales the
+  lowest grip while sliding, is 0.63 with `TERRAINF_SLIP`, 0.56 with
+  `TERRAINF_SLIP2` (both: their product), times 0.9 on the Donkey Kong
+  cup's second course variant. In the Donkey Kong cup a `TERRAINF_SLIP2`
+  surface also slows (`Terrain_PatchHi` adds `TERRAINF_SLOWDOWN`). Driving
+  onto a surface with a lower `spdScale` cuts the velocity to 0.7 at once.
+  A wood road surface (`TERRAINF_WOODROAD` alone) rumbles the wheel every
+  third frame, as does the kart rocking *(measured: terrain, round 1 of
+  the eight cups with the wheel pulled off the line now and then: 60,787
+  samples, `terrainL` equal to `terrainR` in all; surfaces met: road, road
+  with `SLIP` (grip floor 0.63), both wire meshes, cobblestones, mud, wood
+  road, grass with `SLOWDOWN` (0.56) and, in the DK cup, mud splash with
+  `SLIP2` (0.56 both ways); both scales matched the bits in every grounded
+  sample; 28 velocity cuts, at 116 to 188 km/h; the wheel rumbled in 263
+  of the 276 samples on the wood road)*.
 - Rocket start (`clCarObject::ApplyInput`, car.cpp): frames are counted
   from Lakitu's drop; the mark is cleared every 15 frames and set when the
   kart's speed curve rises (the accelerator is pressed more) in frames 241 to
@@ -57,8 +74,8 @@ kart, then runs `CollisionUpdate` (walls), `UpdateGroundContact`,
   is refused)*.
 - A hop that lands starts a drift (`clCarObject::StartDrift`):
   `KartMovement::drifting` set, so `PhysicsStep` adds the kart's
-  `boostExtraSpeed` to the target speed, scales the brake by 0.9 × drag
-  and, past `yawThreshold`, turns by `yawBoostBasis` and `yawBoostGain`; the
+  `driftExtraSpeed` to the target speed, scales the brake by 0.9 × drag
+  and, past `yawThreshold`, turns by `yawDriftBasis` and `yawDriftGain`; the
   tyres squeal and the kart leans. While it drifts the kart holds
   `ITEMFX_SHIELD` *(measured: hop)*.
 - The drift ends (`EndDrift`) once the kart points along its travel again

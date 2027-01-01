@@ -103,6 +103,15 @@ has caught up (`clCarObject::catchUpFrames`); after that the kart gets
   - hammers, power-ups, food and kart gear are used on the kart itself.
 - Keeping it: when the last player kart is struck by an item, the kart holds
   its item at least `AI_GetHitCooldown` frames (`holdTimer`).
+- A dash mushroom used by a computer kart (`EFFECT_DASH` in
+  `clEnemyThink::UpdateItemEffects`, `clEnemyRunInterface::SetItemBoost`)
+  does not change its speed: from the next frame `UpdateMovement` scales
+  each frame's movement by 1 + 0.0125 × `boostTimer`, the timer running down
+  from 120, so about 2.5 times at first and back to normal after two
+  seconds *(measured: cpuboost: the step was 2.4 times speed / 60³ in the
+  first boosted frame, about 1.5 at the half and back to 1 at the end)*.
+  (`clEnemyRunInterface::speed` is in units an hour: `TravelForward` moves
+  speed / 60³ a frame, about 8 units at racing pace.)
 
 ## Being hit, jumps and slowdowns
 
