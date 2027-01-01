@@ -1,5 +1,11 @@
 # Functions naari3's threads gave up on
 
+**State 2027-01-01:** every function matches (7612 of 7612 since
+2026-12-01), the ones below included. The rows stay as the record of what was
+tried and which rule finally worked; other pages cite them. The drafts they
+name under `docs/wip/` and `docs/sweeps/` were removed on 2027-01-01:
+`git show b221139036:docs/wip/<path>` has them.
+
 These are functions naari3's Claude threads tried and parked. The point of the
 list is to give a fresh pair of eyes a head start: what the % is, what is
 still different, and where the work in progress lives. Please read the
