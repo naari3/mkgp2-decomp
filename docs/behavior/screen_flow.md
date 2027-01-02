@@ -94,3 +94,16 @@ In GP (cups MR to DN), while the cup's last round is not yet cleared, a
 continue keeps the cup and round for the next play (`RoundResult::SetNext`,
 RsContinue00.cpp). Without a
 continue, game over ends the play and the next `clFlow` opens on the title.
+
+The GP continue screen (`clRsContinueTask`, RsContinue00.cpp) counts down
+1200 frames (`g_countdownFrames`, 20 s) with the cursor on yes. Yes with the
+credit paid plays on; yes without it shows the coins still needed. When the
+credit becomes complete while the cursor is on no, the cursor moves back to
+yes by itself (`ChooseYes`); a screen that opens with the credit already
+there does not do that. The countdown running out on yes moves the cursor to
+no and closes (`ChooseNo`). A race lost on time (`clGameSingle::CheckTimeUp`)
+ends on the same continue screen
+*(measured: mkgp2-pc reach_check `jpn_timeup` and `jpn_timeup_coin`: the time
+limit cut to 5 s, fifth place, the continue screen; one coin for the first
+play, no chosen, two coins in: the cursor went back to yes, yes played the
+round again; both under the main.dol checker without a difference)*.
