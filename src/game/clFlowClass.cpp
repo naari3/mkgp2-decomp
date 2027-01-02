@@ -102,10 +102,10 @@ clFlowClass::~clFlowClass() {
     ReleaseResource(RES_CCSEL_50CC);
     ReleaseResource(RES_VS_WAIT_BAR);
     ReleaseResource(RES_VS_WAIT_TEXT);
-    /* fakematch (unrolled): the three class sprites are deleted last to first,
-     * one by one.
-     * natural: for (int i = 2; i >= 0; i--) delete sprites[i];
-     * (12-27, lane 2: the destructor's code changes). Lane 1, 12-29: that
+    /* The three class sprites are deleted last to first, one by one, as
+     * the constructor makes them one by one: written out in the original.
+     * A loop, for (int i = 2; i >= 0; i--) delete sprites[i];, changes the
+     * destructor (12-27, lane 2). Lane 1, 12-29: that
      * loop and `sprites[2 - i]` from 0 are 31 off, a pointer from &sprites[2]
      * down 32, a do loop 34; no loop with a call in it is unrolled. */
     delete sprites[2];

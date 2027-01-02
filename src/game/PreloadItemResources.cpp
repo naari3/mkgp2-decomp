@@ -12,11 +12,11 @@ struct clRom;
 
 /* Opens the archives of effect model set `set` (and the sets it uses)
  * ahead of time, so that they are in memory when first drawn.
- * fakematch (unrolled): several cases open runs of consecutive table
- * entries one call at a time.
- * natural: a loop over each run (12-27, lane 2: the loops change the
- * function). Lane 1, 12-29: a loop over a table of the ids would be a loop
- * with a call in it too, which the compiler never unrolls (thread_tips). */
+ * Every line names its own model, as in the original; some runs are only
+ * neighbours in the table. Unmarked 2027-01-02 (naari3's choice).
+ * A loop over a run changes the function (12-27, lane 2). Lane 1, 12-29: a
+ * loop over a table of the ids would be a loop with a call in it too,
+ * which the compiler never unrolls (thread_tips). */
 void PreloadEffectResources(int set) {
     switch (set) {
     case FXSET_CUP_MR:
@@ -183,11 +183,11 @@ static inline void OpenInkModels() {
     FileLoader_Open(g_effectModelTable[FXMODEL_IT_J_00_RAKUGAKI_PEN_INK].archive);
 }
 
-/* fakematch (unrolled): several cases open runs of consecutive table
- * entries one call at a time.
- * natural: a loop over each run (12-27, lane 2: the loops change the
- * function). Lane 1, 12-29: a loop over a table of the ids would be a loop
- * with a call in it too, which the compiler never unrolls (thread_tips). */
+/* Every line names its own model, as in the original; some runs are only
+ * neighbours in the table. Unmarked 2027-01-02 (naari3's choice).
+ * A loop over a run changes the function (12-27, lane 2). Lane 1, 12-29: a
+ * loop over a table of the ids would be a loop with a call in it too,
+ * which the compiler never unrolls (thread_tips). */
 void PreloadItemResources(int item) {
     switch (ItemAlias_DestToSource(item, 0)) {
     case ITEM_HAMMER_L:

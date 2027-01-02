@@ -12,6 +12,24 @@ when a natural form matches. The forms tried are in the comment at each mark.
   with the same index, and that table has 17 entries, which no `[n][2]` can
   have. Both now use `CourseIndex(cup, longRound)`.
 
+## Taken off, 2027-01-02 (naari3's choice)
+
+naari3 (2027-01-02): a mark on calls written out one by one may go when the
+original source is thought to have been written so too. All seven such marks
+went, each for the reasons below; main.dol stays the same (comments only).
+The common reason: MWCC never unrolls a loop with a call in it
+(docs/thread_tips.md), so the target's straight calls can only come from
+straight lines in the source (or a macro that expands to them); every loop
+tried stays a loop (table "The unrolled marks" below).
+
+| Mark | Why the original wrote them out |
+| --- | --- |
+| `PreloadItemResources.cpp` (two) | every line names its own model by its own id, as in the cases that are not runs; the runs are only ids that happen to be neighbours in the table |
+| `miyazakishare.cpp` quad corners | the four corners are not alike: the first uses the matrix already fetched, the other three `ToWorld`; `DList_GetWorldFaces` just above writes its corners one by one too (2, 1, 0) |
+| `clFlowClass.cpp` sprite deletes | the constructor makes `sprites[0]`, `[1]`, `[2]` one by one with their own places; the destructor deletes them last to first, then `indicator` |
+| `FlowCardCheck.cpp` `SetItemTexts`, `PlaceItemTexts` | the same constructors write `SpaceItemTexts` out (0, 2, 1, 3, 4) and make each sprite group with its own table |
+| `clCGameKP.cpp` `StartAnim` | one line per model by name, next to the four `new clNormal3D` lines that each name their own file. Against it: the constructor and destructor of the class loop over `anims`; with the compiler's rule the target still shows four lines here |
+
 ## Had a reason, tried, still marked
 
 - `KartMovement.cpp`, `slope`: the turn of the velocity could be

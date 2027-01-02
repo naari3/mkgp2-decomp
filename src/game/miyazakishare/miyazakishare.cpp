@@ -1087,9 +1087,9 @@ int DList_GetWorldQuads(HSD_JObj *jobj, HSD_PObj *pobj, DListQuadInfo *out, int 
                 } else if (primitive == GX_QUADS) {
                     MtxPtr matrix = HSD_JObjGetMtxPtr(jobj);
                     quad = &out[count];
-                    /* fakematch (unrolled): the four corners one by one.
-                     * natural: a loop over the corners, which changes the
-                     * function (12-29). The corners stay an array: the
+                    /* The four corners one by one, as in the original: the
+                     * first uses the matrix at hand, the others ToWorld; a
+                     * loop changes the function (12-29). Array: the
                      * record has ZoneSrc's layout (clKPTrap passes it as
                      * one) and clAreaData reads ZoneSrc::p by a counted
                      * index. */
