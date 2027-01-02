@@ -1,7 +1,9 @@
 # Open work, cut for parallel agents
 
 State of 2026-12-30 14:30Z (n3 lane 3), checked against main; the numbers
-checked again on 2026-12-31 23:30Z (n3 lane 2, main b22113903). Matching is
+checked again on 2026-12-31 23:30Z (n3 lane 2, main b22113903) and on
+2027-01-02 12:10Z (n3 lane 3, main fc5e6c373): nothing in "Still workable",
+the Blocked reasons still hold. Matching is
 done: 7612 of 7612 functions match, no unit is `NonMatching`, and no game
 function is inline asm. The work since then is **source restoration**
 (bringing the source back to the form the game was written in): every
@@ -78,7 +80,7 @@ an item to someone else.
 | Measure | Now |
 | --- | --- |
 | Vtables the compiler emits from a class | 427 of 427, 426 with their original name |
-| Type names with one definition | 546 of 546 |
+| Type names with one definition | 545 of 545 (one type fewer since 12-31) |
 | Initialised data defined by the unit that uses it | 100 % (2213925 bytes) |
 | Functions with a name | 7611 of 7611 |
 | Data symbols with a name (of those that need one) | 8764 of 8765; the 1 is a compiler-made literal (amnet_priv.h) |
@@ -87,7 +89,7 @@ an item to someone else.
 | Units reordered after compiling / with a declared extab order / NonMatching | 0 / 0 / 0 |
 | Code-generation pragmas in game code | 0 (14 in libraries, each needed) |
 | Members still called `unk_` / `field_` | 11 by this count, 14 by `left` |
-| Marked fakematches | 23 comments in 20 files |
+| Marked fakematches | 22 marks in 19 files. `restoration.py` says "24 in 21 files": it also counts the two comments that only say why something is not one (ItemViewer.cpp's `PrintTrans`, MemoryManager_Alloc.cpp's dropped heap check, added 2027-01-01); no mark went or came since 12-31 |
 
 `left` (every line of these kinds carries a reason except where said):
 
@@ -99,7 +101,7 @@ an item to someone else.
 | unk / field_ members | 14 | 0 | 1 | 0 | 0 | 10 | 3 |
 | reads and writes by byte offset | 51 | 0 | 0 | 0 | 0 | 0 | 51 |
 | code-generation pragmas | 14 | 0 | 0 | 0 | 0 | 0 | 14 |
-| fakematch marks | 23 | 0 | 4 | 5 | 12 | 0 | 2 |
+| fakematch marks | 22 | 0 | 4 | 5 | 11 | 0 | 2 |
 
 The Pages restoration table also shows "Placeholder argument names: 112 to
 check" (`tools/name_census.py`, kinds `param_def` / `param_decl`, reason
@@ -154,7 +156,7 @@ again only if the reason stops holding.
 
 | What | Count | Why it stays |
 | --- | ---: | --- |
-| Fakematch marks | 23 (game_hi 12, game_mid 5, game_lo 2, fable 3, libs 2) | A mark goes only when a natural form matches (naari3, 12-29). Searched again 12-31, none went. `docs/notes/fakematch_marks.md`: KartMovement's `slope` and clEzNamCam2's `voiceTime` were tried again on 12-30 and stay; the other 21 have no new hypothesis: stand-ins invented to place what a dropped function left (LavaSplash, clRsCard `clDroppedScene`, EnmyFaceEffect `ReportLoadErrors`), the four gotos whose block the original has behind the return (no wording moves it), calls written out over arrays where a loop with a call is never unrolled (FlowCardCheck, clFlowClass, clCGameKP, PreloadItemResources, miyazakishare), and library code (THPDec.c, acsocket_staging.h). Try one again only when a type, a member's meaning or a shared inline around it changes. |
+| Fakematch marks | 22 (by range as in the table above; the count of 23 until 01-02 took ItemViewer.cpp's explanation for a mark) | A mark goes only when a natural form matches (naari3, 12-29). Searched again 12-31, none went. `docs/notes/fakematch_marks.md`: KartMovement's `slope` and clEzNamCam2's `voiceTime` were tried again on 12-30 and stay; the other 21 have no new hypothesis: stand-ins invented to place what a dropped function left (LavaSplash, clRsCard `clDroppedScene`, EnmyFaceEffect `ReportLoadErrors`), the four gotos whose block the original has behind the return (no wording moves it), calls written out over arrays where a loop with a call is never unrolled (FlowCardCheck, clFlowClass, clCGameKP, PreloadItemResources, miyazakishare), and library code (THPDec.c, acsocket_staging.h). Try one again only when a type, a member's meaning or a shared inline around it changes. |
 | The vtable whose class has no original name | 1 | clCounterInterface's base list at 0x804EE898 is a local of clNameDisp.cpp; no string names it (see its comment). |
 | `unk` / `field_` and `unusedNN` members, members named by offset | 14 `unk`; 119 `unused` / offset names (57 in shared headers) | Written by a constructor or reset (0, 1, -1, 0.0f) or by a file record, and read by no code (KartTuningEntry, KartParamSet, PathEntry, KartMovement, the clGame* scenes, ...): no use says what they hold. autodata.h's three are raw word types; amsys.h's and acsocket_private.h's are board state no code reads. |
 | Padding written as members | 232 in 105 files (169 in shared headers) | `tools/pad_evidence.py`: no code reaches any of these bytes by name, offset or cast. Most are gaps in the item work views over ItemObject's work area, bytes of file / card / link records the game never reads, and object bytes no code touches after the constructor's clear. |
