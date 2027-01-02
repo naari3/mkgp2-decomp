@@ -14,7 +14,7 @@ functions, no NonMatching unit, no game inline asm. Source restoration
 typed data, one definition per type, data owned by the unit that uses it)
 is at its goal on every measure of
 <https://naari3.github.io/mkgp2-decomp/restoration.html>, or what is left
-has a written reason (23 marked fakematches stay until a natural form
+has a written reason (15 marked fakematches stay until a natural form
 matches). What is left is in `docs/open_work.md`: its "Still workable" list
 is empty, and "Blocked" says why each remaining item stays. Work that still goes on:
 reading the source for odd code and better names, `docs/behavior/` (how the

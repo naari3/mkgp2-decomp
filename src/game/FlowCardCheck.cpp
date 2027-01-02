@@ -213,10 +213,10 @@ inline void TextManager::PositionOffsetText(const Vec2 &position, float offset, 
     SetPos(x + slide, position.y);
 }
 
-/* The empty lines below the item name.
- * fakematch (unrolled): a loop over texts 4..7 changes the code of all three
- * users (four places until the calls were gathered here).
- * natural: `for (i = 4; i < 8; i++) text[i]->SetText(string);`
+/* The empty lines below the item name, written out in the original: a loop
+ * over texts 4..7 changes the code of all three users (four places until the
+ * calls were gathered here). Unmarked 2027-01-02 (naari3's choice).
+ * The loop, `for (i = 4; i < 8; i++) text[i]->SetText(string);`:
  * Lane 1, 12-29: that loop is 21 / 22 / 44 off in the three users; a
  * pointer walk, `p < &text[8]`, `i + 4` from 0, a do loop or an unsigned i
  * are 21 to 44 too. No loop with a call in it is unrolled (thread_tips,
@@ -237,10 +237,10 @@ static inline void SpaceItemTexts(TextManager *(&text)[8]) {
     text[4]->advance = -1.0f;
 }
 
-/* Positions of the eight texts.
- * fakematch (unrolled): a loop over the eight texts changes the code of both
- * users.
- * natural: `for (i = 0; i < 8; i++) text[i]->SetPos(pos[i].x, pos[i].y);`
+/* Positions of the eight texts, written out in the original: a loop over the
+ * eight texts changes the code of both users (no loop with a call in it is
+ * unrolled). Unmarked 2027-01-02 (naari3's choice). The loop,
+ * `for (i = 0; i < 8; i++) text[i]->SetPos(pos[i].x, pos[i].y);`:
  * Lane 1, 12-29: that loop, a pointer over `pos` or a while loop is 171 off
  * in clFlowCCItem's constructor and 58 in clFlowCCCharaItem's. */
 static inline void PlaceItemTexts(TextManager *(&text)[8], const Vec2 (&pos)[8]) {

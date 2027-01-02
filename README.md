@@ -33,8 +33,8 @@ form (classes, names, one definition per type, data in the unit that uses
 it): on the
 [source restoration page](https://naari3.github.io/mkgp2-decomp/restoration.html)
 every measure is at its goal or what is left has a written reason, the
-largest being 23 marked fakematches that stay until a natural form matches
-(2026-12-31). What is left and why: [`docs/open_work.md`](docs/open_work.md).
+largest being 15 marked fakematches that stay until a natural form matches
+(2027-01-02). What is left and why: [`docs/open_work.md`](docs/open_work.md).
 The dashboard says 714 of 717 files are complete: the 3 others are not
 source files but 216 bytes of data that no source defines, which the
 build takes from the original (two .bss ranges nothing reads, and the

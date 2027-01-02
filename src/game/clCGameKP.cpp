@@ -706,9 +706,9 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) {
     this->waitMax = waitMax;
     fireball = new KoopaFireball("koopa_fire.dat");
     LoadAnims();
-    /* fakematch (unrolled): one call per model.
-     * natural: `for (i = 0; i < 4; i++) StartAnim(anims[i]);`, which stays a
-     * loop (12-29). */
+    /* One call per model, written out as in the original: MWCC never unrolls
+     * a loop with a call in it, and `for (i = 0; i < 4; i++)` stays a loop
+     * (12-29). Unmarked 2027-01-02 (naari3's choice). */
     StartAnim(anims[KOOPA_IDLE]);
     StartAnim(anims[KOOPA_FLAME]);
     StartAnim(anims[KOOPA_DAMAGE_L]);
