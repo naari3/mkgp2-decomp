@@ -101,7 +101,7 @@ an item to someone else.
 | unk / field_ members | 14 | 0 | 1 | 0 | 0 | 10 | 3 |
 | reads and writes by byte offset | 51 | 0 | 0 | 0 | 0 | 0 | 51 |
 | code-generation pragmas | 14 | 0 | 0 | 0 | 0 | 0 | 14 |
-| fakematch marks | 22 | 0 | 4 | 5 | 11 | 0 | 2 |
+| fakematch marks | 15 | 0 | 1 | 3 | 9 | 0 | 2 |
 
 The Pages restoration table also shows "Placeholder argument names: 112 to
 check" (`tools/name_census.py`, kinds `param_def` / `param_decl`, reason
