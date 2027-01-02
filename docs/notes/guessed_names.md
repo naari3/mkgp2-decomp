@@ -95,3 +95,43 @@ agree with that list, except `targetDist`.
 - **The author's intent.** "Probably meant" in clEnemyHitPosture.cpp,
   clFlowRoulette.cpp and dnBress.cpp: what the code does is certain, what it
   was meant to do is not.
+
+## The whole of src/game and include/game, 2027-01-02
+
+Placeholder names left, counted over both folders:
+
+| Kind | Count | State |
+| --- | --- | --- |
+| `fn_`, `lbl_`, `FUN_`, `DAT_`, `field_` | 0 | (two `fn_` and one `jumptable_`/`rodata_` in comments: the old file names) |
+| members named by offset (`unk`, `flag`, `value`, `x`, `m_b` + hex) | 31 | every one "never read" or "nothing sets it" in its comment, and so in the readers list above: nothing to watch |
+| `pad`, `unused` + offset | 170 | layout holes and members only cleared |
+| comments calling a name a guess | 21 places | file names, functions that left no code, member names of data nothing reads (above, "Cannot be confirmed") |
+
+So the names left to check were the enums named from their use.
+`port/tools/name_check.py credit` and `voice` in mkgp2-pc (no-graphics build
+under gdb, Linux):
+
+- `CreditSlot` (CreditIds.h). A play with one coin, a race cut to 5 s, no
+  and then two coins on the continue screen; a new card; a card of each of
+  the first game's two versions.
+
+  | Slot | Made active by | Paid for by |
+  | --- | --- | --- |
+  | 0 `CREDIT_SLOT_GAME` | (the attract loop, and back after the continue) | clFlowTitle::PollEntry |
+  | 1 `CREDIT_SLOT_NEXT_RACE` | clRsContinueTask (the continue screen) | clRsContinueTask::Select |
+  | 2 `CREDIT_SLOT_CARD_BUY` | NewCardBuy | NewCardBuy::TickCardSave |
+  | 3 `CREDIT_SLOT_CARD_RENEW` | CardRenew (both old versions) | CardRenew::TickCreate |
+
+  Confirmed. Slot 4 (`CREDIT_SLOT_CARD_REWRITE`) goes with a location test
+  card (`PlayerData::locTestCard`), and that flag is never set in play:
+  `LegacyCardData::Unpack` sets it only with `publish` 1, and its one caller
+  passes 0 (measured: a version 0 card read with `publish` 0, renewed as
+  slot 3, the flag 0 throughout). The name stays ours, from the backup's
+  `freeCard.rewrite`.
+- `VoicePriority` (VoiceIds.h), a Grand Prix race with items and hops:
+  ANY_TIME from the goal, course intro, final stretch and start calls;
+  INTRO from the course intro and the opening call; ITEM_USE from
+  RaceVoice_OnItemUse (and the hit and wall calls of the same kind);
+  HIT_RESPONSE and HIT from RaceVoice_OnItemHitKart; BLOCKED, RIVALS and
+  DRIFT_COINS from RaceVoice_TickReactionCalls. Each as named; the others
+  were not pushed in one race.
