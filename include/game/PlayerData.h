@@ -80,7 +80,7 @@ struct PlayerData {
     /* 0x19D */ bool camera; /* CAMERA-TAG: NamCam photo on, default 1 */
     /* 0x19E */ unsigned char live; /* LIVE-TAG: voice stream on, default 1 */
     /* 0x19F */ unsigned char cardUse; /* the game runs with a card (g_cardUse, SetCardUse) */
-    /* 0x1A0 */ unsigned char locTestCard; /* set when a version 0 card was read: a location test card (the card texts say so; the test menu shows "THIS CARD IS A SPECIAL CARD"); its data is not saved and the card flows offer a renewal (slot 4) */
+    /* 0x1A0 */ unsigned char locTestCard; /* a location test card (the card texts say so; the test menu shows "THIS CARD IS A SPECIAL CARD"): its data is not saved and the card flows offer a renewal (slot 4). LegacyCardData::Unpack sets it for a version 0 card only with publish 1, and its one caller (card2.cpp) passes 0: in the running game a version 0 card is renewed as slot 3 with this still 0 (docs/notes/guessed_names.md) */
     /* 0x1A4 */ unsigned int country; /* COUNTRY, isEnglishVersion() at reset */
     /* 0x1A8 */ unsigned char allItems; /* set when every item is unlocked */
     /* 0x1AC */ int playCount; /* PLAYCOUNT-TAG */

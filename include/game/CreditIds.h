@@ -6,7 +6,11 @@
 
 /* Credit slots: what a credit is spent on (each has its own start cost;
  * the test menu can make the card slots free). Our names; the card ones
- * follow the test menu's BUY A CARD and RENEW A CARD lines. */
+ * follow the test menu's BUY A CARD and RENEW A CARD lines. Seen in the
+ * running game (docs/notes/guessed_names.md): 0 paid at the title, 1 on the
+ * continue screen, 2 for a new card, 3 for the renewal of an old card; 4
+ * only for a location test card, which no play makes (PlayerData.h,
+ * locTestCard). */
 enum CreditSlot {
     CREDIT_SLOT_ACTIVE = -1,      /* the slot CreditMgr_SetActiveSlot chose */
     CREDIT_SLOT_GAME = 0,
